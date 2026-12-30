@@ -1,0 +1,124 @@
+{
+ "slug": "fontd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Registers fonts and makes them available to the system and to apps.",
+ "summary_basis": "documented",
+ "role": "Apple's manual page calls fontd the system font registration manager. launchd starts it from the job com.apple.xtyped, as the logged-in user, and it offers the Mach service com.apple.fonts. It has no configuration options, and Apple says users should not run it by hand. The companion command atsutil lists fonts, checks that fontd responds and removes its databases.",
+ "features": [
+  "Font Book",
+  "Fonts in apps",
+  "Third-party font managers",
+  "Adobe Creative Cloud fonts"
+ ],
+ "busy": [
+  {
+   "trigger": "Adobe Creative Cloud apps are running. One macOS Sequoia user saw fontd climb to 100% CPU within seconds of opening one. The thread has no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045"
+  },
+  {
+   "trigger": "Creative Cloud loads its fonts while Firefox is open. Users report Firefox hangs with fontd CPU spikes at the same time. A flood of font-change notifications is suspected, not confirmed.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2000406"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the load starts with Creative Cloud, open Manage fonts in the Creative Cloud app, then Uploaded fonts, and uninstall the fonts there. One user suggests this. Nobody in the thread confirmed it.",
+   "risk": "Documents that use those fonts will miss them until you add the fonts again.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045"
+  },
+  {
+   "step": "For damaged font registration, run \"atsutil databases -removeUser\" in Terminal, then log out or restart. The databases are rebuilt from the standard font folders.",
+   "risk": "You can lose fonts activated outside the standard folders, the list of disabled font faces, and font libraries. One Monterey user saw 0 fonts in Font Book until a reboot.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/atsutil"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Text can be drawn wrongly and apps can crash. The atsutil manual page gives this warning about shutting down the font server. A new fontd starts after a shutdown.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/atsutil"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.FontRegistry.user.plist",
+   "note": "An Apple Community post says Font Book uses this file to track fonts it has deactivated. The link to fontd is not confirmed by Apple.",
+   "source_url": "https://discussions-kr-prz.apple.com/thread/256179167"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "fontd first appeared in Mac OS X 10.6, where it replaced the ATSServer daemon, according to its manual page.",
+ "cves": [
+  {
+   "id": "CVE-2016-1797",
+   "component": "ATS",
+   "impact": "An application may be able to execute arbitrary code with system privileges. Zero Day Initiative places the flaw in the sandbox policy for fontd.",
+   "fixed_in": "OS X El Capitan 10.11.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-gb/103624"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2000406",
+   "title": "Creative Cloud font loading causes very long hang",
+   "site": "Mozilla Bugzilla",
+   "date": null,
+   "adds": "Hang and CPU reports from macOS 27.2.1, with a possible cause. The bug is still open and unconfirmed.",
+   "quote": "I notice fontd spikes in CPU usage at the same time",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045",
+   "title": "fontd application taking excessive CPU usage on macOS when using any Creative Cloud app",
+   "site": "Adobe Community",
+   "date": "2025-05-04",
+   "adds": "Lists what did not help: cache removal, Font Book resets and a macOS Sequoia reinstall.",
+   "quote": "Within seconds fontd takes up to 100% of CPU capacity.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.unix.com/man-page/mojave/8/atsutil",
+   "title": "atsutil(8) mojave man page",
+   "site": "unix.com",
+   "date": null,
+   "adds": "Copy of the manual page for the command that checks fontd and removes its databases, with warnings.",
+   "quote": "Shutting down the server is NOT recommended",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-16-360",
+   "title": "(Pwn2Own) Apple OS X fontd Sandbox Escape Vulnerability",
+   "site": "Zero Day Initiative",
+   "date": "2016-05-27",
+   "adds": "Advisory that ties CVE-2016-1797 to fontd and gives the disclosure dates.",
+   "quote": "The specific flaw exists within the sandbox policy for the fontd process.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

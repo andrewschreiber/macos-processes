@@ -1,0 +1,74 @@
+{
+ "slug": "nlcd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the whole Mac has a slow or lossy network after testing, open the Network Link Conditioner pane in System Settings and turn its switch off. Risk: Ends the simulated network condition, so any test in progress is no longer valid.",
+   "url": "https://www.avanderlee.com/debugging/network-link-conditioner-utility/",
+   "verdict": "supported",
+   "why": "The page says the utility installs in System Settings, is enabled with a switch, affects the whole Mac, and must be turned off afterwards. The risk is a plain consequence of turning it off.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If the conditioner stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package. Apple fixed the macOS Sierra failure this way. Risk: Replaces the installed pane. A newer package may not fix every failure.",
+   "url": "https://developer.apple.com/forums/thread/66042",
+   "verdict": "unreachable",
+   "why": "The forum thread returned only a security verification page, then HTTP 429 on variant URLs. No post text could be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Network Link conditioner doesn't work on macOS Sierra\" (null) is about this process (score 1/2). Apple support explains why the tool can break after a major macOS upgrade. Quote: quite tightly bound to the kernel architecture and, as such, has to be updated with each major OS release",
+   "url": "https://developer.apple.com/forums/thread/66042",
+   "verdict": "unreachable",
+   "why": "The forum thread returned only a security verification page, then HTTP 429 on variant URLs. The quote could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Network Link Conditioner: Simulating Slow Networking\" (2025-01-27) is about this process (score 1/2). Shows where to get the Mac tool and compares it with a Simulator-only option. Quote: Be aware that your whole machine will be affected by this tool, so don't forget to turn it off.",
+   "url": "https://www.avanderlee.com/debugging/network-link-conditioner-utility/",
+   "verdict": "supported",
+   "why": "The page, dated Jan 27, 2025, contains the quote, shows the download through Additional Tools for Xcode, and contrasts the tool with RocketSim, which affects only the Simulator app. It does not name nlcd, and the description does not say it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Network Link Conditioner\" (2019-07-29) is about this process (score 1/2). Lists the presets and covers a pane that disappears on macOS 10.14. Quote: changes the network environment system-wide according to the selected configuration",
+   "url": "https://nshipster.com/network-link-conditioner/",
+   "verdict": "supported",
+   "why": "The page, updated 2019-07-29, contains the quote, lists the presets, and gives a workaround for the preference pane that no longer appears on macOS 10.14. It does not name nlcd, and the description does not say it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

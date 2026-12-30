@@ -1,0 +1,41 @@
+{
+ "slug": "nfcd",
+ "pairs": [
+  [
+   "Controls the NFC controller in the Mac and carries communication between macOS and the Secure Element, the chip that Apple Pay relies on.",
+   "Controls the Mac's NFC controller and links macOS to the Secure Element, the chip that Apple Pay relies on."
+  ],
+  [
+   "The man page calls it the NearField daemon and says not to invoke it directly. An Apple security document for Apple Pay on a Mac mini with macOS Sequoia 15.4 lists NFCd as the communication layer to the Secure Element. launchd runs it as the _applepay user. Its presence does not mean that the Mac can read NFC tags.",
+   "The man page says not to invoke it directly; launchd runs it as the _applepay user. An Apple security document for Apple Pay on a Mac mini with macOS Sequoia 15.4 lists NFCd, but its presence does not mean that the Mac can read NFC tags."
+  ],
+  [
+   "The man page carries a 2016 date. A 2016 iFixit teardown, reported by NFCW, found an NXP NFC controller with a Secure Element in the Touch Bar MacBook Pro.",
+   "The man page is dated 2016. A 2016 iFixit teardown, reported by NFCW, found an NXP NFC controller with a Secure Element in the Touch Bar MacBook Pro."
+  ],
+  [
+   "System Settings > Wallet & Apple Pay: click a card, then Remove. This removes the card from Apple Pay on a Mac with Touch ID. No source found says that it stops nfcd.",
+   "System Settings > Wallet & Apple Pay: click a card, then Remove, to remove it from Apple Pay on a Mac with Touch ID. No source found says that this stops nfcd."
+  ],
+  [
+   "Forum users have reported network traffic from nfcd. No source found explains what it connects to or why.",
+   "Forum users have reported nfcd traffic; no source found explains what it connects to or why."
+  ],
+  [
+   "Probably Apple Pay on the Mac, because nfcd carries the communication with the Secure Element.",
+   "Probably Apple Pay on the Mac."
+  ],
+  [
+   "Apple's own security document on how the parts of Apple Pay on a Mac fit together.",
+   "Apple's security document on how the parts of Apple Pay on a Mac fit together."
+  ],
+  [
+   "A short profile of the daemon, its binary and its launchd job.",
+   "Short profile of the daemon, its binary and its launchd job."
+  ],
+  [
+   "Teardown evidence of the NFC controller hardware in a Mac. It covers the chip, not the daemon.",
+   "Teardown evidence of the NFC controller chip in a Mac, not of the daemon."
+  ]
+ ]
+}

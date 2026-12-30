@@ -1,0 +1,100 @@
+{
+ "slug": "rcd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Play keeps opening Music, a decoy app such as Music Decoy can prevent it. It uses Music's bundle identifier, so the system thinks Music is already running. Risk: It is third-party software that must stay running. Its page names no macOS versions, so test it on yours.",
+   "url": "https://lowtechguys.com/musicdecoy",
+   "verdict": "supported",
+   "why": "The page says Music Decoy uses the com.apple.Music bundle identifier, so the system treats Music as already running. It works by existing as a process, and the page names no macOS version.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If the top-row keys do not control media, open System Settings > Keyboard > Keyboard Shortcuts > Function Keys. Check whether F1, F2, etc. are set to act as standard function keys. Risk: Turning the option off means you must hold Fn or Globe to use the keys as standard function keys.",
+   "url": "https://support.apple.com/en-us/102439",
+   "verdict": "supported",
+   "why": "Apple gives this path for macOS Ventura or later and names the option to use F1, F2, etc. as standard function keys. By default the top row controls Mac features, and Fn or Globe gives the standard function.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Media keys stop working entirely, not only the opening of Music. This is reported for unloading the com.apple.rcd agent.",
+   "url": "https://github.com/nift4/AntiMusic",
+   "verdict": "supported",
+   "why": "The README says unloading com.apple.rcd.plist with launchctl disables media keys entirely, not just launching an app from media keys.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The keyboard can no longer control media playback.",
+   "url": "https://lowtechguys.com/musicdecoy",
+   "verdict": "supported",
+   "why": "The page says disabling the daemon also disables the ability to control media playback with the keyboard.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Music Decoy\" (null) is about this process (score 1/2). Explains how rcd picks an app for Play, and compares ways to stop Music from opening. Quote: There is a daemon called rcd (short for Remote Control Daemon) that is responsible for handling media keys.",
+   "url": "https://lowtechguys.com/musicdecoy",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page explains how rcd picks an app on Play and covers unloading the agent and noTunes as other ways. rcd is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"AntiMusic\" (null) is about this process (score 1/2). Open source alternative, tested on macOS 14.1, with a note on what unloading rcd breaks. Quote: However, this disables media keys entirely (not just launching an app from media keys).",
+   "url": "https://github.com/nift4/AntiMusic",
+   "verdict": "supported",
+   "why": "The quote is in the README, which says it was only tested on macOS 14.1 Sonoma. The code is GPL-3.0. The README treats media key launching in depth and names rcd in its alternatives section.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Patch installer for OS X rcd daemon\" (null) is about this process (score 2/2). Read the comments for history. The patch modifies a system file and reportedly stopped working in High Sierra. Quote: the rcd daemon, up to Sierra (10.12), used AppleScript to launch iTunes.",
+   "url": "https://gist.github.com/mislav/4030afba9577443d4ad6",
+   "verdict": "supported",
+   "why": "The gist patches the rcd binary in /System. The quote is in a comment of December 2021, which says the rewrite in High Sierra made these solutions defunct.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

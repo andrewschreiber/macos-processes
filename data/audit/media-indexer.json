@@ -1,0 +1,48 @@
+{
+ "slug": "media-indexer",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One user on macOS Mojave reported high CPU use for minutes at a time, several times an hour. We found no confirmed cause.",
+   "url": "https://discussions.apple.com/thread/250170530",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support homepage, which does not mention media-indexer. The thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Containers/com.apple.siri.media-indexer/Data: Sandbox container that holds its index files, as reported for macOS Sierra.",
+   "url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=3",
+   "verdict": "supported",
+   "why": "The Heise page says the index files are in ~/Library/Containers/com.apple.siri.media-indexer/Data, and the list covers macOS Sierra.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Die Systemprozesse von macOS Sierra\" (null) is about this process (score 1/2). German reference list of macOS Sierra processes. It gives this process's job, index folder and path. Quote: Indexiert für Siri Medieninhalt aus iTunes und ermöglicht Siri damit den schnellen Zugriff auf Interpreten, Genres, Komponisten, Wiedergabelisten und Podcasts.",
+   "url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=3",
+   "verdict": "supported",
+   "why": "Page 3 of the Heise list has an entry for media-indexer with the quoted sentence, the index folder and the path. The process is one of many on the page.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

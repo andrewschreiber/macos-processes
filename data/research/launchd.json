@@ -1,0 +1,198 @@
+{
+ "slug": "launchd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The first process macOS starts. It boots the rest of the system, then starts, stops and supervises daemons, agents and XPC services.",
+ "summary_basis": "documented",
+ "role": "The kernel starts launchd at boot, and it runs as process ID 1 until shutdown. It reads property list files that describe each job, and where possible it starts a job only on demand. Daemons run once for the whole system, and agents run for each user. Users and admins control it through the launchctl tool, not directly.",
+ "features": [
+  "Startup and login",
+  "Login Items & Extensions in System Settings",
+  "launchctl in Terminal",
+  "LaunchAgents and LaunchDaemons",
+  "XPC services inside apps"
+ ],
+ "busy": [
+  {
+   "trigger": "A background job keeps crashing or quitting, and launchd restarts it about every 10 seconds. The log repeats \"Service only ran for 0 seconds. Pushing respawn out by 10 seconds.\"",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2015/04/02/qa-why-are-my-logs-filling-with-these-messages/"
+  },
+  {
+   "trigger": "A crashed Bluetooth daemon (blued) was followed by high CPU use in launchd and coreaudiod on a hosted Mac. The macOS version is not stated.",
+   "basis": "reported",
+   "source_url": "https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md"
+  }
+ ],
+ "normal": "launchd is always present as process ID 1, from boot to shutdown. Log messages that repeat about delaying the respawn of the same service point to a problem with that service.",
+ "fixes": [
+  {
+   "step": "Find the service named in the repeated respawn messages in Console. Install the vendor's latest version of that software, or remove it with the vendor's uninstaller.",
+   "risk": "Removing the software ends its features. Deleting only its property list can leave other parts behind, which may cause problems.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2015/04/02/qa-why-are-my-logs-filling-with-these-messages/"
+  },
+  {
+   "step": "If an agent does not start after a reboot and the log says \"BTM policy\", inspect the background item records with: sfltool dumpbtm",
+   "risk": "The dump only prints status. The related command sfltool resetbtm clears login and background item data, so do not swap one for the other.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/depdca572563/web"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "macOS cannot boot or keep running, because launchd is the first process and brings up the rest of the system.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Daemons, agents and XPC services would not be started or managed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/LaunchDaemons",
+   "note": "Job files for system-wide daemons, provided by the administrator or third-party software.",
+   "source_url": "https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac"
+  },
+  {
+   "path": "/Library/LaunchAgents",
+   "note": "Job files for third-party agents that apply to all users.",
+   "source_url": "https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac"
+  },
+  {
+   "path": "~/Library/LaunchAgents",
+   "note": "Job files for agents that apply only to the logged-in user.",
+   "source_url": "https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons and /System/Library/LaunchAgents",
+   "note": "Job files for the daemons and agents that Apple supplies.",
+   "source_url": "https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.servicemanagement: Rules (RuleType Label or LabelPrefix)",
+   "effect": "Automatically enables and allows the launchd jobs whose Label matches the rule. It does not control launchd itself.",
+   "source_url": "https://support.apple.com/guide/deployment/depdca572563/web"
+  }
+ ],
+ "history": "launchd first shipped in Mac OS X 10.4 Tiger in 2005, replacing the BSD-style init and SystemStarter. The last open source release came with OS X 10.9.5. In OS X 10.10 its code moved into the closed-source libxpc. macOS 26 added a third job folder, /System/Library/LaunchAngels.",
+ "cves": [
+  {
+   "id": "CVE-2026-112445",
+   "component": "libxpc",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 27.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  },
+  {
+   "id": "CVE-2006-1471",
+   "component": "launchd",
+   "impact": "Local users may gain elevated privileges",
+   "fixed_in": "Mac OS X 10.4.7",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-au/104054"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1543.004",
+   "relation": "abused",
+   "sentence": "Launch Daemons are plist files used to interact with Launchd, the service management framework used by macOS.",
+   "url": "https://attack.mitre.org/techniques/T1543/004/"
+  },
+  {
+   "id": "T1569.001",
+   "relation": "abused",
+   "sentence": "Launchctl interfaces with launchd, the service management framework for macOS.",
+   "url": "https://attack.mitre.org/techniques/T1569/001/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/743998",
+   "title": "MacOS services failed to start after reboot",
+   "site": "Apple Developer Forums",
+   "date": "2024-01",
+   "adds": "An Apple engineer explains why background task management can block an agent, and how to test it.",
+   "quote": "Service cannot be launched because of BTM policy",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/10/03/welcome-to-tahoes-launch-angels/",
+   "title": "Welcome to Tahoe's Launch Angels",
+   "site": "The Eclectic Light Company",
+   "date": "2025-10-03",
+   "adds": "Compares daemons, agents and the new LaunchAngels in macOS 26, with their property lists.",
+   "quote": "introduction of launchd in Mac OS X 10.4 Tiger in 2005",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/09/13/running-software-automatically-using-launchd/",
+   "title": "Running software automatically using launchd",
+   "site": "The Eclectic Light Company",
+   "date": "2021-09-13",
+   "adds": "Explains the main job file keys and when to use an agent or a daemon.",
+   "quote": "LaunchDaemons are not allowed to connect to the macOS window server.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2015/04/02/qa-why-are-my-logs-filling-with-these-messages/",
+   "title": "Q&A: Why are my logs filling with these messages?",
+   "site": "The Eclectic Light Company",
+   "date": "2015-04-02",
+   "adds": "Shows how to trace repeated respawn messages to the software that causes them.",
+   "quote": "Service only ran for 0 seconds. Pushing respawn out by 10 seconds.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/",
+   "title": "How DAS starts up and loads 700 background activities",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-20",
+   "adds": "Startup log timing on macOS 26.5.2, and why job schedules can differ from the property list.",
+   "quote": "a replacement for cron and a whole lot else",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md",
+   "title": "Why are coreaudiod and launchd using a high amount of resources?",
+   "site": "MacStadium Docs",
+   "date": null,
+   "adds": "One customer's fix for high CPU on a hosted Mac, by reloading the Bluetooth daemon.",
+   "quote": "I'm not sure why that made coreaudiod and launchd go crazy.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "webinspectord",
+ "pairs": [
+  [
+   "Relays commands between Web Inspector and the web views and JavaScript contexts that it can inspect remotely, such as those inside apps.",
+   "Relays commands between Web Inspector and remotely inspectable web views and JavaScript contexts, such as those inside apps."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach services com.apple.webinspector and com.apple.webinspector.debugger. A 2014 WebKit bug says an app that hosts a JSContext or WebView needs access to com.apple.webinspector to reach this daemon. Developers choose which content in their apps can be inspected with the isInspectable property, which is off by default. Apple's man page says not to invoke the daemon directly.",
+   "This launchd agent runs as the logged-in user and offers the Mach services com.apple.webinspector and com.apple.webinspector.debugger, the first of which apps hosting a JSContext or WebView need to access, according to a 2014 WebKit bug. Apple's man page says not to invoke it directly."
+  ],
+  [
+   "A WebKit bug from March 2014 already names webinspectord. For apps linked against the macOS 13.3 SDK or later, web views and JavaScript contexts are inspectable only if the app opts in.",
+   "A March 2014 WebKit bug already names it. Apps linked against the macOS 13.3 SDK or later must opt in to make web views and JavaScript contexts inspectable."
+  ],
+  [
+   "Safari > Settings > Advanced > Show features for web developers. This shows or hides the Develop menu. No source found says that turning it off stops webinspectord.",
+   "Safari > Settings > Advanced > Show features for web developers shows or hides the Develop menu. No source found says that turning it off stops webinspectord."
+  ],
+  [
+   "Probably an active Web Inspector session on a remote target, because the daemon relays the commands between the two sides.",
+   "Probably an active Web Inspector session on a remote target."
+  ],
+  [
+   "If your own app's web view or JSContext is missing from Safari's Develop menu, set isInspectable to true on that view or context. The default is false.",
+   "If your own app's web view or JSContext is missing from Safari's Develop menu, set its isInspectable property to true (default: false)."
+  ],
+  [
+   "If you ship a release build with it on, other people can inspect that content too.",
+   "In a release build, other people can inspect that content too."
+  ],
+  [
+   "If an iPhone or iPad is missing from the Develop menu, turn on Settings > Apps > Safari > Advanced > Web Inspector on it. Then connect it by cable and trust the Mac if asked.",
+   "If an iPhone or iPad is missing from the Develop menu, turn on Settings > Apps > Safari > Advanced > Web Inspector on it, connect it by cable, and trust the Mac if asked."
+  ],
+  [
+   "Web content on the device becomes inspectable from the connected Mac.",
+   "The connected Mac can inspect the device's web content."
+  ],
+  [
+   "Probably remote inspection of web views and JavaScript contexts in apps from Safari's Develop menu, because this daemon is the relay.",
+   "Probably remote inspection of apps' web views and JavaScript contexts from Safari's Develop menu."
+  ],
+  [
+   "Explains why sandboxed apps that use JavaScriptCore need access to the daemon's Mach service.",
+   "Why sandboxed apps that use JavaScriptCore need access to the daemon's Mach service."
+  ],
+  [
+   "Shows that WebKit removed WebContent's direct access to the daemon's Mach service on macOS.",
+   "WebKit removed WebContent's direct access to the daemon's Mach service on macOS."
+  ],
+  [
+   "A WebKit developer suggests an entitlement check in the daemon as the reason that attaching fails.",
+   "A WebKit developer suggests that an entitlement check in the daemon makes attaching fail."
+  ]
+ ]
+}

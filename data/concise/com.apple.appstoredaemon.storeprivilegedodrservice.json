@@ -1,0 +1,9 @@
+{
+ "slug": "com.apple.appstoredaemon.storeprivilegedodrservice",
+ "pairs": [
+  [
+   "Probably a helper for the App Store background service that handles On-Demand Resources, the extra app content that Apple hosts separately from the app. Apple does not document this process.",
+   "Undocumented by Apple; probably an App Store helper for On-Demand Resources, extra app content that Apple hosts separately from the app."
+  ]
+ ]
+}

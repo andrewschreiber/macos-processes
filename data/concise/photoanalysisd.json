@@ -1,0 +1,65 @@
+{
+ "slug": "photoanalysisd",
+ "pairs": [
+  [
+   "Analyzes the pictures in your Photos library in the background, so that Photos can build Memories, group People, and find scenes or objects in search.",
+   "Analyzes your Photos library in the background so Photos can build Memories, group People, and search by scene or object."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, separately from the Photos app. The Eclectic Light Company observed in 2022 that it is only active on images in Photos libraries, not on loose image files. Its entitlements include access to mediaanalysisd, the Neural Engine service, and write access to photolibraryd. Its man page lists photolibraryd and cloudphotod as related processes.",
+   "It is a launchd agent that runs as the logged-in user, and The Eclectic Light Company observed in 2022 that it is only active on images in Photos libraries, not loose image files. Its entitlements include access to mediaanalysisd, the Neural Engine service, and write access to photolibraryd; its man page lists photolibraryd and cloudphotod as related."
+  ],
+  [
+   "Its man page is dated November 2, 2016. Pet detection in Photos, a related feature, started on the Mac with macOS Sonoma.",
+   "Its man page is dated November 2, 2016. Pet detection, a related Photos feature, came to the Mac with macOS Sonoma."
+  ],
+  [
+   "On an Apple silicon laptop, a burst of work that fills the E cores while the Mac is on mains power is reported as expected, mainly after many images were added or changed. Spotlight indexing activity can follow it.",
+   "On an Apple silicon laptop, a burst that fills the E cores on mains power is reported as expected, mainly after many images were added or changed. Spotlight indexing can follow."
+  ],
+  [
+   "Many images were added or changed since the Mac last had a session on mains power.",
+   "Many images were added or changed since the last session on mains power."
+  ],
+  [
+   "A laptop is left awake and connected to mains power. Some of its background services do not run on battery, so the work collects until then.",
+   "A laptop is awake on mains power, and work has collected because some of its background services do not run on battery."
+  ],
+  [
+   "The Photos app is closed. Apple says Photos on the Mac can detect pet photos as long as you are not using the app.",
+   "Photos is closed. Apple says Photos on the Mac can detect pet photos as long as you are not using the app."
+  ],
+  [
+   "Leave the laptop awake, on mains power, and with Photos closed. This will probably let the waiting analysis catch up.",
+   "Leave the laptop awake, on mains power, with Photos closed, which will probably let the analysis catch up."
+  ],
+  [
+   "The Mac can be busy during this time, and Spotlight indexing may follow. No source gives a reliable finish time.",
+   "The Mac can be busy, and Spotlight indexing may follow. No source gives a reliable finish time."
+  ],
+  [
+   "If you need the CPU now, open Photos and keep it open. A 2022 article reports that photoanalysisd is held back while Photos is running.",
+   "If you need the CPU now, keep Photos open. A 2022 article reports that photoanalysisd is held back while Photos is running."
+  ],
+  [
+   "This only delays the work. People, Memories and search results stay incomplete until the analysis runs. The report predates current macOS versions.",
+   "Only delays the work; People, Memories and search stay incomplete until it runs. The report predates current macOS versions."
+  ],
+  [
+   "New photos would probably not be analyzed for Memories or People.",
+   "Memories and People would probably miss new photos."
+  ],
+  [
+   "Search in Photos by scene or object would probably miss new photos.",
+   "Scene and object search would probably miss new photos."
+  ],
+  [
+   "Explains which background services wait for mains power on macOS 26.5, and why photoanalysisd fills the E cores.",
+   "Explains which background services wait for mains power on macOS 26.5, and why this one fills the E cores."
+  ],
+  [
+   "Separates photoanalysisd from Visual Look Up and Spotlight image indexing, and covers the privacy question.",
+   "Separates it from Visual Look Up and Spotlight image indexing, and covers privacy."
+  ]
+ ]
+}

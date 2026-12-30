@@ -1,0 +1,37 @@
+{
+ "slug": "journalwidgetssecure",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies widgets for Apple's Journal app. It is an extension inside Journal.app that uses the WidgetKit framework.",
+ "summary_basis": "inferred",
+ "role": "This entry is based on the file's path, entitlements and linked frameworks, because no page that describes the process was found. It runs in the App Sandbox and has application group entitlements, which let apps and extensions share data. It also has a default data protection entitlement and links MobileKeyBag, so its work may depend on whether protected data is available. What separates it from any other Journal widget extension is not known.",
+ "features": [
+  "Journal app",
+  "Widgets"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you have a Journal widget on the desktop, Control-click the desktop, choose Edit Widgets, then click the Remove button on that widget. In Notification Center, Control-click the widget and choose Remove Widget.",
+   "risk": "You lose that widget until you add it again. Apple documents the removal steps, but no source confirms that they stop this process.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/108996"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Journal widgets would probably stop updating or show no content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The Journal app came to the Mac with macOS 26 Tahoe. No source found says when this extension was added.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

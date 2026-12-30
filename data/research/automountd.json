@@ -1,0 +1,164 @@
+{
+ "slug": "automountd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Mounts and unmounts network file systems on demand for autofs, the macOS automounter. It follows the automounter maps, such as those listed in /etc/auto_master.",
+ "summary_basis": "documented",
+ "role": "launchd starts this root daemon on demand. autofs asks it to mount or unmount a network file system, or to list the contents of an automounted directory. The maps can be local files or come from a directory service such as Open Directory. The related automount command sets up the trigger points and can tell automountd to flush its cached information.",
+ "features": [
+  "Network shares that mount when a folder is opened (autofs)",
+  "Network home folders under /home",
+  "Automount maps from Open Directory or another directory service",
+  "/Network/Servers"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or user opens a path that an automounter map covers, so autofs asks for a mount or a directory listing.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "An automounted file system has not been used for the timeout period, 1 hour by default, and is due to be unmounted.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/autofs.conf.5.html"
+  }
+ ],
+ "normal": "launchd starts it on demand, so it can appear when something touches an automounted path. An idle automounted share is unmounted after 1 hour by default, so a share that disappears when unused can be normal.",
+ "fixes": [
+  {
+   "step": "After you edit /etc/auto_master or another map, run: sudo automount -vc. It rereads the maps and tells automountd to flush its cached information.",
+   "risk": "It also tries to unmount top-level autofs mounts whose maps are no longer found.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/automount.8.html"
+  },
+  {
+   "step": "If automounted shares stop working after a macOS update, check whether the update replaced /etc/auto_master. Restore your entries, then run: sudo automount -vc.",
+   "risk": "A wrong entry can break other automounts. Keep a copy of the file that the update installed.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/rudelm/7bcc905ab748ab9879ea"
+  },
+  {
+   "step": "To find out why a mount fails, set AUTOMOUNTD_VERBOSE=TRUE in /etc/autofs.conf. automountd then logs more detail about its actions.",
+   "risk": "It adds log messages. Set it back when you are done.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/autofs.conf.5.html"
+  },
+  {
+   "step": "If idle shares unmount too soon, raise AUTOMOUNT_TIMEOUT in /etc/autofs.conf. The value is in seconds and the default is 3600.",
+   "risk": "Unused shares stay mounted longer.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/autofs.conf.5.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Shares defined in automounter maps would not mount when someone opens their path.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Network home folders that are mounted through autofs would not be available.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/autofs.conf",
+   "note": "Settings for automountd and automount, such as timeout, logging and default mount options.",
+   "source_url": "https://keith.github.io/xcode-man-pages/autofs.conf.5.html"
+  },
+  {
+   "path": "/etc/auto_master",
+   "note": "Master map. It lists the directories to automount and the map for each one.",
+   "source_url": "https://keith.github.io/xcode-man-pages/auto_master.5.html"
+  },
+  {
+   "path": "/etc/auto_home",
+   "note": "Map for the entries under /home.",
+   "source_url": "https://lowendmac.com/2009/introduction-to-autofs-in-mac-os-x/"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.automountd.plist",
+   "note": "launchd job that starts the daemon on demand.",
+   "source_url": null
+  }
+ ],
+ "network": "It mounts network file systems from the file servers named in the automounter maps, for example NFS or SMB servers. Maps can also come from a directory service.",
+ "mdm": [],
+ "history": "An autofs white paper dated June 2009 describes autofs as a new way to mount network shares in Mac OS X 10.5 Leopard. The automountd man page is dated April 2007.",
+ "cves": [
+  {
+   "id": "CVE-2026-84568",
+   "component": "autofs",
+   "impact": "An attacker with control of a network directory server may be able to execute arbitrary code with root privileges.",
+   "fixed_in": "macOS Tahoe 26.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149042"
+  },
+  {
+   "id": "CVE-2026-84570",
+   "component": "autofs",
+   "impact": "An app may be able to bypass Gatekeeper checks.",
+   "fixed_in": "macOS Tahoe 26.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149042"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/rudelm/7bcc905ab748ab9879ea",
+   "title": "Use autofs on Mac OS X to mount network shares automatically during access",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "Setup steps for SMB shares, with comments on mount paths, root-owned mounts and updates that replace auto_master.",
+   "quote": "if you try to directly mount into this folder, autofs will fail",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md",
+   "title": "Autofs: Automatically Mounting Network File Shares in Mac OS X",
+   "site": "github.com",
+   "date": "2009-06",
+   "adds": "Copy of a 2009 technical white paper on maps, timeouts and authentication. Old, but detailed.",
+   "quote": "Mac OS X v10.5 Leopard offers a new way of automatically mounting network file shares: autofs.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://hea-www.harvard.edu/~fine/OSX/autofs-repl-fix.html",
+   "title": "Fix for replicated server entries in Leopard autofs",
+   "site": "hea-www.harvard.edu",
+   "date": "2008-04-14",
+   "adds": "Traces a Leopard bug with replicated servers to the automountd source. The author notes it was fixed in 10.6.",
+   "quote": "you'll only need to build a new automountd (/usr/libexec/automountd).",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://lowendmac.com/2009/introduction-to-autofs-in-mac-os-x/",
+   "title": "Introduction to Autofs in Mac OS X",
+   "site": "lowendmac.com",
+   "date": "2009-07-01",
+   "adds": "Short introduction to the map files and to applying changes.",
+   "quote": "Autofs is often used in enterprise environments to set up network-based home directories.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

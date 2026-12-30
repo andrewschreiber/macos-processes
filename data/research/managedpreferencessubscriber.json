@@ -1,0 +1,80 @@
+{
+ "slug": "managedpreferencessubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Applies app allow and deny rules that an organization's device management service sends to a Mac. It is a plug-in of Apple's declarative device management system.",
+ "summary_basis": "reported",
+ "role": "Logs published from a Mac on macOS 27 show remotemanagementd fetching a declaration and then triggering this plug-in. The plug-in processes the configuration and logs an installed profile. In that account, a different process, managedeventsd, enforces the rules when an app launches. The logs cover only the app settings declaration, so other declaration types it may handle are not known.",
+ "features": [
+  "Device management (MDM)",
+  "Declarative device management",
+  "Allowed and denied apps and binaries on managed Macs"
+ ],
+ "busy": [
+  {
+   "trigger": "The device management service sends a new or changed app settings declaration. In one published log, the plug-in took about 6 seconds to process it.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "normal": "In one macOS 27 log, a good run shows \\\"starting processing configurations\\\", then \\\"finished processing configurations\\\". A rejected rule instead logs \\\"Failed to apply new configuration\\\" with the reason.",
+ "fixes": [
+  {
+   "step": "If the log says \"Binary identifier has no usable fields\", find the binary rule that has only a Signing State. Add a CD Hash, Team ID or Signing ID, or remove that rule, in the device management service.",
+   "risk": "Once the profile is accepted, all its rules take effect. A rule that is too broad can block apps people need.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "step": "If an app settings rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac.",
+   "risk": "The Mac loses the app restrictions from that assignment.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New or changed app allow and deny rules from the device management service would probably not be applied.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.AllowedBinaries",
+   "effect": "Only binaries that match the listed identifiers can run. System-critical processes always run. Each rule needs a CDHash or TeamID. Requires macOS 27 and supervision.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/appsettings.md"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.DeniedBinaries",
+   "effect": "Blocks binaries that match the listed identifiers. Each rule needs a CDHash, TeamID or SigningID. Requires macOS 27 and supervision.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/appsettings.md"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.AlwaysAllowManagedApps",
+   "effect": "When AllowedBinaries is present, adds managed apps to the effective allow list.",
+   "source_url": "https://support.apple.com/guide/deployment/depd65c456fa/web"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "title": "WDAC for macOS? App Control on macOS 27 with Intune",
+   "site": "intuneirl.com",
+   "date": "2026-10-01",
+   "adds": "Timed logs of this plug-in applying, replacing and rejecting app rules, with the full Intune setup.",
+   "quote": "Triggering configuration subscriber plugin: com.apple.remotemanagement.ManagedPreferencesSubscriber",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

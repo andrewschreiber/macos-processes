@@ -1,0 +1,33 @@
+{
+ "slug": "anestoragemaintainer",
+ "pairs": [
+  [
+   "Probably looks after the stored files of the Apple Neural Engine, such as the cache of compiled machine learning models.",
+   "Probably maintains the Apple Neural Engine's stored files, such as the cache of compiled machine learning models."
+  ],
+  [
+   "It is an XPC service inside Apple's private AppleNeuralEngine framework. Its entitlements cover two protected storage areas: the Neural Engine model cache and the storage of triald. No Apple page that describes it was found. One reverse engineering project labels the entitlement com.apple.private.ANEStorageMaintainer.allow as storage maintenance and cache cleanup, but does not show how the cleanup works.",
+   "This XPC service in Apple's private AppleNeuralEngine framework has entitlements for two protected storage areas: the Neural Engine model cache and the storage of triald. No Apple page describing it was found; one reverse engineering project labels the entitlement com.apple.private.ANEStorageMaintainer.allow as storage maintenance and cache cleanup, but does not show how the cleanup works."
+  ],
+  [
+   "An entitlement database lists an executable with this name and the same three entitlements in iOS 18. When it first appeared in macOS is not known.",
+   "An entitlement database lists an executable with this name and the same three entitlements in iOS 18. Its first macOS version is not known."
+  ],
+  [
+   "Compiled model cache of the Neural Engine, seen on macOS 26.6.2. This process probably works on it, based on its model cache entitlement. No source confirms the link.",
+   "Compiled model cache, seen on macOS 26.6.2. This process probably works on it, judging by its entitlement, but no source confirms the link."
+  ],
+  [
+   "Lists the entitlements of the iOS 18 executable, useful for comparison with the macOS one.",
+   "Lists the iOS 18 executable's entitlements for comparison with macOS."
+  ],
+  [
+   "Long unofficial reference on the Neural Engine in macOS 26.6.2, with its entitlements and cache paths.",
+   "Long unofficial Neural Engine reference for macOS 26.6.2, with entitlements and cache paths."
+  ],
+  [
+   "Unofficial notes on the Neural Engine runtime that connect the related entitlement with cache cleanup.",
+   "Unofficial Neural Engine runtime notes that connect the related entitlement with cache cleanup."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "relatived",
+ "pairs": [
+  [
+   "Relative Motion daemon. It supplies high-frequency data to Apple's RelativeMotion framework, and launchd starts it on demand.",
+   "Relative Motion daemon that supplies high-frequency data to Apple's RelativeMotion framework, started on demand by launchd."
+  ],
+  [
+   "It runs as root from the launchd job com.apple.relatived and offers four Mach services to other processes. Its entitlements cover motion events from input devices, Bluetooth, audio accessories, location activity and camera capture. It also links CoreMotion, AVFoundation and Vision. Apple's man page does not say which apps or features use its data.",
+   "It runs as root from the launchd job com.apple.relatived, offers four Mach services and links CoreMotion, AVFoundation and Vision. Its entitlements cover motion events from input devices, Bluetooth, audio accessories, location activity and camera capture."
+  ],
+  [
+   "The man page is dated July 24, 2019. No source found says which macOS version first included the process.",
+   "The man page is dated July 24, 2019; no source found gives the first macOS version."
+  ]
+ ]
+}

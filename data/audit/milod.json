@@ -1,0 +1,113 @@
+{
+ "slug": "milod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a third-party backup tool fails on milo.db files, try giving that tool Full Disk Access in System Settings > Privacy & Security. A restic maintainer says this might help. No user in that issue confirmed it. Risk: The backup tool can then read almost all of your data, including Mail and Messages. Grant it only to a tool you trust.",
+   "url": "https://github.com/restic/restic/issues/5178",
+   "verdict": "supported",
+   "why": "MichaelEischer (restic member) wrote that, depending on how restic is run, granting full disk access might help. Nobody in the thread reported that it did.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log. Exclude that folder with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts. Risk: Time Machine no longer backs up milod's data. The exclusion is tied to that exact path, so it stops matching if the container folder changes.",
+   "url": "https://forums.macrumors.com/threads/time-machine-error.2437741/page-8",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403 on two attempts, so none of the claim could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "If Time Machine warns that some files were unavailable, let the next backup run while the Mac is unlocked. One macOS 15.2 user said that backup then completed. Risk: No known risk to data. It is one user's observation, and the warning may return.",
+   "url": "https://github.com/restic/restic/issues/5178",
+   "verdict": "supported",
+   "why": "DanShockley, on macOS 15.2, quotes the warning that some files were unavailable and says the next Time Machine backup completed while the screen was unlocked. He lists the milo.db files as the cause.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Daemon Containers/<UUID>/Data/com.apple.milod/milo.db: milod's database. The UUID differs between Macs. macOS can refuse other programs access to it.",
+   "url": "https://github.com/restic/restic/issues/5178",
+   "verdict": "overstated",
+   "why": "The page shows the path, one UUID and the operation not permitted error, which a maintainer says macOS returns. It does not say that the UUID differs between Macs.",
+   "fix": "~/Library/Daemon Containers/<UUID>/Data/com.apple.milod/milo.db: A database file in milod's data folder. macOS can refuse other programs access to it.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Daemon Containers/<UUID>/Data/com.apple.milod/milo.db-wal and milo.db-shm: Companion files next to the database. Backup tools report the same \"operation not permitted\" error on them.",
+   "url": "https://github.com/kopia/kopia/issues/4746",
+   "verdict": "supported",
+   "why": "The Kopia issue lists milo.db-shm and milo.db-wal in this folder, both with operation not permitted. The restic issue shows the same errors.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Backing up home folder on macOS Sequoia throws \"operation not permitted\" and \"stale NFS file handle\" errors\" (2024-12-14) is about this process (score 1/2). Shows the exact errors on milod's files, a maintainer's explanation, and a similar report with Time Machine. Quote: Data/com.apple.milod/milo.db: operation not permitted",
+   "url": "https://github.com/restic/restic/issues/5178",
+   "verdict": "supported",
+   "why": "The title, date and quoted error match. The thread has a maintainer's explanation and a Time Machine report about the milo.db files. milod is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Does this file exist for you? (\"milod\" service)\" (null) is about this process (score 2/2). Users discuss an Arq backup failure on milod's file and what they saw from milod in Console. Quote: Arq backup is failing for me when trying to access",
+   "url": "https://forums.macrumors.com/threads/does-this-file-exist-for-you-milod-service.2430197/",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Task succeeded but notification shows fatal error\" (2025-07-30) is about this process (score 0/2). Shows the same access errors in another backup tool on macOS 15.5, where the backup task still succeeded. Quote: Data/com.apple.milod/milo.db-wal: operation not permitted",
+   "url": "https://github.com/kopia/kopia/issues/4746",
+   "verdict": "supported",
+   "why": "The title, date, macOS 15.5, the milo.db-wal error and the task success all match. The page only mentions milod in file paths.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

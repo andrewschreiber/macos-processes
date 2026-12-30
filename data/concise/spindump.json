@@ -1,0 +1,69 @@
+{
+ "slug": "spindump",
+ "pairs": [
+  [
+   "Records what processes are doing over a short time and writes a report. macOS uses it when an unresponsive app is force quit. Admins can also run it by hand.",
+   "Records process activity over a short time and writes a report, when an unresponsive app is force quit or by hand."
+  ],
+  [
+   "System components call spindump to create a report when an unresponsive app is force quit. For normal app force quits, it can show a dialog that offers more details or sends a report to Apple. Run by hand, it samples user and kernel call stacks for every process, by default for 10 seconds at 10 millisecond intervals. It can also read saved spindump, tailspin and stackshot files and format them again.",
+   "For normal app force quits, it can show a dialog that offers more details or sends a report to Apple. Run by hand, it samples user and kernel call stacks for every process, by default for 10 seconds at 10 millisecond intervals, and can reformat saved spindump, tailspin and stackshot files."
+  ],
+  [
+   "An unresponsive app was force quit, and spindump is creating the report.",
+   "It is creating a report after an unresponsive app was force quit."
+  ],
+  [
+   "Someone chose Spindump in Activity Monitor or ran the command. MathWorks warns that this can take several minutes to finish.",
+   "Someone chose Spindump in Activity Monitor or ran the command, which MathWorks warns can take several minutes."
+  ],
+  [
+   "A 2018 bug report says spindump and tailspind ran constantly on a macOS 10.14 beta and used at least one core each.",
+   "A 2018 bug report says spindump and tailspind ran constantly on a macOS 10.14 beta, using at least one core each."
+  ],
+  [
+   "Look at the newest reports in /Library/Logs/DiagnosticReports/ and see which app they name. If the same app keeps appearing, update that app or report the hang to its developer.",
+   "See which app the newest reports in /Library/Logs/DiagnosticReports/ name. If one keeps appearing, update it or report the hang to its developer."
+  ],
+  [
+   "Reading reports changes nothing. A report lists processes on the Mac, so review it before you share it.",
+   "Reading changes nothing. Reports list processes on the Mac, so review them before sharing."
+  ],
+  [
+   "Reports for unresponsive apps that were force quit would probably not be created.",
+   "Reports for force-quit unresponsive apps would probably not be created."
+  ],
+  [
+   "The Spindump option in Activity Monitor would probably fail.",
+   "Activity Monitor's Spindump option would probably fail."
+  ],
+  [
+   "Reports made when an unresponsive app is force quit.",
+   "Reports from force quits of unresponsive apps."
+  ],
+  [
+   "Default file name when a manual run is told to write into a directory with -o.",
+   "Default file name when -o gives a directory in a manual run."
+  ],
+  [
+   "An Apple engineer reads a real spindump and shows how to follow the sample counts.",
+   "An Apple engineer reads a real spindump and explains the sample counts."
+  ],
+  [
+   "Web copy of Apple's man page with the command options.",
+   "Web copy of Apple's man page with command options."
+  ],
+  [
+   "Short steps to capture a spindump from Activity Monitor or Terminal while an app is frozen.",
+   "Steps to capture a spindump from Activity Monitor or Terminal during a freeze."
+  ],
+  [
+   "Apple's list of Activity Monitor diagnostics, with Spindump beside Sample Process and System Diagnostics.",
+   "Apple's list of Activity Monitor diagnostics, including Spindump, Sample Process and System Diagnostics."
+  ],
+  [
+   "Explains how a hang differs from a crash, freeze or panic.",
+   "How a hang differs from a crash, freeze or panic."
+  ]
+ ]
+}

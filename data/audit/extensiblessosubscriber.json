@@ -1,0 +1,35 @@
+{
+ "slug": "extensiblessosubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.extensible-sso: Declaration that configures an Extensible SSO app extension. Its link to this process is inferred from the process name and entitlements.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/extensiblesso.md",
+   "verdict": "supported",
+   "why": "The page says it is the declaration to configure Extensible Single Sign-On, gives com.apple.configuration.extensible-sso as the type, and shows examples that configure an SSO extension. The page does not name the process, and the claim says that the link is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "PlatformSSO (in com.apple.configuration.extensible-sso): Configures Platform SSO. The device installs only one configuration with this key and rejects any others.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/extensiblesso.md",
+   "verdict": "supported",
+   "why": "The page describes the PlatformSSO object as the dictionary to configure Platform SSO. It also says the device installs only one configuration with a PlatformSSO key and rejects any additional ones.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

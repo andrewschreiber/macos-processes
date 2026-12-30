@@ -1,0 +1,21 @@
+{
+ "slug": "idsremoteurlconnectionagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably makes web requests on behalf of Apple's Identity Services (IDS), the system behind iMessage and FaceTime identity. No source found describes this process.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private IDSFoundation framework and runs as the logged-in user. It offers one Mach service, com.apple.idsremoteurlconnectionagent.desktop.auth, so other processes can contact it. Its entitlements cover IDS messaging, remote URL connections and checking network reachability during dark wake. Which programs call it, and for which requests, is not known.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

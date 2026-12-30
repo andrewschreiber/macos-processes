@@ -1,0 +1,92 @@
+{
+ "slug": "com.apple.streamingunzipservice.privileged",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Unpacks macOS update downloads as they arrive, writing them straight into a protected folder that ordinary apps cannot change.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private StreamingZip framework. Security researcher Mickey Jin reports that nsurlsessiond downloads the update components into a restricted folder while this service decompresses them there at the same time. Its com.apple.rootless.storage.MobileAssetDownload entitlement lets it write to that protected location. Jin describes it as part of Apple's fix for an update downgrade attack.",
+ "features": [
+  "Software Update"
+ ],
+ "busy": [
+  {
+   "trigger": "A macOS update is downloading. Eclectic Light saw significant CPU use by the related com.apple.StreamingUnzipService during a Ventura update download. The privileged variant probably behaves the same way.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "macOS update downloads probably could not be unpacked, so updates would fail to prepare.",
+   "basis": "inferred",
+   "source_url": "https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "An October 2023 article by Mickey Jin calls it a newly introduced service, added when Apple reworked update downloads to fix CVE-2023-35983. Apple lists that CVE as fixed in macOS Ventura 13.5.",
+ "cves": [
+  {
+   "id": "CVE-2023-35983",
+   "component": "Assets",
+   "impact": "An app may be able to modify protected parts of the file system. A researcher reports that this service was introduced as part of the fix.",
+   "fixed_in": "macOS Ventura 13.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213843"
+  },
+  {
+   "id": "CVE-2019-8568",
+   "component": "StreamingZip",
+   "impact": "A local user may be able to modify protected parts of the file system. The entry names the framework, not this service.",
+   "fixed_in": "macOS Mojave 10.14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT210119"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/",
+   "title": "The Nightmare of Apple's OTA Update: Bypassing the Signature Verification and Pwning the Kernel",
+   "site": "jhftss.github.io",
+   "date": "2023-10-15",
+   "adds": "Explains why Apple added the privileged service and how it fits into the update process.",
+   "quote": "the newly introduced service com.apple.StreamingUnzipService.privileged.xpc performs the decompression",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/",
+   "title": "How does Ventura update faster? Inside the macOS update process",
+   "site": "eclecticlight.co",
+   "date": "2022-11-14",
+   "adds": "Follows a Ventura update through the log and shows when the related, non-privileged unzip service is busy.",
+   "quote": "streaming decompression is performed by com.apple.StreamingUnzipService, which fills the log",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/",
+   "title": "How macOS 26 Tahoe updates: 4 Download, preparation and installation",
+   "site": "eclecticlight.co",
+   "date": "2026-03-18",
+   "adds": "Describes streamed decompression in macOS 26 updates, though it does not name this service.",
+   "quote": "The main update download is decompressed while streaming, to save preparation time later.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

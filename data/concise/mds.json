@@ -1,0 +1,109 @@
+{
+ "slug": "mds",
+ "pairs": [
+  [
+   "The Spotlight metadata server. It runs as root in the background and answers searches from Spotlight and from every other client of the macOS metadata APIs.",
+   "The Spotlight metadata server, a root background process that answers searches from Spotlight and all other macOS metadata API clients."
+  ],
+  [
+   "launchd starts mds at load and keeps it alive. Microsoft describes it as the indexing service: when files change, mds is triggered and creates sandboxed mdworker tasks that read them. A related process, mds_stores, compresses the extracted text before it goes into the index of that volume. The man page says that mds has no configuration and that users should not run it by hand.",
+   "launchd starts mds at load and keeps it alive; Microsoft says file changes trigger it to create sandboxed mdworker tasks that read them, and mds_stores compresses the extracted text before it enters that volume's index. The man page says that mds has no configuration and that users should not run it by hand."
+  ],
+  [
+   "Spotlight was introduced in Mac OS X 10.4 Tiger in 2005. The mds man page is dated January 19, 2006.",
+   "Spotlight arrived in Mac OS X 10.4 Tiger in 2005; the mds man page is dated January 19, 2006."
+  ],
+  [
+   "During a rebuild, mds, mds_stores and often several mdworker processes are active together in Activity Monitor. Long indexing or maintenance is not in itself a bad sign. Repeated mdworker crashes in the log point to a problem file or importer.",
+   "During a rebuild, mds, mds_stores and often several mdworker processes are active together. Long indexing or maintenance is not in itself a bad sign, but repeated mdworker crashes in the log point to a problem file or importer."
+  ],
+  [
+   "System Settings, Spotlight, Search Privacy excludes a disk or folder. For a whole volume: sudo mdutil -i off /Volumes/NAME, and -i on to undo it. Apple says that indexing of Time Machine backup disks cannot be turned off.",
+   "System Settings, Spotlight, Search Privacy excludes a disk or folder. For a whole volume, use sudo mdutil -i off /Volumes/NAME, and -i on to undo it. Apple says indexing of Time Machine backup disks cannot be turned off."
+  ],
+  [
+   "Building or rebuilding an index. Apple says that Spotlight indexing can take hours or even days, depending on the amount of data.",
+   "Building or rebuilding an index, which Apple says can take hours or even days, depending on the amount of data."
+  ],
+  [
+   "New or changed files. Spotlight indexes them soon after they are written.",
+   "New or changed files, which are indexed soon after they are written."
+  ],
+  [
+   "Index maintenance shortly after login, mostly on Macs that are shut down every day.",
+   "Index maintenance shortly after login, mostly on Macs shut down daily."
+  ],
+  [
+   "Time Machine backups on APFS disks. These were linked to heavy mds_stores load, and the problem was reported as largely resolved in macOS Ventura.",
+   "Time Machine backups on APFS disks, which were linked to heavy mds_stores load, reported as largely resolved in macOS Ventura."
+  ],
+  [
+   "A malformed file or a faulty importer that makes mdworker crash and restart again and again.",
+   "A malformed file or faulty importer that makes mdworker crash and restart repeatedly."
+  ],
+  [
+   "Rebuild the index of one disk or folder. In System Settings, Spotlight, Search Privacy, add the item, wait a few seconds, remove it, then click Done and quit System Settings.",
+   "Rebuild the index of one disk or folder: add it in System Settings, Spotlight, Search Privacy, wait a few seconds, remove it, then click Done and quit System Settings."
+  ],
+  [
+   "Search results for that item are incomplete until indexing ends, which can take hours or days.",
+   "Incomplete search results for that item until indexing ends, which can take hours or days."
+  ],
+  [
+   "Run sudo mdutil -E / in Terminal to erase the index and have it rebuilt.",
+   "Run sudo mdutil -E / in Terminal to erase and rebuild the index."
+  ],
+  [
+   "It starts a full reindex with more load. A bad file or importer will probably cause the same trouble again. Use it only for a damaged index.",
+   "Full reindex with more load; a bad file or importer will probably cause the same trouble again. Only for a damaged index."
+  ],
+  [
+   "No Time Machine backups to those disks while they are disconnected. A rebuild may take a few hours.",
+   "No Time Machine backups to disconnected disks; a rebuild may take a few hours."
+  ],
+  [
+   "If mdworker keeps crashing, which the log normally records, try to identify and remove the file that causes it.",
+   "If mdworker keeps crashing, which the log normally records, try to identify and remove the file responsible."
+  ],
+  [
+   "You can remove the wrong file or break an app that needs it. Keep a copy.",
+   "Removing the wrong file or breaking an app that needs it. Keep a copy."
+  ],
+  [
+   "Spotlight searches and other clients of the metadata APIs, because mds serves all of them.",
+   "Spotlight searches and all other clients of the metadata APIs."
+  ],
+  [
+   "Update notices for some apps may not appear when their files are excluded from Spotlight. With the whole internal disk excluded, no app update notices appear.",
+   "Update notices may not appear for some apps whose files are excluded from Spotlight, and none appear if the whole internal disk is excluded."
+  ],
+  [
+   "Time Machine may be affected, because Apple says that it requires indexing of the backup disk.",
+   "Time Machine may be affected, because Apple says it requires indexing of the backup disk."
+  ],
+  [
+   "Hidden index folder at the root of each indexed volume. The store is in the Store-V2 folder inside it.",
+   "Hidden index folder at the root of each indexed volume, with the store in its Store-V2 folder."
+  ],
+  [
+   "Explains mdworker crash loops and mds_stores load from Time Machine backups, with ordered steps to find the cause.",
+   "Explains mdworker crash loops and mds_stores load from Time Machine backups, with ordered diagnostic steps."
+  ],
+  [
+   "Times the indexing steps on macOS 26.2 and explains why long maintenance can be normal.",
+   "Times indexing steps on macOS 26.2 and explains why long maintenance can be normal."
+  ],
+  [
+   "Says when a rebuild helps, when it does not, and which mdutil options to avoid.",
+   "Says when a rebuild helps or does not, and which mdutil options to avoid."
+  ],
+  [
+   "Follows the indexing of test files on macOS 27.0.1 in the log, second by second.",
+   "Follows the indexing of test files in the macOS 27.0.1 log, second by second."
+  ],
+  [
+   "Looks inside the hidden index folder and describes the files of the store.",
+   "Describes the store files inside the hidden index folder."
+  ]
+ ]
+}

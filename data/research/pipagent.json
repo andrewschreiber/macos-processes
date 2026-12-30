@@ -1,0 +1,108 @@
+{
+ "slug": "pipagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides picture in picture for macOS: the small floating video window that stays on top of other windows while you use other apps.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as an agent for the logged-in user. Apps reach it through the Mach service com.apple.PIPAgent. One developer who examined it reports that the floating window belongs to PIPAgent, not to the app that plays the video. Apple's man page says it has no options and that users should not run it manually.",
+ "features": [
+  "Picture in Picture in Safari",
+  "Picture in Picture in other video apps that use the system feature"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an empty Picture in Picture window stays on screen, quit the app that opened it. Infuse users on macOS 26 report that this was the only way to clear the window.",
+   "risk": "Playback stops, and unsaved work in that app can be lost. The window can come back the next time you use the feature.",
+   "basis": "reported",
+   "source_url": "https://community.firecore.com/t/macos-26-picture-in-picture-windows-stays-on/57581.md"
+  },
+  {
+   "step": "If the stuck window comes from Infuse, update to version 8.4.2 or later. Its release notes list Picture in Picture fixes and improvements for macOS 26.4.",
+   "risk": "Low. It only helps with Infuse, not with other apps.",
+   "basis": "reported",
+   "source_url": "https://community.firecore.com/t/macos-26-picture-in-picture-windows-stays-on/57581.md?page=2"
+  },
+  {
+   "step": "For developers: if PIPAgent crashes when your app's window closes, clear pictureInPictureActive in willStop, and keep didStop as a fallback. One project saw no crashes in 14 runs after this change.",
+   "risk": "Needs a code change and testing. It avoids the trigger but does not repair the bug in PIPAgent.",
+   "basis": "reported",
+   "source_url": "https://github.com/superuser404notfound/AetherEngine/issues/1201"
+  },
+  {
+   "step": "For developers: if Picture in Picture never opens in a sandboxed app, check whether the sandbox blocks com.apple.PIPAgent. One project fixed this with a mach-lookup exception entitlement for that service.",
+   "risk": "It widens the app's sandbox, and App Review may refuse a temporary exception.",
+   "basis": "reported",
+   "source_url": "https://github.com/czubaker/Specto/pull/91"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Picture in Picture does not start in an app that cannot reach the agent. In one logged case, no PIPAgent process ran and the app never entered Picture in Picture.",
+   "basis": "reported",
+   "source_url": "https://github.com/starl3xx/sweeter/pull/144"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated July 4, 2018, and it appears in a public copy of the macOS Mojave man pages. This does not show when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/superuser404notfound/AetherEngine/issues/1201",
+   "title": "macOS: clearing pictureInPictureActive in didStop crashes PIPAgent on the software route",
+   "site": "GitHub",
+   "date": "2026-12-05",
+   "adds": "Crash stack, trigger and tested workaround for PIPAgent aborting as its window closes on macOS 27.0.",
+   "quote": "PIPAgent creates a tracking area owned by the window it's deallocating, which is Apple's bug.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/starl3xx/sweeter/pull/144",
+   "title": "PiP: let the app reach macOS's PiP agent",
+   "site": "GitHub",
+   "date": "2026-10-15",
+   "adds": "Explains, with logs and a sandbox check, why a sandboxed app can be refused access to the agent.",
+   "quote": "the app sandbox refused Sweeter's lookup of the PiP agent.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/czubaker/Specto/pull/91",
+   "title": "Mac: the system's Picture in Picture, and a pinned pop-out on every desktop",
+   "site": "GitHub",
+   "date": "2026-12-17",
+   "adds": "A second project that hit the same sandbox block, and the entitlement that fixed it.",
+   "quote": "with a mach-lookup exception for com.apple.PIPAgent it works again.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.firecore.com/t/macos-26-picture-in-picture-windows-stays-on/57581",
+   "title": "macOS 26 Picture-In-Picture windows stays on",
+   "site": "Firecore Community",
+   "date": "2025-10-08",
+   "adds": "Many user reports of stuck windows in Infuse on macOS 26, with developer replies. It does not name PIPAgent.",
+   "quote": "The only way to get it to go away is to quit Infuse.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

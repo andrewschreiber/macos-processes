@@ -1,0 +1,73 @@
+{
+ "slug": "com.apple.webkit.gpu",
+ "pairs": [
+  [
+   "Draws web graphics and plays web media for Safari and other apps that use WebKit, in a process separate from the web pages themselves.",
+   "Draws web graphics and plays web media for Safari and other WebKit apps, separately from the web page processes."
+  ],
+  [
+   "WebKit developers created it mainly for security. Page processes used to talk to the GPU and kernel directly, so a compromised page process gained that access too. Page processes now send drawing commands to this process, which carries them out. A WebKit developer says each app has one GPU process. For Safari, Activity Monitor can show it as \"Safari Graphics and Media\".",
+   "WebKit developers created it mainly for security, so that a compromised page process no longer has direct access to the GPU and kernel. A WebKit developer says each app has one GPU process; for Safari, Activity Monitor can show it as \"Safari Graphics and Media\"."
+  ],
+  [
+   "A WebKit project page last changed in January 2021 describes the move in stages: 2D canvas first, with page drawing, WebGL and media still in progress. In June 2023 a WebKit development build showed the raw process name instead of \"Safari Graphics and Media\". That was fixed within days.",
+   "A WebKit project page last changed in January 2021 describes a staged move: 2D canvas first, with page drawing, WebGL and media still in progress. In June 2023 a WebKit development build showed the raw process name, which was fixed within days."
+  ],
+  [
+   "High memory here is not proof of a leak. A WebKit developer explained that graphics memory can be counted against this process instead of the page process, with the same total. Memory that keeps climbing while one page stays open fits the WebGPU leak reported in 2025.",
+   "High memory is not proof of a leak: a WebKit developer explained that graphics memory can be counted here instead of in the page process, with the same total. Memory that keeps climbing while one page stays open fits the WebGPU leak reported in 2025."
+  ],
+  [
+   "Probably pages that draw a lot with canvas or play media, because that work is handed to this process.",
+   "Probably pages that draw a lot with canvas or play media."
+  ],
+  [
+   "A WebGPU page left running on Safari 26. A bug made memory climb steadily until the system ended the process. A fix landed in WebKit in December 2025.",
+   "A WebGPU page left running on Safari 26: a bug made memory climb until the system ended the process. A fix landed in WebKit in December 2025."
+  ],
+  [
+   "If the log repeats \"IPC::Signal::signal Could not send mach message, error 10000003\" from this process, try quitting Safari fully and reopening it. The report is unclear on whether this ends the loop.",
+   "If the log repeats \"IPC::Signal::signal Could not send mach message, error 10000003\" from this process, try fully quitting and reopening Safari. The report is unclear on whether this ends the loop."
+  ],
+  [
+   "Unsaved text in web forms can be lost, and playback or calls in Safari end.",
+   "Unsaved form text can be lost; playback and calls in Safari end."
+  ],
+  [
+   "If memory climbs while a WebGPU page is open, closing that page and installing the latest Safari or macOS update may help. The bug report does not say which release has the fix.",
+   "If memory climbs while a WebGPU page is open, closing it and installing the latest Safari or macOS update may help. The bug report does not say which release has the fix."
+  ],
+  [
+   "Probably web graphics and media playback in the app that uses it, since page processes hand that work over.",
+   "Probably web graphics and media playback in the app that uses it."
+  ],
+  [
+   "Open pages can reload when it crashes. This was reported on an iOS 27 beta, not on macOS.",
+   "Open pages can reload when it crashes, as reported on an iOS 27 beta, not on macOS."
+  ],
+  [
+   "A WebKit developer finds the cause of the leak, and a later comment covers a case the first fix missed.",
+   "A WebKit developer finds the leak's cause; a later comment covers a case the first fix missed."
+  ],
+  [
+   "Log messages, error counts and analysis of the retry loop, with the fix that landed.",
+   "Log messages, error counts and analysis of the retry loop, with the landed fix."
+  ],
+  [
+   "Design notes from WebKit developers on goals, drawing commands and open problems. Archived, so details may be old.",
+   "WebKit developers' design notes on goals, drawing commands and open problems; archived, so details may be old."
+  ],
+  [
+   "Developers discuss why memory can appear under the GPU process instead of the page process.",
+   "Developers discuss why memory can appear under the GPU process."
+  ],
+  [
+   "Traces a crash with camera video and canvas to image memory that was kept too long.",
+   "Traces a crash with camera video and canvas to image memory kept too long."
+  ],
+  [
+   "Confirms that the raw name and \"Safari Graphics and Media\" are the same process.",
+   "Confirms that both names refer to the same process."
+  ]
+ ]
+}

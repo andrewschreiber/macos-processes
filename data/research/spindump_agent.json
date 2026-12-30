@@ -1,0 +1,69 @@
+{
+ "slug": "spindump_agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper agent for spindump, the macOS tool that records what apps were doing when they hung. Only spindump is meant to use it.",
+ "summary_basis": "documented",
+ "role": "It runs as the logged-in user, started by launchd, and offers the Mach service com.apple.spinreporteragent. The spindump man page says spindump creates reports when an unresponsive app is force quit, and can show a dialog with more details or send a report to Apple. The agent probably handles the part of that work that needs the user's session, such as the dialog. Apple does not spell out this split.",
+ "features": [
+  "Force Quit of unresponsive apps",
+  "Hang reports (spindump)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably active when an unresponsive app is force quit, because spindump creates a report then.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/spindump.8.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the dialog that spindump shows after a force quit, with the choice to view details or send a report to Apple.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/spindump.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Logs/DiagnosticReports/",
+   "note": "Where spindump, the tool this agent helps, stores its reports. No source says that the agent writes here itself.",
+   "source_url": "https://keith.github.io/xcode-man-pages/spindump.8.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The agent's man page is dated February 23, 2011.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/spindump.8.html",
+   "title": "spindump(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2016-04-19",
+   "adds": "Mirror of Apple's man page for the parent tool, with its options and report locations.",
+   "quote": "spindump is used by various system components to create reports when an unresponsive application is force quit.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://herongyang.com/Mac/Process-spindump-Dump-Memory-Contents.html",
+   "title": "\"spindump\" Processes - Dump Memory Contents",
+   "site": "herongyang.com",
+   "date": "2026",
+   "adds": "Shows the agent in process listings and a sample dump from Activity Monitor.",
+   "quote": "622 ?? 0:00.36 /usr/libexec/spindump_agent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

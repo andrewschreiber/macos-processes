@@ -1,0 +1,35 @@
+{
+ "slug": "securityd_system",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Programs that rely on this daemon for system keychain items would probably fail to read or change them.",
+   "url": "https://keith.github.io/xcode-man-pages/securityd_system.8.html",
+   "verdict": "supported",
+   "why": "The page says the daemon controls access to and modification of system keychain items and that anyone who needs the system keychain talks to it. The claim is worded as an inference (would probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"securityd_system(8)\" (2022-10-20) is about this process (score 2/2). An online copy of Apple's short man page, readable without a Mac. Quote: securityd_system controls access to and modification of system keychain items.",
+   "url": "https://keith.github.io/xcode-man-pages/securityd_system.8.html",
+   "verdict": "supported",
+   "why": "The page is the securityd_system(8) man page, dated October 20, 2022. The quote matches the text and the description is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

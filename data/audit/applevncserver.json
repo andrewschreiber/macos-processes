@@ -1,0 +1,35 @@
+{
+ "slug": "applevncserver",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An active screen sharing session. A 2008 Apple Community thread reports 90 to 100 percent processor use while a screen was shared. This is an old report and may not apply to current macOS.",
+   "url": "https://discussions.apple.com/thread/1272891",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a query string added. The Internet Archive copy could not be fetched. The thread text was never seen, so the claim is unchecked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "For unwanted requests, open the Screen Sharing app's settings. Use \"Allow screen sharing requests from\" to accept only your contacts, or add specific Apple Accounts to the block list. Risk: People outside your contacts, or on the block list, can no longer send you a request.",
+   "url": "https://support.apple.com/guide/mac-help/share-the-screen-of-another-mac-mh14066/mac",
+   "verdict": "supported",
+   "why": "The page gives Screen Sharing > Settings, the \"Allow screen sharing requests from\" pop-up menu with everyone or only contacts, and a way to block specific Apple Accounts from sending requests. The stated risk follows from these options.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

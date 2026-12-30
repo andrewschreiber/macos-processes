@@ -1,0 +1,29 @@
+{
+ "slug": "logkextloadsd",
+ "pairs": [
+  [
+   "Logs information about the kernel extensions (kexts) that get loaded on the Mac.",
+   "Logs information about kernel extensions (kexts) loaded on the Mac."
+  ],
+  [
+   "launchd runs it as root, from the system job com.apple.logkextloadsd. Its man page gives only one line about its purpose and says that the command should not be run directly. The page does not say where the log goes or who reads it. The launchd job offers no Mach services, and the binary has no entitlements.",
+   "launchd runs it as root from the system job com.apple.logkextloadsd, which offers no Mach services; the binary has no entitlements. Its one-line man page says not to run it directly and does not say where the log goes or who reads it."
+  ],
+  [
+   "The man page is dated November 12, 2012. A list of OS X 10.10 Yosemite launchd jobs includes the process, and macOS 10.14 Mojave has the same man page. It is still present in macOS 27.3.",
+   "The man page is dated November 12, 2012, and is the same in macOS 10.14 Mojave. The process is in a list of OS X 10.10 Yosemite launchd jobs and still present in macOS 27.3."
+  ],
+  [
+   "Probably only its log of loaded kernel extensions would be missing. No source describes other effects.",
+   "Probably only its log of loaded kernel extensions; no source describes other effects."
+  ],
+  [
+   "Copy of Apple's man page from macOS Mojave, useful to compare with the current one.",
+   "Apple's man page from macOS Mojave, for comparison with the current one."
+  ],
+  [
+   "Shows that the job already existed in OS X 10.10, next to the other launchd jobs of that release.",
+   "Shows the job among the launchd jobs of OS X 10.10."
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "system-speech",
+ "pairs": [
+  [
+   "Speaks the time aloud at set intervals and reads selected text when you press the speaking keyboard shortcut.",
+   "Speaks the time at set intervals and reads selected text when you press the speaking keyboard shortcut."
+  ],
+  [
+   "Its signing identifier is com.apple.speech.synthesis.SpeechSynthesisServer. Apple's manual page from the macOS Mojave era describes SpeechSynthesisServer as a user-level daemon for the speaking hotkey and time announcements. In macOS 27.3 it is a launchd agent that runs as the logged-in user. Its job registers one Mach service for time announcements and one named ScreenReaderPort.",
+   "Its signing identifier is com.apple.speech.synthesis.SpeechSynthesisServer. In macOS 27.3 it is a launchd agent that runs as the logged-in user and registers two Mach services, one for time announcements and one named ScreenReaderPort."
+  ],
+  [
+   "macOS Mojave had a manual page for it under the name SpeechSynthesisServer, dated July 13, 2017. macOS 27.3 has no manual page for it, and the app and executable are named System Speech.",
+   "macOS Mojave had a manual page for it as SpeechSynthesisServer, dated July 13, 2017; macOS 27.3 has none, and the app and executable are named System Speech."
+  ],
+  [
+   "Apple's Mojave-era manual page says it runs only when the speaking hotkey or time announcements are turned on, and keeps running while either is on. That page has not been confirmed for macOS 27.",
+   "Apple's Mojave-era manual page says it runs only while the speaking hotkey or time announcements are turned on, which has not been confirmed for macOS 27."
+  ],
+  [
+   "Two switches: System Settings > Menu Bar > Clock Options > Announce the time, and System Settings > Accessibility > Read & Speak > Speak selection.",
+   "System Settings > Menu Bar > Clock Options > Announce the time, and System Settings > Accessibility > Read & Speak > Speak selection."
+  ],
+  [
+   "If you do not want spoken time, open System Settings, Menu Bar, Clock Options, and turn off Announce the time.",
+   "If you do not want spoken time, turn off Announce the time in System Settings, Menu Bar, Clock Options."
+  ],
+  [
+   "The Mac no longer speaks the time on the hour, half hour or quarter hour.",
+   "No spoken time on the hour, half hour or quarter hour."
+  ],
+  [
+   "If you do not use the speaking shortcut, open System Settings, Accessibility, Read & Speak, and turn off Speak selection.",
+   "If you do not use the speaking shortcut, turn off Speak selection in System Settings, Accessibility, Read & Speak."
+  ],
+  [
+   "The keyboard shortcut no longer reads selected text aloud. Do not change this on a Mac whose user relies on it for accessibility.",
+   "The shortcut stops reading selected text. Do not change this on a Mac whose user relies on it for accessibility."
+  ],
+  [
+   "Spoken time announcements probably stop.",
+   "Time announcements probably stop."
+  ],
+  [
+   "The keyboard shortcut that reads selected text aloud probably stops working.",
+   "The shortcut that reads selected text probably stops working."
+  ],
+  [
+   "Copy of Apple's own manual page, which says which features start the process.",
+   "Copy of Apple's manual page, which says which features start the process."
+  ]
+ ]
+}

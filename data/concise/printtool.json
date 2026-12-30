@@ -1,0 +1,65 @@
+{
+ "slug": "printtool",
+ "pairs": [
+  [
+   "Performs privileged configuration work on the macOS printing system. It can also reset that system from the command line.",
+   "Performs privileged configuration of the macOS printing system and can reset it from the command line."
+  ],
+  [
+   "It is part of the PrintCore framework. launchd has two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root. In a Mozilla bug report, code that asked for a native page format object made an app contact the agent. An admin on the Jamf forum reported in 2013 that the Reset Printing System command invokes printtool.",
+   "Part of the PrintCore framework, it has two launchd jobs: an agent that runs as the logged-in user and a daemon that runs as root. In a Mozilla bug report, code that asked for a native page format object made an app contact the agent, and an admin on the Jamf forum reported in 2013 that the Reset Printing System command invokes printtool."
+  ],
+  [
+   "The man page says printtool first appeared in Mac OS 10.4 and gained the reset command in Mac OS 10.14.",
+   "The man page says it first appeared in Mac OS 10.4 and gained the reset command in 10.14."
+  ],
+  [
+   "If a prompt says printtool is trying to modify the printer settings, remove printers you no longer use in System Settings > Printers & Scanners.",
+   "If a prompt says printtool is trying to modify the printer settings, remove unused printers in System Settings > Printers & Scanners."
+  ],
+  [
+   "You must add a removed printer again before you can print to it.",
+   "You must add a removed printer again to print to it."
+  ],
+  [
+   "If printing still fails after other fixes, open System Settings > Printers & Scanners, Control-click the printer list, and choose Reset Printing System.",
+   "If other fixes fail, open System Settings > Printers & Scanners, Control-click the printer list, and choose Reset Printing System."
+  ],
+  [
+   "Deletes all printers from the list, information about completed print jobs, and all printer presets. You must add the printers again.",
+   "Deletes all printers, completed job information, and printer presets. You must add the printers again."
+  ],
+  [
+   "Admins can reset the printing system by running printtool with --reset from its full path. If a script fails to clear printers on macOS 13.1, update to 13.2, which worked for two admins.",
+   "Admins can reset printing by running printtool with --reset from its full path. If a script fails to clear printers on macOS 13.1, update to 13.2, which worked for two admins."
+  ],
+  [
+   "Resets the printing system, so expect to add printers again.",
+   "Expect to add printers again."
+  ],
+  [
+   "Resetting the printing system would probably fail, because printtool provides the reset command.",
+   "Resetting the printing system would probably fail."
+  ],
+  [
+   "Printer setup changes that need elevated rights would probably fail, because the man page gives this job to printtool.",
+   "Printer setup changes that need elevated rights would probably fail, because the man page gives printtool this job."
+  ],
+  [
+   "Admins discuss scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved.",
+   "Covers scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved."
+  ],
+  [
+   "Ties CVE-2020-3915 to the printtool daemon and gives the cause and disclosure timeline.",
+   "Ties CVE-2020-3915 to the daemon, with the cause and disclosure timeline."
+  ],
+  [
+   "Shows why a sandboxed browser process logs a denied lookup of the printtool agent, with a stack trace.",
+   "Shows, with a stack trace, why a sandboxed browser process logs a denied lookup of the agent."
+  ],
+  [
+   "Covers the recurring password prompt, including a user-permission cause that this entry does not detail.",
+   "Covers the recurring password prompt, including a user-permission cause not detailed here."
+  ]
+ ]
+}

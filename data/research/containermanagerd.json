@@ -1,0 +1,73 @@
+{
+ "slug": "containermanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates, removes and manages containers, the private folders in which macOS keeps the data of sandboxed apps and their plug-ins.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it works together with the sandbox and with secinitd to provide app containerization. On this system a launchd agent runs it as the logged-in user. The man page also lists a LaunchDaemon job file. Apple says users should not run it by hand, and that changing its arguments is unsupported.",
+ "features": [
+  "Sandboxed apps",
+  "App plug-ins and extensions",
+  "App groups that share data",
+  "The Containers and Group Containers folders in the user Library"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably the first launch of a sandboxed app, because macOS creates the app's container at that point.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the creation of containers for sandboxed apps and plug-ins. Apps that need a new container may then fail to start correctly.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers",
+   "note": "Containers of sandboxed apps. Each has a Data folder and a .com.apple.containermanagerd.metadata.plist file with its configuration. Deleting a container can destroy documents saved in it.",
+   "source_url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/"
+  },
+  {
+   "path": "~/Library/Group Containers",
+   "note": "Containers that can be shared by several apps. Listed in the man page.",
+   "source_url": "https://keith.github.io/xcode-man-pages/containermanagerd.8.html"
+  },
+  {
+   "path": "~/Library/ContainerManager",
+   "note": "Listed among the daemon's files in the man page. The page does not say what it holds.",
+   "source_url": null
+  },
+  {
+   "path": "~/Library/Daemon Containers",
+   "note": "Listed among the daemon's files in the man page. The page does not say what it holds.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's man page says it was first introduced in macOS 11.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/",
+   "title": "What are all those Containers?",
+   "site": "The Eclectic Light Company",
+   "date": "2024-08-05",
+   "adds": "Explains what containers hold, how Sonoma and Sequoia protect them, and why removing them by hand can lose data.",
+   "quote": "The .com.apple.containermanagerd.metadata.plist file alongside Data sets out the configuration of the Container",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

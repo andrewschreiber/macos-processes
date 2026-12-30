@@ -1,0 +1,69 @@
+{
+ "slug": "bluetoothaudiod",
+ "pairs": [
+  [
+   "Probably helps Bluetooth headsets and speakers work with calls, Siri and media playback on the Mac. Apple does not publish a description of it.",
+   "Probably helps Bluetooth headsets and speakers work with calls, Siri and media playback. Apple publishes no description of it."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its entitlements cover the Bluetooth system, phone call services, Siri activation, Do Not Disturb state and Now Playing information. In user reports from macOS Catalina, Bluetooth audio dropped when this process was killed. On macOS Sonoma, users find the audio codec log lines under bluetoothd, so how the two processes share the work today is not clear.",
+   "This launchd agent runs as the logged-in user, with entitlements for the Bluetooth system, phone call services, Siri activation, Do Not Disturb state and Now Playing information. On macOS Sonoma, users find the audio codec log lines under bluetoothd, so how the two processes share the work today is not clear."
+  ],
+  [
+   "Users discussed its codec settings by December 2017, on macOS 10.13. An online copy of its man page, dated June 2, 2019, holds mostly template text. In 2024, users on macOS Sonoma reported that the old aptX setting had no effect.",
+   "Users discussed its codec settings by December 2017, on macOS 10.13. An online man page copy dated June 2, 2019 is mostly template text. In 2024, macOS Sonoma users reported that the old aptX setting had no effect."
+  ],
+  [
+   "On a 2020 MacBook Air with macOS Catalina, a user saw it stay at 100% CPU until it was force quit. No cause was confirmed.",
+   "One user's 2020 MacBook Air with macOS Catalina showed it at 100% CPU until force quit; no cause was confirmed."
+  ],
+  [
+   "If it stays at high CPU, disconnect all Bluetooth audio devices in Bluetooth settings. Then reconnect them one at a time to find the device that triggers it.",
+   "If CPU stays high, disconnect all Bluetooth audio devices in Bluetooth settings, then reconnect them one at a time to find the trigger."
+  ],
+  [
+   "Sound and microphone input from each device stop while it is disconnected.",
+   "No sound or microphone input from disconnected devices."
+  ],
+  [
+   "Force quit it in Activity Monitor. One Catalina user reported that this ended the high CPU load.",
+   "Force quit it in Activity Monitor, which one Catalina user reported ended the high CPU load."
+  ],
+  [
+   "Bluetooth audio can cut out, and the headset may not reconnect by itself. The high load can come back.",
+   "Bluetooth audio can cut out, the headset may not reconnect by itself, and the high load can return."
+  ],
+  [
+   "Bluetooth audio disconnected when the system killed the process, according to users on macOS Catalina.",
+   "Bluetooth audio disconnected when the system killed it, according to macOS Catalina users."
+  ],
+  [
+   "Call, Siri and media functions of a Bluetooth headset may be affected, judging by its entitlements.",
+   "Headset call, Siri and media functions may be affected, judging by its entitlements."
+  ],
+  [
+   "Reported on macOS 10.13.2. Holds codec settings that a user wrote with sudo defaults. It does not exist until such a setting is written.",
+   "Reported on macOS 10.13.2; holds codec settings and exists only after a user writes one with sudo defaults."
+  ],
+  [
+   "Users discuss the kernel killing the process as idle, which cut Bluetooth audio. No confirmed fix.",
+   "Users discuss the kernel killing the process as idle, with no confirmed fix."
+  ],
+  [
+   "A report of high CPU on a 2020 MacBook Air, with a way to look for the device that triggers it.",
+   "Reports high CPU on a 2020 MacBook Air and a way to look for the triggering device."
+  ],
+  [
+   "Comments from 2024 show that the old codec setting no longer changes the codec on macOS Sonoma.",
+   "Comments from 2024 show the old codec setting no longer works on macOS Sonoma."
+  ],
+  [
+   "Explains the old codec settings, where they were stored, and why the read command can fail.",
+   "Explains the old codec settings, their location, and why the read command can fail."
+  ],
+  [
+   "Documents the codec commands from the High Sierra era. Useful to understand old scripts, not for current macOS.",
+   "Documents High Sierra era codec commands, useful for understanding old scripts, not for current macOS."
+  ]
+ ]
+}

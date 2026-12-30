@@ -1,0 +1,69 @@
+{
+ "slug": "testmanagerd",
+ "pairs": [
+  [
+   "Probably the go-between for Xcode's XCTest runs: test runners connect to it, and it helps them control and record the Mac during user interface tests.",
+   "Probably the go-between for Xcode's XCTest runs, helping test runners control and record the Mac during user interface tests."
+  ],
+  [
+   "launchd defines two jobs for it: an agent that runs as the logged-in user, and a daemon that runs as root with \"remote\" test service names. The agent offers the com.apple.testmanagerd.control service, which xcodebuild test errors name when the connection fails. Its entitlements cover input event dispatch, screen capture without a prompt or indicator, simulated location, privacy permission changes, VoiceOver testing and diagnostic collection. That is broad access, and it fits a tool that drives apps during automated tests.",
+   "launchd runs it as an agent for the logged-in user, which offers com.apple.testmanagerd.control, and as a root daemon with \"remote\" test service names. Its broad entitlements cover input event dispatch, screen capture without a prompt or indicator, simulated location, privacy permission changes, VoiceOver testing and diagnostic collection."
+  ],
+  [
+   "In macOS 27.3, the related automationmodetool command that allows UI testing without authentication stopped accepting an administrator password from standard input. It now always asks in the UI.",
+   "In macOS 27.3, the automationmodetool command that allows UI testing without authentication stopped accepting an administrator password from standard input and now always asks in the UI."
+  ],
+  [
+   "If xcodebuild test says com.apple.testmanagerd.control was invalidated, with error 3 (No such process), log in to the Mac or VM through its graphical interface, then run the tests again.",
+   "If xcodebuild test says com.apple.testmanagerd.control was invalidated, with error 3 (No such process), log in to the Mac or VM graphically, then rerun the tests."
+  ],
+  [
+   "The Mac must keep a user session open, so anyone with access to its screen can use that account.",
+   "Anyone with access to the screen can use the open session."
+  ],
+  [
+   "For an unattended test VM, build it with auto-login and always attach a virtual display. One project reports that xcodebuild test then works over SSH.",
+   "Build an unattended test VM with auto-login and always attach a virtual display; one project reports that xcodebuild test then works over SSH."
+  ],
+  [
+   "Auto-login opens the account without a password at startup. Use it only on an isolated test machine.",
+   "The account opens without a password at startup; use only on an isolated test machine."
+  ],
+  [
+   "UI tests can then turn on Automation Mode without anyone approving it. The setting persists across restarts. Use it on dedicated test machines.",
+   "UI tests can turn on Automation Mode without approval, even after restarts; use on dedicated test machines."
+  ],
+  [
+   "xcodebuild test fails before the tests run, with an error that the connection to com.apple.testmanagerd.control was invalidated.",
+   "xcodebuild test fails before the tests run, saying the connection to com.apple.testmanagerd.control was invalidated."
+  ],
+  [
+   "When it stops answering, the test runner can hang and time out while starting its control session.",
+   "If it stops answering, the test runner can hang and time out while starting its control session."
+  ],
+  [
+   "Japanese slides that trace the invalidated connection error in a macOS VM to a missing graphical login session.",
+   "Japanese slides tracing the invalidated connection error in a macOS VM to a missing graphical login session."
+  ],
+  [
+   "Explains how a VM gets a graphical session at startup so that tests run over SSH.",
+   "How a VM gets a graphical session at startup so tests run over SSH."
+  ],
+  [
+   "Covers the repeated password prompt, the automationmodetool command, and a user who still got a timeout.",
+   "The repeated password prompt, the automationmodetool command, and a user who still got a timeout."
+  ],
+  [
+   "Compares Intel and Apple silicon build Macs with the same software. The thread has no confirmed fix.",
+   "Compares Intel and Apple silicon build Macs with the same software; no confirmed fix."
+  ],
+  [
+   "Shows timeouts on two test runners, and that restarting testmanagerd did not help there.",
+   "Timeouts on two test runners, where restarting testmanagerd did not help."
+  ],
+  [
+   "Manual for the tool that decides whether UI testing needs a password. It does not name testmanagerd.",
+   "Manual for the tool that decides whether UI testing needs a password; does not name testmanagerd."
+  ]
+ ]
+}

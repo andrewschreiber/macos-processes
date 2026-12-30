@@ -1,0 +1,25 @@
+{
+ "slug": "odproxyd",
+ "pairs": [
+  [
+   "Handles incoming proxy connections to opendirectoryd, the local Open Directory service on this Mac.",
+   "Handles incoming proxy connections to opendirectoryd, the local Open Directory service."
+  ],
+  [
+   "launchd runs it as a root daemon, and Apple's man page says it should not be run manually. It is separate from opendirectoryd, the daemon that it passes connections to. Apple's OpenDirectory framework has session options for a proxy address and port, which are probably the client side of this feature.",
+   "launchd runs it as a root daemon, and Apple's man page says not to run it manually. The OpenDirectory framework's session options for a proxy address and port are probably the client side."
+  ],
+  [
+   "The man page is dated December 21, 2009. Apple lists the OpenDirectory framework's proxy address and port options as available since Mac OS X 10.6.",
+   "The man page is dated December 21, 2009. Apple lists the framework's proxy options as available since Mac OS X 10.6."
+  ],
+  [
+   "Apple documents that it handles incoming proxy connections, but the man page gives no port. An Apple Community thread about an older OS X version reports a listener on TCP port 625, advertised over Bonjour as _odproxy._tcp. We found no source that confirms this for current macOS.",
+   "The man page gives no port. An Apple Community thread about an older OS X version reports a listener on TCP port 625, advertised over Bonjour as _odproxy._tcp; we found no source confirming this for current macOS."
+  ],
+  [
+   "Other computers or tools probably cannot reach this Mac's opendirectoryd through an Open Directory proxy connection.",
+   "Other computers or tools probably cannot reach this Mac's opendirectoryd by proxy."
+  ]
+ ]
+}

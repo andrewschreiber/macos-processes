@@ -1,0 +1,25 @@
+{
+ "slug": "screensharingliveactivityextension",
+ "pairs": [
+  [
+   "Probably draws the Live Activity for Screen Sharing sessions, the small status item that macOS shows in the menu bar or Dynamic Island.",
+   "Probably draws the Live Activity for Screen Sharing sessions, a small status item in the menu bar or Dynamic Island."
+  ],
+  [
+   "It is an app extension inside ScreenSharingLiveActivityAgent.app, in the system's RemoteManagement folder. It links ActivityKit, WidgetKit and SwiftUI, which points to a display role and not to the screen sharing connection itself. It also links Contacts and ContactsUI and has an address book entitlement, so it probably shows a contact's name or picture for the other person. It runs in the app sandbox, and no public Apple description of it was found.",
+   "This sandboxed extension inside ScreenSharingLiveActivityAgent.app, in the system's RemoteManagement folder, links ActivityKit, WidgetKit and SwiftUI, which points to display and not the connection itself. It also links Contacts and ContactsUI and has an address book entitlement, so it probably shows the other person's contact name or picture; no public Apple description was found."
+  ],
+  [
+   "If a Screen Sharing Live Activity is in the way, Control-click it in the menu bar, then click Hide. Apple documents this for Live Activities in general on macOS 27.3 or later.",
+   "To hide a Screen Sharing Live Activity, Control-click it in the menu bar, then click Hide. Apple documents this for Live Activities in general on macOS 27.3 or later."
+  ],
+  [
+   "You lose a visible sign of the session. Hiding the activity should not be taken as ending screen sharing.",
+   "You lose a visible sign of the session; do not assume hiding it ends screen sharing."
+  ],
+  [
+   "The Screen Sharing Live Activity would probably not appear or update. The effect on the screen sharing session itself is not known.",
+   "The Live Activity would probably not appear or update; the effect on the session itself is not known."
+  ]
+ ]
+}

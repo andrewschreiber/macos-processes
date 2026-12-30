@@ -1,0 +1,17 @@
+{
+ "slug": "appleintelligencereportingprocessingservice",
+ "pairs": [
+  [
+   "Probably reads local records of Apple Intelligence and Siri activity and turns them into reporting data. Apple does not document it.",
+   "Probably turns local records of Apple Intelligence and Siri activity into reporting data. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside the private framework AppleIntelligenceReportingProcessing. Its entitlements give it read-only access to Biome, the system's local store of activity events. It links CoreAnalytics, SiriAnalytics and SiriInstrumentation, which suggests usage or diagnostic reporting. No source found shows whether it has a part in the Apple Intelligence Report in System Settings.",
+   "This XPC service in the private framework AppleIntelligenceReportingProcessing has read-only access to Biome, the system's local store of activity events, and links CoreAnalytics, SiriAnalytics and SiriInstrumentation, which suggests usage or diagnostic reporting. No source found shows whether it has a part in the Apple Intelligence Report in System Settings."
+  ],
+  [
+   "The Apple Wiki lists the AppleIntelligenceReporting and AppleIntelligenceReportingProcessing private frameworks from OS version 26.0 on. This was seen in a search result. The page itself could not be opened.",
+   "The Apple Wiki lists the AppleIntelligenceReporting and AppleIntelligenceReportingProcessing private frameworks from OS version 26.0 on, according to a search result; the page itself could not be opened."
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "linkednotesuiservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the small Quick Note thumbnail in the corner of the screen when you return to a webpage or app item that a note links to.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed helper app inside Apple's PaperKit framework, started by launchd as an agent for the logged-in user. Its Mach service is com.apple.synapse.backlinkindicator, and it links Apple's Synapse framework. Its entitlements include a private one for Notes storage. No Apple document or article naming this process was found, so its link to the Quick Note thumbnail is an inference.",
+ "features": [
+  "Quick Note",
+  "Notes",
+  "Safari"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the Quick Note thumbnail that appears in the corner when you return to linked content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "bluetoothd",
+ "pairs": [
+  [
+   "The Bluetooth daemon of macOS. It manages Bluetooth connections to keyboards, mice, headphones and nearby devices, and serves apps that use Bluetooth.",
+   "The macOS daemon that manages Bluetooth connections to keyboards, mice, headphones and nearby devices, and serves apps that use Bluetooth."
+  ],
+  [
+   "launchd starts it as root at load and keeps it alive. Security researchers describe it as the daemon that manages Bluetooth logic on macOS. Apps that use CoreBluetooth reach it over XPC, so an app's scan or connection can appear in the log under bluetoothd. A 2020 paper on older macOS versions calls its role more administrative, because much of the stack then sat in the IOBluetooth framework.",
+   "launchd starts it as root at load and keeps it alive; CoreBluetooth apps reach it over XPC, so their scans or connections can appear in the log under bluetoothd. A 2020 paper on older macOS versions calls its role more administrative, because much of the stack then sat in the IOBluetooth framework."
+  ],
+  [
+   "System Settings > Bluetooth, then turn Bluetooth off. This turns off the feature; it is not documented to stop the process. A desktop Mac may refuse if its only mouse, keyboard or trackpad uses Bluetooth.",
+   "Turn Bluetooth off in System Settings > Bluetooth; this is not documented to stop the process. A desktop Mac may refuse if its only mouse, keyboard or trackpad uses Bluetooth."
+  ],
+  [
+   "A specific paired device. On macOS Monterey, one user saw CPU use fall from 216% to 0% right after removing two paired devices.",
+   "A specific paired device. One macOS Monterey user saw CPU use fall from 216% to 0% right after removing two."
+  ],
+  [
+   "A forged MagicPairing message from a nearby attacker. Researchers put bluetoothd on macOS Catalina 10.15 into a long loop at 100% CPU, which also blocked other Bluetooth traffic. The paper is from 2020.",
+   "A forged MagicPairing message from a nearby attacker. In a 2020 paper, researchers put bluetoothd on macOS Catalina 10.15 into a long loop at 100% CPU, which also blocked other Bluetooth traffic."
+  ],
+  [
+   "If CPU use stays high, remove paired devices in System Settings > Bluetooth one at a time, and watch bluetoothd in Activity Monitor after each one.",
+   "If CPU use stays high, remove paired devices one at a time in System Settings > Bluetooth, checking bluetoothd in Activity Monitor after each."
+  ],
+  [
+   "Each removed device must be paired again. Keep a wired or built-in keyboard and pointer at hand.",
+   "Removed devices must be paired again. Keep a wired or built-in keyboard and pointer at hand."
+  ],
+  [
+   "You lose the display or drive during the test. Eject the drive first.",
+   "No display or drive during the test. Eject the drive first."
+  ],
+  [
+   "Handoff, Continuity and Instant Hotspot may not work between the Mac and other devices. Apple says this about Bluetooth being off.",
+   "Handoff, Continuity and Instant Hotspot may not work between devices, as Apple says of Bluetooth being off."
+  ],
+  [
+   "Bluetooth keyboards, mice, trackpads and headphones would probably lose their connection.",
+   "Bluetooth keyboards, mice, trackpads and headphones would probably disconnect."
+  ],
+  [
+   "Apps that use CoreBluetooth would probably be unable to scan or connect, because they reach Bluetooth through this daemon.",
+   "Apps that use CoreBluetooth would probably be unable to scan or connect."
+  ],
+  [
+   "Forensic documentation lists paired devices, addresses, names and last connection times here. Not confirmed for macOS 27.",
+   "Paired devices, addresses, names and last connection times, per forensic documentation. Not confirmed for macOS 27."
+  ],
+  [
+   "If false, the system prevents changes to Bluetooth settings. macOS 13.0 and later. It does not stop the process.",
+   "If false, prevents changes to Bluetooth settings, but does not stop the process. macOS 13.0 and later."
+  ],
+  [
+   "If false, the system prevents changes to the Bluetooth sharing setting. macOS 14.0 and later.",
+   "If false, prevents changes to the Bluetooth sharing setting. macOS 14.0 and later."
+  ],
+  [
+   "Shows bluetoothd log lines for a failing mouse, with a reply from an Apple engineer.",
+   "bluetoothd log lines for a failing mouse, with an Apple engineer's reply."
+  ],
+  [
+   "User report of AirPods dropouts under load on macOS 26.5. Mentions one bluetoothd log event. No confirmed cause.",
+   "User report of AirPods dropouts under load on macOS 26.5, with one bluetoothd log event. No confirmed cause."
+  ],
+  [
+   "Long Monterey-era thread on high CPU use, with a user who fixed it by removing paired devices.",
+   "Long Monterey-era thread on high CPU use; one user fixed it by removing paired devices."
+  ],
+  [
+   "Research paper on how the daemon handles AirPods pairing, and the flaws found in it.",
+   "Research paper on the daemon's AirPods pairing and the flaws found in it."
+  ],
+  [
+   "Explains how CoreBluetooth, bluetoothd and IOBluetooth fit together on Mojave and Catalina.",
+   "How CoreBluetooth, bluetoothd and IOBluetooth fit together on Mojave and Catalina."
+  ]
+ ]
+}

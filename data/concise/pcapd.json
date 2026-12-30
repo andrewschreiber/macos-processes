@@ -1,0 +1,21 @@
+{
+ "slug": "pcapd",
+ "pairs": [
+  [
+   "Apple's background service that supports the collection of network diagnostics information. It is not meant to be started by hand.",
+   "Apple's background service that supports collecting network diagnostics information. Not meant to be started by hand."
+  ],
+  [
+   "The system's launchd job runs it as root and offers two Mach services, com.apple.pcapd-local and com.apple.pcapd-traceroute. Its man page does not say which tools or apps use it. Apple describes a service of the same name on iOS that supports diagnostic packet capture from the device to a trusted computer. We found no source that says how the Mac version relates to the iOS one.",
+   "launchd runs it as root with two Mach services, com.apple.pcapd-local and com.apple.pcapd-traceroute; its man page does not say which tools or apps use it. An iOS service of the same name supports diagnostic packet capture from the device to a trusted computer, but we found no source on how the two relate."
+  ],
+  [
+   "Apple's own description of the iOS service with the same name, including its trust and USB limits. Not about the Mac.",
+   "Apple's description of the iOS service, not the Mac one, including its trust and USB limits."
+  ],
+  [
+   "Third-party client code for the iOS service. Shows that each captured packet carries a process ID and process name.",
+   "Third-party client code for the iOS service, showing that each captured packet carries a process ID and name."
+  ]
+ ]
+}

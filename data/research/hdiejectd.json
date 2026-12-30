@@ -1,0 +1,97 @@
+{
+ "slug": "hdiejectd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages disk images attached to the Mac and arbitrates how they are attached and ejected. It starts on demand and exits soon after the last image is gone.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and belongs to Apple's private DiskImages framework. It offers XPC services, and a process must be able to reach them to mount a disk image, according to an Apple engineer. The man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Opening .dmg disk images",
+  "Ejecting disk images",
+  "hdiutil command"
+ ],
+ "busy": [],
+ "normal": "It is normal to see it while a disk image is attached. The man page says it exits automatically a short time after no disk images remain attached.",
+ "fixes": [
+  {
+   "step": "If it keeps running, run \"hdiutil info\" in Terminal to list attached disk images. Then eject the ones you no longer need in Finder.",
+   "risk": "Listing changes nothing. Ejecting makes the files on that image unavailable, so save and close them first.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mounting disk images can fail. An Apple engineer says a process that mounts an image must be able to communicate with the XPC services of hdiejectd.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/655767"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.hdiejectd.plist",
+   "note": "The launchd job that defines the daemon and its services.",
+   "source_url": "https://developer.apple.com/forums/thread/655767"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "It is not new: a forum user found files named hdiejectd on a Mac in June 2007. A 2011 forensics thread mentions a hdiejectd.log file on Mac OS X 10.6.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/655767",
+   "title": "Read from DMG from sandboxed app",
+   "site": "Apple Developer Forums",
+   "date": "2020-07",
+   "adds": "An Apple engineer explains why a sandboxed app logs that it cannot start hdiejectd and fails to mount an image.",
+   "quote": "Mounting a disk image requires that the process be able to communicate with the various XPC services advertised by the hdiejectd daemon",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://newosxbook.com/DMG.html",
+   "title": "DeMystifyinG the DMG file format",
+   "site": "newosxbook.com",
+   "date": "2013-06-12",
+   "adds": "Describes the DMG format and the helper processes that older OS X versions used to mount images.",
+   "quote": "When attaching a DMG, the DiskImages private framework spawns diskimages-helper and hdiejectd.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mothersruin.com/software/SuspiciousPackage/faq.html",
+   "title": "Suspicious Package FAQ",
+   "site": "mothersruin.com",
+   "date": null,
+   "adds": "A real app explains why its Quick Look extension needs access to this daemon's service.",
+   "quote": "This allows the Quick Look extension to attach the disk image embedded in a macOS full installer package",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.forensicfocus.com/forums/general/mac-usb-history/",
+   "title": "Mac USB History",
+   "site": "Forensic Focus",
+   "date": "2011-10-14",
+   "adds": "Mentions a hdiejectd.log file on Mac OS X 10.6 as a possible forensic source. Historical only.",
+   "quote": "In Mac OS X 10.6 you can look in the sidebar plist as I earlier said or look in the hdiejectd.log",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

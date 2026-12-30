@@ -1,0 +1,45 @@
+{
+ "slug": "bluetool",
+ "pairs": [
+  [
+   "Helper daemon that sets up the Mac's Bluetooth chip. It runs built-in setup scripts and handles chip firmware when bluetoothd asks.",
+   "Sets up the Mac's Bluetooth chip, running built-in setup scripts and handling chip firmware when bluetoothd asks."
+  ],
+  [
+   "BlueTool sits between the Bluetooth software and the Bluetooth hardware. Logs from June 2021 show bluetoothd opening a connection to the com.apple.BlueTool service, and BlueTool then running a built-in boot script. Apple has no man page for it, so this description comes from outside developers and researchers. Its entitlements on macOS 27.3 include Bluetooth control and access to Apple's Bluetooth module driver, which fits that role.",
+   "Apple has no man page for it, so this description comes from outside developers and researchers. Its entitlements on macOS 27.3 fit the role: they include Bluetooth control and access to Apple's Bluetooth module driver."
+  ],
+  [
+   "bluetoothd asks it to run its built-in boot script, which includes a check for chip firmware.",
+   "bluetoothd asks it to run its built-in boot script, which includes a firmware check."
+  ],
+  [
+   "On a computer with a non-Apple Bluetooth chip, the script fails, bluetoothd quits, launchd restarts it, and the cycle repeats. Reported in 2021.",
+   "With a non-Apple Bluetooth chip, the script fails, bluetoothd quits, launchd restarts it, and the cycle repeats. Reported in 2021."
+  ],
+  [
+   "Bluetooth can stay off with no address. This was reported on a non-Apple PC running macOS 27.3, where the stock BlueTool exited with an error.",
+   "Bluetooth can stay off with no address, as reported on a non-Apple PC running macOS 27.3, where the stock BlueTool exited with an error."
+  ],
+  [
+   "bluetoothd can quit and restart repeatedly when BlueTool's boot script fails. This was reported in 2021 on unsupported Bluetooth chips.",
+   "bluetoothd can quit and restart repeatedly when the boot script fails, as reported in 2021 on unsupported Bluetooth chips."
+  ],
+  [
+   "Explains with logs how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail.",
+   "Logs of how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail."
+  ],
+  [
+   "Detailed study of the iOS 8.4 version: its commands, service messages and hardware access.",
+   "Study of the iOS 8.4 version's commands, service messages and hardware access."
+  ],
+  [
+   "Describes how the iOS 16.5 version selects its scripts and reaches the chip.",
+   "How the iOS 16.5 version selects its scripts and reaches the chip."
+  ],
+  [
+   "Shows the stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese.",
+   "The stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese."
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "btleserver",
+ "pairs": [
+  [
+   "Handles Bluetooth Low Energy (LE) features on the Mac, according to its man page. Developers report that it passes input from Bluetooth LE keyboards, mice and remotes to macOS.",
+   "Handles Bluetooth Low Energy (LE) features, per its man page; developers report it passes LE keyboard, mouse and remote input to macOS."
+  ],
+  [
+   "It is a root daemon started by the launchd job com.apple.BTServer.le. Its man page refers to a companion, BTLEServerAgent. Independent research on macOS 27.2.1 found that it takes over the input service of a Siri Remote, publishes it to macOS as virtual input devices, and hands the remote's audio only to Siri. Its launchd job also registers services for Bluetooth LE audio, logging, and accessory personalization.",
+   "A root daemon started by the launchd job com.apple.BTServer.le, which also registers services for Bluetooth LE audio, logging, and accessory personalization. Independent research on macOS 27.2.1 found that it takes over a Siri Remote's input service, publishes it to macOS as virtual input devices, and hands the remote's audio only to Siri."
+  ],
+  [
+   "A Bluetooth LE input device sends reports. The process checks the length of each report before macOS sees it.",
+   "A Bluetooth LE input device sends reports, and the process checks each one's length before macOS sees it."
+  ],
+  [
+   "The Siri button on a paired Siri Remote is pressed. The remote then sends 50 audio notifications per second, which this process receives.",
+   "The Siri button on a paired Siri Remote is pressed, which sends this process 50 audio notifications per second."
+  ],
+  [
+   "If a Bluetooth LE remote is connected but its buttons do nothing, check the debug log for subsystem com.apple.bluetooth, category BTLEServer. A report that is logged but has no effect may have been dropped because its length does not match what the device declared.",
+   "If a connected Bluetooth LE remote's buttons do nothing, check the debug log for subsystem com.apple.bluetooth, category BTLEServer. A report logged without effect may have been dropped because its length does not match what the device declared."
+  ],
+  [
+   "This only diagnoses the problem. The log lines can contain raw button or key data, so take care when you share them. Some values may show as private.",
+   "Diagnosis only. Log lines can contain raw button or key data, so share them with care; some values may show as private."
+  ],
+  [
+   "Every Bluetooth LE device that it serves disconnects. The devices reconnect after launchd starts the process again.",
+   "Every Bluetooth LE device it serves disconnects, then reconnects after launchd restarts the process."
+  ],
+  [
+   "Explains, in Chinese, why a paired remote's buttons do nothing: the firmware sends shorter reports than it declares.",
+   "Explains, in Chinese, why a paired remote's buttons do nothing: its firmware sends shorter reports than declared."
+  ],
+  [
+   "Describes, in Chinese, the report length check and the log lines that bluetoothd and BTLEServer write.",
+   "Describes, in Chinese, the report length check and the bluetoothd and BTLEServer log lines."
+  ],
+  [
+   "Research on how the process handles Siri Remote audio. The tool needs SIP disabled, and the page explains the risks.",
+   "Research on Siri Remote audio handling. The tool needs SIP disabled; the page explains the risks."
+  ],
+  [
+   "Background on a fixed 2022 Siri audio flaw. On macOS it involved the companion BTLEServerAgent, not this daemon.",
+   "Covers a fixed 2022 Siri audio flaw that on macOS involved the companion BTLEServerAgent, not this daemon."
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "corestoragehelperd",
+ "pairs": [
+  [
+   "Probably a root helper that connects CoreStorage, Apple's older volume manager, with the FileVault startup login data handled by the EFILogin framework. Apple does not document it.",
+   "Probably a root helper linking CoreStorage, Apple's older volume manager, with EFILogin's FileVault startup login data; undocumented by Apple."
+  ],
+  [
+   "launchd runs it as a root daemon, keeps it alive, and gives it one Mach service, com.apple.corestorage.corestoragehelperd. Its only entitlement is com.apple.private.efilogin-helper, which suggests that it talks to the separate efilogin-helper process. It links the EFILogin, OpenDirectory and Security frameworks, so its work probably involves user accounts and credentials. No source found confirms the exact task.",
+   "launchd keeps it alive with one Mach service, com.apple.corestorage.corestoragehelperd; its only entitlement, com.apple.private.efilogin-helper, suggests that it talks to the separate efilogin-helper process. It links EFILogin, OpenDirectory and Security, so it probably handles user accounts and credentials, but no source found confirms the exact task."
+  ],
+  [
+   "A third-party list of OS X 10.10 Yosemite launchd jobs already shows this daemon with the same label and path. It is still present in macOS 27.3.",
+   "A third-party list of OS X 10.10 Yosemite launchd jobs shows it with the same label and path, and macOS 27.3 still includes it."
+  ],
+  [
+   "Shows that the job existed in OS X 10.10 with the same path. It gives no description.",
+   "Shows the job in OS X 10.10 with the same path, without a description."
+  ]
+ ]
+}

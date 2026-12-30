@@ -1,0 +1,13 @@
+{
+ "slug": "cameraispdarwinsimd",
+ "pairs": [
+  [
+   "Probably part of the Mac's camera system, working with the camera's image signal processor. Apple does not describe it publicly, and its exact job is not known.",
+   "Probably part of the Mac's camera system, working with the image signal processor. Apple does not publicly describe it; its exact job is unknown."
+  ],
+  [
+   "Names it beside other built-in camera daemons. It gives no evidence for what this process does.",
+   "Names it beside other built-in camera daemons, without evidence for what it does."
+  ]
+ ]
+}

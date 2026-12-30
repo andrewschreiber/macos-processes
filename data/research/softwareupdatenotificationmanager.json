@@ -1,0 +1,133 @@
+{
+ "slug": "softwareupdatenotificationmanager",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the notifications about macOS software updates, such as an update that is available or a restart that is about to happen.",
+ "summary_basis": "documented",
+ "role": "It is a per-user launchd agent inside Apple's private SoftwareUpdate framework, although its man page calls it a system daemon. Published logs show it working as a client of softwareupdated, which it talks to about available updates. Logs also show it running the 60-second restart countdown and then restarting the Mac for an update. Apple says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Software Update in System Settings",
+  "macOS update notifications",
+  "Update Tonight",
+  "Restart countdown for updates",
+  "Managed update enforcement (MDM)"
+ ],
+ "busy": [
+  {
+   "trigger": "The list of available updates changes. A 2020 log shows it taking a short background power assertion while it handles the change.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/196c6171-613a-4663-9c42-ce7596c4afcc"
+  },
+  {
+   "trigger": "A user on macOS 12.5 reported that it and softwareupdated ran almost all the time and together used more than 200% CPU. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254097495"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To see why an update was scheduled or a restart happened, run: log show --last 1d --style compact --predicate 'process IN {\"softwareupdated\",\"SoftwareUpdateNotificationManager\"}'",
+   "risk": "It only reads the log. SOFA warns against running softwareupdate -l as root while you investigate, because that can cancel an armed install.",
+   "basis": "reported",
+   "source_url": "https://sofa.macadmins.io/updates/"
+  },
+  {
+   "step": "To stop automatic macOS installs, open System Settings > General > Software Update, click the info button next to Automatic Updates, and turn off Install macOS updates.",
+   "risk": "Security fixes in macOS updates then wait for you. This is not documented to stop notifications. In one reported case an update installed overnight against the user's settings.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/software-update-settings-on-mac-mchla7037245/mac"
+  },
+  {
+   "step": "To delay major upgrade notifications, set MajorOSUserNotificationDate to a future date in each user's com.apple.SoftwareUpdate preferences with the defaults command. The article gives the exact command.",
+   "risk": "Not documented by Apple. It was tested in 2024 around the Sonoma upgrade notice, so it may not work on newer versions. It only hides the notice and changes nothing else in Software Update.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/12/can-you-avoid-a-forced-upgrade-to-sonoma/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Notifications about macOS updates would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The restart countdown for an update may not appear or finish, because logs show this process taking part in that step.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.SoftwareUpdate.plist",
+   "note": "Per-user preferences. Holds MajorOSUserNotificationDate, which the process checks before it posts a major upgrade notification.",
+   "source_url": "https://eclecticlight.co/2024/02/12/can-you-avoid-a-forced-upgrade-to-sonoma/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "Notifications (com.apple.configuration.softwareupdate.settings)",
+   "effect": "For enforced updates on macOS 15 or later. True, the default, shows all enforcement notifications. False shows only the notice one hour before the deadline and the restart countdown.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0578d8b8a/web"
+  }
+ ],
+ "history": "Its man page is dated April 4, 2018, and an online archive lists that page under macOS Mojave.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/02/27/how-your-mac-can-update-macos-when-you-dont-want-it-to/",
+   "title": "How your Mac can update macOS when you don't want it to",
+   "site": "The Eclectic Light Company",
+   "date": "2025-02-27",
+   "adds": "Traces an unwanted overnight update from 15.1.1 to 15.3.1 through the log, from notification to restart.",
+   "quote": "Notification manager client, proceeding with countdown notification flow without confirmation",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/02/12/can-you-avoid-a-forced-upgrade-to-sonoma/",
+   "title": "Can you avoid a forced upgrade to Sonoma?",
+   "site": "The Eclectic Light Company",
+   "date": "2024-02-12",
+   "adds": "Shows how the process decides when to post a major upgrade notice, and how to delay it.",
+   "quote": "SoftwareUpdateNotificationManager SUOSUNotificationManager: Major OS time interval not elapsed, don't post notification",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://sofa.macadmins.io/updates/",
+   "title": "macOS update planner",
+   "site": "SOFA (Mac Admins)",
+   "date": null,
+   "adds": "Explains how overnight installs work on different macOS versions, with a log command to check one Mac.",
+   "quote": "process IN {\"softwareupdated\",\"SoftwareUpdateNotificationManager\"}",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.sudoade.com/ddm-software-update-logs-2/",
+   "title": "DDM Software Update Logs",
+   "site": "sudoade.com",
+   "date": null,
+   "adds": "Log lines from a managed update to macOS 14.1.1, including the forced restart by this process.",
+   "quote": "SoftwareUpdateNotificationManager[1774]: Restarting for software update (forced=1)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

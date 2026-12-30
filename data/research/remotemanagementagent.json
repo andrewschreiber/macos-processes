@@ -1,0 +1,97 @@
+{
+ "slug": "remotemanagementagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles declarative device management for the logged-in user. It talks to an organization's management server, processes the configuration it receives, and reports status back.",
+ "summary_basis": "documented",
+ "role": "This is the per-user counterpart of the system daemon remotemanagementd. In published logs it fetches declarations that arrive on the user channel and they apply in user scope. Declarations are settings and rules that a device management service defines, and the Mac works to maintain that state on its own. Its launchd job also registers Apple push notification services.",
+ "features": [
+  "Declarative device management",
+  "Device management (MDM) enrollment",
+  "Work or school configuration profiles"
+ ],
+ "busy": [
+  {
+   "trigger": "The management service sends new or changed declarations for the user, and the agent fetches them.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "trigger": "The agent starts and runs migration checks on its local database. A macOS Sequoia log shows this lasting under a second.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  },
+  {
+   "trigger": "Status reports: declarative management sends one when a relevant status item changes, and a full report every 24 hours.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/depb1bab77f8/web"
+  }
+ ],
+ "normal": "The log message \\\"Last declarations token received matches last one processed; ignoring fetch declaration items\\\" means it skipped a fetch because nothing had changed. It is not an error by itself.",
+ "fixes": [
+  {
+   "step": "Watch its log while the problem happens: log stream --predicate 'senderImagePath contains \"RemoteManagement.framework\"'",
+   "risk": "Read-only. The output can include organization identifiers, so review it before you share it.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Declarations sent on the user channel would probably not be fetched or updated for the logged-in user.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The management server would probably stop receiving declarative status reports for that user.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.RemoteManagementAgent.plist",
+   "note": "The launchd job, listed in the man page.",
+   "source_url": null
+  },
+  {
+   "path": "~/Library/Application Support/com.apple.RemoteManagementAgent/Database/RemoteManagement.sqlite",
+   "note": "Its Core Data database, as seen in a macOS Sequoia log. The location may differ in later versions.",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "network": "It uses HTTP to talk to the organization's Remote Management server, to get configuration and send status. Its launchd job also registers production and development Apple push notification services.",
+ "mdm": [],
+ "history": "The man page is dated May 7, 2020. Apple lists the declarative management check-in request as available on macOS from version 13.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "title": "WDAC for macOS? App Control on macOS 27 with Intune",
+   "site": "intuneirl.com",
+   "date": "2026-10-01",
+   "adds": "Annotated macOS 27 logs show how the user agent and the system daemon split the work.",
+   "quote": "The user-side agent, RemoteManagementAgent, logs",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Gives log commands for declarative management and a long sample that includes this agent starting.",
+   "quote": "Started RemoteManagementAgent",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

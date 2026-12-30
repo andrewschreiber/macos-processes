@@ -1,0 +1,45 @@
+{
+ "slug": "financed",
+ "pairs": [
+  [
+   "Helps the passd process manage Apple Pay and Wallet operations. It is a background part of Apple's FinanceKit framework.",
+   "Background part of Apple's FinanceKit framework that helps passd manage Apple Pay and Wallet operations."
+  ],
+  [
+   "Apple's man page calls it the Apple Pay & Wallet daemon and says users cannot use it directly. It runs as a launchd agent for the logged-in user. Apple describes FinanceKit as the framework for on-device financial data, Apple Cash, Apple Card and orders in Wallet. The names of its Mach services suggest that it also hosts the finance store and bank connections, but Apple does not document that.",
+   "It runs as a launchd agent for the logged-in user, who cannot use it directly, and FinanceKit covers on-device financial data, Apple Cash, Apple Card and Wallet orders. Its Mach service names suggest that it also hosts the finance store and bank connections, but Apple does not document that."
+  ],
+  [
+   "The man page is dated October 13, 2020. The macOS 13.6.5 manual already includes financed with the same description. The first macOS version that had it is not known.",
+   "The man page is dated October 13, 2020, and macOS 13.6.5 already includes financed. The first macOS version that had it is not known."
+  ],
+  [
+   "System Settings > Wallet & Apple Pay > Add Orders to Wallet. This controls only whether Apple Pay orders made on the Mac appear on your iPhone. No documented switch turns off financed itself.",
+   "System Settings > Wallet & Apple Pay > Add Orders to Wallet controls only whether Apple Pay orders made on the Mac appear on your iPhone. No documented switch turns off financed."
+  ],
+  [
+   "Probably Apple's push notification service and iCloud, based on its entitlements. A developer's iPhone logs show financed receiving pushes for Wallet order updates. Apple's documentation says merchants provide order packages through their own web service.",
+   "Probably Apple's push notification service and iCloud, based on its entitlements. Apple says merchants provide order packages through their own web service."
+  ],
+  [
+   "A merchant sends an update for a tracked order. A developer's iPhone logs show financed receiving the push message. The same behavior on a Mac is not confirmed.",
+   "A merchant updates a tracked order. A developer's iPhone logs show financed receiving the push; this is not confirmed on a Mac."
+  ],
+  [
+   "Probably syncing its data through iCloud. It holds CloudKit entitlements.",
+   "Probably syncing through iCloud, as it holds CloudKit entitlements."
+  ],
+  [
+   "Probably order tracking: orders in Wallet may not be added or updated.",
+   "Probably order tracking: Wallet orders may not be added or updated."
+  ],
+  [
+   "Probably some Apple Pay and Wallet operations, because passd relies on its support.",
+   "Probably some Apple Pay and Wallet operations, because passd relies on it."
+  ],
+  [
+   "Online copy of Apple's man page, which shows that the process was already in macOS 13.",
+   "Apple's man page online, showing the process was already in macOS 13."
+  ]
+ ]
+}

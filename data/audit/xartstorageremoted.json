@@ -1,0 +1,48 @@
+{
+ "slug": "xartstorageremoted",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Support for multiple partitions and multiple users. Apple's man page says the daemon is required for both and must not be unloaded.",
+   "url": "https://www.unix.com/man_page/mojave/8/xartstorageremoted/",
+   "verdict": "supported",
+   "why": "The man page says: \"This daemon is required for multi-partitions and multi-users support\" and \"xartstorageremoted must not be unloaded\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Last Week on My Mac: Intricacies of the boot disk\" (2021-01-10) is about this process (score 1/2). Names the daemon as the first sign of xART on Macs and looks at the odd xarts folder and volume. Quote: The first time that xART appeared on Macs is in xartstorageremoted, the xART Remote Storage Daemon, which listens for storage access requests from T1/T2 chips.",
+   "url": "https://eclecticlight.co/2021/01/10/last-week-on-my-mac-intricacies-of-the-boot-disk/",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but the article is about the boot disk layout on Intel and M1 Macs. It names the daemon in one sentence only.",
+   "fix": "Boot disk layout on Intel and M1 Macs. Mentions the daemon once, as the first appearance of xART on Macs.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Explainer: xART and nonces\" (2021-07-03) is about this process (score 0/2). Explains xART, the technology behind the daemon, and the replay attacks it blocks. Does not name the daemon. Quote: The purpose of xART is to block a class of attacks",
+   "url": "https://eclecticlight.co/2021/07/03/explainer-xart-and-nonces/",
+   "verdict": "supported",
+   "why": "The page explains xART and replay attacks in depth and contains the quote. It does not name the daemon, and the description says so.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

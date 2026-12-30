@@ -1,0 +1,25 @@
+{
+ "slug": "userauthd",
+ "pairs": [
+  [
+   "Manages the data that macOS uses to authenticate users, such as password verifiers, recovery keys and smart cards. It handles login, logout, lock, unlock and verification.",
+   "Manages macOS user authentication data, such as password verifiers, recovery keys and smart cards, and handles login, logout, lock, unlock and verification."
+  ],
+  [
+   "It is a launchd daemon that runs as root and belongs to the LocalAuthentication framework. Its man page says it can add, remove and reset authentication methods, including SRP and NTLM verifiers. It also tracks whether each method is available or locked out. Its entitlements refer to the system keystore and Apple Credential Manager, and the man page says not to run it directly.",
+   "This root launchd daemon in the LocalAuthentication framework can add, remove and reset authentication methods, including SRP and NTLM verifiers, and tracks whether each is available or locked out, per its man page, which says not to run it directly. Its entitlements refer to the system keystore and Apple Credential Manager."
+  ],
+  [
+   "Its man page is dated August 5, 2025. In a post excerpted by Michael Tsai in October 2026, Bob Gendler calls the daemon new. He believes it is behind a change in keychain unlocking after macOS 26.4, but the excerpt presents this as his belief, not as confirmed.",
+   "Its man page is dated August 5, 2025. In a post excerpted by Michael Tsai in October 2026, Bob Gendler calls the daemon new and believes, without confirmation in the excerpt, that it is behind a keychain unlocking change after macOS 26.4."
+  ],
+  [
+   "Discusses a keychain unlocking change after macOS 26.4 that one author suspects userauthd caused.",
+   "Discusses the keychain unlocking change that one author suspects userauthd caused."
+  ],
+  [
+   "Online copy of Apple's man page, readable without a Mac.",
+   "Apple's man page, readable without a Mac."
+  ]
+ ]
+}

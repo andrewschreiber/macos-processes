@@ -1,0 +1,63 @@
+{
+ "slug": "reminderswidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the content of the Reminders widgets that you place on the Mac desktop or in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Reminders.app, and it links Apple's WidgetKit and SwiftUI frameworks. Its private entitlement com.apple.private.remindd suggests that it gets reminder data through remindd, the Reminders background service. Apple says that WidgetKit draws widgets in a separate process, so a widget extension is not continually active even when its widget is on screen. It runs in the app sandbox and has no launchd job of its own in the data for this entry.",
+ "features": [
+  "Reminders app",
+  "Reminders widgets on the desktop",
+  "Reminders widgets in Notification Center"
+ ],
+ "busy": [
+  {
+   "trigger": "A widget reload. Apple says that reloading widgets uses system resources, and that each active widget has its own daily reload budget.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  },
+  {
+   "trigger": "Checking off an item in the widget. Apple's widget guide says reloads caused by a button or switch in a widget do not count against the budget.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  }
+ ],
+ "normal": "Apple says widget extensions are not continually active. A frequently viewed widget typically gets 40 to 70 budgeted refreshes a day, so short, occasional activity fits the design. This is general WidgetKit guidance, not specific to Reminders.",
+ "fixes": [
+  {
+   "step": "If the process stays busy, Control-click each Reminders widget in Notification Center and choose Remove Widget. For desktop widgets, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "You lose the at-a-glance list and must add and set up the widget again later. That this calms the process is reasoning, not a confirmed fix.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  }
+ ],
+ "setting": "To hide all desktop widgets, not only Reminders: System Settings > Desktop & Dock > Widgets, then deselect On Desktop next to Show Widgets. Apple does not say whether this stops the process.",
+ "breaks": [
+  {
+   "what": "Reminders widgets would probably stop updating, and checking off items in them may not work.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections, iCloud services and Apple push notifications. No source found says which servers it contacts itself.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/reminders/use-reminders-widgets-remn83e1a96e/mac",
+   "title": "Use Reminders widgets on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's guide to what the Reminders widgets do and how to use several lists. It does not name the process.",
+   "quote": "Reminders widgets are interactive—you can check off completed items right in the widget.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

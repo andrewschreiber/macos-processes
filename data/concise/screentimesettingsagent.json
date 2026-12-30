@@ -1,0 +1,37 @@
+{
+ "slug": "screentimesettingsagent",
+ "pairs": [
+  [
+   "Probably manages Screen Time settings in the background, including iCloud sync and requests for more time, website access or a blocked app.",
+   "Probably manages Screen Time settings, including iCloud sync and requests for more time, website access or a blocked app."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private ScreenTimeSettingsFoundation framework. Its launchd job registers services named AskForMoreTime, AskToBrowse and AskToUnblockApplication, plus one for Apple push notifications. Its entitlements cover CloudKit, Family Sharing data, usage tracking and applying managed settings. It is a separate program from ScreenTimeAgent, which has its own reports of high CPU use.",
+   "This per-user launchd agent sits inside Apple's private ScreenTimeSettingsFoundation framework and registers services named AskForMoreTime, AskToBrowse and AskToUnblockApplication; its entitlements also cover Family Sharing data, usage tracking and applying managed settings. It is separate from ScreenTimeAgent, which has its own reports of high CPU use."
+  ],
+  [
+   "System Settings > Screen Time > App & Website Activity (scroll down) turns Screen Time off. This also ends usage reports, downtime and app limits. Apple does not say whether this process then stops running.",
+   "System Settings > Screen Time > App & Website Activity (scroll down) turns off Screen Time, including usage reports, downtime and app limits. Apple does not say whether this process then stops running."
+  ],
+  [
+   "Probably connects to iCloud (CloudKit) to sync Screen Time settings and to Apple's push notification service for updates. This is inferred from its entitlements and its com.apple.aps launchd service.",
+   "Probably connects to iCloud (CloudKit) to sync settings and to Apple's push notification service for updates, inferred from its entitlements and com.apple.aps launchd service."
+  ],
+  [
+   "Probably when Screen Time settings change or sync through iCloud, based on its CloudKit and push notification entitlements.",
+   "Probably when Screen Time settings change or sync through iCloud, based on its entitlements."
+  ],
+  [
+   "Probably when a family member sends or answers a request for more time, a website or a blocked app, based on its launchd service names.",
+   "Probably when a family member sends or answers a Screen Time request, based on its launchd service names."
+  ],
+  [
+   "Probably requests for more time, website access or a blocked app would not be handled on this Mac.",
+   "Probably Screen Time requests would not be handled on this Mac."
+  ],
+  [
+   "Probably Screen Time settings would not stay in sync with other devices or family members.",
+   "Probably Screen Time settings would not sync with other devices or family members."
+  ]
+ ]
+}

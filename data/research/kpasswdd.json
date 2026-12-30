@@ -1,0 +1,117 @@
+{
+ "slug": "kpasswdd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Kerberos 5 password changing server. It receives password change requests over the network and writes them to the Kerberos database on a Mac that acts as the master KDC.",
+ "summary_basis": "documented",
+ "role": "It is part of Heimdal, the Kerberos implementation in macOS. A KDC (key distribution center) is the server that issues Kerberos tickets. The man page says kpasswdd should run only on the master KDC, because it changes the database directly. In the source that Apple publishes, the launchd job ties keeping it alive to the path /Library/Preferences/edu.mit.Kerberos.kadmind.launchd.",
+ "features": [
+  "Kerberos password changes",
+  "Kerberos KDC hosted on a Mac"
+ ],
+ "busy": [
+  {
+   "trigger": "Password change requests that arrive from Kerberos clients. The server processes each one as it arrives.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/kpasswdd.8.html"
+  }
+ ],
+ "normal": "The man page says it should run only on the master KDC. If it runs on a Mac that nobody set up as a Kerberos server, find out why.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Clients of a KDC hosted on this Mac probably cannot change their Kerberos passwords through the kpasswd service. A Mac that is only a client of another KDC should not depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/krb5kdc",
+   "note": "KDC data folder. The sandbox profile in Apple's published source lets kpasswdd write here.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kpasswdd.sb"
+  },
+  {
+   "path": "/private/var/log/krb5kdc/kadmin.log",
+   "note": "Log file that the same sandbox profile lets it write.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kpasswdd.sb"
+  },
+  {
+   "path": "/Library/Preferences/edu.mit.Kerberos.kadmind.launchd",
+   "note": "The launchd job in Apple's published source ties keeping the process alive to the state of this path.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/com.apple.Kerberos.kpasswdd.plist"
+  }
+ ],
+ "network": "It listens for password change requests from Kerberos clients. The man page gives UDP port 464 (service kpasswd) as the default. Apple's published source code opens a TCP listener on the same port too.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2021-30697",
+   "component": "Heimdal",
+   "impact": "A local user may be able to leak sensitive user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  },
+  {
+   "id": "CVE-2021-30710",
+   "component": "Heimdal",
+   "impact": "A malicious application may cause a denial of service or potentially disclose memory contents",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  },
+  {
+   "id": "CVE-2021-30683",
+   "component": "Heimdal",
+   "impact": "A malicious application could execute arbitrary code leading to compromise of user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kpasswd/kpasswdd.c",
+   "title": "kpasswdd.c in Apple's Heimdal source",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Shows the messages it logs, such as client addresses and failed changes, and how it checks permission.",
+   "quote": "Changing password for %s",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/com.apple.Kerberos.kpasswdd.plist",
+   "title": "com.apple.Kerberos.kpasswdd.plist",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "The launchd job as Apple publishes it, with the path condition for keeping the process alive.",
+   "quote": "com.apple.Kerberos.kpasswdd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kpasswdd.sb",
+   "title": "kpasswdd.sb sandbox profile",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Lists the files, Mach services and network access that the published profile allows. Useful as a baseline for defenders.",
+   "quote": "/private/var/log/krb5kdc/kadmin.log",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

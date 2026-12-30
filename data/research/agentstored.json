@@ -1,0 +1,88 @@
+{
+ "slug": "agentstored",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably stores and manages your Siri conversation sessions on this Mac. Apple's man page says only that it powers \"agent session\" on this device.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. Its launchd job offers services named agentSessionStore and agentMediaStore, plus one for Siri transcript turns. A forensic researcher found Siri app conversations in a database called AgentSessionStore.sqlite, inside a folder named AgentSessionKit. That researcher does not name the process that writes it, so the link to agentstored is an inference from the matching names.",
+ "features": [
+  "Siri app",
+  "Siri",
+  "Apple Intelligence"
+ ],
+ "busy": [
+  {
+   "trigger": "One user on macOS 27 reported it at 100% of one core nonstop, even after a reboot, with about 39 GB written to disk. No cause is known.",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/"
+  },
+  {
+   "trigger": "Probably does work when you talk to Siri, since most Siri interactions also get saved to the Siri app's history.",
+   "basis": "inferred",
+   "source_url": "http://www.swiftforensics.com/2026/11/siri-app-conversations.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the saving and reopening of Siri conversations.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Daemon Containers/<UUID>/Data/AgentSessionKit/AgentSessionStore.sqlite",
+   "note": "Siri app conversation history. The UUID differs on each Mac. That agentstored owns this file is inferred from the names. Treat it as private data.",
+   "source_url": "http://www.swiftforensics.com/2026/11/siri-app-conversations.html"
+  }
+ ],
+ "network": "Probably iCloud and Apple's push service. Its entitlements include CloudKit and push notifications, and it has a push Mach service. Apple says Siri conversation history syncs between devices on the same Apple Account, but does not name this process.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "http://www.swiftforensics.com/2026/11/siri-app-conversations.html",
+   "title": "Siri app conversations",
+   "site": "swiftforensics.com",
+   "date": "2026-11-15",
+   "adds": "Explains the tables in the Siri conversation database, how attachments are referenced, and how removed entries are marked.",
+   "quote": "Every event is stored in the ZAGENTSESSIONEVENTENTITY table",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/",
+   "title": "macOS 27 Battery Drain Overnight? Find What Wakes Your Mac",
+   "site": "macos-tahoe.com",
+   "date": "2026",
+   "adds": "Summarizes a MacRumors report of constant CPU use and lists two attempted fixes that did not help.",
+   "quote": "Case Study 2: agentstored, and Why There Is No Fix Yet",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/mac-help/q7ny3g54v9lk",
+   "title": "Siri AI: Use the Siri app on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Shows how to delete Siri conversations and choose how long they are kept. It does not name agentstored.",
+   "quote": "view your conversation history, which syncs across platforms when you're signed in to the same Apple Account",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "slug": "swcd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks which apps and websites belong together, for features built on Associated Domains such as universal links and shared web credentials.",
+ "summary_basis": "documented",
+ "role": "An app lists its web domains in an entitlement, and each site publishes an apple-app-site-association file that names its apps. When an app is installed, macOS tries to download that file and verify the domains. Since macOS 11 the request goes to an Apple-managed content delivery network, not to the site's own server. Managed single sign-on extensions depend on the same validation, through the authsrv service.",
+ "features": [
+  "Universal links (web links that open in an app)",
+  "Shared web credentials and Password AutoFill",
+  "Handoff between apps and websites",
+  "Enterprise single sign-on extensions and Platform SSO"
+ ],
+ "busy": [
+  {
+   "trigger": "An app with associated domains was installed. The system then tries to download and verify the association file for each domain.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/xcode/supporting-associated-domains.json"
+  },
+  {
+   "trigger": "The periodic update check. Devices look for new association files about once per week after an app is installed.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/xcode/supporting-associated-domains.json"
+  }
+ ],
+ "normal": "A connection to Apple's association file servers after an app install, or about once a week, fits Apple's description. To watch validation and see errors, Microsoft suggests: sudo swcutil watch --verbose",
+ "fixes": [
+  {
+   "step": "For your own domain, run sudo swcutil dl -d <domain> to test the download. Then run sudo swcutil verify -d <domain> -j <file> to check the file's contents.",
+   "risk": "Low. These commands are for diagnosis and do not repair a wrong file on the server.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/technotes/tn3155-debugging-universal-links.json"
+  },
+  {
+   "step": "On managed networks, exempt app-site-association.cdn-apple.com and app-site-association.networking.apple from HTTPS inspection.",
+   "risk": "Your inspection tool no longer sees the content of traffic to these two hosts.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/101555"
+  },
+  {
+   "step": "If a single sign-on extension stops activating after a macOS update, Microsoft advises sudo killall swcd, then sudo swcutil reset.",
+   "risk": "The reset affects associated domains for every app, not only the broken one. Microsoft says it sometimes does not fully clear the cache.",
+   "basis": "reported",
+   "source_url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension"
+  },
+  {
+   "step": "If an app has an outdated association file, reinstall the app to download a newer copy.",
+   "risk": "Removing an app can remove its local data. Apple's CDN may still hold the old file, and Apple offers no direct way to invalidate it.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/technotes/tn3155-debugging-universal-links.json"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "With its connections blocked, universal links for newly installed third-party apps can fail to register, so links stay in the browser.",
+   "basis": "reported",
+   "source_url": "https://lapcatsoftware.com/articles/universal-links2.html"
+  },
+  {
+   "what": "Enterprise single sign-on extensions can fail to activate when their associated domains are not validated.",
+   "basis": "reported",
+   "source_url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin"
+  },
+  {
+   "what": "Probably password sharing between an app and its website, because the daemon provides the Shared Web Credentials service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Downloads association files from Apple's CDN: app-site-association.cdn-apple.com and app-site-association.networking.apple, port 443. Developer mode or a managed direct-download setting makes the Mac contact the domain itself. Apple says its services fail connections that use HTTPS inspection.",
+ "mdm": [
+  {
+   "key": "com.apple.associated-domains: Configuration",
+   "effect": "Required array that maps app identifiers to their associated domains, each written as service:domain. macOS 10.15 and later.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/associateddomains.json"
+  },
+  {
+   "key": "com.apple.associated-domains: Configuration > EnableDirectDownloads",
+   "effect": "If true, the Mac downloads the domain's data directly, not through the CDN. Works only if the app's entitlement uses ?mode=managed. macOS 11 and later.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/associateddomains/configurationitem.json"
+  }
+ ],
+ "history": "Its man page is dated November 20, 2016. Starting with macOS 11, association files come from an Apple-managed CDN instead of directly from each website.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin",
+   "title": "Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices",
+   "site": "Microsoft Learn",
+   "date": "2026-06-15",
+   "adds": "Shows how to read swcd validation output and find TLS inspection problems on managed Macs.",
+   "quote": "Apple provides a command line utility called swcutil that allows for monitoring the progress of the associated domain validation.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://lapcatsoftware.com/articles/universal-links2.html",
+   "title": "Universal Links Revisited",
+   "site": "lapcatsoftware.com",
+   "date": "2023-01-16",
+   "adds": "A Mac developer shows swcd connecting after an app install, and what blocking it does to universal links.",
+   "quote": "Universal Links on the Mac operate via the swcd (Shared Web Credentials Daemon, /usr/libexec/swcd) process.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+   "title": "macOS Platform single sign-on known issues and troubleshooting",
+   "site": "Microsoft Learn",
+   "date": "2026-12-08",
+   "adds": "Lists the hosts to exempt from TLS inspection and the swcd reset after a system update.",
+   "quote": "Open the Terminal app and enter the following command to kill the swcd process.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://fleetdm.com/guides/set-up-platform-sso-with-keycloak",
+   "title": "Set up Platform SSO with Keycloak",
+   "site": "Fleet",
+   "date": null,
+   "adds": "Explains the managed associated domains payload and a reset run in the logged-in user's session.",
+   "quote": "To force a re-check, reset swcd in the console user's session",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "slug": "commcenter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "CommCenter lets the Mac make and receive phone calls. It is part of Apple's CoreTelephony framework.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user and is kept alive, so it is present even when no call is active. It offers Mach services that other software uses to reach CoreTelephony. Its entitlements cover CallKit, Apple push notifications, Apple's identity messaging service (IDS), CloudKit and network settings. Apple's man page says it should not be started directly.",
+ "features": [
+  "Calls from iPhone",
+  "FaceTime app",
+  "Phone app",
+  "Wi-Fi calling on other devices"
+ ],
+ "busy": [
+  {
+   "trigger": "One user linked heavy CommCenter activity and battery drain to Wi-Fi calling. It stopped after they turned off Calls from iPhone. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Open FaceTime, choose FaceTime > Settings, click General and deselect Calls From iPhone. One user reported that this stopped heavy CommCenter activity.",
+   "risk": "The Mac no longer makes or receives calls through your iPhone until you select the option again.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351"
+  }
+ ],
+ "setting": "FaceTime > Settings > General > Calls From iPhone (deselect). This turns off iPhone calls on the Mac. It is not documented to stop the process itself.",
+ "breaks": [
+  {
+   "what": "Making and receiving phone calls on the Mac would probably stop working, because the man page names this as its function.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its launchd job and entitlements show that it uses Apple's push notification service, IDS messaging and CloudKit. No source found lists the exact servers it contacts.",
+ "mdm": [],
+ "history": "Its man page is dated March 31, 2017, but a forum thread already reports a CommCenter crash on OS X El Capitan. Apple says iPhone calls on a Mac need OS X Yosemite 10.10 or later.",
+ "cves": [
+  {
+   "id": "CVE-2023-27936",
+   "component": "CommCenter",
+   "impact": "An app may be able to cause unexpected system termination or write kernel memory.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/120945"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351",
+   "title": "CommCenter and WiFi Calling",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user's account of battery drain and the FaceTime setting that stopped it.",
+   "quote": "Thinking it might have something to do with WiFi Calling, here's what I did to stop CommCenter",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251453589",
+   "title": "CommCenter process sustained >100% CPU Load",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of sustained high CPU use, with no confirmed cause found.",
+   "quote": "Today I have 'CommCenter' spinning up with 125% cpu usage, fans on full blast and 30 hours of CPU time.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7520833",
+   "title": "El Capitan CommCenter quit unexpectedly?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Includes a crash report from OS X El Capitan showing the same framework path.",
+   "quote": "CommCenter quit unexpectedly?",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

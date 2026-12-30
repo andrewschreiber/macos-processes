@@ -1,0 +1,61 @@
+{
+ "slug": "reminderswidgetextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A widget reload. Apple says that reloading widgets uses system resources, and that each active widget has its own daily reload budget.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says reloading widgets consumes system resources, and that WidgetKit maintains different budgets for each active widget, applied to a 24-hour period.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Checking off an item in the widget. Apple's widget guide says reloads caused by a button or switch in a widget do not count against the budget.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "overstated",
+   "why": "The page holds the budget fact: reloads are not counted when the widget performs an app intent, such as when the user taps a button or toggles a switch. It does not mention Reminders or checking off an item, and the claim does not say that this link is an inference.",
+   "fix": "Probably checking off an item in the widget. Apple says reloads caused by a button or switch do not count against the budget.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If the process stays busy, Control-click each Reminders widget in Notification Center and choose Remove Widget. For desktop widgets, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button. Risk: You lose the at-a-glance list and must add and set up the widget again later. That this calms the process is reasoning, not a confirmed fix.",
+   "url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The page gives Control-click then Remove Widget in Notification Center, and Edit Widgets then the Remove button for the desktop. Its removal steps say click the wallpaper, while its steps for adding widgets say Control-click the wallpaper to choose Edit Widgets, so the route is on the page. The risk says that the calming effect is reasoning.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use Reminders widgets on Mac\" (null) is about this process (score 1/2). Apple's guide to what the Reminders widgets do and how to use several lists. It does not name the process. Quote: Reminders widgets are interactive—you can check off completed items right in the widget.",
+   "url": "https://support.apple.com/guide/reminders/use-reminders-widgets-remn83e1a96e/mac",
+   "verdict": "supported",
+   "why": "The page contains the exact quote. It covers what the Reminders widgets do and adding several widgets, each with its own size and list. The description says that the page does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "mapssyncd",
+ "pairs": [
+  [
+   "Handles the user data of the Maps app and syncs it through iCloud.",
+   "Handles Maps user data and syncs it through iCloud."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, separate from the Maps app window. It offers Mach services for the MapsSync store, cache and sync service. Its entitlements cover CloudKit and Apple push notifications. Apple says Maps syncs pinned locations, recents, visited places and guides with end-to-end encryption, for users who sign in with two-factor authentication.",
+   "This launchd agent runs as the logged-in user and offers Mach services for the MapsSync store, cache and sync service. Apple says Maps syncs pinned locations, recents, visited places and guides with end-to-end encryption, for users who sign in with two-factor authentication."
+  ],
+  [
+   "It syncs Maps user data with iCloud, according to its man page. Its entitlements and Mach services show that it uses CloudKit and the Apple Push Notification service. No source found lists its exact hosts.",
+   "It syncs with iCloud, according to its man page. Its entitlements and Mach services show that it uses CloudKit and the Apple Push Notification service. No source found lists its exact hosts."
+  ],
+  [
+   "Probably when Maps data changes on this Mac or on another device with the same Apple Account, because it then has data to sync.",
+   "Probably when Maps data changes on this Mac or another device with the same Apple Account."
+  ],
+  [
+   "Probably pinned locations, guides, recents and visited places in Maps stop syncing between this Mac and other devices.",
+   "Probably pinned locations, guides, recents and visited places stop syncing between this Mac and other devices."
+  ],
+  [
+   "Maps may fail to load or save this data on the Mac, because the man page says the process also handles user data operations.",
+   "Maps may fail to load or save this data, because the man page says the process also handles user data operations."
+  ],
+  [
+   "For VM image builders: lists this agent among services to disable. The scripts require SIP off and warn against unmodified use.",
+   "For VM image builders: lists this agent among services to disable. Scripts require SIP off and warn against unmodified use."
+  ],
+  [
+   "Memory audit of an idle iOS 27 simulator, not macOS. Lists the job as registered but not running.",
+   "Memory audit of an idle iOS 27 simulator, not macOS: job registered but not running."
+  ]
+ ]
+}

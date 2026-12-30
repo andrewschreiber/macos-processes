@@ -1,0 +1,35 @@
+{
+ "slug": "perfpowertelemetryclientregistrationservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"PerfPowerTelemetryClientRegistrationService is missing from my system\" (null) is about this process (score 2/2). A user reports the service missing after upgrading to macOS 15 and iOS 18. We saw no answer. Quote: PerfPowerTelemetryClientRegistrationService is missing from my system",
+   "url": "https://developer.apple.com/forums/thread/757239",
+   "verdict": "supported",
+   "why": "The thread title matches the quote. The post says the service is missing since upgrading to MacOS15/IOS18, and the page shows 0 replies.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mac m2 / os 13.6 / obsidian 1.4.13 / obsidian 1.4.13 killed by system after launched\" (2023-09-26) is about this process (score 0/2). App launch log that lists the service among others. It does not show the service causing the crash. Quote: Service stub created for com.apple.PerfPowerTelemetryClientRegistrationService",
+   "url": "https://forum.obsidian.md/t/mac-m2-os-13-6-obsidian-1-4-13-obsidian-1-4-13-killed-by-system-after-launched/68193",
+   "verdict": "supported",
+   "why": "The app launch log has the quoted line twice, for the main and helper processes. The thread finds no cause for the app quitting and does not blame this service.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

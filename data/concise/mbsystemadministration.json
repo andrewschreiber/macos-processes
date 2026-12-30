@@ -1,0 +1,41 @@
+{
+ "slug": "mbsystemadministration",
+ "pairs": [
+  [
+   "A helper for Setup Assistant, the app that guides you through setting up a Mac. It configures system-level settings on the app's behalf.",
+   "Configures system-level settings for Setup Assistant, the app that guides you through setting up a Mac."
+  ],
+  [
+   "It is a launchd daemon that runs as root and sits inside the Setup Assistant app bundle. Apple's man page says it is not meant to be invoked directly. Microsoft researchers reported in 2023 that it also passes requests from Migration Assistant to Setup Assistant, and refuses callers that lack a required entitlement. They described it as running as the hidden user _mbsetupuser, while the macOS 27.3 launchd job runs as root.",
+   "This launchd daemon sits inside the Setup Assistant app bundle, and Apple's man page says it is not meant to be invoked directly. Microsoft researchers reported in 2023 that it refuses callers lacking a required entitlement and runs as the hidden user _mbsetupuser, while the macOS 27.3 launchd job runs as root."
+  ],
+  [
+   "It was already present in OS X 10.11.1, where a blog post shows its log messages. Its man page is dated November 10, 2016.",
+   "A blog post shows its log messages in OS X 10.11.1, and its man page is dated November 10, 2016."
+  ],
+  [
+   "Setting up a Mac with Setup Assistant, when system-level settings are applied. Its man page gives this as its job.",
+   "Setting up a Mac with Setup Assistant, when system-level settings are applied, per its man page."
+  ],
+  [
+   "Starting a transfer with Migration Assistant, which sends its requests to Setup Assistant through this process.",
+   "Starting a Migration Assistant transfer, which sends requests to Setup Assistant through this process."
+  ],
+  [
+   "Setup Assistant would probably be unable to apply system-level settings.",
+   "Setup Assistant probably could not apply system-level settings."
+  ],
+  [
+   "Migration Assistant would probably be unable to hand its transfer to Setup Assistant, because this process relays the requests.",
+   "Migration Assistant probably could not hand its transfer to Setup Assistant."
+  ],
+  [
+   "Explains how this process links Migration Assistant and Setup Assistant, in research on a flaw Apple has since fixed.",
+   "Explains how this process links Migration Assistant and Setup Assistant, in research on a since-fixed flaw."
+  ],
+  [
+   "Old login freeze with log lines from this process. The author's workaround disables a system daemon and is unverified.",
+   "Old login freeze with this process's log lines. The author's unverified workaround disables a system daemon."
+  ]
+ ]
+}

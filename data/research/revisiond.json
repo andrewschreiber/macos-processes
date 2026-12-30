@@ -1,0 +1,158 @@
+{
+ "slug": "revisiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the saved versions of documents. These are the older copies you see when you choose File > Revert To > Browse All Versions in an app.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the storage manager for document revisions created by applications and system services. It runs as root, starts at load and is kept alive by launchd. The versions sit in a hidden, protected database on each volume, separate from the documents. It also offers a cache-delete service, which suggests that macOS can ask it to free space.",
+ "features": [
+  "File > Revert To > Browse All Versions",
+  "Document versions in Pages, Numbers, TextEdit and Preview",
+  "System Data in Storage settings"
+ ],
+ "busy": [
+  {
+   "trigger": "Apps save document versions. This happens every hour, more often during many changes, and when you open, save, duplicate, lock, rename or revert a document.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/view-and-restore-past-versions-of-documents-mh40710/mac"
+  },
+  {
+   "trigger": "Housekeeping of the version store runs after startup and may run again at intervals.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  },
+  {
+   "trigger": "Large files with many saved versions make the store grow. In some cases it exceeds 100 GB.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  }
+ ],
+ "normal": "It is normal for it to run all the time as root. In Activity Monitor you may need View > All Processes to see it. A version store that grows very large is the most commonly reported problem.",
+ "fixes": [
+  {
+   "step": "To remove one saved version, open the document, browse to that version, show the menu bar and choose File > Revert To > Delete This Version.",
+   "risk": "Treat it as permanent. Deleted versions are reported to be unrecoverable, and they are not in backups.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/view-and-restore-past-versions-of-documents-mh40710/mac"
+  },
+  {
+   "step": "To drop all versions of a large document, duplicate it in the Finder, delete the original and rename the duplicate. Then restart so that housekeeping can reclaim the space.",
+   "risk": "You lose every earlier version of that document. Check that the duplicate opens before you delete the original.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  },
+  {
+   "step": "If the whole Mac hangs and a spindump shows processes blocked by revisiond in removexattr, update to macOS 26.4 or later. Apple confirmed a fix for this APFS deadlock there.",
+   "risk": "This fixes only that rare deadlock. It does not shrink a large version store.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/819540?page=2"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Browsing and restoring earlier versions of documents would probably fail, and apps could not store new versions.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "If its database folder is missing, versions seem to work while the app is open but are not kept after it closes, one user reports.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/09/06/troubleshooting-macos-versioning/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Volumes/Data/.DocumentRevisions-V100",
+   "note": "Version store of the Data volume. Other APFS and HFS+ volumes can have one at their root. Deleting it destroys all saved versions on that volume.",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  },
+  {
+   "path": ".DocumentRevisions-V100/db-V1/db.sqlite",
+   "note": "Database that lists the saved versions.",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  },
+  {
+   "path": ".DocumentRevisions-V100/.cs",
+   "note": "Chunk store that holds the version data. It usually accounts for the size of the folder.",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  },
+  {
+   "path": ".DocumentRevisions-V100/LibraryStatus",
+   "note": "Property list that says whether the database state can be trusted.",
+   "source_url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "System support for document versions arrived with OS X 10.7 Lion in 2011. The revisiond man page is dated March 11, 2011. Since Big Sur, Time Machine excludes the version store from backups.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/",
+   "title": "Managing macOS versioning and the .DocumentRevisions-V100 folder",
+   "site": "eclecticlight.co",
+   "date": "2025-09-08",
+   "adds": "Explains the folder layout, why it grows and how to remove versions of large documents.",
+   "quote": "The service responsible for versioning is revisiond",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/819540?page=2",
+   "title": "System-wide deadlock in removexattr from revisiond / APFS",
+   "site": "developer.apple.com",
+   "date": "2026-03",
+   "adds": "Has the spindump and Apple's explanation of the lock order bug fixed in macOS 26.4.",
+   "quote": "According to the spindump, revisiond appears to be holding an exclusive lock within the kernel.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/09/06/troubleshooting-macos-versioning/",
+   "title": "Troubleshooting macOS versioning",
+   "site": "eclecticlight.co",
+   "date": "2021-09-06",
+   "adds": "Shows how to test versioning and compares ways to rebuild the database, with their risks.",
+   "quote": "This is started by /System/Library/LaunchDaemons/com.apple.revisiond.plist, and runs as root.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discourse.mcneel.com/t/rhino-7-mac-documentrevisions-v100-chunkstorage-reached-560-gb/220925",
+   "title": "Rhino 7 Mac - .DocumentRevisions-V100 ChunkStorage reached 560 GB",
+   "site": "discourse.mcneel.com",
+   "date": "2026-07-16",
+   "adds": "A case on macOS 26.5.1 where deleting versions inside the app did not free space.",
+   "quote": "DocumentRevisions-V100/.cs/ChunkStorage",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2024/04/04/a-short-history-of-versions/",
+   "title": "A short history of versions",
+   "site": "eclecticlight.co",
+   "date": "2024-04-04",
+   "adds": "Traces document versions from Lion on, including changes for APFS, Time Machine and iCloud Drive.",
+   "quote": "Until OS X 10.7 Lion, neither Classic Mac OS nor its successor OS X had any system-level support",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

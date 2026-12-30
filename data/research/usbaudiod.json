@@ -1,0 +1,124 @@
+{
+ "slug": "usbaudiod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple's built-in USB audio driver. It lets Core Audio find, control and stream sound to and from standard USB headsets, microphones, speakers and audio interfaces.",
+ "summary_basis": "documented",
+ "role": "usbaudiod handles devices that follow the USB Audio Device Class definitions from the USB Implementers Forum. launchd runs it as a system daemon under the _coreaudiod account. Its man page says it takes no arguments and that users should not launch it manually. On macOS 26, the IO Registry shows usbaudiod for a USB audio device where older systems showed AppleUSBAudioEngine.",
+ "features": [
+  "USB headsets and microphones",
+  "USB DACs and speakers",
+  "USB audio interfaces",
+  "Audio MIDI Setup",
+  "System Settings > Sound"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably does most of its work while a USB audio device is playing or recording, because it handles the streaming.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/usbaudiod.8.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If USB sound crackles, change the device's sample rate or format in Audio MIDI Setup, for example between 48 kHz and 44.1 kHz.",
+   "risk": "Causes a short gap in sound. Users describe the relief as temporary, and the new rate may not match your project.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256140785"
+  },
+  {
+   "step": "If a USB device goes silent but still shows as connected, switch the sound output to the built-in speakers and back.",
+   "risk": "Sound briefly plays from the built-in speakers. The silence can return, often within minutes.",
+   "basis": "reported",
+   "source_url": "https://github.com/ilmimris/usb-audio-guard"
+  },
+  {
+   "step": "Connect the audio device directly to the Mac instead of through a USB hub or KVM switch.",
+   "risk": "Uses a port on the Mac. Unplugging the device interrupts any playback or recording in progress.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/bug-reports-728/audio-dropping-out-completely-when-using-usb-audio-interface-1555903"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "USB audio devices that rely on Apple's built-in driver would probably stop working as sound inputs and outputs.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/usbaudiod.8.html"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says usbaudiod first appeared in macOS 15.0 and iOS 18.0. A reply on Apple's developer forums says macOS 26 no longer uses a kernel extension based on IOAudioFamily for USB audio class devices and supports them in a user space driver.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/801522",
+   "title": "Convert CoreAudio AudioObjectID to IOUSB LocationID",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Explains the move to a user space driver and how apps can still match audio devices to USB devices.",
+   "quote": "This fails on macOS 26, because the IO Registry for the device has an entry for usbaudiod rather than AppleUSBAudioEngine.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ilmimris/usb-audio-guard",
+   "title": "usb-audio-guard",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Lists usbaudiod log errors for silent USB audio behind hubs and KVM switches, with a read-only log check.",
+   "quote": "macOS usbaudiod tears down and immediately restarts the USB isochronous pipes.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/0xdoublesharp/gnarlyr/issues/94",
+   "title": "USB DAC stays on \"No sound\" during playback on macOS (Issue #94)",
+   "site": "GitHub",
+   "date": "2026-12-02",
+   "adds": "Shows a usbaudiod log error traced to a device's feedback polling interval, and the firmware change that restored playback.",
+   "quote": "On macOS 26.7.3 (25G342), `usbaudiod` repeatedly logged the following when starting the USB Audio Class 2 stream:",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256194101",
+   "title": "MacBook M1 Pro with USB headphones crackling on Zoom Call after macOS Tahoe upgrade",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Ties crackling during calls on macOS 26.1 to a repeating usbaudiod timestamp message.",
+   "quote": "log messages saying usbaudiod: current microframe timestamp calcError are constantly being generated at a steady rate.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256140785",
+   "title": "Audio glitches on Mac after macOS Tahoe update",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long thread with the same usbaudiod message, matching coreaudiod log events and temporary workarounds.",
+   "quote": "In my case, there are 3 events in the logs that seem to accompany this problem",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

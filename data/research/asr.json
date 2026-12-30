@@ -1,0 +1,209 @@
+{
+ "slug": "asr",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple Software Restore. Copies disk images onto volumes, clones APFS volumes and containers, and can send or receive a disk image over multicast.",
+ "summary_basis": "documented",
+ "role": "asr is a command-line tool that must run as root, and macOS also registers it as a root launchd daemon named com.apple.asr. It can restore APFS snapshots, the differences between snapshots, and the paired System and Data volumes of modern macOS. Carbon Copy Cloner calls it Apple's APFS replicator and uses it to copy the system on Big Sur and later. The imagescan verb adds checksums to a disk image so that it can be restored efficiently.",
+ "features": [
+  "Disk Utility (Restore)",
+  "Carbon Copy Cloner legacy bootable copies",
+  "SuperDuper bootable backups",
+  "Synology Active Backup for Business",
+  "Disk imaging and multicast deployment"
+ ],
+ "busy": [
+  {
+   "trigger": "A restore or clone is copying a disk image, volume or APFS container to a target disk.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/asr.8.html"
+  },
+  {
+   "trigger": "An imagescan is calculating checksums of a disk image and storing them in the image. It may also reorder the image for multicast.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/asr.8.html"
+  },
+  {
+   "trigger": "A multicast server is streaming an image, or a client is receiving one. The configured data rate sets the network load.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/asr.8.html"
+  },
+  {
+   "trigger": "A backup app is making a bootable copy of the system.",
+   "basis": "reported",
+   "source_url": "https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups"
+  }
+ ],
+ "normal": "Expect it while a restore, clone or bootable backup is running. If a multicast client seems stuck, note that by default it waits forever for data, because its timeout is 0.",
+ "fixes": [
+  {
+   "step": "If bootable copies fail with \"Resource Busy\" on macOS 15.2, update to macOS 15.3 or later. SuperDuper's developer says 15.3 fixed this failure.",
+   "risk": "This is a full macOS update. The developer warns that a finished copy may still not boot in some situations.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/"
+  },
+  {
+   "step": "If asr reports a \"codec overrun\" error, check the source image with: hdiutil verify, followed by the path to the image.",
+   "risk": "Verifying does not repair the image. If the image is corrupt, you need a new copy of it.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/asr.8.html"
+  },
+  {
+   "step": "If a failed clone leaves volumes named ASRDataVolume or ASRNewVolume, delete them in Disk Utility.",
+   "risk": "Deleting a volume erases everything on it. Check the name and the disk first, and make sure no copy is running.",
+   "basis": "reported",
+   "source_url": "https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups"
+  },
+  {
+   "step": "If system cloning keeps failing, back up only the Data volume, then install macOS over that backup if you need it to boot.",
+   "risk": "The backup does not boot until macOS is installed on it. Choosing the wrong disk in the installer changes that disk.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/2024/12/16/macos-15-2-sequoia-breaks-bootable-backups-in-superduper/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Third-party apps cannot copy the sealed system volume, so they cannot make bootable copies of Big Sur or later.",
+   "basis": "reported",
+   "source_url": "https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups"
+  },
+  {
+   "what": "Synology Active Backup for Business backups can fail with error -3, \"Failed to run asr\".",
+   "basis": "reported",
+   "source_url": "https://www.synoforum.com/threads/has-macos-sequoia-15-x-broken-abb.14237/"
+  },
+  {
+   "what": "If asr is interrupted after it starts writing, the target volume is probably incomplete. When asr itself fails at that stage, it erases the target and leaves it unmounted.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/asr.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "ASRDataVolume, ASRNewVolume",
+   "note": "APFS volume names, not files. They can remain on the destination disk after a failed copy.",
+   "source_url": "https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups"
+  }
+ ],
+ "network": "Only for network restores. It can read a source image from an http or https URL, or join a multicast stream with an asr:// URL. As a multicast server it uses port 7800 by default and advertises itself with Bonjour unless configured otherwise.",
+ "mdm": [],
+ "history": "The man page says it began as a field service restoration tool, then became a general restore mechanism and installation helper, and later gained APFS support. A bug in macOS 15.2 broke bootable copies. SuperDuper's developer reported it fixed in macOS 15.3.",
+ "cves": [
+  {
+   "id": "CVE-2024-54477",
+   "component": "Apple Software Restore",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/",
+   "title": "macOS 15.2 Breaks Bootable Backups",
+   "site": "mjtsai.com",
+   "date": "2024-12-16",
+   "adds": "Follows the bug from first report to the 15.3 fix, with statements from backup app developers.",
+   "quote": "macOS 15.3 is now out, and with it, a fix for the broken replicator.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups",
+   "title": "Creating legacy bootable copies of macOS (Big Sur and later)",
+   "site": "bombich.com",
+   "date": null,
+   "adds": "Lists known asr failures by macOS version, including kernel panics and USB devices that do not boot.",
+   "quote": "Apple's APFS replicator (named \"ASR\") to create a copy of the system",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/asr.8.html",
+   "title": "ASR(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "A web copy of Apple's man page, with every option, the multicast settings and error notes.",
+   "quote": "calculate checksums of the data in the provided image and store them in the image.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/06/03/why-you-shouldnt-try-cloning-your-apple-silicon-macs-startup-disk/",
+   "title": "Why you shouldn't try cloning your Apple silicon Mac's startup disk",
+   "site": "eclecticlight.co",
+   "date": "2024-06-03",
+   "adds": "Explains why installing macOS is more reliable than cloning with asr on Apple silicon.",
+   "quote": "Cloning a boot volume group using asr is more complex and less reliable than installing macOS.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://tidbits.com/2024/12/16/macos-15-2-sequoia-breaks-bootable-backups-in-superduper/",
+   "title": "macOS 15.2 Sequoia Breaks Bootable Backups in SuperDuper",
+   "site": "tidbits.com",
+   "date": "2024-12-16",
+   "adds": "Reader reports on which Macs were affected, and workarounds such as data-only backups.",
+   "quote": "The asr bug apparently also affects making bootable backups of an Apple silicon Mac",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.synoforum.com/threads/has-macos-sequoia-15-x-broken-abb.14237/",
+   "title": "Has macOS Sequoia 15.X broken ABB",
+   "site": "synoforum.com",
+   "date": "2024-12-14",
+   "adds": "Shows how the asr failure appears in Synology backups, with replies from Synology support.",
+   "quote": "failing with error -3 (Failed to run asr)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/659120",
+   "title": "Cannot replicate a bootable Big Sur using asr.",
+   "site": "developer.apple.com",
+   "date": "2020-09",
+   "adds": "Collects exact asr error messages and broken seal results from the Big Sur betas.",
+   "quote": "Couldn't set up partitions on target device - operation AddAPFSVolumeToContainer, line #5330 - error 49231",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/09/15/why-cloning-a-system-volume-isnt-a-good-idea-any-more/",
+   "title": "Why cloning a System volume isn't a good idea any more",
+   "site": "eclecticlight.co",
+   "date": "2023-09-15",
+   "adds": "Background on why system cloning became hard and why asr is the remaining way to do it.",
+   "quote": "asr has some magical capabilities, such as being able to copy a snapshot, many of which can't be achieved any other way.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

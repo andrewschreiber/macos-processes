@@ -1,0 +1,17 @@
+{
+ "slug": "appledevicequeryservice",
+ "pairs": [
+  [
+   "Probably answers requests from other Apple system software for hardware details, such as identifiers of parts inside the Mac. Apple does not document it.",
+   "Probably gives other Apple system software hardware details, such as identifiers of parts inside the Mac. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private AppleDeviceQuerySupport framework, and no launchd job was found for it. Its entitlements cover storage, camera, cellular baseband, NFC, the Secure Enclave, the SMC and protected MobileGestalt keys. That range suggests it reads data from many hardware parts, but no source confirms this. Some entitlements concern hardware that a given Mac may not have.",
+   "This XPC service sits in Apple's private AppleDeviceQuerySupport framework, and no launchd job was found for it. Its entitlements cover storage, camera, cellular baseband, NFC, the Secure Enclave, the SMC and protected MobileGestalt keys, some of which a given Mac may lack, suggesting it reads many hardware parts, but no source confirms this."
+  ],
+  [
+   "A third-party listing of macOS 15.3.1 private frameworks already includes the parent framework, AppleDeviceQuerySupport. No source found says when this service first appeared.",
+   "A third-party listing of macOS 15.3.1 private frameworks includes the parent framework; no source found says when this service first appeared."
+  ]
+ ]
+}

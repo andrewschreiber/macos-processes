@@ -1,0 +1,62 @@
+{
+ "slug": "avatarsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably stores the user's Memoji and keeps them in sync through iCloud, so that apps such as Messages can use them.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. It sits in Apple's private AvatarPersistence framework and is signed as com.apple.animoji. Its entitlements cover an avatar store, CloudKit containers and Apple push notifications. That suggests it saves avatar records and syncs them, but no Apple description of the process was found.",
+ "features": [
+  "Memoji",
+  "Messages"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably syncing Memoji with iCloud, for example after a push notification reports a change. The CloudKit and push entitlements point to this.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "One Big Sur user in 2021 said it kept restarting and stopped the Mac from sleeping automatically. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it blocks automatic sleep, sign out of Messages and FaceTime as a test. One Big Sur user said this stopped the process, but it came back after a reboot.",
+   "risk": "You cannot use iMessage or FaceTime on this Mac while signed out. The effect was only temporary for the person who reported it.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Memoji sync with your other Apple devices, and access to saved Memoji in apps that use them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple's iCloud (CloudKit) servers to sync avatar data, and the Apple Push Notification service to learn about changes. This is inferred from its entitlements. No source lists its hosts.",
+ "mdm": [],
+ "history": "A forum post from August 2021 places it on macOS 11 Big Sur, inside AvatarUI.framework under /System/iOSSupport. In macOS 27.3 it is in AvatarPersistence.framework.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/",
+   "title": "Process 'avatarsd' preventing automatic sleep...",
+   "site": "InsanelyMac",
+   "date": "2021-08-06",
+   "adds": "One user's report of blocked sleep on a Hackintosh forum, with a crude workaround that repeatedly kills the process.",
+   "quote": "Process 'avatarsd' preventing automatic sleep",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

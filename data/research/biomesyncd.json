@@ -1,0 +1,117 @@
+{
+ "slug": "biomesyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Synchronizes data between devices registered to the same Apple account. The data belongs to Biome, the macOS store of activity records.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user. Its man page points to biomed as the related daemon, and BiomeAgent is another Biome process seen in Activity Monitor. Its frameworks include BiomeSync, CloudKit and Rapport, and its entitlements cover iCloud, push notifications and Apple's device messaging service. Third-party tools find app usage records from a user's iPhone or iPad in the Mac's Biome folder.",
+ "features": [
+  "Screen Time (Share Across Devices)",
+  "iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Runaway CPU use by Biome processes has been reported sporadically. The article that notes it was written in the macOS Monterey period and gives no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/"
+  },
+  {
+   "trigger": "Probably busier when a batch of records arrives from another device. A developer of an export tool says iPhone and iPad events reach the Mac in batches, sometimes hours late.",
+   "basis": "inferred",
+   "source_url": "https://github.com/SonyCore/biome-screentime-exporter"
+  }
+ ],
+ "normal": "Late data alone does not show a fault. One export tool's developer says iPhone and iPad events reach the Mac in batches, sometimes hours late, so recent hours can be empty.",
+ "fixes": [
+  {
+   "step": "If iPhone or iPad app usage is missing on the Mac, turn on Share Across Devices in Screen Time settings on each device, then allow time for iCloud to sync.",
+   "risk": "App usage history is then shared among the devices on your Apple account.",
+   "basis": "reported",
+   "source_url": "https://github.com/ActivityWatch/aw-import-screentime"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, Biome records stop syncing between this Mac and your other devices. App usage from an iPhone or iPad could then be missing or out of date in the Mac's Biome folder.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Biome/sync/sync.db",
+   "note": "SQLite database with device metadata and sync state. Apple does not document its format.",
+   "source_url": "https://github.com/ActivityWatch/aw-import-screentime"
+  },
+  {
+   "path": "~/Library/Biome/streams/restricted/App.InFocus/remote/",
+   "note": "App usage records from other devices, with one folder per device ID.",
+   "source_url": "https://github.com/ActivityWatch/aw-import-screentime"
+  },
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.biomesyncd.plist",
+   "note": "The launchd job that defines this agent.",
+   "source_url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/"
+  }
+ ],
+ "network": "Its entitlements allow client and server connections, multicast, iCloud (CloudKit), Apple push notifications and Apple's device messaging service. It also links Rapport. This suggests sync through iCloud and directly with nearby devices. No source found lists its hosts or ports.",
+ "mdm": [],
+ "history": "The man page is dated November 12, 2020. Eclectic Light says Biome seems to have emerged as a separate entity around macOS Catalina and was quite active by Monterey.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/",
+   "title": "Biome isn't about biometrics, but suggestions",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-27",
+   "adds": "Explains the parts of Biome, its folders and its launchd jobs, and mentions reports of high CPU and large folders.",
+   "quote": "Biome consists of several executables, of which the most readily visible is /usr/libexec/biomesyncd.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/842219",
+   "title": "Biome Mac <> iPhone sync trouble, please help!",
+   "site": "Apple Developer Forums",
+   "date": "2026-08",
+   "adds": "Detailed look at sync.db when iPhone records stop reaching a Mac on macOS 26.6. It had no replies when checked.",
+   "quote": "My Macbook stopped receiving phone's in_focus biome stream after a large tombstone purge.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/SonyCore/biome-screentime-exporter",
+   "title": "biome-screentime-exporter",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes the synced app usage records and how late they can arrive. Does not name biomesyncd.",
+   "quote": "Events reach the Mac in batches, sometimes hours late.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ActivityWatch/aw-import-screentime",
+   "title": "aw-import-screentime",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows where synced device data sits and what to check when it is empty. Does not name biomesyncd.",
+   "quote": "If Biome has not synced yet, the CLI simply reports empty devices.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

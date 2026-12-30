@@ -1,0 +1,183 @@
+{
+ "slug": "powerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the Mac's energy preferences. It is involved in sleep, scheduled wake events, battery status and power modes.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls powerd the daemon that manages Energy Preferences. launchd runs it as root and keeps it alive. Its Mach services cover power management control and Low Power Mode. In the output of pmset, powerd can appear as the process that prevents sleep while the display is on, even when another app is what keeps the display awake.",
+ "features": [
+  "Battery settings",
+  "Energy settings on desktop Macs",
+  "Low Power Mode",
+  "Sleep and scheduled wake",
+  "pmset command"
+ ],
+ "busy": [
+  {
+   "trigger": "Wake schedule entries. Users on Catalina, Big Sur and Ventura betas saw constant CPU use near 100%. Logs from some of them showed com.apple.powermanagement.wakeschedule. Apple did not confirm a cause in the posts we read.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/659747"
+  },
+  {
+   "trigger": "A connected UPS. One 2020 log study found that UPS polling, which involves powerd, continues while the Mac sleeps.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/"
+  }
+ ],
+ "normal": "Seeing \\\"sleep prevented by powerd\\\" while the display is on is not a fault by itself. If the display never sleeps, run pmset -g assertions and look for the app that holds the display awake.",
+ "fixes": [
+  {
+   "step": "If the Mac will not sleep, run pmset -g assertions. Find the app that prevents display sleep and quit that app, not powerd.",
+   "risk": "Quitting the app ends its current work, such as a call, playback or a download.",
+   "basis": "reported",
+   "source_url": "https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/"
+  },
+  {
+   "step": "If powerd uses high CPU constantly, list scheduled events with pmset -g sched. Then clear them with sudo pmset schedule cancelall.",
+   "risk": "Removes scheduled power events, including ones you or an app need. Several users said the problem came back later.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/659747"
+  },
+  {
+   "step": "If a repeating schedule is involved, clear it with sudo pmset repeat cancel.",
+   "risk": "Cancels your repeating sleep, shutdown, wake and power on events. Note them first so that you can set them again.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/659747"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Energy preferences, such as sleep timers and power modes, would probably not be applied or updated.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps and tools that use its power management services would probably lose contact with them until launchd starts it again.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist",
+   "note": "System-wide energy settings. Both pmset and System Settings change this file.",
+   "source_url": "https://keith.github.io/xcode-man-pages/pmset.1.html"
+  },
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.AutoWake.plist",
+   "note": "Scheduled power on and off events, stored separately from the energy settings.",
+   "source_url": "https://keith.github.io/xcode-man-pages/pmset.1.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.EnergySaver.desktop.ACPower (payload type com.apple.MCX)",
+   "effect": "Sets Energy Saver options for desktop Macs, such as the system, display and disk sleep timers.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/energysaver.md"
+  },
+  {
+   "key": "com.apple.EnergySaver.portable.BatteryPower (payload type com.apple.MCX)",
+   "effect": "Sets Energy Saver options for laptops on battery. A matching key, com.apple.EnergySaver.portable.ACPower, covers AC power.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/energysaver.md"
+  },
+  {
+   "key": "com.apple.EnergySaver.desktop.Schedule (payload type com.apple.MCX)",
+   "effect": "Sets the schedule for turning the Mac on or off.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/energysaver.md"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2020-10007",
+   "component": "Power Management",
+   "impact": "A malicious application may be able to determine kernel memory layout",
+   "fixed_in": "macOS Big Sur 11.0.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT211931"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/659747",
+   "title": "Big Sur powerd process constant CPU 100%",
+   "site": "Apple Developer Forums",
+   "date": "2020-09",
+   "adds": "Long thread with logs, several user workarounds, and reports of the problem coming back.",
+   "quote": "with the latest beta powerd is constantly consuming CPU.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/",
+   "title": "Why Won't My Mac Go to Sleep",
+   "site": "batsov.com",
+   "date": "2026-12-15",
+   "adds": "Traces a sleep block that names powerd back to a stuck assertion in the Phone app.",
+   "quote": "Phone keeps the display awake, and `powerd` won't put the system to sleep while the display is on.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-20-1395",
+   "title": "Apple macOS powerd Uninitialized Memory Information Disclosure Vulnerability",
+   "site": "Zero Day Initiative",
+   "date": "2020-12-04",
+   "adds": "Ties CVE-2020-10007 to the powerd daemon, which Apple's advisory lists only as Power Management.",
+   "quote": "The specific flaw exists within the powerd daemon.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/791144",
+   "title": "Excessive battery drain in macOS during sleep mode",
+   "site": "Apple Developer Forums",
+   "date": "2025-07",
+   "adds": "An Apple engineer explains how reactive software can cause repeated sleep and wake loops.",
+   "quote": "only powerd and bluetoothd are holding expected PreventUserIdleSystemSleep.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/",
+   "title": "How your Mac may talk in its sleep thanks to HID",
+   "site": "The Eclectic Light Company",
+   "date": "2020-06-20",
+   "adds": "Shows log entries from powerd and ioupsd on a sleeping Mac with a UPS.",
+   "quote": "`powerd`, a daemon to manage Energy Preferences.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.howtogeek.com/326965/what-is-the-powerd-process-and-why-is-it-running-on-my-mac",
+   "title": "What Is the powerd Process, and Why Is It Running on My Mac?",
+   "site": "How-To Geek",
+   "date": "2017-10-02",
+   "adds": "Short introduction for general readers. Its troubleshooting advice is old and generic.",
+   "quote": "This particular daemon, powerd, manages your energy consumption.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

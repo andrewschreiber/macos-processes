@@ -1,0 +1,77 @@
+{
+ "slug": "com.apple.appkit.xpc.openandsavepanelservice",
+ "pairs": [
+  [
+   "Draws the Open and Save dialogs for Mac apps in a separate process. A sandboxed app gets access to the files or folders you choose there.",
+   "Draws Open and Save dialogs in a separate process and gives sandboxed apps access to the files or folders you choose."
+  ],
+  [
+   "It is an XPC service inside AppKit, shown to users as Open and Save Panel Service. Apple says the system always draws these panels in a separate process, and that choosing a file adds it to a sandboxed app's sandbox. If you choose a folder, the access covers the items inside it, including nested folders. Access given this way counts as user intent, so it does not go through the Files & Folders privacy controls.",
+   "This AppKit XPC service appears as Open and Save Panel Service. Choosing a folder also gives access to everything nested in it, and because access counts as user intent, it bypasses the Files & Folders privacy controls."
+  ],
+  [
+   "Since macOS 10.15, the system draws Open panels in a separate process for every app. Before that, it did so only for sandboxed apps.",
+   "Since macOS 10.15, Open panels run in a separate process for every app, not only sandboxed ones."
+  ],
+  [
+   "On macOS 26.1, items in the top level of iCloud Drive made Open and Save panels lag badly. The report points to the FileProvider subsystem.",
+   "On macOS 26.1, items in the top level of iCloud Drive made panels lag badly; the report points to the FileProvider subsystem."
+  ],
+  [
+   "Very large numbers of tags in DEVONthink databases. Users in a 2020 thread, one with close to 20,000 tags, saw slow or frozen panels.",
+   "Very large numbers of DEVONthink tags: users in a 2020 thread, one with close to 20,000, saw slow or frozen panels."
+  ],
+  [
+   "If dialogs lag on macOS 26.1, update macOS. An Apple engineer said the iCloud Drive bug should be fixed as of macOS 26.2 beta 2.",
+   "If dialogs lag on macOS 26.1, update: an Apple engineer said the iCloud Drive bug should be fixed as of macOS 26.2 beta 2."
+  ],
+  [
+   "A system update can affect older apps. We found no confirmation for the final 26.2 release.",
+   "May affect older apps. We found no confirmation for the final 26.2 release."
+  ],
+  [
+   "If you must stay on 26.1, move items from the top level of iCloud Drive into a folder such as Documents.",
+   "To stay on 26.1, move items from the top level of iCloud Drive into a folder such as Documents."
+  ],
+  [
+   "File paths change, so aliases, scripts and recent file lists may stop finding the moved items.",
+   "Aliases, scripts and recent file lists may not find the moved items."
+  ],
+  [
+   "Desktop and Documents stop syncing to your other devices. Check where your files are before and after. One writer saw the lag return when it was turned back on.",
+   "Desktop and Documents stop syncing to other devices. Check where your files are before and after. One writer saw the lag return after turning it back on."
+  ],
+  [
+   "If you use DEVONthink with thousands of tags, exclude that database from Spotlight indexing, or remove tags you do not need.",
+   "If you have thousands of DEVONthink tags, exclude that database from Spotlight indexing or remove unneeded tags."
+  ],
+  [
+   "Spotlight no longer finds items in that database. Removed tags are lost unless you have a backup.",
+   "Spotlight no longer finds that database's items. Removed tags are lost without a backup."
+  ],
+  [
+   "Apps that use the standard macOS panels probably cannot show their Open and Save dialogs.",
+   "Apps that use the standard panels probably cannot show Open and Save dialogs."
+  ],
+  [
+   "In Firefox on macOS 10.15, the Flash plugin's sandbox blocked this service and two others. File dialogs failed until access was allowed.",
+   "In Firefox on macOS 10.15, file dialogs failed until the Flash plugin's sandbox allowed access to this service and two others."
+  ],
+  [
+   "Preferences file of the service, as named in user reports.",
+   "Preferences file, as named in user reports."
+  ],
+  [
+   "Describes the 26.1 slowdown, a workaround, and an Apple engineer's reply about the fix.",
+   "Covers the 26.1 slowdown, a workaround, and an Apple engineer's reply."
+  ],
+  [
+   "Explains how access by user intent differs from the privacy controls on protected folders.",
+   "Explains how user intent differs from privacy controls on protected folders."
+  ],
+  [
+   "Shows what happens when a sandboxed process cannot reach the service, and how Firefox fixed it.",
+   "Shows how Firefox fixed a sandboxed process that could not reach the service."
+  ]
+ ]
+}

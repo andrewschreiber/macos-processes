@@ -1,0 +1,131 @@
+{
+ "slug": "uarpassetmanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the firmware files that macOS downloads for Apple accessories such as AirPods, so that companion update services can install them.",
+ "summary_basis": "inferred",
+ "role": "It is a system daemon that runs as the _accessoryupdater user, not as root or the logged-in user. It links Apple's MobileAsset framework and has network client and CloudKit entitlements, which fits a service that finds and fetches update files. Third-party tools group it with uarpd and accessoryupdaterd when they trace AirPods firmware updates. Apple has no man page for it.",
+ "features": [
+  "AirPods firmware updates",
+  "Bluetooth accessories"
+ ],
+ "busy": [
+  {
+   "trigger": "A system-wide software update scan. The author of a firmware tool found that the daemon's launchd job registers for the com.apple.SoftwareUpdate.ScanTriggered notification.",
+   "basis": "reported",
+   "source_url": "https://github.com/mooons/airpods-fw"
+  },
+  {
+   "trigger": "AirPods Pro 3 connected to the Mac in December 2026. A malformed version number in Apple's firmware catalog makes the system fetch or unpack the same firmware repeatedly, and the AirPods reject it.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/pdfux/a957cb9f192935b462d71412ae35c384"
+  }
+ ],
+ "normal": "Repeated log lines that say \\\"Asset DENIED due to firmware version\\\" point to the AirPods Pro 3 catalog problem, according to a workaround author. Each such line means that the Mac received another copy of the rejected update.",
+ "fixes": [
+  {
+   "step": "If AirPods Pro 3 trigger the storage growth, forget them in the Bluetooth settings until Apple corrects its catalog. This advice was published for iPhone. Its effect on a Mac is less well documented.",
+   "risk": "You cannot use the AirPods with that device until you pair them again. Reconnecting can restart the problem, and files already stored may remain.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2026/12/29/airpods-pro-3-consuming-gbs-of-system-data/"
+  },
+  {
+   "step": "On a Mac, one user published a configuration profile that points AirPods Pro 3 update checks to a dead address. The author tested it on macOS 27.4 beta 1.",
+   "risk": "The Mac gives AirPods Pro 3 no firmware updates while the profile is installed. It uses settings that we did not find in Apple's documentation. Remove it in System Settings > General > Device Management.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/pdfux/a957cb9f192935b462d71412ae35c384"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Firmware updates for AirPods and other accessories that use this update system would probably not arrive through this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/accessoryupdater/uarpd/assets",
+   "note": "Firmware copies used by the accessory update services. One user reported 29.0 GB here on an M4 MacBook Air with macOS 27.0.1. The folder is named after the related daemon uarpd.",
+   "source_url": "https://github.com/rodrigomcps/mac-tune"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.uarpassetmanagerd.plist",
+   "note": "The launchd job for the daemon.",
+   "source_url": "https://github.com/mooons/airpods-fw"
+  }
+ ],
+ "network": "Probably Apple's asset servers, to look for accessory firmware. Apple publishes accessory firmware catalogs on mesu.apple.com, but no source we found shows this daemon's own connections.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/pdfux/a957cb9f192935b462d71412ae35c384",
+   "title": "Workaround for the AirPods Pro 3 firmware update bug",
+   "site": "GitHub Gist",
+   "date": "2026-12-30",
+   "adds": "Shows how to confirm the repeated update problem in Mac logs, and gives a reversible profile workaround.",
+   "quote": "Apple’s update list has a malformed version number for the AirPods Pro 3 firmware",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/mooons/airpods-fw",
+   "title": "airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan",
+   "site": "GitHub",
+   "date": "2026-09",
+   "adds": "Explains the update scan trigger, the firmware catalogs, and which daemons to watch in the logs.",
+   "quote": "Stream raw unified logs from uarpassetmanagerd, uarpd, accessoryupdaterd and UARPUpdaterServiceLegacyAudio.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2026/12/29/airpods-pro-3-consuming-gbs-of-system-data/",
+   "title": "AirPods Pro 3 Consuming GBs of System Data",
+   "site": "Michael Tsai",
+   "date": "2026-12-29",
+   "adds": "Collects reports on the storage problem, its cause, and workarounds, with links to the original sources.",
+   "quote": "/private/var/db/accessoryupdater/uarpd/assets: 12.81 GB, 18,891 files, 683 folders, all created Dec 24-26.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/",
+   "title": "AirPods Pro 3 storage bug",
+   "site": "MacRumors",
+   "date": "2026-12-28",
+   "adds": "Summarizes a developer's log analysis of the rejected firmware copies. It covers iPhone only.",
+   "quote": "Three hours later there were already 42 copies in uarpd/assets.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/rodrigomcps/mac-tune",
+   "title": "mac-tune: macOS storage and performance toolkit",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Reports the firmware folder growing on a Mac. Its tool deletes system files, so read with care.",
+   "quote": "Observed at 29.0 GB on a macOS 27.0.1 M4 Air where uarpassetmanagerd/accessoryupdaterd accumulated firmware assets",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

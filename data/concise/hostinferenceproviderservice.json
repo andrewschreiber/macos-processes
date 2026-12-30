@@ -1,0 +1,13 @@
+{
+ "slug": "hostinferenceproviderservice",
+ "pairs": [
+  [
+   "Probably an extension that links Apple's on-device model management system to an inference service reached over a remote connection. Apple does not document it.",
+   "Probably links Apple's on-device model management system to an inference service over a remote connection. Apple does not document it."
+  ],
+  [
+   "It is an ExtensionKit extension built into macOS. It links ModelManagerServices, plus RemoteServiceDiscovery and RemoteXPC, which suggests that it exchanges model requests with a service outside the local system. Which system is on the other end is not known. No public source that we found names this process.",
+   "This built-in ExtensionKit extension links ModelManagerServices, RemoteServiceDiscovery and RemoteXPC, which suggests that it exchanges model requests with a service outside the local system. Which system is on the other end is not known, and no public source that we found names this process."
+  ]
+ ]
+}

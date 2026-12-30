@@ -1,0 +1,22 @@
+{
+ "slug": "facetimenotificationservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"facetime-bridge\" (null) is about this process (score 0/2). Notes on which processes host the incoming call card on macOS 26, and when Accessibility cannot see it. Quote: On macOS 26 the ring card is hosted by Phone, FaceTimeNotificationExtension, FaceTimeNotificationViewBridgeService and FaceTimeNotificationService.",
+   "url": "https://github.com/EthanMcDonnell/facetime-bridge",
+   "verdict": "supported",
+   "why": "The README's changes table says that on macOS 26 the ring card is hosted by Phone, FaceTimeNotificationExtension, FaceTimeNotificationViewBridgeService and FaceTimeNotificationService. It also says the card is an empty group to Accessibility without Full Keyboard Access, and is hidden when the front session is locked. The process is only mentioned by name.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

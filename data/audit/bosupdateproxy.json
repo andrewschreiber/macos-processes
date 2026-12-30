@@ -1,0 +1,61 @@
+{
+ "slug": "bosupdateproxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Users report large amounts of sent data in Activity Monitor, about 439 MB in one snapshot. The threads found give no confirmed cause.",
+   "url": "https://discussions.apple.com/thread/254928961",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, which does not mention the process. The thread text, including the 439 MB figure, could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 2/2). Lists the macOS 15 entitlements, useful for comparing versions. Quote: bridgeOSUpdated-access-allowed",
+   "url": "https://newosxbook.com/ent.php?exec=bosUpdateProxy&osVer=MacOS15",
+   "verdict": "supported",
+   "why": "The page is the entitlement listing for bosUpdateProxy on MacOS15 and includes the quoted key bridgeOSUpdated-access-allowed.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What is bosUpdateProxy uploading?\" (null) is about this process (score 2/2). Users discuss a large amount of sent data. No confirmed cause was found. Quote: What is bosUpdateProxy uploading?",
+   "url": "https://discussions.apple.com/thread/254928961",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a query string added. The title, quote and discussion could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What is \"bosUpdateProxy\" process in Activity Monitor and why are there many packets sent? Can I fix this?\" (null) is about this process (score 2/2). Another user report of many sent packets. Quote: What is \"bosUpdateProxy\" process in Activity Monitor and why are there many packets sent?",
+   "url": "https://discussions.apple.com/thread/250607874",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a query string added. The title, quote and report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

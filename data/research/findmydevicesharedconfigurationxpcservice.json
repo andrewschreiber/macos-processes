@@ -1,0 +1,39 @@
+{
+ "slug": "findmydevicesharedconfigurationxpcservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper for Apple's Find My device framework that handles configuration shared between Find My components. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private FindMyDevice framework. It has no launchd job of its own. Its entitlements cover Apple Account access, paired device records, follow-up notices and the Find My beacon manager, including one named for repairing device access. What it does with that access is not publicly described.",
+ "features": [
+  "Find My",
+  "Find My Mac",
+  "Apple Account"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > [your name] > iCloud > See All > Find My Mac turns off Find My for this Mac. This also disables Activation Lock. It is not confirmed that this stops the process.",
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/tailscale/tailscale/issues/19016",
+   "title": "Completely broke my Mac Studio · Issue #19016",
+   "site": "GitHub",
+   "date": "2026-03-17",
+   "adds": "Lists one crash log of this process on macOS 26.3.1. The report does not blame it for the wider failure.",
+   "quote": "FindMyDeviceSharedConfigurationXPCService-2026-03-17-024634.ips: Crash due to PAC (Pointer Authentication Code) exception",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

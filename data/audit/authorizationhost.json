@@ -1,0 +1,100 @@
+{
+ "slug": "authorizationhost",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Unlocking the screen. A user's log shows it starting and running the built-in reset-password and authenticate steps.",
+   "url": "https://github.com/OpenSC/OpenSC/issues/2347",
+   "verdict": "supported",
+   "why": "The log for the right system.login.screensaver shows authorizationhost starting, then invoking builtin:reset-password and builtin:authenticate, both marked privileged.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "A policy that lists a mechanism marked privileged. The authorization engine loads that plug-in in the host that runs as root.",
+   "url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md",
+   "verdict": "supported",
+   "why": "The page says adding 'privileged' to a mechanism name makes the authorization engine load the plug-in in the privileged host, which runs with root privileges.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Login, unlock and administrator approvals that depend on a privileged mechanism would probably fail or stall, because all mechanisms in a policy must approve.",
+   "url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md",
+   "verdict": "supported",
+   "why": "The page says an authorization is not approved until all mechanisms return a positive decision. The claim builds on that and is worded as an inference ('probably').",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Security/SecurityAgentPlugins: Install location for third-party authorization plug-ins. This is a shared system folder, not private data of this process.",
+   "url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md",
+   "verdict": "supported",
+   "why": "The page says to copy the plug-in bundle to /Library/Security/SecurityAgentPlugins so the authorization engine can find it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Keychain item ACL issue for authorizationhost\" (2020-07) is about this process (score 2/2). An Apple engineer explains the helper that runs third-party plug-ins and why sharing keychain items with it is hard. Quote: starting from 10.15 authorizationhost uses xpc helper to access system keychain items",
+   "url": "https://developer.apple.com/forums/thread/653609",
+   "verdict": "unreachable",
+   "why": "The forum page returned HTTP 429 on three attempts, so the quote, author role and date could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Extending authorization services with plug-ins\" (null) is about this process (score 1/2). Apple's explanation of the two plug-in hosts, privileged mechanisms, and how an authorization decision is made. Quote: One that runs with root privileges to perform privileged operations.",
+   "url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the page covers the two hosts, privileged mechanisms and authorization decisions. It does not name authorizationhost, and the description does not say it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Weird macOS lock screen appears after installing OpenSC, uninstalling does not remove it.\" (2021-05-26) is about this process (score 1/2). Shows authorizationhost log lines during a screen unlock. One user's workaround was a new user account. Quote: AuthorizationHost start: com.apple.security.authhost",
+   "url": "https://github.com/OpenSC/OpenSC/issues/2347",
+   "verdict": "overstated",
+   "why": "The title, date, quote and new-account workaround match. But the issue is about an odd lock screen after installing OpenSC, and authorizationhost appears only in pasted log lines, so a score of 1 is too high.",
+   "fix": "Lock screen problem after installing OpenSC. authorizationhost appears only in the posted log. One user's workaround was a new account.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

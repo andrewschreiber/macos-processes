@@ -1,0 +1,138 @@
+{
+ "slug": "webpushd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles Web Push for Safari. It registers websites with Apple's push service, receives their push messages, and wakes the right app to process them.",
+ "summary_basis": "documented",
+ "role": "webpushd is part of WebKit and runs as a launch agent for the logged-in user. It turns subscription requests from web pages into subscriptions with the Apple Push Notification service. Safari does not need to be running for a push message to arrive. WebKit source code shows that it keeps its records in a database in its own app group container.",
+ "features": [
+  "Safari website notifications",
+  "Web apps added to the Dock from Safari",
+  "System Settings > Notifications",
+  "Safari > Settings > Websites > Notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "A subscribed website sends a push message. webpushd receives it and wakes the app that must handle it.",
+   "basis": "documented",
+   "source_url": "https://webkit.org/?p=12945"
+  },
+  {
+   "trigger": "A web page in Safari asks for a push subscription, which webpushd registers with Apple's push service.",
+   "basis": "documented",
+   "source_url": "https://webkit.org/?p=12945"
+  }
+ ],
+ "normal": "It is normal for webpushd to work while Safari is closed, because Apple designed push delivery that way.",
+ "fixes": [
+  {
+   "step": "To stop one website, open System Settings > Notifications, click the website under Application Notifications, then turn off Allow Notifications.",
+   "risk": "You no longer get notifications from that website. It stays in the list until you deny it in Safari settings.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/safari/sfri40734"
+  },
+  {
+   "step": "If one website's notifications stopped, visit it in Safari and subscribe again. Apple revokes a subscription when pushes repeatedly show no notification.",
+   "risk": "The subscription can be revoked again until the website shows a notification for every push.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10098/"
+  }
+ ],
+ "setting": "Safari > Settings > Websites > Notifications: set listed websites to Deny, and deselect \"Allow websites to ask for permission to send notifications\". This controls website notifications, not the process itself.",
+ "breaks": [
+  {
+   "what": "Push messages from websites probably do not reach Safari, because incoming pushes are delivered to webpushd first.",
+   "basis": "inferred",
+   "source_url": "https://webkit.org/?p=12945"
+  },
+  {
+   "what": "Websites probably cannot create new push subscriptions in Safari.",
+   "basis": "inferred",
+   "source_url": "https://webkit.org/?p=12945"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.webkit.webpushd/",
+   "note": "App group container that holds PushDatabase.db, the push database. The group name is from WebKit source code. The full path is inferred from the usual location of group containers.",
+   "source_url": "https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebKit/webpushd/WebPushDaemonMain.mm"
+  },
+  {
+   "path": "~/Library/WebKit/WebPush/PushDatabase.db",
+   "note": "Older location. On a Mac, webpushd moves the database from here to the group container if no newer one exists.",
+   "source_url": "https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebKit/webpushd/WebPushDaemonMain.mm"
+  }
+ ],
+ "network": "Uses the Apple Push Notification service to create subscriptions and receive pushes. Websites send their messages to push endpoints on subdomains of push.apple.com, not directly to the Mac.",
+ "mdm": [],
+ "history": "Apple introduced it in macOS Ventura (13), with Safari 16, to support Web Push.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://webkit.org/?p=12945",
+   "title": "Meet Web Push",
+   "site": "webkit.org",
+   "date": "2022-06-07",
+   "adds": "The WebKit team's announcement, with rules that websites must follow to keep a push subscription.",
+   "quote": "Apple's WebKit port includes a new daemon called webpushd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/T0mSIlver/starbridge/issues/1363",
+   "title": "iOS web app: a question's notification doesn't always arrive",
+   "site": "github.com",
+   "date": "2026-10-12",
+   "adds": "Shows log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes.",
+   "quote": "webpushd: Removing all subscriptions associated with [com.apple.Safari] ... since it processed 3 silent pushes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=307710",
+   "title": "STP webpushd should not reuse system webpushd launchd label",
+   "site": "bugs.webkit.org",
+   "date": "2026-02-12",
+   "adds": "Explains how the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed.",
+   "quote": "The launchd label used by STP/relocatable webpushd needs to be different from the system webpushd's label.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=316362",
+   "title": "Crash in WebPushD::Connection::connectionReceivedEvent() from XPC reestablishment after webpushd interruption",
+   "site": "bugs.webkit.org",
+   "date": "2026-06-04",
+   "adds": "Names the crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it.",
+   "quote": "Crash in WebPushD::Connection::connectionReceivedEvent() from XPC reestablishment after webpushd interruption",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=240110",
+   "title": "Improve webpushd sandbox",
+   "site": "bugs.webkit.org",
+   "date": "2022-05-04",
+   "adds": "States which operations the Mac sandbox should allow, useful to defenders who judge its behavior.",
+   "quote": "The webpushd sandbox on Mac should only allow essential operations: talking to the push service,",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

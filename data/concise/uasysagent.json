@@ -1,0 +1,57 @@
+{
+ "slug": "uasysagent",
+ "pairs": [
+  [
+   "Works on behalf of UnmountAssistant, the macOS helper that steps in when a disk cannot be ejected.",
+   "Works for UnmountAssistant, the macOS helper that steps in when a disk cannot be ejected."
+  ],
+  [
+   "Its launchd job runs it as a root daemon, and it sits inside UnmountAssistantAgent.app. UnmountAssistantAgent shows the dialog that names the process blocking an eject, and can offer to force the eject. Apple's man page does not say which part of that work UASysAgent does. Probably it inspects other processes to find what holds the disk: it links Apple's symbolication frameworks, and a 2015 log shows it being denied access to another process's task port.",
+   "A launchd job runs it as a root daemon from inside UnmountAssistantAgent.app, whose dialog names the blocking process and can offer to force the eject. Apple's man page does not give UASysAgent's part, but it probably inspects other processes to find what holds the disk: it links Apple's symbolication frameworks, and a 2015 log shows it being denied access to another process's task port."
+  ],
+  [
+   "It was already present in OS X 10.11 El Capitan, where it appears in a user's log from October 2015. Its man page is dated April 20, 2017.",
+   "It appears in a user's log from October 2015, on OS X 10.11 El Capitan. Its man page is dated April 20, 2017."
+  ],
+  [
+   "A disk eject fails because a process still uses the volume. In a 2015 log, UASysAgent appears about a minute before the dialog from UnmountAssistantAgent.",
+   "A disk eject fails because a process still uses the volume. In a 2015 log, UASysAgent appears about a minute before the UnmountAssistantAgent dialog."
+  ],
+  [
+   "If a disk will not eject, open Console and search for UnmountAssistantAgent. Its messages can name the process that holds the volume.",
+   "If a disk will not eject, search Console for UnmountAssistantAgent, whose messages can name the process holding the volume."
+  ],
+  [
+   "None to your data. This only reads the log.",
+   "None to your data; only reads the log."
+  ],
+  [
+   "Spotlight stops indexing that volume. You can undo this by removing the volume from the list.",
+   "Spotlight stops indexing that volume until you remove it from the list."
+  ],
+  [
+   "Run sudo lsof /Volumes/VolumeName in Terminal to list open files on the volume, then stop the process that holds them in Activity Monitor.",
+   "Run sudo lsof /Volumes/VolumeName in Terminal to list the volume's open files, then stop the process holding them in Activity Monitor."
+  ],
+  [
+   "The command only reads. Do not stop a process blindly, because your Mac may need it.",
+   "The command only reads, but your Mac may need the process you stop."
+  ],
+  [
+   "Probably the eject dialog could not name some of the processes that block a disk, or could not appear correctly.",
+   "Probably the eject dialog could not name some blocking processes, or could not appear correctly."
+  ],
+  [
+   "Real log lines from UASysAgent and UnmountAssistantAgent during a failed eject of a backup drive.",
+   "Log lines from UASysAgent and UnmountAssistantAgent during a failed backup drive eject."
+  ],
+  [
+   "Apple's man page for the parent app, which explains the eject dialog and the force option.",
+   "Apple's man page for the parent app, explaining the eject dialog and force option."
+  ],
+  [
+   "A macOS 27.3 report, seen once, of a second volume unmounting after the parent app's force eject dialog.",
+   "A macOS 27.3 report, seen once, of a second volume unmounting after the force eject dialog."
+  ]
+ ]
+}

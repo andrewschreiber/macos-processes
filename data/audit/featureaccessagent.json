@@ -1,0 +1,22 @@
+{
+ "slug": "featureaccessagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"FEATUREACCESSAGENT(8)\" (2024-01-10) is about this process (score 2/2). Online copy of Apple's short man page, with the stated purpose and first macOS version. Quote: FeatureAccessAgent is a user agent that manages iCloud subscription status.",
+   "url": "https://keith.github.io/xcode-man-pages/FeatureAccessAgent.8.html",
+   "verdict": "supported",
+   "why": "The page is the FeatureAccessAgent(8) man page, dated January 10, 2024. It contains the quoted sentence and says the agent first appeared in macOS 15.0.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

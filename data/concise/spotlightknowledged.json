@@ -1,0 +1,69 @@
+{
+ "slug": "spotlightknowledged",
+ "pairs": [
+  [
+   "Does background work for Spotlight's \"knowledge\" features, which add to the plain file index. Logs show its importer job requesting text processing of images during indexing.",
+   "Does background work for Spotlight's \"knowledge\" features, beyond the plain file index, including requesting text processing of images during indexing."
+  ],
+  [
+   "It is part of Apple's Core Spotlight framework and runs as the logged-in user. Howard Oakley of The Eclectic Light Company lists its background activities as com.apple.corespotlight.knowledge, with subtasks for inference, journals and updates. In his macOS 27 indexing log, spotlightknowledged.importer sends text requests to the media analysis service, and text embeddings are generated for the same request. Apple has no man page for it.",
+   "Part of Apple's Core Spotlight framework, it runs as the logged-in user and has no man page. Howard Oakley of The Eclectic Light Company lists its activities as com.apple.corespotlight.knowledge, with subtasks for inference, journals and updates; in his macOS 27 log, spotlightknowledged.importer sends text requests to the media analysis service, and text embeddings are generated for the same request."
+  ],
+  [
+   "It was already present in macOS 15.1 in November 2024. Users reported very high memory use on macOS 26.0 and 26.1.",
+   "Already present in macOS 15.1 in November 2024; users reported very high memory use on macOS 26.0 and 26.1."
+  ],
+  [
+   "A long burst of background activity after startup is probably normal. Activity Monitor's CPU figure ignores the low clock speed of Efficiency cores, so it can look worse than it is. Memory that grows to tens of gigabytes and is not released matches user reports of a problem on macOS 26.",
+   "A long burst of activity after startup is probably normal, and Activity Monitor's CPU figure can overstate it by ignoring the low clock speed of Efficiency cores. Memory that grows to tens of gigabytes and is not released matches user reports of a problem on macOS 26."
+  ],
+  [
+   "New image files are being indexed. The importer job submits text processing requests at background priority.",
+   "New image files are being indexed, with text processing requested at background priority."
+  ],
+  [
+   "A laptop is connected to power. Several of its activities are not allowed to run on battery, so they wait for mains power.",
+   "A laptop is connected to power, which several of its activities wait for."
+  ],
+  [
+   "The Mac has just started up. It is among the background services seen running then on macOS 15.1.",
+   "The Mac has just started up, as seen on macOS 15.1."
+  ],
+  [
+   "The Mac wakes from sleep. One user on macOS 26.1 saw its memory use grow to 30 to 45 GB after each sleep.",
+   "The Mac wakes from sleep. One user on macOS 26.1 saw its memory grow to 30 to 45 GB after each sleep."
+  ],
+  [
+   "Indexing can take hours or even days, depending on how much data is on the Mac. Search results may be incomplete until it ends.",
+   "Indexing can take hours or even days, depending on data; search results may be incomplete until it ends."
+  ],
+  [
+   "If its memory use has grown very large after sleep, force quit it in Activity Monitor.",
+   "If its memory use is very large after sleep, force quit it in Activity Monitor."
+  ],
+  [
+   "This interrupts its current work and is only temporary. The user who reported it had to repeat it after each wake.",
+   "Interrupts current work; temporary. The user who reported it had to repeat it after each wake."
+  ],
+  [
+   "Probably search by meaning, and search for text in newly added images, since its importer job takes part in that indexing.",
+   "Probably search by meaning and for text in newly added images."
+  ],
+  [
+   "One user's detailed report of memory growth after sleep, with a list of steps that did not last.",
+   "One user's detailed report of memory growth after sleep, with steps that did not last."
+  ],
+  [
+   "Timed log entries show where its importer job fits in Spotlight indexing on macOS 27.",
+   "Timed log entries show its importer job's place in macOS 27 indexing."
+  ],
+  [
+   "Explains which background tasks, including parts of this one, wait until a laptop is on mains power.",
+   "Explains which background tasks, including parts of this one, wait for mains power."
+  ],
+  [
+   "Explains why background work after startup looks alarming in Activity Monitor and why to leave it alone.",
+   "Explains why background work after startup looks alarming in Activity Monitor and should be left alone."
+  ]
+ ]
+}

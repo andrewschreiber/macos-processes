@@ -1,0 +1,53 @@
+{
+ "slug": "corespeechd_system",
+ "pairs": [
+  [
+   "System-level daemon of Apple's private CoreSpeech framework. It is reported to capture Dictation audio and listen for the Siri trigger phrase.",
+   "System-level daemon of Apple's private CoreSpeech framework, reported to capture Dictation audio and listen for the Siri trigger phrase."
+  ],
+  [
+   "launchd starts it at load, keeps it alive, and runs it as the _corespeechd account. A developer who inspected macOS 27.2.1 describes it as the counterpart of corespeechd, which runs in the user session. Its entitlements cover Siri, Dictation, audio recording and the Neural Engine. Apple has no man page for it, and how the two processes split the work is not documented.",
+   "It runs as the _corespeechd account; a developer who inspected macOS 27.2.1 describes it as the counterpart of corespeechd, which runs in the user session. Its entitlements cover Siri, Dictation, audio recording and the Neural Engine, but Apple has no man page for it, and how the two processes split the work is not documented."
+  ],
+  [
+   "System Settings > Siri > Requests: turn off voice listening. This stops the \\\"Siri\\\" or \\\"Hey Siri\\\" trigger. It is not documented to stop the process.",
+   "System Settings > Siri > Requests: turning off voice listening stops the \\\"Siri\\\" or \\\"Hey Siri\\\" trigger, but is not documented to stop the process."
+  ],
+  [
+   "Dictation in any app. A developer saw the CoreSpeech daemon start microphone input on macOS 27 while dictating. The report names corespeechd, not this process.",
+   "Dictation in any app: a developer saw microphone input start on macOS 27 while dictating, but the report names corespeechd, not this process."
+  ],
+  [
+   "Sound playing on the built-in speakers while Siri listens for its trigger. The report is about the sibling corespeechd, which held a microphone stream.",
+   "Sound on the built-in speakers while Siri listens for its trigger. The report is about corespeechd, which held a microphone stream."
+  ],
+  [
+   "If you do not use voice activation, turn off voice listening in System Settings > Siri, under Requests.",
+   "If you do not use voice activation, turn off voice listening in System Settings > Siri > Requests."
+  ],
+  [
+   "Siri no longer responds to your voice trigger. The Siri icon and keyboard shortcut still work. No source confirms that this process then exits or uses less.",
+   "Siri ignores your voice trigger; its icon and keyboard shortcut still work. No source confirms that this process then exits or uses less."
+  ],
+  [
+   "Probably voice activation of Siri and some Dictation audio capture. The effect of stopping only this process, and not corespeechd, is not documented.",
+   "Probably Siri voice activation and some Dictation audio capture. The effect of stopping only this process, and not corespeechd, is not documented."
+  ],
+  [
+   "If false, disables Siri. macOS 14.0 and later, deprecated in 26.4. Apple points to com.apple.configuration.siri.settings instead. Not documented to stop this process.",
+   "If false, disables Siri. macOS 14.0 and later, deprecated in 26.4 in favor of com.apple.configuration.siri.settings. Not documented to stop this process."
+  ],
+  [
+   "If false, disallows dictation input. macOS 10.13 and later, deprecated in 26.4. Apple points to com.apple.configuration.keyboard.settings instead. Not documented to stop this process.",
+   "If false, disallows dictation. macOS 10.13 and later, deprecated in 26.4 in favor of com.apple.configuration.keyboard.settings. Not documented to stop this process."
+  ],
+  [
+   "Claims this daemon sits idle once the user-session one is disabled. Its script disables many features, and rebooting was not tested.",
+   "Claims this daemon sits idle once the user-session one is disabled. Its script disables many features; rebooting was not tested."
+  ],
+  [
+   "Covers the sibling corespeechd: after a crash and relaunch, CoreAudio reported an empty bundle ID for it.",
+   "After corespeechd crashed and relaunched, CoreAudio reported an empty bundle ID for it."
+  ]
+ ]
+}

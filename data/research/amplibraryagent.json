@@ -1,0 +1,123 @@
+{
+ "slug": "amplibraryagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the user's media library for the Music and TV apps. It runs in the background as the logged-in user.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the media library agent for Music.app and TV.app, and says users should not run it manually. It has no configuration options. launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach services for the library and for sharing. It can keep working after you quit Music, according to user reports.",
+ "features": [
+  "Music app",
+  "TV app"
+ ],
+ "busy": [
+  {
+   "trigger": "A Music library that is not fully indexed yet. Serato links heavy CPU use by this process to that state.",
+   "basis": "reported",
+   "source_url": "https://support.serato.com/hc/en-us/articles/360001243735"
+  },
+  {
+   "trigger": "The first period after a macOS upgrade. Users described this after moving to Catalina.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250715244?page=2"
+  },
+  {
+   "trigger": "A Music library on an external drive. A user saw the process access the drive continuously, even after quitting Music.",
+   "basis": "reported",
+   "source_url": "https://macmost.com/how-to-store-your-music-on-an-external-drive.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an external drive with your Music library will not eject, quit Music, log out, log in again, then eject the drive.",
+   "risk": "Logging out closes all open apps, so save your work first. This is one user's workaround.",
+   "basis": "reported",
+   "source_url": "https://macmost.com/how-to-store-your-music-on-an-external-drive.html"
+  },
+  {
+   "step": "If CPU use stays high, turn off Media Sharing in System Settings > General > Sharing, then restart. One user turned it on again later without the problem returning.",
+   "risk": "Other devices cannot reach your shared library while it is off. The report dates from the Catalina era.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250715244?page=2"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably library access in the Music and TV apps, because this agent manages the media library for both.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowMusicService (com.apple.applicationaccess)",
+   "effect": "If false, disables the Music service and the Music app reverts to classic mode. Apple does not say that it stops this agent. macOS 10.12 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowMediaSharingModification (com.apple.applicationaccess)",
+   "effect": "If false, prevents changes to Media Sharing settings. It does not turn off sharing or this agent. macOS 15.1 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/250715244?page=2",
+   "title": "After upgrading, process AMPLibraryAgent is taking up 100% of CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users compare causes of high CPU after an upgrade, including Media Sharing.",
+   "quote": "After upgrading, process AMPLibraryAgent is taking up 100% of CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/252819827",
+   "title": "Can’t eject external drive. AMP Library Agent takes 90% of CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report that combines a drive that will not eject with high CPU use.",
+   "quote": "Can’t eject external drive. AMP Library Agent takes 90% of CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macmost.com/how-to-store-your-music-on-an-external-drive.html",
+   "title": "How To Store Your Music On an External Drive",
+   "site": "MacMost",
+   "date": "2020-02-27",
+   "adds": "Explains external music storage. The comments discuss the eject problem and switching to a second library.",
+   "quote": "which is continuously accessing my external drive also after I quit the Music app.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://strawberrysw.com/ampunplugged/",
+   "title": "AMPUnplugged",
+   "site": "Strawberry Software",
+   "date": null,
+   "adds": "Vendor page for a tool that stops the agents before ejecting. Its claims were not tested here.",
+   "quote": "Stop AMPArtworkAgent and AMPLibraryAgent from hammering external drives.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "cloudtelemetryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's Cloud Telemetry Daemon. It handles telemetry events for the whole system in the background.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as a system daemon that runs as root, and other processes reach it through the Mach service com.apple.cloudtelemetryd. Its man page says it has no configuration options and that users should not run it manually. Apple does not say there which events it handles or where they go. Its entitlements and linked frameworks suggest that it schedules background work, reads analytics settings and can open network connections.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections and links Apple's Network framework. Its destinations are not documented. Probably it uploads telemetry to Apple.",
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated February 20, 2023. A comparison of iOS 27.2 builds shows that iOS also contains a cloudtelemetryd binary.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/blacktop/ipsw-diffs/blob/main/iOS/27_2_24B5110a_vs_27_2_24B115/MACHOS/filesystem/System/Library/PrivateFrameworks/CloudTelemetry.framework/Support/cloudtelemetryd.md",
+   "title": "cloudtelemetryd.md, iOS 27.2 24B5110a vs 24B115",
+   "site": "GitHub (blacktop/ipsw-diffs)",
+   "date": null,
+   "adds": "Shows small binary changes to the iOS copy between two 27.2 builds. It does not explain what they do.",
+   "quote": "/System/Library/PrivateFrameworks/CloudTelemetry.framework/Support/cloudtelemetryd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

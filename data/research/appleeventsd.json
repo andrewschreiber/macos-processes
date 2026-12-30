@@ -1,0 +1,107 @@
+{
+ "slug": "appleeventsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Coordinates most Apple Events between apps. Apple Events are the messages that apps and scripts use to control or ask things of other apps.",
+ "summary_basis": "documented",
+ "role": "launchd loads it as one system-wide daemon, and it runs under its own account, _appleevents. Apps reach it through the Mach service com.apple.coreservices.appleevents. After it restarts, it normally notifies all processes so that they can reconnect. It links Apple's TCC privacy framework and holds a TCC entitlement, so it probably takes part in the Automation permission check.",
+ "features": [
+  "AppleScript and other app automation",
+  "Show in Finder and Reveal in Finder",
+  "Archive Utility",
+  "Automation in Privacy & Security settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Show in Finder stops working in several apps, log out and log in again. A 2012 report on OS X 10.8.2 says this helped when relaunching Finder did not.",
+   "risk": "Logging out closes all open apps. Save your work first. The report is old, and its author later said a system update fixed that bug.",
+   "basis": "reported",
+   "source_url": "https://dae.me/blog/1511/show-in-finder-not-working-in-mountain-lion/"
+  },
+  {
+   "step": "If Archive Utility stalls, quit appleeventsd in Activity Monitor or run: sudo killall appleeventsd. The daemon then reloads. Readers reported success up to macOS Mojave.",
+   "risk": "It interrupts messages between all apps. One reader reported a Finder crash, and another a frozen system that needed a forced restart. Save your work first.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2013/02/06/fix-archive-utility-not-working-mac-os-x/"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Automation. This allows or blocks control of other apps for each listed app. It does not turn the daemon off.",
+ "breaks": [
+  {
+   "what": "Most Apple Events between apps would probably fail or wait, including AppleScript commands sent to other apps.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Show in Finder and similar commands stopped working when the daemon was in a bad state on OS X 10.8.2.",
+   "basis": "reported",
+   "source_url": "https://dae.me/blog/1511/show-in-finder-not-working-in-mountain-lion/"
+  },
+  {
+   "what": "Archive Utility could stall until the daemon was restarted, according to a 2013 article and its readers.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2013/02/06/fix-archive-utility-not-working-mac-os-x/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.coreservices.appleevents.plist",
+   "note": "The launchd job that loads the daemon, listed in its man page. This is configuration, not user data.",
+   "source_url": "https://manp.gs/mac/8/appleeventsd"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AppleEvents (Privacy Preferences Policy Control, com.apple.TCC.configuration-profile-policy)",
+   "effect": "Allows specified apps to send a restricted Apple Event to another process. It controls the permission, not whether the daemon runs.",
+   "source_url": "https://support.apple.com/guide/deployment/dep38df53c2a/web"
+  }
+ ],
+ "history": "The man page says appleeventsd first appeared in Mac OS X 10.8.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://osxdaily.com/2013/02/06/fix-archive-utility-not-working-mac-os-x/",
+   "title": "Fix Archive Utility When It Stops Working, Crashes, or Freezes in Mac OS X",
+   "site": "osxdaily.com",
+   "date": "2013-02-06",
+   "adds": "Reader comments show where restarting the daemon helped, up to Mojave, and where it caused trouble.",
+   "quote": "This causes appleeventsd to reload, and in that relaunch process Archive Utility will start to behave again.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://dae.me/blog/1511/show-in-finder-not-working-in-mountain-lion/",
+   "title": "“Show in Finder” not working in Mountain Lion",
+   "site": "dae.me",
+   "date": "2012-10-31",
+   "adds": "Describes the symptoms of a stuck daemon on 10.8.2, with follow-up comments through 2015.",
+   "quote": "Alternatively, you can use Activity Monitor to kill `appleeventsd`.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://manp.gs/mac/8/appleeventsd",
+   "title": "APPLEEVENTSD()",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Web copy of Apple's man page, with the daemon's two command options.",
+   "quote": "appleeventsd acts as a system-wide daemon for most AppleEvents between applications on the system.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

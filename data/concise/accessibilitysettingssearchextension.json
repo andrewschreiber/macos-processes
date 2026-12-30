@@ -1,0 +1,17 @@
+{
+ "slug": "accessibilitysettingssearchextension",
+ "pairs": [
+  [
+   "Probably supplies Accessibility settings to search, so that a query can find an Accessibility option. No source found describes it.",
+   "Probably supplies Accessibility settings to search. No source found describes it."
+  ],
+  [
+   "It is an app extension that ships with macOS in the system ExtensionKit folder. It has no launchd job of its own, so another process probably starts it on demand. Its entitlements cover many accessibility areas, including VoiceOver commands, Live Transcription, custom speech voices and universalaccessd. Its broad entitlements fit code that reads or changes Accessibility settings, but they do not prove what it does with each one.",
+   "This app extension in the system ExtensionKit folder has no launchd job, so another process probably starts it on demand. Its broad entitlements, including VoiceOver commands, Live Transcription, custom speech voices and universalaccessd, fit code that reads or changes Accessibility settings, but do not prove what it does with each."
+  ],
+  [
+   "Accessibility options would probably be missing or incomplete in settings search results.",
+   "Accessibility options would probably be missing or incomplete in settings search."
+  ]
+ ]
+}

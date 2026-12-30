@@ -1,0 +1,25 @@
+{
+ "slug": "intelligencecontextd",
+ "pairs": [
+  [
+   "Gathers context about the user and the state of the device from various sources, so that other parts of macOS can use it.",
+   "Gathers context about the user and device state from various sources for other parts of macOS."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, and its man page points to intelligenceflowd as the related process. Its launchd job offers services for general context, UI context and entity feeds. Its entitlements cover Siri settings, Shortcuts, calendars, contacts, HomeKit, location and on-device model inference. They also include screen capture without a prompt, so that access is part of Apple's signed build, but it does not show when or whether the screen is captured.",
+   "A launchd agent for the logged-in user, it offers services for general context, UI context and entity feeds, and its man page points to intelligenceflowd as related. Its entitlements cover Siri settings, Shortcuts, calendars, contacts, HomeKit, location, on-device model inference and screen capture without a prompt, which is part of Apple's signed build but does not show when or whether the screen is captured."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. Which servers it contacts, if any, is not documented.",
+   "Its entitlements allow outgoing connections, but which servers it contacts, if any, is not documented."
+  ],
+  [
+   "Compares the related intelligence daemons and their roles. Written by the vendor of a Mac health monitor.",
+   "Compares the related intelligence daemons, by the vendor of a Mac health monitor."
+  ],
+  [
+   "Online copy of Apple's man page, readable without a Mac.",
+   "Online copy of Apple's man page."
+  ]
+ ]
+}

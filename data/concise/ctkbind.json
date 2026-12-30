@@ -1,0 +1,69 @@
+{
+ "slug": "ctkbind",
+ "pairs": [
+  [
+   "Pairs a smart card with a Mac user account. It links the user to a public key on the card, so the card can be used to log in.",
+   "Pairs a smart card with a Mac user account by linking the user to a public key on the card, for login."
+  ],
+  [
+   "To turn off the pairing dialog: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool NO. Existing pairings still work.",
+   "To turn off the pairing dialog but keep existing pairings: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool NO."
+  ],
+  [
+   "Probably becomes active when a smart card with unpaired identities is inserted, which is when macOS offers to pair it.",
+   "Probably when a smart card with unpaired identities is inserted and macOS offers to pair it."
+  ],
+  [
+   "If the pairing dialog never appears, run \"sc_auth pairing_ui -s status\" in Terminal. If it is disabled, run \"sc_auth pairing_ui -s enable\", then insert the card again.",
+   "If the pairing dialog never appears, run \"sc_auth pairing_ui -s status\" in Terminal. If disabled, run \"sc_auth pairing_ui -s enable\" and reinsert the card."
+  ],
+  [
+   "macOS will again offer to pair cards that are not paired.",
+   "macOS will again offer to pair unpaired cards."
+  ],
+  [
+   "Completing the dialog pairs the card with the account and changes how the login keychain can be unlocked.",
+   "Completing the dialog pairs the card and changes how the login keychain can be unlocked."
+  ],
+  [
+   "This links the card's key to the named account. If the card later gets new certificates, it must be paired again.",
+   "Links the card's key to the named account; a card with new certificates must be paired again."
+  ],
+  [
+   "Probably the dialog that offers to pair a newly inserted smart card with the local account.",
+   "Probably the dialog offering to pair a newly inserted smart card with the local account."
+  ],
+  [
+   "System-wide smart card preferences, including the UserPairing key that turns the pairing dialog off.",
+   "System-wide smart card preferences, including the UserPairing key."
+  ],
+  [
+   "If false, users do not get the pairing dialog. Existing pairings still work. The default is true.",
+   "If false, users do not get the pairing dialog, but existing pairings still work. Default: true."
+  ],
+  [
+   "If true, a user can pair with only one smart card. Pairings that are already set up are still allowed.",
+   "If true, a user can pair with only one smart card, but existing pairings are still allowed."
+  ],
+  [
+   "If false, smart cards cannot be used for login, authorization or screen saver unlock. Other uses stay allowed. A restart is needed.",
+   "If false, smart cards cannot be used for login, authorization or screen saver unlock, only for other uses. Needs a restart."
+  ],
+  [
+   "Shows the pairing dialog and how to bring it back after choosing Do not show again. Does not name ctkbind.",
+   "Shows the pairing dialog and how to restore it after choosing Do not show again. Does not name ctkbind."
+  ],
+  [
+   "Manual page for the command that lists, adds and removes pairings and controls the pairing dialog.",
+   "Manual page for sc_auth, which lists, adds and removes pairings and controls the pairing dialog."
+  ],
+  [
+   "Apple's steps for pairing a card with a local account, and for the alternative without local pairing.",
+   "Apple's steps for pairing a card with a local account, and for the alternative without pairing."
+  ],
+  [
+   "US government guide to pairing PIV cards, with a manual command for when no prompt appears.",
+   "US government guide to pairing PIV cards, with a manual command if no prompt appears."
+  ]
+ ]
+}

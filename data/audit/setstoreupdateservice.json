@@ -1,0 +1,113 @@
+{
+ "slug": "setstoreupdateservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app donates items to Spotlight very often. On macOS 27.0, Ghostty donated again on every tab title change, and AI coding agents with animated titles caused a constant stream.",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The article says the App Intents runtime in Ghostty donates again whenever a tab title changes, and that agents animate titles several frames a second. It measured this on macOS 27.0 (26A428).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Donations from third-party apps are refused. On one macOS 27.0 Mac, the service logged 39,252 error lines in two hours, and sixteen copies ran at once.",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The page says the Biome store refuses third-party donations. It lists SetStoreUpdateService with 39252 error lines over two hours and says sixteen copies were alive at once.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Search the system log for \"Refusing connection from\" with /usr/bin/log show. The matching lines name the app that keeps donating. Risk: This only reads the log. It finds the app but does not stop the refusals.",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The page uses /usr/bin/log show and gives the message 'Refusing connection from ghostty(60309)', which names the refused process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you run AI coding agents in Ghostty, stop them from animating the tab title. For Codex, set terminal_title to [\"project\"]. For Claude Code, set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1. Risk: Tab titles show less about what the agent is doing. The author says the Claude Code variable is not in its public docs and applies only to new sessions. Donations fell but did not stop.",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The page gives both settings. It says the Claude Code variable is in the binary but not in the public docs and applies to new sessions only. Donations fell from 209 to 64 per minute.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Set a fixed title with Ghostty's title option. In one test this cut donations from 209 to 9 per minute. Risk: Every tab shows the same title, so tabs are harder to tell apart.",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The page says setting a fixed title and reloading dropped donations from 209 a minute to 9, and that it forces one title on every window.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Ghostty, agent spinners, and the Spotlight loop on macOS 27\" (2026-09-19) is about this process (score 1/2). Traces the refused donations with logs and counts, and compares several workarounds. Quote: an XPC service inside Apple's private CascadeSets framework",
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "verdict": "supported",
+   "why": "The quote is on the page, the date is 19 September 2026, and the article covers logs, counts and several workarounds. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What is setstoreupdateservice and why do I have dozens running?\" (2026-09-26) is about this process (score 2/2). A second user sees dozens of copies. Quitting Alfred and PopClip did not solve it. Quote: Activity Monitor shows literally dozens of “setstoreupdateservice” processes.",
+   "url": "https://talk.tidbits.com/t/what-is-setstoreupdateservice-and-why-do-i-have-dozens-running/34244",
+   "verdict": "supported",
+   "why": "The quote, the date and the dozens of copies match. The poster says restarting without Alfred or PopClip running did not solve the issue.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 2/2). Lists the iOS 18 entitlement values, including the Biome and Cascade services it may look up. Quote: com.apple.SetStoreUpdateService",
+   "url": "https://newosxbook.com/ent.php?exec=SetStoreUpdateService&osVer=iOS18",
+   "verdict": "supported",
+   "why": "The page lists the iOS 18 entitlements of SetStoreUpdateService, including mach-lookup names for com.apple.biome and com.apple.cascade services. The quoted identifier is there.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

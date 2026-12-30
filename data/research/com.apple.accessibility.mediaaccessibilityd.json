@@ -1,0 +1,70 @@
+{
+ "slug": "com.apple.accessibility.mediaaccessibilityd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles access to media accessibility preferences, according to a 2017 WebKit bug report. Apps and web pages use these preferences for things such as caption style.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's MediaAccessibility framework. Apple says that framework tells apps about systemwide accessibility settings for videos, songs and images, such as caption appearance. A WebKit engineer wrote in 2017 that all preference access for media accessibility goes through this service. Apple's public framework page does not mention the process itself.",
+ "features": [
+  "Caption appearance in Accessibility settings",
+  "Video playback in Safari and other WebKit apps"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and web video probably could not read your caption style and other media accessibility preferences.",
+   "basis": "inferred",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=179747"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A WebKit bug report from November 2017 already describes the service. In February 2020, WebKit engineers discussed its entry in the macOS sandbox rules for web content.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=179747",
+   "title": "Remove access to 'com.apple.mediaaccessibility.public' preferences in WebContent sandbox",
+   "site": "WebKit Bugzilla",
+   "date": "2017-11-15",
+   "adds": "States the role of the service and why web content does not need to read these preferences directly.",
+   "quote": "All preferences access for media accessibility happens through the 'mediaaccessbilityd' service.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=207743",
+   "title": "Dynamically generate media-related mach connections when not using the GPU Process",
+   "site": "WebKit Bugzilla",
+   "date": "2020-02-13",
+   "adds": "Shows how WebKit engineers handled sandbox access to this service.",
+   "quote": "The service \"com.apple.accessibility.mediaaccessibilityd\" does not seem to have been removed from the macOS sandbox.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=223699",
+   "title": "The media accessibility service is not an XPC service",
+   "site": "WebKit Bugzilla",
+   "date": "2021-03-24",
+   "adds": "Reports that WebKit's sandbox rules listed the service under the wrong type.",
+   "quote": "The media accessibility service is not an XPC service, but is listed as such in the sandbox.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

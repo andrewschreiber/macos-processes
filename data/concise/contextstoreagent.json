@@ -1,0 +1,13 @@
+{
+ "slug": "contextstoreagent",
+ "pairs": [
+  [
+   "It ships inside the private CoreDuetContext framework. Its launchd job starts it at load for the logged-in user and keeps it alive. Its entitlements allow it to read, write and prune Biome data, reach the CoreDuet knowledge store, and use private Bluetooth, Wi-Fi, battery and Screen Time interfaces. No Apple description of its exact job was found.",
+   "Shipped inside the private CoreDuetContext framework, it is started at load and kept alive by launchd. Its entitlements let it read, write and prune Biome data, reach the CoreDuet knowledge store, and use private Bluetooth, Wi-Fi, battery and Screen Time interfaces, but no Apple description of its exact job was found."
+  ],
+  [
+   "It has existed since at least macOS 10.15 Catalina. A list of launchd services generated on that version includes its launch agent.",
+   "A list of launchd services generated on macOS 10.15 Catalina includes its launch agent, so it dates from at least that version."
+  ]
+ ]
+}

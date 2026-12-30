@@ -1,0 +1,116 @@
+{
+ "slug": "enhancedloggingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects diagnostic files from users who report issues to Apple Support. On macOS 27 it also runs the log collection sessions that an organization starts for an AppleCare case.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. Its Mach services include one for bug session status and one for file uploads. In a published test on macOS 27, mdmclient received the management command, then enhancedloggingd ran the session and posted the consent request. On a Mac, Apple requires the interactive mode, so the user is asked to agree to both the collection and the upload.",
+ "features": [
+  "Apple Support and AppleCare cases",
+  "Enhanced log collection through device management",
+  "Enhanced Logging app"
+ ],
+ "busy": [
+  {
+   "trigger": "An enhanced log collection session is active. The Mac collects logs, compresses them and uploads them.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/"
+  }
+ ],
+ "normal": "A managed session on a Mac needs a token from AppleCare and the user's consent. If you see a request to share logs that you did not expect, ask your IT team whether an AppleCare case is open. You can decline the collection or the upload.",
+ "fixes": [
+  {
+   "step": "If the session cannot be set up and the log shows a request that failed with status 400, check the AppleCare token for typing errors or stray spaces. Then ask AppleCare for a new token.",
+   "risk": "None known for the Mac. The AppleCare case waits until a valid token is sent.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/"
+  },
+  {
+   "step": "To stop an active managed session, the administrator can send the Cancel Enhanced Log Collection command from the device management service.",
+   "risk": "The session ends, so AppleCare may not get the logs it asked for.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/trigger-enhanced-log-collection-command.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Enhanced log collection for an AppleCare case would probably fail, because this process runs the session.",
+   "basis": "inferred",
+   "source_url": "https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/"
+  }
+ ],
+ "files": [],
+ "network": "Apple says the finished logs are uploaded to Apple and attached to the AppleCare ticket. In one test with Apple's test tokens, the process saved session events to a CloudKit container through gateway.icloud.com. The tester could not tell which Apple host receives a real log bundle.",
+ "mdm": [],
+ "history": "The man page is dated March 14, 2025. The device management commands that start and cancel enhanced log collection arrived with macOS 27. They require a supervised Mac.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/",
+   "title": "Trigger Enhanced Log Collection on macOS 27 with Intune: Tokens, Logs and Fixes",
+   "site": "Intune - In Real Life",
+   "date": "2026-10-07",
+   "adds": "Follows a test session through the Mac's logs, with the processes, prompts and error messages.",
+   "quote": "enhancedloggingd runs the session",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/trigger-enhanced-log-collection-command.md",
+   "title": "Trigger Enhanced Log Collection",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple's reference for the command, consent modes, status items and test tokens.",
+   "quote": "The device prompts the user to consent to both log collection and log upload at the appropriate times.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/dep7f0830442/web",
+   "title": "Apple Platform Deployment: log collection",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's guide for administrators, with the support agreement and token requirements.",
+   "quote": "Mac computers always use interactive log collection.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/apple-enhanced-logging",
+   "title": "Device Action: Enhanced Log Collection - Microsoft Intune",
+   "site": "Microsoft Learn",
+   "date": "2026-08-27",
+   "adds": "Steps to start, cancel and monitor a collection from Intune, with the required permissions.",
+   "quote": "Enhanced log collection uploads logs directly from the device to Apple.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2026/10/10/apple-work-remote-applecare-log-collection-is-one-of-the-most-useful-behind-the-scenes-updates-in-macos-27/",
+   "title": "Apple @ Work: Remote AppleCare log collection is one of the most underrated updates in macOS 27",
+   "site": "9to5Mac",
+   "date": "2026-10-10",
+   "adds": "Explains how support log collection worked before macOS 27 and why the change helps IT teams.",
+   "quote": "The user sees a notification and is prompted to consent to both the log collection and the upload.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

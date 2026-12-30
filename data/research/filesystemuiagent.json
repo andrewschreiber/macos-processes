@@ -1,0 +1,27 @@
+{
+ "slug": "filesystemuiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user helper that shows file system messages, such as disk full or unresponsive file server notices, for KernelEventAgent. Apple does not document this process itself.",
+ "summary_basis": "inferred",
+ "role": "The app sits inside KernelEventAgent.bundle, and the launchd job com.apple.FilesystemUI runs it as the logged-in user. Apple's man page for KernelEventAgent says that tool displays disk full and unresponsive file server messages for the kernel. The man page does not name FileSystemUIAgent, so the split of work between the two is an inference from the path and the job name. It has no entitlements and its launchd job registers no Mach services.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Notices about a full disk or an unresponsive file server may not appear.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/KernelEventAgent.8.html"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The job is not new. A published comparison of a macOS system file shows com.apple.FilesystemUI listed in the macOS 10.12.3 version. When it first appeared is not known.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

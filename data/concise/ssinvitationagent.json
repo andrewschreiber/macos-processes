@@ -1,0 +1,49 @@
+{
+ "slug": "ssinvitationagent",
+ "pairs": [
+  [
+   "Tells the logged-in user that someone has asked to view the screen. It is Apple's Screen Sharing Invitation Agent.",
+   "Apple's Screen Sharing Invitation Agent tells the logged-in user that someone has asked to view the screen."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, inside Apple's ScreensharingAgent bundle. Its launchd job offers two services, one for invitations to share a screen and one for invitations to view a screen. Its entitlements cover notifications, contacts, the microphone, and Apple's identity and push messaging services. Apple's man page says not to run it directly.",
+   "This launchd agent sits inside Apple's ScreensharingAgent bundle and offers two services, for invitations to share and to view a screen. Its entitlements also cover notifications, contacts, and the microphone, and Apple's man page says not to run it directly."
+  ],
+  [
+   "Its man page is dated November 10, 2016. A copy of that page from macOS Mojave has the same date and description.",
+   "Its man page is dated November 10, 2016, and the macOS Mojave copy has the same date and description."
+  ],
+  [
+   "Probably uses Apple's identity and push messaging services to exchange invitations. This is inferred from its entitlements, which also allow incoming and outgoing network connections. No source found lists its hosts or ports.",
+   "Probably exchanges invitations through Apple's identity and push messaging services, inferred from its entitlements, which also allow incoming and outgoing connections. No source found lists its hosts or ports."
+  ],
+  [
+   "If Respondus LockDown Browser says you must close SSInvitationAgent, quit LockDown Browser. Sign out of Messages and quit it, along with other messaging apps. In Activity Monitor, quit SSInvitationAgent and SSMenuAgent, then reopen LockDown Browser.",
+   "If Respondus LockDown Browser says you must close SSInvitationAgent, quit LockDown Browser, sign out of Messages, and quit it and other messaging apps. In Activity Monitor, quit SSInvitationAgent and SSMenuAgent, then reopen LockDown Browser."
+  ],
+  [
+   "You get no messages on this Mac until you sign in again. Quitting the agents may end a screen sharing session or lose a waiting invitation. You may have to quit them more than once.",
+   "No messages on this Mac until you sign in again. Quitting the agents may end a screen sharing session or lose a waiting invitation, and may need repeating."
+  ],
+  [
+   "That person can no longer send you these invitations. Check who it is before you block.",
+   "That person can no longer send you these invitations, so check who it is first."
+  ],
+  [
+   "Probably, notices about incoming requests to view or share the screen, such as those sent from Messages, would not appear.",
+   "Notices about incoming requests to view or share the screen, such as those from Messages, would probably not appear."
+  ],
+  [
+   "Explains why LockDown Browser names this process and gives the full steps to get past the prompt.",
+   "Explains why LockDown Browser names this process and gives the full steps."
+  ],
+  [
+   "Step-by-step help for the same LockDown Browser error, with a recent revision date.",
+   "Steps for the same LockDown Browser error, revised recently."
+  ],
+  [
+   "Says when the error appears: while LockDown Browser starts up.",
+   "Says the error appears while LockDown Browser starts up."
+  ]
+ ]
+}

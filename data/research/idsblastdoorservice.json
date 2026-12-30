@@ -1,0 +1,51 @@
+{
+ "slug": "idsblastdoorservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the isolated helper that checks untrusted data arriving through Apple Identity Services (IDS), so that a malicious message has less chance to attack the Mac.",
+ "summary_basis": "inferred",
+ "role": "Apple documents a protection called BlastDoor for Messages and IDS. It isolates, parses, transcodes and validates untrusted data, mainly to resist attacks that need no user action. Apple's page does not name this process, but its name, its path and the BlastDoor framework it loads point to the IDS part. It is an XPC service inside a private framework, and its entitlements include an embedded sandbox profile, a hardened heap and limits on image types.",
+ "features": [
+  "Apple Identity Services (IDS)",
+  "BlastDoor"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple lists BlastDoor for Messages and IDS as present in macOS 11 and later. No source found says when this separate process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/security/secd3c881cee/web",
+   "title": "BlastDoor for Messages and IDS",
+   "site": "Apple Platform Security",
+   "date": "2024-05-07",
+   "adds": "Apple's own short description of the protection, including how it separates known and unknown senders in Messages.",
+   "quote": "BlastDoor for Messages and IDS",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "title": "A Look at iMessage in iOS 14",
+   "site": "Google Project Zero",
+   "date": "2021-01",
+   "adds": "Reverse engineering of the related Messages BlastDoor service and its sandbox. It does not name the IDS service.",
+   "quote": "responsible for almost all parsing of untrusted data in iMessages",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

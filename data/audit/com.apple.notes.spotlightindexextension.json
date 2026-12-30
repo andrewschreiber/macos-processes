@@ -1,0 +1,48 @@
+{
+ "slug": "com.apple.notes.spotlightindexextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when the system asks Notes to regenerate a Spotlight index that is missing or needs updated data while Notes is not running. Apple describes this for reindexing extensions in general.",
+   "url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md",
+   "verdict": "supported",
+   "why": "The page says the system can ask an app to regenerate its index if it is missing or needs updated data, and uses the reindexing extension if the app is not running. The claim is worded as an inference and says Apple describes this for extensions in general.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Possibly after first setup or a software update. Apple says Spotlight indexing happens then and that the index covers notes, but does not name this process.",
+   "url": "https://support.apple.com/en-ca/127550",
+   "verdict": "supported",
+   "why": "The page says indexing happens at first setup, after a software update or upgrade, and as data changes, and lists notes among indexed content. It names no background process, as the claim states. The claim is hedged with 'Possibly'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Notes could be missing or out of date in Spotlight results if the index needs a rebuild while Notes is not running.",
+   "url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md",
+   "verdict": "supported",
+   "why": "The page says the system uses the reindexing extension when the index is missing or needs updated data and the app is not running. Missing or outdated results without it is a fair inference, worded with 'could'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "warmd_agent",
+ "pairs": [
+  [
+   "Per-user helper for warmd, the system daemon that controls caches used during startup and login. Apple's Mac OS X 10.6 manual says it sends file warming requests to warmd.",
+   "Per-user helper that, per Apple's Mac OS X 10.6 manual, sends file warming requests to warmd, the startup and login cache daemon."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user, not as root. The specific description comes from Apple's 2009 manual page. The current manual page, dated 2013, only calls it a general helper tool with no options and says users should not run it manually. Its exact work in macOS 27 is not publicly described.",
+   "launchd runs it as the logged-in user, not as root. The current manual page, dated 2013, lists no options and says users should not run it manually; its exact work in macOS 27 is not publicly described."
+  ],
+  [
+   "Copy of the older Apple manual page, which states the purpose that the current page leaves out.",
+   "Copy of the older Apple manual page, which states the purpose the current one omits."
+  ],
+  [
+   "An admin asks about warmd. A reply describes how it waits for requests from warmd_agent around login.",
+   "An admin asks about warmd, and a reply describes how it waits for warmd_agent requests around login."
+  ]
+ ]
+}

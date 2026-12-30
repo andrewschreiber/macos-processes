@@ -1,0 +1,35 @@
+{
+ "slug": "clocksyncd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably apps and system features that get PTP or other shared clock timing through this daemon would lose that synchronization.",
+   "url": "https://keith.github.io/xcode-man-pages/clocksyncd.1.html",
+   "verdict": "supported",
+   "why": "The page says clocksyncd manages clock/timing sources and the interface between applications and those sources, for time synchronization features such as PTP and USB SSAM. The claim is worded as an inference (\"Probably\") from that fact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"clocksyncd(1) man page\" (2025-09-05) is about this process (score 2/2). Online copy of Apple's man page, for readers without a Mac at hand. Quote: The clocksyncd executable is used for the management of various clock/timing sources",
+   "url": "https://keith.github.io/xcode-man-pages/clocksyncd.1.html",
+   "verdict": "supported",
+   "why": "The page is the clocksyncd(1) man page, dated 9/5/2025. The quote matches the start of the first DESCRIPTION sentence, and the description is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

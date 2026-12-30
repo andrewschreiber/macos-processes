@@ -1,0 +1,119 @@
+{
+ "slug": "com.apple.virtualization.applevirtualplatformidentity-applevirtualplatform",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably gives each macOS virtual machine its own device identity, based on the host Mac's Secure Enclave, so the guest can use iCloud and prove what it booted.",
+ "summary_basis": "inferred",
+ "role": "It is a plug-in inside Apple's private AppleVirtualPlatform framework, and it links the Virtualization framework. Its entitlements cover device attestation, activation identifiers, virtual machine support in Apple's identity service (IDS), and guest-to-host messages. Apple documents that Virtualization derives a VM's identity from the host's Secure Enclave, but does not name this process. A developer's boot timeline on Apple's forums shows the service completing boot attestation while a macOS guest starts.",
+ "features": [
+  "macOS virtual machines on Apple silicon",
+  "iCloud and Apple Account sign-in inside a macOS VM",
+  "Apps that use Apple's Virtualization framework, such as Tart, UTM and Parallels Desktop"
+ ],
+ "busy": [
+  {
+   "trigger": "A macOS virtual machine is starting. One developer's timeline shows the service completing boot attestation during a guest boot.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/848707"
+  },
+  {
+   "trigger": "Probably when a VM needs a new identity, after a move to another Mac or when a second copy starts while the first is running. Apple documents the new identity, not this process's part in it.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a VM fails to start on a headless host with \"Failed to generate keypair\" or \"Interaction is not allowed with the Security Server\", log in to the host's desktop once. Then run: security unlock-keychain login.keychain",
+   "risk": "The login keychain stays unlocked for that user, so other software in the account can reach it more easily. A password passed with -p can end up in shell history. Some users say unlocking alone did not help.",
+   "basis": "reported",
+   "source_url": "https://tart.run/faq/"
+  },
+  {
+   "step": "If iCloud stops syncing in a VM after you moved it to another Mac or ran a second copy, sign in to iCloud again inside that VM.",
+   "risk": "The VM has a new identity, so services tied to the old one may treat it as a different device.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md"
+  },
+  {
+   "step": "If iCloud is not available in a VM that was upgraded from an older macOS, create a new VM from a macOS 15 or later .ipsw image and move the data over.",
+   "risk": "You must migrate apps and data yourself. Keep the old VM until you have checked the new one.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably iCloud and Apple Account services inside macOS virtual machines, because they depend on the VM's identity.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably attestation of a macOS guest, meaning its proof of which device it is and what it booted.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple added VM identities based on the host's Secure Enclave, and iCloud support in macOS guests, with macOS 15. No source says when this process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/848707",
+   "title": "macOS guest freezes after update reboot on M4 host with Virtualization.framework",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Names the service in a VM boot timeline, rules it out as the cause, and ends with a confirmed fix.",
+   "quote": "Host services: vmnet and AppleVirtualPlatformIdentity completed normally seconds before the hang.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md",
+   "title": "Using iCloud with macOS virtual machines",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Apple's rules for when a VM gets an identity and when it changes. It does not name the process.",
+   "quote": "Virtualization configures an identity for the VM that it derives from security information in the host's Secure Enclave.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/openai/tart/issues/1067",
+   "title": "The virtual machine failed to start ghcr.io/cirruslabs/macos-sequoia-xcode:16.4",
+   "site": "GitHub",
+   "date": "2025-05-06",
+   "adds": "Logs from the framework's Identity category beside a key generation failure, with mixed results for several workarounds.",
+   "quote": "(AppleVirtualPlatform) [com.apple.AppleVirtualPlatform:Identity] AVPIdentity",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://tart.run/faq/",
+   "title": "Tart FAQ: Headless machines",
+   "site": "tart.run",
+   "date": null,
+   "adds": "Explains why VMs on hosts with macOS 15 or later need an unlocked login keychain, with commands.",
+   "quote": "SecKeyCreateRandomKey_ios failed",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "slug": "gameoverlayui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws Game Overlay, the panel that opens over a full-screen game when you press Command-Esc or click the Game icon in the menu bar.",
+ "summary_basis": "inferred",
+ "role": "It is an app in CoreServices, started by a launchd job that runs as the logged-in user. It links Apple's GameCenterOverlayService, GameCenterUI, GameStoreKit and GameController frameworks, which fits a game panel with Game Center, store and controller features. Its entitlements also cover contacts, FaceTime calls, payments and App Store services. No Apple page found names the process itself.",
+ "features": [
+  "Game Overlay",
+  "Game Mode",
+  "Game Center",
+  "Apple Games app"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Command-Esc no longer works in another app, open System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay, and turn off Game Overlay.",
+   "risk": "Command-Esc no longer opens Game Overlay in games.",
+   "basis": "reported",
+   "source_url": "https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe"
+  },
+  {
+   "step": "If Game Overlay does not open, put the game in full screen first. Then press Command-Esc or click the Game icon in the menu bar.",
+   "risk": "None known. One reviewer found that the shortcut did nothing in a Steam game on macOS 26.2.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/105118"
+  }
+ ],
+ "setting": "System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay. This is reported to turn off the Command-Esc shortcut. It is not confirmed that it stops the process.",
+ "breaks": [
+  {
+   "what": "Game Overlay would probably not appear over games, including its Game Mode switch and its Game Center panels.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowGameCenter (com.apple.applicationaccess)",
+   "effect": "If false, the system disables Game Center. Apple's text does not mention Game Overlay, so the effect on this process is not confirmed.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Apple's support page lists Game Overlay for macOS Tahoe 26 or later. On macOS Sonoma 14 and Sequoia 15, Game Mode is switched from the Game menu in the menu bar instead.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe",
+   "title": "CMD+ESC for Panic on macOS 26 Tahoe",
+   "site": "Mitti Help (Imimot)",
+   "date": "2026-11-26",
+   "adds": "Explains how the overlay shortcut can block Command-Esc in other apps, and where to turn it off.",
+   "quote": "Turn off Game Overlay, then CMD+ESC should work again.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-us/105118",
+   "title": "Use Game Mode",
+   "site": "Apple Support",
+   "date": "2026-09-14",
+   "adds": "Apple's steps to open Game Overlay and to switch Game Mode for one game.",
+   "quote": "Game Overlay appears in the corner of your screen.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.sir-apfelot.de/game-overlay-am-mac-nuetzliches-aber-unzuverlaessiges-feature-von-macos-tahoe-68538/",
+   "title": "Game Overlay am Mac: Nützliches, aber unzuverlässiges Feature von macOS Tahoe",
+   "site": "Sir Apfelot",
+   "date": "2025-12-24",
+   "adds": "German hands-on test on macOS 26.2. Describes each overlay tab and the failures the author saw.",
+   "quote": "Im Test hat sich das Feature als unfertig herausgestellt.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

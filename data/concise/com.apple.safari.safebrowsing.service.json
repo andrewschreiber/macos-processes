@@ -1,0 +1,69 @@
+{
+ "slug": "com.apple.safari.safebrowsing.service",
+ "pairs": [
+  [
+   "Keeps the databases behind Safari's fraudulent website warnings up to date in the background. Safari and other apps use it to check for suspected phishing and malware sites.",
+   "Updates the databases behind Safari's fraudulent website warnings, which Safari and other apps use to check for suspected phishing and malware sites."
+  ],
+  [
+   "It is a launch agent that runs as the logged-in user. Developers who studied it report that it keeps lists of hash prefixes, not full addresses, from providers such as Google and Apple. An address is checked against the local lists first, and only a prefix match leads to a full-hash check with the provider. Apps that show web pages with WebKit can use the same service, so it is not limited to Safari.",
+   "This launch agent runs as the logged-in user. Developers who studied it report that it keeps lists of hash prefixes, not full addresses, and checks these before asking a provider."
+  ],
+  [
+   "The man page is dated December 26, 2016. User reports of this service crashing date from around macOS 10.12.2 Sierra.",
+   "The man page is dated December 26, 2016, and user reports of crashes date from around macOS 10.12.2 Sierra."
+  ],
+  [
+   "Some activity while Safari is closed fits its job: the man page says it updates its databases periodically in the background.",
+   "Some activity while Safari is closed is expected: the man page says it updates its databases periodically in the background."
+  ],
+  [
+   "It contacts Safe Browsing providers for database updates and full-hash checks. Apple says Safari may send information calculated from the website address to Google Safe Browsing and Apple. If the region is China mainland or Hong Kong, it may also use Tencent. The actual address is never shared with the provider, but Google or Tencent may log the IP address. One developer reports that traffic to Apple goes through a relay from networkserviceproxy.",
+   "It contacts providers for database updates and full-hash checks. Apple says Safari may send information calculated from the website address to Google Safe Browsing and Apple, and also Tencent if the region is China mainland or Hong Kong. The actual address is never shared with the provider, but Google or Tencent may log the IP address. One developer reports that traffic to Apple goes through a relay from networkserviceproxy."
+  ],
+  [
+   "Periodic background updates of the Safe Browsing databases.",
+   "Periodic background database updates."
+  ],
+  [
+   "Database update requests to each provider about every half hour, as reported by the developer of a lookup tool.",
+   "Update requests to each provider about every half hour, as reported by the developer of a lookup tool."
+  ],
+  [
+   "A visited address matches a local hash prefix, so the service asks the provider for a full-hash check.",
+   "A visited address matches a local hash prefix, prompting a full-hash check with the provider."
+  ],
+  [
+   "This is an old user workaround, not Apple advice, and one user said the crash came back. The commands ran as root, so a wrong path can delete other data. Local lists are missing until they are rebuilt.",
+   "Old user workaround, not Apple advice; one user said the crash came back. The commands ran as root, so a wrong path can delete other data. Local lists are missing until rebuilt."
+  ],
+  [
+   "WebKit's fraudulent website warning does not appear in an app that cannot reach this service. A developer saw this in a sandboxed app on macOS 27.",
+   "WebKit's fraudulent website warning does not appear in an app that cannot reach this service, as a developer saw in a sandboxed app on macOS 27."
+  ],
+  [
+   "The local Safe Browsing databases would probably go out of date, so newly listed sites could be missed.",
+   "The local databases would probably go out of date, so newly listed sites could be missed."
+  ],
+  [
+   "Folder with the provider databases, including a Google subfolder. Reported by users on macOS Sierra. The location on current macOS is not confirmed.",
+   "Provider databases, including a Google subfolder, as reported by users on macOS Sierra. The location on current macOS is not confirmed."
+  ],
+  [
+   "Shows the sandbox log lines and tests when an app is refused access to the service.",
+   "Shows sandbox log lines and tests when an app is refused access."
+  ],
+  [
+   "Explains how lookups work, from reverse engineering on macOS 27.2.",
+   "Explains lookups, from reverse engineering on macOS 27.2."
+  ],
+  [
+   "Covers update timing, providers, the relay to Apple, and use of the service by xprotectd.",
+   "Covers update timing, providers, the relay to Apple, and use by xprotectd."
+  ],
+  [
+   "Traces a lookup from a WebKit app and names the WebKit preference that controls it.",
+   "Traces a lookup from a WebKit app and names the controlling WebKit preference."
+  ]
+ ]
+}

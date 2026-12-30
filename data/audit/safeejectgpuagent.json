@@ -1,0 +1,61 @@
+{
+ "slug": "safeejectgpuagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If an eGPU will not disconnect, use the apps command of the SafeEjectGPU command-line tool to list the apps that still hold references to it. Then save your work and quit those apps. Risk: Listing apps changes nothing. The tool's Eject command is different: it can relaunch apps that use the eGPU, so unsaved work may be at risk.",
+   "url": "https://manp.gs/mac/8/SafeEjectGPU",
+   "verdict": "overstated",
+   "why": "The page says the apps command lists apps holding references to the specified GPU. It does not say to save work and quit those apps, and it does not present this as a remedy for a failed disconnect. The risk also leaves out that Eject can force-quit apps that use the kill policy.",
+   "fix": "To see which apps still hold references to an eGPU, use the apps command of the SafeEjectGPU command-line tool.",
+   "risk": "Listing apps changes nothing. The tool's Eject command is different: it can quit and relaunch, or force-quit, apps that use the eGPU, so unsaved work may be at risk.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SafeEjectGPU(8) System Manager's Manual\" (2018-01-22) is about this process (score 0/2). Man page for the related command-line tool: eject stages, app policies and listing apps. It does not name the agent. Quote: The SafeEjectGPU command is used to prepare for safe eject/disconnect of eGPUs from the system.",
+   "url": "https://keith.github.io/xcode-man-pages/SafeEjectGPU.8.html",
+   "verdict": "supported",
+   "why": "The quote matches the first sentence of the description. The page is dated January 22, 2018, covers the eject stages, app policies and the apps command, and does not mention the agent.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Handling external GPU additions and removals\" (null) is about this process (score 0/2). Apple's step-by-step account of a safe eGPU disconnect and how apps can block it. It does not name the agent. Quote: While the system has one or more external GPUs, macOS presents a menu bar icon that allows a person to safely disconnect any external GPU.",
+   "url": "https://developer.apple.com/documentation/metal/handling-external-gpu-additions-and-removals.md",
+   "verdict": "supported",
+   "why": "The quote is step 2 of Apple's sequence. The page describes the safe disconnect and says macOS notifies the user if an app blocks the request. It does not name the agent.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Use an external graphics processor with your Mac\" (2024-01-12) is about this process (score 0/2). Apple's requirements and limits for eGPUs, including the Intel requirement. It does not name the agent. Quote: To use an eGPU, a Mac with an Intel processor is required.",
+   "url": "https://support.apple.com/en-al/102363",
+   "verdict": "supported",
+   "why": "The title, the January 12, 2024 date and the Intel quote all match. The page covers eGPU requirements and only briefly mentions disconnecting from the menu bar. It does not name the agent.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

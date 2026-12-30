@@ -1,0 +1,176 @@
+{
+ "slug": "appssoagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs single sign-on extensions for the logged-in user and handles Platform SSO registration, which links a Mac account to a work or school identity provider.",
+ "summary_basis": "reported",
+ "role": "Published logs show it loading SSO extensions, such as the one in Microsoft Company Portal, and passing authorization requests to them. Developers also see it post the Platform SSO registration notifications. It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.login, runs it as _securityagent with a Platform SSO login service. Microsoft says it and a companion process, AppSSODaemon, both update the Platform SSO device configuration.",
+ "features": [
+  "Platform SSO",
+  "Extensible SSO extensions",
+  "Microsoft Company Portal SSO extension",
+  "System Settings > Users & Groups > Network Account Server"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or website sign-in is handed to an SSO extension. Logs show the agent starting and finishing the authorization request.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/"
+  },
+  {
+   "trigger": "Platform SSO registration is incomplete. A developer saw repeated registration cycles and duplicate notifications from the agent.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/tags/ssoextensions"
+  }
+ ],
+ "normal": "On a Mac with Platform SSO, run app-sso platform -s in Terminal to see the current state. On macOS 15.0 to 15.2, repeated registration prompts with the log error \\\"Error deserializing device config\\\" point to a known bug, not normal work.",
+ "fixes": [
+  {
+   "step": "For unexpected registration prompts on macOS 15.0 to 15.2, update to macOS 15.3 or later. Microsoft says Apple confirmed the fix is in 15.3.",
+   "risk": "A configuration that is already corrupted may still need a repair or Apple support.",
+   "basis": "reported",
+   "source_url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension"
+  },
+  {
+   "step": "On macOS 14 or later, repair the device registration: System Settings > Users & Groups, click Edit next to Network Account Server, then click Repair.",
+   "risk": "You go through device registration again, so you need working organization credentials and a connection to the identity provider.",
+   "basis": "reported",
+   "source_url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension"
+  },
+  {
+   "step": "On macOS 27, admins should keep only one SSO extension payload per extension in scope, then repair the registration. Jamf says duplicates stop Platform SSO from working.",
+   "risk": "Removing the wrong profile can remove the working SSO configuration.",
+   "basis": "reported",
+   "source_url": "https://concepts.jamf.com/en/guides/device-trust-identity-and-deployment/platform-single-sign-on/troubleshooting/"
+  },
+  {
+   "step": "After exempting the sign-in domains from TLS inspection, Microsoft's steps clear the cache: pkill -9 swcd, sudo swcutil reset, pkill -9 AppSSOAgent. Then test SSO again.",
+   "risk": "Ending the agent may interrupt a sign-in or token refresh in progress. Microsoft notes the reset does not always work.",
+   "basis": "reported",
+   "source_url": "https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and websites that rely on an SSO extension would probably lose single sign-on.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Platform SSO registration, its notifications and its repair would probably stop working.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the network client entitlement. Platform SSO as a whole contacts the organization's identity provider for registration and sign-in. Sources do not say which connections come from this process itself.",
+ "mdm": [
+  {
+   "key": "com.apple.extensiblesso (ExtensibleSingleSignOn)",
+   "effect": "Configures an app extension that performs single sign-on. On macOS it requires user-approved MDM.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/extensiblesinglesignon.md"
+  },
+  {
+   "key": "PlatformSSO",
+   "effect": "Dictionary in the com.apple.extensiblesso payload that configures Platform SSO. It requires Type to be set to Redirect.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/extensiblesinglesignon/platformsso-data.dictionary.md"
+  }
+ ],
+ "history": "Apple lists the Extensible SSO payload for macOS 10.15 and later, and Platform SSO for macOS 13 and later. Platform SSO status in System Settings needs macOS 14. No source found says when AppSSOAgent itself first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+   "title": "macOS Platform single sign-on known issues and troubleshooting",
+   "site": "Microsoft Learn",
+   "date": "2026-12-08",
+   "adds": "Gives the full log error for the macOS 15 bug, domains to exempt from TLS inspection, and log capture steps.",
+   "quote": "The device configuration can be corrupted by simultaneous updates from the system AppSSOAgent and AppSSODaemon processes.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/",
+   "title": "Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting",
+   "site": "Intune - In Real Life",
+   "date": "2024-10-06",
+   "adds": "Shows real AppSSOAgent log lines for registration, extension loading and authorization, useful for comparing with your own logs.",
+   "quote": "AppSSOAgent: (PlatformSSO) [com.apple.AppSSO:POExtension] -[POExtension registrationDidCompleteWithCompletion:]",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/827496",
+   "title": "Platform SSO duplicate registration notifications after cancelled user registration during Setup Assistant / after login",
+   "site": "Apple Developer Forums",
+   "date": "2026-05",
+   "adds": "A developer describes the agent's repeated registration cycles and asks whether they are expected.",
+   "quote": "seeing repeated registration notifications from AppSSOAgent for the same unresolved registration state",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/857146",
+   "title": "Empty initiatorOrigin in Redirect SSO extension authorization options on macOS 27",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "Shows an AppSSOAgent authorization log from macOS 27. Apple staff pointed a duplicate thread here.",
+   "quote": "The corresponding AppSSOAgent log shows: localhost AppSSOAgent[55733]: (AppSSOUI) [com.apple.AppSSO:SOAgent]",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md",
+   "title": "Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices",
+   "site": "GitHub (MicrosoftDocs)",
+   "date": "2026-02-23",
+   "adds": "Covers network checks and TLS inspection problems that stop the SSO extension from working.",
+   "quote": "pkill -9 AppSSOAgent",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/sso-policy-causing-other-policies-to-not-run-33599",
+   "title": "SSO policy causing other policies to not run",
+   "site": "Jamf Nation",
+   "date": "2024-06-17",
+   "adds": "Admins discuss a script that kills the agent at each network change and leaves Jamf policies stuck.",
+   "quote": "the `killall AppSSOAgent` may interrupt a refresh that's already in progress.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/786311",
+   "title": "macOS login issue with federation",
+   "site": "Apple Developer Forums",
+   "date": "2025-05",
+   "adds": "Reports login needing many Return presses on Macs where the agent or daemon was not invoked.",
+   "quote": "the AppSSOAgent or AppSSODaemon process were not getting invoked",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

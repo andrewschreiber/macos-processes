@@ -1,0 +1,53 @@
+{
+ "slug": "nehelper",
+ "pairs": [
+  [
+   "Helper daemon for Apple's Network Extension framework. It gives the saved Network Extension configuration to client programs and applies changes to it.",
+   "Gives client programs the saved configuration of Apple's Network Extension framework and applies changes to it."
+  ],
+  [
+   "launchd runs it as root, and it answers requests on the Mach services com.apple.nehelper and com.apple.networkd_privileged. Its entitlements let it write Network Extension configuration, use the system keychain, and work with network policies in the kernel. A user's log from macOS 26.6.2 also shows it logging local network access decisions for apps such as Google Chrome.",
+   "launchd runs it as root, and it serves the Mach services com.apple.nehelper and com.apple.networkd_privileged. Its entitlements cover writing Network Extension configuration, the system keychain, and kernel network policies, and a user's log from macOS 26.6.2 shows it logging local network access decisions for apps such as Google Chrome."
+  ],
+  [
+   "The man page is dated March 3, 2017. Local network privacy, a feature in which users have seen nehelper log decisions, came to the Mac in macOS 15.",
+   "The man page is dated March 3, 2017. Local network privacy, for which users have seen nehelper log decisions, came to the Mac in macOS 15."
+  ],
+  [
+   "If an app is wrongly denied local network access on macOS 27.2 or later, open System Settings > Privacy & Security > Local Network, select the app and click the remove button. This resets its permission.",
+   "If an app is wrongly denied local network access on macOS 27.2 or later, reset its permission: in System Settings > Privacy & Security > Local Network, select it and click the remove button."
+  ],
+  [
+   "The saved choice is lost. The app has to ask for local network access again.",
+   "The saved choice is lost, and the app must ask again."
+  ],
+  [
+   "This is a system update, so check that your VPN and filter apps support the new version first.",
+   "System update; first check that your VPN and filter apps support it."
+  ],
+  [
+   "Do not expect ending nehelper to clear a wrong local network denial. One user on macOS 26.6.2 ended it and the denial stayed.",
+   "Do not expect ending nehelper to clear a wrong local network denial; for one user on macOS 26.6.2, the denial stayed."
+  ],
+  [
+   "Ending it may interrupt programs that are reading or changing network extension settings.",
+   "May interrupt programs reading or changing network extension settings."
+  ],
+  [
+   "Programs that use the Network Extension framework probably cannot read or change their configuration, such as VPN or content filter settings.",
+   "Programs that use Network Extension probably cannot read or change their configuration, such as VPN or content filter settings."
+  ],
+  [
+   "Network Extension preferences file. A forum user reports that stale local network decisions persisted until it was deleted. Deleting it may also erase other network settings, such as VPN configurations.",
+   "Network Extension preferences. A forum user reports that stale local network decisions persisted until this file was deleted, which may also erase other network settings, such as VPN configurations."
+  ],
+  [
+   "Payload that configures a VPN. It manages the VPN feature, not the nehelper process itself.",
+   "Configures a VPN, not the nehelper process itself."
+  ],
+  [
+   "Payload that configures web content filters. It manages the filter feature, not the nehelper process itself.",
+   "Configures web content filters, not the nehelper process itself."
+  ]
+ ]
+}

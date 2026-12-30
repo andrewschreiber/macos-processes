@@ -1,0 +1,37 @@
+{
+ "slug": "videosubscriptionsd",
+ "pairs": [
+  [
+   "Probably keeps track of video streaming subscriptions and accounts that apps register, so the Apple TV app can use them.",
+   "Probably tracks video streaming subscriptions and accounts that apps register, for use by the Apple TV app."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the service com.apple.VideoSubscriberAccount.videosubscriptionsd. It links Apple's Video Subscriber Account framework. Apple says that framework supports secure communication with a TV provider's authentication service, and tells the Apple TV app whether someone has a subscription. The man page says only that the process is not meant to be invoked directly.",
+   "This launchd agent runs as the logged-in user, offers the service com.apple.VideoSubscriberAccount.videosubscriptionsd and links Apple's Video Subscriber Account framework, which Apple says also supports secure communication with a TV provider's authentication service. The man page says only that it is not meant to be invoked directly."
+  ],
+  [
+   "The man page is dated November 30, 2016. A third-party guide says the process arrived with macOS 10.12.5, and that users reported high CPU use on macOS Sierra in 2017. The guide says Apple published no cause.",
+   "The man page is dated November 30, 2016. A third-party guide says the process arrived with macOS 10.12.5, users reported high CPU use on macOS Sierra in 2017, and Apple published no cause."
+  ],
+  [
+   "Probably uses iCloud (CloudKit) and Apple's push service, because it holds CloudKit and push entitlements. No source found describes its actual connections.",
+   "Probably uses iCloud (CloudKit) and Apple's push service, as it holds entitlements for both. No source found describes its actual connections."
+  ],
+  [
+   "The Apple TV app may not learn about subscriptions held in other video apps.",
+   "The Apple TV app may not learn about subscriptions in other video apps."
+  ],
+  [
+   "Video apps may fail to read or update the user accounts they register through the Video Subscriber Account framework.",
+   "Video apps may fail to read or update the user accounts they register."
+  ],
+  [
+   "Database reported by a user in an old Apple Community thread, with -shm and -wal files beside it. Not confirmed for macOS 27.",
+   "Database, with -shm and -wal files, reported by a user in an old Apple Community thread. Not confirmed for macOS 27."
+  ],
+  [
+   "Crash report from an iPad on iOS 11.3, not a Mac. It shows the process crashing on its subscription migration queue.",
+   "Crash report from an iPad on iOS 11.3, not a Mac, showing a crash on the subscription migration queue."
+  ]
+ ]
+}

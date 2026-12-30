@@ -1,0 +1,105 @@
+{
+ "slug": "softwareupdated-software-update",
+ "pairs": [
+  [
+   "The main macOS Software Update daemon. It checks for macOS updates and runs their download, preparation and installation.",
+   "The main Software Update daemon, which checks for macOS updates and runs their download, preparation and installation."
+  ],
+  [
+   "launchd runs it as the _softwareupdate user. Log analysis of macOS 26 shows that it runs several state machines that scan for updates, download them and track progress. Other processes share the work: mobileassetd works out which mobile assets need updating, and UpdateBrainService prepares and verifies the update. After the update restart, softwareupdated starts again and runs clean-up steps.",
+   "launchd runs it as the _softwareupdate user, and macOS 26 logs show several state machines that scan, download and track progress. mobileassetd works out which mobile assets need updating, and UpdateBrainService prepares and verifies the update."
+  ],
+  [
+   "In macOS 14.4, Apple stopped permitting launchctl kickstart -k for critical system processes. The MDM vendor Addigy reported that its tool could then no longer force softwareupdated to restart.",
+   "In macOS 14.4, Apple stopped permitting launchctl kickstart -k for critical system processes, and MDM vendor Addigy reported its tool could no longer force softwareupdated to restart."
+  ],
+  [
+   "High CPU use together with disk activity while an update is being prepared is a sign that the update is still working, even if the progress bar does not move. This was described for the macOS 26.4 update.",
+   "High CPU use with disk activity during preparation is a sign that the update is still working, even if the progress bar does not move, as described for macOS 26.4."
+  ],
+  [
+   "Apple lists the hosts that macOS updates use. They include gdmf.apple.com and mesu.apple.com for catalogs, and swscan.apple.com, swcdn.apple.com and updates.cdn-apple.com for updates, on TCP 443 and in some cases 80. Log analysis shows progress reports sent to xp.apple.com during an update. Downloads can come from a local Content Caching server instead.",
+   "Apple's host list includes gdmf.apple.com and mesu.apple.com for catalogs, and swscan.apple.com, swcdn.apple.com and updates.cdn-apple.com for updates, on TCP 443 and in some cases 80. Logs show progress reports to xp.apple.com during an update. Downloads can come from a local Content Caching server instead."
+  ],
+  [
+   "Preparing a downloaded macOS update. This includes verifying its contents and can continue while the progress bar appears stuck.",
+   "Preparing and verifying a downloaded macOS update, which can continue while the progress bar appears stuck."
+  ],
+  [
+   "Scheduled checks for updates, about every 6 hours while the Mac is running. The exact time varies with other activity.",
+   "Scheduled update checks, about every 6 hours while the Mac is running, varying with other activity."
+  ],
+  [
+   "Downloading the macOS update and related parts, such as cryptex, SFR, Rosetta and recoveryOS updates.",
+   "Downloading the macOS update and related parts, such as cryptex, SFR, Rosetta and recoveryOS."
+  ],
+  [
+   "Clean-up a few minutes after the Mac restarts into an updated macOS.",
+   "Clean-up a few minutes after restarting into an updated macOS."
+  ],
+  [
+   "If an update seems frozen while it is being prepared, open Activity Monitor. Look for CPU use by softwareupdated or related processes, and for disk activity. If you see both, let the update finish.",
+   "If an update seems frozen during preparation, check Activity Monitor for CPU use by softwareupdated or related processes, and for disk activity. If you see both, let the update finish."
+  ],
+  [
+   "If an expected update is missing, wait about an hour if it is new. Then restart the Mac so the update service starts again, and check again. If it is still missing, try Safe Mode.",
+   "If an expected update is missing, wait about an hour if it is new, then restart the Mac and check again. If it is still missing, try Safe Mode."
+  ],
+  [
+   "A restart closes open apps, so save your work first. Do not restart while an update is being prepared or installed.",
+   "A restart closes open apps, so save first. Do not restart while an update is being prepared or installed."
+  ],
+  [
+   "It may interrupt an update in progress. An MDM vendor reports that this command fails on macOS 14.4 and later.",
+   "May interrupt an update in progress. An MDM vendor reports that it fails on macOS 14.4 and later."
+  ],
+  [
+   "For managed Macs on macOS 14 or later, move from older MDM update commands to declarative device management for updates.",
+   "For managed Macs on macOS 14 or later, move from older MDM update commands to declarative device management."
+  ],
+  [
+   "The MDM service must support it. These updates still rely on the same Software Update process.",
+   "The MDM service must support it, and updates still rely on the same Software Update process."
+  ],
+  [
+   "Software Update may not find or offer updates that are available.",
+   "Software Update may not find or offer available updates."
+  ],
+  [
+   "macOS updates sent by an MDM service can stall, because this daemon runs the download, preparation and install stage.",
+   "macOS updates sent by an MDM service can stall."
+  ],
+  [
+   "Where the main macOS update is downloaded, as seen in macOS 26 logs.",
+   "Main macOS update download location, as seen in macOS 26 logs."
+  ],
+  [
+   "Configures automatic download and install of updates, for example always on. For supervised Macs with macOS 15 or later.",
+   "Configures automatic download and install of updates, for example always on, on supervised Macs with macOS 15 or later."
+  ],
+  [
+   "Delays upgrades, updates or non-OS updates by 1 to 90 days after release.",
+   "Delays upgrades, updates or non-OS updates by 1 to 90 days."
+  ],
+  [
+   "The older profile payload for update policy. Apple lists it as removed, with availability ending at macOS 26.0, and points to the declarative configuration.",
+   "The older update policy payload, which Apple lists as removed, with availability ending at macOS 26.0, in favor of the declarative configuration."
+  ],
+  [
+   "Explains why the progress bar stalls while the update is still being prepared.",
+   "Explains why the progress bar stalls during preparation."
+  ],
+  [
+   "Shows how to follow the daemon's state machines in the log and trace a failed update.",
+   "Shows how to follow the state machines in the log and trace a failed update."
+  ],
+  [
+   "Details the update catalogs and how work is split with mobileassetd.",
+   "Details the update catalogs and the work split with mobileassetd."
+  ],
+  [
+   "Two admins report that restarting the daemon with this command fixed missing updates on Big Sur. The thread dates from 2022.",
+   "In this 2022 thread, two admins report that restarting the daemon with this command fixed missing updates on Big Sur."
+  ]
+ ]
+}

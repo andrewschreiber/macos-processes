@@ -1,0 +1,61 @@
+{
+ "slug": "intelligentroutingd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Unable to remove intelligentroutingd task\" (null) is about this process (score 2/2). A user reports daily freezes, full CPU use and heavy disk writes, and ended up erasing the drive. Quote: Unable to remove intelligentroutingd task",
+   "url": "https://discussions.apple.com/thread/255612430",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the generic support.apple.com home page, also with a query string added. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"\"intelligentroutingd\" process eating up m…\" (null) is about this process (score 2/2). A report of very high CPU use on an M3 MacBook Air with macOS Sonoma 14.5. Quote: \"intelligentroutingd\" process eating up",
+   "url": "https://discussions.apple.com/thread/255701051",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the generic support.apple.com home page, also with a query string added. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"\"intelligentroutingd\" process taking up 7…\" (null) is about this process (score 2/2). Another user thread about the resources that this process takes. Quote: \"intelligentroutingd\" process taking up",
+   "url": "https://discussions.apple.com/thread/255699718",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the generic support.apple.com home page, also with a query string added. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Anyone know what is intelligentroutingd, showing to take 18GB ram in activity monitor\" (null) is about this process (score 2/2). A report of very high memory use, as shown in Activity Monitor. Quote: showing to take 18GB ram in activity monitor",
+   "url": "https://forums.macrumors.com/threads/anyone-know-what-is-intelligentroutingd-showing-to-take-18gb-ram-in-activity-monitor.2415743",
+   "verdict": "unreachable",
+   "why": "MacRumors returned HTTP 403 Forbidden for the cited URL and for the short thread URL. The page text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

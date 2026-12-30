@@ -1,0 +1,73 @@
+{
+ "slug": "trustedpeershelper",
+ "pairs": [
+  [
+   "Keeps track of which of your devices trust each other for iCloud Keychain, and handles devices joining, leaving or recovering that trusted group.",
+   "Tracks which of your devices trust each other for iCloud Keychain, and handles devices joining, leaving or recovering that group."
+  ],
+  [
+   "It is an XPC service inside Apple's Security framework and works for Octagon, the trust system behind iCloud Keychain. Apple's published source shows calls to create a trust set, join it, vouch for a device, remove a device, manage recovery keys and check trust health. It keeps a local database of peers and syncs changes with an Apple service called Cuttlefish, which is backed by CloudKit. Clients need a private Apple entitlement to talk to it.",
+   "This XPC service in Apple's Security framework works for Octagon, the trust system behind iCloud Keychain, and also vouches for devices, manages recovery keys and checks trust health. Clients need a private Apple entitlement to talk to it."
+  ],
+  [
+   "AppleToolBox reports that the process first appeared in macOS Catalina (10.15).",
+   "AppleToolBox reports that it first appeared in macOS Catalina (10.15)."
+  ],
+  [
+   "One documented repair case shows signs of a real problem: the process logs the SQLite error \\\"database disk image is malformed\\\", and the otctl tool reports \\\"State: Error\\\". After the repair, otctl reported \\\"State: Ready\\\".",
+   "In one documented repair case, the process logged the SQLite error \\\"database disk image is malformed\\\" and otctl reported \\\"State: Error\\\", then \\\"State: Ready\\\" after the repair."
+  ],
+  [
+   "System Settings > your name > iCloud > Passwords (Passwords & Keychain on macOS Sonoma or earlier) > Sync this Mac. This turns off iCloud Keychain sync. No source says that it stops this process completely.",
+   "System Settings > your name > iCloud > Passwords (Passwords & Keychain on macOS Sonoma or earlier) > Sync this Mac turns off iCloud Keychain sync. No source says that it stops this process completely."
+  ],
+  [
+   "It talks to Apple's Cuttlefish service, which is backed by a CloudKit container named com.apple.security.keychain. It fetches changes to the trusted device group from there. Its entitlements also include Apple push notifications.",
+   "It syncs trusted group changes with Apple's Cuttlefish service, backed by a CloudKit container named com.apple.security.keychain. Its entitlements include Apple push notifications."
+  ],
+  [
+   "A damaged trust database. One Catalina user saw sustained high CPU use on a Mac and blamed this database. The load stopped after the database was moved away and trust was reset.",
+   "A damaged trust database: one Catalina user blamed it for sustained high CPU use, which stopped after moving the database away and resetting trust."
+  ],
+  [
+   "Changes in the trusted group, such as a device joining or leaving, probably cause short bursts of work and network traffic.",
+   "Devices joining or leaving the trusted group probably cause short bursts of work and network traffic."
+  ],
+  [
+   "This resets iCloud Keychain trust, so your devices may ask you to sign in again. Move the files to a backup, do not delete them. Not an Apple procedure, and not confirmed on current macOS.",
+   "Resets iCloud Keychain trust, so your devices may ask you to sign in again. Move the files to a backup, do not delete them. Not an Apple procedure, not confirmed on current macOS."
+  ],
+  [
+   "If the log says the database is malformed, note that a second copy can exist in a protected system container. One user had to remove both copies from Recovery, because the old copy was migrated again at boot.",
+   "If the log says the database is malformed, a second copy can exist in a protected system container. One user had to remove both from Recovery, because the old copy was migrated again at boot."
+  ],
+  [
+   "Deleting the wrong files can lose keychain data. A review on that page warns that the script may delete files after a failed backup. Only one Mac was tested.",
+   "Deleting the wrong files can lose keychain data. A review on that page warns that the script may delete files after a failed backup. Tested on only one Mac."
+  ],
+  [
+   "This Mac probably cannot join or confirm the trusted device group, so iCloud Keychain sync of passwords and passkeys can stall.",
+   "This Mac probably cannot join or confirm the trusted group, so iCloud Keychain sync of passwords and passkeys can stall."
+  ],
+  [
+   "Trust database on Catalina, with .db-shm and .db-wal files next to it.",
+   "Trust database on Catalina, alongside .db-shm and .db-wal files."
+  ],
+  [
+   "Protected container that holds a copy of the trust database, according to one user. System Integrity Protection can block even root from it.",
+   "Protected container with a copy of the trust database, according to one user. System Integrity Protection can block even root."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system disables iCloud Keychain synchronization. macOS 10.12 and later. Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated.",
+   "In the com.apple.applicationaccess payload, false disables iCloud Keychain synchronization. macOS 10.12 and later. Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated."
+  ],
+  [
+   "Apple's own list of every operation that the service offers, with comments.",
+   "Apple's own commented list of every operation the service offers."
+  ],
+  [
+   "Before and after CPU and battery measurements for a trust reset on Catalina, with later follow-ups.",
+   "CPU and battery measurements before and after a trust reset on Catalina, with later follow-ups."
+  ]
+ ]
+}

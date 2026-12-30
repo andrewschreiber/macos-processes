@@ -1,0 +1,76 @@
+{
+ "slug": "imautomatichistorydeletionagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably removes old Messages conversations and attachments when the \"Keep messages\" setting is not Forever. No Apple page that names this process was found.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, from the private framework IMDPersistence. Its entitlements give it access to the Messages database and to protected Messages storage. Apple documents that Messages can remove conversations automatically after a set time, but does not say which process does it. The link to that setting is inferred from the name and the entitlements.",
+ "features": [
+  "Messages",
+  "Keep messages setting in Messages"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a shorter \"Keep messages\" period is chosen and there is a large backlog of old conversations and attachments to remove.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If old messages disappear, open Messages > Settings > General and set \"Keep messages\" to Forever. Apple says any other option removes conversations automatically after the chosen period.",
+   "risk": "Message history and attachments then stay and keep using disk space. This does not by itself bring back messages that are already gone.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/messages/icht1035/mac"
+  }
+ ],
+ "setting": "Messages > Settings > General > Keep messages: Forever. This turns off automatic removal of conversations. That it also leaves this process with no work is inferred.",
+ "breaks": [
+  {
+   "what": "Probably the automatic removal of old conversations, so messages could stay longer than the \"Keep messages\" period.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Messages",
+   "note": "The Messages database and attachments of the user. That this process works on them is inferred from its Messages database and storage entitlements.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The launchd job name appears in an iOS Simulator log from January 2016. The inframac service list records it on macOS as present in 15.8.2 or earlier.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://inframac.run/services/com.apple.imautomatichistorydeletionagent",
+   "title": "com.apple.imautomatichistorydeletionagent - inframac",
+   "site": "inframac.run",
+   "date": "2026-12-30",
+   "adds": "Lists how the job starts, its macOS versions, and why launchd refuses to stop it while SIP is on.",
+   "quote": "/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/Rajneesh360Logica/0260270c25348ecf102c",
+   "title": "System log with iOS Simulator launchd errors",
+   "site": "gist.github.com",
+   "date": "2016-01-13",
+   "adds": "Raw log of the simulator's copy of this job failing to start about every 10 seconds. No explanation or fix.",
+   "quote": "Could not spawn trampoline: 2: No such file or directory",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "unknownsendersblastdoorservice",
+ "pairs": [
+  [
+   "Probably the isolated BlastDoor instance that parses incoming message data from unknown senders, so that a malicious message cannot easily reach the rest of macOS.",
+   "Probably the isolated BlastDoor instance that parses messages from unknown senders, so a malicious one cannot easily reach the rest of macOS."
+  ],
+  [
+   "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data arriving in Messages, Apple Identity Services and other vectors. Apple also says Messages keeps data from known and unknown senders in distinct BlastDoor instances, but it does not name this process. The file is an XPC service inside the MessagesBlastDoorSupport framework and links the BlastDoor framework. Its entitlements turn on hardened process protections and disable Core Graphics PDF support and in-memory fonts.",
+   "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data arriving in Messages, Apple Identity Services and other vectors, with distinct instances for known and unknown senders in Messages, but it does not name this process. The file is an XPC service inside the MessagesBlastDoorSupport framework, links the BlastDoor framework, and has entitlements that turn on hardened process protections and disable Core Graphics PDF support and in-memory fonts."
+  ],
+  [
+   "Apple says BlastDoor is included in macOS 11 and later. No source found says when this separate process for unknown senders first appeared.",
+   "Apple says BlastDoor is included in macOS 11 and later; no source found says when this separate process first appeared."
+  ],
+  [
+   "Probably incoming messages from people the Mac does not treat as known senders, especially messages with content to decode.",
+   "Probably incoming messages from people the Mac does not treat as known senders, especially with content to decode."
+  ],
+  [
+   "Apple's own description of BlastDoor and of the split between known and unknown senders.",
+   "Apple's description of BlastDoor and its split between known and unknown senders."
+  ],
+  [
+   "Explains the original BlastDoor design, its sandbox and its crash throttling, studied on macOS 11.1. Does not mention unknown senders.",
+   "Explains the original BlastDoor design, sandbox and crash throttling on macOS 11.1, without mentioning unknown senders."
+  ]
+ ]
+}

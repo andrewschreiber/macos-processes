@@ -1,0 +1,33 @@
+{
+ "slug": "com.apple.codesigninghelper",
+ "pairs": [
+  [
+   "Helper of the Security framework. Given a process ID, it returns the location of that process's code and, on request, its Info.plist, for code signing checks.",
+   "Security framework helper that returns a process's code location and, on request, its Info.plist, for code signing checks."
+  ],
+  [
+   "Apple's published source shows an XPC service with one command, fetchData. The request carries a process ID, an optional audit token and an optional hash of the Info.plist. The helper looks up the running code and replies with its bundle URL, and with the Info.plist if a hash was sent. It enters its own named sandbox before it accepts requests.",
+   "Apple's published source shows an XPC service with one command, fetchData, which takes a process ID, an optional audit token and an optional Info.plist hash. It replies with the bundle URL, adds the Info.plist if a hash was sent, and enters its own named sandbox before accepting requests."
+  ],
+  [
+   "The helper was already in the Security source published for OS X 10.9.",
+   "Already in the Security source published for OS X 10.9."
+  ],
+  [
+   "A program asks the Security framework for the Info.plist or path of a running process that it checks by process ID (dynamic code).",
+   "A program asks the Security framework for the Info.plist or path of a running process by process ID (dynamic code)."
+  ],
+  [
+   "Code signing lookups that depend on the helper fail with errSecCSNoSuchCode when no bundle URL comes back.",
+   "Dependent code signing lookups fail with errSecCSNoSuchCode when no bundle URL comes back."
+  ],
+  [
+   "The helper's complete source: the request it accepts, the checks it makes and the data it returns.",
+   "The helper's complete source: requests, checks and returned data."
+  ],
+  [
+   "The calling side in the Security framework: when it contacts the helper and what happens without an answer.",
+   "The calling side: when the framework contacts the helper and what happens without an answer."
+  ]
+ ]
+}

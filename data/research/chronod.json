@@ -1,0 +1,130 @@
+{
+ "slug": "chronod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Refreshes the content of widgets on the desktop and in Notification Center. It runs each widget's update on a schedule.",
+ "summary_basis": "reported",
+ "role": "chronod belongs to Apple's private ChronoCore framework and runs as an agent for the logged-in user. Log analysis by The Eclectic Light Company shows it starting a widget's extension, asking for its timeline, then ending the session and scheduling the next run. Apple has no man page for it. Its launchd job also registers services for push notifications, Control Center and widget connections from apps.",
+ "features": [
+  "Desktop widgets",
+  "Notification Center widgets",
+  "Widgets from third-party apps"
+ ],
+ "busy": [
+  {
+   "trigger": "An app asks for widget updates very often. The developer of Stats linked frequent updates from his app to heavy chronod load on macOS 26.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/2733"
+  },
+  {
+   "trigger": "A widget gets stuck in a reload loop. On macOS 26.5.2, one user measured about 606 KB per second of chronod disk writes with the CodexBar widget.",
+   "basis": "reported",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2369"
+  },
+  {
+   "trigger": "Scheduled widget reloads. Apple says reloads cost networking and processing, and that WidgetKit limits them with a daily budget.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  },
+  {
+   "trigger": "Updates for widgets that you do not use. chronod schedules these too.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/"
+  }
+ ],
+ "normal": "Short, spaced-out activity fits the design. Apple says a frequently viewed widget typically gets 40 to 70 refreshes a day, roughly one every 15 to 60 minutes. Disk writes that continue for hours do not fit that pattern. Users who reported them traced them to one app's widget.",
+ "fixes": [
+  {
+   "step": "If you use Stats, update it and keep its \"macOS widgets\" option off. Recent versions turn it off by default because of the load on chronod.",
+   "risk": "Stats desktop widgets show no data. Users report that its menu bar items still work.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/2733"
+  },
+  {
+   "step": "If you use CodexBar, update to 0.46.0 or later. It sets a five-minute minimum on some widget refreshes. The reporter's chronod writes then fell to zero.",
+   "risk": "The widget may refresh a little later around a usage reset. The result was confirmed on one Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2369"
+  },
+  {
+   "step": "Remove third-party widgets one at a time and watch chronod after each. Click the wallpaper, choose Edit Widgets, then use the widget's Remove button.",
+   "risk": "You lose that widget and may need to set it up again. An app may still request updates after its widget is gone.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/108996"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Widgets would probably stop getting new content and show old data.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "chrono.sql",
+   "note": "Database with widget reload state, named in a user's report on macOS 26.5.2. It has a companion file, chrono.sql-wal. The report leaves out the folder.",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2369"
+  }
+ ],
+ "network": "It has the entitlement for outgoing connections, and its launchd job registers push notification services. The Eclectic Light Company says Norton 360 flagged its connections as potentially malicious in late 2023. No source we found lists the servers it contacts.",
+ "mdm": [],
+ "history": "It drew public attention in late 2023, when Norton 360 began to flag its network connections. The Stats developer reported a chronod bug in macOS 26 in September 2025. He said 26.1 seemed to fix it, but users still reported heavy disk writes on 26.2 and 26.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/steipete/CodexBar/issues/2369",
+   "title": "[macOS 26.5.2] Sustained chronod disk writes while CodexBar widget reload state is active",
+   "site": "GitHub",
+   "date": "2026-07-21",
+   "adds": "Measured write rates, database row counts, the reload loop behind them, and a fix the reporter confirmed.",
+   "quote": "Sustained chronod disk writes while CodexBar widget reload state is active",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/exelban/stats/issues/2733",
+   "title": "Widgets do not update or high disk writes",
+   "site": "GitHub",
+   "date": "2025-09-30",
+   "adds": "Several users report chronod disk writes across macOS 26 versions, with the Stats developer's replies.",
+   "quote": "there is an internal bug with the internal process `chronod`",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/",
+   "title": "What does RunningBoard do? 3 XPC services, chronod and widget timelines",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-21",
+   "adds": "Follows one widget update through the log, from session start to the next scheduled run.",
+   "quote": "schedules and dispatches data updates for widgets, even those you don't use",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2024/07/25/chronod-on-mac-high-cpu-use-network-access-requests-explained/",
+   "title": "chronod on Mac – High CPU Use & Network Access Requests Explained",
+   "site": "OSXDaily",
+   "date": "2024-07-25",
+   "adds": "Covers firewall and security app alerts about chronod for general readers. It gives no cause for high CPU use.",
+   "quote": "may occasionally use high amounts of CPU which go noticed by the user",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

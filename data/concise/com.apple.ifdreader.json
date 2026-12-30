@@ -1,0 +1,69 @@
+{
+ "slug": "com.apple.ifdreader",
+ "pairs": [
+  [
+   "Loads the driver bundle for a connected USB smart card reader, so that macOS can talk to the reader and its card.",
+   "Loads the driver bundle for a connected USB smart card reader, so macOS can use the reader and its card."
+  ],
+  [
+   "It is a system daemon that launchd starts as root and keeps alive. Its man page calls it the SmartCard reader daemon and says it loads PCSClite driver bundles. Since macOS Sonoma, Apple's own CCID driver is used by default, and third-party guides name that driver's process as usbsmartcardreaderd. Bundle drivers, such as the CCID driver by Ludovic Rousseau that ships with macOS, are the other route.",
+   "A system daemon that launchd runs as root and keeps alive, it loads PCSClite driver bundles, according to its man page. Third-party guides name the process of Apple's own CCID driver as usbsmartcardreaderd; bundle drivers, such as Ludovic Rousseau's CCID driver that ships with macOS, are the other route."
+  ],
+  [
+   "The process was already present in OS X Yosemite, according to a February 2015 article. Its man page is dated November 16, 2016. Since macOS Sonoma in 2023, Apple's own CCID driver is the default for readers.",
+   "A February 2015 article shows it in OS X Yosemite, and its man page is dated November 16, 2016. Since macOS Sonoma in 2023, Apple's own CCID driver is the default."
+  ],
+  [
+   "A USB smart card reader is plugged in, and the daemon looks for a matching driver bundle to load.",
+   "A USB smart card reader is plugged in, and the daemon looks for a matching driver."
+  ],
+  [
+   "If a reader fails on macOS Sonoma or later, switch to the legacy CCID driver: sudo defaults write /Library/Preferences/com.apple.security.smartcard useIFDCCID -bool yes. Unplug the reader, restart the Mac, then plug it in again.",
+   "If a reader fails on macOS Sonoma or later, switch to the legacy CCID driver: sudo defaults write /Library/Preferences/com.apple.security.smartcard useIFDCCID -bool yes. Unplug the reader, restart the Mac, then reconnect it."
+  ],
+  [
+   "The guide calls this a temporary solution, because it goes back to the older driver used before Sonoma. To go back, set the value to no, restart the Mac and reconnect the reader.",
+   "The guide calls this temporary, as it restores the pre-Sonoma driver. To undo it, set the value to no, restart the Mac and reconnect the reader."
+  ],
+  [
+   "After you change a driver's configuration, stop the daemon with sudo killall -SIGKILL -m '.*com.apple.ifdreader', then plug the reader in again so that it reloads.",
+   "After changing a driver's configuration, run sudo killall -SIGKILL -m '.*com.apple.ifdreader', then reconnect the reader to reload the daemon."
+  ],
+  [
+   "Probably cuts off any app that is using a card through this daemon at that moment. The advice dates from OS X Yosemite, but a newer guide repeats the command.",
+   "Probably cuts off any app using a card through this daemon. The advice dates from OS X Yosemite, but a newer guide repeats it."
+  ],
+  [
+   "Readers and tokens that depend on a driver bundle would probably stop being available to apps. Readers handled by Apple's own CCID driver may not be affected.",
+   "Apps would probably lose readers and tokens that depend on a driver bundle. Readers using Apple's own CCID driver may not be affected."
+  ],
+  [
+   "Folder where third-party reader driver bundles are installed.",
+   "Folder for third-party reader driver bundles."
+  ],
+  [
+   "Smart card preferences. Holds the useIFDCCID driver choice if someone has set it.",
+   "Smart card preferences, including the useIFDCCID driver choice if set."
+  ],
+  [
+   "The launchd job that starts the daemon.",
+   "The daemon's launchd job."
+  ],
+  [
+   "The CCID driver's author shows how the daemon starts, restarts and logs driver messages.",
+   "The CCID driver's author shows how the daemon starts, restarts and logs."
+  ],
+  [
+   "Logs of the daemon failing to register a driver, with device ID experiments that got it loading.",
+   "Logs of a failed driver registration, with device ID experiments that got it loading."
+  ],
+  [
+   "Explains how Apple's driver has overridden vendor drivers since Sonoma, with steps to switch, restart the daemons and check logs.",
+   "How Apple's driver has overridden vendor drivers since Sonoma, with steps to switch, restart the daemons and check logs."
+  ],
+  [
+   "Step-by-step driver switch, how to undo it, and commands to list readers, cards and logs.",
+   "Steps to switch drivers and undo it, with commands to list readers, cards and logs."
+  ]
+ ]
+}

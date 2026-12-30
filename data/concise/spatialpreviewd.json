@@ -1,0 +1,65 @@
+{
+ "slug": "spatialpreviewd",
+ "pairs": [
+  [
+   "Probably the background service behind Spatial Preview, the macOS 27 feature that shows documents and 3D models from a Mac on a nearby Apple Vision Pro.",
+   "Probably the background service behind Spatial Preview, which shows Mac documents and 3D models on a nearby Apple Vision Pro in macOS 27."
+  ],
+  [
+   "No Apple page found names this process. It links the SpatialPreviewServices framework, plus frameworks for networking, Sidecar and SharePlay group activities. Its entitlements allow both incoming and outgoing network connections. That fits a helper that finds a headset and carries preview sessions for Preview and for apps that use the Spatial Preview framework.",
+   "No Apple page found names this process. It links the SpatialPreviewServices framework and frameworks for networking, Sidecar and SharePlay group activities, which fits a helper that finds a headset and carries preview sessions."
+  ],
+  [
+   "Apple introduced the Spatial Preview framework at WWDC26, and it requires macOS 27 or later. No source found says when this process itself first appeared.",
+   "Apple introduced the Spatial Preview framework at WWDC26 for macOS 27 or later. No source found says when this process first appeared."
+  ],
+  [
+   "Probably connects to a nearby Apple Vision Pro to send preview content. Its entitlements allow it to act as network client and server. Apple requires both devices to share a Wi-Fi network or a USB connection for the feature. The ports are not known.",
+   "Probably sends preview content to a nearby Apple Vision Pro. Its entitlements allow it to act as network client and server, but the ports are not known."
+  ],
+  [
+   "Probably when a Mac app sends a large 3D scene to Apple Vision Pro. Apple suggests a loading bar while large data syncs, but does not name this process.",
+   "Probably when a Mac app sends a large 3D scene to Apple Vision Pro. Apple suggests a loading bar for large syncs, but does not name this process."
+  ],
+  [
+   "If Spatial Preview keeps loading or does nothing, disconnect any VPN on the Mac and try again. One developer reported that this solved it.",
+   "If Spatial Preview keeps loading or does nothing, disconnect any VPN on the Mac and try again, which one developer reported solved it."
+  ],
+  [
+   "Traffic is not protected by the VPN while it is off. A work VPN may be required by policy.",
+   "Traffic loses VPN protection, and a work VPN may be required by policy."
+  ],
+  [
+   "Put the Mac and Apple Vision Pro on the same Wi-Fi network, or connect them by USB. Apple lists this as a requirement.",
+   "Put the Mac and Apple Vision Pro on the same Wi-Fi network, or connect them by USB, as Apple requires."
+  ],
+  [
+   "Changing networks interrupts other connections on the Mac.",
+   "Interrupts other connections on the Mac."
+  ],
+  [
+   "Saving can overwrite the earlier version of the file.",
+   "May overwrite the earlier version."
+  ],
+  [
+   "Probably viewing Mac documents and 3D models on Apple Vision Pro from Preview, and from other apps that use the Spatial Preview framework.",
+   "Probably viewing Mac documents and 3D models on Apple Vision Pro from Preview and other apps that use the framework."
+  ],
+  [
+   "Shows a failed Spatial Preview connection, replies from Apple engineers, and the VPN that caused it.",
+   "A failed Spatial Preview connection, Apple engineers' replies, and the VPN that caused it."
+  ],
+  [
+   "Apple explains device selection, live sessions, scene optimization and SharePlay for the feature.",
+   "Apple on device selection, live sessions, scene optimization and SharePlay."
+  ],
+  [
+   "User steps for starting, changing and ending a session in Preview.",
+   "Steps for starting, changing and ending a session in Preview."
+  ],
+  [
+   "Covers support in 3D apps, and a report of heavy scenes arriving as a placeholder cube.",
+   "3D app support, and a report of heavy scenes arriving as a placeholder cube."
+  ]
+ ]
+}

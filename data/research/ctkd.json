@@ -1,0 +1,153 @@
+{
+ "slug": "ctkd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads smart card token drivers, keeps smart card token sessions open, and connects smart cards to the rest of macOS.",
+ "summary_basis": "documented",
+ "role": "ctkd is part of Apple's CryptoTokenKit framework, which lets apps use keys and certificates held on a token as if they were part of the system. Tokens can be built into the Mac, on attached hardware such as a smart card, or reached over a network. Two copies are normal: a daemon that runs as _ctkd and an agent that runs as the logged-in user. The launchd jobs show that the daemon also offers the smart card slot services, while both offer the token service.",
+ "features": [
+  "Smart card login and authorization",
+  "PIV cards and security keys used as smart cards, such as YubiKey",
+  "Apps that add tokens through CryptoTokenKit extensions",
+  "Certificates on a smart card used for signing, encryption and websites"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac wakes with a security key attached. One report says ctkd detects the YubiKey as a smart card again and briefly opens it.",
+   "basis": "reported",
+   "source_url": "https://github.com/Yubico/yubioath-flutter/issues/2317"
+  },
+  {
+   "trigger": "A smart card or token is inserted, so a token driver has to be loaded and a session started.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Certificates from a third-party token extension do not appear on macOS 13 or later: ask the vendor to check that the extension's bundle ID is a direct child of the container app's bundle ID.",
+   "risk": "Only the developer can change this. It needs a new build with matching provisioning profiles.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/717504"
+  },
+  {
+   "step": "For developers: if token updates silently fail after ctkd restarts, manage the token's keychain items from the app extension, which is recreated with ctkd, not from the long-running container app.",
+   "risk": "This is a design change in the app, reported by one developer.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/tags/cryptotokenkit"
+  },
+  {
+   "step": "To diagnose a card, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true. Then read the com.apple.CryptoTokenKit subsystem in the system log.",
+   "risk": "Messages exchanged with the card are written to the system log and may be sensitive. Logging is one-shot and must be turned on again after the reader is reconnected.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/SmartCardServices.7.html"
+  },
+  {
+   "step": "To turn off only the built-in PIV driver: sudo defaults write /Library/Preferences/com.apple.security.smartcard DisabledTokens -array com.apple.CryptoTokenKit.pivtoken",
+   "risk": "PIV cards that rely on the built-in driver stop working. On a Mac that requires a smart card, this could lock users out.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  }
+ ],
+ "setting": "sudo defaults write /Library/Preferences/com.apple.security.smartcard allowSmartCard -bool FALSE turns off smart cards for login and authorization. Cards still work for signing and encryption. No source says that it stops ctkd.",
+ "breaks": [
+  {
+   "what": "Smart card token drivers would not load and token sessions would not be maintained, so smart card login and certificates on cards would likely fail.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "When ctkd restarts, a running app that manages tokens can keep a stale connection. Its later token updates appear to succeed but do not reach the new ctkd.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/tags/cryptotokenkit"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.security.smartcard.plist",
+   "note": "System-wide smart card preferences, such as allowSmartCard, UserPairing, DisabledTokens and Logging.",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  },
+  {
+   "path": "/private/etc/SmartcardLogin.plist",
+   "note": "Optional smart card login configuration: attribute mapping and trusted certificate authorities. Used by smart card login, not shown to be ctkd's own file.",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.security.smartcard: allowSmartCard",
+   "effect": "If false, smart cards are disabled for logins, authorizations and screen saver unlocking. Other uses, such as signing email and web access, still work. A change needs a restart.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.smartcard.yaml"
+  },
+  {
+   "key": "com.apple.security.smartcard: UserPairing",
+   "effect": "If false, users do not get the pairing dialog. Existing pairings still work.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.smartcard.yaml"
+  },
+  {
+   "key": "com.apple.security.smartcard: enforceSmartCard",
+   "effect": "If true, a user can only log in or authenticate with a smart card.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.smartcard.yaml"
+  }
+ ],
+ "history": "The CryptoTokenKit framework is available from macOS 10.10. Support for always-available persistent tokens came in macOS 10.15.4. The ctkd man page is dated November 16, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Yubico/yubioath-flutter/issues/2317",
+   "title": "macOS 7.5.0: systray stops working after wake. Helper keeps reusing a PC/SC connection invalidated by a card reset",
+   "site": "GitHub (Yubico)",
+   "date": "2026-12-14",
+   "adds": "Logs show how ctkd and Yubico Authenticator compete for a YubiKey after wake on macOS 27.2.1.",
+   "quote": "On wake, macOS CryptoTokenKit (`ctkd`) detects the YubiKey as a smart card again and briefly opens it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/820940",
+   "title": "TKTokenDriverConfiguration becomes permanently unusable after ctkd process restart",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Explains what a token app loses when ctkd restarts, and one developer's design workaround.",
+   "quote": "When ctkd is restarted (e.g., killall ctkd, or the system restarts the daemon), all subsequent calls through the existing TKTokenDriverConfiguration reference silently fail.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/717504",
+   "title": "CryptoTokenKit not working on Ventura",
+   "site": "Apple Developer Forums",
+   "date": "2022-10",
+   "adds": "Long thread with Apple replies and a bundle ID fix that the original poster confirmed.",
+   "quote": "Only option then is to kill ctkd and ctkahp, and I hate it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/go-macos/keychain/pull/25",
+   "title": "feat: Secure Enclave P-256 signing keys, persisted as an opaque blob",
+   "site": "GitHub (go-macos)",
+   "date": "2026-12",
+   "adds": "A developer sees hung Secure Enclave key loads and suspects the token service. The cause is not proven.",
+   "quote": "`ctkd` (pid 1063) is still running.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

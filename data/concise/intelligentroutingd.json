@@ -1,0 +1,29 @@
+{
+ "slug": "intelligentroutingd",
+ "pairs": [
+  [
+   "Gives recommendations based on history patterns, says Apple's man page. Probably these suggest where to play media, such as a nearby AirPlay device.",
+   "Gives recommendations based on history patterns, says Apple's man page, probably for where to play media, such as nearby AirPlay devices."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.intelligentroutingd.xpc.media. Its entitlements cover AirPlay endpoints, HomeKit, nearby device presence, microlocation and read-only access to Biome, which points to media device suggestions. Apple's man page does not say what is recommended. Some forum posts tie it to Xcode, but it is in /usr/libexec as part of macOS, and at least one user saw it without Xcode installed.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.intelligentroutingd.xpc.media, and has entitlements for AirPlay endpoints, HomeKit, nearby device presence, microlocation and read-only Biome access. Some forum posts tie it to Xcode, but it is in /usr/libexec as part of macOS, and at least one user saw it without Xcode installed."
+  ],
+  [
+   "Probably suggestions of a playback device based on past use. No source describes the effect of stopping it.",
+   "Probably playback device suggestions; no source describes the effect of stopping it."
+  ],
+  [
+   "A report of very high CPU use on an M3 MacBook Air with macOS Sonoma 14.5.",
+   "Reports very high CPU use on an M3 MacBook Air with macOS Sonoma 14.5."
+  ],
+  [
+   "Another user thread about the resources that this process takes.",
+   "Another user thread about its resource use."
+  ],
+  [
+   "A report of very high memory use, as shown in Activity Monitor.",
+   "Reports very high memory use in Activity Monitor."
+  ]
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "slug": "coreaudiod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Core Audio system daemon. It hosts the audio service that apps use to reach speakers, microphones, audio plug-ins and sound settings.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that it is a daemon for Core Audio purposes. Google Project Zero describes its Mach service, com.apple.audio.audiohald, as the interface to the Hardware Abstraction Layer, through which apps work with audio devices, plug-ins and settings. launchd runs it as the _coreaudiod user, not as root. Its entitlements and service names also point to AirPlay, Bluetooth audio, voice trigger and virtual machine sound.",
+ "features": [
+  "Sound settings",
+  "Audio MIDI Setup",
+  "Speakers, headphones and microphones",
+  "Bluetooth audio",
+  "Third-party virtual audio devices"
+ ],
+ "busy": [
+  {
+   "trigger": "A browser or app keeps an audio stream open. A Firefox bug describes coreaudiod staying active after the tab that played audio was closed.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1821102"
+  },
+  {
+   "trigger": "A crashed Bluetooth daemon. A MacStadium customer saw high CPU in coreaudiod and launchd until blued ran again. The macOS version is not stated.",
+   "basis": "reported",
+   "source_url": "https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If sound stops completely, run: sudo killall coreaudiod. The system starts it again. On macOS 14.4 and later, users report that launchctl kickstart no longer works for it.",
+   "risk": "Sound cuts out in all apps, and active calls or recordings can be interrupted. The problem can come back if its cause remains.",
+   "basis": "reported",
+   "source_url": "https://bluetomatomedia.com/tools/restarting-the-macos-audio-drivers"
+  },
+  {
+   "step": "For crackling while Xcode simulators run on macOS 26, reduce the load by deleting unused virtual devices in Xcode.",
+   "risk": "Deleting a simulator device also deletes the apps and data in it.",
+   "basis": "reported",
+   "source_url": "https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617"
+  },
+  {
+   "step": "If it stays active with no sound playing, quit Firefox and other apps that use audio one at a time, and see when it settles.",
+   "risk": "Unsaved work in those apps can be lost.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If trouble began after installing an audio driver, look in /Library/Audio/Plug-Ins/HAL and remove that driver with its vendor's uninstaller, then reboot.",
+   "risk": "The virtual device disappears, and apps that depend on it lose that input or output.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Sound playback and recording in apps that use Core Audio.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Audio devices supplied by third-party drivers in the HAL plug-in folder.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Audio/Plug-Ins/HAL",
+   "note": "Install location for Audio Server driver plug-ins, which add virtual audio devices. Apple's sample says to reboot after installing one.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/coreaudio/creating-an-audio-server-driver-plug-in.md"
+  },
+  {
+   "path": "/Library/Preferences/Audio/com.apple.audio.DeviceSettings.plist",
+   "note": "Saved audio device settings. Google Project Zero names this file in its 2026 research on coreaudiod.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it was introduced with Mac OS X 10.4. Since macOS 14.4, users and driver developers report that launchctl kickstart can no longer restart it.",
+ "cves": [
+  {
+   "id": "CVE-2024-54529",
+   "component": "Audio",
+   "impact": "An app may be able to execute arbitrary code out of its sandbox or with certain elevated privileges",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  },
+  {
+   "id": "CVE-2025-31235",
+   "component": "Audio",
+   "impact": "An app may be able to cause unexpected system termination",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122716"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html",
+   "title": "Breaking the Sound Barrier, Part I: Fuzzing",
+   "site": "Google Project Zero",
+   "date": "2025-05",
+   "adds": "Explains the daemon's Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found.",
+   "quote": "The HAL allows clients to interact with audio devices, plugins, and settings on the operating system.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1821102",
+   "title": "Firefox keeps coreaudiod active, which prevents sleep on MacOS",
+   "site": "Mozilla Bugzilla",
+   "date": null,
+   "adds": "Tracks why Firefox can hold audio streams open, with reports up to macOS 26.6.2.",
+   "quote": "Specifically, if I had an audio playing tab and closed it, I would expect `coreaudiod` to go away, but it doesn't.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/kyleneideck/BackgroundMusic/issues/705",
+   "title": "Install fails on macOS 14",
+   "site": "GitHub",
+   "date": "2023-12-05",
+   "adds": "Shows how an audio driver installer handled the macOS 14.4 restart change.",
+   "quote": "`launchctl kickstart` isn't working on 14.4, `killall -9 coreaudiod` does however.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617",
+   "title": "Xcode fait craquer macOS Tahoe",
+   "site": "MacGeneration",
+   "date": "2025-10-29",
+   "adds": "French report on crackling sound when iPhone simulators overload the Mac on macOS 26.",
+   "quote": "Core Audio (le framework qui gère le son) ne suit plus et provoque des grésillements sonores.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md",
+   "title": "Why are coreaudiod and launchd using a high amount of resources?",
+   "site": "MacStadium",
+   "date": null,
+   "adds": "One hosted Mac case that links high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS.",
+   "quote": "The Bluetooth daemon had crashed",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

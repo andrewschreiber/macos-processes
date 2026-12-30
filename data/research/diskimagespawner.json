@@ -1,0 +1,21 @@
+{
+ "slug": "diskimagespawner",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a root helper that starts disk image work for other parts of macOS. Apple does not document it, and no public description was found.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple program in /usr/libexec that launchd runs as root. Other processes can reach it through two Mach services, com.apple.diskimagespawner and com.apple.diskimagespawner.xpc. It holds the private entitlement com.apple.diskimages.creator-uc, which suggests that it can ask the disk image system to create disk image devices. Its exact callers and tasks are not known.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

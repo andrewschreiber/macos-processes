@@ -1,0 +1,17 @@
+{
+ "slug": "languageassetd",
+ "pairs": [
+  [
+   "Handles language-dependent assets: extra system data, such as fonts, dictionaries and linguistic data, that macOS downloads on demand.",
+   "Handles language-dependent assets, such as fonts, dictionaries and linguistic data, that macOS downloads on demand."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, inside the app sandbox. An independent reference on Apple internals lists it under Mobile Assets, next to mobileassetd. It links MobileAsset, CoreText and InternationalSupport, and it has an entitlement that names the asset types it may access. Which assets it requests, and when, is not publicly documented.",
+   "This sandboxed launchd agent runs as the logged-in user, links MobileAsset, CoreText and InternationalSupport, and has an entitlement naming the asset types it may access. Which assets it requests, and when, is not publicly documented."
+  ],
+  [
+   "It is not new: a copy of the Apple Internals list posted in October 2022 already names it. The release that introduced it is not known.",
+   "A copy of the Apple Internals list posted in October 2022 already names it; the release that introduced it is not known."
+  ]
+ ]
+}

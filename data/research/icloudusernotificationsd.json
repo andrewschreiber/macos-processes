@@ -1,0 +1,35 @@
+{
+ "slug": "icloudusernotificationsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background helper that shows system notifications about the user's iCloud account. Apple does not describe it publicly.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.icloudusernotification.agent, so other processes can send it requests. It ships inside Apple's private AOSAccounts framework. Its only entitlement is com.apple.private.notificationcenter-system, which suggests that it posts notifications as part of the system. No source found says which notifications it handles.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/b0gdanw/47fe6a8c1dfec0a9b11edded58565dd5",
+   "title": "Disable-Golden-Gate-Bloatware.sh",
+   "site": "GitHub Gist",
+   "date": "2026",
+   "adds": "A commenter reports the agent kept running on Tahoe after being disabled. The script needs SIP off and warns against unmodified use.",
+   "quote": "AOSAccounts.framework iCloudUserNotificationsd.app",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

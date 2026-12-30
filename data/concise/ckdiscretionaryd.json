@@ -1,0 +1,29 @@
+{
+ "slug": "ckdiscretionaryd",
+ "pairs": [
+  [
+   "Manages scheduling for legacy discretionary CloudKit operations, meaning iCloud database work from apps that the system can run at a time it chooses.",
+   "Schedules legacy discretionary CloudKit operations: iCloud database work from apps that the system can run when it chooses."
+  ],
+  [
+   "The man page calls it the CloudKit Discretionary Daemon and says it has no configuration options and should not be run by hand. Apple's CKOperation documentation says discretionary operations are scheduled for an optimal time according to battery level and other factors. It runs as a launchd agent for the logged-in user. Its entitlements allow it to use the system's activity scheduler, which fits that job.",
+   "The man page says it has no configuration options and should not be run by hand. It is a launchd agent for the logged-in user, with entitlements for the system's activity scheduler, and Apple's CKOperation documentation says discretionary operations are timed by battery level and other factors."
+  ],
+  [
+   "The man page is dated January 22, 2019. The copy in macOS 27.3 still has that date and describes the scheduling it manages as legacy.",
+   "The man page, dated January 22, 2019, has the same date in macOS 27.3 and calls the scheduling legacy."
+  ],
+  [
+   "Probably when apps have queued discretionary CloudKit operations and the system decides it is a good time to run them.",
+   "Probably when apps have queued discretionary CloudKit operations and the system decides to run them."
+  ],
+  [
+   "Probably, low-priority CloudKit work from apps that still use the legacy scheduling would be delayed or not run.",
+   "Low-priority CloudKit work from apps still using the legacy scheduling would probably be delayed or not run."
+  ],
+  [
+   "Shows that the same daemon exists on iOS, at the same path, where it runs as the mobile user.",
+   "Shows the same daemon on iOS, at the same path, running as the mobile user."
+  ]
+ ]
+}

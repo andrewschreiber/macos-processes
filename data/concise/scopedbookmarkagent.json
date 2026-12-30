@@ -1,0 +1,101 @@
+{
+ "slug": "scopedbookmarkagent",
+ "pairs": [
+  [
+   "Creates and resolves security-scoped bookmarks, which let sandboxed apps reopen files and folders you already gave them access to.",
+   "Creates and resolves security-scoped bookmarks, which let sandboxed apps reopen files and folders you gave them access to."
+  ],
+  [
+   "It runs as an agent for the logged-in user, outside the App Sandbox. When an app asks for a security-scoped bookmark, the agent adds a cookie derived from a secret key that belongs to the user. When the app resolves the bookmark later, the agent checks the cookie and issues a new sandbox extension for the file. Apps reach it over the Mach service com.apple.scopedbookmarksagent.xpc.",
+   "It runs per user, outside the App Sandbox, and signs each bookmark with a cookie derived from the user's secret key. On resolving, it checks the cookie and issues a new sandbox extension, over the Mach service com.apple.scopedbookmarksagent.xpc."
+  ],
+  [
+   "macOS 15.0 had a bug that could hang the agent if it started while the keychain was locked. Security updates in March 2025 moved its key from the login keychain to the data protection keychain.",
+   "A macOS 15.0 bug could hang the agent if it started while the keychain was locked. March 2025 security updates moved its key from the login keychain to the data protection keychain."
+  ],
+  [
+   "It cannot read its keychain key. On macOS 26.7, one report shows it logging errSecInteractionNotAllowed and retrying every 60 seconds.",
+   "It cannot read its keychain key. One report on macOS 26.7 shows it logging errSecInteractionNotAllowed and retrying every 60 seconds."
+  ],
+  [
+   "On macOS 15.0 or 15.0.1, if apps fail with \"Failed to retrieve app-scope key\", update macOS. Apple's engineer says the bug was fully resolved in 15.2, 14.7.3 and 13.7.3.",
+   "If apps on macOS 15.0 or 15.0.1 fail with \"Failed to retrieve app-scope key\", update macOS. Apple's engineer says 15.2, 14.7.3 and 13.7.3 fully resolved the bug."
+  ],
+  [
+   "Later updates moved the key to another keychain. Some users who went to 13.7.5 or 14.7.5 found that old bookmarks no longer resolved.",
+   "Some users who went to 13.7.5 or 14.7.5, where the key moved, found that old bookmarks no longer resolved."
+  ],
+  [
+   "If the agent hangs on an affected version, log out and back in. An Apple engineer gives this as the remedy for users.",
+   "If the agent hangs on an affected version, log out and back in, as an Apple engineer advises."
+  ],
+  [
+   "Logging out closes all apps, so save your work first. The hang can return until macOS is updated.",
+   "Closes all apps, so save your work first. The hang can return until macOS is updated."
+  ],
+  [
+   "Quit the affected app, quit ScopedBookmarkAgent in Activity Monitor, then open the app again. This was reported for the macOS 15.0 hang.",
+   "Quit the affected app, quit ScopedBookmarkAgent in Activity Monitor, then reopen the app. This was reported for the macOS 15.0 hang."
+  ],
+  [
+   "The relief is temporary. Other apps that are creating or resolving bookmarks at that moment can fail.",
+   "Temporary relief. Other apps creating or resolving bookmarks at that moment can fail."
+  ],
+  [
+   "If an app lost access to its files after an update, choose the file or folder again in that app so that it can make a new bookmark.",
+   "If an app lost file access after an update, choose the file or folder again in that app to make a new bookmark."
+  ],
+  [
+   "You must repeat this for each lost item. It does not repair the old bookmarks.",
+   "Must be repeated for each lost item. Old bookmarks stay broken."
+  ],
+  [
+   "Apps cannot create or resolve security-scoped bookmarks, so they can lose saved access to files and folders.",
+   "Apps cannot create or resolve security-scoped bookmarks, so they can lose saved file and folder access."
+  ],
+  [
+   "Apps that store files as security-scoped bookmarks can stop accepting files. Yoink did this when the agent hung on macOS 15.0.",
+   "Apps that store files as security-scoped bookmarks can stop accepting files, as Yoink did during the macOS 15.0 hang."
+  ],
+  [
+   "An app can freeze after you click Open in a file panel if it waits for an agent that does not answer. This was reported for an Electron app.",
+   "An app can freeze after you click Open in a file panel if the agent does not answer, as reported for an Electron app."
+  ],
+  [
+   "Data protection keychain. It has held the agent's secret key since macOS 15.4, 14.7.5 and 13.7.5. It also holds other keychain items.",
+   "Data protection keychain, which has held the secret key since macOS 15.4, 14.7.5 and 13.7.5, along with other keychain items."
+  ],
+  [
+   "Where the secret key was stored before March 2025.",
+   "Held the secret key before March 2025."
+  ],
+  [
+   "An Apple engineer explains the key move, the self-repair logic and why old bookmarks can break.",
+   "An Apple engineer explains the key move, self-repair logic and why old bookmarks can break."
+  ],
+  [
+   "Detailed account of bookmark contents, the scope cookie, sandbox extensions and key storage.",
+   "Details bookmark contents, the scope cookie, sandbox extensions and key storage."
+  ],
+  [
+   "The finder's analysis of the flaw, with the Defender alert name for defenders.",
+   "The finder's analysis of the flaw, with the Defender alert name."
+  ],
+  [
+   "An Apple engineer gives the cause of the hang and the builds that contain the full fix.",
+   "An Apple engineer gives the hang's cause and the builds with the full fix."
+  ],
+  [
+   "Stack samples from macOS 26.7 show an app frozen while it waits for the agent.",
+   "Stack samples from macOS 26.7 show an app frozen waiting for the agent."
+  ],
+  [
+   "Shows the exact error text that apps got, with Apple's accepted answer.",
+   "Shows the exact error text, with Apple's accepted answer."
+  ],
+  [
+   "Describes the symptoms and workaround for app users, from an affected developer.",
+   "An affected developer describes symptoms and a workaround for app users."
+  ]
+ ]
+}

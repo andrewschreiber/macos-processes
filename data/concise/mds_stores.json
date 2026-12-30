@@ -1,0 +1,93 @@
+{
+ "slug": "mds_stores",
+ "pairs": [
+  [
+   "Part of Spotlight. It compresses text that Spotlight extracts from files and adds it to the search index kept on each volume.",
+   "Part of Spotlight. Compresses text extracted from files and adds it to each volume's search index."
+  ],
+  [
+   "When a file is created or changed, mdworker processes extract its content. mds_stores then compresses that text and writes it to the index of the volume that holds the file. It works alongside the mds daemon. launchd defines two jobs for it, com.apple.metadata.mds.index and a separate read-only one, com.apple.metadata.mds.index.readonly.",
+   "It works alongside the mds daemon, on text that mdworker processes extract. launchd defines two jobs for it, com.apple.metadata.mds.index and the read-only com.apple.metadata.mds.index.readonly."
+  ],
+  [
+   "Heavy work during first indexing or a rebuild is expected and can last hours or days. A long session alone does not mean the index is damaged. In a test on macOS 27.0.1, indexing a few small new files ended within about seven seconds.",
+   "Heavy work during first indexing or a rebuild can last hours or days and does not alone mean the index is damaged. In a test on macOS 27.0.1, indexing a few small new files ended within about seven seconds."
+  ],
+  [
+   "To exclude a disk or folder: System Settings > Spotlight > Search Privacy. To turn indexing off for a volume: sudo mdutil -i off /Volumes/NAME. Use -i on to turn it back on.",
+   "To exclude a disk or folder: System Settings > Spotlight > Search Privacy. To turn a volume's indexing off: sudo mdutil -i off /Volumes/NAME (-i on turns it back on)."
+  ],
+  [
+   "New or changed files. Their text is compressed and added to the index within seconds.",
+   "New or changed files, which are indexed within seconds."
+  ],
+  [
+   "Login on a Mac that is shut down daily. Extensive indexing and index maintenance run shortly afterward.",
+   "Login on a Mac that is shut down daily, shortly followed by extensive indexing and index maintenance."
+  ],
+  [
+   "Connected Time Machine backup disks. This was a common cause after backups moved to APFS, and was reported as largely resolved in macOS Ventura.",
+   "Connected Time Machine backup disks, a common cause after backups moved to APFS, reported as largely resolved in macOS Ventura."
+  ],
+  [
+   "A forced rebuild of the Spotlight index. Rebuilding every volume can take many hours or days.",
+   "A forced index rebuild, which can take many hours or days for all volumes."
+  ],
+  [
+   "Let indexing finish. Leave the Mac idle, connected to power and online, which Apple says speeds up indexing.",
+   "Let indexing finish. Leave the Mac idle, on power and online, which Apple says speeds it up."
+  ],
+  [
+   "It can take hours or even days. Mail may report that indexing is incomplete until it ends.",
+   "Can take hours or even days; Mail may report incomplete indexing until then."
+  ],
+  [
+   "Time Machine cannot back up to a disk while it is disconnected.",
+   "No Time Machine backups to a disconnected disk."
+  ],
+  [
+   "Spotlight reindexes that disk or folder. Indexing can take hours or even days with a large amount of data.",
+   "Reindexing can take hours or even days with a large amount of data."
+  ],
+  [
+   "Erases the existing index. Rebuilding all volumes can take many hours or days. A malformed file that crashes an importer can cause the same failure again.",
+   "Erases the index. Rebuilding all volumes can take many hours or days, and a malformed file that crashes an importer can cause the failure again."
+  ],
+  [
+   "New and changed files would probably not be added to the Spotlight index, so searches by content would miss them.",
+   "Searches by content would probably miss new and changed files."
+  ],
+  [
+   "Interrupting Spotlight's routine maintenance may affect search results.",
+   "Interrupting routine maintenance may affect search results."
+  ],
+  [
+   "Hidden folder at the root of each indexed volume. It holds that volume's Spotlight index.",
+   "Hidden folder at the root of each indexed volume, holding its Spotlight index."
+  ],
+  [
+   "The index store itself, in a subfolder named with a UUID. It includes store.db, which uses a proprietary format.",
+   "The index store, in a subfolder named with a UUID. Includes store.db, in a proprietary format."
+  ],
+  [
+   "Index settings for the volume, including exclusions, options and the list of stores.",
+   "The volume's index settings, including exclusions, options and the list of stores."
+  ],
+  [
+   "Ordered troubleshooting steps for high CPU, with log examples of text compression and index creation.",
+   "Ordered steps for high CPU, with log examples of text compression and index creation."
+  ],
+  [
+   "Shows when indexing and maintenance run, including the busy period after login.",
+   "When indexing and maintenance run, including after login."
+  ],
+  [
+   "Explains when a rebuild helps and why forcing one often makes the wait longer.",
+   "When a rebuild helps, and why forcing one often lengthens the wait."
+  ],
+  [
+   "One case of very high memory use, with simple workarounds that avoid Terminal.",
+   "One case of very high memory use, with simple workarounds without Terminal."
+  ]
+ ]
+}

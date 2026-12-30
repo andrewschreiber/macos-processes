@@ -1,0 +1,74 @@
+{
+ "slug": "gamesaved",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a game opens its synced save folder. Apple says that opening the folder starts a background sync.",
+   "url": "https://developer.apple.com/documentation/gamesave/gamesavesynceddirectory.md",
+   "verdict": "supported",
+   "why": "The page says calling openDirectory(containerIdentifier:) starts syncing the directory in the background. The link to the process is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably when a game closes its save folder. Apple says that closing it resumes syncing to the cloud.",
+   "url": "https://developer.apple.com/documentation/gamesave/gamesavesynceddirectory.md",
+   "verdict": "supported",
+   "why": "The page describes close() as: Closes the directory, and resumes syncing the directory to the cloud. The link to the process is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"GameSaveSyncedDirectory\" (null) is about this process (score 1/2). Explains when a game's save folder syncs, pauses and resumes. Covers the framework and does not name the process. Quote: Calling this method starts syncing the directory in the background on the specified container.",
+   "url": "https://developer.apple.com/documentation/gamesave/gamesavesynceddirectory.md",
+   "verdict": "supported",
+   "why": "The quote is verbatim. The page explains when syncing starts, pauses and resumes. It covers the framework class and does not name gamesaved.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"New GameSave API fails, \"Couldn't communicate with a helper application.\"\" (2025-08) is about this process (score 1/2). A GameSave helper error on iPhone during the iOS 26 beta. The poster did not see it on Mac. Quote: Running the app on my device and tapping \"Load\" starts the sync, then fails with the error \"Couldn't communicate with a helper application.\"",
+   "url": "https://developer.apple.com/forums/thread/796549",
+   "verdict": "supported",
+   "why": "The quote and title match, and the thread dates from August 2025. The poster saw the error on a phone, not on Mac, and later said iOS 26 beta 9 seemed to fix it. The page does not name gamesaved.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"New GameSave API unexpected behavior\" (2026-05) is about this process (score 1/2). Steps that reproduce a GameSave conflict with no versions to resolve, on iOS 26.5. No replies when checked. Quote: directoryState.conflictedVersions is nil when directoryState.state is GSSyncStateConflicted.",
+   "url": "https://developer.apple.com/forums/thread/826621",
+   "verdict": "supported",
+   "why": "The quote is verbatim. The May 2026 post gives numbered steps on two iOS 26.5 devices where conflictedVersions is nil in the conflicted state. It shows no replies. The page does not name gamesaved.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

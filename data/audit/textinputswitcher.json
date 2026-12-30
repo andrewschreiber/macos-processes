@@ -1,0 +1,61 @@
+{
+ "slug": "textinputswitcher",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If input switching stops working, force quit the text input switcher and the text input menu agent in Activity Monitor. One macOS Catalina user said switching then worked again. Risk: Input switching may fail until the processes start again. The report is old, and it describes a workaround, not a cure for the crashes.",
+   "url": "https://discussions.apple.com/thread/250925400",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a query variant. The home page does not hold the discussion, so the workaround could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If Control-Space does not reach an app such as a code editor, turn off or change \"Select the previous input source\" in the Input Sources keyboard shortcuts. Risk: Control-Space no longer switches input sources. Use the Input menu or another shortcut instead.",
+   "url": "https://dev.to/tonadev/resolving-intellisense-autosuggest-ctrl-space-issues-in-vs-code-on-macos-ventura-and-sonoma-58a4",
+   "verdict": "overstated",
+   "why": "The page says to disable \"Select the previous input source\" under Keyboard Shortcuts > Input Sources so Ctrl + Space reaches VS Code, then restart. It does not mention changing the shortcut. One commenter says reopening the editor is enough, and another says the fix did not work.",
+   "fix": "If Control-Space does not reach VS Code, turn off \"Select the previous input source\" in the Input Sources keyboard shortcuts, then restart the Mac.",
+   "risk": "Control-Space will probably no longer switch input sources. One commenter said the fix did not work for them.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Text Input Switcher Crash\" (null) is about this process (score 2/2). A Catalina user describes repeated crashes of the switcher and the menu agent, with a force quit workaround. Quote: Text Input Switcher Crash",
+   "url": "https://discussions.apple.com/thread/250925400",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page, which does not contain this title or discussion. The quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Fix the language switcher in hybrid dark mode\" (2019-07-10) is about this process (score 1/2). Shows a preference that changes the switcher's appearance, with a 2023 comment on the newer identifier. Quote: Use `com.apple.TextInputSwitcher` instead.",
+   "url": "https://gist.github.com/SilverEzhik/cf562cd9bd18bd38d22863f9f1a859b7",
+   "verdict": "supported",
+   "why": "The gist, created July 10, 2019, gives defaults commands that fix the language switcher's look in hybrid dark mode. A comment of Nov 30, 2023 says com.apple.TISwitcher is deprecated in macOS 14 and holds the exact quote. The switcher is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

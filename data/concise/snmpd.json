@@ -1,0 +1,77 @@
+{
+ "slug": "snmpd",
+ "pairs": [
+  [
+   "The Net-SNMP agent that ships with macOS. It answers requests from network monitoring software that asks for information about this Mac.",
+   "The Net-SNMP agent that ships with macOS, which answers information requests from network monitoring software."
+  ],
+  [
+   "snmpd binds to a port and waits for SNMP requests. For each request it collects the information or performs the operation, then replies to the sender. On macOS the launchd job org.net-snmp.snmpd runs it as root and keeps it alive. Nagios documentation says it is included with macOS but not enabled by default, so a running copy usually means that someone or a management tool turned it on.",
+   "The launchd job org.net-snmp.snmpd runs it as root and keeps it alive. Nagios documentation says it is not enabled by default, so a running copy usually means that someone or a management tool turned it on."
+  ],
+  [
+   "A 2006 bug report describes Net-SNMP 5.2.1 on Mac OS X. A 2016 article shows version 5.6.2.1 on OS X El Capitan.",
+   "A 2006 bug report covers Net-SNMP 5.2.1 on Mac OS X, and a 2016 article shows 5.6.2.1 on OS X El Capitan."
+  ],
+  [
+   "It listens for incoming SNMP requests and replies to the sender. The Net-SNMP default is UDP port 161 on all IPv4 interfaces. It can also send trap notifications if the configuration names a receiver.",
+   "It answers SNMP requests, by Net-SNMP default on UDP port 161 on all IPv4 interfaces. It can also send trap notifications if the configuration names a receiver."
+  ],
+  [
+   "A monitoring server polls the Mac often or walks large parts of the SNMP data tree.",
+   "A monitoring server polls often or walks large parts of the SNMP data tree."
+  ],
+  [
+   "Disk storage queries (hrStorage) made snmpd hang at 100% CPU in a 2006 report about Net-SNMP 5.2.1 on Mac OS X. The ticket closed without a confirmed fix, and it is not known to affect current macOS.",
+   "Disk storage queries (hrStorage) hung snmpd at 100% CPU in a 2006 report about Net-SNMP 5.2.1 on Mac OS X. The ticket closed without a confirmed fix, and it is not known to affect current macOS."
+  ],
+  [
+   "If no monitoring system uses this Mac, turn the job off: sudo launchctl unload -w /System/Library/LaunchDaemons/org.net-snmp.snmpd.plist",
+   "If no monitoring system uses this Mac, run: sudo launchctl unload -w /System/Library/LaunchDaemons/org.net-snmp.snmpd.plist"
+  ],
+  [
+   "Any monitoring server that polls this Mac over SNMP stops getting answers and may raise an alert.",
+   "Monitoring servers that poll this Mac over SNMP get no answers and may raise an alert."
+  ],
+  [
+   "If you need SNMP, replace the community string \"public\" in /etc/snmp/snmpd.conf with your own value, keep it read-only and limit it to the address of the monitoring server.",
+   "If you need SNMP, replace the community string \"public\" in /etc/snmp/snmpd.conf with your own, keep it read-only and limit it to the monitoring server's address."
+  ],
+  [
+   "Monitoring fails until the server uses the same string. Back up the file first, because a mistake in it can stop snmpd from answering.",
+   "Monitoring fails until the server uses the same string. Back up the file first, because a mistake can stop snmpd from answering."
+  ],
+  [
+   "If local queries work but the monitoring server gets no answer, add /usr/sbin/snmpd to the allowed apps in the macOS firewall options.",
+   "If local queries work but the monitoring server gets no answer, allow /usr/sbin/snmpd in the macOS firewall options."
+  ],
+  [
+   "Other computers on the network can then reach snmpd, so restrict access in its configuration first.",
+   "Other computers on the network can then reach snmpd, so restrict access first."
+  ],
+  [
+   "SNMP monitoring tools can no longer read data such as uptime, load, disk space and network traffic from this Mac through the built-in agent.",
+   "SNMP tools can no longer read data such as uptime, load, disk space and network traffic through the built-in agent."
+  ],
+  [
+   "Main configuration: community strings, access limits, and system name, contact and location.",
+   "Community strings, access limits, and system name, contact and location."
+  ],
+  [
+   "The launchd job that starts snmpd.",
+   "The launchd job."
+  ],
+  [
+   "Setup of the built-in agent, with local tests, firewall steps and Nagios configuration. It omits the command that starts the job.",
+   "Covers setup, local tests, firewall steps and Nagios configuration, but omits the command that starts the job."
+  ],
+  [
+   "Reference for each configuration directive. Debian ships a different version, so details and paths can differ.",
+   "Explains each configuration directive. Debian ships a different version, so details and paths can differ."
+  ],
+  [
+   "Shows start, test and stop commands with sample output from version 5.6.2.1.",
+   "Shows start, test and stop commands with 5.6.2.1 sample output."
+  ]
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "communicationtrustd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps the list of blocked contacts and answers whether a caller or sender is blocked, for apps such as Phone and FaceTime.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, from Apple's private CommunicationTrust framework. A third-party scan found that FaceTime and Phone import a BlockList class from that framework, with a check for whether handles are blocked. Its entitlements cover call history, CallKit call directory extensions, contacts and communication filtering. It also offers a Mach service named for Sensitive Content Analysis history, but no source found explains that part.",
+ "features": [
+  "Phone",
+  "FaceTime",
+  "Blocked Contacts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/VibeDarling/darling/issues/378",
+   "title": "Library gap: private CommunicationTrust [4b1e1ad2] · Issue #378",
+   "site": "GitHub",
+   "date": "2026-09-23",
+   "adds": "Lists the symbols that FaceTime and Phone import from the framework that contains this process.",
+   "quote": "2 imported apps load this path; their executables import 5 distinct nonweak symbols from it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

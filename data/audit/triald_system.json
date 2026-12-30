@@ -1,0 +1,48 @@
+{
+ "slug": "triald_system",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is triald and why is it taking so much disk space?\" (2022-03-31) is about this process (score 1/2). Covers the per-user triald: its frameworks, CloudKit use, nightly maintenance, log subsystems and disk use. Does not mention triald_system. Quote: Trial appears primarily concerned with gathering data from Experiments distributed via CloudKit.",
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "verdict": "supported",
+   "why": "The quote is in the Conclusions. The page covers the Trial frameworks, CloudKit entitlements, 0330 maintenance, log subsystems and disk use in ~/Library/Trial. It never names triald_system, and the description says so. It treats the Trial feature in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Digging deeper into Trial using Mints\" (2022-04-04) is about this process (score 1/2). Follows a day of Trial log entries, with namespace names and the nightly cleanup. Quote: Trial appears to be involved in all parts of macOS which benefit from ML.",
+   "url": "https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/",
+   "verdict": "supported",
+   "why": "The page surveys 24 hours of Trial log entries, lists namespaces and describes the maintenance run at 0323. The quoted words are present, but the original sentence continues with 'including Siri, natural language processing', so the final period is not in the source. It does not name triald_system, and the description does not claim it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"triald is all about Machine Learning\" (2022-04-06) is about this process (score 1/2). Argues that Trial delivers machine learning models to macOS, outside the Software Update settings. Quote: appears to be Apple’s system for deploying new and updated models for use in Siri",
+   "url": "https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/",
+   "verdict": "supported",
+   "why": "The quote is verbatim. The page argues that Trial deploys Core ML models and that parts of macOS are updated regardless of Software Update settings. It does not name triald_system, and the description does not claim it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

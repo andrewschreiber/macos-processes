@@ -1,0 +1,54 @@
+{
+ "slug": "aosheartbeat",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a small helper that makes a periodic check-in for the Apple Account or iCloud account of the logged-in user. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an app bundle inside Apple's private AOSKit framework. A launchd agent runs it as the logged-in user. Its one listed entitlement, com.apple.private.iaaccounts, suggests that it works with account data. No source found says what it checks or sends.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "A scheduled background activity named com.apple.AOSHeartbeat.daily, listed among the user activities in macOS 10.15.7. The name suggests one run a day, but the source gives no interval.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/10/19/background-activity-scheduling-with-cts-in-catalina/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its daily activity was already in the startup log of macOS Sierra 10.12.5 in 2017, and in a list of scheduled activities for macOS Catalina 10.15.7 in 2020. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2020/10/19/background-activity-scheduling-with-cts-in-catalina/",
+   "title": "Background activity scheduling with CTS in Catalina",
+   "site": "eclecticlight.co",
+   "date": "2020-10-19",
+   "adds": "Explains how macOS schedules background activities, and lists this one among those run as the user.",
+   "quote": "com.apple.AOSHeartbeat.daily",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2017/06/03/exploring-sierra-10-12-5-startup-in-the-log-2-dispatch/",
+   "title": "Exploring Sierra 10.12.5 startup in the log 2 Dispatch",
+   "site": "eclecticlight.co",
+   "date": "2017-06-03",
+   "adds": "Shows the daily activity among other services in a Sierra startup log.",
+   "quote": "AOSHeartbeat.daily, ak.hb, AddressBook.ScheduledSync, syncdefaultsd, parsecd.flusher.background, and apsd.apprefresh.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

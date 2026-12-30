@@ -1,0 +1,48 @@
+{
+ "slug": "eapolcfg_auth",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A process asks it to set, remove or check system mode 802.1X credentials.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c",
+   "verdict": "overstated",
+   "why": "The source has handlers that set, remove and check a name and password, but all act on the system domain (kEAPOLClientDomainSystem). The page never mentions system mode.",
+   "fix": "A process asks it to set, remove or check 802.1X credentials in the system domain.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apps that rely on it to set, remove or check system mode 802.1X credentials would probably fail to do so.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c",
+   "verdict": "overstated",
+   "why": "The inference is reasonable and worded as one, since the file says certain EAPOLClientConfiguration.h APIs require this daemon. But the page refers to the system domain, not system mode.",
+   "fix": "Apps that rely on it to set, remove or check system domain 802.1X credentials would probably fail to do so.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"eapolcfg_auth.c\" (null) is about this process (score 2/2). Apple's source code shows each request it handles, the authorization check and the idle exit. Quote: launch-on-demand daemon running as root to perform privileged operations",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c",
+   "verdict": "supported",
+   "why": "The file is the daemon's own source. It contains the quoted text, four request handlers, the system.preferences authorization check in each, and an exit after a 15 second interval with no request.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

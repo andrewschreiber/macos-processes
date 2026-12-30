@@ -1,0 +1,13 @@
+{
+ "slug": "startupdiskwidgetextension",
+ "pairs": [
+  [
+   "Probably provides a widget or control tied to the Startup Disk settings in System Settings. No public page was found that describes this process.",
+   "Probably provides a widget or control tied to the Startup Disk settings. No public page describing it was found."
+  ],
+  [
+   "It is an app extension in the system ExtensionKit folder, and its signing identifier starts with com.apple.StartupDisk. It has an entitlement in the com.apple.chrono family, which suggests a link to the macOS widget system. It links the AppIntents, Bootability, StorageKit and SystemAdministration frameworks, which fits a feature that deals with startup volumes. It runs in the app sandbox, and no launchd job for it was found.",
+   "This sandboxed app extension in the system ExtensionKit folder has a signing identifier starting with com.apple.StartupDisk, a com.apple.chrono entitlement that suggests a link to the macOS widget system, and no launchd job that was found. It links AppIntents, Bootability, StorageKit and SystemAdministration, which fits a feature that deals with startup volumes."
+  ]
+ ]
+}

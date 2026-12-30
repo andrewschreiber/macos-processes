@@ -1,0 +1,61 @@
+{
+ "slug": "aspcarrylog",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "To opt out of the analytics sharing this collection depends on, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. The process may still appear in the process list. Risk: Apple stops receiving all Mac analytics from this Mac, including crash and usage details, not only storage data.",
+   "url": "https://support.apple.com/guide/mac-help/mh27990",
+   "verdict": "overstated",
+   "why": "The page gives this path and the Share Mac Analytics switch, and lists crash and usage data as sent to Apple. It does not mention this process or NAND storage data. The link between the switch and this collection is the writer's inference but is worded as fact.",
+   "fix": "Turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. This probably covers the sharing this collection depends on. The process may still appear.",
+   "risk": "Apple stops automatically receiving Mac analytics from this Mac, including crash and usage details, probably not only storage data.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.nand.aspcarry.plist: The launchd job file that defines the daemon. It is configuration, not collected data.",
+   "url": "https://developer.apple.com/forums/thread/703782",
+   "verdict": "supported",
+   "why": "The launchctl output in the thread shows this exact plist path for the system job com.apple.nand.aspcarry, with program path /usr/libexec/ASPCarryLog.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.applicationaccess: allowDiagnosticSubmission: When false, prevents the Mac from automatically submitting diagnostic reports to Apple. Apple's documentation does not name ASPCarryLog, so its effect on the process itself is not confirmed.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key allowDiagnosticSubmission is in the file, with macOS support from 10.13. It says that if false, the system prevents the device from automatically submitting diagnostic reports to Apple. No mention of ASPCarryLog was found in either part of the file.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"com.apple.nand\" (2022-04) is about this process (score 2/2). A 2023 reply shows launchctl output and a power assertion log line from an M1 Mac. Nobody explains the process. Quote: Yes, I just stumbled on it when looking at unfamiliar ASPCarry on my M1, 22D49",
+   "url": "https://developer.apple.com/forums/thread/703782",
+   "verdict": "supported",
+   "why": "The thread com.apple.nand was created in April 2022. The February 2023 reply contains the exact quote, launchctl output for ASPCarryLog and a power assertion log line. No reply explains the process.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

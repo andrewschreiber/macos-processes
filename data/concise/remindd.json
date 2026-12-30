@@ -1,0 +1,73 @@
+{
+ "slug": "remindd",
+ "pairs": [
+  [
+   "Probably the background service behind Reminders. It stores reminders, syncs them with iCloud and other accounts, and handles alerts, even when the Reminders app is closed.",
+   "Probably the background service behind Reminders: stores reminders, syncs them with iCloud and other accounts, and handles alerts, even with the app closed."
+  ],
+  [
+   "launchd starts it for each logged-in user as the agent com.apple.remindd. Its Mach services include push notification endpoints and a notification delegate for the Reminders app. Its entitlements cover CloudKit, push, accounts and location regions, which fits iCloud sync and location-based reminders. Server logs from macOS 10.15 also show it contacting a CalDAV server directly. The man page that ships with macOS is an unfilled template and explains nothing.",
+   "launchd starts it for each logged-in user as the agent com.apple.remindd, with Mach services that include push notification endpoints and a notification delegate for the Reminders app. Its entitlements cover CloudKit, push, accounts and location regions, which fits iCloud sync and location-based reminders; its man page is an unfilled template."
+  ],
+  [
+   "One third-party reference says its network use is usually quiet, with brief, small exchanges and larger bursts during a first sync or big shared-list changes. Apple publishes no normal range.",
+   "One third-party reference says network use is usually quiet, with brief, small exchanges and larger bursts during a first sync or big shared-list changes. Apple publishes no normal range."
+  ],
+  [
+   "For iCloud sync only, on macOS 15 or later: System Settings > your name > iCloud > See All next to Saved to iCloud > Reminders. No supported switch for the whole process was found.",
+   "iCloud sync only, macOS 15 or later: System Settings > your name > iCloud > See All next to Saved to iCloud > Reminders. No supported switch for the whole process was found."
+  ],
+  [
+   "Probably iCloud through CloudKit and Apple push, based on its entitlements. It also contacts CalDAV servers set up as accounts: a server log shows requests with the user agent \\\"remindd/1.0\\\" on macOS 10.15.4.",
+   "Probably iCloud through CloudKit and Apple push, based on its entitlements. It also contacts CalDAV servers set up as accounts: a macOS 10.15.4 server log shows the user agent \"remindd/1.0\"."
+  ],
+  [
+   "Users of macOS Big Sur reported sustained high CPU use. One said that turning off iCloud Reminders and restarting did not stop it. No confirmed cause was found.",
+   "Users of macOS Big Sur reported sustained high CPU use, with no confirmed cause found. One said turning off iCloud Reminders and restarting did not stop it."
+  ],
+  [
+   "A first sync, large changes to shared lists, or attachments can cause larger bursts of network traffic.",
+   "A first sync, large shared-list changes, or attachments can cause larger network bursts."
+  ],
+  [
+   "While it is off, you cannot reach your iCloud reminders on that Mac. Check first that they appear on another device or on iCloud.com.",
+   "While off, iCloud reminders are unreachable on that Mac. First check that they appear on another device or iCloud.com."
+  ],
+  [
+   "If you sync with your own Baikal CalDAV server and its log shows 405 errors for remindd, check base_uri in baikal.yaml. Changing it from empty to / fixed one subdomain install.",
+   "If your own Baikal CalDAV server logs 405 errors for remindd, check base_uri in baikal.yaml. Changing it from empty to / fixed one subdomain install."
+  ],
+  [
+   "This changes the server for every client. A wrong value can break sync for other devices, so back up the file first.",
+   "Affects every client; a wrong value can break sync for other devices. Back up the file first."
+  ],
+  [
+   "Reminders would probably stop syncing with iCloud and other accounts on this Mac.",
+   "Reminders would probably stop syncing with iCloud and other accounts."
+  ],
+  [
+   "Scheduled reminders may not alert. A third-party reference says that blocking or unloading the process may break sync or scheduled reminders.",
+   "Scheduled reminders may not alert. A third-party reference says blocking or unloading the process may break sync or scheduled reminders."
+  ],
+  [
+   "Reminders databases. The file name contains a UUID. They hold personal data, so do not edit or delete them by hand.",
+   "Reminders databases, with a UUID in the file name. They hold personal data, so do not edit or delete them by hand."
+  ],
+  [
+   "When false, the system disables iCloud Reminders services. Available since macOS 10.12, default true, not allowed with User Enrollment.",
+   "False disables iCloud Reminders services. macOS 10.12 or later, default true, not allowed with User Enrollment."
+  ],
+  [
+   "Shows remindd client and server logs for a failed CalDAV sync, plus the server setting that fixed it.",
+   "Client and server logs for a failed CalDAV sync, plus the server setting that fixed it."
+  ],
+  [
+   "Overview of its network traffic and related processes. The vendor sells a network monitor and cites no Apple source.",
+   "Overview of network traffic and related processes. The vendor sells a network monitor and cites no Apple source."
+  ],
+  [
+   "For developers: a unified log with remindd fetching a reminder for a third-party app on macOS 15.7.3.",
+   "For developers: a unified log of remindd fetching a reminder for a third-party app on macOS 15.7.3."
+  ]
+ ]
+}

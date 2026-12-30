@@ -1,0 +1,168 @@
+{
+ "slug": "vtdecoderxpcservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Decodes video for apps that use Apple's VideoToolbox framework, in a separate process so that a decoder crash does not take down the app.",
+ "summary_basis": "reported",
+ "role": "Apple says VideoToolbox runs decoders out of process, in a sandboxed server with limited privileges. Apple does not name the process there, but its path inside VideoToolbox and its signing identifier, com.apple.coremedia.videodecoder, match that role. Logs in an Apple Developer Forums post show it starting H.264 decode sessions, and security advisories name it as the process that handles MOV and HEIC files. It has no launchd job of its own in this build.",
+ "features": [
+  "Video playback in apps",
+  "Video editing, such as Adobe Premiere Pro",
+  "HEIC images",
+  "Apps that use VideoToolbox or AVFoundation"
+ ],
+ "busy": [
+  {
+   "trigger": "Editing or playing video. A Premiere Pro user reported heavy memory use by this process on a Mac Studio with 64 GB, while editing a sequence with proxies. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843"
+  },
+  {
+   "trigger": "Probably software decoding, when the Mac has no hardware decoder for the format or the app turns hardware decoding off. Apple says hardware decoding is used by default where it is supported.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2020/10090/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Pause or close apps and browser tabs that show video, one at a time, and watch whether the process calms down. This finds the app that asks for the decoding.",
+   "risk": "Playback stops in the apps you close. Save open projects first.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If it happens in Premiere Pro, an Adobe moderator suggested closing browsers and other media apps, turning off iCloud Photos, and checking whether the Asana app is installed. Nobody in the thread confirmed that this helped.",
+   "risk": "Turning off iCloud Photos stops photo syncing on this Mac. Check first that your originals are stored where you expect.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "If the decoder crashes, the app that uses it gets a decode error instead of crashing itself.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2020/10090/"
+  },
+  {
+   "what": "Video that is playing or being edited through VideoToolbox would probably stop or show errors until the app starts a new decode session.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2024-40841",
+   "component": "AppleVA",
+   "impact": "Processing a maliciously crafted video file may lead to unexpected app termination",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44154",
+   "component": "AppleGraphicsControl",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44160",
+   "component": "Intel Graphics Driver",
+   "impact": "Processing a maliciously crafted texture may lead to unexpected app termination",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-27829",
+   "component": "AppleVA",
+   "impact": "Processing a file may lead to unexpected app termination or arbitrary code execution",
+   "fixed_in": "macOS Sonoma 14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT214106"
+  },
+  {
+   "id": "CVE-2023-42902",
+   "component": "AppleGraphicsControl",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or arbitrary code execution",
+   "fixed_in": "macOS Sonoma 14.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT214036"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2020/10090/",
+   "title": "WWDC20 session 10090 (VideoToolbox decoding)",
+   "site": "developer.apple.com",
+   "date": "2020",
+   "adds": "Apple explains why decoders run in a separate process and how apps control hardware decoding.",
+   "quote": "the Video Toolbox runs decoders out-of-process in a sandboxed server",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/705674",
+   "title": "videotoolbox h264 decoder regression in iOS 15 / Apple Silicon",
+   "site": "Apple Developer Forums",
+   "date": "2022-05",
+   "adds": "Shows the log lines this process writes when H.264 decoding fails on iOS 15 and macOS 12.3.",
+   "quote": "VTDecoderXPCService AppleAVDDecodeFrameInternal(): failed - error: 316",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-24-965",
+   "title": "Apple macOS VideoToolbox Out-Of-Bounds Write Remote Code Execution Vulnerability",
+   "site": "Zero Day Initiative",
+   "date": "2024-07-26",
+   "adds": "Ties CVE-2024-27829 to this process, which Apple's own release notes do not do.",
+   "quote": "The specific flaw exists within the processing of MOV files in the VTDecoderXPCService process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-24-207",
+   "title": "ZDI-24-207: Apple macOS VideoToolbox HEIC flaw (CVE-2023-42902)",
+   "site": "Zero Day Initiative",
+   "date": "2024-02-26",
+   "adds": "Shows that this process also handles HEIC images, not only video.",
+   "quote": "The specific flaw exists within the processing of HEIC files in the VTDecoderXPCService process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843",
+   "title": "Is VTDecoderXPCService supposed to be this high while editing",
+   "site": "Adobe Community",
+   "date": "2024-02-16",
+   "adds": "Premiere Pro users compare high memory use, with replies from Adobe staff. No fix was confirmed.",
+   "quote": "starts using high RAM wich effect my editing playback",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

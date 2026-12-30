@@ -1,0 +1,33 @@
+{
+ "slug": "appledepthd",
+ "pairs": [
+  [
+   "Manages depth estimation resources for macOS. It works on demand, for example to download additional resources that depth estimation needs.",
+   "Manages depth estimation resources on demand, for example by downloading additional ones."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.appledepthd. Its man page says it takes no arguments and that users should not launch it manually. It links Apple's AppleDepthCore and UnifiedAssetFramework frameworks. Apple's man page does not say which apps or features use it.",
+   "This launchd daemon runs as root, offers the Mach service com.apple.appledepthd, and links Apple's AppleDepthCore and UnifiedAssetFramework frameworks. Its man page says it takes no arguments and users should not launch it manually, but not which apps or features use it."
+  ],
+  [
+   "First appeared in macOS 27.1, according to its man page.",
+   "First appeared in macOS 27.1, per its man page."
+  ],
+  [
+   "The man page says it handles tasks like downloading additional resources for depth estimation. It does not name the servers, or say whether this process makes the connections itself.",
+   "The man page mentions downloading resources but does not name the servers or say whether this process makes the connections itself."
+  ],
+  [
+   "Downloading additional resources for depth estimation, on demand.",
+   "Downloading depth estimation resources on demand."
+  ],
+  [
+   "Probably on-demand downloads of depth estimation resources. Features that need those resources may then not work fully.",
+   "Probably on-demand downloads of depth estimation resources; features that need them may then not work fully."
+  ],
+  [
+   "Online copy of Apple's man page, for readers without a Mac on macOS 27.1 or later.",
+   "Online copy of Apple's man page, for readers without macOS 27.1 or later."
+  ]
+ ]
+}

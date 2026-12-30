@@ -1,0 +1,69 @@
+{
+ "slug": "softwareupdatenotificationmanager",
+ "pairs": [
+  [
+   "Shows the notifications about macOS software updates, such as an update that is available or a restart that is about to happen.",
+   "Shows macOS software update notifications, such as an available update or an imminent restart."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private SoftwareUpdate framework, although its man page calls it a system daemon. Published logs show it working as a client of softwareupdated, which it talks to about available updates. Logs also show it running the 60-second restart countdown and then restarting the Mac for an update. Apple says it has no configuration options and that users should not run it manually.",
+   "It is a per-user launchd agent inside Apple's private SoftwareUpdate framework, although its man page calls it a system daemon. Logs show it is a client of softwareupdated and runs the 60-second restart countdown before restarting the Mac, and Apple says it has no configuration options and should not be run manually."
+  ],
+  [
+   "Its man page is dated April 4, 2018, and an online archive lists that page under macOS Mojave.",
+   "Its man page is dated April 4, 2018, and an online archive lists it under macOS Mojave."
+  ],
+  [
+   "The list of available updates changes. A 2020 log shows it taking a short background power assertion while it handles the change.",
+   "The list of available updates changes; a 2020 log shows it briefly holding a background power assertion meanwhile."
+  ],
+  [
+   "A user on macOS 12.5 reported that it and softwareupdated ran almost all the time and together used more than 200% CPU. We found no confirmed cause.",
+   "A user on macOS 12.5 reported that it and softwareupdated ran almost constantly, together using more than 200% CPU, with no confirmed cause found."
+  ],
+  [
+   "To check whether an overnight install was armed, ran or was canceled, run: log show --last 1d --style compact --predicate 'process IN {\"softwareupdated\",\"SoftwareUpdateNotificationManager\"}'",
+   "To see whether an overnight install was armed, ran or was canceled, run: log show --last 1d --style compact --predicate 'process IN {\"softwareupdated\",\"SoftwareUpdateNotificationManager\"}'"
+  ],
+  [
+   "It only reads the log. SOFA warns against running softwareupdate -l as root while you investigate, because that can cancel an armed install.",
+   "Only reads the log. SOFA warns against running softwareupdate -l as root meanwhile, because that can cancel an armed install."
+  ],
+  [
+   "To stop automatic macOS installs, open System Settings > General > Software Update, click the info button next to Automatic Updates, and turn off Install macOS updates.",
+   "To stop automatic macOS installs, turn off Install macOS updates in System Settings > General > Software Update, under the info button next to Automatic Updates."
+  ],
+  [
+   "Security fixes in macOS updates then wait for you. Apple's page does not say that this stops notifications.",
+   "Security fixes in macOS updates then wait for you. Apple's page does not say this stops notifications."
+  ],
+  [
+   "To delay major upgrade notifications, set MajorOSUserNotificationDate to a future date in each user's com.apple.SoftwareUpdate preferences with the defaults command. The article shows the command, but its example date has passed.",
+   "To delay major upgrade notifications, use the defaults command to set MajorOSUserNotificationDate to a future date in each user's com.apple.SoftwareUpdate preferences. The article's example date has passed."
+  ],
+  [
+   "This is a workaround reported in 2024 around the Sonoma upgrade notice, so it may not work on newer versions. It only hides the notice and changes nothing else in Software Update.",
+   "Reported in 2024 for the Sonoma upgrade notice, so it may not work on newer versions. It only hides the notice."
+  ],
+  [
+   "Notifications about macOS updates would probably not appear.",
+   "macOS update notifications would probably not appear."
+  ],
+  [
+   "The restart countdown for an update may not appear or finish, because logs show this process taking part in that step.",
+   "The update restart countdown may not appear or finish, because logs show this process taking part in it."
+  ],
+  [
+   "For enforced updates on macOS 15 or later. True, the default, shows all enforcement notifications. False shows only the notice one hour before the deadline and the restart countdown.",
+   "For enforced updates on macOS 15 or later. True (default) shows all enforcement notifications; False shows only the one-hour notice before the deadline and the restart countdown."
+  ],
+  [
+   "Traces an unwanted overnight update from 15.1.1 to 15.3.1 through the log, from notification to restart.",
+   "Traces an unwanted overnight update from 15.1.1 to 15.3.1 through the log."
+  ],
+  [
+   "Log lines from a managed update to macOS 14.1.1, including the forced restart by this process.",
+   "Log lines from a managed update to macOS 14.1.1, including this process's forced restart."
+  ]
+ ]
+}

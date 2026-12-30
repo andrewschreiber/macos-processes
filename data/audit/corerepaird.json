@@ -1,0 +1,74 @@
+{
+ "slug": "corerepaird",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a repair is being finished: Repair Assistant gets calibration information from Apple and restarts the Mac to complete the work.",
+   "url": "https://support.apple.com/en-us/123128",
+   "verdict": "supported",
+   "why": "The page says Repair Assistant retrieves calibration information from Apple and that the Mac restarts to finish the repair. The claim says 'Probably', so the link to this process is marked as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a replaced part is not calibrated, open System Settings > General > About > Parts & Service and click Restart & Finish Repair. If asked for a software update, install it and try again. Risk: The Mac restarts, so save your work first. If the repair cannot finish, the part may not perform as expected.",
+   "url": "https://support.apple.com/en-us/123128",
+   "verdict": "supported",
+   "why": "The page gives the same path, the Restart & Finish Repair button, the advice to install a required software update and try again, and the restart. It also says a part may not perform as expected if the repair cannot finish.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If Parts & Service says it is disabled because security settings were modified, install the latest macOS updates and restart. Turn System Integrity Protection back on if it was off. Risk: Software that depends on System Integrity Protection being off may stop working.",
+   "url": "https://support.apple.com/en-au/123123",
+   "verdict": "overstated",
+   "why": "The page supports the steps: install the latest updates, restart, and enable System Integrity Protection if it was disabled. In the text I got, it says nothing about software that depends on System Integrity Protection being off, so the stated risk is not sourced.",
+   "fix": "If Parts & Service says it is disabled because security settings were modified, install the latest macOS updates and restart. Turn System Integrity Protection back on if it was off.",
+   "risk": "The Mac restarts, so save your work first.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use Repair Assistant to finish a Mac repair\" (2026-11-13) is about this process (score 0/2). Lists the qualifying parts for each Mac model and the steps to finish a repair. Does not name the daemon. Quote: If a part is not calibrated, your Mac shows a notification that you need to finish your repair of that part.",
+   "url": "https://support.apple.com/en-us/123128",
+   "verdict": "supported",
+   "why": "The quote is on the page, the date is November 13, 2026, and the page lists qualifying parts by model and the repair steps. It does not name corerepaird, as the description says. It treats in depth Repair Assistant, the feature this process probably supports.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"About Mac parts and service history\" (2026-11-08) is about this process (score 0/2). Explains the part labels Genuine, Used, Unknown and Unverified, and what Apple collects. Does not name the daemon. Quote: Information about parts and service history is collected by Apple and stored as part of the device information.",
+   "url": "https://support.apple.com/en-au/123123",
+   "verdict": "supported",
+   "why": "The page explains the four labels and what Apple collects, and is dated November 8, 2026. The quoted words are on the page, but the original sentence continues with 'maintained for your Mac'. It does not name corerepaird, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

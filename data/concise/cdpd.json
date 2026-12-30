@@ -1,0 +1,29 @@
+{
+ "slug": "cdpd",
+ "pairs": [
+  [
+   "Reportedly the background service for iCloud Data Protection, which keeps the root keys of end-to-end encrypted iCloud data synced only between your own devices.",
+   "Reportedly handles iCloud Data Protection, which syncs the root keys of end-to-end encrypted iCloud data only between your own devices."
+  ],
+  [
+   "cdpd is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.cdp.daemon. Its entitlements cover joining the iCloud Keychain circle, secure backup, recovery keys and follow-up notices. This suggests that it coordinates a Mac's access to end-to-end encrypted iCloud data. Apple has no man page for it.",
+   "This launchd agent runs as the logged-in user and offers the Mach service com.apple.cdp.daemon. Its entitlements, which also cover secure backup, suggest that it coordinates a Mac's access to end-to-end encrypted iCloud data; Apple has no man page for it."
+  ],
+  [
+   "Probably joining or repairing iCloud Keychain trust on this Mac, because cdpd holds the entitlements for joining the keychain circle.",
+   "Probably joining or repairing iCloud Keychain trust on this Mac, as cdpd holds the entitlements for joining the keychain circle."
+  ],
+  [
+   "Probably recovery key setup and the follow-up notices about it, because cdpd holds entitlements for both.",
+   "Probably recovery key setup and its follow-up notices, as cdpd holds entitlements for both."
+  ],
+  [
+   "Glossary that links cdpd to iCloud Data Protection and explains related terms such as CKKS, Circle and Octagon.",
+   "Glossary that links cdpd to iCloud Data Protection and explains terms such as CKKS, Circle and Octagon."
+  ],
+  [
+   "Shows CoreCDP keychain sync errors in logs on patched T1 Macs. It does not name cdpd itself.",
+   "Shows CoreCDP keychain sync errors in logs on patched T1 Macs, without naming cdpd."
+  ]
+ ]
+}

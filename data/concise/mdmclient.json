@@ -1,0 +1,93 @@
+{
+ "slug": "mdmclient",
+ "pairs": [
+  [
+   "The Mac's built-in device management client. After a Mac is enrolled, it receives profiles and commands from the organization's management (MDM) server and carries them out.",
+   "The Mac's built-in device management client, which receives and carries out profiles and commands from the organization's management (MDM) server."
+  ],
+  [
+   "Apple's man page calls it part of Managed Client (MCX) and says it also provides support for configuration profiles. It runs as a root daemon for the Mac and as an agent for the logged-in user, and both register for Apple push notifications. A separate root job starts it at boot. Apple warns that its command arguments are private and that its output can change without notice.",
+   "Part of Managed Client (MCX), it runs as a root daemon, started at boot by a separate root job, and as an agent for the logged-in user; both register for Apple push notifications. Apple warns that its command arguments are private and its output can change without notice."
+  ],
+  [
+   "Addigy reported in March 2024 that macOS 14.4 stopped supporting launchctl kickstart for restarting system services. Admins had used that command to restart the mdmclient daemon, so older advice may fail.",
+   "Addigy reported in March 2024 that macOS 14.4 stopped supporting launchctl kickstart for restarting system services, including the mdmclient daemon, so older advice may fail."
+  ],
+  [
+   "A \\\"NotNow\\\" reply in its log is not always a fault. JumpCloud says a locked, sleeping or inactive Mac can defer commands, which are retried once it is active. If NotNow persists, check the management console.",
+   "A \\\"NotNow\\\" reply in its log is not always a fault: JumpCloud says a locked, sleeping or inactive Mac can defer commands until it is active. If it persists, check the management console."
+  ],
+  [
+   "A Jamf Pro fault (PI115634) sent new copies of the same profiles again and again. Macs collected hundreds to thousands of profiles, and mdmclient, ManagedClient and MCXCompositor used up memory.",
+   "A Jamf Pro fault (PI115634) repeatedly sent copies of the same profiles. Macs collected hundreds to thousands, and mdmclient, ManagedClient and MCXCompositor used up memory."
+  ],
+  [
+   "If commands stay pending, unlock the Mac, log in fully and check its network connection. Then let the management service retry.",
+   "If commands stay pending, unlock the Mac, log in fully, check its network connection, and let the management service retry."
+  ],
+  [
+   "Deferred commands may then run, including updates or profile changes.",
+   "Deferred updates or profile changes may then run."
+  ],
+  [
+   "This only reads logs. A search over a long period can take a while.",
+   "Only reads logs; long periods can take a while."
+  ],
+  [
+   "Admins: search the mdmclient log for \"Unable to create MDM identity\". Addigy's watchdog treats this message as a sign of a possible MDM identity problem.",
+   "Admins: search the mdmclient log for \"Unable to create MDM identity\", which Addigy's watchdog treats as a sign of a possible MDM identity problem."
+  ],
+  [
+   "The search changes nothing. The page gives no repair for this message.",
+   "Changes nothing. The page gives no repair for this message."
+  ],
+  [
+   "The Mac loses the settings in that profile while it is out of scope.",
+   "The Mac loses that profile's settings while out of scope."
+  ],
+  [
+   "The Mac cannot receive profiles or commands from its management server.",
+   "The Mac cannot receive management profiles or commands."
+  ],
+  [
+   "Commands sent by the administrator stay pending. A developer reported this on supervised Macs where the mdmclient daemon was not running, until a reboot.",
+   "Administrator commands stay pending. A developer reported this on supervised Macs where the mdmclient daemon was not running, until a reboot."
+  ],
+  [
+   "Required. The HTTPS address that the device contacts for management instructions.",
+   "Required. The HTTPS address the device contacts for management instructions."
+  ],
+  [
+   "The HTTPS address used for check-in during installation. If it is not set, the system uses ServerURL.",
+   "The HTTPS address for check-in during installation. If not set, the system uses ServerURL."
+  ],
+  [
+   "If true, the device tries to send a Check Out message to the CheckInURL when the profile is removed.",
+   "If true, the device tries to send a Check Out message to the CheckInURL on profile removal."
+  ],
+  [
+   "Traces runaway memory use to a Jamf Pro known issue with duplicate profiles, and gives a workaround.",
+   "Traces runaway memory use to a Jamf Pro known issue with duplicate profiles and gives a workaround."
+  ],
+  [
+   "Describes supervised Macs that stop taking commands while a DNS proxy extension is active. Check the thread for replies.",
+   "Describes supervised Macs that stop taking commands while a DNS proxy extension is active. Check for replies."
+  ],
+  [
+   "Shows how to find which local account receives user-level profiles, with example output from macOS 15.4.",
+   "Shows how to find which local account receives user-level profiles, with macOS 15.4 example output."
+  ],
+  [
+   "Lists the tool's subcommands for troubleshooting. It is old, and Apple says the arguments can change.",
+   "An old list of troubleshooting subcommands; Apple says the arguments can change."
+  ],
+  [
+   "Admins share log checks that detect a broken MDM client. Its kickstart advice may fail from macOS 14.4.",
+   "Admins share log checks for a broken MDM client. Its kickstart advice may fail from macOS 14.4."
+  ],
+  [
+   "Lists the usual reasons that a Mac defers a management command.",
+   "Lists the usual reasons a Mac defers a command."
+  ]
+ ]
+}

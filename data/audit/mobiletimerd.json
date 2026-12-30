@@ -1,0 +1,87 @@
+{
+ "slug": "mobiletimerd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Memory: a very large com.apple.mobiletimerd.plist. Each timer adds an entry and old ones are not removed. In one case a file of nearly 7 MB went with the process passing its 15 MB limit at startup.",
+   "url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/",
+   "verdict": "supported",
+   "why": "The page says each timer is appended and none are removed, the file was nearly 7 MB, and the process was killed for passing its 15 MB limit about three seconds after launch.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Timers view is empty, quit Clock, move com.apple.mobiletimerd.plist out of ~/Library/Preferences, then log out and back in. Risk: The file holds timers, alarms and stopwatches, so expect to lose them. The fix is temporary because entries build up again. One user saw old entries return.",
+   "url": "https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/",
+   "verdict": "overstated",
+   "why": "The page says to periodically quit Clock and remove the plist. It does not mention moving the file or logging out and back in, and does not say that timers, alarms and stopwatches will be lost. The temporary effect and one user's returning entries are on the page.",
+   "fix": "If the Timers view does not show its contents, quit Clock and remove com.apple.mobiletimerd.plist from ~/Library/Preferences.",
+   "risk": "The file holds settings from previous timers. The fix is temporary because entries build up again. One user saw old entries return.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The Timers view in the Clock app is empty and timers cannot be used.",
+   "url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/",
+   "verdict": "supported",
+   "why": "The page describes the Timers view as empty after the service was killed, and the user could not use timers in that account.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.mobiletimerd.plist: Stores timers, alarms and stopwatches. Old timer entries stay in it, so it also shows when timers were run.",
+   "url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/",
+   "verdict": "supported",
+   "why": "The page says the file has arrays of MTAlarms and MTStopwatches, collects MTTimers for every timer, and gives a full record of the times each timer was run.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How the Clock hoards timers until it breaks\" (2025-11-14) is about this process (score 2/2). Uses log extracts to trace an empty Timers view to the process being killed for memory use. Quote: Then someone suggested that he looked at com.apple.mobiletimerd.plist in ~/Library/Preferences, and removed the whole file.",
+   "url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article uses log extracts to trace the empty Timers view to mobiletimerd being killed for exceeding its memory limit.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Five months later and the Clock app still has an obvious bug\" (2026-04-17) is about this process (score 2/2). Retests the bug on macOS 26.4.1, measures how fast entries build up, and discusses old entries returning. Quote: we discovered the cause of failure in Timers was termination of the mobiletimerd service",
+   "url": "https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article retests on macOS 26.4.1 and reports growth from 15 to 43 entries within a couple of hours. Returning entries are discussed in the comments.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

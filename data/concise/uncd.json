@@ -1,0 +1,21 @@
+{
+ "slug": "uncd",
+ "pairs": [
+  [
+   "Probably receives requests from background programs to show simple alert dialogs, and passes them on for display. It owns the system service that Apple's CFUserNotification code contacts.",
+   "Probably receives background programs' requests for simple alert dialogs, sent through Apple's CFUserNotification code, and passes them on for display."
+  ],
+  [
+   "launchd runs uncd as root under the job com.apple.UserNotificationCenter. That job provides the Mach service com.apple.UNCUserNotification. Apple's published CoreFoundation source sends CFUserNotification requests to a service with that same name on macOS. How uncd handles a request after it arrives is not documented.",
+   "launchd runs uncd as root under the job com.apple.UserNotificationCenter, which provides the Mach service com.apple.UNCUserNotification. Apple's published CoreFoundation source sends CFUserNotification requests to a service with that name on macOS, but how uncd then handles them is not documented."
+  ],
+  [
+   "Programs that use CFUserNotification probably cannot show their alerts if the service is unavailable. In Apple's published source, a failed service lookup means the request is not sent and an error is returned.",
+   "Programs that use CFUserNotification probably cannot show alerts; in Apple's published source, a failed service lookup returns an error and the request is not sent."
+  ],
+  [
+   "Shows how programs send alert requests to the service that uncd provides. It does not name uncd itself.",
+   "Shows how programs send alert requests to uncd's service, without naming uncd."
+  ]
+ ]
+}

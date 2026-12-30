@@ -1,0 +1,21 @@
+{
+ "slug": "assetcachesubscriber",
+ "pairs": [
+  [
+   "Probably links declarative device management to Content Caching, so that a management service can configure the content cache on a Mac and receive its status.",
+   "Probably lets a device management service configure a Mac's content cache declaratively and receive its status."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. It holds a private entitlement for managing AssetCacheServices and another that marks it as a remote management subscriber. Apple documents a Content caching declarative configuration for supervised Macs with macOS 27, and this process probably applies it. No Apple page found names the process, so this role is inferred from its path, entitlements and frameworks.",
+   "This XPC service in Apple's private RemoteManagement framework holds private entitlements for managing AssetCacheServices and as a remote management subscriber, and probably applies the Content caching declarative configuration Apple documents for supervised Macs with macOS 27. No Apple page found names the process, so its role is inferred from its path, entitlements and frameworks."
+  ],
+  [
+   "Probably, content caching settings sent by a device management service as a declarative configuration would not be applied, and cache status might not be reported.",
+   "Declarative content caching settings from a management service would probably not be applied, and cache status might not be reported."
+  ],
+  [
+   "Sets how often the system sends a status report to the management service, from 60 to 86400 seconds. The default is 0, which is off.",
+   "Sets the interval for status reports to the management service, from 60 to 86400 seconds. The default is 0 (off)."
+  ]
+ ]
+}

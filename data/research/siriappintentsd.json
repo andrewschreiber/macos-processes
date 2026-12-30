@@ -1,0 +1,25 @@
+{
+ "slug": "siriappintentsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps Siri carry out actions that apps offer through App Intents. Apple does not describe this process, and no public write-up was found.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.private.siriappintentsd.orchestrator. Its entitlements cover the Siri assistant client and settings, the intelligenceflow orchestrator and toolbox, and storage for Shortcuts, the Siri feature store and generative model assets. This suggests that it sits between Siri requests and app or Shortcuts actions, but the exact division of work is not documented.",
+ "features": [
+  "Siri",
+  "Shortcuts",
+  "App Intents (actions that apps offer to the system)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

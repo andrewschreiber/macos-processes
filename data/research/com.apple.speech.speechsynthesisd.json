@@ -1,0 +1,110 @@
+{
+ "slug": "com.apple.speech.speechsynthesisd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Turns text into speech for apps and macOS features. It takes speech requests from several clients and loads the voices that speak them.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the centralized text-to-speech process. It loads synthesizer bundles and voices from the system, local and user Speech folders, and it serves the Carbon speech API and NSSpeechSynthesizer. On macOS 27.3 it has two launchd agents, one for arm64 and one for x86_64, and both run as the logged-in user. Its entitlements turn off library validation, so it can load code that Apple did not sign, which fits its support for add-on synthesizers.",
+ "features": [
+  "VoiceOver",
+  "Siri",
+  "Read & Speak (Accessibility settings, called Spoken Content in earlier versions)",
+  "Apps that speak through NSSpeechSynthesizer"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or a macOS feature asks it to speak text. It handles requests from several clients.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the Mac speaks when you do not expect it, VoiceOver may be on. Press Command-F5 to turn it off.",
+   "risk": "People who depend on the VoiceOver screen reader lose spoken access to the Mac until it is turned on again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gb/guide/mac-help/spch638/mac"
+  }
+ ],
+ "setting": "No single switch is known. The spoken features are set one by one in System Settings > Accessibility > Read & Speak. VoiceOver is turned on or off with Command-F5.",
+ "breaks": [
+  {
+   "what": "Apps that speak through the Carbon speech API or NSSpeechSynthesizer would probably lose speech.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Speech from VoiceOver, Siri and built-in speech features could fail, because the man page lists them as major clients.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/Speech/",
+   "note": "Apple's synthesizer bundles (Synthesizers) and voices (Voices), as listed in the man page.",
+   "source_url": null
+  },
+  {
+   "path": "/Library/Speech/",
+   "note": "Synthesizers and voices installed for all users. The process loads bundles from here.",
+   "source_url": null
+  },
+  {
+   "path": "~/Library/Speech/Voices/",
+   "note": "Voices installed for one user.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Rogue Amoeba reports that this process played all text-to-speech audio on macOS 12 and earlier. On macOS 13, spoken text came from the app itself. On macOS 14, some apps used their own process and others used a system process.",
+ "cves": [
+  {
+   "id": "CVE-2017-2534",
+   "component": "Speech Framework",
+   "impact": "An application may be able to escape its sandbox. Zero Day Initiative ties this CVE to speechsynthesisd.",
+   "fixed_in": "macOS Sierra 10.12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103450"
+  },
+  {
+   "id": "CVE-2017-6977",
+   "component": "Speech Framework",
+   "impact": "An application may be able to escape its sandbox. Zero Day Initiative ties this CVE to speechsynthesisd.",
+   "fixed_in": "macOS Sierra 10.12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103450"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-17-347",
+   "title": "(Pwn2Own) Apple macOS speechsynthesisd Unsigned Dylib Loading Privilege Escalation Vulnerability",
+   "site": "Zero Day Initiative",
+   "date": "2017-05-15",
+   "adds": "Explains the 2017 library loading flaw in this service, with the disclosure timeline and credits.",
+   "quote": "The issue results from the lack of proper validation of a library prior to loading it.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://rogueamoeba.com/support/knowledgebase/?showArticle=LB2HiddenSources",
+   "title": "Working with audio from special and hidden sources",
+   "site": "Rogue Amoeba Support",
+   "date": null,
+   "adds": "Lists which processes play spoken audio on each macOS version up to 15, useful for audio capture.",
+   "quote": "On MacOS 12 and lower, all text-to-speech audio is played by a system process.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "lightsoutmanagementd",
+ "pairs": [
+  [
+   "Probably the background service for Lights Out Management, which lets an organization remotely start, shut down or restart supported Macs through its device management service.",
+   "Probably the background service for Lights Out Management, which lets an organization remotely start, shut down or restart supported Macs."
+  ],
+  [
+   "Apple documents the feature but not this daemon. In Lights Out Management (LOM), the management service sends a command to a Controller Mac, which relays it over the local network to a Device Mac. The daemon's launchd job registers the LOM XPC and watchdog services, and its entitlements cover the restricted LOM network port, Ethernet hardware and the SMC. It runs as root, starts at load and is kept alive.",
+   "Apple documents Lights Out Management (LOM) but not this daemon, which runs as root. Its launchd job registers the LOM XPC and watchdog services, and its entitlements cover the restricted LOM network port, Ethernet hardware and the SMC."
+  ],
+  [
+   "Apple lists the Lights Out Management payload and commands as available from macOS 11. No source found says when this daemon first appeared, but a forum post shows it on macOS 12.6.",
+   "Apple lists the LOM payload and commands as available from macOS 11. No source found dates this daemon's first appearance, but a forum post shows it on macOS 12.6."
+  ],
+  [
+   "The launchd job starts at load and is kept alive, so seeing the process does not by itself show that Lights Out Management is set up. A com.apple.lom payload in an installed profile is the sign that it is configured.",
+   "It starts at load and is kept alive, so its presence does not by itself show that LOM is set up. A com.apple.lom payload in an installed profile does."
+  ],
+  [
+   "Apple says Controller and Device Macs talk over IPv6 with TLS on the local subnet, using certificates from the LOM payload. Forum posts show the daemon listening on TCP port 55555 on macOS 12.6 and LOM traffic on that port on macOS 15. Commands from the management service reach the Controller through Apple Push Notification service.",
+   "Apple says Controller and Device Macs talk over IPv6 with TLS on the local subnet, using LOM payload certificates. Management service commands reach the Controller through Apple Push Notification service. Forum posts show the daemon listening on TCP port 55555 on macOS 12.6 and LOM traffic on that port on macOS 15."
+  ],
+  [
+   "If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with IPv6 working between them.",
+   "If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with working IPv6."
+  ],
+  [
+   "Checking is harmless. Changing network settings on a remote Mac can cut off your access to it.",
+   "Checking is harmless; changing network settings on a remote Mac can cut off your access."
+  ],
+  [
+   "Check that both Macs are enrolled in the same management service, have the LOM payload, and each trust the other's CA certificate.",
+   "Check that both Macs are enrolled in the same management service, have the LOM payload and trust each other's CA certificate."
+  ],
+  [
+   "Replacing the profile or its certificates interrupts LOM until both sides match again.",
+   "Replacing the profile or certificates interrupts LOM until both sides match."
+  ],
+  [
+   "Check that DeviceDNSName in the command matches the CommonName of the device certificate, and that the IPv6 addresses come from the LOM setup response.",
+   "Check that the command's DeviceDNSName matches the device certificate's CommonName, and that the IPv6 addresses come from the LOM setup response."
+  ],
+  [
+   "A corrected Reset or PowerOFF command acts on the target Mac, so unsaved work there can be lost.",
+   "A corrected Reset or PowerOFF command can lose unsaved work on the target Mac."
+  ],
+  [
+   "Probably remote start, shut down and restart through Lights Out Management, whether this Mac is the Controller or the Device.",
+   "Probably remote start, shut down and restart through LOM, whether this Mac is Controller or Device."
+  ],
+  [
+   "Points to the certificate that this Mac uses as a LOM Device, the Mac that receives power commands.",
+   "Points to this Mac's certificate as a LOM Device, which receives power commands."
+  ],
+  [
+   "Points to the certificate that this Mac uses as a LOM Controller, the Mac that relays power commands.",
+   "Points to this Mac's certificate as a LOM Controller, which relays power commands."
+  ],
+  [
+   "Lists the CA certificates that a Device uses to trust its Controller.",
+   "Lists the CA certificates a Device uses to trust its Controller."
+  ],
+  [
+   "Apple's reference for the power command, with a sample request, a sample response and the required access right.",
+   "Apple's power command reference, with a sample request and response and the required access right."
+  ]
+ ]
+}

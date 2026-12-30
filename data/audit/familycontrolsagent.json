@@ -1,0 +1,87 @@
+{
+ "slug": "familycontrolsagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "An app asks for Family Controls authorization, or its authorization status changes.",
+   "url": "https://developer.apple.com/tutorials/data/documentation/familycontrols/authorizationcenter.json",
+   "verdict": "overstated",
+   "why": "The page describes apps requesting authorization and the status changing, but never names the agent or its activity. The claim is an inference and its wording does not say so.",
+   "fix": "Probably when an app requests Family Controls authorization or its status changes.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "When the sandbox blocks a Mac Catalyst app from reaching this agent, the app's authorization status stays at not determined.",
+   "url": "https://developer.apple.com/forums/thread/814446",
+   "verdict": "supported",
+   "why": "The poster reports error 159, Sandbox restriction, when a Mac Catalyst app looks up com.apple.FamilyControlsAgent, and says the app stays at authorizationStatus == .notDetermined.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"FamilyControls on Mac Catalyst — can’t authorize due to sandbox; does this make ManagedSettings/DeviceActivity unusable?\" (2026-02) is about this process (score 1/2). Shows the sandbox error a Mac Catalyst app gets when it cannot reach this agent. Quote: The connection to service named com.apple.FamilyControlsAgent was invalidated: failed at lookup with error 159 - Sandbox restriction.",
+   "url": "https://developer.apple.com/forums/thread/814446",
+   "verdict": "supported",
+   "why": "Title, February 2026 date and quote match. The thread covers a Mac Catalyst app that cannot reach the agent because of the sandbox.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"FamilyControls on Mac Catalyst\" (null) is about this process (score 1/2). Has a kernel log line for the blocked lookup, useful for matching your own logs. Quote: deny(1) mach-lookup com.apple.FamilyControlsAgent",
+   "url": "https://developer.apple.com/forums/thread/726766",
+   "verdict": "overstated",
+   "why": "The quoted text is in the thread, but the page shows it as a Sandbox violation message and does not call it a kernel log line. The poster's remaining blocker was a different error, 'No such process'.",
+   "fix": "Has a sandbox log line for the blocked lookup, and a later error saying the agent's service was not found.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"FamilyControlsAgent crashing in 15.5 and above\" (null) is about this process (score 2/2). Developer report of authorization failures blamed on this agent crashing on a test device. Quote: FamilyControlsAgent crashing in 15.5 and above",
+   "url": "https://developer.apple.com/forums/thread/706822",
+   "verdict": "overstated",
+   "why": "Title and crash report match, but the thread is about iOS 15.5 (2022). The description omits this, so a macOS reader could take 15.5 for a macOS version.",
+   "fix": "Developer report from 2022, about iOS 15.5 and not macOS, blaming authorization failures on this agent crashing.",
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"FamilySelectionPicker crashes due to internal memory limit\" (null) is about this process (score 1/2). Describes the agent hitting a memory limit on iOS, not macOS, just before the app picker opens. Quote: The FamilyControlsAgent which is an internal process of iOS crashes due to exceeding their memory limit",
+   "url": "https://developer.apple.com/forums/thread/724556",
+   "verdict": "supported",
+   "why": "The poster says FamilyControlsAgent, an internal process of iOS, crashes from exceeding its memory limit right before the picker should show up. The quote and description match.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

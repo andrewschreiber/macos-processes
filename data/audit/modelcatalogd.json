@@ -1,0 +1,113 @@
+{
+ "slug": "modelcatalogd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "To see which AI features the catalog reports as available, capture a sysdiagnose and open model_catalog_dump.txt in its logs/ModelCatalog folder. Risk: This only diagnoses and repairs nothing. A sysdiagnose can contain private data, so check it before you share it.",
+   "url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167",
+   "verdict": "supported",
+   "why": "The page says the sysdiagnose holds Logs > ModelCatalog > model_catalog_dump.txt, that the catalog lists feature availability, and that the bundle can contain sensitive information.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.modelcatalog/: Lock folder for the com.apple.modelcatalog asset set. One user on macOS 27.2.1 found it empty while the on-device model stayed at modelNotReady. No source says that modelcatalogd itself writes here.",
+   "url": "https://developer.apple.com/forums/thread/859067",
+   "verdict": "supported",
+   "why": "The post gives this exact path, says it has been empty since the upgrade, and reports modelNotReady on macOS 27.2.1. It does not mention modelcatalogd, which fits the caveat. 'Lock folder' is read from the path name.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "model_catalog_dump.txt (inside a sysdiagnose, logs/ModelCatalog): Text dump of the model catalog that lists feature availability. The command /usr/bin/modelcatalogdump creates it.",
+   "url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167",
+   "verdict": "supported",
+   "why": "The page gives the file and folder, says the file is created by /usr/bin/modelcatalogdump, and says the catalog lists feature availability. It adds that running the command directly requires SIP to be disabled, while sysdiagnose does not.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Foundation model sandbox restriction error\" (2025-06) is about this process (score 2/2). Apple staff answer: the catalog connection error is a known beta issue and needs no extra entitlements. Quote: The connection to service named com.apple.modelcatalog.catalog was invalidated: failed at lookup with error 159 - Sandbox restriction.",
+   "url": "https://developer.apple.com/forums/thread/789688",
+   "verdict": "unreachable",
+   "why": "Every attempt to open the page returned HTTP 429, so the quote and the Apple staff answer could not be checked. Note that the quoted error is a failed lookup, which does not by itself support the role's wording that apps 'can reach' the service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macOS 27.2.1: Foundation Models stuck at modelNotReady and PCC requests hang (com.apple.modelcatalog asset set never activated\" (2026-11) is about this process (score 1/2). Detailed symptoms and log messages for a model asset set that never activates. No replies when checked. Quote: Is there a supported way to get the system to re-activate the com.apple.modelcatalog asset set without reinstalling macOS?",
+   "url": "https://developer.apple.com/forums/thread/859067",
+   "verdict": "supported",
+   "why": "Title, November 2026 date and quote match. The post lists symptoms and log messages for the com.apple.modelcatalog asset set and shows 0 replies. It covers the asset set and does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"IQ check: on-device vs PCC, reading the signals hidden on your Mac\" (2025-12-11) is about this process (score 1/2). Shows admins how to read the catalog dump to see which Apple Intelligence features are available. Quote: your Mac quietly generates a Model Catalog inside sysdiagnose that lists feature availability",
+   "url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167",
+   "verdict": "supported",
+   "why": "Title, date (Dec 11, 2025) and quote match. The page explains how to find and read the catalog dump. It does not name modelcatalogd, and the description does not say that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"macOS beta 2 -SwiftTranscriptionSampleApp not work\" (2025-06) is about this process (score 1/2). The same error on a Mac, with an Apple engineer's test and a user report that beta 3 worked. Quote: The connection to service named com.apple.modelcatalog.catalog was invalidated: failed at lookup with error 159 - Sandbox restriction.",
+   "url": "https://developer.apple.com/forums/thread/789756",
+   "verdict": "unreachable",
+   "why": "Both attempts to open the page returned HTTP 429, so the quote, the engineer's test and the beta 3 report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"Apple-Intelligence-Asset-Removal\" (null) is about this process (score 1/2). Maps the asset set to the foundation models. The script removes models and relies on undocumented Apple interfaces. Quote: Foundation models (the bulk of the size)",
+   "url": "https://github.com/beatlemike/Apple-Intelligence-Asset-Removal",
+   "verdict": "supported",
+   "why": "The README table maps com.apple.modelcatalog to 'Foundation models (the bulk of the size)'. It says the script removes model sets and that UnifiedAssetFramework and its XPC service are undocumented. It covers the asset set as one of several and does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

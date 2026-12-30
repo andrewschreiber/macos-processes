@@ -1,0 +1,21 @@
+{
+ "slug": "appleaccountintents_macos",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably an Apple extension that offers actions related to the signed-in Apple Account to the system through the App Intents framework.",
+ "summary_basis": "inferred",
+ "role": "It is an ExtensionKit extension in the system folder, and no launchd job for it is known. It links the App Intents, Accounts and Apple ID sign-on frameworks. Its entitlements are sandboxed, but include private access to all accounts and private App Intents attribution rights. No public source was found that lists its actions or says which app or feature calls it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

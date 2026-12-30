@@ -1,0 +1,105 @@
+{
+ "slug": "submitdiaginfo",
+ "pairs": [
+  [
+   "Sends crash reports and other diagnostic and usage data to Apple if the user has opted in. It also deletes old diagnostic data that is no longer needed.",
+   "Sends crash reports and other diagnostic and usage data to Apple if the user has opted in, and deletes old data."
+  ],
+  [
+   "It is a launchd daemon that runs as root, and its man page says it runs periodically. The data can include details of app crashes, freezes and kernel panics, system events such as wake results, and usage information. Some system diagnostic data is submitted only while an admin user is logged in. Cleanup covers data that is more than one month old.",
+   "This launchd daemon runs as root, periodically according to its man page, and submits some system diagnostic data only while an admin user is logged in. Data can include app crashes, freezes, kernel panics, system events such as wake results, and usage information."
+  ],
+  [
+   "The man page is dated 2007. Users described its connections to radarsubmissions.apple.com in 2011. In December 2026 a developer reported connection attempts on macOS 27.2.1 with analytics sharing off, which he did not see on Sequoia. He believes it is a bug.",
+   "The man page is dated 2007, and users described connections to radarsubmissions.apple.com in 2011. In December 2026 a developer reported connection attempts on macOS 27.2.1 with analytics sharing off, which he did not see on Sequoia and believes is a bug."
+  ],
+  [
+   "Apple says log messages with SubmitDiagInfo in the Process column in Console show when analytics information was sent. A connection attempt or a running process alone does not prove that data was uploaded.",
+   "Apple says Console messages with SubmitDiagInfo in the Process column show when analytics information was sent. A connection attempt or running process alone does not prove an upload."
+  ],
+  [
+   "Users report connections to radarsubmissions.apple.com on TCP port 443. The purpose is to send diagnostic reports to Apple.",
+   "Users report connections to radarsubmissions.apple.com on TCP port 443 to send diagnostic reports."
+  ],
+  [
+   "Mac analytics sharing is on and there is recent diagnostic data that has not been sent to Apple yet.",
+   "Mac analytics sharing is on and recent diagnostic data has not been sent yet."
+  ],
+  [
+   "It removes diagnostic and usage data that is more than one month old and no longer needed.",
+   "It removes unneeded diagnostic and usage data more than one month old."
+  ],
+  [
+   "An app crashes and the user chooses to send the crash report to Apple.",
+   "An app crashes and the user chooses to send the report to Apple."
+  ],
+  [
+   "On macOS 27.2.1, one developer saw repeated connection attempts with all analytics settings off, one of them just after wake from sleep.",
+   "On macOS 27.2.1, one developer saw repeated connection attempts with all analytics settings off, one just after wake from sleep."
+  ],
+  [
+   "Open System Settings > Privacy & Security > Analytics & Improvements and turn off Share Mac Analytics.",
+   "Turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements."
+  ],
+  [
+   "Apple no longer gets automatic reports from this Mac. One developer still saw connection attempts on macOS 27.2.1 with this off.",
+   "Apple gets no automatic reports from this Mac. One developer still saw connection attempts on macOS 27.2.1."
+  ],
+  [
+   "Open Console and select Mac Analytics Data. Look for SubmitDiagInfo in the Process column to see when data was sent.",
+   "In Console, select Mac Analytics Data and look for SubmitDiagInfo in the Process column to see when data was sent."
+  ],
+  [
+   "None. This only reads logs. Data is listed there even if automatic sending is off.",
+   "None, this only reads logs. Data is listed even if automatic sending is off."
+  ],
+  [
+   "If it still tries to connect with sharing off, deny SubmitDiagInfo access to radarsubmissions.apple.com in an outbound firewall such as Little Snitch.",
+   "If it still tries to connect with sharing off, deny it access to radarsubmissions.apple.com in an outbound firewall such as Little Snitch."
+  ],
+  [
+   "Crash reports that you choose to send by hand will probably not reach Apple either.",
+   "Crash reports you send by hand will probably not reach Apple either."
+  ],
+  [
+   "Diagnostic and usage reports would probably not be sent to Apple.",
+   "Diagnostic and usage reports would probably not reach Apple."
+  ],
+  [
+   "Its cleanup of diagnostic data older than one month would probably not happen.",
+   "Diagnostic data older than one month would probably not be cleaned up."
+  ],
+  [
+   "Holds the analytics sharing choice and timestamps of the last submission attempt and last success. It does not record what caused a submission.",
+   "Holds the analytics sharing choice and timestamps of the last submission attempt and last success, but not what caused a submission."
+  ],
+  [
+   "System-level folder for crash reports.",
+   "System-level crash reports."
+  ],
+  [
+   "Crash reports for the current user.",
+   "Current user's crash reports."
+  ],
+  [
+   "If false, the system does not automatically submit diagnostic reports to Apple. Available for macOS 10.13 and later.",
+   "If false, diagnostic reports are not automatically submitted to Apple. Requires macOS 10.13 or later."
+  ],
+  [
+   "The original report, with Little Snitch logs and a comparison with Sequoia. The author did not analyze the data.",
+   "Original report with Little Snitch logs and a Sequoia comparison; the author did not analyze the data."
+  ],
+  [
+   "Explains the submission timestamps on disk and why they do not prove an automatic upload.",
+   "Explains why the submission timestamps on disk do not prove an automatic upload."
+  ],
+  [
+   "German summary of the 27.2.1 report that sets out clearly what is not proven.",
+   "German summary of the 27.2.1 report that clearly states what is not proven."
+  ],
+  [
+   "Shows that similar complaints about the opt-out setting go back to OS X Lion.",
+   "Shows similar complaints about the opt-out setting going back to OS X Lion."
+  ]
+ ]
+}

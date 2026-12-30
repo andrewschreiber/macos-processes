@@ -1,0 +1,147 @@
+{
+ "slug": "peopled",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Works out which people to show in the Contacts widget and in people suggestions, drawing on contacts, calls and messages.",
+ "summary_basis": "reported",
+ "role": "peopled is an Apple launch agent in the private People framework and runs as the logged-in user. One analysis of its launchd job says it does not load at login, but wakes on events such as missed calls, messages, Screen Time requests, and contact or calendar changes. Its entitlements cover contacts, call history, the Messages database, Find My and Screen Time. It also offers a Mach service with a Spotlight name, com.apple.corespotlight.daemon.people. No Apple description of it was found.",
+ "features": [
+  "Contacts widget",
+  "People suggestions",
+  "Contacts",
+  "Call history",
+  "Screen Time requests"
+ ],
+ "busy": [
+  {
+   "trigger": "A Contacts widget on the desktop, in Notification Center or in Control Center. Users of macOS 26.4 and later linked it to high CPU use that did not stop.",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  },
+  {
+   "trigger": "Repeated refused reads of the call history folder. Logs showed sandbox denials for CallHistoryDB. The retry loop is the author's inference, not confirmed by Apple.",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  },
+  {
+   "trigger": "Changes to the Contacts database. These can cause short bursts of work.",
+   "basis": "reported",
+   "source_url": "https://onnoah.app/fix/peopled-high-cpu/"
+  },
+  {
+   "trigger": "A contacts account that fails to sync, such as a Google account.",
+   "basis": "reported",
+   "source_url": "https://onnoah.app/fix/peopled-high-cpu/"
+  },
+  {
+   "trigger": "A Shortcuts automation that uses the Contacts list. One user on macOS 26.4 reported this.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please"
+  }
+ ],
+ "normal": "Short bursts after contacts change are reported as normal. Compare its total CPU time in two readings a minute apart. Steady growth, along with repeated CallHistoryDB denials in the log, points to a loop. Sandbox denials alone also appear on healthy Macs.",
+ "fixes": [
+  {
+   "step": "Remove every Contacts widget from the desktop, Notification Center and Control Center, then restart the Mac. Keep the widget gallery closed while you check the result.",
+   "risk": "You lose the widget's quick access to contacts. Some users saw the load return after they opened the widget gallery.",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  },
+  {
+   "step": "If a contacts account fails to sync, open Contacts > Settings > Accounts, select it and deselect \"Enable this account\".",
+   "risk": "Its contacts leave this Mac while it is off. First confirm on the provider's website that recent edits are there.",
+   "basis": "reported",
+   "source_url": "https://onnoah.app/fix/peopled-high-cpu/"
+  },
+  {
+   "step": "If a Shortcuts automation uses your contacts, save a copy of the shortcut, then remove it and see if the load stops.",
+   "risk": "The automation stops working. This rests on one user's report, and that user called the problem only temporarily sorted.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Contacts widget",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  },
+  {
+   "what": "People suggestions",
+   "basis": "reported",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/CallHistoryDB",
+   "note": "The Mac's copy of the call history, which peopled reads. It is shared system data, not a peopled cache. Deleting it discards that copy.",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  },
+  {
+   "path": "/System/Library/Sandbox/Profiles/com.apple.peopled.sb",
+   "note": "The sandbox profile that limits which files and services peopled can reach.",
+   "source_url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Reports of sustained high CPU use began with macOS Tahoe 26.4 in March 2026 and continued on 26.5. A September 2026 article found no mention of the issue in Apple's release notes for 26.4.1 through 26.6.2.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/",
+   "title": "peopled Pinning Your Mac's CPU on macOS Tahoe? It Is Usually the Contacts Widget",
+   "site": "macos-tahoe.com",
+   "date": "2026-09-03",
+   "adds": "Looks at the launch triggers and sandbox profile, and gathers dated forum reports with the results of each fix.",
+   "quote": "which people to surface in the Contacts widget and in people-related suggestions",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://onnoah.app/fix/peopled-high-cpu/",
+   "title": "peopled High CPU on Mac? Find What It Keeps Retrying",
+   "site": "onnoah.app",
+   "date": "2026-09-15",
+   "adds": "Shows how to tell a short burst from a loop, with sample readings from a healthy Mac.",
+   "quote": "Apple does not document it, so the name tells you nothing.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://coreguard.app/insights/what-is-peopled-mac/",
+   "title": "peopled Mac High CPU: Normal Churn or a Stuck Loop?",
+   "site": "coreguard.app",
+   "date": "2026-07-11",
+   "adds": "Weighs the forum reports, includes counterexamples, and explains why no single cause is proven.",
+   "quote": "an Apple system daemon inside the private People framework",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please",
+   "title": "Can someone tell me what i'm looking at (please)",
+   "site": "insanelymac.com",
+   "date": "2026-04-09",
+   "adds": "Includes a process report from macOS 26.4 and one user's trail to a Shortcuts automation.",
+   "quote": "Path: /System/Library/PrivateFrameworks/People.framework/peopled",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

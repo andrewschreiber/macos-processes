@@ -1,0 +1,37 @@
+{
+ "slug": "textthumbnailextension",
+ "pairs": [
+  [
+   "Makes the small preview icons (thumbnails) of plain text files, which Finder and other apps show in place of a generic file icon.",
+   "Makes the thumbnails of plain text files that Finder and other apps show in place of a generic icon."
+  ],
+  [
+   "It is a Quick Look thumbnail extension that ships inside macOS, not part of an app you installed. Developers who tested on macOS 27 saw the system launch it for files whose type conforms to plain text, such as .txt. Results for Markdown files varied: it ran in some tests, and a third-party extension ran in others. Apple has no public page about this process by name.",
+   "This Quick Look extension ships inside macOS; Apple has no public page about it by name. In developers' tests on macOS 27, it ran for files whose type conforms to plain text, such as .txt, but for Markdown files a third-party extension sometimes ran instead."
+  ],
+  [
+   "In Finder, choose View > Show View Options and clear \"Show icon preview\". This turns off thumbnails for all file types in that view, not only text. Other apps can still ask for thumbnails.",
+   "In Finder, choose View > Show View Options and clear \"Show icon preview\". This turns off thumbnails for all file types in that view, but other apps can still ask for them."
+  ],
+  [
+   "Probably also when you open a folder with many text files whose thumbnails are not cached yet.",
+   "Probably also when you open a folder with many text files whose thumbnails are not cached."
+  ],
+  [
+   "Plain text files would probably show a generic icon in place of a thumbnail of their contents.",
+   "Plain text files would probably show a generic icon."
+  ],
+  [
+   "Tests on macOS 27.0.1 of which text file types launch this extension and which go to a third-party one.",
+   "Tests on macOS 27.0.1 of which text file types launch this extension or a third-party one."
+  ],
+  [
+   "Follow-up test where a third-party extension, not Apple's, made the Markdown thumbnail.",
+   "Follow-up test where a third-party extension made the Markdown thumbnail."
+  ],
+  [
+   "Reports that GPX and TCX workout files also go to this extension on macOS 27.",
+   "Reports that GPX and TCX workout files also use this extension on macOS 27."
+  ]
+ ]
+}

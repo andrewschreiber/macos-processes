@@ -1,0 +1,67 @@
+{
+ "slug": "scrod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Part of VoiceOver, the Mac's built-in screen reader. Probably handles VoiceOver's output, such as speech and braille.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and offers a Mach service named com.apple.scrod. Security reports tie that service to VoiceOver and the private ScreenReader framework. The output role is inferred from its location in ScreenReaderOutput.framework and from its Bluetooth, braille translation and audio entitlements. Apple has no man page for it.",
+ "features": [
+  "VoiceOver",
+  "Accessibility settings",
+  "Braille displays used with VoiceOver"
+ ],
+ "busy": [],
+ "normal": "A 2015 post on Apple's accessibility developer list says scrod showed up in the process list only while VoiceOver was running. That is old and was not confirmed for current macOS.",
+ "fixes": [],
+ "setting": "System Settings > Accessibility > VoiceOver turns VoiceOver on or off. Command-F5 does the same.",
+ "breaks": [
+  {
+   "what": "Probably VoiceOver output, such as speech or a connected braille display. People who rely on VoiceOver could lose access to the Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The process was already present in 2015, according to a post on an Apple developer mailing list. Security reports say macOS 26.2 tightened which programs its service trusts: a client now needs a specific private Apple entitlement.",
+ "cves": [
+  {
+   "id": "CVE-2025-43530",
+   "component": "VoiceOver",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cybersecuritynews.com/macos-tcc-attack-bypass-vulnerability/",
+   "title": "New macOS TCC Bypass Vulnerability Allow Attackers to Access Sensitive User Data",
+   "site": "cybersecuritynews.com",
+   "date": "2026-01-06",
+   "adds": "Explains the privacy bypass through the scrod service and how macOS 26.2 fixed it.",
+   "quote": "ScreenReader.framework (VoiceOver), com.apple.scrod MIG Service",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://uzcert.uz/en/bypassing-tcc-protection-in-macos-user-data-at-risk/",
+   "title": "Bypassing TCC Protection in macOS: User Data at Risk",
+   "site": "uzcert.uz",
+   "date": null,
+   "adds": "A security advisory that covers the same flaw and the change to entitlement and audit token checks.",
+   "quote": "The issue arises specifically through the ScreenReader.framework and the private MIG service com.apple.scrod.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

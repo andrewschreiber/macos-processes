@@ -1,0 +1,25 @@
+{
+ "slug": "kerneleventagent",
+ "pairs": [
+  [
+   "Shows messages on behalf of the kernel when a disk is full or a file server stops responding.",
+   "Shows kernel messages when a disk is full or a file server stops responding."
+  ],
+  [
+   "It is a system daemon that launchd runs as root and keeps alive. Apple's man page says it is meant to be started by the system, not run directly, and that its few options are debugging aids. After a user dismisses a notice about an unresponsive network mount, it waits for a timeout before it notifies the user again.",
+   "launchd runs it as root and keeps it alive; Apple's man page says it is meant to be started by the system, not run directly, and that its few options are debugging aids."
+  ],
+  [
+   "A volume, including a mounted read-write disk image, runs out of free space. A 2012 mailing list post showed it logging low disk events in this case.",
+   "A volume, including a mounted read-write disk image, runs out of space; a 2012 mailing list post showed it logging low disk events."
+  ],
+  [
+   "Messages about unresponsive file servers would probably not appear.",
+   "Unresponsive file server messages would probably not appear."
+  ],
+  [
+   "Web copy of Apple's man page, with the debug, verbose, file system and timeout options.",
+   "Apple's man page on the web, with the debug, verbose, file system and timeout options."
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "install-in-progress",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Software is being installed when the user tries to restart. The app contains the message \"Your computer can't be restarted now, because software is being installed.\"",
+   "url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072",
+   "verdict": "supported",
+   "why": "A poster inspected the app with plutil and listed this exact string among its localized messages.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Automatic updates may install software in the background. One user saw the app at a time when Microsoft AutoUpdate had run, but the link was not proven.",
+   "url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072",
+   "verdict": "supported",
+   "why": "One poster says the app may appear during a background install when automatic updates are on. The original poster only suggests that Microsoft AutoUpdate had been running at the time.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Install in Progress App, what is it?\" (2023-10-26) is about this process (score 2/2). Lists messages stored in the app and discusses whether a window like this can be trusted. Quote: Your computer can't be restarted now, because software is being installed.",
+   "url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072",
+   "verdict": "supported",
+   "why": "The thread is about this app, dated Oct 26, 2023. It lists the app's strings, including the quote, and discusses whether malware can imitate such a window.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

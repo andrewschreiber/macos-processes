@@ -1,0 +1,167 @@
+{
+ "slug": "authenticationservicesagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Retrieves credentials, such as passwords and passkeys, when an app or browser asks to sign you in through Apple's AuthenticationServices API.",
+ "summary_basis": "documented",
+ "role": "It is a launch agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Its launchd job also registers services named for AutoFill, verification codes, credential updates, credential exchange, credential sharing groups and FileVault recovery keys. Logs in browser bug reports show it accepting passkey requests from third-party browsers and creating the sign-in panel.",
+ "features": [
+  "Passkey sign-in in apps and browsers",
+  "Password AutoFill",
+  "Verification codes",
+  "Passwords app",
+  "Safari"
+ ],
+ "busy": [
+  {
+   "trigger": "In 2024 a user saw the separate Safari Technology Preview copy (AuthenticationServicesAgent-STP) use 120% CPU or more after a Bitwarden extension call. It kept running until force quit. This was Technology Preview 201 on macOS 14.6.1.",
+   "basis": "reported",
+   "source_url": "https://github.com/bitwarden/clients/issues/10651"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If passkeys fail on every site in one third-party browser but work in Safari, update that browser. Zigzag fixed this in 0.9.3 beta 3 by canceling the waiting passkey request before starting a new one.",
+   "risk": "The confirmed fix is for Zigzag only. Other browsers need their own fix.",
+   "basis": "reported",
+   "source_url": "https://github.com/ZigaoWang/zigzag/issues/344"
+  },
+  {
+   "step": "To clear a stuck passkey request, log out and back in, or end AuthenticationServicesAgent. Reports say macOS starts it again by itself. Restarting only the browser did not help in the Ardia report.",
+   "risk": "Logging out closes your apps. Ending the agent probably cancels any sign-in or AutoFill in progress. The problem can return on the next page that offers passkey autofill.",
+   "basis": "reported",
+   "source_url": "https://github.com/ardia-browser/ardia/issues/7026"
+  }
+ ],
+ "setting": "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This turns off AutoFill. No source says that it stops the agent.",
+ "breaks": [
+  {
+   "what": "Apps that request sign-in credentials through the AuthenticationServices API would not get them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "When the agent holds a stuck request, later passkey requests from the same third-party browser fail and no passkey sheet appears.",
+   "basis": "reported",
+   "source_url": "https://github.com/ZigaoWang/zigzag/issues/348"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowPasswordAutoFill",
+   "effect": "Restrictions payload (com.apple.applicationaccess), macOS 10.14 and later. If false, the system disables AutoFill Passwords and no longer prompts the user to use a saved password.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-30430",
+   "component": "Authentication Services",
+   "impact": "Password autofill may fill in passwords after failing authentication.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-24180",
+   "component": "Authentication Services",
+   "impact": "A malicious website may be able to claim WebAuthn credentials from another website that shares a registrable suffix.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-24245",
+   "component": "Authentication Services",
+   "impact": "A malicious app may be able to access a user's saved passwords.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/ardia-browser/ardia/issues/7026",
+   "title": "Passkeys: a WebKit page asking for passkey autofill blocks every later passkey request, even after Ardia restarts",
+   "site": "GitHub (ardia-browser/ardia)",
+   "date": "2026-12-06",
+   "adds": "Agent log lines from macOS 27.2.1 and an explanation of the one-request-at-a-time limit for browsers.",
+   "quote": "It clears only when `AuthenticationServicesAgent` itself restarts",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ZigaoWang/zigzag/issues/348",
+   "title": "Passkeys stop working on every site after a sign-in page offers one in its username field",
+   "site": "GitHub (ZigaoWang/zigzag)",
+   "date": "2026-11-18",
+   "adds": "Traces the stuck request to WebKit code and gives a log command to check for it.",
+   "quote": "macOS's AuthenticationServicesAgent allows an app one such request.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ZigaoWang/zigzag/issues/344",
+   "title": "Passkeys don't work with Strongbox",
+   "site": "GitHub (ZigaoWang/zigzag)",
+   "date": "2026-11-18",
+   "adds": "A user on macOS 27.0 with no passkey sheet confirms that the browser update fixed it.",
+   "quote": "macOS's passkey agent gets stuck and refuses every passkey request from Zigzag, which is why the sheet never shows.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/crest-browser/Crest/issues/1816",
+   "title": "bug: Passkeys and Touch ID fail in both Chromium and WebKit on Crest 0.12.0",
+   "site": "GitHub (crest-browser/Crest)",
+   "date": "2026-12-11",
+   "adds": "Similar errors in another browser on macOS 27.2.1. A reboot helped the reporter.",
+   "quote": "macOS unified logs show that the request reaches AuthenticationServicesAgent and is recognized as a browser request",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=277450",
+   "title": "STP 200 opens an AuthenticationServicesAgent-STP which bounces in the dock then hangs",
+   "site": "WebKit Bugzilla",
+   "date": "2024-07-31",
+   "adds": "Covers the Safari Technology Preview copy of the agent. The bug was passed to the responsible Apple team.",
+   "quote": "I see a process AuthenticationServicesAgent-STP open up in the dock, bounce for maybe a minute or so, and then hang",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/bitwarden/clients/issues/10651",
+   "title": "Safari extension triggers high CPU authentication service in Safari Technology Preview 201 (Safari 18.0)",
+   "site": "GitHub (bitwarden/clients)",
+   "date": "2024-08-21",
+   "adds": "Steps and versions for the high CPU report on the Technology Preview copy. Closed without a fix.",
+   "quote": "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent-STP process is started and uses high CPU (120% or more).",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

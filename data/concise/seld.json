@@ -1,0 +1,37 @@
+{
+ "slug": "seld",
+ "pairs": [
+  [
+   "Manages the Secure Element, the certified chip that Apple Pay uses for payment credentials, and talks to the trusted service manager.",
+   "Manages the Secure Element, the certified chip holding Apple Pay payment credentials, and talks to the trusted service manager."
+  ],
+  [
+   "launchd runs seld as a system daemon under the _applepay account. Its entitlements give it access to the NFC daemon's hardware manager and Secure Element sessions. It also registers a Mach service for Apple push messages and one for the trusted service manager. Apple's man page says it should not be invoked directly.",
+   "launchd runs seld as a system daemon under the _applepay account, with entitlements for the NFC daemon's hardware manager and Secure Element sessions. Apple's man page says it should not be invoked directly."
+  ],
+  [
+   "The man page is dated November 2016. A copy from macOS Mojave has the same description as the one in macOS 27.3.",
+   "The man page, dated November 2016, has the same description in macOS Mojave and macOS 27.3."
+  ],
+  [
+   "The man page says it interfaces with the trusted service manager. Its entitlements and Mach services show that it also uses Apple push notifications. No source found lists the exact hosts.",
+   "It contacts the trusted service manager, per the man page, and uses Apple push notifications, per its entitlements and Mach services. No source found lists the exact hosts."
+  ],
+  [
+   "Probably when a card is added to, changed in or removed from Apple Pay, because those steps change what the Secure Element stores.",
+   "Probably when a card is added to, changed in or removed from Apple Pay, which changes what the Secure Element stores."
+  ],
+  [
+   "Probably when an Apple push message arrives for it. It has a push Mach service and push entitlements.",
+   "Probably when an Apple push message arrives for it, given its push Mach service and entitlements."
+  ],
+  [
+   "Probably Apple Pay card setup and card management on this Mac, because seld manages the Secure Element.",
+   "Probably Apple Pay card setup and management on this Mac."
+  ],
+  [
+   "Apple explains the Secure Element, the NFC controller and the Apple Pay servers. It does not name seld.",
+   "Explains the Secure Element, NFC controller and Apple Pay servers, but does not name seld."
+  ]
+ ]
+}

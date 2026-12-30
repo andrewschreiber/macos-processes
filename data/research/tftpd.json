@@ -1,0 +1,132 @@
+{
+ "slug": "tftpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Built-in TFTP server. It lets other devices on the network fetch files from this Mac, or write them where allowed, without a password. It is off by default.",
+ "summary_basis": "documented",
+ "role": "launchd starts it from /System/Library/LaunchDaemons/tftp.plist, and Apple's man page says not to start it by hand. TFTP has no login, so the server only hands out publicly readable files. It can write to existing files that are publicly writable, and it creates new files only with the -w option. With the -s option it starts as root, locks itself into one directory, then switches to the user \\\"nobody\\\" unless another user is set.",
+ "features": [
+  "TFTP file transfers",
+  "launchctl in Terminal"
+ ],
+ "busy": [
+  {
+   "trigger": "Network clients are reading or writing files over TFTP while the service is turned on.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "The service is disabled at startup by default. If it is loaded or running, someone or some software turned it on. To check, run: launchctl print system/com.apple.tftpd",
+ "fixes": [
+  {
+   "step": "If you do not need TFTP, stop the service and keep it off: sudo launchctl bootout system/com.apple.tftpd, then sudo launchctl disable system/com.apple.tftpd. The security guide says a restart may be needed.",
+   "risk": "Devices that fetch files from this Mac over TFTP can no longer do so.",
+   "basis": "reported",
+   "source_url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108"
+  },
+  {
+   "step": "If a client cannot read a file, check that the file is in the served directory and is publicly readable. tftpd refuses other files.",
+   "risk": "Anyone who can reach the Mac over the network can then read that file without a password.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/tftpd.html"
+  },
+  {
+   "step": "If a client cannot upload, check that the target file already exists and is publicly writable. Without the -w option, tftpd does not create new files.",
+   "risk": "Any host that can reach the service can overwrite a publicly writable file.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/tftpd.html"
+  }
+ ],
+ "setting": "sudo launchctl disable system/com.apple.tftpd keeps it from starting. sudo launchctl bootout system/com.apple.tftpd stops a loaded service.",
+ "breaks": [
+  {
+   "what": "Other devices cannot download files from this Mac, or upload files to it, over TFTP.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/tftp.plist",
+   "note": "The launchd job. Its program arguments set the options and the directories that may be served.",
+   "source_url": "https://leancrew.com/all-this/man/man8/tftpd.html"
+  },
+  {
+   "path": "/private/tftpboot",
+   "note": "The directory that the built-in service serves files from, according to several setup guides.",
+   "source_url": "https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers"
+  }
+ ],
+ "network": "It answers TFTP requests from other hosts on the port of the tftp service, which is UDP 69. It needs no account or password, so any host that can reach the port can ask for files.",
+ "mdm": [],
+ "history": "The man page says tftpd first appeared in 4.2BSD. Edwin Groothuis later rewrote the code to support RFC 2348 (block size). A 2009 guide already covers turning it on in Mac OS X Leopard and Snow Leopard.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108",
+   "title": "The macOS system must disable Trivial File Transfer Protocol (TFTP) service",
+   "site": "stigviewer.com",
+   "date": "2026-02-11",
+   "adds": "Security baseline rule for macOS 26, with a full check script and the commands to turn the service off.",
+   "quote": "Note: TFTP service is disabled at startup by default.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://jackalltrade.blogspot.com/2016/07/how-to-enable-tftpd-or-tftp-service-on.html",
+   "title": "How to enable tftpd or tftp service on OS X",
+   "site": "jackalltrade.blogspot.com",
+   "date": "2016-07-07",
+   "adds": "Walks through turning the service on, testing it with a local file and stopping it, on OS X 10.11.5.",
+   "quote": "Knowing OS X is BSD-based, I assume tftpd or tftp service is baked in.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers",
+   "title": "Using the Built-In macOS FTP, TFTP, SFTP, and HTTP Servers",
+   "site": "tunnelsup.com",
+   "date": "2016-10-21",
+   "adds": "Short commands to start and stop the TFTP server, next to the other file servers of that era.",
+   "quote": "sudo launchctl start com.apple.tftpd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keremerkan.dev/posts/enabling-tftpd-on-macos-x-snow-leopard",
+   "title": "Enabling tftpd on Mac OS X Snow Leopard",
+   "site": "keremerkan.dev",
+   "date": "2009-07-08",
+   "adds": "Older guide that separates turning the service on once from turning it on at every boot.",
+   "quote": "put your tftp files into /private/tftpboot folder",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://leancrew.com/all-this/man/man8/tftpd.html",
+   "title": "TFTPD(8) System Manager's Manual",
+   "site": "leancrew.com",
+   "date": null,
+   "adds": "Web copy of the man page, with every option, the supported RFCs and the file size limits.",
+   "quote": "Log all requests using syslog(3) with the facility of LOG_FTP.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

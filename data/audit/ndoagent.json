@@ -1,0 +1,61 @@
+{
+ "slug": "ndoagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "An Apple Account is added, a Bluetooth device is paired, or the system language changes. One third-party page lists these triggers but cites no evidence.",
+   "url": "https://bytetally.app/en/process/ndoagent/",
+   "verdict": "overstated",
+   "why": "The page lists all three triggers, but it does not lack a stated basis. It says its findings come from a review of the Apple binary and framework, and it describes the launch conditions as verified. It ties these events to agent activity and does not discuss CPU use.",
+   "fix": "An Apple Account is added, a Bluetooth device is paired, or the system language changes. One third-party page lists these triggers, based on its own review of the binary.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Warranty and AppleCare coverage details in System Settings may be missing or out of date.",
+   "url": "https://bytetally.app/en/process/ndoagent/",
+   "verdict": "supported",
+   "why": "The page says that blocking the agent may leave coverage status missing or stale, and it ties the agent to the AppleCare & Warranty page in System Settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/com.apple.NewDeviceOutreach/Warranty.plist: Holds warranty data, including the coverage end date. Admins report that it is missing on some Macs. The folder matches the framework name, but no source confirms that ndoagent writes it.",
+   "url": "https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804",
+   "verdict": "supported",
+   "why": "The thread gives this path, a script that reads the coverageEndDate key from it, and reports that the folder and file are missing on some Macs. It never mentions ndoagent, which fits the caveat in the claim.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Command line to show the AppleCare status and expiration date for the Mac\" (2022-11-29) is about this process (score 1/2). Admins share a script that reads the coverage end date and discuss why the file is missing on some Macs. Quote: Ive noticed that on 'some' devices, the folder /com.apple.NewDeviceOutreach does not exist..",
+   "url": "https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804",
+   "verdict": "supported",
+   "why": "The thread treats the framework's warranty file in depth, with a coverage end date script and discussion of why it is missing. The quote matches the text returned for the page. It does not name ndoagent, and the description does not say it does. The page shows the original post as Nov 28, 2022, not Nov 29, which may be a time zone difference.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

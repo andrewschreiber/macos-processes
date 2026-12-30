@@ -1,0 +1,31 @@
+{
+ "slug": "facetimenotificationviewbridgeservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the FaceTime and phone call notification views that macOS shows through Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed XPC service inside Apple's private FaceTimeNotificationViewBridge framework, with no launchd job of its own. It links NotificationCenterUI and ViewBridge, which suggests that its views are displayed inside another process. Its entitlements name the call services daemon (callservicesd), callintelligenced and the recent contacts store. No public Apple description of this process was found.",
+ "features": [
+  "FaceTime",
+  "Notification Center",
+  "Phone calls on Mac"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Notifications > FaceTime > Allow notifications turns off FaceTime notifications. Whether this also keeps the process from starting is not confirmed.",
+ "breaks": [
+  {
+   "what": "FaceTime and phone call notifications would probably not appear or not display correctly.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its sandbox entitlements allow outgoing network connections. What it connects to is not documented.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

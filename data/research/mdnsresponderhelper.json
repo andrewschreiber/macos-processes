@@ -1,0 +1,83 @@
+{
+ "slug": "mdnsresponderhelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Root helper for mDNSResponder, the Bonjour and DNS daemon. It does the few tasks that need more rights than mDNSResponder has.",
+ "summary_basis": "documented",
+ "role": "mDNSResponder runs under the unprivileged account _mdnsresponder and asks this helper to do work that needs root. Apple's source notes, which are undated, list tasks such as setting the computer name or local hostname and reading DNS keys from the system keychain. launchd starts the helper, and users should not run it by hand. On macOS 27.3 its entitlements let it write to the system configuration store and preferences.",
+ "features": [
+  "Bonjour",
+  "Local hostname (System Settings > General > Sharing)",
+  "Computer name"
+ ],
+ "busy": [
+  {
+   "trigger": "mDNSResponder asks for a privileged task, such as saving a new computer name or local hostname.",
+   "basis": "documented",
+   "source_url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep"
+  },
+  {
+   "trigger": "Probably when another device or app claims the Mac's own .local name, because macOS then renames the Mac.",
+   "basis": "inferred",
+   "source_url": "https://github.com/hyiger/filament-db/pull/1239"
+  }
+ ],
+ "normal": "Apple's source notes say it starts on demand and exits after about 10 seconds of idle time, so it can come and go. The notes are undated, and current versions may behave differently.",
+ "fixes": [
+  {
+   "step": "If the Mac's local hostname gained a number, open System Settings > General > Sharing, click Edit under Local hostname, and enter a name no other device uses.",
+   "risk": "Other devices, scripts and bookmarks that use the old .local name must be updated.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/change-computers-local-hostname-mac-mchlp2322/mac"
+  },
+  {
+   "step": "If the name keeps changing, look for an app on the Mac that advertises itself over mDNS under the Mac's own hostname. Update it, or set it to use its own name.",
+   "risk": "Other devices may not find that app's service until they discover the new name.",
+   "basis": "reported",
+   "source_url": "https://github.com/hyiger/filament-db/pull/1239"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably mDNSResponder could not save a changed computer name or local hostname, for example after a name conflict.",
+   "basis": "inferred",
+   "source_url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep"
+  },
+  {
+   "what": "Probably mDNSResponder could not get DNS keys from the system keychain, if the current version still uses the helper for this.",
+   "basis": "inferred",
+   "source_url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It first appeared in Mac OS X 10.5 Leopard, according to its man page.",
+ "cves": [
+  {
+   "id": "CVE-2025-31222",
+   "component": "mDNSResponder",
+   "impact": "A user may be able to elevate privileges",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122716"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep",
+   "title": "README.privsep (mDNSResponder source)",
+   "site": "googlesource.com",
+   "date": null,
+   "adds": "Source notes on the privilege split, with the helper's calls and the reasons behind the design.",
+   "quote": "A new LaunchD job com.apple.mDNSResponderHelper starts mDNSResponderHelper on demand.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

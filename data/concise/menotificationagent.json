@@ -1,0 +1,13 @@
+{
+ "slug": "menotificationagent",
+ "pairs": [
+  [
+   "Probably shows notifications about media extensions, the add-ons that let apps read video formats macOS does not support natively, and helps manage those extensions.",
+   "Probably shows notifications about media extensions, which let apps read video formats macOS lacks native support for, and helps manage them."
+  ],
+  [
+   "It is a helper inside Apple's MediaExtension framework and runs as a launchd agent for the logged-in user. Its private entitlements cover managing ExtensionKit extensions and working with user notifications. Apple documents the framework as the way for developers to build format readers, video decoders and RAW processors, but no Apple page was found that describes this helper. Users turn media extensions on in System Settings > General > Login Items & Extensions, but it is not known whether that switch affects this process.",
+   "This launchd agent for the logged-in user sits in Apple's MediaExtension framework, which developers use to build format readers, video decoders and RAW processors, and has private entitlements for managing ExtensionKit extensions and working with user notifications; no Apple page describing it was found. Users turn media extensions on in System Settings > General > Login Items & Extensions, but it is not known whether that switch affects this process."
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "fairplayd",
+ "pairs": [
+  [
+   "It runs as the hidden user _fpsd, and launchd keeps it alive. Its entitlements give it access to FairPlay kernel drivers, the App Store daemon, App Store receipts and its own protected storage. One of its launchd services is named for Apple Arcade. Apple publishes no man page for it.",
+   "It runs as the hidden user _fpsd, with entitlements for FairPlay kernel drivers, the App Store daemon, App Store receipts and its own protected storage. Apple publishes no man page for it."
+  ],
+  [
+   "Its constant presence is expected, because its launchd job is kept alive. A black picture when you record or share protected video is also expected: the copy protection causes it, not a fault.",
+   "It runs constantly because launchd keeps it alive. A black picture when you record or share protected video is caused by the copy protection, not a fault."
+  ],
+  [
+   "If iPhone or iPad apps do not open and the log shows EXEC_EXIT_REASON_FAIRPLAY_DECRYPT, one guide renames the folder /private/var/db/fpsd/SC Info as a backup, restarts, then opens the app twice.",
+   "If iPhone or iPad apps do not open and the log shows EXEC_EXIT_REASON_FAIRPLAY_DECRYPT, one guide renames /private/var/db/fpsd/SC Info as a backup, restarts, then opens the app twice."
+  ],
+  [
+   "It changes a system database with sudo. The rebuild needs internet and an App Store login. The author verified it on one Mac with macOS 15.7.7. Keep the renamed folder so you can undo it.",
+   "Changes a system database with sudo; the rebuild needs internet and an App Store login. Verified by the author on one Mac with macOS 15.7.7. Keep the renamed folder to undo it."
+  ],
+  [
+   "Encrypted iPhone and iPad apps from the App Store would probably not open. They are reported to fail when FairPlay is unavailable, for example with SIP off on Apple silicon.",
+   "Encrypted iPhone and iPad apps from the App Store would probably not open; they reportedly fail when FairPlay is unavailable, for example with SIP off on Apple silicon."
+  ],
+  [
+   "Playback of FairPlay-protected streams would probably fail.",
+   "FairPlay-protected streams would probably fail to play."
+  ],
+  [
+   "FairPlay key database for iPhone and iPad apps, according to one troubleshooting guide. The guide does not name fairplayd. The link to this daemon is inferred from its fpsd storage entitlement.",
+   "FairPlay key database for iPhone and iPad apps, according to one troubleshooting guide. The link to fairplayd, which the guide does not name, is inferred from its fpsd storage entitlement."
+  ],
+  [
+   "German explainer about this process, the _fpsd user and black images in screen recordings.",
+   "German explainer on this process, the _fpsd user and black screen recordings."
+  ],
+  [
+   "Log lines, cause, full commands and rollback for a corrupt FairPlay database. It does not name fairplayd.",
+   "Log lines, cause, full commands and rollback for a corrupt FairPlay database; does not name fairplayd."
+  ],
+  [
+   "Discusses why FairPlay and iPhone apps stop working with SIP off. It does not name fairplayd.",
+   "Why FairPlay and iPhone apps stop working with SIP off; does not name fairplayd."
+  ]
+ ]
+}

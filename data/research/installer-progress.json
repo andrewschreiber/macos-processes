@@ -1,0 +1,71 @@
+{
+ "slug": "installer-progress",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the full-screen progress display while macOS installs or updates, and also takes part in progress reporting during startup.",
+ "summary_basis": "reported",
+ "role": "Posted logs show it creating a window that fills the display and tracking named phases, each with a percentage. Phases seen include Boot 1, Language Chooser and OS Installer. In a 2018 system log, loginwindow called it and registered the phases loginwindow Boot and IOKit Boot. On macOS 27.3 it is a launchd daemon that runs as root and starts at load.",
+ "features": [
+  "macOS installation",
+  "macOS updates",
+  "Startup progress screen"
+ ],
+ "busy": [],
+ "normal": "Messages such as \"Unable to get phases\" or \"phaseName = (null)\" are not proof of a fault. In a 2018 log, the process logged them and then showed its progress screen.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the progress screen during macOS installs and updates would be missing. No source describes the effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is at least as old as 2018: it appears in a log of a macOS 10.13.3 update from April of that year. When it first appeared is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e",
+   "title": "macos11.3b5install.log",
+   "site": "gist.github.com",
+   "date": "2021-03-28",
+   "adds": "Full install log of a macOS 11.3 beta that shows the process moving through its phases.",
+   "quote": "Installer Progress[57]: IASSetCurrentInstallPhase: Current phase name set to \"OS Installer\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/catbeardprime/ec18889e037aef85e550e39b027d4cc2",
+   "title": "system.log from 11-29-2018",
+   "site": "gist.github.com",
+   "date": "2018-11-29",
+   "adds": "Startup log that shows loginwindow calling the process and registering boot phases with it.",
+   "quote": "caller = /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/johngrimes/3822c94c60c6c5babc6d42c2dff9fd89",
+   "title": "macOS 10.13.3 Update FAIL",
+   "site": "gist.github.com",
+   "date": "2018",
+   "adds": "Log of a failed update. The crash report in it names macOS Installer, not this process.",
+   "quote": "This is the Install Environment, adding Boot 1 and Language Chooser phase",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

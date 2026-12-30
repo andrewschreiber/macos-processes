@@ -1,0 +1,113 @@
+{
+ "slug": "automationmodeui",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Automation Running overlay stays after a test script ends, press Control + Option + Command + period. Risk: This stops UI automation, so a test that is still running will probably fail.",
+   "url": "https://agileway.substack.com/p/mac-desktop-app-test-automation-with-375",
+   "verdict": "supported",
+   "why": "The page says the machine may still have an Automation Running overlay after the script finishes, and to hold Control + Option + Command + period.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Run automationmodetool with no arguments to see whether Automation Mode is enabled and whether it needs authentication. Risk: None known. It only prints the status.",
+   "url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html",
+   "verdict": "supported",
+   "why": "The man page says that with no arguments the tool reports whether Automation Mode is enabled and whether authentication is required, then exits.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "On a dedicated test Mac where UI tests time out while enabling automation mode, run: sudo automationmodetool enable-automationmode-without-authentication Risk: UI automation can then be enabled without a password, which weakens a protection. One user still got the timeout afterward.",
+   "url": "https://developer.apple.com/forums/thread/693850",
+   "verdict": "supported",
+   "why": "The accepted answer relays this command from Apple DTS for the 'Timed out while enabling automation mode' error on a CI machine, run as an administrator. Another user still got the timeout in March 2022.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 3,
+   "basis": "reported",
+   "claim": "To require authentication for Automation Mode again, run: sudo automationmodetool disable-automationmode-without-authentication Risk: Unattended UI tests can again stop at a password prompt.",
+   "url": "https://developer.apple.com/forums/thread/693850",
+   "verdict": "supported",
+   "why": "The accepted answer gives this command, run as an administrator, to turn off the no-authentication mode. The thread describes the password prompt blocking CI tests.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How to Setup Xcode 13 Server for macOS Development\" (2021-08-19) is about this process (score 1/2). Shows the overlay on a test server and quotes Apple's reply on why it exists. Quote: a security mechanism to ensure automation cannot occur without the user's knowledge",
+   "url": "https://indiespark.org/software/setup-xcode-13-server-macos-development/",
+   "verdict": "supported",
+   "why": "The page, posted 2021-08-19, describes the Automation Mode overlay and quotes Apple's reply with this wording. The overlay is one of several subjects, and the page does not name AutomationModeUI.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"testmanagerd constantly requests password to enable UI Automation on macOS Monterey\" (2021-11) is about this process (score 1/2). Covers the related password prompt and timeout, with a fix relayed from an Apple support engineer. Quote: The automationmodetool command line tool allows you to manage UI automation security preferences, see its man page for details.",
+   "url": "https://developer.apple.com/forums/thread/693850",
+   "verdict": "supported",
+   "why": "The November 2021 thread covers the password prompt and timeout, and the accepted answer relays the quoted sentence from an Apple DTS engineer. It treats the Automation Mode feature, not the process by name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mac Desktop App Test Automation with Appium. Part-3: Writing Your First Complete Appium Script\" (2026-11-29) is about this process (score 0/2). Recent Appium tutorial that notes the overlay can remain after a script and how to dismiss it. Quote: your machine may still have an “Automation Running” overlay.",
+   "url": "https://agileway.substack.com/p/mac-desktop-app-test-automation-with-375",
+   "verdict": "supported",
+   "why": "Title, date (Nov 29, 2026) and quote match. The page only mentions the overlay and the shortcut that dismisses it.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"automationmodetool man page\" (2021-03-18) is about this process (score 1/2). Copy of Apple's man page for the tool that manages authentication for Automation Mode. Quote: enable-automationmode-without-authentication",
+   "url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html",
+   "verdict": "supported",
+   "why": "The page is the automationmodetool man page dated March 18, 2021, and it contains the quoted argument. It covers authentication for Automation Mode, not the process by name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

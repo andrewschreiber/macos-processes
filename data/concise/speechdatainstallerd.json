@@ -1,0 +1,61 @@
+{
+ "slug": "speechdatainstallerd",
+ "pairs": [
+  [
+   "Manages downloads of speech assets, such as system voices, and removes voices that are no longer needed.",
+   "Downloads speech assets, such as system voices, and removes voices no longer needed."
+  ],
+  [
+   "It keeps a queue of download requests and passes them one at a time to Apple's private Software Update interface. This lets the Speech and Dictation settings show progress and error alerts. It runs as a launchd agent for the logged-in user. The man page says it normally runs only while speech assets are downloading, plus once a week for cleanup.",
+   "A launchd agent for the logged-in user, it queues download requests and passes them on one at a time. This lets the Speech and Dictation settings show progress and error alerts."
+  ],
+  [
+   "Its man page is dated April 1, 2017. No source found says when the process first appeared.",
+   "Its man page is dated April 1, 2017; no source found says when it first appeared."
+  ],
+  [
+   "The man page describes short-lived work: it runs while speech assets download, and once a week to remove purged ones. Seeing it at other times does not match that description, but does not prove a problem.",
+   "The man page says it normally runs only while speech assets download, plus once a week to remove purged ones. Activity at other times does not match that, but does not prove a problem."
+  ],
+  [
+   "It hands download requests for speech assets to Apple's Software Update interface. Apple says that system voices are downloaded from Apple and need an internet connection. No source found names the exact servers.",
+   "It requests downloads through Apple's private Software Update interface. Apple says system voices are downloaded from Apple and need an internet connection. No source found names the exact servers."
+  ],
+  [
+   "A speech-related asset is being downloaded.",
+   "A speech asset is downloading."
+  ],
+  [
+   "The weekly run removes purged assets, such as voices that a client marked as no longer needed.",
+   "The weekly run removes purged assets, such as voices a client marked as no longer needed."
+  ],
+  [
+   "If \"Speech Downloader is trying to modify your system settings\" keeps appearing on an older macOS, open Accessibility > Speech > System Voice > Customize and uncheck voices set to upgrade to enhanced quality.",
+   "If \"Speech Downloader is trying to modify your system settings\" keeps appearing on an older macOS, uncheck voices set to upgrade to enhanced quality in Accessibility > Speech > System Voice > Customize."
+  ],
+  [
+   "Those voices stay at standard quality. The menu differs in newer macOS versions, and the prompt did not stop for everyone.",
+   "Those voices stay at standard quality. Newer macOS menus differ, and the prompt did not stop for everyone."
+  ],
+  [
+   "The voice is unavailable until you download it again.",
+   "Voice unavailable until downloaded again."
+  ],
+  [
+   "Downloads of speech assets that go through its queue would probably fail or not start, and settings could not show their progress.",
+   "Speech asset downloads that use its queue would probably fail or not start, and settings could not show their progress."
+  ],
+  [
+   "The weekly removal of voices marked as no longer needed would probably not happen, so they could stay on disk.",
+   "Voices marked as no longer needed would probably not be removed weekly and could stay on disk."
+  ],
+  [
+   "Users trace the repeated Speech Downloader prompt to this process and share the voice setting that stopped it for some.",
+   "Users trace the repeated prompt to this process and share the voice setting that stopped it for some."
+  ],
+  [
+   "Shows that the Speech Downloader prompt was still being reported on macOS Tahoe 26.0.1.",
+   "Shows the prompt still being reported on macOS Tahoe 26.0.1."
+  ]
+ ]
+}

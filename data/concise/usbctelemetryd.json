@@ -1,0 +1,13 @@
+{
+ "slug": "usbctelemetryd",
+ "pairs": [
+  [
+   "Probably collects statistics about the Mac's USB-C ports or connections and passes them to Apple's analytics system. Apple does not document it.",
+   "Probably collects statistics about the Mac's USB-C ports or connections for Apple's analytics system. Apple does not document it."
+  ],
+  [
+   "It is an Apple daemon that launchd runs as root. It links IOKit, which gives access to hardware information, and CoreAnalytics, Apple's private analytics framework. Its launchd job lists no Mach services, so it does not advertise one there for other processes to call. The exact data that it collects is not known.",
+   "This Apple daemon, which launchd runs as root, links IOKit, for hardware information, and CoreAnalytics, Apple's private analytics framework. Its launchd job lists no Mach services for other processes to call, and the exact data it collects is not known."
+  ]
+ ]
+}

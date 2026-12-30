@@ -1,0 +1,49 @@
+{
+ "slug": "usernotificationcenter",
+ "pairs": [
+  [
+   "Probably draws the simple system alert windows that background processes ask for, including privacy prompts such as an app asking to access your Desktop folder.",
+   "Probably draws the simple alerts that background processes request, including privacy prompts such as an app asking for Desktop folder access."
+  ],
+  [
+   "The process dates back to at least 2007. In February 2007, CERT/CC described a flaw in it (CVE-2007-0023) that could give local users elevated privileges. Apple fixed it in Security Update 2007-002.",
+   "Dates back to at least 2007. In February 2007, CERT/CC described a flaw (CVE-2007-0023) that could give local users elevated privileges, fixed in Security Update 2007-002."
+  ],
+  [
+   "If a dialog stays up, read it and answer it first. In one macOS 27.2 report, command-line processes that hung behind an unanswered Desktop folder prompt continued within a second of the click.",
+   "Read and answer the dialog first. In one macOS 27.2 report, command-line processes hung behind a Desktop folder prompt continued within a second of the click."
+  ],
+  [
+   "Your answer is a real privacy decision. Allow gives the named program access, and Don't Allow blocks it.",
+   "A real privacy decision: Allow gives the named program access, and Don't Allow blocks it."
+  ],
+  [
+   "If the buttons of a permission dialog do nothing, run: killall UserNotificationCenter. Two users on macOS 12.4 report using this command or pkill for stuck dialogs.",
+   "If a permission dialog's buttons do nothing, run: killall UserNotificationCenter. Two users on macOS 12.4 report using this or pkill."
+  ],
+  [
+   "The app may not get the access it asked for. One user had to repeat the command four times, then turn on the app's permissions by hand in Security & Privacy.",
+   "The app may not get access. One user had to repeat the command four times, then turn on permissions by hand in Security & Privacy."
+  ],
+  [
+   "If an app does not ask again after its stuck prompt was cleared, reset that one permission with tccutil reset, the service name and the app's bundle ID. One developer did this for a Photos prompt.",
+   "If an app does not ask again after its stuck prompt was cleared, run tccutil reset with the service name and the app's bundle ID, as one developer did for Photos."
+  ],
+  [
+   "The app's saved entry for that service is reset, so it must ask again.",
+   "Resets the app's saved entry for that service, so it must ask again."
+  ],
+  [
+   "Alerts and privacy prompts that background processes request would probably not appear, so the programs that wait for an answer could stall or be refused.",
+   "Alerts and privacy prompts from background processes would probably not appear, so programs waiting for an answer could stall or be refused."
+  ],
+  [
+   "Two users on macOS 12.4 describe permission dialogs with dead buttons and killing this process, with tccd log lines.",
+   "Two macOS 12.4 users describe dead permission dialogs and killing this process, with tccd log lines."
+  ],
+  [
+   "The advisory for the 2007 flaw in this process, of historical interest only.",
+   "Advisory for the 2007 flaw, of historical interest only."
+  ]
+ ]
+}

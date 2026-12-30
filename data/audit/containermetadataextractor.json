@@ -1,0 +1,35 @@
+{
+ "slug": "containermetadataextractor",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably runs when an app that uses iCloud Drive is first opened, or when a newer build of it is detected. Apple describes this timing for the metadata on iOS, without naming this process.",
+   "url": "https://developer.apple.com/library/archive/qa/qa1893/_index.html",
+   "verdict": "supported",
+   "why": "QA1893 says the NSUbiquitousContainers metadata is extracted the first time the app is installed and launched on iOS 8.0 or later, and is not updated until a newer build is detected. It does not name the process. The claim is worded as an inference and states the iOS limit.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"BRContainerMetadataExtractorProtocol.h\" (null) is about this process (score 2/2). Shows the exact request the iOS 8.3 version of the service accepts, dumped from Apple's binary. Quote: -(void)extractContainerMetadataForContainerID:(id)arg1 bundleID:(id)arg2 reply:(/*^block*/id)arg3;",
+   "url": "https://github.com/ichitaso/iOS-iphoneheaders/blob/master/iOS8.3/System/Library/PrivateFrameworks/CloudDocsDaemon.framework/XPCServices/ContainerMetadataExtractor.xpc/BRContainerMetadataExtractorProtocol.h",
+   "verdict": "supported",
+   "why": "The header was dumped from the ContainerMetadataExtractor binary of iOS 8.3 (12F69). It declares a single required method that matches the quote exactly.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

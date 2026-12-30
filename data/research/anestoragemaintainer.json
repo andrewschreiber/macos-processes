@@ -1,0 +1,67 @@
+{
+ "slug": "anestoragemaintainer",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably looks after the stored files of the Apple Neural Engine, such as the cache of compiled machine learning models.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private AppleNeuralEngine framework. Its entitlements cover two protected storage areas: the Neural Engine model cache and the storage of triald. No Apple page that describes it was found. One reverse engineering project labels the entitlement com.apple.private.ANEStorageMaintainer.allow as storage maintenance and cache cleanup, but does not show how the cleanup works.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/Library/Caches/com.apple.aned",
+   "note": "Compiled model cache of the Neural Engine, seen on macOS 26.6.2. This process probably works on it, based on its model cache entitlement. No source confirms the link.",
+   "source_url": "https://gist.github.com/andyoneal/f1227ad5a5583704bb75a49b703b180f"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "An entitlement database lists an executable with this name and the same three entitlements in iOS 18. When it first appeared in macOS is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/ent.php?exec=ANEStorageMaintainer&osVer=iOS18",
+   "title": "J's Entitlement DataBase",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Lists the entitlements of the iOS 18 executable, useful for comparison with the macOS one.",
+   "quote": "iOS18 Executable ANEStorageMaintainer",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://gist.github.com/andyoneal/f1227ad5a5583704bb75a49b703b180f",
+   "title": "ANE-REFERENCE.md",
+   "site": "gist.github.com",
+   "date": "2026-08-31",
+   "adds": "Long unofficial reference on the Neural Engine in macOS 26.6.2, with its entitlements and cache paths.",
+   "quote": "com.apple.private.ANEStorageMaintainer.allow | Storage maintainer",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/mdaiter/ane",
+   "title": "mdaiter/ane: Reverse engineered the Apple Neural Engine",
+   "site": "github.com",
+   "date": null,
+   "adds": "Unofficial notes on the Neural Engine runtime that connect the related entitlement with cache cleanup.",
+   "quote": "com.apple.private.ANEStorageMaintainer.allow | Storage maintenance | Cache cleanup",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

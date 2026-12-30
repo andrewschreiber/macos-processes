@@ -1,0 +1,49 @@
+{
+ "slug": "findmydeviced",
+ "pairs": [
+  [
+   "The background daemon for Find My Mac, the iCloud feature that lets you locate, lock or erase a missing Mac.",
+   "The daemon for Find My Mac, the iCloud feature that locates, locks or erases a missing Mac."
+  ],
+  [
+   "The man page is dated January 11, 2014. A published list of launchd jobs in OS X 10.10 Yosemite already includes it at the same path.",
+   "The man page is dated January 11, 2014, and a published list of OS X 10.10 Yosemite launchd jobs includes it at the same path."
+  ],
+  [
+   "If the Find My icon has a warning badge during setup, open System Settings > Privacy & Security > Location Services. Turn it on, then turn on Find My in the list, or Find My Mac under System Services > Details.",
+   "If the Find My icon has a warning badge during setup, turn on System Settings > Privacy & Security > Location Services, then Find My in the list, or Find My Mac under System Services > Details."
+  ],
+  [
+   "Apple's page names no risk. Turning on Location Services may also let other apps you allowed before use your location.",
+   "Apple's page names none, but other apps you allowed before may also use your location again."
+  ],
+  [
+   "If the Mac has several user accounts, check whether another one already uses Find My Mac. Only one user at a time can use it.",
+   "If the Mac has several user accounts, check whether another one uses Find My Mac, as only one user at a time can."
+  ],
+  [
+   "Activation Lock turns on with Find My Mac, so turning it off for the other user probably turns off the lock too.",
+   "Turning it off for the other user probably turns off Activation Lock too."
+  ],
+  [
+   "This also turns off Activation Lock, so a lost or stolen Mac has less protection.",
+   "Also turns off Activation Lock, leaving a lost or stolen Mac less protected."
+  ],
+  [
+   "Probably the Mac can no longer respond when you try to locate, lock or erase it through Find My.",
+   "Probably the Mac can no longer respond to locate, lock or erase requests from Find My."
+  ],
+  [
+   "If false, the system disables Find My Device in the Find My app. Available since macOS 10.15.",
+   "If false, disables Find My Device in the Find My app. Available since macOS 10.15."
+  ],
+  [
+   "Covers its network use and the two Find My switches. Published by a network monitor vendor, without linked sources.",
+   "Covers its network use and the two Find My switches; from a network monitor vendor, without linked sources."
+  ],
+  [
+   "For defenders: shows privacy permission events that name this service after a macOS 27.2 update.",
+   "For defenders: privacy permission events naming this service after a macOS 27.2 update."
+  ]
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "nsurlsessiond",
+ "pairs": [
+  [
+   "Carries out background downloads and uploads for apps and macOS services that use background URL sessions, so transfers can continue when the requesting app is not running.",
+   "Carries out background downloads and uploads for apps and macOS services, even when the requesting app is not running."
+  ],
+  [
+   "An app hands its transfer to the system, which performs it in a separate process and notifies the app when it finishes. macOS runs two copies: an agent for the logged-in user, and a privileged daemon under the _nsurlsessiond account. Traffic shown under this name was requested by some other app or service. Apple's man page says there are no configuration options and that users should not run it manually.",
+   "macOS runs two copies: an agent for the logged-in user, and a privileged daemon under the _nsurlsessiond account. Apple's man page says there are no configuration options and that users should not run it manually."
+  ],
+  [
+   "Large traffic can be normal during a macOS upgrade, because the download is counted under this process. The unified log can name the app or service that owns a connection, which helps tell expected work from a problem.",
+   "Large traffic can be normal during a macOS upgrade, because the download is counted here. The unified log can name the app or service that owns a connection."
+  ],
+  [
+   "It connects over HTTP or HTTPS to whatever servers the requesting apps and services specify. The destination therefore depends on the app that owns the transfer, and there is no single expected host.",
+   "It connects over HTTP or HTTPS to whatever servers the requesting apps and services specify, so there is no single expected host."
+  ],
+  [
+   "A macOS upgrade is downloading. One user on macOS 26.7.3 saw 17.80 GB on a single nsurlsessiond connection, and the log named softwareupdated as its owner.",
+   "A macOS upgrade is downloading. One user on macOS 26.7.3 saw 17.80 GB on a single connection, which the log attributed to softwareupdated."
+  ],
+  [
+   "Transfers marked as not urgent start when the system finds good conditions, such as when the device is plugged in or on Wi-Fi.",
+   "Transfers marked as not urgent start in good conditions, such as when the device is plugged in or on Wi-Fi."
+  ],
+  [
+   "This only reads the log. URLs and file paths may be hidden as <private>.",
+   "Only reads the log. URLs and file paths may show as <private>."
+  ],
+  [
+   "Use URLSession Monitor, a third-party app for macOS 14.4 or later, to list transfers with the app behind each one.",
+   "Use URLSession Monitor, a third-party app for macOS 14.4 or later, to list transfers by app."
+  ],
+  [
+   "Its optional logging profile writes the full URLs of all apps' background transfers to the system log while installed.",
+   "While installed, its optional logging profile writes full URLs of all apps' background transfers to the system log."
+  ],
+  [
+   "If the owner is a third-party app, check with its developer, or remove the app as a test. Apple staff sent one user with heavy traffic to the vendor.",
+   "If the owner is a third-party app, ask its developer or remove the app as a test. Apple staff sent one user with heavy traffic to the vendor."
+  ],
+  [
+   "Background downloads and uploads that apps have handed to the system would probably stop making progress.",
+   "Background downloads and uploads from apps would probably stop making progress."
+  ],
+  [
+   "App Store and iCloud transfers that go through it would likely stall.",
+   "App Store and iCloud transfers that use it would likely stall."
+  ],
+  [
+   "Traces a 17.8 GB nsurlsessiond connection to Software Update with log evidence.",
+   "Traces a 17.8 GB connection to Software Update with log evidence."
+  ],
+  [
+   "Shows by test that one daemon process carries traffic for several apps, and how to match each connection.",
+   "Shows by test that one daemon process serves several apps, and how to match each connection."
+  ],
+  [
+   "Tool that lists background transfers by app, with notes on hidden URLs in the log.",
+   "Lists background transfers by app, with notes on hidden URLs in the log."
+  ],
+  [
+   "Apple's guide to background sessions, including their limits and the rate limiter.",
+   "Apple's guide to background sessions, their limits, and the rate limiter."
+  ],
+  [
+   "One report of heavy traffic linked to a third-party app, with a short reply from Apple staff.",
+   "One report of heavy traffic linked to a third-party app, with a short Apple staff reply."
+  ]
+ ]
+}

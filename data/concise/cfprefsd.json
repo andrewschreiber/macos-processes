@@ -1,0 +1,77 @@
+{
+ "slug": "cfprefsd",
+ "pairs": [
+  [
+   "Reads, holds in memory and saves the settings of apps and macOS. Apps reach it through Apple's CFPreferences and NSUserDefaults programming interfaces.",
+   "Reads, caches and saves settings of apps and macOS, which reach it through Apple's CFPreferences and NSUserDefaults programming interfaces."
+  ],
+  [
+   "The man page is dated October 2011. The Eclectic Light Company reports that the service runs from OS X 10.9 Mavericks onward, and that trashing or editing preference files became unreliable with that release.",
+   "The man page is dated October 2011. The Eclectic Light Company reports that the service runs from OS X 10.9 Mavericks onward, and that trashing or editing preference files then became unreliable."
+  ],
+  [
+   "Copies running as root and as logged-in users are expected. A preference file that differs from what an app shows is also normal, because changes can stay in memory before they are written.",
+   "Copies running as root and as logged-in users are expected. A preference file may differ from what an app shows, because changes can stay in memory before they are written."
+  ],
+  [
+   "Probably an app or script that reads or writes settings very often, because each request made through the preferences interfaces is served by this process.",
+   "Probably an app or script that reads or writes settings very often, because this process serves each request."
+  ],
+  [
+   "If an edited preference file reverts, change the setting in the app or with the defaults command. defaults works through cfprefsd, so it does not compete with the copy in memory.",
+   "If an edited preference file reverts, change the setting in the app or with the defaults command, which works through cfprefsd."
+  ],
+  [
+   "To reset an app's settings, quit the app, then run defaults delete with the app's preference domain. This is more robust than deleting the file yourself.",
+   "To reset an app's settings, quit it, then run defaults delete with its preference domain, which is more robust than deleting the file."
+  ],
+  [
+   "All settings in that domain are removed, and the app builds a new file. Make sure you have a recent backup first.",
+   "Removes all settings in that domain; have a recent backup first."
+  ],
+  [
+   "This is a community workaround from 2015, not Apple guidance. Apple staff replied that defaults delete should normally work by itself.",
+   "Community workaround, not Apple guidance; Apple staff replied that defaults delete should normally work by itself."
+  ],
+  [
+   "Apps and macOS components that use CFPreferences or NSUserDefaults lose the service that reads and saves their settings.",
+   "Apps and macOS components that use CFPreferences or NSUserDefaults cannot read or save settings through it."
+  ],
+  [
+   "The defaults command works through cfprefsd, so it probably could not change settings reliably.",
+   "The defaults command probably could not change settings reliably."
+  ],
+  [
+   "Settings of the user, stored as property lists. Files in the ByHost folder inside can override those in the main folder.",
+   "User settings, stored as property lists. Files in the ByHost subfolder can override those in the main folder."
+  ],
+  [
+   "Settings for the whole system.",
+   "System-wide settings."
+  ],
+  [
+   "Settings of sandboxed apps, inside each app's container.",
+   "Settings of sandboxed apps, in each app's container."
+  ],
+  [
+   "Recent guide to changing settings safely, with defaults commands and useful reader comments.",
+   "Recent guide to changing settings safely, with defaults commands and reader comments."
+  ],
+  [
+   "Explains step by step why edited or deleted preference files come back.",
+   "Explains why edited or deleted preference files come back."
+  ],
+  [
+   "Describes how preference handling changed with Mavericks.",
+   "Describes how Mavericks changed preference handling."
+  ],
+  [
+   "Apple staff reply says defaults delete should work, unless preference files were already deleted by hand.",
+   "Apple staff reply: defaults delete should work unless preference files were already deleted by hand."
+  ],
+  [
+   "For defenders: a detection rule that excludes cfprefsd by path as an expected writer of preference files.",
+   "Detection rule for defenders that excludes cfprefsd by path as an expected writer of preference files."
+  ]
+ ]
+}

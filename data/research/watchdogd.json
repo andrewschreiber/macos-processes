@@ -1,0 +1,141 @@
+{
+ "slug": "watchdogd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks that macOS stays healthy and responsive. If the system hangs, it tries corrective action and may force a kernel panic so the Mac can restart.",
+ "summary_basis": "documented",
+ "role": "watchdogd works together with a kernel extension, the Watchdog KEXT. An Apple engineer explains that certain critical daemons must check in regularly to prove that user space still responds. If check-ins stop, the watchdog panics the kernel to clear the hang and collect diagnostic data. The panic message names the daemon that failed to check in, such as WindowServer, logd or watchdogd itself.",
+ "features": [
+  "Unexpected restarts",
+  "Kernel panic reports",
+  "Panic text \"userspace watchdog timeout\"",
+  "Panic text \"no checkins from watchdogd\""
+ ],
+ "busy": [],
+ "normal": "It is normal for watchdogd to run all the time, because launchd keeps it alive. Its name in a panic report does not make it the culprit. Apple's engineer says such panics come from a disruption in user space, not from a specific kernel problem.",
+ "fixes": [
+  {
+   "step": "Read the first line of the panic report. The name after \"no checkins from\" or \"no successful checkins from\" is the daemon that stopped responding. Investigate that one first.",
+   "risk": "None, this only reads a report. If the name is watchdogd itself, Apple's engineer says it is not much of a hint.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/774722"
+  },
+  {
+   "step": "If the panics come during heavy network transfers, limit bandwidth with Apple's Network Link Conditioner and see whether they stop. An Apple engineer suggested this test in one WindowServer case.",
+   "risk": "Network traffic is slower while the limit is on. This is a test, not a fix.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/774651"
+  },
+  {
+   "step": "If the panic names logd during long, heavy disk writes, look at the software doing the writes. One developer traced it to sustained writes into a large cloned APFS file.",
+   "risk": "Pausing that software interrupts its work. The cause comes from one developer's case.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/837820"
+  },
+  {
+   "step": "Report repeated panics to Apple with Feedback Assistant and attach the panic report. Apple's engineer says all panics are by definition bugs.",
+   "risk": "The report can contain details about your Mac and its software. A fix is not guaranteed.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/774651"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "macOS probably loses some or all of its automatic recovery from hangs, so a stuck system could stay stuck.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "In macOS guests on Apple's Virtualization framework, one developer saw watchdogd exit by itself. Its log said it detected a virtual machine and found no watchdog KEXT.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/steven-michaud/16cff5628850799e428a2f2c56029677"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A man page dated November 2013 already describes watchdogd as part of the watchdog infrastructure that triggers a reboot when the kernel or user space is stuck. The current man page, dated November 2018, adds that it attempts corrective action before a possible panic.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/774722",
+   "title": "Kernel panic related to Watchdog in custom virtual file system",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "An Apple engineer explains watchdog panics, why the kernel backtrace rarely helps, and how to narrow down the cause.",
+   "quote": "However, in this case the daemon was watchdogd itself",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/837820",
+   "title": "SIGSTOP logd causes panic?",
+   "site": "Apple Developer Forums",
+   "date": "2026-07",
+   "adds": "Apple confirms that a stalled logd leads to a panic. A developer ties it to heavy APFS clone writes.",
+   "quote": "Watchdog timeout panics when `logd` is unresponsive for so long are completely expected yes.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/774651",
+   "title": "Odd memory usage in user space application causing kernel panics",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "An Apple engineer explains why the kernel panics on purpose when WindowServer stops checking in.",
+   "quote": "the kernel is monitoring system critical process by requiring them to regularly \"check-in\" with the kernel",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/853261",
+   "title": "macOS 27.0/27.0.1: nstat_idle_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "Detailed analysis of a watchdog panic naming configd on macOS 27. The cause is not confirmed by Apple.",
+   "quote": "userspace watchdog timeout: no successful checkins from configd (1 induced crashes) in 180 seconds",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/steven-michaud/16cff5628850799e428a2f2c56029677",
+   "title": "Custom Boot Objects in Virtualization Framework macOS Guest VMs",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "For VM builders: log lines that show why watchdogd does not stay loaded in a macOS guest.",
+   "quote": "It implements an IOWatchdog service, whose client (in userspace) is watchdogd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/29964",
+   "title": "Description of current OS X watchdog infrastructure? (watchdogd, AppleOSXWatchdog.kext)",
+   "site": "Apple Developer Forums",
+   "date": "2016-01",
+   "adds": "An older developer discussion of how watchdogd relates to the kernel watchdog timer and the earlier watchdogtimerd.",
+   "quote": "\"man watchdogd\" gives some minimal information which says it'll trigger a reboot if kernel or user space hangs",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

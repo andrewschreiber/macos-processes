@@ -1,0 +1,110 @@
+{
+ "slug": "com.apple.audio.sandboxhelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles the case where a sandboxed app, such as GarageBand, wants to load an Audio Unit plug-in that is not marked sandbox safe, and remembers the user's approval.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's AudioToolbox framework, and it holds a private entitlement named for managing sandboxes. Apple's technical note TN2247 says the system shows a dialog when a sandboxed host with a special entitlement opens an audio component that is not sandbox safe. If the user agrees, the system disables that host's sandbox. Apple's note does not name this process, but users report that the preference domain with the same name holds these approvals.",
+ "features": [
+  "Audio Unit plug-ins",
+  "GarageBand",
+  "Sandboxed audio apps that host plug-ins"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To undo an earlier choice to lower an app's security settings for plug-ins, run in Terminal: defaults delete com.apple.audio.SandboxHelper",
+   "risk": "It likely clears the choice for every app, so prompts can return. The reports are from 2013. A 2022 Monterey user who tried a variant limited to GarageBand reported no success.",
+   "basis": "reported",
+   "source_url": "https://www.kvraudio.com/forum/viewtopic.php?p=5537749"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Sandboxed audio apps might be unable to ask for approval to load Audio Units that are not sandbox safe.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.audio.SandboxHelper.plist",
+   "note": "Reported to hold the sandbox bypass choices. The file name is inferred from the preference domain. The source advises using the defaults command, not deleting the file, because macOS caches preferences.",
+   "source_url": "https://www.kvraudio.com/forum/viewtopic.php?p=5537749"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The preference domain with this name was already in use on OS X Mavericks in October 2013. In January 2021 a WebKit bug proposed denying web content processes access to the service, except by extension when media runs there.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.kvraudio.com/forum/viewtopic.php?p=5537749",
+   "title": "Anyone making \"Sandbox-Safe\" Audio Units?",
+   "site": "KVR Audio",
+   "date": "2013-10-25",
+   "adds": "Gives the reset command for sandbox bypass choices. The poster says it came from Apple.",
+   "quote": "Use the following terminal command to reset sandbox bypass settings: defaults delete com.apple.audio.SandboxHelper",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/715292",
+   "title": "Audio Units: Restoring original GarageBand 10 security settings",
+   "site": "Apple Developer Forums",
+   "date": "2022-09",
+   "adds": "Shows the dialog text and what a Monterey user tried to undo the choice. No fix was found.",
+   "quote": "I've also tried defaults delete com.apple.audio.SandboxHelper app.com.apple.garageband10",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=220978",
+   "title": "[macOS] Deny mach-lookup to the service 'com.apple.audio.SandboxHelper' in the WebContent process",
+   "site": "WebKit Bugzilla",
+   "date": "2021-01-26",
+   "adds": "Shows how WebKit limits web content access to this service.",
+   "quote": "Access to this service is only allowed by extension if Media is running in the WebContent process.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=219540",
+   "title": "[macOS] Create sandbox extension for audio service when Media in GPU process is not enabled",
+   "site": "WebKit Bugzilla",
+   "date": "2020-12-04",
+   "adds": "The earlier WebKit change, with developer discussion of the sandbox rule for this service.",
+   "quote": "Create sandbox extension for com.apple.audio.SandboxHelper when Media in GPU process is not enabled.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1359566",
+   "title": "[mac] remove device-microphone permissions from content process",
+   "site": "Mozilla Bugzilla",
+   "date": null,
+   "adds": "A Firefox developer saw a sandbox denial for this service and found nothing broken.",
+   "quote": "There was a sandbox error in the console that |com.apple.audio.SandboxHelper| wasn't allowed",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

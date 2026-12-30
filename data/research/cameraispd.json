@@ -1,0 +1,35 @@
+{
+ "slug": "cameraispd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs the built-in camera on Apple silicon Macs. It appears to link the camera's image signal processor (ISP) to the macOS camera system.",
+ "summary_basis": "inferred",
+ "role": "launchd starts it as a system daemon under the account _cmiodalassistants, not as the logged-in user. It has entitlements for access to camera hardware drivers and the Neural Engine. It also has entitlements for camera extension settings, privacy permission checks and publishing system status. It links CoreMediaIO, the macOS framework for camera devices. We found no Apple description of its exact job.",
+ "features": [
+  "Built-in camera (probable)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an app that is using the built-in camera.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably video from the built-in camera in all apps.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

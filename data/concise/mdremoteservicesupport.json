@@ -1,0 +1,33 @@
+{
+ "slug": "mdremoteservicesupport",
+ "pairs": [
+  [
+   "Probably a helper of Apple's MobileDevice framework that lets Mac software reach services on an iPhone, iPad or other Apple device over RemoteXPC.",
+   "Probably a helper of Apple's MobileDevice framework that lets Mac software reach services on Apple devices such as iPhones over RemoteXPC."
+  ],
+  [
+   "It is an XPC service inside the private MobileDevice framework. It has no launchd job in the facts recorded here. Its entitlements name the trusted and untrusted remote lockdown services, device administration through RemoteServiceDiscovery, and a remote restore service. This suggests that it handles both normal device connections and restore connections, but no Apple description was found.",
+   "This XPC service has no launchd job in the facts recorded here. Its entitlements name trusted and untrusted remote lockdown services, device administration through RemoteServiceDiscovery, and a remote restore service, which suggests that it handles both normal and restore connections."
+  ],
+  [
+   "Probably connects to Apple devices reached over a local link, not to internet servers. This is inferred from its RemoteXPC and RemoteServiceDiscovery frameworks. A third-party network monitor vendor says the same.",
+   "Probably connects to Apple devices over a local link, not to internet servers, judging by its RemoteXPC and RemoteServiceDiscovery frameworks and a third-party network monitor vendor."
+  ],
+  [
+   "One developer reported that macOS started it, along with other Apple helpers, after a macOS virtual machine was installed on the host.",
+   "One developer reported that macOS started it and other Apple helpers after a macOS virtual machine was installed on the host."
+  ],
+  [
+   "Probably some connections from this Mac to services on Apple devices, including devices being restored. The exact effect is not confirmed.",
+   "Probably some connections to services on Apple devices, including devices being restored; the exact effect is not confirmed."
+  ],
+  [
+   "Shows the process appearing after a macOS VM install and staying alive in a GUI session with parent PID 1.",
+   "Shows it appearing after a macOS VM install and staying alive in a GUI session with parent PID 1."
+  ],
+  [
+   "A network monitor vendor's view of its local device traffic. It notes that Apple has published no full description.",
+   "A network monitor vendor's view of its local device traffic, noting that Apple has published no full description."
+  ]
+ ]
+}

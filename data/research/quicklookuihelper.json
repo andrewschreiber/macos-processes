@@ -1,0 +1,50 @@
+{
+ "slug": "quicklookuihelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background helper for Quick Look, the macOS feature that previews files without opening them in an app.",
+ "summary_basis": "inferred",
+ "role": "It is an app bundle inside Apple's QuickLookUI framework, and launchd runs it as an agent for the logged-in user. It offers two Mach services, so other processes can contact it. It runs in the App Sandbox and has hardened process entitlements. A 2020 Eclectic Light article on macOS 10.15 says it appears to resolve a document's file type when you double-click the document in the Finder.",
+ "features": [
+  "Quick Look",
+  "Finder"
+ ],
+ "busy": [
+  {
+   "trigger": "Double-clicking a document in the Finder. In macOS 10.15, the log showed this helper starting at that point. This explains a launch, not heavy use.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/"
+  }
+ ],
+ "normal": "On macOS 10.15, seeing it start in the log right after you double-click a document was part of the usual sequence, according to Eclectic Light.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Quick Look previews would probably fail or be incomplete in apps that rely on this helper.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. No source found says which servers it contacts or why.",
+ "mdm": [],
+ "history": "In 2020, Eclectic Light reported that in macOS 10.15 Catalina this helper appeared to have taken over resolving a document's file type from LaunchServices.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/",
+   "title": "What happens when you double-click a document? Processes, problems and solutions",
+   "site": "The Eclectic Light Company",
+   "date": "2020-05-04",
+   "adds": "Follows a document double-click through the macOS 10.15 log and shows where this helper fits.",
+   "quote": "now appears to be the responsibility of the QuickLookUIHelper app in the Quartz framework",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

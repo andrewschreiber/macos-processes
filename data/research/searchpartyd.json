@@ -1,0 +1,181 @@
+{
+ "slug": "searchpartyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles offline finding for Apple's Find My network. It manages the encryption keys and reports that let nearby Apple devices locate lost devices and accessories.",
+ "summary_basis": "reported",
+ "role": "Researchers at TU Darmstadt describe it as the main daemon for offline finding, running as root. It creates the keys, does the cryptographic work, and builds the location reports for lost devices that this Mac detects over Bluetooth. Its launchd job also offers services for beacon management, accessory discovery and pairing. Apple's man page says only that it is a daemon and that users should not run it manually.",
+ "features": [
+  "Find My app",
+  "Find My Mac",
+  "Find My network (offline finding)",
+  "AirTag and other Find My accessories"
+ ],
+ "busy": [
+  {
+   "trigger": "Some users report it using about a full CPU core for a long time, for example on macOS Sequoia 15.5. We found no cause published by Apple.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256083341"
+  },
+  {
+   "trigger": "One developer saw high CPU time together with repeated sandbox denials for the contacts service, on a Mac where Find My had never been opened.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/740491"
+  },
+  {
+   "trigger": "Small regular uploads. One firewall vendor saw payloads of a few hundred bytes about every 15 minutes on its test Mac.",
+   "basis": "reported",
+   "source_url": "https://www.netmute.com/blog/what-is-searchpartyd-mac"
+  }
+ ],
+ "normal": "One firewall vendor says short bursts after a macOS update are expected, while high CPU that lasts for days is not normal. Apple gives no guidance on this.",
+ "fixes": [
+  {
+   "step": "If Find My has never been opened on this Mac, open the app once and answer its Location Services request. One forum user linked the high CPU time to this missing first run.",
+   "risk": "If you allow it, Find My can use this Mac's location. The fix rests on one user's report.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/740491"
+  },
+  {
+   "step": "As a test, turn off Find My Mac in the iCloud settings and check whether the CPU use drops. Turn it on again afterward.",
+   "risk": "While it is off, you cannot locate the Mac with Find My, and Activation Lock is removed.",
+   "basis": "reported",
+   "source_url": "https://applehelpwriter.com/2019/09/14/fix-searchpartyd-mac-high-cpu-problem"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > See All > Find My Mac. The Find My network has its own on/off option there. Turning off Find My Mac also removes Activation Lock.",
+ "breaks": [
+  {
+   "what": "Probably finding this Mac through the Find My network while it is offline.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably pairing and locating AirTag and other Find My accessories from this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably this Mac's part in reporting other people's lost devices.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/com.apple.icloud.searchpartyd/",
+   "note": "Data folder of the Find My network. It holds encrypted beacon records. A 2021 report names a MasterBeacons subfolder.",
+   "source_url": "https://github.com/seemoo-lab/openhaystack/issues/37"
+  },
+  {
+   "path": "~/Library/com.apple.icloud.searchpartyd/OwnedBeacons/",
+   "note": "Encrypted .record files for the user's own devices and accessories, as named in a public script.",
+   "source_url": "https://gist.github.com/YeapGuy/f473de53c2a4e8978bc63217359ca1e4"
+  }
+ ],
+ "network": "Research from 2021 found that offline finding uploads and downloads encrypted location reports over HTTPS at gateway.icloud.com. On macOS, a separate helper did this server communication. The entitlements also cover Apple push notifications, CloudKit and Apple's IDS messaging service.",
+ "mdm": [
+  {
+   "key": "allowFindMyDevice",
+   "effect": "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables Find My Device in the Find My app. macOS 10.15 and later. Apple does not say that it stops this daemon.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowFindMyFriends",
+   "effect": "In the same payload. If false, the system disables Find My Friends in the Find My app. macOS 10.15 and later. Apple does not say that it stops this daemon.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "An OpenHaystack developer says offline finding on the Mac needs macOS Catalina or later. macOS 10.15.7 moved cached location keys to a protected folder. Users report that macOS 15 moved the BeaconStore key to the iCloud keychain.",
+ "cves": [
+  {
+   "id": "CVE-2020-9986",
+   "component": "Find My",
+   "impact": "A malicious application may be able to read sensitive location information.",
+   "fixed_in": "macOS Catalina 10.15.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-om/103037"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ar5iv.labs.arxiv.org/html/2103.02282",
+   "title": "Security and privacy analysis of Apple's offline finding system (TU Darmstadt)",
+   "site": "arXiv (ar5iv)",
+   "date": "2021",
+   "adds": "Explains the protocol, keys, servers and daemons in depth, plus the flaw fixed in macOS 10.15.7.",
+   "quote": "The main daemon that handles OF is searchpartyd, which runs with root privileges.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/seemoo-lab/openhaystack/issues/37",
+   "title": "Private keys of regular devices, Issue #37",
+   "site": "GitHub",
+   "date": "2021-04-06",
+   "adds": "Discusses where the encrypted beacon records and their key are kept, including a reported change in macOS 15.",
+   "quote": "they are located at `~/Library/com.apple.icloud.searchpartyd/MasterBeacons/`",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/740491",
+   "title": "High CPU time for searchpartyd w/ associated sandbox restriction errors for contactsd.persistence",
+   "site": "Apple Developer Forums",
+   "date": "2023-10",
+   "adds": "Links high CPU time to sandbox denials on a Mac where Find My had never been opened.",
+   "quote": "High CPU time for searchpartyd w/ associated sandbox restriction errors for contactsd.persistence",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.netmute.com/blog/what-is-searchpartyd-mac",
+   "title": "searchpartyd on Mac: What It Is and Why It Goes Online",
+   "site": "NetMute",
+   "date": "2026-12-06",
+   "adds": "Measures its network traffic on a test Mac. The author sells a firewall app.",
+   "quote": "There are, however, many reports on Apple's forums of searchpartyd using a full CPU core for hours.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/abrignoni/iLEAPP/pull/2908",
+   "title": "Add Find My searchpartyd beacon artifacts, Pull Request #2908",
+   "site": "GitHub",
+   "date": "2026-11-26",
+   "adds": "For forensic examiners: lists the record types this daemon keeps, tested on iOS images rather than macOS.",
+   "quote": "Decrypts the searchpartyd OwnedBeacons, SharedBeacons and BeaconEstimatedLocation records",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256083341",
+   "title": "Searchpartyd using 100% of a cpu - Sequoia 15.5",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report of sustained CPU use on macOS Sequoia 15.5.",
+   "quote": "Searchpartyd using 100% of a cpu - Sequoia 15.5",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

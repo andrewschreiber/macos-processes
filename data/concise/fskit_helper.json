@@ -1,0 +1,45 @@
+{
+ "slug": "fskit_helper",
+ "pairs": [
+  [
+   "Probably opens disk devices for FSKit, Apple's system for file systems that run in user space, on behalf of the main FSKit daemon, fskitd.",
+   "Probably opens disk devices for fskitd, the main daemon of FSKit, Apple's system for user-space file systems."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.fskit.fskit_helper. Logs in an Apple Developer Forums thread show fskitd connecting to that service while it opens a block device for a mount. Its private entitlements cover disk device access and privacy (TCC) permissions, which fits that job. Apple does not appear to describe the helper itself.",
+   "This launchd daemon runs as root and offers one Mach service, com.apple.fskit.fskit_helper. Its private entitlements cover disk device access and privacy (TCC) permissions, but Apple does not appear to describe the helper itself."
+  ],
+  [
+   "Apple lists the FSKit framework as available from macOS 15.4. No source found says when this helper first appeared.",
+   "Apple lists FSKit as available from macOS 15.4; no source found says when this helper first appeared."
+  ],
+  [
+   "System Settings > General > Login Items & Extensions > info button next to File System Extensions. This turns individual FSKit modules on or off, not the helper itself.",
+   "System Settings > General > Login Items & Extensions > info button next to File System Extensions turns individual FSKit modules on or off, not the helper."
+  ],
+  [
+   "An FSKit module is being mounted from a disk, and fskitd asks the helper to open the block device.",
+   "An FSKit module is being mounted from a disk."
+  ],
+  [
+   "If an FSKit mount of a disk image fails with \"Permission denied\", attach the image with hdiutil and mount it without sudo. One developer says sudo can leave the device node owned by root.",
+   "If an FSKit mount of a disk image fails with \"Permission denied\", attach it with hdiutil and mount it without sudo, which one developer says can leave the device node owned by root."
+  ],
+  [
+   "Low risk. It is one developer's guess, not a confirmed cause, and it may not help with physical disks.",
+   "Low risk; one developer's guess, not confirmed, and it may not help with physical disks."
+  ],
+  [
+   "If fskitd logs \"Attempt to start disabled extension\", turn the module on in System Settings > General > Login Items & Extensions, using the info button next to File System Extensions.",
+   "If fskitd logs \"Attempt to start disabled extension\", turn the module on in System Settings > General > Login Items & Extensions > info button next to File System Extensions."
+  ],
+  [
+   "This lets the module's code handle your disks. Enable only modules from a developer you trust.",
+   "The module's code will handle your disks, so enable only modules from a developer you trust."
+  ],
+  [
+   "FSKit file systems would probably fail to mount from disk devices, because fskitd contacts this helper when it opens them.",
+   "FSKit file systems would probably fail to mount from disk devices."
+  ]
+ ]
+}

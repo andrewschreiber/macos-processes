@@ -1,0 +1,93 @@
+{
+ "slug": "com.apple.mobilesoftwareupdate.cleanuppreparepathservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper that cleans up and prepares the update volume for macOS software updates. One tester saw it run at each boot and write to the update log.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileSoftwareUpdate framework. Its entitlements cover the Update volume, APFS snapshots, boot policy and update assets, which fits work on system updates. A log posted from a Mac in 2024 shows CleanupPreparePath looking for the APFS container and the Update volume, then opening restore.log there. Apple does not publish a description of it.",
+ "features": [
+  "Software Update"
+ ],
+ "busy": [
+  {
+   "trigger": "A large restore.log. At each boot it adds about 25 KB, then runs redaction patterns over the whole file. One tester measured 5 to 9 seconds of CPU time with a 1.7 MB log, in a macOS 27.2.1 guest on a phone.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/5643"
+  }
+ ],
+ "normal": "In one macOS 27.2.1 guest, it used about 0.3 seconds of CPU time per boot without an old log, and 5 to 9 seconds with a 1.7 MB log. No measurements from a physical Mac were found.",
+ "fixes": [
+  {
+   "step": "For macOS VM images that never install their own updates: remove the old /System/Volumes/Data/MobileSoftwareUpdate/restore.log before macOS starts. The service writes a new one. In one test this cut its CPU time to 0.3 seconds per boot.",
+   "risk": "You lose the update history in that log, which helps to diagnose failed updates. It was tested on one guest setup, not on a physical Mac. Time to the desktop did not measurably change.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/5643"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Preparing or cleaning up after macOS updates may fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Volumes/Data/MobileSoftwareUpdate/restore.log",
+   "note": "Update log. Reported to grow by about 25 KB at each boot, with nothing that shortens it.",
+   "source_url": "https://github.com/tiann/iDroid/pull/5643"
+  },
+  {
+   "path": "/System/Volumes/Update/restore.log",
+   "note": "Log on the Update volume, opened by CleanupPreparePath in a log excerpt posted in March 2024.",
+   "source_url": "https://developer.apple.com/forums/thread/748403"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A process with the same name was reported on iOS 13.5 in May 2020. When it first appeared on macOS is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/tiann/iDroid/pull/5643",
+   "title": "fwprep: remove macOS's update log at every boot",
+   "site": "GitHub",
+   "date": "2026-12-28",
+   "adds": "Before and after CPU measurements, and an alternative fix that made things worse. Useful for people who build VM images.",
+   "quote": "CleanupPreparePathService (MobileSoftwareUpdate) appends about 25 KB to",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/748403",
+   "title": "Update from MacOS 14.3 to 14.4 does not start",
+   "site": "Apple Developer Forums",
+   "date": "2024-03",
+   "adds": "Shows its log lines during a stuck update. The high CPU there belongs to UpdateBrainService, a different process.",
+   "quote": "CleanupPreparePath main() started setSystemTargetUUID will use / as the target",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/akusio/KernBypass-Public/pull/11",
+   "title": "Added: kernbypassd by ichitaso",
+   "site": "GitHub",
+   "date": "2020-05-30",
+   "adds": "Reports of 100% CPU use on jailbroken iPhones. It is not about macOS.",
+   "quote": "the process called com.apple.MobileSoftwareUpdate.CleanupPreparePathService CPU usage to 100%",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "podcastswidget",
+ "pairs": [
+  [
+   "Probably the widget extension of Apple Podcasts. It supplies the content for Podcasts widgets, such as Up Next, on the desktop and in Notification Center.",
+   "Probably the Apple Podcasts extension that supplies content for widgets, such as Up Next, on the desktop and in Notification Center."
+  ],
+  [
+   "It is an app extension inside Podcasts.app, not a launchd job, and it runs in the app sandbox. It links WidgetKit, SwiftUI and AppIntents, which fits a widget with playback controls. Apple says the Up Next widget can resume an episode or play suggested ones, and that clicking it opens Podcasts. No source found describes this process by name, so its role is read from its path, frameworks and Apple's widget pages.",
+   "It is a sandboxed app extension inside Podcasts.app, not a launchd job, and links WidgetKit, SwiftUI and AppIntents, which fits a widget with playback controls. No source found describes it by name, so its role is read from its path, frameworks and Apple's widget pages."
+  ],
+  [
+   "Apple says a widget extension is not continually active, even when its widget is on screen. Short runs around widget updates fit that design. This is general WidgetKit behavior, not a statement about this process.",
+   "Apple says widget extensions are not continually active, even with the widget on screen, so short runs around updates fit. This is general WidgetKit behavior, not a statement about this process."
+  ],
+  [
+   "Control-click the Podcasts widget on the desktop or in Notification Center, then choose Remove Widget. This removes the widget. No switch that turns off the extension itself was found.",
+   "Control-click the Podcasts widget on the desktop or in Notification Center, then choose Remove Widget. No switch that turns off the extension itself was found."
+  ],
+  [
+   "Scheduled widget reloads. Apple says reloading widgets uses system resources through extra networking and processing.",
+   "Scheduled widget reloads, which Apple says use extra networking and processing."
+  ],
+  [
+   "Probably more reloads while Podcasts is in the foreground or playing audio. WidgetKit does not count reloads against the widget's budget then.",
+   "Probably more reloads while Podcasts is in the foreground or playing audio, when WidgetKit does not count them against the widget's budget."
+  ],
+  [
+   "Remove the Podcasts widget: Control-click it on the desktop or in Notification Center, then choose Remove Widget. This should reduce the reasons for the extension to run.",
+   "Control-click the Podcasts widget on the desktop or in Notification Center, then choose Remove Widget. This should give the extension fewer reasons to run."
+  ],
+  [
+   "You lose the widget's view of episodes and its playback shortcut until you add it again.",
+   "No episode view or playback shortcut until you add the widget again."
+  ],
+  [
+   "Resuming or starting an episode from the Up Next widget would probably fail.",
+   "Resuming or starting episodes from the Up Next widget would probably fail."
+  ],
+  [
+   "Apple's guide to the Podcasts widgets. It does not name the process.",
+   "Apple's Podcasts widget guide, which does not name the process."
+  ]
+ ]
+}

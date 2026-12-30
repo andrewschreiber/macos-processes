@@ -1,0 +1,25 @@
+{
+ "slug": "callhistorypluginhelper",
+ "pairs": [
+  [
+   "Probably a background helper for the Mac's call history. Its entitlements let it reach the protected call history storage, call history sync and your contacts.",
+   "Probably a background helper for call history, with entitlements for protected call history storage, call history sync and contacts."
+  ],
+  [
+   "It is part of Apple's private CallHistory framework and runs as a launchd agent for the logged-in user. Other processes can reach it through the Mach service com.apple.CallHistoryPluginHelper. Its entitlements cover call history storage, call history sync, contacts and some privacy-protected data. No Apple document found explains its exact job or what \"plugin\" means here.",
+   "It belongs to Apple's private CallHistory framework, runs as a launchd agent for the logged-in user, offers the Mach service com.apple.CallHistoryPluginHelper, and is also entitled to some privacy-protected data. No Apple document found explains its exact job or what \"plugin\" means here."
+  ],
+  [
+   "A copy at /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper with signing identifier com.apple.CallHistoryPluginHelper matches the macOS 27.3 component. An Apple Community user also reported a \"login\" keychain prompt that names this helper. The prompt alone does not show malware.",
+   "A copy at /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper with signing identifier com.apple.CallHistoryPluginHelper matches the macOS 27.3 component. An Apple Community user reported a \"login\" keychain prompt naming this helper, which alone does not show malware."
+  ],
+  [
+   "With automatic locking off, the login keychain stays unlocked for longer while you are logged in.",
+   "Without automatic locking, the login keychain stays unlocked longer while you are logged in."
+  ],
+  [
+   "The Mac's call history database, according to a third-party decryptor project. That this helper uses it is inferred from its call history storage entitlement.",
+   "The Mac's call history database, according to a third-party decryptor project; this helper's use of it is inferred from its storage entitlement."
+  ]
+ ]
+}

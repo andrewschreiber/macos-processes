@@ -1,0 +1,77 @@
+{
+ "slug": "package_script_service",
+ "pairs": [
+  [
+   "Runs the preinstall and postinstall scripts inside installer packages (.pkg files) while macOS installs them.",
+   "Runs the preinstall and postinstall scripts in installer packages (.pkg files) during installation."
+  ],
+  [
+   "A 2021 conference talk already lists it as a parent of package scripts. Trend Micro describes it as an addition Apple made to run scripts without the SIP bypass. The pkgbuild manual says the system ends scripts after a default of 10 minutes, and a developer forum reply says macOS 15 introduced that limit.",
+   "A 2021 conference talk already lists it as a parent of package scripts. Trend Micro says Apple added it to run scripts without the SIP bypass. The pkgbuild manual gives a default script limit of 10 minutes, which a developer forum reply says macOS 15 introduced."
+  ],
+  [
+   "It is expected during a package install. The install log should show it executing a named preinstall or postinstall script, followed by that script's output. If a script stalls, the last lines under its name show how far the script got.",
+   "It is expected during a package install. The install log should show it executing a named preinstall or postinstall script, followed by that script's output, which shows how far a stalled script got."
+  ],
+  [
+   "No connections of its own are known. The scripts it runs can use the network. For example, the MacPorts postinstall script downloads its ports tree with rsync.",
+   "No connections of its own are known, but its scripts can use the network. For example, the MacPorts postinstall script downloads its ports tree with rsync."
+  ],
+  [
+   "A package's preinstall or postinstall script is doing long work, such as copying many gigabytes with rsync.",
+   "A package script is doing long work, such as copying many gigabytes with rsync."
+  ],
+  [
+   "A postinstall script downloads data. The MacPorts installer syncs its ports tree over the network from this step.",
+   "A postinstall script is downloading data, as when the MacPorts installer syncs its ports tree."
+  ],
+  [
+   "If an install stays at \"Running package scripts\", open Window > Installer Log in Installer, show all logs, and search for package_script_service. It will probably show which script is running and its last output.",
+   "If an install stays at \"Running package scripts\", open Window > Installer Log in Installer, show all logs, and search for package_script_service. It will probably show the running script and its last output."
+  ],
+  [
+   "None from reading the log. Quitting the install partway may leave the software partly installed.",
+   "None from reading the log. Quitting mid-install may leave the software partly installed."
+  ],
+  [
+   "If you build the package and its script is ended after 10 minutes, move the work to a component-specific script and set BundleInstallScriptTimeout, in seconds, in the pkgbuild component property list.",
+   "If your own package's script is ended after 10 minutes, move the work to a component-specific script and set BundleInstallScriptTimeout, in seconds, in the pkgbuild component property list."
+  ],
+  [
+   "The package must be rebuilt. The key is only respected on versions newer than macOS 15.0, and a long limit lets a stuck script block the install for longer.",
+   "Requires rebuilding the package. The key only works on versions newer than macOS 15.0, and a long limit lets a stuck script block the install longer."
+  ],
+  [
+   "Packages that rely on this service for their preinstall or postinstall scripts would probably fail to install or be left incomplete.",
+   "Packages that rely on it for their scripts would probably fail to install or be left incomplete."
+  ],
+  [
+   "Working folders for active installs. A log shows it running scripts from a Scripts folder in here.",
+   "Working folders for active installs. A log shows it running scripts from a Scripts folder here."
+  ],
+  [
+   "Temporary folder that a script ran from in a test with the Installer app.",
+   "Temporary folder a script ran from in a test with the Installer app."
+  ],
+  [
+   "Shows the log line for a script ended at 600 seconds, and debates whether package-level scripts can change the limit.",
+   "Shows the log line for a script ended at 600 seconds and debates whether package-level scripts can change the limit."
+  ],
+  [
+   "Explains why Apple added the service and when package scripts are sent to it. Includes technical vulnerability detail.",
+   "Explains why Apple added the service and when scripts are sent to it, with technical vulnerability detail."
+  ],
+  [
+   "Walks through a postinstall script and how to find its lines in the Installer log.",
+   "Walks through a postinstall script and finding its lines in the Installer log."
+  ],
+  [
+   "Detection advice for defenders on parent processes of package scripts, with a warning about noise.",
+   "Advises defenders on detecting parent processes of package scripts, with a warning about noise."
+  ],
+  [
+   "Install log from a report of a stuck installer. It ends while the postinstall script is syncing the ports tree.",
+   "Install log from a stuck installer report, ending while the postinstall script syncs the ports tree."
+  ]
+ ]
+}

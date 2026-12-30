@@ -1,0 +1,73 @@
+{
+ "slug": "rpcsvchost",
+ "pairs": [
+  [
+   "Hosts DCE/RPC services, the remote procedure calls that Windows networking uses. It loads each service as a plugin and answers requests sent to it.",
+   "Hosts DCE/RPC services, the remote procedure calls that Windows networking uses, loading each as a plugin."
+  ],
+  [
+   "launchd has six separate jobs for it: echosvc, lsarpc, mdssvc, netlogon, srvsvc and wkssvc. The wkssvc job runs as nobody and the others run as root, so more than one copy can be present. Cisco Talos reports that other computers can reach these services through SMB, with authentication required by default. Talos also says that mdssvc is specific to Apple and implements Spotlight search, and that the default services support Active Directory operations.",
+   "launchd has six separate jobs for it, so more than one copy can be present: wkssvc runs as nobody, and echosvc, lsarpc, mdssvc, netlogon and srvsvc run as root. Cisco Talos says that mdssvc is specific to Apple and implements Spotlight search."
+  ],
+  [
+   "The man page says that rpcsvchost first appeared in Mac OS 10.7.",
+   "The man page says it first appeared in Mac OS 10.7."
+  ],
+  [
+   "It listens for requests and opens local UNIX sockets for its services. Cisco Talos says the services are not directly exposed to the network but can be reached through SMB, with authentication required by default.",
+   "It opens local UNIX sockets for its services. Cisco Talos says they are not directly exposed to the network but can be reached through SMB, with authentication required by default."
+  ],
+  [
+   "TeamViewer was installed. One user traced heavy CPU use to it, and uninstalling it ended the problem. The report is from 2021 or earlier.",
+   "TeamViewer was installed: one user traced heavy CPU use to it, and uninstalling it ended the problem (2021 or earlier)."
+  ],
+  [
+   "Trusteer Rapport, a banking security app, was installed. Some users reported very high CPU use with it. The report is from 2021 or earlier.",
+   "Trusteer Rapport, a banking security app, was installed: some users reported very high CPU use (2021 or earlier)."
+  ],
+  [
+   "Cause unknown: one writer saw about 150% CPU and 5 GB of memory after installing macOS 27.0.1. The writer said a third-party app could be the cause.",
+   "Cause unknown: one writer saw about 150% CPU and 5 GB of memory after installing macOS 27.0.1, and said a third-party app could be the cause."
+  ],
+  [
+   "If its memory or CPU use keeps growing, quit rpcsvchost in Activity Monitor. The writer who did this says that it launches again by itself.",
+   "If its memory or CPU use keeps growing, quit it in Activity Monitor; the writer who did this says it relaunches by itself."
+  ],
+  [
+   "If TeamViewer is installed, uninstall it and see if the CPU use drops. This worked for one user.",
+   "If TeamViewer is installed, uninstall it and see if CPU use drops, which worked for one user."
+  ],
+  [
+   "You lose TeamViewer remote access to this Mac. Do not do this on a Mac that you can only reach through TeamViewer.",
+   "You lose TeamViewer remote access; do not do this on a Mac you can only reach that way."
+  ],
+  [
+   "Active Directory operations on a Mac that is joined to a domain would probably fail, because the hosted services support them.",
+   "Active Directory operations on a domain-joined Mac would probably fail."
+  ],
+  [
+   "Spotlight searches that other computers send to this Mac over SMB would probably fail, because mdssvc handles search.",
+   "Spotlight searches that other computers send to this Mac over SMB would probably fail."
+  ],
+  [
+   "Folder with the service plugins that it loads, such as lsarpc, mdssvc, netlogon, srvsvc and wkssvc. These are system files, not user data.",
+   "System folder with the service plugins it loads, not user data."
+  ],
+  [
+   "Explains how macOS hosts RPC services, how they are reached, and which flaws Talos found.",
+   "How macOS hosts RPC services, how they are reached, and which flaws Talos found."
+  ],
+  [
+   "A recent report of runaway memory and CPU use on macOS 27.0.1, with the writer's workaround.",
+   "Recent report of runaway memory and CPU use on macOS 27.0.1, with a workaround."
+  ],
+  [
+   "Technical report on CVE-2023-27953, with the disclosure timeline and the link to mdssvc.",
+   "Technical report on CVE-2023-27953, with the disclosure timeline and link to mdssvc."
+  ],
+  [
+   "Collects older user reports that tie high CPU use to TeamViewer and Trusteer Rapport.",
+   "Older user reports that tie high CPU use to TeamViewer and Trusteer Rapport."
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "storeaccountd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles the signed-in store account for the Mac App Store and other Apple media purchases, as a background agent in Apple's CommerceKit framework.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.storeaccountd. Its entitlements give it full access to Apple Account data, all accounts on the system, Apple media services and shared keychain groups. It is a different process from accountsd, which manages accounts for the whole system. No Apple document describing it was found.",
+ "features": [
+  "App Store",
+  "Apple Books (iBooks in old reports)"
+ ],
+ "busy": [
+  {
+   "trigger": "On OS X Yosemite 10.10.1, a user saw it hold about 100% CPU while iBooks was open and the Mac had no Wi-Fi connection.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6672349"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it is busy while Books is open and the Mac is offline, connect to Wi-Fi or quit Books. One user on Yosemite 10.10.1 said either one stopped the load.",
+   "risk": "Quitting Books closes your open book. The report is old and may not apply to current macOS.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6672349"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably store sign-in, and purchases or downloads that need the store account.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "User reports show that it already existed in OS X Yosemite 10.10.1.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/6648299",
+   "title": "iBooks runs \"storeaccountd\" process that runs CPU at 100% and drain battery",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Old user reports of high CPU use and battery drain with iBooks open. No confirmed cause.",
+   "quote": "iBooks runs \"storeaccountd\" process that runs CPU at 100% and drain battery",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

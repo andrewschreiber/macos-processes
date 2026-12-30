@@ -1,0 +1,39 @@
+{
+ "slug": "kcproxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles keychain operations that need administrator rights, after checking that they are authorized. launchd starts it when needed.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it Keychain Proxy and says it is not meant to be run directly. It runs as root and is reached through the Mach service com.apple.kcproxy. Users in Apple's forums connect it with Keychain Access, where a prompt can say that kcproxy wants to make changes and ask for an administrator name and password.",
+ "features": [
+  "Keychain Access",
+  "System keychain"
+ ],
+ "busy": [],
+ "normal": "Forum replies say the \"kcproxy wants to make changes\" prompt appears when someone makes a keychain change that needs administrator rights, mainly from a standard account. Apple's copy is at /usr/libexec/kcproxy with the signing identifier com.apple.kcproxy.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably keychain changes that need administrator rights, such as edits to the System keychain in Keychain Access, would fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "In Mac OS X 10.4.8, kcproxy was a helper inside Keychain Access.app. The record for CVE-2007-0345 lists it among programs with weak file permissions that let local administrators gain root. It is now at /usr/libexec/kcproxy. Its man page is dated February 2, 2012.",
+ "cves": [
+  {
+   "id": "CVE-2026-132309",
+   "component": "Keychain Access",
+   "impact": "A local attacker may gain access to Keychain items. Apple's entry names Keychain Access, not kcproxy.",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

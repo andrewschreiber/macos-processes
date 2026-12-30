@@ -1,0 +1,13 @@
+{
+ "slug": "softwareupdatesettingsextensionintents",
+ "pairs": [
+  [
+   "Probably makes Software Update settings or actions available to system features such as Shortcuts, Spotlight and Siri through Apple's App Intents framework.",
+   "Probably exposes Software Update settings or actions to system features such as Shortcuts, Spotlight and Siri through App Intents."
+  ],
+  [
+   "It is a sandboxed app extension in the system's ExtensionKit folder. It links Apple's AppIntents and ExtensionFoundation frameworks. A private entitlement concerns App Intents attribution, which probably lets its actions be credited to another bundle. No public source was found that describes this process or lists the actions it offers.",
+   "This sandboxed extension in the system's ExtensionKit folder links AppIntents and ExtensionFoundation, and a private App Intents attribution entitlement probably lets its actions be credited to another bundle. No public source was found that describes it or lists its actions."
+  ]
+ ]
+}

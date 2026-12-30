@@ -1,0 +1,21 @@
+{
+ "slug": "symptomsd-diag",
+ "pairs": [
+  [
+   "Probably collects diagnostic data, such as logs and performance traces, when macOS detects a problem, and handles diagnostic requests from Apple.",
+   "Probably collects logs, performance traces and other diagnostic data when macOS detects a problem, and handles Apple's diagnostic requests."
+  ],
+  [
+   "It has two launchd jobs: a daemon that runs as root and an agent that runs as the logged-in user. The daemon offers Mach services for symptom diagnostics and for a diagnostic pipeline with tasking. It links the private frameworks AutoBugCaptureCore and DiagnosticRequestService, and it holds entitlements for logging administration, tailspin output and hosting diagnostic extensions. No man page or public Apple description of it was found.",
+   "It runs as a root launchd daemon, which offers Mach services for symptom diagnostics and a diagnostic pipeline with tasking, and as an agent under the logged-in user. It links the private frameworks AutoBugCaptureCore and DiagnosticRequestService and is entitled to host diagnostic extensions; no man page or public Apple description was found."
+  ],
+  [
+   "Probably Apple's CloudKit and push notification services. It holds entitlements for both, and one of its Mach services is named for push tasking of the diagnostic pipeline. No source lists its hosts or what it sends.",
+   "Probably Apple's CloudKit and push notification services: it holds entitlements for both, and one Mach service is named for push tasking. No source lists its hosts or what it sends."
+  ],
+  [
+   "Probably the automatic collection of diagnostic data for detected problems, and the handling of diagnostic pipeline requests.",
+   "Probably automatic diagnostic collection for detected problems and handling of diagnostic pipeline requests."
+  ]
+ ]
+}

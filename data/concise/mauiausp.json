@@ -1,0 +1,73 @@
+{
+ "slug": "mauiausp",
+ "pairs": [
+  [
+   "Speech extension that generates the audio for most Apple text-to-speech voices when an app or an accessibility feature reads text aloud.",
+   "Speech extension that generates audio for most Apple text-to-speech voices when an app or accessibility feature reads aloud."
+  ],
+  [
+   "It is a sandboxed app extension, and its entitlements mark it as a system voice provider. According to a developer who traced it on macOS 27, each app that speaks gets its own instance, so several copies can run at once. The same report says macOS starts it again for the next utterance if it has exited. The name is not connected to Microsoft's .NET MAUI: the signing identifier and system path are Apple's.",
+   "A developer who traced this sandboxed extension on macOS 27 reports that each speaking app gets its own instance, and that macOS restarts an exited one for the next utterance. The name is unrelated to Microsoft's .NET MAUI: the signing identifier and system path are Apple's."
+  ],
+  [
+   "Apple's public API for speech synthesis provider extensions dates from macOS 13. A memory leak in this process was reported on macOS 27.0.1 in October 2026.",
+   "Apple's public API for speech synthesis provider extensions dates from macOS 13. A memory leak here was reported on macOS 27.0.1 in October 2026."
+  ],
+  [
+   "In one macOS 27 test, it used about 315 MB while speaking with Ava (Premium) and 565 MB with Zoe (Premium). Memory that climbs each time speech is interrupted, and does not fall, matches the reported leak.",
+   "One macOS 27 test showed about 315 MB while speaking with Ava (Premium) and 565 MB with Zoe (Premium). Memory that climbs with each interruption and does not fall matches the reported leak."
+  ],
+  [
+   "System Settings > Accessibility > Read & Speak holds the switches for Speak selection, Speak announcements, Speak item under the pointer and Speak typing feedback. They do not stop other apps from using system voices.",
+   "System Settings > Accessibility > Read & Speak has switches for Speak selection, Speak announcements, Speak item under the pointer and Speak typing feedback. Other apps can still use system voices."
+  ],
+  [
+   "None known. Its listed entitlements include the app sandbox but no network client entitlement. Apple's documentation also says network access is not allowed in speech synthesizer extensions of the public provider type.",
+   "None known. Its listed entitlements include the app sandbox but no network client entitlement, and Apple's documentation bars network access in public speech synthesizer extensions."
+  ],
+  [
+   "On macOS 27.0.1, speech stopped mid-sentence can leave a stuck job that keeps its voice model in memory. One instance serving Zotero reached 28.7 GB.",
+   "On macOS 27.0.1, speech stopped mid-sentence can leave a stuck job holding its voice model in memory. One instance serving Zotero reached 28.7 GB."
+  ],
+  [
+   "An app that creates a new synthesizer for every utterance and often cancels speech makes the macOS 27 leak grow faster than one that reuses a synthesizer.",
+   "The macOS 27 leak grows faster if an app often cancels speech and creates a new synthesizer for every utterance instead of reusing one."
+  ],
+  [
+   "Large voices use more memory. In one macOS 27 test, each interruption cost about 145 MB with Ava (Premium) and about 15 MB with Samantha (compact).",
+   "Large voices use more memory: in one macOS 27 test, each interruption cost about 145 MB with Ava (Premium) and 15 MB with Samantha (compact)."
+  ],
+  [
+   "If memory grows while Zotero reads aloud on macOS 27, update Zotero. A workaround for the speech cancel leak was merged into its code on October 27, 2026. Check the release notes to see which version has it.",
+   "If memory grows while Zotero reads aloud on macOS 27, update Zotero. A workaround was merged into its code on October 27, 2026; check the release notes for the version that has it."
+  ],
+  [
+   "The workaround covers Zotero only. Other apps can still trigger the leak.",
+   "Other apps can still trigger the leak."
+  ],
+  [
+   "Speech in that app stops, and unsaved work in it can be lost. The leak can return the next time speech is interrupted.",
+   "Speech stops, unsaved work in the app can be lost, and the leak can return."
+  ],
+  [
+   "The voice sounds less natural. This may slow the reported leak but does not stop it.",
+   "Less natural voice; may slow the leak but does not stop it."
+  ],
+  [
+   "An utterance in progress stops. In Zotero, playback could hang because the app never receives the end event.",
+   "The current utterance stops. Zotero playback could hang because the app never receives the end event."
+  ],
+  [
+   "Apps and accessibility features that use the voices it provides would probably lose speech in those voices.",
+   "Apps and accessibility features would probably lose speech in the voices it provides."
+  ],
+  [
+   "The workaround that Zotero merged on October 27, 2026. The process name appears only in the linked forum address.",
+   "Zotero's merged workaround. The process name appears only in the linked forum address."
+  ],
+  [
+   "One commit message says Speak Selection picked MauiAUSP over a third-party Estonian voice in a locally sideloaded build.",
+   "One commit message says Speak Selection picked MauiAUSP over a third-party Estonian voice in a sideloaded build."
+  ]
+ ]
+}

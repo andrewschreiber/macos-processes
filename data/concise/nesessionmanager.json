@@ -1,0 +1,57 @@
+{
+ "slug": "nesessionmanager",
+ "pairs": [
+  [
+   "Starts and stops Network Extension sessions, such as VPNs and content filters, and maintains the network configuration and policy that go with them.",
+   "Starts and stops Network Extension sessions, such as VPNs and content filters, and maintains their network configuration and policy."
+  ],
+  [
+   "It is part of Apple's Network Extension framework and runs as a root launchd daemon. Its launchd job publishes separate Mach services for content filters, flow divert tokens and system extensions. VPN and filter vendors supply the provider code as app extensions or system extensions, and this daemon manages the sessions that use them. Its entitlements also cover private network policy (NECP) access and URL filter notifications.",
+   "This root launchd daemon publishes separate Mach services for content filters, flow divert tokens and system extensions, and manages sessions whose provider code comes from vendors' app or system extensions. Its entitlements also cover private network policy (NECP) access and URL filter notifications."
+  ],
+  [
+   "Repeated attempts to reinstall Local Network path rules. A user on macOS 26.6.2 logged a rising retry counter, and another on macOS 27 saw five retries. Neither measured CPU use, and Apple has not confirmed a cause.",
+   "Repeated attempts to reinstall Local Network path rules: one user on macOS 26.6.2 logged a rising retry counter, another on macOS 27 five retries. Neither measured CPU use, and Apple has not confirmed a cause."
+  ],
+  [
+   "Remove a VPN configuration you no longer use: System Settings > VPN, click the Info button next to the service, then Remove Configuration.",
+   "Remove an unused VPN configuration: in System Settings > VPN, click the Info button next to the service, then Remove Configuration."
+  ],
+  [
+   "That VPN stops being available until you set it up again. Have the account and server details first.",
+   "That VPN is unavailable until set up again; have the account and server details first."
+  ],
+  [
+   "Restart the daemon with sudo launchctl stop com.apple.nesessionmanager, then sudo launchctl start com.apple.nesessionmanager. A developer reported that this works.",
+   "Run sudo launchctl stop com.apple.nesessionmanager, then sudo launchctl start com.apple.nesessionmanager. A developer reported that this works."
+  ],
+  [
+   "VPN and content filter sessions probably cannot start, stop or keep their network policy, because this daemon does that work.",
+   "VPN and content filter sessions probably cannot start, stop or keep their network policy."
+  ],
+  [
+   "Payload type that configures a VPN. On macOS it works on the device and user channels.",
+   "Configures a VPN, on the device and user channels on macOS."
+  ],
+  [
+   "Payload type that configures web content filters. On macOS it works on the device channel, from macOS 10.15.",
+   "Configures web content filters, on the device channel from macOS 10.15."
+  ],
+  [
+   "Covers restarting the daemon with launchctl, and an Apple engineer's reply that this is not supported.",
+   "Covers the launchctl restart and the Apple engineer's reply that it is not supported."
+  ],
+  [
+   "A VPN developer describes this log message after sleep and wake on macOS 14 and 15.",
+   "A VPN developer reports this log message after sleep and wake on macOS 14 and 15."
+  ],
+  [
+   "An iOS 26.5.2 report, not macOS: the system ends the daemon over its memory limit and tunnels drop.",
+   "An iOS 26.5.2 report, not macOS: the daemon is ended over its memory limit and tunnels drop."
+  ],
+  [
+   "A developer thread about a tunnel that is sometimes not released after the VPN disconnects.",
+   "A developer thread about a tunnel sometimes not released after the VPN disconnects."
+  ]
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "appstored",
+ "pairs": [
+  [
+   "Apple's man page says only that it provides support for App Store. An Eclectic Light log study from 2021 shows it creating a temporary folder, fetching a preflight package, checking that the app is not running, and moving the new version into place. It runs system-wide as the _appstore user and starts at load. Its entitlements also cover app installation, managed app installation, and FairPlay.",
+   "It runs system-wide as the _appstore user, starts at load, and has entitlements that also cover managed app installation and FairPlay. A 2021 Eclectic Light log study shows it creating a temporary folder, fetching a preflight package, checking that the app is not running, and moving the new version into place."
+  ],
+  [
+   "Activity during an App Store download or update is expected. Up to about 80% progress, the update is downloading, and slowness usually points to the connection. After that it is installing.",
+   "Activity during an App Store download or update is expected. Up to about 80% progress it is downloading, and slowness usually points to the connection; after that it is installing."
+  ],
+  [
+   "App Store > Settings > Automatic Updates. This turns off automatic app updates only. It does not turn off the daemon.",
+   "App Store > Settings > Automatic Updates. This turns off only automatic app updates, not the daemon."
+  ],
+  [
+   "It downloads app packages from the App Store. Apple lists *.itunes.apple.com, *.apps.apple.com, and *.mzstatic.com as hosts for store content such as apps, but does not tie them to this process by name. Downloads can also come from a local Content Caching server.",
+   "It downloads app packages from the App Store or a local Content Caching server. Apple lists *.itunes.apple.com, *.apps.apple.com, and *.mzstatic.com for store content such as apps, but does not name this process."
+  ],
+  [
+   "An App Store app is being downloaded, installed, or updated. In some cases the install phase can take more than half an hour.",
+   "An App Store app is being downloaded, installed, or updated. Installing can sometimes take more than half an hour."
+  ],
+  [
+   "Open the App Store, go to Updates, and press Command-R to show pending updates. Then install them one at a time.",
+   "In the App Store, go to Updates, press Command-R to show pending updates, and install them one at a time."
+  ],
+  [
+   "Each update downloads data, so avoid this on a metered connection.",
+   "Uses data; avoid on a metered connection."
+  ],
+  [
+   "Follow the log subsystem com.apple.appstored during a stuck update to see which stage fails. In Terminal: log stream --predicate 'subsystem == \"com.apple.appstored\"'",
+   "During a stuck update, see which stage fails by running this in Terminal: log stream --predicate 'subsystem == \"com.apple.appstored\"'"
+  ],
+  [
+   "Read only. The output can be long and may include app names or account details, so review it before you share it.",
+   "Read only. Output can be long and may include app names or account details, so review it before sharing."
+  ],
+  [
+   "To stop unattended app updates, turn off Automatic Updates in App Store > Settings.",
+   "To stop unattended app updates, turn off App Store > Settings > Automatic Updates."
+  ],
+  [
+   "Apps stay on old versions, without security fixes, until you update them yourself.",
+   "Apps miss security fixes until you update them yourself."
+  ],
+  [
+   "With App Store apps on several Macs that share an Apple ID, run a local Content Caching server so that updates download only once.",
+   "If several Macs share an Apple ID, run a local Content Caching server so that App Store updates download only once."
+  ],
+  [
+   "The Mac that hosts the cache uses disk space and must stay available.",
+   "The host Mac uses disk space and must stay available."
+  ],
+  [
+   "Downloads, installs, and updates of App Store apps would probably fail or stall.",
+   "App Store downloads, installs, and updates would probably fail or stall."
+  ],
+  [
+   "App Store apps that an organization installs through device management would probably not install.",
+   "App Store apps deployed through device management would probably not install."
+  ],
+  [
+   "It creates a temporary download folder below this path for each update and the folder is deleted at the end.",
+   "Each update gets a temporary download folder below this path, deleted at the end."
+  ],
+  [
+   "If false, it deselects \"Install app updates from the App Store\" and locks the option. Deprecated in macOS 26 and removed in macOS 27.",
+   "If false, deselects and locks \"Install app updates from the App Store\". Deprecated in macOS 26 and removed in macOS 27."
+  ],
+  [
+   "If true, it prevents the App Store app from launching. In macOS 10.10 through 10.13 it restricted installs to software updates. Apple does not mention the daemon.",
+   "If true, prevents the App Store app from launching; in macOS 10.10 through 10.13 it restricted installs to software updates. Apple does not mention the daemon."
+  ],
+  [
+   "If true, it disables app adoption by users.",
+   "If true, disables app adoption by users."
+  ],
+  [
+   "Walks through each stage of an update from the log and shows where failures happen.",
+   "Walks through each update stage in the log and shows where failures happen."
+  ],
+  [
+   "Traces a huge log on a macOS 27 beta to two looping com.apple.appstored tasks, which it attributes to appstoreagent.",
+   "Traces a huge macOS 27 beta log to two looping com.apple.appstored tasks, attributed to appstoreagent."
+  ]
+ ]
+}

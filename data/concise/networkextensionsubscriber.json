@@ -1,0 +1,17 @@
+{
+ "slug": "networkextensionsubscriber",
+ "pairs": [
+  [
+   "Probably applies network settings, such as VPN, DNS, relay or content filter configurations, that an organization sends to a managed Mac through declarative device management.",
+   "Probably applies network settings, such as VPN, DNS, relay or content filters, sent to managed Macs through declarative device management."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements cover remote management subscribers and Network Extension configuration. Apple documents macOS 27 declarative configurations for encrypted DNS, network relays and web content filter plugins, but no source found says which of them this process handles. Published logs from macOS Sequoia show sibling subscriber services working with remotemanagementd, each named for one settings area.",
+   "This XPC service in Apple's private RemoteManagement framework has entitlements for remote management subscribers and Network Extension configuration; macOS Sequoia logs show sibling subscribers, each named for one settings area, working with remotemanagementd. Apple documents macOS 27 declarative configurations for encrypted DNS, network relays and web content filter plugins, but no source found says which of them it handles."
+  ],
+  [
+   "Network settings sent by declarative device management would probably not be applied or updated.",
+   "Declarative network settings would probably not be applied or updated."
+  ]
+ ]
+}

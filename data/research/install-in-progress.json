@@ -1,0 +1,56 @@
+{
+ "slug": "install-in-progress",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows a message that software is being installed and that the Mac cannot be restarted yet, then says when a restart is okay.",
+ "summary_basis": "reported",
+ "role": "It is an app inside macOS, started by a launchd agent that runs as the logged-in user. Its private entitlement is for a connection to system_installd, and it links to PackageKit and SoftwareUpdate. This suggests that it reports on installs that other processes carry out, and does not install packages itself.",
+ "features": [
+  "Software Update",
+  "Background software installs",
+  "Restart and shutdown"
+ ],
+ "busy": [
+  {
+   "trigger": "Software is being installed when the user tries to restart. The app contains the message \"Your computer can't be restarted now, because software is being installed.\"",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072"
+  },
+  {
+   "trigger": "Automatic updates may install software in the background. One user saw the app at a time when Microsoft AutoUpdate had run, but the link was not proven.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072"
+  }
+ ],
+ "normal": "The app has its own completion message: \\\"The install is complete. It is okay to restart your computer now.\\\" The genuine app is in /System/Library/CoreServices. A window that looks similar is not proof, because other apps can imitate system messages.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the messages that tell the user to wait for an install, and that a restart is okay again, would not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.tidbits.com/t/install-in-progress-app-what-is-it/25072",
+   "title": "Install in Progress App, what is it?",
+   "site": "TidBITS Talk",
+   "date": "2023-10-26",
+   "adds": "Lists messages stored in the app and discusses whether a window like this can be trusted.",
+   "quote": "Your computer can't be restarted now, because software is being installed.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

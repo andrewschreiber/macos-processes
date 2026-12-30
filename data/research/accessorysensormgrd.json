@@ -1,0 +1,57 @@
+{
+ "slug": "accessorysensormgrd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Schedules the sensors in AirPods and other audio accessories, and works with Exclave to process their data for what Apple calls intelligent features.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.AccessorySensorManager. Its man page says it takes no arguments and that users should not launch it manually. Apple does not say which features depend on it. In August 2026, 9to5Mac and MacRumors reported code in macOS 26.7 prerelease builds that ties the similarly named AccessorySensorMgrd and AccessorySensorManager to unreleased AirPods with cameras.",
+ "features": [
+  "AirPods",
+  "Other audio accessories"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the features that need sensor data from AirPods or other audio accessories on this Mac. Apple does not list them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 16.0, the version Apple released as macOS 26. The page is dated February 4, 2025.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://9to5mac.com/?p=1065513",
+   "title": "Here's everything we learned about AirPods with cameras this week",
+   "site": "9to5Mac",
+   "date": "2026-08-21",
+   "adds": "Describes image capture code for unreleased AirPods with cameras. Uses the daemon's name, but calls it a framework.",
+   "quote": "Apple will use a new AccessorySensorMgrd framework to control image capture and other aspects of AirPods with cameras.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macrumors.com/2026/08/21/camera-airpods-code-reveals-hardware-details/",
+   "title": "Camera AirPods Code Reveals Image Capture Resolution, Status Light, Person Detection, and More",
+   "site": "MacRumors",
+   "date": "2026-08-21",
+   "adds": "Details the related AccessorySensorManager framework: capture modes, calibration and person detection. Apple has not confirmed it.",
+   "quote": "hidden macOS framework called \"AccessorySensorManager\" that manages sensor data from the AirPods",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

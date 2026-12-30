@@ -1,0 +1,105 @@
+{
+ "slug": "asr",
+ "pairs": [
+  [
+   "Apple Software Restore. Copies disk images onto volumes, clones APFS volumes and containers, and can send or receive a disk image over multicast.",
+   "Apple Software Restore copies disk images onto volumes, clones APFS volumes and containers, and can multicast disk images."
+  ],
+  [
+   "asr is a command-line tool that must run as root, and macOS also registers it as a root launchd daemon named com.apple.asr. It can restore APFS snapshots, the differences between snapshots, and the paired System and Data volumes of modern macOS. Carbon Copy Cloner calls it Apple's APFS replicator and uses it to copy the system on Big Sur and later. The imagescan verb adds checksums to a disk image so that it can be restored efficiently.",
+   "This command-line tool must run as root and is also registered as a root launchd daemon, com.apple.asr. It can restore APFS snapshots, differences between snapshots, and paired System and Data volumes; Carbon Copy Cloner uses it to copy the system on Big Sur and later."
+  ],
+  [
+   "The man page says it began as a field service restoration tool, then became a general restore mechanism and installation helper, and later gained APFS support. A bug in macOS 15.2 broke bootable copies. SuperDuper's developer reported it fixed in macOS 15.3.",
+   "Per the man page, it began as a field service restoration tool, became a general restore mechanism and installation helper, and later gained APFS support. A macOS 15.2 bug broke bootable copies; SuperDuper's developer reported it fixed in 15.3."
+  ],
+  [
+   "Only for network restores. It can read a source image from an http or https URL, or join a multicast stream with an asr:// URL. As a multicast server it uses port 7800 by default and advertises itself with Bonjour unless configured otherwise.",
+   "Only for network restores, from an http or https URL or an asr:// multicast stream. A multicast server uses port 7800 and advertises itself with Bonjour by default."
+  ],
+  [
+   "A restore or clone is copying a disk image, volume or APFS container to a target disk.",
+   "A restore or clone is copying to a target disk."
+  ],
+  [
+   "An imagescan is calculating checksums of a disk image and storing them in the image. It may also reorder the image for multicast.",
+   "An imagescan is adding checksums to a disk image for efficient restores, and may also reorder it for multicast."
+  ],
+  [
+   "A multicast server is streaming an image, or a client is receiving one. The configured data rate sets the network load.",
+   "A multicast server or client is streaming an image, with network load set by the configured data rate."
+  ],
+  [
+   "A backup app is making a bootable copy of the system.",
+   "A backup app is making a bootable system copy."
+  ],
+  [
+   "If bootable copies fail with \"Resource Busy\" on macOS 15.2, update to macOS 15.3 or later. SuperDuper's developer says 15.3 fixed this failure.",
+   "If bootable copies fail with \"Resource Busy\" on macOS 15.2, update to macOS 15.3 or later, which SuperDuper's developer says fixed this."
+  ],
+  [
+   "This is a full macOS update. The developer warns that a finished copy may still not boot in some situations.",
+   "Full macOS update; the developer warns that a finished copy may still not boot in some situations."
+  ],
+  [
+   "If asr reports a \"codec overrun\" error, check the source image with: hdiutil verify, followed by the path to the image.",
+   "If asr reports a \"codec overrun\" error, check the source image with: hdiutil verify, followed by the image path."
+  ],
+  [
+   "Verifying does not repair the image. If the image is corrupt, you need a new copy of it.",
+   "Does not repair the image; a corrupt one must be replaced."
+  ],
+  [
+   "If a failed clone leaves volumes named ASRDataVolume or ASRNewVolume, delete them in Disk Utility.",
+   "Delete any volumes named ASRDataVolume or ASRNewVolume left by a failed clone in Disk Utility."
+  ],
+  [
+   "Deleting a volume erases everything on it. Check the name and the disk first, and make sure no copy is running.",
+   "Erases the whole volume. Check the name and disk first, and make sure no copy is running."
+  ],
+  [
+   "The backup does not boot until macOS is installed on it. Choosing the wrong disk in the installer changes that disk.",
+   "Not bootable until macOS is installed. Choosing the wrong disk in the installer changes that disk."
+  ],
+  [
+   "Third-party apps cannot copy the sealed system volume themselves. On Big Sur or later, they need Apple's own utility to do it.",
+   "On Big Sur or later, third-party apps need Apple's own utility to copy the sealed system volume."
+  ],
+  [
+   "Synology Active Backup for Business backups can fail with error -3, \"Failed to run asr\".",
+   "Synology Active Backup for Business can fail with error -3, \"Failed to run asr\"."
+  ],
+  [
+   "If asr is interrupted after it starts writing, the target volume is probably incomplete. When asr itself fails at that stage, it erases the target and leaves it unmounted.",
+   "Interrupting asr after it starts writing probably leaves the target incomplete. If asr itself fails then, it erases the target and leaves it unmounted."
+  ],
+  [
+   "Follows the bug from first report to the 15.3 fix, with statements from backup app developers.",
+   "Follows the bug from first report to 15.3 fix, with backup app developers' statements."
+  ],
+  [
+   "Lists known asr failures by macOS version, including kernel panics and USB devices that do not boot.",
+   "Lists known asr failures by macOS version, including kernel panics and unbootable USB devices."
+  ],
+  [
+   "A web copy of Apple's man page, with every option, the multicast settings and error notes.",
+   "Apple's man page on the web, with all options, multicast settings and error notes."
+  ],
+  [
+   "Explains why installing macOS is more reliable than cloning with asr on Apple silicon.",
+   "Explains why installing macOS is more reliable than asr cloning on Apple silicon."
+  ],
+  [
+   "Reader reports on which Macs were affected, and workarounds such as data-only backups.",
+   "Reader reports of affected Macs and workarounds such as data-only backups."
+  ],
+  [
+   "Collects exact asr error messages and broken seal results from the Big Sur betas.",
+   "Collects exact asr errors and broken seal results from the Big Sur betas."
+  ],
+  [
+   "Background on why system cloning became hard and why asr is the remaining way to do it.",
+   "Explains why system cloning became hard and why asr is the remaining way to do it."
+  ]
+ ]
+}

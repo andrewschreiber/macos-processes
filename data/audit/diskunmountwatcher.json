@@ -1,0 +1,61 @@
+{
+ "slug": "diskunmountwatcher",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A disk or volume disappears. Apple's launchd job uses the Disk Arbitration DiskDisappeared event to start it.",
+   "url": "https://github.com/apple-oss-distributions/KerberosHelper/blob/main/com.apple.security.DiskUnmountWatcher.plist",
+   "verdict": "supported",
+   "why": "The plist has a LaunchEvents entry for com.apple.diskarbitration with DiskDisappeared set to true, and it runs the DiskUnmountWatcher binary.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DiskUnmountWatcher.c\" (null) is about this process (score 2/2). Apple's source code shows how an unmount event leads to the release of a credential entry. Quote: NAHFindByLabelAndRelease",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/KerberosHelper/main/Source/DiskUnmountWatcher.c",
+   "verdict": "supported",
+   "why": "This is the helper's own source file. It handles the Disk Arbitration event, builds an fs: label from the volume path and calls NAHFindByLabelAndRelease.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"com.apple.security.DiskUnmountWatcher.plist\" (null) is about this process (score 2/2). The launchd job, with its disk event trigger, background spawn type and session limit. Quote: com.apple.security.DiskUnmountWatcher",
+   "url": "https://github.com/apple-oss-distributions/KerberosHelper/blob/main/com.apple.security.DiskUnmountWatcher.plist",
+   "verdict": "supported",
+   "why": "This is the helper's own launchd job. It has the quoted label, the DiskDisappeared trigger, POSIXSpawnType Background and LimitLoadToSessionType Aqua.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Apple helpers started while no job runs stop the service until a person ends them\" (2026-12-26) is about this process (score 0/2). Shows the helper starting in a job account's session on a host during a macOS VM install. Quote: `helpd` and `DiskUnmountWatcher` were not refused.",
+   "url": "https://github.com/jerryfane/macserve/issues/340",
+   "verdict": "supported",
+   "why": "The issue, opened Dec 26, 2026, lists DiskUnmountWatcher among four Apple helpers that macOS started in the job account's GUI session around a macOS VM install. The quote is in the first comment.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

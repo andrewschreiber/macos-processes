@@ -1,0 +1,74 @@
+{
+ "slug": "reversetemplated",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Turn off Show Siri Suggestions in application for Calendar in System Settings. This may reduce its event work, but Apple does not say that it stops this process. Risk: Apple says unconfirmed event suggestions are deleted and the Siri Suggestions calendar is hidden.",
+   "url": "https://support.apple.com/guide/calendar/iclc121e66ee/mac",
+   "verdict": "supported",
+   "why": "The page gives the setting Show Siri Suggestions in application for Calendar in System Settings. It says that turning it off deletes unconfirmed event suggestions and hides the Siri Suggestions calendar. The effect on this process is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"\"reversetemplated\" won't stop running\" (null) is about this process (score 2/2). A user reports very high CPU use with no obvious app that triggers it. Quote: \"reversetemplated\" won't stop running",
+   "url": "https://discussions.apple.com/thread/253981483",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a sort parameter added. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"reversetemplated occupying CPU on Macbook…\" (null) is about this process (score 2/2). Another user report of high CPU use, on a MacBook. Quote: reversetemplated occupying CPU on Macbook",
+   "url": "https://discussions.apple.com/thread/254587053",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a sort parameter added. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"what's the 'reversedtemplate' process ?\" (null) is about this process (score 2/2). A user reports more than 2 GB of memory use. A reply corrects the name and quotes the man page. Quote: what's the 'reversedtemplate' process ?",
+   "url": "https://discussions.apple.com/thread/250082967",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a sort parameter added. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Reversetemplated process quits\" (null) is about this process (score 2/2). An older thread about the process quitting, not about high CPU use. Quote: Reversetemplated process quits",
+   "url": "https://discussions.apple.com/thread/7887388",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a sort parameter added. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

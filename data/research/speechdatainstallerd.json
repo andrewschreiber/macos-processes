@@ -1,0 +1,87 @@
+{
+ "slug": "speechdatainstallerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages downloads of speech assets, such as system voices, and removes voices that are no longer needed.",
+ "summary_basis": "documented",
+ "role": "It keeps a queue of download requests and passes them one at a time to Apple's private Software Update interface. This lets the Speech and Dictation settings show progress and error alerts. It runs as a launchd agent for the logged-in user. The man page says it normally runs only while speech assets are downloading, plus once a week for cleanup.",
+ "features": [
+  "System voices in Accessibility settings",
+  "Dictation settings",
+  "Speech Downloader prompts"
+ ],
+ "busy": [
+  {
+   "trigger": "A speech asset, such as a system voice, is being downloaded.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html"
+  },
+  {
+   "trigger": "The weekly run removes purged assets, such as voices that a client marked as no longer needed.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html"
+  }
+ ],
+ "normal": "The man page describes short-lived work: it runs while speech assets download, and once a week to remove purged ones. Seeing it at other times does not match that description, but does not prove a problem.",
+ "fixes": [
+  {
+   "step": "If \"Speech Downloader is trying to modify your system settings\" keeps appearing on an older macOS, open Accessibility > Speech > System Voice > Customize and uncheck voices set to upgrade to enhanced quality.",
+   "risk": "Those voices stay at standard quality. The menu differs in newer macOS versions, and the prompt did not stop for everyone.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250057484"
+  },
+  {
+   "step": "To remove a downloaded voice in macOS 27, open System Settings > Accessibility > Read & Speak. Click the Info button next to System voice, click the voice name, swipe left on the voice, then click Delete.",
+   "risk": "The voice is unavailable until you download it again. Only voices that you downloaded can be deleted.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp2290"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Downloads of speech assets that go through its queue would probably fail or not start, and settings could not show their progress.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The weekly removal of voices marked as no longer needed would probably not happen, so they could stay on disk.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It hands download requests for speech assets to Apple's Software Update interface. Apple says that system voices are downloaded from Apple and need an internet connection. No source found names the exact servers.",
+ "mdm": [],
+ "history": "Its man page is dated April 1, 2017. No source found says when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/250057484",
+   "title": "Speech downloader is trying to modify your system settings",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users trace the repeated Speech Downloader prompt to this process and share the voice setting that stopped it for some.",
+   "quote": "The problem is a process called SpeechDataInstallerd.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256152635",
+   "title": "As of 9.30.25 Speech Downloader popups continue",
+   "site": "Apple Community",
+   "date": "2025",
+   "adds": "Shows that the Speech Downloader prompt was still being reported on macOS Tahoe 26.0.1.",
+   "quote": "As of 9.30.25 Speech Downloader popups continue",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "com.apple.dock.extra",
+ "pairs": [
+  [
+   "Helper of the Dock that loads Dock tile plug-ins from Apple's own apps. These plug-ins can change an app's Dock icon, badge or menu while the app is not running.",
+   "Dock helper that loads Dock tile plug-ins from Apple's apps, which can change an app's icon, badge or menu while closed."
+  ],
+  [
+   "It is an XPC service inside Dock.app. Apple documents that Dock tile plug-ins load in a system process at login, or when the app's tile is added to the Dock, but does not name the process. A security researcher reports that this process is reserved for Apple-signed apps, and that plug-ins from other developers load in com.apple.dock.external.extra. Its entitlements cover calendar notification counts, unread chats and call history, which probably serve badges of Apple apps.",
+   "This XPC service inside Dock.app is reserved for Apple-signed apps, a security researcher reports; Apple documents only that a system process loads Dock tile plug-ins, without naming it. Its entitlements cover calendar notification counts, unread chats and call history, probably for badges of Apple apps."
+  ],
+  [
+   "Login, or adding an app to the Dock. The system loads Dock tile plug-ins at these times.",
+   "Login, or adding an app to the Dock, when the system loads Dock tile plug-ins."
+  ],
+  [
+   "Dock icons, badges and Dock menu items that Apple apps supply through plug-ins would probably not update while those apps are closed.",
+   "Dock icons, badges and menu items from Apple apps' plug-ins would probably not update while those apps are closed."
+  ],
+  [
+   "Explains the split between the Apple and non-Apple plug-in processes, by the researcher credited with the CVE.",
+   "Explains the split between Apple and non-Apple plug-in processes, by the researcher credited with the CVE."
+  ],
+  [
+   "An old user report of high CPU use by this process.",
+   "Old user report of high CPU use."
+  ],
+  [
+   "An old user report of this process crashing.",
+   "Old user report of a crash."
+  ]
+ ]
+}

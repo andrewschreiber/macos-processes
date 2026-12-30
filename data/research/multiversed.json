@@ -1,0 +1,41 @@
+{
+ "slug": "multiversed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple system daemon that a third-party reference links to the T2 chip in Intel Macs, which runs bridgeOS. Its exact job, especially on Apple silicon, is not publicly documented.",
+ "summary_basis": "reported",
+ "role": "launchd runs it as root and keeps it alive, and the job registers no Mach services. It links Apple's MultiverseSupport framework. Its entitlements name the keystore, user session creation and loading, the Secure Enclave manager, the SMC and power management properties. They show what it may access, not what it does with that access.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/System/Library/MultiversePlugins",
+   "note": "Folder listed next to this daemon in a third-party reference. The source does not say what it holds or whether macOS 27 still has it.",
+   "source_url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "title": "Apple Internals (internals.tsv)",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Short glossary entry that places the daemon with the T2 chip, bridgeOS and RemoteXPC.",
+   "quote": "communication from macOS uses RemoteXPC; launchd service: com.apple.multiversed;",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

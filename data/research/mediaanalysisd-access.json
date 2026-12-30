@@ -1,0 +1,41 @@
+{
+ "slug": "mediaanalysisd-access",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a small Apple helper that passes media analysis requests or results between other software and the Mac's photo and video analysis system. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MediaAnalysisAccess framework. No launchd job was found for it, which fits a helper started on demand. It links CoreSpotlight and holds an entitlement for Spotlight photo attributes, so it probably reads or writes photo data in the Spotlight index. It also holds a private privacy (TCC) entitlement, but the services that entitlement covers are not known here.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "A user on Apple Community reported high CPU time from this process together with mediaanalysisd, on a laptop that was warm each morning. The cause is not known.",
+   "basis": "reported",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/255858610"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions-jp-prz.apple.com/thread/255858610",
+   "title": "mediaanalysisd and mediaanalysisd-access consume a lot of CPU time",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report of high CPU time that names this process. Seen only in search results; the page did not load.",
+   "quote": "mediaanalysisd and mediaanalysisd-access consume a lot of CPU time",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

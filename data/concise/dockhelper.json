@@ -1,0 +1,13 @@
+{
+ "slug": "dockhelper",
+ "pairs": [
+  [
+   "Probably a helper service that does work for the Dock in a separate process. Apple does not document its exact job.",
+   "Probably does work for the Dock in a separate process; Apple does not document its exact job."
+  ],
+  [
+   "DockHelper is an XPC service stored inside Dock.app, and its signing identifier is com.apple.dock.helper. It has no launchd job of its own and no entitlements. It links Apple's IconServices and Uninstall frameworks, so it may handle icons or app removal for the Dock, but no source found confirms this.",
+   "This XPC service inside Dock.app (com.apple.dock.helper) has no launchd job of its own and no entitlements. It links Apple's IconServices and Uninstall frameworks, so it may handle icons or app removal, but no source found confirms this."
+  ]
+ ]
+}

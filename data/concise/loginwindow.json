@@ -1,0 +1,77 @@
+{
+ "slug": "loginwindow",
+ "pairs": [
+  [
+   "Shows the login window, coordinates user authentication, and sets up the user session. It then stays running to manage Force Quit, logout, restart, and shutdown.",
+   "Shows the login window, coordinates authentication, sets up the user session, then manages Force Quit, logout, restart, and shutdown."
+  ],
+  [
+   "launchd starts it as the final part of system initialization. After a user is authenticated, it sets up the user environment and starts the Desktop, Dock, Finder, and login items. During logout it asks apps to quit, and it cancels the logout if a foreground app does not respond within 45 seconds. It also handles fast user switching and keeps the list of apps to reopen at the next login.",
+   "launchd starts it as the final part of system initialization. It also handles fast user switching and cancels a logout if a foreground app does not respond within 45 seconds."
+  ],
+  [
+   "Howard Oakley of The Eclectic Light Company says it should not use significant CPU or memory more than a few seconds after login. When a reader reported growing memory use, he suggested third-party software as a likely cause.",
+   "Howard Oakley of The Eclectic Light Company says it should not use significant CPU or memory more than a few seconds after login. He suggested third-party software as a likely cause of one reader's growing memory use."
+  ],
+  [
+   "A logout, restart, or shutdown: it has to quit every foreground and background user process.",
+   "A logout, restart, or shutdown: it must quit every foreground and background user process."
+  ],
+  [
+   "Your open apps and windows do not come back at the next login.",
+   "Open apps and windows do not come back."
+  ],
+  [
+   "If a logout or restart stops because an app does not respond, quit that app in the Force Quit window, then try again.",
+   "If an unresponsive app stops a logout or restart, quit it in the Force Quit window, then try again."
+  ],
+  [
+   "Force quitting a user's loginwindow logs that user out at once. Their apps close without saving, so data can be lost (reported in 2015).",
+   "Force quitting a user's loginwindow logs that user out at once and closes apps without saving, so data can be lost (reported in 2015)."
+  ],
+  [
+   "The login window, Force Quit window, and normal logout, restart, and shutdown steps probably depend on it.",
+   "The login window, Force Quit window, and normal logout, restart, and shutdown probably depend on it."
+  ],
+  [
+   "System-wide preferences. Login and logout hooks are set here, so unexpected LoginHook or LogoutHook keys deserve a check.",
+   "System-wide preferences, including login and logout hooks. Check unexpected LoginHook or LogoutHook keys."
+  ],
+  [
+   "List of apps to reopen at the next login.",
+   "Apps to reopen at the next login."
+  ],
+  [
+   "If true, shows a name and password dialog. If false, shows a list of users.",
+   "True shows a name and password dialog; false shows a list of users."
+  ],
+  [
+   "If true, the system ignores the special user name >console, which gives a command line interface.",
+   "If true, ignores the special user name >console, which gives a command line interface."
+  ],
+  [
+   "If true, disables the immediate Screen Lock functions.",
+   "If true, disables immediate Screen Lock."
+  ],
+  [
+   "Follows the process from startup to shutdown. The author answers reader questions about high resource use in the comments.",
+   "Follows the process from startup to shutdown; the author answers questions about high resource use in the comments."
+  ],
+  [
+   "Apple's older but detailed account of login, session setup, and how user processes are ended at logout.",
+   "Apple's older but detailed account of login, session setup, and how logout ends user processes."
+  ],
+  [
+   "Explains how sessions are switched and what several open sessions cost in resources.",
+   "Explains session switching and the resource cost of several open sessions."
+  ],
+  [
+   "Shows the log messages that mark each stage of logout and login. Based on macOS Sierra.",
+   "Shows the log messages for each stage of logout and login, based on macOS Sierra."
+  ],
+  [
+   "For admins: lists the login window options that device management can set, including access lists and scripts.",
+   "For admins: lists the login window options for device management, including access lists and scripts."
+  ]
+ ]
+}

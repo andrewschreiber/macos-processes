@@ -1,0 +1,83 @@
+{
+ "slug": "audiovisualthumbnailextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably makes the thumbnail images that Finder and other apps show for video and audio files. It is a Quick Look extension built into macOS.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension in the system ExtensionKit folder, not a launchd job. Its signing identifier places it under Quick Look thumbnails, and it holds a private Quick Look entitlement for video. It links Apple's media frameworks, including AVFoundation and VideoToolbox. No Apple page that describes this process by name was found.",
+ "features": [
+  "Quick Look",
+  "Finder icon previews",
+  "Video and audio files"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a folder with many video or audio files is shown and their thumbnails are not made yet.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "The QuickLook Video developer says a volume cannot be unmounted while Quick Look is making thumbnails of its files. If it is still blocked after a couple of minutes, this process may be holding a file open.",
+ "fixes": [
+  {
+   "step": "If a volume will not unmount, wait a couple of minutes for Quick Look and Spotlight to finish with its files.",
+   "risk": "No risk to data. The volume stays mounted while you wait.",
+   "basis": "reported",
+   "source_url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting"
+  },
+  {
+   "step": "If the volume is still blocked, quit the AudiovisualThumbnailExtension process, then eject again.",
+   "risk": "Thumbnails that are being made at that moment may be lost and stay generic until they are requested again.",
+   "basis": "reported",
+   "source_url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting"
+  },
+  {
+   "step": "As a last step, force unmount the volume.",
+   "risk": "Any app that is still writing to the volume can lose data. Close open files and stop copies first.",
+   "basis": "reported",
+   "source_url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Video and audio files would probably show generic icons instead of thumbnails.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting",
+   "title": "Troubleshooting, QuickLook Video wiki",
+   "site": "github.com",
+   "date": "2026-11-20",
+   "adds": "The developer of a video thumbnail add-on explains blocked volumes, missing thumbnails and Spotlight load.",
+   "quote": "Occasionally the AudiovisualThumbnailExtension process holds on to a handle to a file that it has tried to thumbnail.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/16/explainer-quicklook/",
+   "title": "Explainer: QuickLook",
+   "site": "eclecticlight.co",
+   "date": "2026-05-16",
+   "adds": "Explains how Finder requests thumbnails, how they are cached, and why some files get generic icons. Does not name this process.",
+   "quote": "the Finder requests it from the QuickLookThumbnailingDaemon",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

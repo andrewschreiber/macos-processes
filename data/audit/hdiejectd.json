@@ -1,0 +1,100 @@
+{
+ "slug": "hdiejectd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If it keeps running, run \"hdiutil info\" in Terminal to list attached disk images. Then eject the ones you no longer need in Finder. Risk: Listing changes nothing. Ejecting makes the files on that image unavailable, so save and close them first.",
+   "url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html",
+   "verdict": "overstated",
+   "why": "The page says 'info' displays any images currently attached and that eject is a synonym for detach. It never mentions hdiejectd, and the claim does not word the link to the daemon as an inference.",
+   "fix": "If it keeps running, an image may still be attached. Run \"hdiutil info\" in Terminal to list images, then eject unneeded ones.",
+   "risk": "Listing changes nothing. Ejecting makes the files on that image unavailable, so save and close them first.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Mounting disk images can fail. An Apple engineer says a process that mounts an image must be able to communicate with the XPC services of hdiejectd.",
+   "url": "https://developer.apple.com/forums/thread/655767",
+   "verdict": "supported",
+   "why": "The Apple DTS engineer says mounting a disk image requires that the process be able to communicate with the XPC services advertised by hdiejectd. The original poster's mount failed with 'Cannot start hdiejectd because app is sandboxed'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.hdiejectd.plist: The launchd job that defines the daemon and its services.",
+   "url": "https://developer.apple.com/forums/thread/655767",
+   "verdict": "supported",
+   "why": "The engineer cites this exact plist path for the XPC services advertised by the hdiejectd daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Read from DMG from sandboxed app\" (2020-07) is about this process (score 1/2). An Apple engineer explains why a sandboxed app logs that it cannot start hdiejectd and fails to mount an image. Quote: Mounting a disk image requires that the process be able to communicate with the various XPC services advertised by the hdiejectd daemon",
+   "url": "https://developer.apple.com/forums/thread/655767",
+   "verdict": "supported",
+   "why": "The July 2020 thread covers a sandboxed app that logs it cannot start hdiejectd, and the engineer explains why. The quote matches.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"DeMystifyinG the DMG file format\" (2013-06-12) is about this process (score 1/2). Describes the DMG format and the helper processes that older OS X versions used to mount images. Quote: When attaching a DMG, the DiskImages private framework spawns diskimages-helper and hdiejectd.",
+   "url": "https://newosxbook.com/DMG.html",
+   "verdict": "supported",
+   "why": "The page is dated 6/12/13, describes the DMG format, and has a section on mounting that contains the exact quote about diskimages-helper and hdiejectd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Suspicious Package FAQ\" (null) is about this process (score 0/2). A real app explains why its Quick Look extension needs access to this daemon's service. Quote: This allows the Quick Look extension to attach the disk image embedded in a macOS full installer package",
+   "url": "https://mothersruin.com/software/SuspiciousPackage/faq.html",
+   "verdict": "supported",
+   "why": "The FAQ lists the entitlement com.apple.system.hdiejectd.xpc for the Quick Look extension and gives the quoted reason. The process appears only in that entitlement table.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Mac USB History\" (2011-10-14) is about this process (score 0/2). Mentions a hdiejectd.log file on Mac OS X 10.6 as a possible forensic source. Historical only. Quote: In Mac OS X 10.6 you can look in the sidebar plist as I earlier said or look in the hdiejectd.log",
+   "url": "https://www.forensicfocus.com/forums/general/mac-usb-history/",
+   "verdict": "supported",
+   "why": "A post dated 14 October 2011 contains the quote and suggests hdiejectd.log on Mac OS X 10.6 as a place to look. The process is only mentioned in passing.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

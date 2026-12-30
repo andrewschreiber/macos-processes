@@ -1,0 +1,124 @@
+{
+ "slug": "passd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's background service for Apple Pay and Wallet on the Mac. It manages payment and pass operations for Safari, apps and System Settings.",
+ "summary_basis": "documented",
+ "role": "passd runs as a launchd agent for the logged-in user, and its man page says users cannot use it directly. Its Mach services cover the pass library, in-app payment, payment continuity, a cloud store and push messages. Its entitlements include access to the NFC and Secure Element services and to iCloud. A 2025 Mac log on the Apple Developer Forums shows it accepting a connection from the payment sheet during a Safari purchase.",
+ "features": [
+  "Apple Pay in Safari and apps",
+  "Wallet & Apple Pay in System Settings",
+  "Wallet sync in iCloud",
+  "Paying on the Mac with an iPhone or Apple Watch"
+ ],
+ "busy": [
+  {
+   "trigger": "An Apple Pay purchase in Safari. A Mac log shows passd checking the Secure Element state and account data while the payment sheet is open.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/774ba4af-484e-4495-ba5a-4532e0437c77"
+  },
+  {
+   "trigger": "iCloud account changes. The same log shows repeated account change notices and a failed cloud store setup with the message \"Wallet dataclass disabled\".",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/774ba4af-484e-4495-ba5a-4532e0437c77"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Apple Pay is off because security settings were modified, install macOS updates. Then open System Settings > General > Software Update, click the info button next to Automatic Updates, and turn on system data and security updates.",
+   "risk": "Needs a restart. If the option is already on, Apple says to turn it off, turn it on again, and restart.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/HT209016"
+  },
+  {
+   "step": "Check for a changed security state: run csrutil status, csrutil authenticated-root status and DevToolsSecurity -status. An Apple engineer says Apple Pay cannot work with a broken system volume seal, and that Developer Mode disables it.",
+   "risk": "These commands only read the state. Turning Developer Mode off can affect debugging tools.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/828090"
+  },
+  {
+   "step": "Read its messages after a failed payment: log show --predicate 'subsystem == \"com.apple.passd\"' --last 1h --info --debug",
+   "risk": "Changes nothing. The output can hold account or payment details, so review it before you share it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/828090"
+  }
+ ],
+ "setting": "No single switch for passd was found. For iCloud cards: System Settings > your name > iCloud > See All > Wallet. To stop payments from the Mac through an iPhone: on the iPhone, Wallet & Apple Pay settings, turn off Allow Payments on Mac.",
+ "breaks": [
+  {
+   "what": "Apple Pay and Wallet operations on the Mac, which the man page says this daemon manages.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Probably also payments that start on the Mac and finish on an iPhone or Apple Watch, because passd offers the payment-continuity service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Passes/passes23.sqlite",
+   "note": "PassKit database. Researchers report that it holds Apple Pay transaction records synced from the iPhone.",
+   "source_url": "https://cmdresearch.org/posts/privacy-thats-iphone-not-your-mac/"
+  },
+  {
+   "path": "~/Library/Passes/Cards/",
+   "note": "Pass bundles, each with its own pass.json file.",
+   "source_url": "https://cmdresearch.org/posts/privacy-thats-iphone-not-your-mac/"
+  }
+ ],
+ "network": "A 2025 Mac log shows passd using a configuration address on smp-device-content.apple.com, with a check of supported payment regions. Its entitlements also cover iCloud (CloudKit) and Apple push notifications. No full list of its hosts was found.",
+ "mdm": [
+  {
+   "key": "SkipSetupItems: Payment",
+   "effect": "Skips the Apple Pay pane in Setup Assistant on macOS 10.12.4 and later. It does not turn off passd or Apple Pay.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/other/skipkeys.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/828090",
+   "title": "Apple Pay disabled after 26.6 beta update",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "An Apple engineer lists the security checks and the passd log command for a disabled Apple Pay.",
+   "quote": "log show --predicate 'subsystem == \"com.apple.passd\"' --last 1h --info --debug",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://cmdresearch.org/posts/privacy-thats-iphone-not-your-mac/",
+   "title": "Privacy. That's iPhone. Not your Mac.",
+   "site": "cmdresearch",
+   "date": "2026-11-05",
+   "adds": "Reports how Wallet data on a Mac is protected. Apple said it did not identify a security vulnerability.",
+   "quote": "brokered access through `passd` with entitlement checks on the caller",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/content/attachment/774ba4af-484e-4495-ba5a-4532e0437c77",
+   "title": "Log of a failed Apple Pay payment in Safari on a Mac",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Raw log that shows what passd does before, during and after a failed payment.",
+   "quote": "passd: [ com.apple.passkit: Connections] PDServer: accepting connection from pid 1047.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

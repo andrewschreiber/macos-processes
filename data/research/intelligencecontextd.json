@@ -1,0 +1,52 @@
+{
+ "slug": "intelligencecontextd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gathers context about the user and the state of the device from various sources, so that other parts of macOS can use it.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user, and its man page points to intelligenceflowd as the related process. Its launchd job offers services for general context, UI context and entity feeds. Its entitlements cover Siri settings, Shortcuts, calendars, contacts, HomeKit, location and on-device model inference. They also include screen capture without a prompt, so that access is part of Apple's signed build, but it does not show when or whether the screen is captured.",
+ "features": [
+  "Apple Intelligence",
+  "Siri",
+  "Shortcuts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. Which servers it contacts, if any, is not documented.",
+ "mdm": [],
+ "history": "Its man page is dated June 10, 2024.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://coreguard.app/insights/apple-intelligence-daemons-mac/",
+   "title": "intelligenceplatformd High CPU on macOS Tahoe",
+   "site": "coreguard.app",
+   "date": "2026-07-11",
+   "adds": "Compares the related intelligence daemons and their roles. Written by the vendor of a Mac health monitor.",
+   "quote": "It brokers context for intelligence sessions, including UI context according to its Tahoe manifest",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/intelligencecontextd.8.html",
+   "title": "intelligencecontextd(8) man page",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Online copy of Apple's man page, readable without a Mac.",
+   "quote": "This is a daemon that retrieves contextual information from various sources.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

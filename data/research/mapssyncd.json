@@ -1,0 +1,71 @@
+{
+ "slug": "mapssyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles the user data of the Maps app and syncs it through iCloud.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user, separate from the Maps app window. It offers Mach services for the MapsSync store, cache and sync service. Its entitlements cover CloudKit and Apple push notifications. Apple says Maps syncs pinned locations, recents, visited places and guides with end-to-end encryption, for users who sign in with two-factor authentication.",
+ "features": [
+  "Maps",
+  "Pinned locations and guides in Maps",
+  "Recents in Maps",
+  "Visited Places in Maps",
+  "iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Maps data changes on this Mac or on another device with the same Apple Account, because it then has data to sync.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably pinned locations, guides, recents and visited places in Maps stop syncing between this Mac and other devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Maps may fail to load or save this data on the Mac, because the man page says the process also handles user data operations.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It syncs Maps user data with iCloud, according to its man page. Its entitlements and Mach services show that it uses CloudKit and the Apple Push Notification service. No source found lists its exact hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://docs.veertu.com/anka/anka-virtualization-cli/getting-started/creating-vms/optimizing-your-vm/",
+   "title": "Optimizing your VM",
+   "site": "docs.veertu.com",
+   "date": null,
+   "adds": "For VM image builders: lists this agent among services to disable. The scripts require SIP off and warn against unmodified use.",
+   "quote": "com.apple.Maps.mapssyncd",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/Subito-it/Mendoza/blob/master/docs/ios27-simulator-services.md",
+   "title": "Mendoza: iOS 27 simulator services",
+   "site": "github.com",
+   "date": "2026-08-25",
+   "adds": "Memory audit of an idle iOS 27 simulator, not macOS. Lists the job as registered but not running.",
+   "quote": "com.apple.Maps.mapssyncd | Maps background sync",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

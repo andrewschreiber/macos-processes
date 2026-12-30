@@ -1,0 +1,41 @@
+{
+ "slug": "appleaccounttransparencyd",
+ "pairs": [
+  [
+   "Stores and retrieves Apple Account transparency events for the signed-in user, and hands them to approved system software that asks for them.",
+   "Stores Apple Account transparency events for the signed-in user and provides them to approved system software."
+  ],
+  [
+   "It is a per-user agent that launchd starts on demand. Other software reaches it only through the com.apple.appleaccount.transparency Mach service. Clients with the basic entitlement can fetch the user's events, while clients that also hold a utility entitlement can create, change and delete them. Apple's man page does not say what counts as a transparency event or which apps show them.",
+   "Launchd starts this per-user agent on demand, and other software reaches it only through the com.apple.appleaccount.transparency Mach service. Clients with the basic entitlement can fetch events, those that also hold a utility entitlement can create, change and delete them, and Apple's man page does not define a transparency event or say which apps show them."
+  ],
+  [
+   "The man page is dated March 10, 2026. A MacRumors forum commenter listed an Apple Account Transparency daemon as new in the iOS 26.5 betas. The first macOS version that included it is not confirmed.",
+   "The man page is dated March 10, 2026. A MacRumors forum commenter listed the daemon as new in the iOS 26.5 betas. The first macOS version with it is not confirmed."
+  ],
+  [
+   "Its entitlements allow outgoing network connections and Apple Push Notification service connections, and it registers a Mach service whose name ends in .aps. The servers it contacts and the reason are not documented.",
+   "Its entitlements allow outgoing connections and Apple Push Notification service connections, and it registers a Mach service whose name ends in .aps. Which servers it contacts, and why, is not documented."
+  ],
+  [
+   "System software that asks this service for Apple Account transparency events would probably get no answer. Which visible features depend on it is not known.",
+   "System software that requests these events would probably get no answer. Which visible features depend on it is not known."
+  ],
+  [
+   "SQLite database that keeps the transparency events for the current user.",
+   "SQLite database of the current user's transparency events."
+  ],
+  [
+   "The launchd property list that registers the agent.",
+   "Launchd property list that registers the agent."
+  ],
+  [
+   "Web copy of Apple's man page, with the entitlements that clients need and the database path.",
+   "Web copy of Apple's man page, with client entitlements and the database path."
+  ],
+  [
+   "A reader comment, not the article, lists the daemon among changes found in the iOS 26.5 betas.",
+   "A reader comment, not the article, lists the daemon among iOS 26.5 beta changes."
+  ]
+ ]
+}

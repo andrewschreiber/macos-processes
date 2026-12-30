@@ -1,0 +1,85 @@
+{
+ "slug": "ctkahp",
+ "pairs": [
+  [
+   "The smart card agent of Apple's CryptoTokenKit. It performs smart card tasks for users and provides authentication hints to other parts of macOS.",
+   "Apple's CryptoTokenKit agent, which performs smart card tasks for users and gives authentication hints to other parts of macOS."
+  ],
+  [
+   "The same program has two launchd jobs: an agent that runs as the logged-in user and a daemon that runs as root. Both offer a service named AuthenticationHintsProvider, and the daemon also offers one named IntermediateKey. In a developer's log, an event for a card removal links a user name to a token. Its entitlements also cover FileVault, secure tokens and Platform SSO storage, so it probably takes part in those sign-in paths too.",
+   "It runs as two launchd jobs, a logged-in user agent and a root daemon; both offer the service AuthenticationHintsProvider, and the daemon also offers IntermediateKey. Its entitlements also cover FileVault, secure tokens and Platform SSO storage, so it probably takes part in those sign-in paths too."
+  ],
+  [
+   "Its man page is dated November 2, 2016, and a copy from macOS Mojave has the same text.",
+   "Its man page is dated November 2, 2016, and is unchanged in a macOS Mojave copy."
+  ],
+  [
+   "Set allowSmartCard to false in a com.apple.security.smartcard configuration profile, then restart. This turns off smart cards for login, authorization and screen saver unlock. Apple does not say that it stops this process.",
+   "Set allowSmartCard to false in a com.apple.security.smartcard configuration profile, then restart. Apple does not say that this stops the process."
+  ],
+  [
+   "A token extension does not answer. One log shows repeated connection attempts for about 34 seconds before it gives up with CryptoTokenKit error -7.",
+   "A token extension does not answer. One log shows repeated connection attempts for about 34 seconds, then CryptoTokenKit error -7."
+  ],
+  [
+   "To get more detail on smart card problems, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true",
+   "To get more detail on problems, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true"
+  ],
+  [
+   "This changes a system-wide setting and needs admin rights. Set the value back to false when done.",
+   "System-wide change that needs admin rights. Set it back to false when done."
+  ],
+  [
+   "If macOS asks to pair each time a card or key is inserted, turn off the prompt: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool FALSE",
+   "If macOS asks to pair at every card or key insertion, turn off the prompt: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool FALSE"
+  ],
+  [
+   "Users no longer get the prompt to pair when a card or key is inserted.",
+   "Users no longer get the pairing prompt."
+  ],
+  [
+   "For developers whose token extension fails: check that the extension's bundle ID is an immediate child of the container app's bundle ID.",
+   "If your own token extension fails, check that its bundle ID is an immediate child of the container app's bundle ID."
+  ],
+  [
+   "Changing a bundle ID affects signing and provisioning. This fixed the extension for two developers, but the thread does not tie it to the ctkahp symptoms.",
+   "Affects signing and provisioning. This fixed the extension for two developers, but the thread does not tie it to the ctkahp symptoms."
+  ],
+  [
+   "Smart card login, authorization and screen unlock would probably fail or lose the link between card and user.",
+   "Smart card login, authorization and screen unlock would probably fail or lose the card-user link."
+  ],
+  [
+   "With its jobs disabled in a macOS guest, SecurityAgent logged repeated failed lookups of the daemon's service at login. Enabling the jobs did not remove that system's two-minute login delay.",
+   "With its jobs disabled in a macOS guest, SecurityAgent logged repeated failed lookups of the daemon's service at login. Enabling them did not remove the two-minute login delay."
+  ],
+  [
+   "System-wide smart card settings, such as pairing prompt, logging and certificate trust. Not confirmed as a file that this process itself reads.",
+   "System-wide smart card settings, such as pairing prompt, logging and certificate trust. Not confirmed that this process reads it."
+  ],
+  [
+   "Optional admin file for attribute mapping and the group exempt from enforcement. Not confirmed as a file that this process itself reads.",
+   "Optional admin file for attribute mapping and the group exempt from enforcement. Not confirmed that this process reads it."
+  ],
+  [
+   "If false, smart cards are disabled for logins, authorizations and screen saver unlocking. Other uses, such as signing email, still work. Needs a restart.",
+   "If false, disables smart cards for logins, authorizations and screen saver unlocking, but not other uses, such as signing email. Needs a restart."
+  ],
+  [
+   "If false, users do not get the pairing dialog. Existing pairings still work.",
+   "If false, hides the pairing dialog. Existing pairings still work."
+  ],
+  [
+   "If true, a user can only log in or authenticate with a smart card.",
+   "If true, users can only log in or authenticate with a smart card."
+  ],
+  [
+   "Shows ctkahp log output while a token's certificates go missing, plus a bundle ID fix for a related extension failure.",
+   "Shows ctkahp logs while a token's certificates go missing, plus a bundle ID fix for a related extension failure."
+  ],
+  [
+   "For VM builders: tests a slow guest login with this process's jobs disabled and enabled. The blocking call was not traced.",
+   "For VM builders: tests a slow guest login with these jobs disabled and enabled. The blocking call was not traced."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "contactscorespotlightextension",
+ "pairs": [
+  [
+   "Probably adds your contacts to the Core Spotlight index, and rebuilds those entries when the system asks, so that Spotlight can find people.",
+   "Probably adds your contacts to the Core Spotlight index, and rebuilds those entries on system request, so Spotlight finds people."
+  ],
+  [
+   "It is a sandboxed app extension inside Apple's Contacts framework, not inside the Contacts app. It links the Contacts and Core Spotlight frameworks and holds private entitlements for both. Apple documents that the system can run an app's reindexing extension when index data is missing or outdated and the app is not running. This extension probably fills that role for contacts, but no source found names it.",
+   "It is a sandboxed app extension inside Apple's Contacts framework, not the Contacts app, and holds private entitlements for Contacts and Core Spotlight, both of which it links. No source found names it as the reindexing extension for contacts."
+  ],
+  [
+   "Probably when the system asks for contact entries to be indexed again, because the index is missing or needs updated data. Apple describes this trigger for reindexing extensions in general.",
+   "Probably when the system asks to reindex contacts because the index is missing or outdated, Apple's general trigger for reindexing extensions."
+  ],
+  [
+   "Contacts in Spotlight results could be missing or out of date. Search inside the Contacts app may be unaffected, because one test found that it does not directly involve Core Spotlight.",
+   "Contacts in Spotlight results could be missing or outdated. Search inside Contacts may be unaffected, as one test found it does not directly involve Core Spotlight."
+  ],
+  [
+   "Log tests of Contacts search on macOS 26.5.2. It does not name this process and found no indexing extension for Contacts.",
+   "Log tests of Contacts search on macOS 26.5.2, which do not name this process and found no Contacts indexing extension."
+  ]
+ ]
+}

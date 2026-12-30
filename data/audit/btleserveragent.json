@@ -1,0 +1,74 @@
+{
+ "slug": "btleserveragent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Siri or dictation is in use through connected AirPods, so voice audio arrives over Bluetooth LE.",
+   "url": "https://www.rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop",
+   "verdict": "overstated",
+   "why": "The page says BTLEServerAgent handles DoAP, the AirPods service used for Siri and dictation. It does not say this makes the process busy, and the claim is worded as fact rather than as an inference.",
+   "fix": "Siri or dictation may be in use through AirPods, which send voice audio over Bluetooth LE.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Siri and dictation audio from AirPods over Bluetooth LE would probably stop working.",
+   "url": "https://www.rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop",
+   "verdict": "supported",
+   "why": "The page says BTLEServerAgent is the process responsible for DoAP, the service used for Siri and dictation. The claim says 'probably', so it is marked as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2022-32945, Core Bluetooth, An app may be able to record audio with paired AirPods. Apple does not name this process. The link comes from the write-up by the credited researcher, which does not cite this ID., fixed in macOS Ventura 13, names-component",
+   "url": "https://support.apple.com/en-us/HT213488",
+   "verdict": "supported",
+   "why": "Apple's macOS Ventura 13 page lists CVE-2022-32945 under Core Bluetooth with this exact impact, credited to Guilherme Rambo. It does not name the process. The researcher's write-up cites only CVE-2022-32946.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri\" (2022-10-25) is about this process (score 1/2). The researcher's own account of the process, its audio service, the missing check and Apple's fix. Quote: The system process responsible for handling of the DoAP protocol on Apple's platforms is BTLEServerAgent",
+   "url": "https://www.rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop",
+   "verdict": "supported",
+   "why": "The page contains the quote and covers the process, its Mach service, the missing entitlement check and the fix. The process is one of several subjects, next to the iOS flaw and the DoAP protocol.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"SiriSpy Bug\" (2022-11-04) is about this process (score 1/2). Short summary of the flaw, with reader comments on Apple's bug bounty payment. Quote: BTLEServerAgent did not have any entitlement checks or TCC prompts in place",
+   "url": "https://mjtsai.com/blog/2022/11/04/sirispy-bug/",
+   "verdict": "supported",
+   "why": "The post is dated November 4, 2022 and contains the quote. It excerpts the write-up, and its reader comments criticize the size of Apple's bounty payment.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

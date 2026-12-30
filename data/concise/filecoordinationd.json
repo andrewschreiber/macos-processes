@@ -1,0 +1,53 @@
+{
+ "slug": "filecoordinationd",
+ "pairs": [
+  [
+   "Coordinates file access between apps and processes, so that two of them do not act on the same file at once. It serves Foundation's NSFileCoordinator class.",
+   "Coordinates file access between processes, so that two do not act on the same file at once. Serves Foundation's NSFileCoordinator class."
+  ],
+  [
+   "It is a system-wide daemon that launchd runs as root. When an app reads or writes a file through NSFileCoordinator, the daemon messages the registered file presenters, which are objects in other processes that asked to be told about that file. The coordinated action runs after those presenters respond. Its launchd job also offers a service named com.apple.ProgressReporting, and its entitlements cover iCloud Drive storage (Mobile Documents) and files whose contents are not on the disk (dataless files).",
+   "launchd runs it as root, system-wide; it messages registered file presenters (objects in other processes that asked to be told about a file), and the coordinated action runs after they respond. Its launchd job also offers a service named com.apple.ProgressReporting, and its entitlements cover iCloud Drive storage (Mobile Documents) and files whose contents are not on the disk (dataless files)."
+  ],
+  [
+   "Apple's File System Programming Guide says file coordinators are supported in macOS 10.7 and later. The daemon's man page is dated March 15, 2011.",
+   "Apple's File System Programming Guide says macOS 10.7 and later support file coordinators. The man page is dated March 15, 2011."
+  ],
+  [
+   "If Empty Trash hangs, run \"sudo lsof | grep Trash\" in Terminal to see which process holds the item open. One user found filecoordinationd holding a Photos library there.",
+   "If Empty Trash hangs, run \"sudo lsof | grep Trash\" in Terminal to see which process holds the item open. One user found filecoordinationd holding a Photos library."
+  ],
+  [
+   "The command only lists open files. It shows the holder but does not fix the hang.",
+   "Only lists open files; does not fix the hang."
+  ],
+  [
+   "For developers: if an app hangs when it moves a file to the Trash, do not wrap FileManager.trashItem in an NSFileCoordinator block. One developer reported this deadlock on macOS Catalina, but not on Mojave.",
+   "For developers: if an app hangs moving a file to the Trash, do not wrap FileManager.trashItem in an NSFileCoordinator block. One developer reported this deadlock on macOS Catalina, but not on Mojave."
+  ],
+  [
+   "Your own code no longer coordinates that move, so other processes may not be told about it.",
+   "Other processes may not be told about the move."
+  ],
+  [
+   "Apps that use NSFileCoordinator would probably stall or get errors when they open, save or move files.",
+   "Apps that use NSFileCoordinator would probably stall or get errors opening, saving or moving files."
+  ],
+  [
+   "File presenters would probably not hear about changes that other processes make to their files.",
+   "File presenters would probably not hear about other processes' changes to their files."
+  ],
+  [
+   "Uses lsof to show the daemon holding a Photos library in the Trash on macOS 13.",
+   "lsof shows the daemon holding a Photos library in the Trash on macOS 13."
+  ],
+  [
+   "Apple's explanation of coordinators and presenters, the mechanism that this daemon serves.",
+   "Apple's explanation of coordinators and presenters."
+  ],
+  [
+   "Developers describe a file coordination deadlock on Catalina, with a stack trace and a workaround.",
+   "Developers describe the Catalina deadlock, with a stack trace and a workaround."
+  ]
+ ]
+}

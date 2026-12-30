@@ -1,0 +1,13 @@
+{
+ "slug": "spotlightsettingsintentsextension",
+ "pairs": [
+  [
+   "Probably offers Spotlight's settings as App Intents, the actions that other parts of macOS such as Shortcuts can run.",
+   "Probably offers Spotlight's settings as App Intents, actions that Shortcuts and other parts of macOS can run."
+  ],
+  [
+   "It is a sandboxed ExtensionKit extension that ships with macOS and links Apple's AppIntents framework. It has no launchd job, so another part of the system probably starts it on demand. Its private entitlements concern which app its intents are attributed to. We found no public page that describes it, and which actions it offers is not known.",
+   "This sandboxed ExtensionKit extension has no launchd job, so another part of the system probably starts it on demand. Its private entitlements concern which app its intents are attributed to; we found no public page describing it, and which actions it offers is not known."
+  ]
+ ]
+}

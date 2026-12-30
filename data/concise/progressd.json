@@ -1,0 +1,33 @@
+{
+ "slug": "progressd",
+ "pairs": [
+  [
+   "Syncs Apple school data for ClassKit: classes, class members, student handouts and progress data, between student and teacher Managed Apple Accounts.",
+   "Syncs ClassKit school data (classes, members, student handouts, progress) between student and teacher Managed Apple Accounts."
+  ],
+  [
+   "Apple's man page calls it the macOS ClassKit sync agent. ClassKit lets educational apps publish activities that teachers can assign in Apple's Schoolwork app, and report student progress on them. Apple says teacher and student devices in this system communicate through iCloud. The process is a launchd agent, so it runs as the logged-in user, not as root.",
+   "ClassKit lets educational apps publish activities that teachers can assign in Apple's Schoolwork app, and report student progress on them. The process is a launchd agent that runs as the logged-in user, not as root."
+  ],
+  [
+   "The progressd man page is dated September 24, 2018. Apple lists the ClassKit framework for developers as available on the Mac from macOS 11.0.",
+   "The man page is dated September 24, 2018. Apple lists the ClassKit framework as available to Mac developers from macOS 11.0."
+  ],
+  [
+   "Schools only, and only for progress data: Apple School Manager > Access Management > Apple Services > Privacy & Security > Student Progress Data in Schoolwork. Apple does not say that this stops the process.",
+   "Schools only, for progress data only: Apple School Manager > Access Management > Apple Services > Privacy & Security > Student Progress Data in Schoolwork. Apple does not say this stops the process."
+  ],
+  [
+   "Apple says ClassKit devices communicate through iCloud. The process also has CloudKit and Apple push entitlements, so it probably syncs through CloudKit and gets push notifications. No source found lists the exact hosts that progressd contacts.",
+   "Apple says ClassKit devices communicate through iCloud. CloudKit and Apple push entitlements suggest it probably syncs through CloudKit and gets push notifications. No source found lists its exact hosts."
+  ],
+  [
+   "Probably syncing classes, handouts or progress data for a school's Managed Apple Account. No public report of high resource use was found.",
+   "Probably syncing school data for a Managed Apple Account. No public report of high resource use was found."
+  ],
+  [
+   "Sync of classes, class members, student handouts and progress data on this Mac would probably stop, because the man page gives this job to progressd.",
+   "ClassKit sync on this Mac would probably stop, because the man page gives this job to progressd."
+  ]
+ ]
+}

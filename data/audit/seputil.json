@@ -1,0 +1,24 @@
+{
+ "slug": "seputil",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Start iOS 16 and 17 guests again by Lakr233 · Pull Request #1299\" (2026-12-24) is about this process (score 1/2). Describes how seputil on iOS requests the Secure Enclave firmware load. About iOS guests, not macOS; closed unmerged and untested. Quote: seputil of iOS 16 and 17 asks the kernel to load the SEP firmware with 3 numbers",
+   "url": "https://github.com/Lakr233/vphone-cli/pull/1299",
+   "verdict": "overstated",
+   "why": "The quote is on the page, the pull request was opened and closed on 2026-12-24 without merging, and it covers iOS guests only. But 'untested' is too strong: the author added unit tests and says only 'Not tested on a guest yet.'",
+   "fix": "Describes how seputil on iOS 16 and 17 requests the Secure Enclave firmware load. Closed unmerged; not tested on a guest.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: it says the iOS tool asks the kernel to load the Secure Enclave firmware during startup, with no condition. The cited pull request says seputil left the load out when iBoot had already put the firmware into memory. It describes the request only for iOS 16 and 17 guests started without iBoot."
+ ],
+ "summary_fix": null,
+ "role_fix": "Its entitlements allow access to Apple's private Secure Enclave manager (applesepmanager) and to information about loaded kernel extensions. A developer working with iOS 16 and 17 virtual machines reports that the iOS tool of the same name asks the kernel to load the Secure Enclave firmware during startup, unless the boot loader has already put it into memory. No source found confirms that it does the same on a Mac. The job label suggests a link to random number seeding, but no source found explains what the job does."
+}

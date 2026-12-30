@@ -1,0 +1,22 @@
+{
+ "slug": "dmd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"WHAT IS DMD and how did it get on my Mac?\" (2021-11-24) is about this process (score 2/2). Clears up the mix-up with the D compiler, also called dmd. Its device enrollment remark is a guess. Quote: I have no idea what com.apple.dmd does, and I don't know if anyone else does either.",
+   "url": "https://forum.dlang.org/post/acygedsyvbhgaztxhhky@forum.dlang.org",
+   "verdict": "supported",
+   "why": "The thread title and 2021-11-24 date match, and the quote is on the page. The thread is about Apple's com.apple.dmd in /usr/libexec, says it is unrelated to the D compiler, and offers device enrollment only as speculation from a 2017 WWDC slide PDF.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

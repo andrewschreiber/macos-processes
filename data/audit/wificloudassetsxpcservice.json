@@ -1,0 +1,22 @@
+{
+ "slug": "wificloudassetsxpcservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 2/2). Shows the value of the asset entitlement: the single asset type com.apple.MobileAsset.WiFi. Quote: com.apple.private.assets.accessible-asset-types[0]: com.apple.MobileAsset.WiFi",
+   "url": "https://newosxbook.com/ent.php?exec=%2FSystem%2FLibrary%2FPrivateFrameworks%2FWiFiPolicy.framework%2FXPCServices%2FWiFiCloudAssetsXPCService.xpc%2FContents%2FMacOS%2FWiFiCloudAssetsXPCService&osVer=MacOS18",
+   "verdict": "supported",
+   "why": "The page lists this exact executable path for MacOS18. It shows com.apple.private.assets.accessible-asset-types[0]: com.apple.MobileAsset.WiFi as the only asset type entry, and also com.apple.wifi.cloudasset-access.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

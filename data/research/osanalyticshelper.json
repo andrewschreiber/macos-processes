@@ -1,0 +1,99 @@
+{
+ "slug": "osanalyticshelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Writes crash reports, memory reports and other diagnostic logs to disk, and supports reporting analytics and diagnostics to Apple.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root in a sandbox. Security researchers report that ReportCrash calls it when a process crashes, and that it then creates the log file for both system and user processes. A 2020 system log also shows it writing a JetsamEvent report after the kernel ended a process over memory use. Its man page says Apple uses the reports to improve its products.",
+ "features": [
+  "Crash reports in Console",
+  "Mac Analytics sharing (Analytics & Improvements)",
+  "JetsamEvent memory reports"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or system process crashes. ReportCrash calls this process to write the crash report.",
+   "basis": "reported",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  },
+  {
+   "trigger": "The kernel ends a process over memory use (a jetsam event). The log then shows this process trying to write a jetsam report.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/08/06/catalina-10-15-6-is-prone-to-kernel-panics-from-a-memory-leak/"
+  }
+ ],
+ "normal": "Activity right after a crash or a jetsam event matches its reported job. If it is active again and again, look at the newest files in the DiagnosticReports folders. They name the process that is failing.",
+ "fixes": [
+  {
+   "step": "Open /Library/Logs/DiagnosticReports and ~/Library/Logs/DiagnosticReports and sort by date. If one app or process keeps appearing, update or repair that software, because its crashes are what trigger the reports.",
+   "risk": "Reading the reports changes nothing. Keep them if you plan to contact the developer or Apple, since they are the evidence.",
+   "basis": "inferred",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sending analytics to Apple. Apple does not say that it stops reports from being written on the Mac.",
+ "breaks": [
+  {
+   "what": "Crash reports and jetsam reports would probably not be written to disk, so there would be less evidence for finding the cause of a crash.",
+   "basis": "inferred",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Logs/DiagnosticReports/",
+   "note": "Crash reports for system processes, owned by root. JetsamEvent reports were also saved here on macOS 10.15.",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  },
+  {
+   "path": "~/Library/Logs/DiagnosticReports/",
+   "note": "Crash reports for processes of the user. A temporary file with a leading dot is created here first.",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  },
+  {
+   "path": "/Library/OSAnalytics/",
+   "note": "One of the few places that its sandbox profile lets it write to, according to the researchers.",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  },
+  {
+   "path": "/System/Library/Sandbox/Profiles/com.apple.osanalyticshelper.sb",
+   "note": "Its sandbox profile, which limits what it can read and write.",
+   "source_url": "https://www.iru.com/blog/crashone-cve-2025-24277-macos-sandbox-escape"
+  }
+ ],
+ "network": "It has the entitlement for outgoing network connections. Its man page says it supports reporting diagnostics, which Apple uses. No source found lists the servers that this process itself contacts.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "If false, the Mac does not automatically submit diagnostic reports to Apple. Available from macOS 10.13. Apple does not say that it stops local reports.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Its man page is dated March 9, 2017. In November 2025, researchers wrote that Apple had put its log-writing service behind a private entitlement as part of the fix for CVE-2025-24277.",
+ "cves": [
+  {
+   "id": "CVE-2025-24277",
+   "component": "Crash Reporter",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2020/08/06/catalina-10-15-6-is-prone-to-kernel-panics-from-a-memory-leak/",
+   "title": "Catalina 10.15.6 is prone to kernel panics from a memory leak",
+   "site": "The Eclectic Light Company",
+   "date": "2020-08-06",
+   "adds": "Log lines show this process writing jetsam reports during a real memory leak, with reader reports in the comments.",
+   "quote": "osanalyticshelper Attempting to write jetsam report",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

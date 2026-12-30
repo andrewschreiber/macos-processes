@@ -1,0 +1,102 @@
+{
+ "slug": "cvmcompiler-opengl",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper that does compile work for CVMServer, the system service that turns OpenGL shaders into native code when an app renders them on the CPU.",
+ "summary_basis": "reported",
+ "role": "Apple's man page calls it a transient daemon that performs tasks controlled by CVMServer. It has no configuration options, and Apple says users should not run it manually. On this system, four launchd agents run it as the logged-in user, with job names for arm64 and x86_64. The binary is inside the OpenGL framework and links Apple's GPUCompiler framework.",
+ "features": [
+  "Apps that use OpenGL"
+ ],
+ "busy": [
+  {
+   "trigger": "An app uses an OpenGL operation that falls back from the GPU to software rendering. A SideFX staff member gave this explanation for Houdini in 2016.",
+   "basis": "reported",
+   "source_url": "https://www.sidefx.com/forum/topic/42966"
+  },
+  {
+   "trigger": "One user traced a spike of CVMCompiler to Firefox Nightly on Mac OS X 10.7.1 in 2011. The bug was closed without a confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810"
+  }
+ ],
+ "normal": "The man page describes it as transient, so it should come and go. SideFX staff said that seeing it run means OpenGL is using software rendering for some operation, which can make drawing very slow.",
+ "fixes": [
+  {
+   "step": "Find the app that triggers it. Quit OpenGL apps one at a time and watch CVMCompiler in Activity Monitor.",
+   "risk": "Unsaved work in an app is lost if you quit without saving.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If you develop the app, run it under an OpenGL profiler with a break on software fallback. This shows which call leaves the GPU.",
+   "risk": "The app runs slower and pauses during the test. The advice is from 2016, and the tool may not work on current macOS.",
+   "basis": "reported",
+   "source_url": "https://www.sidefx.com/forum/topic/42966"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that need OpenGL shaders compiled for the CPU would probably draw incorrectly, fail or crash.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says that it first appeared in Mac OS X 10.6.",
+ "cves": [
+  {
+   "id": "CVE-2021-30724",
+   "component": "CVMS",
+   "impact": "A local attacker may be able to elevate their privileges. Apple does not name CVMCompiler. Trend Micro says CVMCompiler had the same issue as CVMServer and was also fixed.",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT212529"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "title": "SideFX forum thread on Houdini 15 running slowly with CVMCompiler",
+   "site": "SideFX Forum",
+   "date": "2016-01-11",
+   "adds": "A vendor's staff member explains why the process appears and how to find the OpenGL call behind it.",
+   "quote": "The CVMCompiler process running means that OpenGL is dropping to software rendering for some GL operation",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "title": "687810 - CVMCompiler consumes high CPU usage, Nightly freezes.",
+   "site": "Mozilla Bugzilla",
+   "date": "2011",
+   "adds": "Shows console log lines that tie a CPU spike to one app. Closed as incomplete.",
+   "quote": "Looking at Activity Monitor, CVMCompiler was running at 70-80% CPU.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html",
+   "title": "CVE-2021-30724: CVMServer Vulnerability in macOS and iOS",
+   "site": "Trend Micro",
+   "date": "2021-06",
+   "adds": "Security research on the parent service that says CVMCompiler had the same flaw and was fixed.",
+   "quote": "the binary CVMCompiler has the same issue, which has also been fixed",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

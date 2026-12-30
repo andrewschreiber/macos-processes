@@ -1,0 +1,85 @@
+{
+ "slug": "nsattributedstringagent",
+ "pairs": [
+  [
+   "Helper that converts HTML into styled text (attributed strings) for other apps and system features, outside the process that asked for it.",
+   "Converts HTML into styled text (attributed strings) for other apps and system features, outside the requesting process."
+  ],
+  [
+   "It is an XPC service inside Apple's private UIFoundation framework, and its signing identifier places it under TextKit. Developers of MeetingBar and Maccy traced their apps' NSAttributedString HTML imports to it. Apple says WebKit handles conversion between HTML and attributed strings, and that the loadFromHTML methods parse HTML out of process for security and stability. Apple's page does not name this helper.",
+   "It is an XPC service inside Apple's private UIFoundation framework, and its signing identifier places it under TextKit. Apple says WebKit handles the conversion and that the loadFromHTML methods parse HTML out of process for security and stability, but its page does not name this helper."
+  ],
+  [
+   "It existed by September 2022, when a WebKit engineer named it in a bug about test crashes on macOS Big Sur.",
+   "A WebKit engineer named it in September 2022 in a bug about test crashes on macOS Big Sur."
+  ],
+  [
+   "HTML imports can load remote content, such as images, from the hosts named in the HTML. A Maccy contributor reported imports that waited 60 seconds for an image host that did not respond.",
+   "HTML imports can load remote content, such as images, from hosts named in the HTML. A Maccy contributor reported 60-second waits for an unresponsive image host."
+  ],
+  [
+   "An app converts HTML again and again. MeetingBar 4.11.6 was logged causing a burst of activity every 180 seconds.",
+   "An app converts HTML repeatedly. MeetingBar 4.11.6 was logged causing a burst every 180 seconds."
+  ],
+  [
+   "HTML with remote images from a host that does not answer. The import can wait for a 60 second network timeout while the calling app hangs.",
+   "HTML has remote images from an unresponsive host. The import can wait for a 60 second network timeout while the calling app hangs."
+  ],
+  [
+   "Opening the Software Update pane, or background update checks. One user of an older Mac with root patches saw repeated crashes of this process each time.",
+   "Opening the Software Update pane, or background update checks. One user of an older Mac with root patches saw repeated crashes each time."
+  ],
+  [
+   "If MeetingBar is the caller, update to version 5.0.0 RC3 or later. It replaces the HTML conversion that leaked Mach ports.",
+   "If MeetingBar is the caller, update to 5.0.0 RC3 or later, which replaces the HTML conversion that leaked Mach ports."
+  ],
+  [
+   "RC3 is a pre-release, so prefer the final 5.0.0. The update may not stop the related icon cache growth.",
+   "RC3 is a pre-release, so prefer the final 5.0.0. Related icon cache growth may continue."
+  ],
+  [
+   "If you must stay on MeetingBar 4.11.6, quit it to stop the repeated conversions.",
+   "If you must stay on MeetingBar 4.11.6, quit it to stop the conversions."
+  ],
+  [
+   "MeetingBar shows no meetings or reminders while it is closed.",
+   "No meetings or reminders while MeetingBar is closed."
+  ],
+  [
+   "The Software Update pane can hang. This was reported on a root-patched Mac with macOS 15.8.4 where the helper kept crashing.",
+   "The Software Update pane can hang, as reported on a root-patched Mac with macOS 15.8.4 where the helper kept crashing."
+  ],
+  [
+   "Apps that wait for its reply can freeze. Maccy's history window hung while its main thread waited for this process.",
+   "Apps waiting for its reply can freeze, as Maccy's history window did when its main thread waited."
+  ],
+  [
+   "Sandbox profile that limits what the process can open. It is a system file, not user data.",
+   "System sandbox profile that limits what the process can open."
+  ],
+  [
+   "Explains how unreachable images in HTML freeze an app that waits for this process. Includes a stack sample.",
+   "Explains how unreachable images in HTML freeze a waiting app, with a stack sample."
+  ],
+  [
+   "Measures a Mach port leak per HTML conversion and shows how the app avoided it.",
+   "Measures a Mach port leak per HTML conversion and shows the app's workaround."
+  ],
+  [
+   "Crash analysis for unsupported Macs with root patches. The remedy there modifies system files.",
+   "Crash analysis for unsupported Macs with root patches. Its remedy modifies system files."
+  ],
+  [
+   "Links repeated conversions to an icon cache of about 190 GB. The maintainer did not confirm that cause.",
+   "Links repeated conversions to an icon cache of about 190 GB, a cause the maintainer did not confirm."
+  ],
+  [
+   "Crash at app start and after wake on macOS 27.0.1. A reply in the thread points to Spotlight indexing.",
+   "Crash at app start and after wake on macOS 27.0.1. A reply points to Spotlight indexing."
+  ],
+  [
+   "One comment says attributed strings with file references must be serialized to and from this process. The bug concerns WebKit test crashes.",
+   "One comment says attributed strings with file references must be serialized to and from this process."
+  ]
+ ]
+}

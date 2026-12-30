@@ -1,0 +1,133 @@
+{
+ "slug": "remotepairingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Pairs the Mac with physical Apple devices used for development, such as an iPhone or Apple Watch, and sets up the trusted tunnel that Xcode tools use to reach them.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private RemotePairing framework, and its signing identifier places it in the CoreDevice family. The pymobiledevice3 project's research notes say it asks remoted for connected devices, pairs with them, and then requests a trusted tunnel. The tunnel appears on the Mac as a utun network interface. Developer services on the device, such as the debug proxy, are reached through it.",
+ "features": [
+  "Xcode",
+  "Device Hub in Xcode",
+  "devicectl",
+  "Running and debugging apps on a physical iPhone, iPad, Apple Watch, Apple TV or Vision Pro"
+ ],
+ "busy": [
+  {
+   "trigger": "One user saw it stuck at 119% CPU, with the console full of \"connection was closed\" errors. They suspected a newly paired Apple Watch but were not sure. Nobody replied.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/771148"
+  },
+  {
+   "trigger": "Pairing a device or opening a tunnel to it. Its log shows a \"Tunnel established\" line with the utun interface name.",
+   "basis": "reported",
+   "source_url": "https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md"
+  }
+ ],
+ "normal": "A log line such as \\\"Tunnel established - interface: utun5\\\" is part of a working device connection. A console flooded with \\\"No more data can be received, connection was closed\\\" was reported together with high CPU use.",
+ "fixes": [
+  {
+   "step": "Close apps that can keep a device tunnel open, such as Xcode, Console and Safari, then connect to the device again.",
+   "risk": "Ends running debug sessions and live device logs.",
+   "basis": "reported",
+   "source_url": "https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md"
+  },
+  {
+   "step": "If the trouble began with one device, Control-click it in the Device Hub sidebar, choose Unpair, then pair it again. Apple documents the steps, but not as a fix for this process.",
+   "risk": "Xcode cannot use the device until it is paired again. Wireless pairing of an iPhone or iPad needs iOS or iPadOS 27 or later. Otherwise use a cable.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub.md"
+  },
+  {
+   "step": "To force a new tunnel, the Hex-Rays debugging guide ends the process with: sudo pkill -9 remotepairingd. Then connect to the device again.",
+   "risk": "Force-quits a system process and drops current device tunnels, so debugging or an app install can fail. Apple does not document this step.",
+   "basis": "reported",
+   "source_url": "https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Pairing new development devices with the Mac would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Xcode and devicectl would probably lose the trusted tunnel they need to run and debug apps on devices with iOS 17 or later.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Connects to paired Apple devices over USB or the local network, not to a known internet server. Paired devices with iOS 17 or later advertise _remotepairing._tcp over Bonjour on Wi-Fi. One report shows it connecting to a device on port 49152. The tunnel uses a utun interface with IPv6 addresses.",
+ "mdm": [],
+ "history": "The pymobiledevice3 notes tie this pairing and tunnel system to iOS 17, when Apple reworked how iOS devices communicate with the Mac.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "title": "RemoteXPC notes, pymobiledevice3",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains the pairing and tunnel protocol step by step, with log samples and message contents.",
+   "quote": "One of the clients asking `remoted` for `browse` is `remotepairingd` which is in charge of.. well.. pairing.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/adityuhkapoor/t3-phone-bridge/pull/21",
+   "title": "fix(scripts): warm wireless RemotePairing tunnel before xctrace record",
+   "site": "GitHub",
+   "date": "2026-12-29",
+   "adds": "Shows why an idle wireless tunnel closes after about 10 seconds, and one workaround for xctrace.",
+   "quote": "`remotepairingd` already connects directly on port `49152`.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md",
+   "title": "iOS debugging with CoreDevice",
+   "site": "Hex-Rays Docs",
+   "date": null,
+   "adds": "Gives a log command that finds the tunnel details, tested on macOS 15.0 with Xcode 16.0.",
+   "quote": "kill the `remotepairingd` daemon: `sudo pkill -9 remotepairingd`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/813066?page=2",
+   "title": "Apple watch Xcode pairing & connection issues",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Long thread on Watch pairing failures. One user's force-quit command worked after macOS and Xcode updates.",
+   "quote": "`remotepairingd`: Resets the stuck wireless pairing listener so it can accept a fresh 6-digit PIN request.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/771148",
+   "title": "Is \"remotepairingd\" Xcode-related?",
+   "site": "Apple Developer Forums",
+   "date": "2024-12",
+   "adds": "The original high CPU report with its console error. It has no replies.",
+   "quote": "Is `remotepairingd` part of Xcode? It seems to be stuck using 119% CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

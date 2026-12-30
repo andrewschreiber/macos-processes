@@ -1,0 +1,21 @@
+{
+ "slug": "peoplewidget_macosextension",
+ "pairs": [
+  [
+   "Probably draws the Contacts widgets on the Mac desktop and in Notification Center, which give quick access to favorite people.",
+   "Probably draws the Contacts widgets on the desktop and in Notification Center."
+  ],
+  [
+   "It is a widget extension inside Apple's PeopleViewService app, and it links WidgetKit, ContactsWidgetUI and PeopleUI. Its entitlements cover the contacts database, Family Sharing data, Find My services and the system store of people interactions. That fits Apple's description of Contacts widgets, which let you message, email or call a contact and see shared items such as calendar events. No Apple page found names this process, so the link to those widgets is inferred.",
+   "This widget extension inside Apple's PeopleViewService app links WidgetKit, ContactsWidgetUI and PeopleUI, with entitlements for the contacts database, Family Sharing data, Find My services and the system store of people interactions. That fits Apple's description of Contacts widgets, which let you message, email or call a contact and see shared items such as calendar events, but the link is inferred, as no Apple page found names this process."
+  ],
+  [
+   "No separate switch is known. To remove a Contacts widget from the desktop, click the wallpaper, choose Edit Widgets, then click its Remove button. In Notification Center, Control-click the widget and choose Remove Widget.",
+   "No separate switch is known. To remove a Contacts widget from the desktop, click the wallpaper, choose Edit Widgets, then click its Remove button; in Notification Center, Control-click it and choose Remove Widget."
+  ],
+  [
+   "Contacts widgets on the desktop and in Notification Center would probably stop updating or appear blank.",
+   "Contacts widgets would probably stop updating or appear blank."
+  ]
+ ]
+}

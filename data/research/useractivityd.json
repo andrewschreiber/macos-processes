@@ -1,0 +1,130 @@
+{
+ "slug": "useractivityd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles Handoff and Universal Clipboard on the Mac: it passes user activities and clipboard content between a person's Apple devices.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. Its Mach service names cover user activities, a shared pasteboard and best app suggestions. In logs that users posted, it works together with sharingd: it handles the clipboard messages of Universal Clipboard. A developer also describes it as the part that routes incoming Handoff activities to the right app.",
+ "features": [
+  "Handoff",
+  "Universal Clipboard",
+  "AirDrop & Continuity settings"
+ ],
+ "busy": [
+  {
+   "trigger": "A user reported CPU use that swung between about 200 and 340 percent. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253939889"
+  },
+  {
+   "trigger": "A user reported memory use that kept growing, to about 7 GB. Quitting the process helped only for a short time.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7452214"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If copying from iPhone to Mac stops but Mac to iPhone still works, restart the iPhone. Users on iOS 27 and macOS 27 reported that restarting useractivityd on the Mac did not help.",
+   "risk": "The fault can return later. One user said an iOS 27.2 beta appeared to fix it. Apple did not confirm that.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/845422"
+  },
+  {
+   "step": "If Universal Clipboard fails, run: defaults read com.apple.coreservices.useractivityd. If ClipboardSharingEnabled is 0, run: defaults write com.apple.coreservices.useractivityd ClipboardSharingEnabled 1. Then restart the Mac.",
+   "risk": "Apple does not document this key. It turns clipboard sharing on, which may be unwanted on a managed Mac. It worked for one user on a 13.4 beta and failed for another on macOS 27.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/727894"
+  }
+ ],
+ "setting": "System Settings > General > AirDrop & Continuity > Allow Handoff between this Mac and your iCloud devices",
+ "breaks": [
+  {
+   "what": "Handoff between this Mac and other Apple devices would probably stop.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Universal Clipboard, copy on one device and paste on another, would probably stop.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.coreservices.useractivityd.plist",
+   "note": "Preferences. Users report the key ClipboardSharingEnabled here. It can be absent.",
+   "source_url": "https://discussions.apple.com/thread/256206410"
+  },
+  {
+   "path": "~/Library/Preferences/ByHost/com.apple.coreservices.useractivityd.<hardware UUID>.plist",
+   "note": "Per-host preferences. Admins report the Handoff keys ActivityAdvertisingAllowed and ActivityReceivingAllowed in this domain.",
+   "source_url": "https://community.jamf.com/general-discussions-2/a-script-to-disable-handoff-26947"
+  }
+ ],
+ "network": "Apple says Handoff uses Bluetooth Low Energy between a user's devices, and sometimes the Apple Push Notification service. Larger data goes over Wi-Fi with TLS. Universal Clipboard uses Handoff. Apple does not say which process makes each connection.",
+ "mdm": [
+  {
+   "key": "allowActivityContinuation",
+   "effect": "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables activity continuation, which is Handoff. For macOS 10.15 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "An admin script from 2014 used the preference name com.apple.coreservices.lsuseractivityd. A script for macOS Sierra from 2017 used com.apple.coreservices.useractivityd.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/845422",
+   "title": "Universal Clipboard iPhone to Mac stops working until iPhone restart (FB24740548)",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Compares useractivityd and sharingd log lines when Universal Clipboard works and when it fails.",
+   "quote": "What the Mac's unified log shows while broken (`useractivityd` + `sharingd`):",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/a-script-to-disable-handoff-26947",
+   "title": "A Script to Disable Handoff",
+   "site": "Jamf Nation Community",
+   "date": "2014-11-11",
+   "adds": "Admins compare scripts and a profile for turning Handoff off, with mixed results across macOS versions.",
+   "quote": "defaults -currentHost write com.apple.coreservices.useractivityd ActivityAdvertisingAllowed -bool no",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/727894",
+   "title": "Universal Clipboard broken - MacOS beta 13.4",
+   "site": "Apple Developer Forums",
+   "date": "2023-04",
+   "adds": "Short report where writing the clipboard key and restarting brought Universal Clipboard back.",
+   "quote": "defaults read com.apple.coreservices.useractivityd look for ClipboardSharingEnabled property in the output of the above command",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 0
+  },
+  {
+   "url": "https://github.com/alexdonh/handoff-guard",
+   "title": "Handoff Guard",
+   "site": "GitHub",
+   "date": null,
+   "adds": "A third-party tool whose notes explain how it keeps Handoff off for each user on a Mac.",
+   "quote": "sends SIGTERM to that user's `useractivityd` and `sharingd`, which launchd relaunches.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

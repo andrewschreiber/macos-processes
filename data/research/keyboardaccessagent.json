@@ -1,0 +1,57 @@
+{
+ "slug": "keyboardaccessagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs Full Keyboard Access, the accessibility feature that lets you operate the Mac with the keyboard instead of a mouse or trackpad.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. A copy of its man page from macOS 10.15 says only that it \"Controls Keyboard Access\"; macOS 27.3 has no man page for it. It links Apple's ScreenReader and ScreenReaderCore frameworks and holds private accessibility and keyboard event entitlements, which fits a tool that reads the screen and reacts to keys. The link to Full Keyboard Access is an inference, because no Apple page that we found names this process.",
+ "features": [
+  "Full Keyboard Access",
+  "Accessibility > Keyboard settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a focus highlight appears or keys act in unexpected ways, check Full Keyboard Access in System Settings > Accessibility > Keyboard and turn it off if you do not use it.",
+   "risk": "People who rely on the keyboard instead of a mouse or trackpad lose that way to operate the Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlc06d1059"
+  },
+  {
+   "step": "If Full Keyboard Access commands do not respond as expected, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults.",
+   "risk": "Your custom shortcuts are reset, including any advanced ones that you added.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlc06d1059"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Keyboard > Full Keyboard Access. This turns the feature off. Whether the process then exits is not confirmed.",
+ "breaks": [
+  {
+   "what": "Full Keyboard Access would probably stop working, including its focus highlight and keyboard commands.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow Apple push notifications and iCloud services. What it uses them for is not documented.",
+ "mdm": [],
+ "history": "It was already present in macOS 10.15 Catalina, where a generated list of launchd services includes it with a man page.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26",
+   "title": "macOS man page entries for launchctl services",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Preserves the short man page text for this agent from macOS 10.15, next to entries for other launchd services.",
+   "quote": "NAME: KeyboardAccessAgent - Keyboard Access Launch Agent",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

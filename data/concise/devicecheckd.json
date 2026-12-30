@@ -1,0 +1,41 @@
+{
+ "slug": "devicecheckd",
+ "pairs": [
+  [
+   "Handles DeviceCheck and App Attest requests, which let an app prove to its own server that it is a genuine copy running on an Apple device.",
+   "Handles DeviceCheck and App Attest requests, which let an app prove to its server that it is genuine."
+  ],
+  [
+   "An Apple engineer says log items like the ones posted from this process, such as \\\"Client connection is ineligible\\\", are internal diagnostic logging. In that thread, App Attest was being called from a daemon, a system extension and an app on an early macOS 27 beta.",
+   "An Apple engineer says log items like \\\"Client connection is ineligible\\\" are internal diagnostic logging. That thread involved App Attest calls from a daemon, a system extension and an app on an early macOS 27 beta."
+  ],
+  [
+   "App Attest contacts an Apple server to certify a new key. Apple lists *.appattest.apple.com on TCP port 443 for app validation on macOS. No source found confirms that this process makes the connection itself.",
+   "App Attest contacts an Apple server to certify a new key; Apple lists *.appattest.apple.com on TCP port 443. No source found confirms that this process makes the connection itself."
+  ],
+  [
+   "An app creates an App Attest key and asks Apple to certify it. Apple documents that the certification call contacts a remote Apple server. That this process does the work is inferred.",
+   "An app creates an App Attest key and asks Apple's remote server to certify it. That this process does the work is inferred."
+  ],
+  [
+   "The app may need a redesign. The statement was made during the beta and may have changed.",
+   "The app may need a redesign; the statement dates from the beta and may have changed."
+  ],
+  [
+   "On a filtered network, if attestation fails, check that Macs can reach *.appattest.apple.com on TCP port 443. Apple lists this host for app validation and managed device attestation.",
+   "On a filtered network, if attestation fails, check that Macs can reach *.appattest.apple.com on TCP port 443, which Apple lists for app validation and managed device attestation."
+  ],
+  [
+   "It opens an outbound connection to Apple hosts through the firewall.",
+   "Opens an outbound firewall connection to Apple hosts."
+  ],
+  [
+   "Apps would probably be unable to create or use App Attest keys or get DeviceCheck tokens. An app's server might then refuse sensitive or premium content.",
+   "Apps would probably be unable to use App Attest keys or get DeviceCheck tokens, and their servers might then refuse sensitive or premium content."
+  ],
+  [
+   "Shows real devicecheckd log lines and an Apple engineer's answer on which processes can use App Attest.",
+   "Real devicecheckd log lines and an Apple engineer's answer on which processes can use App Attest."
+  ]
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "slug": "screensharingsubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Applies screen sharing settings that an organization sends through declarative device management, and reports related status back. It is not the server that shares your screen.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. Logs published from macOS Sequoia show it handling three declaration types: screen sharing connections, connection groups and host settings. The same logs show it publishing a status item for connection groups whose members could not be resolved. Seeing it run does not by itself show that someone is viewing the screen.",
+ "features": [
+  "Declarative device management (MDM)",
+  "Screen Sharing",
+  "High-performance screen sharing"
+ ],
+ "busy": [
+  {
+   "trigger": "A device management sync. Logs show it fetching configurations, applying them and publishing status during declarative management activity.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "normal": "Users report seeing it in Activity Monitor with no active screen share, and with remote management turned off. Its presence alone is not a sign of a remote session.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Screen sharing connections, connection groups and host restrictions sent by device management would probably not be applied or updated.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The status report on unresolved screen sharing connection groups would probably not reach the management server.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.screensharing.host.settings",
+   "effect": "Sets screen sharing host settings and restrictions, such as PreventCopyFilesFromHost, PreventCopyFilesToHost and PreventHighPerformanceConnections. macOS 14 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/screensharinghostsettings.md"
+  },
+  {
+   "key": "com.apple.configuration.screensharing.connection",
+   "effect": "Configures a connection to a screen sharing host, with host name, display name and display type. macOS 14 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/screensharingconnection.md"
+  },
+  {
+   "key": "com.apple.configuration.screensharing.connection.group",
+   "effect": "Defines a named group of screen sharing connections. macOS 14 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/screensharingconnectiongroup.md"
+  }
+ ],
+ "history": "The screen sharing declarations that it handles are available from macOS 14. The status item for unresolved connection groups is available from macOS 14.1.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Shows real log output from this process and how to filter the log for declarative management activity.",
+   "quote": "Applicator ScreenSharingSubscriberLib.HostSettingsApplicator in device scope starting processing",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/dep26ac077b3/web",
+   "title": "Screen Sharing declarative configuration",
+   "site": "Apple Platform Deployment",
+   "date": null,
+   "adds": "Explains each managed screen sharing setting, including the default port and enrollment types.",
+   "quote": "Use the Screen Sharing configuration to set viewer and server-side configurations",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255337154",
+   "title": "What is ScreenSharingSubscriber process on MacBook Pro?",
+   "site": "Apple Community",
+   "date": "2023",
+   "adds": "A user with remote management turned off asks why it runs and posts log entries.",
+   "quote": "Service stub created for com.apple.remotemanagement.ScreenSharingSubscriber",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

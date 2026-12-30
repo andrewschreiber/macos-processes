@@ -1,0 +1,75 @@
+{
+ "slug": "protectedcloudkeysyncing",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Backs up encrypted Protected Cloud Storage (PCS) keys to iCloud and keeps them in sync through CloudKit.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent inside Apple's private ProtectedCloudStorage framework and runs as the logged-in user. Its entitlements cover CloudKit, the keychain, iCloud Keychain sync (CKKS), push notifications and Apple's device-to-device messaging. The keys are probably the CloudKit service keys in Apple's security guide, which protect a user's private iCloud data. Apple's guide does not use the name PCS or mention this process.",
+ "features": [
+  "iCloud",
+  "iCloud Keychain"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably wakes when a push notification or a message from another of the user's devices signals a key change. Its launchd services and entitlements include both channels.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For repeated Local Items password prompts on High Sierra, one user turned iCloud Keychain off, deleted the copy on that Mac, then turned it on again so it reloaded.",
+   "risk": "Passwords that exist only on that Mac can be lost. First confirm that another device has them. This is one user's report from 2017, not Apple advice.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/87057"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New or changed PCS keys would probably not be backed up or reach the user's other devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps on this Mac could probably fail to read encrypted iCloud data if they need a key that has not arrived.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Connects to iCloud through CloudKit to back up and sync encrypted keys, according to its man page. Its entitlements also point to Apple's push service and Apple's device-to-device messaging (IDS).",
+ "mdm": [],
+ "history": "The man page is dated November 2, 2016. A user reported its keychain prompts on macOS Sierra 10.12.5 in June 2017, and others on the High Sierra GM in September 2017.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/87057",
+   "title": "Huge Issues With Keychain After GM…",
+   "site": "Apple Developer Forums",
+   "date": "2017-09",
+   "adds": "Several High Sierra users compare Local Items prompts from this and other iCloud processes, with the workarounds they tried.",
+   "quote": "It won't let me enable iCloud Keychain as keepts prompting for a password for ProtectedCloudKeySyncing and never takes the password entered",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/local-keychain-message-boxes.341564/",
+   "title": "Local keychain message boxes",
+   "site": "Mac-Forums",
+   "date": "2017-06-21",
+   "adds": "Shows the exact prompt wording on macOS Sierra 10.12.5. The thread has no confirmed fix.",
+   "quote": "Protectedcloudkeysyncing wants to use the \"Local items\" keychain.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

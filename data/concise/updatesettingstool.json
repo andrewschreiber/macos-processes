@@ -1,0 +1,13 @@
+{
+ "slug": "updatesettingstool",
+ "pairs": [
+  [
+   "Probably a root helper that checks and writes protected system settings, and may carry them forward after a macOS update. Apple does not document it.",
+   "Probably checks and writes protected system settings, and may carry them forward after a macOS update. Apple does not document it."
+  ],
+  [
+   "The launchd job com.apple.UpdateSettings runs it as root and starts it when the job loads. It offers no Mach services, so apps do not call it through a launchd service name. Its entitlements cover writing admin configuration, managing privacy permissions (TCC), authorizing apps for location, and access to the Find My device service. It also has its own storage class protected by System Integrity Protection, but no source found says what it stores there.",
+   "The launchd job com.apple.UpdateSettings starts it as root when the job loads and offers no Mach services, so apps do not call it through a launchd service name. Its entitlements cover writing admin configuration, managing privacy permissions (TCC), authorizing apps for location, Find My device service access, and its own storage class protected by System Integrity Protection, though no source found says what it stores there."
+  ]
+ ]
+}

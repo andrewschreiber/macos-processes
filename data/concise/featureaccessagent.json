@@ -1,0 +1,25 @@
+{
+ "slug": "featureaccessagent",
+ "pairs": [
+  [
+   "Manages the status of your iCloud subscription in the background, according to its Apple man page.",
+   "Manages iCloud subscription status in the background, according to its Apple man page."
+  ],
+  [
+   "It is a per-user agent that launchd starts, and its man page says users should not launch it by hand. It sits inside Apple's private CloudSubscriptionFeatures framework and offers a service named com.apple.ind.cloudfeatures. Its entitlements cover Apple Account access, CloudKit, push connections and writing cloud subscription availability for Apple's generative features. That suggests it also helps decide which features an account can use, but Apple does not describe this.",
+   "This per-user launchd agent, which its man page says users should not launch by hand, sits in Apple's private CloudSubscriptionFeatures framework and offers the service com.apple.ind.cloudfeatures. Its entitlements cover Apple Account access, CloudKit, push connections and writing cloud subscription availability for Apple's generative features, which suggests it also helps decide which features an account can use, but Apple does not describe this."
+  ],
+  [
+   "Its man page says it first appeared in macOS 15.0.",
+   "First appeared in macOS 15.0, per its man page."
+  ],
+  [
+   "Probably, apps and system features could get missing or outdated information about what the iCloud subscription includes.",
+   "Apps and system features could probably get missing or outdated iCloud subscription information."
+  ],
+  [
+   "Online copy of Apple's short man page, with the stated purpose and first macOS version.",
+   "Online copy of Apple's short man page."
+  ]
+ ]
+}

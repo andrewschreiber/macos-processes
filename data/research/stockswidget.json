@@ -1,0 +1,84 @@
+{
+ "slug": "stockswidget",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the widget extension of Apple's Stocks app. It supplies the Symbol and Watchlist widgets shown on the desktop and in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "The process is an app extension inside the Stocks app, and it links Apple's WidgetKit framework. Apple describes two types of Stocks widget: Symbol and Watchlist. The widgets can also show related news stories where available, which fits the Apple News frameworks that the process links. It has no launchd job of its own.",
+ "features": [
+  "Stocks app",
+  "Stocks widgets on the desktop",
+  "Stocks widgets in Notification Center"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a Stocks widget refreshes its prices, charts or news stories.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not use the Stocks widgets, remove them. Control-click the widget and choose Remove Widget. This probably takes away the main reason for the process to run.",
+   "risk": "You lose the prices and news at a glance. You can add the widget again from Edit Widgets, but you may need to choose its symbol or watchlist again.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  }
+ ],
+ "setting": "Control-click the Stocks widget on the desktop or in Notification Center, then choose Remove Widget. This removes the widget only. The Stocks app stays installed.",
+ "breaks": [
+  {
+   "what": "Stocks widgets on the desktop and in Notification Center would probably stop updating.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "A community Little Snitch rule set lists HTTPS connections from this process to apple-finance.query.yahoo.com and c.apple.news. These are probably for market data and news. The rules do not state a macOS version, so current hosts may differ.",
+ "mdm": [],
+ "history": "The process is not new in macOS 27. A Privacy Guides forum post from April 2023 already lists StocksWidget at the same place inside the Stocks app.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/ruimarinho/little-snitch-rules/blob/master/rules/Stocks.appex.lsrules",
+   "title": "little-snitch-rules: Stocks.appex.lsrules",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Firewall rules that list the hosts used by the Stocks app and each of its extensions.",
+   "quote": "/System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "One user blocked network access for many Apple processes, including this one, and describes the result.",
+   "quote": "/System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-la/guide/stocks/st83ed914f64/6.0/mac/14.0",
+   "title": "Use Stocks widgets on Mac",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's guide to the two widget types and what you can customize. It does not name the process.",
+   "quote": "There are two types of Stocks widgets: Symbol widgets and Watchlist widgets.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

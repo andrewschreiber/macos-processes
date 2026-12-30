@@ -1,0 +1,13 @@
+{
+ "slug": "legacyimporterhost",
+ "pairs": [
+  [
+   "Probably a sandboxed helper that loads older-style Spotlight importer plug-ins to read searchable details from files. Apple does not document it.",
+   "Probably a sandboxed helper that loads older-style Spotlight importer plug-ins to read searchable file details. Apple does not document it."
+  ],
+  [
+   "It is an app extension inside Apple's private FileDerivatives framework, and it links CoreSpotlight. It runs in the App Sandbox with a custom sandbox exception. Its entitlements turn off library validation, so it can load code signed by other developers, which fits a host for third-party plug-ins. That it hosts Spotlight importers is inferred from these facts, and no source was found that confirms it.",
+   "This app extension in Apple's private FileDerivatives framework links CoreSpotlight, has a custom sandbox exception, and turns off library validation, so it can load code signed by other developers. Its role as a Spotlight importer host is inferred from these facts, and no source was found that confirms it."
+  ]
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "locationd",
+ "pairs": [
+  [
+   "Works out where the Mac is and controls which apps, widgets and system services may use that location. It is the daemon behind Location Services.",
+   "The daemon behind Location Services: finds the Mac's location and controls which apps, widgets and system services may use it."
+  ],
+  [
+   "It runs as the _locationd user and launchd keeps it alive. Macs find their position mainly from nearby Wi-Fi and Bluetooth signals. Location permission is kept by locationd itself, not by the TCC privacy database, so tccutil does not manage it. CoreLocationAgent shows the permission prompts to the user.",
+   "It runs as the _locationd user, kept alive by launchd, and locates the Mac mainly from nearby Wi-Fi and Bluetooth signals. It keeps location permissions itself, not in the TCC privacy database, so tccutil does not manage them; CoreLocationAgent shows the prompts."
+  ],
+  [
+   "The man page is dated November 10, 2016. In macOS 13.5, a bug removed control over which apps could use location. macOS 13.5.1 fixed it about three weeks later.",
+   "The man page is dated November 10, 2016. A macOS 13.5 bug removed control over which apps could use location; macOS 13.5.1 fixed it about three weeks later."
+  ],
+  [
+   "System Settings > Privacy & Security > Location Services. This turns off location access. It is not documented to stop the process itself.",
+   "System Settings > Privacy & Security > Location Services turns off location access, but is not documented to stop the process."
+  ],
+  [
+   "Apple says that devices with Location Services on periodically send it the geotagged locations of nearby Wi-Fi hotspots and cell towers, in encrypted form. No source found lists the hosts that locationd itself contacts.",
+   "Apple says devices with Location Services on periodically send it geotagged locations of nearby Wi-Fi hotspots and cell towers, encrypted. No source found lists the hosts locationd itself contacts."
+  ],
+  [
+   "Earlier system changes made by the discontinued Recording Indicator Utility. On macOS 15.4, users saw locationd above 100% CPU, together with coreaudiod.",
+   "Earlier system changes by the discontinued Recording Indicator Utility. On macOS 15.4, users saw locationd above 100% CPU, together with coreaudiod."
+  ],
+  [
+   "An app that uses location may be the cause, especially one installed shortly before the load began.",
+   "An app that uses location may be the cause, especially one installed shortly before."
+  ],
+  [
+   "The command needs an administrator password. The utility is discontinued and does not support macOS 15.4 or later.",
+   "Needs an administrator password. The utility does not support macOS 15.4 or later."
+  ],
+  [
+   "In System Settings > Privacy & Security > Location Services, turn off apps one at a time, starting with the newest, and watch whether the load drops.",
+   "In System Settings > Privacy & Security > Location Services, turn off apps one at a time, newest first, and watch whether the load drops."
+  ],
+  [
+   "An app that you turn off can no longer get the Mac's location from Location Services.",
+   "Apps you turn off lose access to Location Services."
+  ],
+  [
+   "Quit locationd in Activity Monitor. launchd starts it again when it is needed.",
+   "Quit locationd in Activity Monitor; launchd restarts it when needed."
+  ],
+  [
+   "Find My and Activation Lock lose the location service that they need. This is reported for turning Location Services off.",
+   "Find My and Activation Lock lose the location service they need, as reported for turning Location Services off."
+  ],
+  [
+   "It helps set the time zone and can affect search results in Maps and Spotlight.",
+   "It helps set the time zone and can affect Maps and Spotlight search results."
+  ],
+  [
+   "Its protected data folder. Clearing it would affect system services, including Find My and Activation Lock.",
+   "Protected data folder. Clearing it would affect system services, including Find My and Activation Lock."
+  ],
+  [
+   "Lists the software that could use location. Entries with access have Authorized set to true. Hide marks items that Settings does not show.",
+   "Lists software that could use location. Authorized is true for entries with access; Hide marks items Settings does not show."
+  ],
+  [
+   "Preference domain that holds LocationServicesEnabled, the main on or off value. CIS audits refer to it.",
+   "Preference domain holding LocationServicesEnabled, the main on/off value. CIS audits refer to it."
+  ],
+  [
+   "Explains the parts of Location Services, the macOS 13.5 bug, and why location does not work in Apple silicon virtual machines.",
+   "Explains the parts of Location Services, the macOS 13.5 bug, and why location fails in Apple silicon virtual machines."
+  ],
+  [
+   "Several users report the same load, and the developer explains the cause and gives a fix.",
+   "Several users report the same load; the developer explains the cause and gives a fix."
+  ],
+  [
+   "Shows how to read clients.plist and why there is no simple reset for location permissions.",
+   "Shows how to read clients.plist and why location permissions have no simple reset."
+  ],
+  [
+   "Log values from a Mac that scans Wi-Fi but never gets a location. No fix was posted.",
+   "Log values from a Mac that scans Wi-Fi but never gets a location; no fix posted."
+  ],
+  [
+   "Plain German explanation of the process, with advice on finding an app that causes load.",
+   "Plain German explanation, with advice on finding an app that causes load."
+  ]
+ ]
+}

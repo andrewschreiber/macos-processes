@@ -1,0 +1,45 @@
+{
+ "slug": "diagnosticd",
+ "pairs": [
+  [
+   "Delivers live log messages to Console and to the log stream command. It is the real-time viewing part of the macOS unified logging system.",
+   "Delivers live messages from the macOS unified logging system to Console and the log stream command."
+  ],
+  [
+   "Extra CPU use while Console or log stream is showing live data is expected, according to Apple's man page.",
+   "Apple's man page says to expect extra CPU use while Console or log stream shows live data."
+  ],
+  [
+   "Console or log stream is actively showing live data. Apple's man page says diagnosticd and os_log calls then need extra resources such as CPU.",
+   "Console or log stream is showing live data, which makes diagnosticd and os_log calls need extra resources such as CPU."
+  ],
+  [
+   "An Xcode Playground is open. Several Xcode 9.3 users saw two diagnosticd processes use heavy CPU, along with homed.",
+   "An Xcode Playground is open. Several Xcode 9.3 users saw heavy CPU use from two diagnosticd processes and homed."
+  ],
+  [
+   "Stop the live stream in Console, and end any log stream command still running in Terminal or in a script.",
+   "Stop the live stream in Console, and end any log stream command in Terminal or a script."
+  ],
+  [
+   "You stop seeing new messages live. A script or tool that reads the stream stops getting data.",
+   "Live messages stop, also for scripts or tools that read the stream."
+  ],
+  [
+   "Live log viewing in Console and with the log stream command would probably stop, because diagnosticd delivers that data.",
+   "Live log viewing in Console and with log stream would probably stop."
+  ],
+  [
+   "Filter file for diagnosticd. One forum user reported that a corrupted copy left only kernel messages in log stream. Its format was not found in Apple documentation.",
+   "Filter file, in a format not found in Apple documentation. One forum user reported that a corrupted copy left only kernel messages in log stream."
+  ],
+  [
+   "A case tied to one simulated device, the iPhone XR, but not the XS or XS Max.",
+   "A case tied to the simulated iPhone XR, but not the XS or XS Max."
+  ],
+  [
+   "Explains the stored log files and how logd and diagnosticd fit together.",
+   "Explains stored log files and how logd and diagnosticd fit together."
+  ]
+ ]
+}

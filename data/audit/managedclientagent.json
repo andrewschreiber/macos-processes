@@ -1,0 +1,74 @@
+{
+ "slug": "managedclientagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a Mac owned by an organization keeps asking to enroll, complete the enrollment with a local administrator account. An admin can bring the prompt up with: sudo profiles renew -type enrollment Risk: Enrollment puts the Mac under the organization's management. On macOS 14 or later the prompt is full screen and can be postponed only once, for eight hours. Renew requests count toward a limit of 10 per 24 hours.",
+   "url": "https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0",
+   "verdict": "overstated",
+   "why": "The page ties the local administrator name and password to macOS 13.5 or earlier only. It lists sudo profiles renew -type enrollment as a way to reset supervision on Macs assigned to a management service, not explicitly as a way to bring the prompt up. The full screen, the single eight-hour delay and the limit of 10 requests per 24 hours (macOS 13 or later) are supported.",
+   "fix": "If a Mac owned by an organization keeps asking to enroll, complete the enrollment. On macOS 13.5 or earlier, this needs a local administrator name and password.",
+   "risk": "Enrollment puts the Mac under the organization's management. On macOS 14 or later the prompt is full screen and can be postponed only once, for eight hours.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If users miss the password policy notice, deploy a notification settings profile for com.apple.ManagedClient.PasscodeUserNotification2 with AlertType 2, so that it stays on screen until dismissed. Risk: This changes only how the notice is shown. The new password policy still applies, and the user may still have to change the password.",
+   "url": "https://applefreakz.de/2025/01/29/configure-notification-settings-for-password.html",
+   "verdict": "supported",
+   "why": "The post gives a com.apple.notificationsettings profile for com.apple.ManagedClient.PasscodeUserNotification2 with AlertType 2, so the notice stays until dismissed. It also says the user must change the password or log out and back in.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.notificationsettings: NotificationSettings: Sets how notifications appear for each bundle identifier. It can target the password policy notice, com.apple.ManagedClient.PasscodeUserNotification2. It does not control the process itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/notifications",
+   "verdict": "overstated",
+   "why": "Apple's page data confirms the payload type com.apple.notificationsettings and the NotificationSettings array, with a BundleIdentifier in each entry. It does not mention com.apple.ManagedClient.PasscodeUserNotification2 or the password policy notice. Its example is com.apple.mobilemail.",
+   "fix": "com.apple.notificationsettings: NotificationSettings: Sets how notifications appear for each bundle identifier.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Configure notification settings for Password Policy Updated notification on macOS 14.x and above\" (2025-01-29) is about this process (score 1/2). Explains the password policy notice and gives the full profile settings that keep it on screen. Quote: com.apple.ManagedClient.PasscodeUserNotification2",
+   "url": "https://applefreakz.de/2025/01/29/configure-notification-settings-for-password.html",
+   "verdict": "supported",
+   "why": "Title, date and quoted identifier match. The post explains the password policy notice and gives the full profile. It does not name ManagedClientAgent, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"About Apple device supervision\" (null) is about this process (score 0/2). Apple's description of Mac enrollment prompts, how long they can be postponed, and the limits on the profiles command. Quote: On a Mac with macOS 14 or later, a full-screen experience is displayed instead of asking the user to enroll.",
+   "url": "https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0",
+   "verdict": "overstated",
+   "why": "The quote is on the page and the description of its content is fair, but the page is about device supervision and never mentions ManagedClient or ManagedClientAgent.",
+   "fix": "Background on device supervision, including Mac enrollment prompts, how long they can be postponed, and limits on the profiles command.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

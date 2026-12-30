@@ -1,0 +1,13 @@
+{
+ "slug": "attentionawarenessd",
+ "pairs": [
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.AttentionAwareness. Its entitlements let it monitor, filter and dispatch input device (HID) events. That suggests it uses input activity to judge whether someone is at the Mac, but Apple does not say so. The man page says users should not launch it manually.",
+   "This root launchd daemon offers the Mach service com.apple.AttentionAwareness, and the man page says users should not launch it manually. Its entitlements to monitor, filter and dispatch input device (HID) events suggest it uses input activity to judge whether someone is at the Mac, but Apple does not say so."
+  ],
+  [
+   "The man page says it first appeared in macOS 15.",
+   "First appeared in macOS 15, per the man page."
+  ]
+ ]
+}

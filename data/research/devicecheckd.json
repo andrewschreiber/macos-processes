@@ -1,0 +1,64 @@
+{
+ "slug": "devicecheckd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles DeviceCheck and App Attest requests, which let an app prove to its own server that it is a genuine copy running on an Apple device.",
+ "summary_basis": "reported",
+ "role": "It runs as an agent for the logged-in user and offers the Mach service com.apple.devicecheckd. Logs posted by a developer on macOS 27 show it checking whether a client may use App Attest and refusing clients that are not eligible. In App Attest, an app creates a key in the Secure Enclave, Apple certifies the key, and the app signs requests to its server with it. DeviceCheck also gives apps a token that their server uses to read and set two bits of data per device.",
+ "features": [
+  "App Attest in third-party Mac apps",
+  "DeviceCheck device tokens",
+  "Fraud and tampering checks made by an app's server"
+ ],
+ "busy": [
+  {
+   "trigger": "An app creates an App Attest key and asks Apple to certify it. Apple documents that the certification call contacts a remote Apple server. That this process does the work is inferred.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md"
+  }
+ ],
+ "normal": "An Apple engineer says log items like the ones posted from this process, such as \\\"Client connection is ineligible\\\", are internal diagnostic logging. In that thread, App Attest was being called from a daemon, a system extension and an app on an early macOS 27 beta.",
+ "fixes": [
+  {
+   "step": "For developers: if isSupported returns false on macOS 27, call App Attest from a full Mac app in a user context. An Apple engineer said in June 2026 that daemons, system extensions and other non-app processes are not supported.",
+   "risk": "The app may need a redesign. The statement was made during the beta and may have changed.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/836329"
+  },
+  {
+   "step": "On a filtered network, if attestation fails, check that Macs can reach *.appattest.apple.com on TCP port 443. Apple lists this host for app validation and managed device attestation.",
+   "risk": "It opens an outbound connection to Apple hosts through the firewall.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/HT210060"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps would probably be unable to create or use App Attest keys or get DeviceCheck tokens. An app's server might then refuse sensitive or premium content.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/devicecheck.md"
+  }
+ ],
+ "files": [],
+ "network": "App Attest contacts an Apple server to certify a new key. Apple lists *.appattest.apple.com on TCP port 443 for app validation on macOS. No source found confirms that this process makes the connection itself.",
+ "mdm": [],
+ "history": "Apple lists the DeviceCheck framework for macOS 10.15 and later, and the App Attest class for macOS 11 and later. In June 2026 an Apple engineer said App Attest on macOS 27 works only in full Mac apps in a user context.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/836329",
+   "title": "DCAppAttestService.isSupported always returns false on macOS 27",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Shows real devicecheckd log lines and an Apple engineer's answer on which processes can use App Attest.",
+   "quote": "devicecheckd immediately rejects any connecting process that doesn't hold the private entitlement",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

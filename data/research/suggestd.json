@@ -1,0 +1,121 @@
+{
+ "slug": "suggestd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reads content from Spotlight, Mail, Messages and other apps to detect contacts, events and names. macOS uses the results for suggestions and personalization.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user, from the private CoreSuggestions framework. Its man page says it powers Found in Apps, Proactive QuickType, and Keyboard, Siri and News personalization. Its launchd job also registers services for Spotlight content, smart replies, summarization and the PersonalizationPortrait system. Its entitlements cover sensitive data such as call history, health data and the pasteboard, so its name can appear next to such access in telemetry.",
+ "features": [
+  "Siri Suggestions",
+  "Events found in apps (Calendar)",
+  "Contacts found in apps",
+  "Keyboard suggestions (QuickType)",
+  "News personalization"
+ ],
+ "busy": [
+  {
+   "trigger": "New content arrives from Spotlight, Mail, Messages or other apps and has to be processed. A large mail import or sync probably causes a long burst of work.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Users reported high CPU use on macOS Monterey. A reply in that thread said that the update to 12.2 helped.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253633835"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off suggestions for a single app, such as Mail, in System Settings > Siri > Suggestions. This probably reduces the work for that app's content, but Apple does not say that it stops suggestd.",
+   "risk": "You no longer get suggested actions in that app.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-kz/guide/mac-help/mchl31570551/mac"
+  },
+  {
+   "step": "To stop found events in Calendar, open System Settings > Siri > Siri Suggestions & Privacy > Calendar and turn off Show Siri Suggestions in application.",
+   "risk": "Unconfirmed event suggestions are deleted and the Siri Suggestions calendar is hidden.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/bn-in/guide/calendar/iclc121e66ee/27.0/mac/27"
+  }
+ ],
+ "setting": "System Settings > Siri > Suggestions, on or off for each app. This controls the suggestions. Apple does not say that it stops the suggestd process.",
+ "breaks": [
+  {
+   "what": "Found in Apps, Proactive QuickType, and Keyboard, Siri and News personalization probably stop getting new data, because the man page says that suggestd powers them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Calendar probably stops getting new events that Siri finds in apps such as Mail.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/bn-in/guide/calendar/iclc121e66ee/27.0/mac/27"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Suggestions/snippets.db",
+   "note": "Suggestions database. In 2019 a researcher found readable text of encrypted Apple Mail messages in it. We did not confirm that macOS 27 still uses this file.",
+   "source_url": "https://cybersecuritynews.com/s-mime-encrypted-emails-as-plain-text/"
+  }
+ ],
+ "network": "Its connections are not documented. It has entitlements for Apple push notifications and iCloud and links CloudKit, so it can probably contact those Apple services.",
+ "mdm": [],
+ "history": "A user reported seeing it after an update to OS X El Capitan. In November 2019 a researcher showed that the Suggestions database held readable text from encrypted Apple Mail messages. A February 2020 report said macOS 10.15.3 fixed this.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/",
+   "title": "Biome isn't about biometrics, but suggestions",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-27",
+   "adds": "Uses log entries to show how suggestd, ProactiveHarvesting and Biome work together.",
+   "quote": "Initially, this is extracted by ProactiveHarvesting through suggestd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/?p=27225",
+   "title": "Siri Stores Encrypted E-mails in Plain Text",
+   "site": "Michael Tsai",
+   "date": "2019-11-06",
+   "adds": "Follows the 2019 Suggestions database problem from discovery to the reported fix in macOS 10.15.3.",
+   "quote": "The Suggestions folder is protected from apps that haven't been given permission",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/2019/11/08/apple-fixing-macos-mail-vulnerability/",
+   "title": "Apple to Fix macOS Mail Vulnerability That Leaves Text of Some Encrypted Emails Readable",
+   "site": "MacRumors",
+   "date": "2019-11-08",
+   "adds": "Gives Apple's response and the setting that stopped new Mail text from being stored.",
+   "quote": "the snippets.db database file used by a macOS function that offers up contact suggestions",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253633835",
+   "title": "Suggestd process causes high CPU usage - macOS Monterey",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User reports of high CPU use on Monterey, with a reply that 12.2 helped.",
+   "quote": "Suggestd process causes high CPU usage - macOS Monterey",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

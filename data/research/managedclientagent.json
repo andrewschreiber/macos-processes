@@ -1,0 +1,82 @@
+{
+ "slug": "managedclientagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles device enrollment and notifications for ManagedClient, the part of macOS that applies device management. It runs in the logged-in user's session.",
+ "summary_basis": "documented",
+ "role": "Two launchd agents start it: a general one and one named for enrollment. The general agent registers the notification service for com.apple.ManagedClient.PasscodeUserNotification2. An admin blog ties that identifier to the notice that a new password policy has reached the Mac. Apple's man page says not to run the process by hand.",
+ "features": [
+  "Automated Device Enrollment",
+  "Device management (MDM)",
+  "Password policy notifications on managed Macs"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Mac owned by an organization keeps asking to enroll, complete the enrollment with a local administrator account. An admin can bring the prompt up with: sudo profiles renew -type enrollment",
+   "risk": "Enrollment puts the Mac under the organization's management. On macOS 14 or later the prompt is full screen and can be postponed only once, for eight hours. Renew requests count toward a limit of 10 per 24 hours.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0"
+  },
+  {
+   "step": "If users miss the password policy notice, deploy a notification settings profile for com.apple.ManagedClient.PasscodeUserNotification2 with AlertType 2, so that it stays on screen until dismissed.",
+   "risk": "This changes only how the notice is shown. The new password policy still applies, and the user may still have to change the password.",
+   "basis": "reported",
+   "source_url": "https://applefreakz.de/2025/01/29/configure-notification-settings-for-password.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Prompts to enroll an organization's Mac in device management would probably not work correctly.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The notice that a new password policy has arrived would probably not appear or respond, because this process registers its notification service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings",
+   "effect": "Sets how notifications appear for each bundle identifier. It can target the password policy notice, com.apple.ManagedClient.PasscodeUserNotification2. It does not control the process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/notifications"
+  }
+ ],
+ "history": "The man page is dated January 3, 2017, and was already included in macOS 10.14 Mojave.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://applefreakz.de/2025/01/29/configure-notification-settings-for-password.html",
+   "title": "Configure notification settings for Password Policy Updated notification on macOS 14.x and above",
+   "site": "applefreakz.de",
+   "date": "2025-01-29",
+   "adds": "Explains the password policy notice and gives the full profile settings that keep it on screen.",
+   "quote": "com.apple.ManagedClient.PasscodeUserNotification2",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0",
+   "title": "About Apple device supervision",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's description of Mac enrollment prompts, how long they can be postponed, and the limits on the profiles command.",
+   "quote": "On a Mac with macOS 14 or later, a full-screen experience is displayed instead of asking the user to enroll.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

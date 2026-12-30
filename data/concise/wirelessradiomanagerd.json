@@ -1,0 +1,17 @@
+{
+ "slug": "wirelessradiomanagerd",
+ "pairs": [
+  [
+   "Manages the policy that lets several radios in the Mac, such as Wi-Fi and Bluetooth, work side by side.",
+   "Manages the policy that lets the Mac's radios, such as Wi-Fi and Bluetooth, work side by side."
+  ],
+  [
+   "Apple's man page calls it the Wireless Radio Manager daemon, says it manages \"multiple radio coexistence policy\", and says not to run it directly. launchd runs it as root and it offers two Mach services, com.apple.WirelessRadioManager and com.apple.WirelessCoexManager. Its entitlements and frameworks cover Wi-Fi, Bluetooth, Thread, cellular and peer-to-peer Wi-Fi. That suggests it takes input from all of these, but Apple does not describe the details.",
+   "Apple's man page says not to run it directly; launchd runs it as root, with two Mach services, com.apple.WirelessRadioManager and com.apple.WirelessCoexManager. Its entitlements and frameworks also cover Thread, cellular and peer-to-peer Wi-Fi, which suggests it takes input from all of these, but Apple does not describe the details."
+  ],
+  [
+   "German explainer. The author watched the process during an AirDrop transfer on macOS Sonoma and saw almost no CPU use.",
+   "German explainer whose author saw almost no CPU use during an AirDrop transfer on macOS Sonoma."
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "xartstorageremoted",
+ "pairs": [
+  [
+   "Listens for save and fetch requests from the Mac's coprocessor. Apple says it is required for multiple partitions and multiple users.",
+   "Handles save and fetch requests from the Mac's coprocessor; Apple says multiple partitions and multiple users require it."
+  ],
+  [
+   "Its man page calls it the xART Remote Storage Daemon. The Eclectic Light Company says the requests come from T1 and T2 chips, and describes xART as an anti-replay technology built into the Secure Enclave. Apple's man page does not say what data is saved. The daemon runs as root and has a private entitlement whose name points to the internal coprocessor network.",
+   "The Eclectic Light Company says the requests come from T1 and T2 chips, and describes xART as anti-replay technology built into the Secure Enclave. Apple's man page does not say what data is saved, and a private entitlement's name points to the internal coprocessor network."
+  ],
+  [
+   "Its man page is dated June 6, 2016. The Eclectic Light Company says this daemon was the first appearance of xART on Macs.",
+   "The man page is dated June 6, 2016. The Eclectic Light Company calls this daemon the first appearance of xART on Macs."
+  ],
+  [
+   "The man page says launchd should run it when a request must be handled. In macOS 27.3 its launchd job is set to stay alive, so seeing it run as root from /usr/libexec is expected.",
+   "The man page says launchd should run it on request, but in macOS 27.3 its job is set to stay alive, so seeing it run as root from /usr/libexec is expected."
+  ],
+  [
+   "It serves requests from the Mac's own coprocessor. In an older Ask Different thread, users reported it listening on TCP port 61500, in one case on all interfaces. We found no confirmation of that port for current macOS versions.",
+   "In an older Ask Different thread, users reported it listening on TCP port 61500, in one case on all interfaces; we could not confirm that port for current macOS versions."
+  ],
+  [
+   "Support for multiple partitions and multiple users. Apple's man page says the daemon is required for both and must not be unloaded.",
+   "Support for multiple partitions and multiple users; Apple's man page says it must not be unloaded."
+  ],
+  [
+   "Save and fetch requests from the coprocessor would probably go unanswered.",
+   "Coprocessor save and fetch requests would probably go unanswered."
+  ],
+  [
+   "Boot disk layout on Intel and M1 Macs. Mentions the daemon once, as the first appearance of xART on Macs.",
+   "Boot disk layout on Intel and M1 Macs, with one mention of the daemon."
+  ],
+  [
+   "Explains xART, the technology behind the daemon, and the replay attacks it blocks. Does not name the daemon.",
+   "Explains xART and the replay attacks it blocks, without naming the daemon."
+  ]
+ ]
+}

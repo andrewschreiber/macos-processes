@@ -1,0 +1,73 @@
+{
+ "slug": "camporemoteservice",
+ "pairs": [
+  [
+   "It is an XPC service inside Apple's private CampoUIServices framework. A TextMate issue that analyzes a crash says it draws the Ask Siri field through ViewBridge, the system that shows one process's view inside another app. A log from the cmux app shows a connection to it opening when the pointer hovers over the app's panes. Its entitlements cover text composition, contacts and calendars, but no source found explains how it uses that access.",
+   "This XPC service in Apple's private CampoUIServices framework draws the Ask Siri field through ViewBridge, which shows one process's view inside another app, according to a TextMate crash analysis. Its entitlements cover text composition, contacts and calendars, but no source found explains how it uses that access."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. To keep Siri without Siri AI, click Turn On Siri, then select Use Siri Classic. No source confirms that either choice stops this process.",
+   "System Settings > Siri > Turn Off Siri. To keep Siri without Siri AI, click Turn On Siri, then Use Siri Classic. No source confirms that either stops this process."
+  ],
+  [
+   "Moving the pointer across an app's panes. One developer's log shows a new connection to this service on each hover.",
+   "Moving the pointer across an app's panes. One developer's log (cmux) shows a new connection on each hover."
+  ],
+  [
+   "Right-clicking selected text to use Ask Siri. The field in that menu is drawn by this process.",
+   "Right-clicking selected text to use Ask Siri."
+  ],
+  [
+   "If a Tauri or tao based app crashes on hover with NSCampoLightweightUIController in the log, update that app. VelaTerm fixed it in 0.3.7, partly by moving to tao 0.37.3.",
+   "If a Tauri or tao based app crashes on hover with NSCampoLightweightUIController in the log, update it. VelaTerm fixed it in 0.3.7, partly by moving to tao 0.37.3."
+  ],
+  [
+   "The update only helps that app. The AppKit exception may still occur, but it should no longer abort the app.",
+   "Only helps that app. The AppKit exception may still occur, but should no longer abort it."
+  ],
+  [
+   "Users of that app lose the Siri button in its web views. It was tested by one project on macOS 27.0.",
+   "Removes the Siri button from the app's web views. Tested by one project on macOS 27.0."
+  ],
+  [
+   "The Ask Siri field in the context menu for selected text would probably not appear.",
+   "The Ask Siri field in the context menu would probably not appear."
+  ],
+  [
+   "The Writing Tools prompt that appears on hover would probably not work.",
+   "The Writing Tools hover prompt would probably not work."
+  ],
+  [
+   "If false, disables the features specific to Siri AI. Available from macOS 27.0. Apple does not mention this process.",
+   "If false, disables Siri AI features. From macOS 27.0. Apple does not mention this process."
+  ],
+  [
+   "If false, disables Siri. Available from macOS 26.4. Apple does not mention this process.",
+   "If false, disables Siri. From macOS 26.4. Apple does not mention this process."
+  ],
+  [
+   "If false, disables Writing Tools. Available from macOS 26.4 on supervised devices. Apple does not mention this process.",
+   "If false, disables Writing Tools. From macOS 26.4 on supervised devices. Apple does not mention this process."
+  ],
+  [
+   "Log lines and stack frames that link hover connections to this service with app crashes, plus other affected apps.",
+   "Log lines and stack frames linking hover connections to app crashes, plus other affected apps."
+  ],
+  [
+   "Reproducible crash with a crash report. Explains the service's part in the Ask Siri menu field.",
+   "Reproducible crash with a report, and the service's part in the Ask Siri field."
+  ],
+  [
+   "French research notes on the Siri AI app, its launch agent and private frameworks. Mentions this service only briefly.",
+   "French research notes on the Siri AI app, its launch agent and private frameworks. Mentions this service briefly."
+  ],
+  [
+   "Explains why Rust based apps abort on the related hover exception, and which update fixed it.",
+   "Why Rust based apps abort on the hover exception, and which update fixed it."
+  ],
+  [
+   "Measured which developer settings suppress the Siri button in web views and which do not.",
+   "Measures which developer settings suppress the Siri button in web views."
+  ]
+ ]
+}

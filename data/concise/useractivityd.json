@@ -1,0 +1,69 @@
+{
+ "slug": "useractivityd",
+ "pairs": [
+  [
+   "Probably handles Handoff and Universal Clipboard on the Mac: it passes user activities and clipboard content between a person's Apple devices.",
+   "Probably handles Handoff and Universal Clipboard, passing user activities and clipboard content between a person's Apple devices."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its Mach service names cover user activities, a shared pasteboard and best app suggestions. In logs that users posted, it works together with sharingd: it handles the clipboard messages of Universal Clipboard. A developer also describes it as the part that routes incoming Handoff activities to the right app.",
+   "A launchd agent running as the logged-in user, with Mach services for user activities, a shared pasteboard and best app suggestions. User logs show it handling Universal Clipboard messages with sharingd, and a developer says it routes incoming Handoff activities to the right app."
+  ],
+  [
+   "An admin script from 2014 used the preference name com.apple.coreservices.lsuseractivityd. A script for macOS Sierra from 2017 used com.apple.coreservices.useractivityd.",
+   "A 2014 admin script used the preference name com.apple.coreservices.lsuseractivityd; a 2017 script for macOS Sierra used com.apple.coreservices.useractivityd."
+  ],
+  [
+   "Apple says Handoff uses Bluetooth Low Energy between a user's devices, and sometimes the Apple Push Notification service. Larger data goes over Wi-Fi with TLS. Universal Clipboard uses Handoff. Apple does not say which process makes each connection.",
+   "Apple says Handoff uses Bluetooth Low Energy, sometimes the Apple Push Notification service, and Wi-Fi with TLS for larger data. Universal Clipboard uses Handoff. Apple does not say which process makes each connection."
+  ],
+  [
+   "A user reported CPU use that swung between about 200 and 340 percent. We found no confirmed cause.",
+   "A user reported CPU use swinging between about 200 and 340 percent; we found no confirmed cause."
+  ],
+  [
+   "A user reported memory use that kept growing, to about 7 GB. Quitting the process helped only for a short time.",
+   "A user reported memory use growing to about 7 GB; quitting the process helped only briefly."
+  ],
+  [
+   "If copying from iPhone to Mac stops but Mac to iPhone still works, restart the iPhone. One user on iOS 27 and macOS 27 reported that restarting useractivityd on the Mac did not help.",
+   "If only iPhone to Mac copying fails, restart the iPhone. One user on iOS 27 and macOS 27 reported that restarting useractivityd on the Mac did not help."
+  ],
+  [
+   "The fault can return later. One user said an iOS 27.2 beta seemed to fix it, but another still had it on iOS 27.2. Apple did not confirm a fix.",
+   "The fault can return. One user said an iOS 27.2 beta seemed to fix it; another still had it on iOS 27.2. Apple did not confirm a fix."
+  ],
+  [
+   "Apple does not document this key. It turns clipboard sharing on, which may be unwanted on a managed Mac. It worked for one user on a 13.4 beta and failed for another on macOS 27.",
+   "Apple does not document this key. Clipboard sharing may be unwanted on a managed Mac. It worked for one user on a 13.4 beta and failed for another on macOS 27."
+  ],
+  [
+   "Handoff between this Mac and other Apple devices would probably stop.",
+   "Handoff with other Apple devices would probably stop."
+  ],
+  [
+   "Universal Clipboard, copy on one device and paste on another, would probably stop.",
+   "Universal Clipboard would probably stop."
+  ],
+  [
+   "Per-host preferences. Admins report both Handoff keys in this domain. The page shows a UUID only in the lsuseractivityd file name.",
+   "Per-host preferences. Admins report both Handoff keys here. The page shows a UUID only in the lsuseractivityd file name."
+  ],
+  [
+   "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables activity continuation, which is Handoff. For macOS 10.15 and later.",
+   "In the Restrictions payload (com.apple.applicationaccess), false disables activity continuation (Handoff). For macOS 10.15 and later."
+  ],
+  [
+   "Compares useractivityd and sharingd log lines when Universal Clipboard works and when it fails.",
+   "Compares useractivityd and sharingd logs when Universal Clipboard works and fails."
+  ],
+  [
+   "Short report where writing the clipboard key and restarting brought Universal Clipboard back.",
+   "Short report that writing the clipboard key and restarting restored Universal Clipboard."
+  ],
+  [
+   "A third-party tool that turns Handoff off for users not at the screen and restarts useractivityd to apply it.",
+   "A third-party tool that turns Handoff off for users not at the screen, restarting useractivityd to apply it."
+  ]
+ ]
+}

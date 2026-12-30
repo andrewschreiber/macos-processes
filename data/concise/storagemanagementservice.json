@@ -1,0 +1,33 @@
+{
+ "slug": "storagemanagementservice",
+ "pairs": [
+  [
+   "Works behind the Storage section of System Settings, which shows what uses space on the Mac and offers ways to free it.",
+   "Backs the Storage section of System Settings, which shows what uses space on the Mac and offers ways to free it."
+  ],
+  [
+   "Apple's man page calls it the system daemon backing the Storage section of System Preferences, now System Settings. launchd runs it as an agent for the logged-in user, not as root. The man page lists no configuration options and says users should not run it manually. It links Apple's CacheDelete, DiskManagement and DiskArbitration frameworks, which fits work on disk space and volumes.",
+   "launchd runs this daemon as an agent for the logged-in user, not as root; Apple's man page lists no configuration options and says users should not run it manually. It links Apple's CacheDelete, DiskManagement and DiskArbitration frameworks, which fits work on disk space and volumes."
+  ],
+  [
+   "The man page is dated May 9, 2022, and still uses the older name System Preferences.",
+   "The man page, dated May 9, 2022, still says System Preferences."
+  ],
+  [
+   "A user of a 2019 MacBook Air on macOS 13.5 reported repeated high CPU load from this process together with TrashStorageExtension. We found no confirmed cause.",
+   "One user of a 2019 MacBook Air on macOS 13.5 reported repeated high CPU load from this process and TrashStorageExtension; we found no confirmed cause."
+  ],
+  [
+   "Close the Storage section or quit System Settings, then wait a few minutes. OS X Daily gives this step for the related ApplicationsStorageExtension. That it also helps this process is our inference.",
+   "Close the Storage section or quit System Settings, then wait a few minutes. OS X Daily gives this step for the related ApplicationsStorageExtension; that it helps here is our inference."
+  ],
+  [
+   "No data is at risk. The storage figures may have to be calculated again next time. Some readers there saw the related process run with the window closed.",
+   "No data at risk; storage figures may have to be recalculated. Some OS X Daily readers saw the related process run with the window closed."
+  ],
+  [
+   "The Storage section of System Settings would probably fail to show or update its figures and recommendations.",
+   "The Storage section would probably fail to show or update its figures and recommendations."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "ioaccelmemoryinfocollector",
+ "pairs": [
+  [
+   "Probably collects information about memory used by the graphics processor and passes it to other system software. Apple does not describe it publicly.",
+   "Probably collects graphics processor memory usage and passes it to other system software. Apple does not describe it publicly."
+  ],
+  [
+   "launchd runs it as a system daemon under the root account. Its job registers two Mach services, com.apple.gpumemd.client and com.apple.gpumemd.source. The service names suggest that some processes supply data and others read it, but no source confirms this. It also holds a private Apple entitlement named com.apple.private.ioaccelmemoryinfo and one that covers access to IOKit drivers.",
+   "launchd runs it as a root system daemon with the Mach services com.apple.gpumemd.client and com.apple.gpumemd.source, whose names suggest that some processes supply data and others read it, though no source confirms this. It holds the private Apple entitlement com.apple.private.ioaccelmemoryinfo and one covering access to IOKit drivers."
+  ]
+ ]
+}

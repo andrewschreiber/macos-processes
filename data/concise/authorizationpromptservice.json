@@ -1,0 +1,25 @@
+{
+ "slug": "authorizationpromptservice",
+ "pairs": [
+  [
+   "Probably shows the prompts in which macOS asks whether an app may use protected data or features, on behalf of the privacy system (TCC).",
+   "Probably shows the prompts asking whether an app may use protected data or features, for the privacy system (TCC)."
+  ],
+  [
+   "Its launchd job runs as the logged-in user and offers one Mach service, com.apple.tcc.AuthorizationPromptService. Its entitlements cover managing TCC, loading icons for prompts, reading managed TCC settings and authorizing apps for location. A third-party developer who read strings in the system programs on macOS 27.2.1 lists it as the owner of the privacy service's own prompt window. The same list says that UserNotificationCenter shows the camera, microphone, screen and audio recording alerts, so this process may not draw every privacy prompt.",
+   "Its launchd job runs as the logged-in user and offers one Mach service, com.apple.tcc.AuthorizationPromptService; its entitlements cover managing TCC, loading prompt icons, reading managed TCC settings and authorizing apps for location. A third-party developer who read program strings on macOS 27.2.1 lists it as owner of the privacy service's own prompt window, but lists UserNotificationCenter for camera, microphone, screen and audio recording alerts, so it may not draw every privacy prompt."
+  ],
+  [
+   "Probably some app permission prompts would not appear, so the app that asked could wait or go without access.",
+   "Probably some permission prompts would not appear, so the requesting app could wait or go without access."
+  ],
+  [
+   "Manages app privacy permissions on enrolled Macs. Apple's page describes the privacy settings and does not name this process.",
+   "Manages app privacy permissions on enrolled Macs; Apple's page does not name this process."
+  ],
+  [
+   "Lists which system process owns which kind of permission prompt. Read from program strings, not tested on real prompts.",
+   "Lists which process owns which permission prompt, from program strings, not tested on real prompts."
+  ]
+ ]
+}

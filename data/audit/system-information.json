@@ -1,0 +1,87 @@
+{
+ "slug": "system-information",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Opening the Frameworks section of the report. One user on macOS Sequoia 15.6 saw a spinning wheel for 10 to 20 seconds every time.",
+   "url": "https://discussions.apple.com/thread/256109286",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support homepage, which does not contain the thread. The report could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The About This Mac window probably does not appear, because it was described as part of this app in Mac OS X 10.7.",
+   "url": "https://at-web1.www.anandtech.com/show/4485/back-to-the-mac-os-x-107-lion-review/6",
+   "verdict": "unreachable",
+   "why": "The cited AnandTech mirror did not answer in two attempts, and the same path on www.anandtech.com redirects to the forums homepage. The underlying fact could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Get system information about your Mac\" (null) is about this process (score 2/2). Apple's own steps for opening, printing, saving and sending the report. Quote: When you open System Information, you see a system report containing detailed information about your Mac.",
+   "url": "https://support.apple.com/guide/mac-help/syspr35536",
+   "verdict": "overstated",
+   "why": "The page covers opening, showing more or less, printing, saving and sending the report, so the description is fair. The quoted sentence was not found in three checks of the page. The closest text is \"You can see the following details about your Mac in a system report:\". The quote must be replaced or removed.",
+   "fix": "Apple's own steps for opening, shortening, printing, saving and sending the system report.",
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"A brief history of System Information and Gestalt\" (2024-09-28) is about this process (score 2/2). Traces the app from the classic Mac OS to today. Quote: In 2011, Mac OS X 10.7 replaced what had become shortened to System Profiler with the redesigned System Information",
+   "url": "https://eclecticlight.co/2024/09/28/a-brief-history-of-system-information-and-gestalt/",
+   "verdict": "supported",
+   "why": "The article traces the app from Apple System Profiler in System 7.6 to System Information in Mac OS X 10.7 and says it has remained in macOS since. The quote is on the page.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Software bug related to the \"system info\" Mac especially \"frameworks\" tab\" (null) is about this process (score 2/2). A user report of the app stalling on macOS Sequoia 15.6. Quote: The spinning wheel disappears after 10-20 secs but it happens every time",
+   "url": "https://discussions.apple.com/thread/256109286",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support homepage, which does not contain the thread. The quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Mines of information\" (2024-02-03) is about this process (score 1/2). Other sources of system data for scripts, including system_profiler and its localized output. Quote: Where can you look if you can't find it in System Information?",
+   "url": "https://eclecticlight.co/2024/02/03/mines-of-information/",
+   "verdict": "overstated",
+   "why": "The page covers system_profiler, its localized output and other data sources, so the description is fair. The quoted sentence was not found in two checks. The article opens with \"Where can you go to find that crucial piece of information in macOS?\". The quote must be replaced or removed.",
+   "fix": "Where to look when data is not in System Information, including system_profiler and its localized output.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

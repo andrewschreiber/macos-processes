@@ -1,0 +1,144 @@
+{
+ "slug": "corestoraged",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages CoreStorage volumes, the older macOS volume layer used for encrypted Mac OS Extended (HFS+) disks and older Fusion Drives. launchd starts it when such a volume needs management.",
+ "summary_basis": "documented",
+ "role": "corestoraged is a root daemon that launchd starts on demand. Its man page calls it the CoreStorage volume manager and points to diskutil for related commands. CoreStorage sits between the disk partition and the file system and can join several partitions into one logical volume. APFS has encryption built in and does not need CoreStorage.",
+ "features": [
+  "Encrypted Mac OS Extended (HFS+) disks",
+  "Older encrypted Time Machine backup disks",
+  "FileVault on HFS+ volumes",
+  "Fusion Drive on older macOS versions",
+  "Disk Utility and diskutil coreStorage"
+ ],
+ "busy": [
+  {
+   "trigger": "A CoreStorage volume needs management. launchd then starts the daemon.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Possibly encryption of an HFS+ volume. In 2015 an admin assumed corestoraged did this work, but saw no matching disk reads and writes for it in Activity Monitor.",
+   "basis": "reported",
+   "source_url": "https://lists.apple.com/archives/fed-talk/2015/Apr/msg00027.html"
+  }
+ ],
+ "normal": "The man page says launchd starts it when a CoreStorage volume needs management. To see whether the Mac has such volumes, run diskutil cs list in Terminal. Apple also gives this command for checking decryption progress.",
+ "fixes": [
+  {
+   "step": "Convert an encrypted Mac OS Extended volume to APFS: in Disk Utility, select the volume and choose Edit > Convert to APFS.",
+   "risk": "Back up first. Apple says this does not apply to encrypted Time Machine backup disks. One user reports that conversion failed on macOS 27.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/125615"
+  },
+  {
+   "step": "Decrypt the volume: unlock it in Finder, Control-click it and choose Decrypt. Check progress with diskutil cs list.",
+   "risk": "The data is no longer encrypted. It can take a long time on large volumes. Apple says it does not apply to encrypted Time Machine backup disks.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/125615"
+  },
+  {
+   "step": "Back up the data, then erase the volume in Disk Utility as APFS or APFS (Encrypted).",
+   "risk": "Erasing permanently deletes all data on the volume. One user reports that erasing failed with a Resource busy error on macOS 27.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/125615"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Management of CoreStorage volumes, such as encrypted HFS+ disks, would probably fail or stall. No source describes the exact effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.corestorage.corestoraged.plist",
+   "note": "The launchd job that starts the daemon. Listed in its man page.",
+   "source_url": "https://www.unix.com/man-page/mojave/1/corestoraged/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "CoreStorage arrived in Mac OS X Lion. The daemon's man page is dated April 8, 2010. Apple says macOS 28 and later will support Mac OS Extended only on unencrypted volumes. Reports conflict on macOS 27: one user could not mount encrypted volumes normally, while another read encrypted HFS+ disks on 27.2.1.",
+ "cves": [
+  {
+   "id": "CVE-2021-30777",
+   "component": "CoreStorage",
+   "impact": "A malicious application may be able to gain root privileges. Apple's entry names CoreStorage, not corestoraged.",
+   "fixed_in": "macOS Big Sur 11.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/102849"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-us/125615",
+   "title": "About support for encrypted Mac OS Extended disks in macOS 28 or later",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's steps to find, convert, decrypt or reformat affected disks.",
+   "quote": "For future macOS compatibility, either decrypt or reformat any encrypted Mac OS Extended volumes.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/",
+   "title": "macOS 27 Golden Gate does not actually support CoreStorage or HFS+ volumes",
+   "site": "wadetregaskis.com",
+   "date": "2026-10-31",
+   "adds": "Shows the exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27. Does not name the daemon.",
+   "quote": "macOS 27 cannot mount CoreStorage volumes automatically or through any normal means.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2026/11/02/golden-gate-does-not-actually-support-corestorage/",
+   "title": "Golden Gate Does Not Actually Support CoreStorage",
+   "site": "Michael Tsai",
+   "date": "2026-11-02",
+   "adds": "Collects conflicting reports, including encrypted HFS+ disks that were readable on macOS 27.2.1.",
+   "quote": "it seems likely that the problem is with CoreStorage specifically, not HFS+ per se.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/28/what-is-happening-to-encrypted-hfs/",
+   "title": "What is happening to encrypted HFS+?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-28",
+   "adds": "Explains why CoreStorage existed and what the end of encrypted HFS+ support affects.",
+   "quote": "CoreStorage was also used extensively for Fusion Drives.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2015/12/28/el-capitan-and-yosemite-how-corestorage-changes-hard-drives-and-their-care/",
+   "title": "El Capitan and Yosemite: how CoreStorage changes hard drives and their care",
+   "site": "The Eclectic Light Company",
+   "date": "2015-12-28",
+   "adds": "Names the daemon and explains volume groups and the diskutil commands on older systems.",
+   "quote": "corestoraged is the CoreStorage volume manager, which is called by launchd when an LVG needs to be managed",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

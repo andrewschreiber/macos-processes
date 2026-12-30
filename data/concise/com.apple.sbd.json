@@ -1,0 +1,49 @@
+{
+ "slug": "com.apple.sbd",
+ "pairs": [
+  [
+   "Secure Backup daemon for iCloud. It reportedly helps keep the encrypted backup of iCloud Keychain and other iCloud keys, so you can regain access after losing your devices.",
+   "iCloud Secure Backup daemon that reportedly helps back up iCloud Keychain and other iCloud keys, encrypted, for recovery after device loss."
+  ],
+  [
+   "The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logged-in user. Its entitlements cover the escrow service, keychain backup, keybags and Octagon. Apple describes iCloud Keychain escrow as a protected copy that Apple cannot read, but its guide does not name this process. A reader comment on The Eclectic Light Company says it backs up the root keys that protect iCloud containers, not the data itself. The article's author thinks it may do more.",
+   "The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logged-in user, with entitlements for the escrow service, keychain backup, keybags and Octagon. Apple says it cannot read escrowed keychains but does not name this process; a reader comment on The Eclectic Light Company says it backs up the root keys protecting iCloud containers, not the data, though the article's author thinks it may do more."
+  ],
+  [
+   "The Eclectic Light Company described it at work in macOS Big Sur in March 2021. The macOS version that first included it is not known.",
+   "The Eclectic Light Company described it in macOS Big Sur in March 2021; the first macOS version to include it is not known."
+  ],
+  [
+   "System Settings > [your name] > iCloud > Passwords > Sync this Mac (Passwords & Keychain on macOS Sonoma or earlier). This turns off iCloud Keychain. No separate switch for this process is known.",
+   "System Settings > [your name] > iCloud > Passwords > Sync this Mac (Passwords & Keychain on macOS Sonoma or earlier) turns off iCloud Keychain. No separate switch is known."
+  ],
+  [
+   "Very high memory use, reported in an old MacRumors thread as a memory leak. It is not known whether current macOS versions are affected.",
+   "Very high memory use, reported as a leak in an old MacRumors thread; it is not known whether current macOS versions are affected."
+  ],
+  [
+   "If its memory use keeps growing, turn off iCloud Keychain in System Settings. One user in an old MacRumors thread said this ended the problem.",
+   "If memory use keeps growing, turn off iCloud Keychain in System Settings, which one user in an old MacRumors thread said ended the problem."
+  ],
+  [
+   "Passwords and passkeys stop syncing on this Mac, and you lose access to shared password groups. Passwords stay stored locally. Check them in the Passwords app first.",
+   "Stops password and passkey syncing on this Mac and ends access to shared password groups. Passwords stay stored locally; check them in the Passwords app first."
+  ],
+  [
+   "Probably updates to this Mac's iCloud Keychain escrow record, which could affect recovery of the keychain if you lose all your devices.",
+   "Probably updates to this Mac's iCloud Keychain escrow record, which could affect keychain recovery if you lose all your devices."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false turns off iCloud Keychain sync. Available since macOS 10.12. Apple does not say whether it stops this process.",
+   "In the com.apple.applicationaccess payload, false turns off iCloud Keychain sync (macOS 10.12 or later). Apple does not say whether it stops this process."
+  ],
+  [
+   "Lists the task names in its log, shows error messages, and debates in the comments what it backs up.",
+   "Lists its log task names, shows error messages, and debates in the comments what it backs up."
+  ],
+  [
+   "An old user report of heavy memory use, with iCloud Keychain named as the trigger.",
+   "An old user report of heavy memory use, naming iCloud Keychain as the trigger."
+  ]
+ ]
+}

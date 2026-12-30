@@ -1,0 +1,100 @@
+{
+ "slug": "doubleagentd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "The kernel accesses AppleDouble files that contain extended attributes, for example on an ExFAT or MS-DOS volume.",
+   "url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html",
+   "verdict": "supported",
+   "why": "The man page says launchd starts the daemon when the kernel needs to access an AppleDouble file that contains extended attributes for a base file, and names MS-DOS and ExFAT as file systems that use such files.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom also says DLP 25.1 has a code correction. Risk: Whitelisting may reduce what the DLP agent inspects for this process. Test that real copies to removable media are still detected.",
+   "url": "https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html",
+   "verdict": "unreachable",
+   "why": "The Broadcom URL redirects to a wolkenservicedesk.com page that only returned \"Loading...\". Two other Broadcom URL forms redirect to the same place. The article text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.doubleagentd.plist: The launchd job file, as listed in the man page. The job label on macOS 27.3 is com.apple.filesystems.doubleagentd.",
+   "url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html",
+   "verdict": "overstated",
+   "why": "The page lists the plist path under FILES, but it does not state a job label and does not mention macOS 27.3 or com.apple.filesystems.doubleagentd.",
+   "fix": "/System/Library/LaunchDaemons/com.apple.doubleagentd.plist: The launchd job file, as listed in the man page.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-43776, AppleDouble, Processing a maliciously crafted file may lead to unexpected app termination or arbitrary code execution. Apple names the AppleDouble component, not doubleagentd., fixed in macOS Tahoe 26.6, names-component",
+   "url": "https://support.apple.com/en-us/128067",
+   "verdict": "supported",
+   "why": "Apple's macOS Tahoe 26.6 page lists CVE-2026-43776 under AppleDouble with exactly this impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2026-84519, AppleDouble, Mounting a disk image with maliciously crafted files may lead to unexpected system termination. Apple names the AppleDouble component, not doubleagentd., fixed in macOS Golden Gate 27, names-component",
+   "url": "https://support.apple.com/en-us/149035",
+   "verdict": "supported",
+   "why": "Apple's macOS Golden Gate 27 page lists CVE-2026-84519 under AppleDouble with exactly this impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Duplicate incidents being created for removeable storage on MacOS\" (null) is about this process (score 2/2). Explains why Symantec DLP logs duplicate removable media events for this process, with a workaround and a fixed version. Quote: multiple detection requests from DoubleAgent.framework",
+   "url": "https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html",
+   "verdict": "unreachable",
+   "why": "The URL redirects to a page that only returned \"Loading...\", so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"DOUBLEAGENTD(8)\" (2024-09-24) is about this process (score 2/2). Web copy of Apple's man page for the daemon. Quote: receives requests from the kernel to parse AppleDouble files",
+   "url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html",
+   "verdict": "supported",
+   "why": "The page is the doubleagentd(8) man page, dated September 24, 2024, and contains the quoted words.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

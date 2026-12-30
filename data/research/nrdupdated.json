@@ -1,0 +1,41 @@
+{
+ "slug": "nrdupdated",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps System Recovery, a recovery system stored on the Mac's disk, up to date. Apple's man page calls it the Network Recovery on Disk Update daemon.",
+ "summary_basis": "documented",
+ "role": "launchd manages it as a system daemon, and it runs as the _softwareupdate user. Its man page says it is not meant to be invoked directly. It links Apple's MobileAsset and SoftwareUpdateCore frameworks, so it is probably part of the wider software update system. Its entitlements cover boot policy and loading trust caches, which fits work on a bootable recovery system.",
+ "features": [
+  "macOS Recovery",
+  "Software Update"
+ ],
+ "busy": [
+  {
+   "trigger": "One user on a macOS beta reported about 100% CPU for more than 24 hours on an M1 Mac mini, before updating from beta 7 to beta 8. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/i-think-i-am-having-a-weird-issue-updating-to-beta-8.2314688/"
+  },
+  {
+   "trigger": "Probably busy when it fetches or installs a newer version of System Recovery.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "System Recovery would probably stop getting updates and could fall behind the installed macOS.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Not documented. It links the MobileAsset framework and has an entitlement for accessing asset types, so it probably gets recovery updates through Apple's asset download system.",
+ "mdm": [],
+ "history": "The man page is dated 29 April 2021. We found no source that says which macOS version first included the daemon.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

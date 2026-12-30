@@ -1,0 +1,17 @@
+{
+ "slug": "storagesettingsintentsextension",
+ "pairs": [
+  [
+   "Probably makes Storage settings actions available to system features that use App Intents, such as Shortcuts, Siri and Spotlight. No Apple page that describes it was found.",
+   "Probably offers Storage settings actions to App Intents features such as Shortcuts, Siri and Spotlight; no Apple page describing it was found."
+  ],
+  [
+   "It is an ExtensionKit extension on the system volume, with a signing identifier under com.apple.settings.Storage. It links Apple's AppIntents framework and runs in the app sandbox. Two private entitlements concern App Intents attribution, so its actions are probably credited to another bundle, but this is not confirmed. No launchd job is known for it. It was seen running on macOS 27.3.",
+   "This sandboxed ExtensionKit extension on the system volume has a signing identifier under com.apple.settings.Storage, links AppIntents, has no known launchd job, and was seen running on macOS 27.3. Two private entitlements concern App Intents attribution, so its actions are probably credited to another bundle, but this is not confirmed."
+  ],
+  [
+   "Storage settings actions or results in Shortcuts, Siri or Spotlight would probably be unavailable. This has not been tested.",
+   "Storage settings actions or results in Shortcuts, Siri or Spotlight would probably be unavailable (not tested)."
+  ]
+ ]
+}

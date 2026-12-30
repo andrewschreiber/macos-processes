@@ -1,0 +1,83 @@
+{
+ "slug": "intelligenceflowd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages sessions, communication and state between apps and Apple's intelligence services. An independent analysis of a macOS 27 beta found that it runs the planning loop behind the new Siri.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. In a macOS 27 beta analysis, assistantd brokers the Siri session, intelligenceflowd plans the request and picks tools, and siriappintentsd carries out the app actions. The same analysis saw it connect to intelligencecontextd, which supplies on-screen and personal context. Its entitlements cover Contacts, HealthKit, HomeKit, calls and location history, so broad access to personal data is part of its design.",
+ "features": [
+  "Siri AI",
+  "Apple Intelligence",
+  "App actions through Siri (App Intents)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a Siri AI request. The planner can take several turns and tool calls to finish one request.",
+   "basis": "inferred",
+   "source_url": "https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/"
+  }
+ ],
+ "normal": "One user saw it log \\\"Operation not permitted\\\" again and again, with a high restart count, while Siri was failing. That user did not find it to be the cause, so these messages alone do not prove a fault.",
+ "fixes": [
+  {
+   "step": "If the trouble started with Siri AI, turn Siri off in System Settings > Siri, then turn it on again and select Use Siri Classic. No source confirms that this quiets intelligenceflowd.",
+   "risk": "You lose the Siri AI version of the assistant until you switch back.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-gb/guide/mac-help/mchlb2e44f94/mac"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri. This turns off Siri. No source confirms that it stops the process.",
+ "breaks": [
+  {
+   "what": "Probably Siri AI requests, because the planning loop runs in this process.",
+   "basis": "inferred",
+   "source_url": "https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/"
+  }
+ ],
+ "files": [
+  {
+   "path": "group.com.apple.intelligenceflow",
+   "note": "Group container name, not a full path. A macOS 27 beta analysis found the search indexes for tools and their values here (ToolRetrieval and EnumRetrieval).",
+   "source_url": "https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/"
+  }
+ ],
+ "network": "It has the entitlement for outgoing network connections. No source that we read lists the servers it contacts.",
+ "mdm": [
+  {
+   "key": "allowAssistant (com.apple.applicationaccess)",
+   "effect": "If false, the system disables Siri. Apple lists it for macOS 14.0 and later, deprecated in 26.4 in favor of com.apple.configuration.siri.settings. Apple does not say whether it stops this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated June 10, 2024. One analyst reports that the macOS 26.5 SDK already had stubs for intelligenceflowd, and saw it running the new Siri's planning loop in a macOS 27 beta in June 2026.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/",
+   "title": "The new Siri is a tool-calling agent built on App Intents",
+   "site": "petegoldsmith.com",
+   "date": "2026-06-12",
+   "adds": "Traces a Siri request through assistantd, intelligenceflowd and siriappintentsd, with captured connections and strings from a beta build.",
+   "quote": "assistantd brokers the session; intelligenceflowd is the agent loop; siriappintentsd executes.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://uniqueviolation.substack.com/p/i-asked-siri-to-say-ready-it-told",
+   "title": "I Asked Siri to Say 'READY.' It Told Me to Check My Internet.",
+   "site": "uniqueviolation.substack.com",
+   "date": "2026-10-29",
+   "adds": "Shows why repeated intelligenceflowd errors in the log were not treated as the cause of a Siri failure.",
+   "quote": "A second Siri-related process, intelligenceflowd, was repeatedly logging Operation not permitted",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

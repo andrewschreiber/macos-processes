@@ -1,0 +1,74 @@
+{
+ "slug": "safarinotificationagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "To stop alerts from one website, open System Settings > Notifications, click the website under Application Notifications, then turn off Allow Notifications. Risk: You no longer see alerts from that website.",
+   "url": "https://support.apple.com/guide/safari/sfri40734",
+   "verdict": "supported",
+   "why": "The page gives these steps: System Settings > Notifications, Application Notifications, click the website, turn off Allow Notifications. The risk follows directly from the step.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "To stop permission requests, open Safari > Settings > Websites > Notifications and deselect \"Allow websites to ask for permission to send notifications.\" Risk: New websites cannot ask to send you notifications, including ones you may want.",
+   "url": "https://support.apple.com/guide/safari/sfri40734",
+   "verdict": "supported",
+   "why": "The page gives these steps: Safari > Settings > Websites > Notifications, then deselect the same quoted option. It says that you are no longer asked when a website wants to send notifications.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2014-4417, Safari, Opting in to push notifications from a maliciously crafted website may cause future Safari Push Notifications to be missed, fixed in OS X Yosemite 10.10, names-process",
+   "url": "https://support.apple.com/kb/HT6535",
+   "verdict": "supported",
+   "why": "The page covers OS X Yosemite v10.10 and lists CVE-2014-4417 under Safari with this impact. Its description names SafariNotificationAgent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Configuring Safari Push Notifications\" (null) is about this process (score 1/2). Explains push packages, signatures, server requests and error messages for website developers. Quote: Signature verification of push package failed.",
+   "url": "https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/NotificationProgrammingGuideForWebsites/PushNotifications/PushNotifications.html",
+   "verdict": "supported",
+   "why": "The page covers push packages, signatures, server requests and error messages in depth, and the quote is in its error table. It does not name the process, and the description does not say that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Getting crash while integration safari push notification using APNS\" (2018-05) is about this process (score 2/2). Full crash log of the agent on OS X 10.11.6, in its verification queue. No replies. Quote: Crashed Thread: 6 Dispatch queue: com.apple.SafariNotificationAgent.Verification",
+   "url": "https://developer.apple.com/forums/thread/101936",
+   "verdict": "unreachable",
+   "why": "Two attempts returned only a browser security verification page, and a third returned HTTP 429. The post, crash log and replies could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

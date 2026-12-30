@@ -1,0 +1,61 @@
+{
+ "slug": "shazamd",
+ "pairs": [
+  [
+   "Manages Shazam services on the Mac. Apps that use Apple's ShazamKit framework connect to it to match songs.",
+   "Manages Shazam services and matches songs for apps that use Apple's ShazamKit framework."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and ships inside ShazamKit.framework. Its man page says users cannot run it directly. Developers report that ShazamKit matching in an app fails with error 202 when the App Sandbox blocks the connection to com.apple.shazamd. Its entitlements cover system audio taps, iCloud, push notifications and location, which probably serve song recognition, history sync and song notifications.",
+   "It is a launchd agent inside ShazamKit.framework that runs as the logged-in user; its man page says users cannot run it directly. Its entitlements cover system audio taps, iCloud, push notifications and location, probably for song recognition, history sync and song notifications."
+  ],
+  [
+   "The man page is dated November 9, 2020. MacRumors reports that built-in Music Recognition controls for the menu bar and Control Center came to the Mac in macOS Sonoma 14.2.",
+   "The man page is dated November 9, 2020. MacRumors reports that macOS Sonoma 14.2 added Music Recognition controls to the menu bar and Control Center."
+  ],
+  [
+   "Probably Apple's Shazam service to match songs, iCloud (CloudKit) to sync identified songs, and Apple's push notification service. This is inferred from its entitlements, frameworks and Mach services. No source we found lists its hosts.",
+   "Probably Apple's Shazam service, iCloud (CloudKit) to sync identified songs, and Apple's push notification service, inferred from its entitlements, frameworks and Mach services. No source we found lists its hosts."
+  ],
+  [
+   "Probably while a song is being identified from the microphone or from audio playing on the Mac.",
+   "Probably while identifying a song from the microphone or audio playing on the Mac."
+  ],
+  [
+   "Probably while the list of identified songs syncs through iCloud.",
+   "Probably while identified songs sync through iCloud."
+  ],
+  [
+   "Identified songs then sync to other devices signed in to the same Apple Account.",
+   "Identified songs sync to other devices on the same Apple Account."
+  ],
+  [
+   "For developers: if a sandboxed app gets ShazamKit error 202, look for a sandbox denial of com.apple.shazamd in the log. One developer saw it only in a child process that inherits its parent's sandbox.",
+   "For developers: if a sandboxed app gets ShazamKit error 202, check the log for a sandbox denial of com.apple.shazamd. One developer saw it only in a child process that inherits its parent's sandbox."
+  ],
+  [
+   "Reading the log changes nothing. The developer's workaround was a temporary-exception entitlement, and we could not confirm that Apple endorses it.",
+   "Reading the log changes nothing. The developer's workaround was a temporary-exception entitlement; we could not confirm that Apple endorses it."
+  ],
+  [
+   "Song matching in apps that use ShazamKit. A developer reports error 202 when the app cannot connect to com.apple.shazamd.",
+   "Song matching in ShazamKit apps; a developer reports error 202 when the app cannot connect to com.apple.shazamd."
+  ],
+  [
+   "Probably Music Recognition in Control Center and the menu bar, including its list of identified songs.",
+   "Probably Music Recognition in Control Center and the menu bar, including its song list."
+  ],
+  [
+   "Shows how the App Sandbox can block an app from this daemon, with the log denial and a workaround.",
+   "Shows the App Sandbox blocking an app from this daemon, with the log denial and a workaround."
+  ],
+  [
+   "A user names the process and suggests how to stop it from running on Sequoia.",
+   "A user suggests how to stop the process from running on Sequoia."
+  ],
+  [
+   "Explains the Mac feature, its song history and how deletions sync. It does not name the process.",
+   "Explains the Mac feature, its song history and how deletions sync, without naming the process."
+  ]
+ ]
+}

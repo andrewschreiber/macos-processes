@@ -1,0 +1,65 @@
+{
+ "slug": "analyticsd",
+ "pairs": [
+  [
+   "Collects diagnostics and usage data on the Mac for users who have opted in to sharing analytics with Apple.",
+   "Collects Mac diagnostics and usage data for users who have opted in to sharing analytics with Apple."
+  ],
+  [
+   "It is the daemon of Apple's private CoreAnalytics framework and runs under its own account, _analyticsd. According to CrowdStrike's 2018 research on macOS 10.13, system components stage records with it, and it writes them to a report file about once a day. Those reports include which programs ran, so forensic examiners use them as evidence of program execution. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "The daemon of Apple's private CoreAnalytics framework, it runs as _analyticsd and, per CrowdStrike's 2018 research on macOS 10.13, writes records staged by system components to a report file about once a day. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "CrowdStrike says Apple introduced CoreAnalytics in macOS 10.13 High Sierra. The analyticsd man page carries an older date, 22/04/14.",
+   "CrowdStrike says CoreAnalytics arrived in macOS 10.13 High Sierra, but the analyticsd man page is dated 22/04/14."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sharing with Apple. A user report from the High Sierra era says the daemon keeps running anyway.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sharing with Apple, but a High Sierra-era user report says the daemon keeps running."
+  ],
+  [
+   "Its entitlements allow outgoing connections, but no source found names the servers it contacts. Apple says shared Mac analytics are sent to Apple over the internet, and are held until the Mac is online.",
+   "Its entitlements allow outgoing connections, but no source found names the servers. Apple says shared analytics are sent to Apple over the internet and held until the Mac is online."
+  ],
+  [
+   "Writing the analytics report when a diagnostic period closes. On macOS 10.13 this was the first sleep or shutdown after 00:00 UTC.",
+   "Writing the report when a diagnostic period closes, which on macOS 10.13 was the first sleep or shutdown after 00:00 UTC."
+  ],
+  [
+   "High CPU use with no known cause. Users reported it on the macOS 10.13 beta in 2017, and one more did in February 2025.",
+   "High CPU use with no known cause, reported by users on the macOS 10.13 beta in 2017 and by one more in February 2025."
+  ],
+  [
+   "New analytics reports, and the program execution history that forensic tools read from them, would probably stop being written.",
+   "New analytics reports, and the program execution history forensic tools read from them, would probably stop."
+  ],
+  [
+   "Finished reports as JSON records, including program execution history. Described on macOS 10.13.",
+   "Finished JSON reports, including program execution history, as described on macOS 10.13."
+  ],
+  [
+   "Staging files for the current period, before they go into a report. Reading them requires root.",
+   "Staging files for the current period's report. Reading them requires root."
+  ],
+  [
+   "The daemon's own preference files. On macOS 10.13 they recorded the last and next submission times.",
+   "The daemon's preferences, which on macOS 10.13 recorded the last and next submission times."
+  ],
+  [
+   "If false, the device does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. The text does not say that analyticsd stops running.",
+   "If false, the device does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. The text does not say analyticsd stops running."
+  ],
+  [
+   "Explains the report format, timestamps and staging files in detail, for forensic use.",
+   "Details the report format, timestamps and staging files for forensic use."
+  ],
+  [
+   "Lists more file paths, including configuration and submission status, and which ones need root.",
+   "Lists more file paths, including configuration and submission status, and which need root."
+  ],
+  [
+   "Short thread of high CPU reports, with a new one in 2025. It has no answer.",
+   "Short, unanswered thread of high CPU reports, with a new one in 2025."
+  ]
+ ]
+}

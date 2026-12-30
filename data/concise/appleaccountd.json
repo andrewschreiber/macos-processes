@@ -1,0 +1,21 @@
+{
+ "slug": "appleaccountd",
+ "pairs": [
+  [
+   "Probably handles Apple Account features in the background, including account recovery contacts, Legacy Contacts and account notifications. Apple does not document it.",
+   "Probably handles Apple Account features, including account recovery contacts, Legacy Contacts and account notifications. Apple does not document it."
+  ],
+  [
+   "Probably Apple servers only: its entitlements and frameworks cover Apple push notifications, CloudKit (iCloud) and IDS, Apple's identity and messaging service. No published list of its hosts was found.",
+   "Probably Apple servers only: its entitlements and frameworks cover Apple push notifications, CloudKit (iCloud) and IDS, Apple's identity and messaging service. No published host list was found."
+  ],
+  [
+   "Setting up or using account recovery contacts and Legacy Contacts on this Mac would probably fail, because the process registers the custodian and inheritance services.",
+   "Setting up or using recovery contacts and Legacy Contacts on this Mac would probably fail, as they probably match its custodian and inheritance services."
+  ],
+  [
+   "Some Apple Account notifications would probably not appear, because the process registers a notification service for them.",
+   "Some Apple Account notifications would probably not appear, because it registers a service for them."
+  ]
+ ]
+}

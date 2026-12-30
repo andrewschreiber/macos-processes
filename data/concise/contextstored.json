@@ -1,0 +1,33 @@
+{
+ "slug": "contextstored",
+ "pairs": [
+  [
+   "Probably keeps track of the current state of the Mac, such as user activity and location, for CoreDuet, a private Apple framework that other system services use.",
+   "Probably tracks the Mac's current state, such as user activity and location, for CoreDuet, a private Apple framework for system services."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.coreduetd.context. Security firm Trellix describes it as a process related to CoreDuet. Its entitlements cover the time of the last user input, screen layout, locations of interest, battery data, network information and nearby devices. They also cover protected CoreDuet knowledge storage and Biome data. Apple has no man page for it, and entitlements show what it may access, not what it does at a given moment.",
+   "This launchd daemon runs as root, offers the Mach service com.apple.coreduetd.context, and is described by security firm Trellix as related to CoreDuet. Its entitlements, which show what it may access rather than what it does at a given moment, cover last user input time, screen layout, locations of interest, battery data, network information, nearby devices, protected CoreDuet knowledge storage and Biome data; Apple has no man page for it."
+  ],
+  [
+   "In February 2023, Trellix reported a privilege escalation issue that affected contextstored, similar to one it found in coreduetd. Trellix said macOS 13.2 fixed these issues. The announcement does not tie a specific CVE to contextstored.",
+   "In February 2023, Trellix reported a privilege escalation issue affecting contextstored, similar to one in coreduetd, and said macOS 13.2 fixed both. The announcement ties no specific CVE to contextstored."
+  ],
+  [
+   "System services that ask for device context through com.apple.coreduetd.context would probably get no answer. Which visible features depend on it is not known.",
+   "System services requesting device context through com.apple.coreduetd.context would probably get no answer; which visible features depend on it is not known."
+  ],
+  [
+   "Explains the 2023 bug class that affected coreduetd and contextstored, and names the macOS version with the fix.",
+   "Explains the 2023 bug class and names the macOS version with the fix."
+  ],
+  [
+   "One user's report of very high contextstored memory use. Seen in search results only; the page could not be opened.",
+   "One user's report of very high memory use, seen only in search results; the page could not be opened."
+  ],
+  [
+   "Short news summary of the same Trellix research, for readers who want less technical detail.",
+   "Short, less technical news summary of the Trellix research."
+  ]
+ ]
+}

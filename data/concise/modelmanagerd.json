@@ -1,0 +1,37 @@
+{
+ "slug": "modelmanagerd",
+ "pairs": [
+  [
+   "Manages machine learning models for Apple Intelligence. It takes requests to run a model and routes them to on-device models or to Apple's Private Cloud Compute servers.",
+   "Routes Apple Intelligence model requests to on-device models or to Apple's Private Cloud Compute servers."
+  ],
+  [
+   "Apple describes it as part of the orchestration layer for Apple Intelligence on the device. It decides how to prewarm and run requests, based on user activity and device context. It uses extensions to serve requests for on-device and server-based models. It also gives related requests a shared session ID, and Apple says the mapping to the IDs that Private Cloud Compute sees is not shared with Apple.",
+   "Apple describes it as part of the on-device orchestration layer, deciding how to prewarm and run requests based on user activity and device context. It gives related requests a shared session ID, and Apple says the mapping to the IDs that Private Cloud Compute sees is not shared with Apple."
+  ],
+  [
+   "For server-based models, it routes the request to the PrivateMLClientInferenceProviderService extension. That extension passes it to a separate daemon, privatecloudcomputed, which handles authentication for Private Cloud Compute.",
+   "It routes server-based requests to the PrivateMLClientInferenceProviderService extension, which passes them to a separate daemon, privatecloudcomputed, for Private Cloud Compute authentication."
+  ],
+  [
+   "The user invokes an Apple Intelligence feature, which triggers a model request.",
+   "The user invokes an Apple Intelligence feature."
+  ],
+  [
+   "It prewarms on-device models, or connections to server-based models, so they are ready for requests.",
+   "It prewarms on-device models or connections to server-based models."
+  ],
+  [
+   "On-device Apple Intelligence features, such as Writing Tools, summaries, notification prioritization and Genmoji.",
+   "On-device features such as Writing Tools, summaries, notification prioritization and Genmoji."
+  ],
+  [
+   "Probably also Apple Intelligence requests to Private Cloud Compute, because this daemon routes them to the extension that handles them.",
+   "Probably also Apple Intelligence requests to Private Cloud Compute, which this daemon routes."
+  ],
+  [
+   "Apple's own account of how a request travels from the device to Private Cloud Compute.",
+   "Apple's account of how a request reaches Private Cloud Compute."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "timemachinesettingsintents",
+ "pairs": [
+  [
+   "Probably offers Time Machine settings as App Intents actions, so that other parts of macOS, such as controls or Shortcuts, can use them.",
+   "Probably offers Time Machine settings as App Intents actions for other parts of macOS, such as controls or Shortcuts."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, not a launchd job. It links AppIntents, SwiftUI and WidgetKit, which suggests that it supplies actions and possibly a control or widget. Its name and entitlements do not suggest that it performs backups itself. No public description of this extension was found.",
+   "This sandboxed app extension in the system ExtensionKit folder, not a launchd job, links AppIntents, SwiftUI and WidgetKit, which suggests actions and possibly a control or widget. Its name and entitlements do not suggest that it performs backups itself, and no public description was found."
+  ]
+ ]
+}

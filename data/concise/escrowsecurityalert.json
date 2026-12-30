@@ -1,0 +1,41 @@
+{
+ "slug": "escrowsecurityalert",
+ "pairs": [
+  [
+   "Probably shows alerts when the escrow record that lets you recover your iCloud Keychain needs attention, such as creating a new security code.",
+   "Probably shows alerts when your iCloud Keychain recovery (escrow) record needs attention, such as creating a new security code."
+  ],
+  [
+   "It is an Apple app that launchd runs as an agent for the logged-in user. Its entitlements cover iCloud Keychain, secure backup and system notifications. Alert text posted from an older version asks the user to create a new iCloud security code after a change on Apple's keychain servers, or after too many wrong codes on another device. Apple says that owners get a message if their escrow record is lost, and can then reenroll, but it does not name the process that shows it.",
+   "launchd runs this Apple app as an agent for the logged-in user, with entitlements for iCloud Keychain, secure backup and system notifications. Alert text posted from an older version asks for a new iCloud security code after a change on Apple's keychain servers, or after too many wrong codes on another device."
+  ],
+  [
+   "Forum users reported it as part of a default OS X Mavericks install. An older forum post places the app inside CloudServices.framework. In macOS 27.3 it is in /System/Library/CoreServices.",
+   "Forum users reported it in a default OS X Mavericks install, and an older post places it inside CloudServices.framework. In macOS 27.3 it is in /System/Library/CoreServices."
+  ],
+  [
+   "System Settings > your name > iCloud > Passwords > Sync this Mac (Passwords & Keychain in macOS Sonoma or earlier). This turns off iCloud Keychain on this Mac. No source confirms that it also stops this process.",
+   "System Settings > your name > iCloud > Passwords > Sync this Mac (Passwords & Keychain in macOS Sonoma or earlier) turns off iCloud Keychain on this Mac. No source confirms that it also stops this process."
+  ],
+  [
+   "The reset choice turns off iCloud Keychain. Passwords that exist only in iCloud could be lost. Current macOS versions may use different wording.",
+   "Reset turns off iCloud Keychain, and passwords that exist only in iCloud could be lost. Current macOS wording may differ."
+  ],
+  [
+   "Alerts about a lost or outdated iCloud Keychain recovery record may not appear, so the user may not know to set up recovery again.",
+   "Alerts about a lost or outdated recovery record may not appear, so the user may not know to set up recovery again."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false disables iCloud Keychain synchronization (macOS 10.12 or later). Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated. It does not name this process.",
+   "In the com.apple.applicationaccess payload, false disables iCloud Keychain sync (macOS 10.12 or later). Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated. It does not name this process."
+  ],
+  [
+   "Lists the alert text from an older version and its former path. The link may redirect to Apple Support.",
+   "Gives an older version's alert text and former path. The link may redirect to Apple Support."
+  ],
+  [
+   "Lists this name among apps seen installed by a Bundlore adware variant in 2020, without details about it.",
+   "Lists this name, without details, among apps seen installed by a Bundlore adware variant in 2020."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "deviceconfigurationsubscriber",
+ "pairs": [
+  [
+   "Probably applies certain device management configurations on a Mac, as a helper of Apple's declarative device management system. Apple does not document it.",
+   "Probably applies certain device management configurations for Apple's declarative device management system. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework, and it holds a private remote management subscriber entitlement. Published macOS Sequoia logs show remotemanagementd loading sibling subscribers, such as SecuritySubscriber and AccountSubscriber, as plugins. Those logs show siblings fetching configurations, applying them and reporting status, but they were not found to name this process. It also links the DeviceConfiguration framework and has an entitlement listing allowed provider IDs, so it probably passes settings to that framework; which settings is not known.",
+   "This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement, links the DeviceConfiguration framework and has an entitlement listing allowed provider IDs, so it probably passes settings, not known which, to that framework. Published macOS Sequoia logs show remotemanagementd loading siblings such as SecuritySubscriber and AccountSubscriber as plugins that fetch configurations, apply them and report status, but were not found to name this process."
+  ],
+  [
+   "Probably, the managed configurations that this subscriber handles would not be applied or reported. Which configurations those are is not known.",
+   "Probably, the managed configurations it handles, not known which, would not be applied or reported."
+  ]
+ ]
+}

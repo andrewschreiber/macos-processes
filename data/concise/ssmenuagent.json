@@ -1,0 +1,53 @@
+{
+ "slug": "ssmenuagent",
+ "pairs": [
+  [
+   "Shows the Screen Sharing menu bar item, which tells the user that someone is viewing or controlling this Mac remotely.",
+   "Shows the Screen Sharing menu bar item, which signals that someone is viewing or controlling this Mac remotely."
+  ],
+  [
+   "It runs as the logged-in user, started by the launchd agent com.apple.screensharing.menuextra. It is stored in the same RemoteManagement folder as Apple's remote management tools. Mac admins connect it with the notice that appears during Apple Remote Desktop and Screen Sharing sessions. Its entitlements also cover contacts, notification alerts and screen sharing invitations, so it probably has a part in invitations too.",
+   "The launchd agent com.apple.screensharing.menuextra starts it as the logged-in user, from the RemoteManagement folder that holds Apple's remote management tools. Its entitlements also cover contacts, notification alerts and screen sharing invitations, so it probably has a part in invitations too."
+  ],
+  [
+   "Admins discussed the process by name in January 2022, on macOS 12. One admin reported that macOS 12.3 dropped the pop-up about remote control and kept only the menu bar icon.",
+   "Admins discussed it in January 2022, on macOS 12. One admin reported that macOS 12.3 dropped the remote control pop-up and kept only the menu bar icon."
+  ],
+  [
+   "On macOS 12, an admin reported that the Screen Sharing icon appears in the menu bar during a remote session and stays until sharing stops. If you see it and do not expect a session, check who has access in Sharing settings.",
+   "On macOS 12, an admin reported that the icon appears during a remote session and stays until sharing stops. If you do not expect a session, check who has access in Sharing settings."
+  ],
+  [
+   "Its entitlements allow outgoing network connections and use of Apple's private identity and messaging services (IDS). No source found says which servers it contacts or when.",
+   "Its entitlements allow outgoing connections and use of Apple's private identity and messaging services (IDS). No source found says which servers it contacts or when."
+  ],
+  [
+   "A management tool blocks or kills the process. Admins on macOS 12 saw it relaunch again and again, with the menu bar icon reappearing.",
+   "A management tool blocks or kills it. Admins on macOS 12 saw it relaunch repeatedly, with the menu bar icon reappearing."
+  ],
+  [
+   "If the menu bar icon keeps reappearing or Remote Desktop is unreliable, check whether a management rule, such as Jamf Restricted Software, blocks SSMenuAgent. Remove that rule.",
+   "If the icon keeps reappearing or Remote Desktop is unreliable, remove any management rule, such as Jamf Restricted Software, that blocks SSMenuAgent."
+  ],
+  [
+   "The user will see the screen sharing notice again. Some admins needed a restart to get remote access working after a block.",
+   "The screen sharing notice returns. Some admins needed a restart to restore remote access after a block."
+  ],
+  [
+   "If nobody should view this Mac remotely, open System Settings > General > Sharing. Turn off Screen Sharing, and Remote Management if it is on.",
+   "If nobody should view this Mac remotely, turn off Screen Sharing, and Remote Management if it is on, in System Settings > General > Sharing."
+  ],
+  [
+   "Apple Remote Desktop access can become unreliable or stop working. Several admins saw this after they blocked the process.",
+   "Apple Remote Desktop access can become unreliable or stop working, as several admins saw after blocking the process."
+  ],
+  [
+   "The user probably loses the menu bar sign that someone is viewing or controlling the screen.",
+   "The user probably loses the menu bar sign of remote viewing or control."
+  ],
+  [
+   "Several admins describe the notice, their attempts to block SSMenuAgent, and the remote access problems that followed.",
+   "Several admins describe the notice, attempts to block SSMenuAgent, and the resulting remote access problems."
+  ]
+ ]
+}

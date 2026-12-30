@@ -1,0 +1,61 @@
+{
+ "slug": "textinputmenuagent",
+ "pairs": [
+  [
+   "Owns the Input menu in the menu bar, which switches between keyboard layouts and input methods and opens the Keyboard Viewer and Character Viewer.",
+   "Owns the menu bar's Input menu, which switches keyboard layouts and input methods and opens Keyboard Viewer and Character Viewer."
+  ],
+  [
+   "It is a per-user agent that launchd starts at login and keeps alive. It registers the Mach service com.apple.tsm.uiserver. Developers of menu bar tools report that it only owns the menu item, while the icon shown belongs to the selected input source. That is why some of these tools show a blank or generic icon for it.",
+   "launchd starts this per-user agent at login and keeps it alive; it registers the Mach service com.apple.tsm.uiserver. Developers of menu bar tools report that it owns only the menu item, while the icon belongs to the selected input source, so some tools show a blank or generic icon."
+  ],
+  [
+   "User reports about this process go back to macOS Catalina in October 2019. No source found says which version introduced it.",
+   "User reports go back to macOS Catalina in October 2019; no source found says which version introduced it."
+  ],
+  [
+   "System Settings > Keyboard > Text Input > Edit > \"Show Input menu in menu bar\". This controls the menu. No source says that it stops the process.",
+   "System Settings > Keyboard > Text Input > Edit > \"Show Input menu in menu bar\" controls the menu. No source says that it stops the process."
+  ],
+  [
+   "In October 2019, a Catalina user linked runaway activity to enabled Chinese handwriting input. Another user saw it with handwriting installed but not active.",
+   "In October 2019, a Catalina user linked runaway activity to enabled Chinese handwriting input; another saw it with handwriting installed but not active."
+  ],
+  [
+   "You cannot type with those input sources until you add them again. This is one user's report from 2020.",
+   "You cannot type with those input sources until you add them again. One user's report from 2020."
+  ],
+  [
+   "Quit TextInputMenuAgent and the other busy process in Activity Monitor when they are not responding. One Catalina user reported that the Mac returned to normal within a minute.",
+   "Quit TextInputMenuAgent and the other busy process in Activity Monitor when they are not responding. One Catalina user reported a return to normal within a minute."
+  ],
+  [
+   "The same user reported that the problem came back later.",
+   "The same user reported that the problem came back."
+  ],
+  [
+   "If the menu bar still shows an old icon after you update an input method, run: killall TextInputMenuAgent",
+   "If the menu bar shows an old icon after an input method update, run: killall TextInputMenuAgent"
+  ],
+  [
+   "The Input menu may disappear for a moment while the agent starts again. This advice comes from the release notes of one input method.",
+   "The Input menu may disappear briefly. This advice comes from one input method's release notes."
+  ],
+  [
+   "The Input menu would probably be missing from the menu bar, along with its shortcuts to input sources, Keyboard Viewer and Character Viewer.",
+   "The Input menu and its shortcuts would probably be missing from the menu bar."
+  ],
+  [
+   "Shows how a menu bar tool finds the real input source icon instead of the agent's icon. Partly in Chinese.",
+   "Shows how a menu bar tool finds the real input source icon. Partly in Chinese."
+  ],
+  [
+   "Explains why menu bar tools show a blank icon for this agent and other system agents.",
+   "Explains why menu bar tools show a blank icon for this and other system agents."
+  ],
+  [
+   "A Chinese write-up of the Catalina CPU problem, with a later update after removing the second input source.",
+   "A Chinese write-up of the Catalina CPU problem, updated after removing the second input source."
+  ]
+ ]
+}

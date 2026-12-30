@@ -1,0 +1,127 @@
+{
+ "slug": "screentimeagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs in the background for Apple's Screen Time feature, which tracks app and website use and applies downtime and app limits.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it supports the Screen Time feature. It is a launchd agent that runs as the logged-in user. Its Mach services cover downtime, communication, requests for more time and stored data. Its entitlements include access to usage tracking, Family Sharing data, managed settings and CloudKit.",
+ "features": [
+  "Screen Time in System Settings",
+  "App Limits and Downtime",
+  "Communication Limits",
+  "Requests for more screen time from family members",
+  "Share across devices"
+ ],
+ "busy": [
+  {
+   "trigger": "Users on Apple Community report long periods of high CPU use, in one case on an idle Mac. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252785022"
+  },
+  {
+   "trigger": "Probably syncing Screen Time data between devices when Share across devices is on. It has CloudKit and push notification entitlements.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not use Screen Time, open System Settings > Screen Time and turn off App & Website Activity. On a child's account it is under Manage Screen Time. We found no confirmation that this cures high CPU use.",
+   "risk": "Usage tracking stops, and downtime and app limits no longer work. One user reports that turning it off on a Mac also turned it off on an iPhone.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl7a0a2743/mac"
+  },
+  {
+   "step": "To test whether sync is involved, turn off Share across devices in System Settings > Screen Time.",
+   "risk": "Screen Time reports no longer combine this Mac with your other devices.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlca5139d2/mac"
+  }
+ ],
+ "setting": "System Settings > Screen Time > App & Website Activity (for a child, under Manage Screen Time)",
+ "breaks": [
+  {
+   "what": "Probably Screen Time reports, downtime and app limits.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably requests for more screen time between a child and a parent. The agent hosts the ask-for-time service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/folders/<xx>/<id>/0/com.apple.ScreenTimeAgent/Store/RMAdminStore-Local.sqlite",
+   "note": "Local Screen Time database, seen in a list of the agent's open files. A forensic tool documents settings, downtime schedules, and notification and pickup counts in this database, but gives a different folder.",
+   "source_url": "https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5"
+  },
+  {
+   "path": "/private/var/folders/<xx>/<id>/0/com.apple.ScreenTimeAgent/Store/RMAdminStore-Cloud.sqlite",
+   "note": "Second database in the same folder. The forensic tool documents family users, devices, installed apps, limits and requests for more time in it.",
+   "source_url": "https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.ScreenTimeAgent/Data/Library/Preferences/com.apple.ScreenTimeAgent.plist",
+   "note": "Preferences. Reported to hold the usage start date, last check-in and last time zone.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/system-screentime/"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.ScreenTimeAgent/Data/Library/Caches/com.apple.ScreenTimeAgent/Cache.db",
+   "note": "Cache database, seen in a list of the agent's open files.",
+   "source_url": "https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5"
+  }
+ ],
+ "network": "Probably iCloud (CloudKit), Apple push notifications and Apple's device messaging service (IDS), to sync Screen Time data and family requests. This is inferred from its entitlements and frameworks.",
+ "mdm": [],
+ "history": "The man page is dated December 21, 2018.",
+ "cves": [
+  {
+   "id": "CVE-2025-46277",
+   "component": "Screen Time",
+   "impact": "An app may be able to access a user's Safari history.",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  },
+  {
+   "id": "CVE-2025-43538",
+   "component": "Screen Time",
+   "impact": "An app may be able to access sensitive user data.",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5",
+   "title": "Some notes on accessing / exporting Apple's Screen Time data",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Lists the agent's open files and collects notes on where Screen Time data is stored.",
+   "quote": "there are several SQLite files which is what the agent writes to",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs-macfor-io.pages.dev/plugins/system-screentime/",
+   "title": "Screen Time plugin",
+   "site": "macfor documentation",
+   "date": null,
+   "adds": "Explains for forensic work what each Screen Time database records.",
+   "quote": "~/Library/Application Support/com.apple.ScreenTimeAgent/Store/RMAdminStore-Local.sqlite",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

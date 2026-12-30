@@ -1,0 +1,74 @@
+{
+ "slug": "voicebankingd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "A new Personal Voice is being prepared. Apple says the voice is tuned overnight on the device while it is charging, locked and on Wi-Fi. This process probably coordinates that work.",
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "verdict": "supported",
+   "why": "The page says the voice is tuned overnight directly on the device while it is charging, locked and connected to Wi-Fi. The link to this process is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Personal Voices are syncing through iCloud because Share across devices is on.",
+   "url": "https://support.apple.com/guide/mac-help/mchl4b5f02ec/mac",
+   "verdict": "overstated",
+   "why": "The page describes Share across devices as using your Personal Voices on all devices signed in to the same Apple Account. It does not mention iCloud or syncing activity, and the claim is not worded as an inference.",
+   "fix": "Personal Voices may be syncing between your devices because Share across devices is on.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If a new Personal Voice does not finish preparing, leave the device charging, locked and connected to Wi-Fi overnight. Apple's research page describes training under these conditions. Risk: No data risk known. Apple describes the conditions for the feature in general, not as a fix for this process.",
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "verdict": "supported",
+   "why": "The page gives the same conditions: overnight, charging, locked and connected to Wi-Fi. The risk text says that Apple does not present them as a fix.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Personal Voice research article\" (2023-12-18) is about this process (score 1/2). Apple explains the speech models, the on-device training and when that training runs. It does not name the process. Quote: To clone the target speaker's voice, we fine-tuned the acoustic model with on-device training.",
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "verdict": "supported",
+   "why": "The date and the quote match. The page covers the speech models, on-device training and when it runs, and it names no process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"More information on TextToSpeechVoiceBanking background process\" (null) is about this process (score 2/2). A user asks what this process is. Seen only as a search result, which showed no answer. Quote: More information on TextToSpeechVoiceBanking background process",
+   "url": "https://discussions-kr-prz.apple.com/thread/256210720",
+   "verdict": "unreachable",
+   "why": "The server returned HTTP 502 on two attempts, so the title, question and replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

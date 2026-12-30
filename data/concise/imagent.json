@@ -1,0 +1,65 @@
+{
+ "slug": "imagent",
+ "pairs": [
+  [
+   "Background agent for Messages. It receives incoming iMessages, hands them to other processes for safe parsing and storage, and sends delivery receipts.",
+   "Background agent for Messages that receives iMessages, hands them off for safe parsing and storage, and sends delivery receipts."
+  ],
+  [
+   "Google Project Zero traced an incoming iMessage, mostly on a Mac with macOS 11.1. The message goes from apsd to identityservicesd for decryption, then to imagent. imagent passes most of the parsing to the sandboxed BlastDoor service. IMTransferAgent downloads attachments, and IMDPersistenceAgent writes the message to the database.",
+   "Google Project Zero traced an incoming iMessage, mostly on macOS 11.1: apsd passes it to identityservicesd for decryption, then to imagent, which leaves most parsing to the sandboxed BlastDoor service. IMTransferAgent downloads attachments, and IMDPersistenceAgent writes the message to the database."
+  ],
+  [
+   "Project Zero reported in January 2021, for iOS 14 and macOS 11, that message parsing had moved from imagent to the new BlastDoor service. launchd also began to delay restarts of imagent after repeated crashes.",
+   "In January 2021, Project Zero reported that iOS 14 and macOS 11 moved message parsing from imagent to the new BlastDoor service, and that launchd began delaying imagent restarts after repeated crashes."
+  ],
+  [
+   "Messages > Settings > iMessage > Sign Out turns off iMessage on this Mac. No source says that it stops the imagent process itself.",
+   "Messages > Settings > iMessage > Sign Out turns off iMessage on this Mac, but no source says it stops imagent."
+  ],
+  [
+   "Apple lists TCP ports 80, 443 and 5223 for iMessage. The list covers the service, not this process alone. Incoming messages reach imagent through apsd and identityservicesd.",
+   "Apple lists TCP ports 80, 443 and 5223 for the iMessage service as a whole, not this process alone."
+  ],
+  [
+   "Messages in iCloud sync. A High Sierra user saw imagent at 200% CPU until the option was turned off. With it on again, the load returned after a restart.",
+   "Messages in iCloud sync. A High Sierra user saw 200% CPU until turning it off; with it on again, the load returned after a restart."
+  ],
+  [
+   "If imagent uses a lot of CPU, turn off Messages in iCloud in the Messages settings. In a 2017 thread, one user left it off and said it seemed to work. Another turned it back on, and the load returned after a restart.",
+   "If imagent uses a lot of CPU, turn off Messages in iCloud in the Messages settings. In a 2017 thread, one user said leaving it off seemed to work; another turned it back on, and the load returned after a restart."
+  ],
+  [
+   "Messages on this Mac no longer sync with your other devices through iCloud.",
+   "Messages on this Mac stop syncing through iCloud."
+  ],
+  [
+   "If you do not use Messages on this Mac, open Messages > Settings > iMessage and click Sign Out. Apple documents this as the way to stop messages on a Mac, not as a CPU fix.",
+   "If you do not use Messages on this Mac, click Sign Out in Messages > Settings > iMessage. Apple documents this for stopping messages on a Mac, not as a CPU fix."
+  ],
+  [
+   "Incoming iMessages would probably not arrive on this Mac, because imagent receives them before they are parsed and stored.",
+   "Incoming iMessages would probably not arrive on this Mac."
+  ],
+  [
+   "Senders would probably get no delivery receipt from this Mac, because imagent sends it.",
+   "Senders would probably get no delivery receipt from this Mac."
+  ],
+  [
+   "The Messages database, in SQLite format.",
+   "The Messages SQLite database."
+  ],
+  [
+   "The folder for message attachments.",
+   "Message attachments."
+  ],
+  [
+   "Detailed walk through the message pipeline, the BlastDoor sandbox and restart throttling, mostly studied on macOS 11.1.",
+   "Details the message pipeline, BlastDoor sandbox and restart throttling, mostly on macOS 11.1."
+  ],
+  [
+   "Blog post quoting Project Zero on BlastDoor and restart throttling. A reader comment lists sandbox profiles, including the one for imagent.",
+   "Quotes Project Zero on BlastDoor and restart throttling; a reader comment lists sandbox profiles, including imagent's."
+  ]
+ ]
+}

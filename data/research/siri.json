@@ -1,0 +1,116 @@
+{
+ "slug": "siri",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Siri app on the Mac. It runs in the background so you can call Siri. On macOS 27, users report that it also draws the Spotlight search window.",
+ "summary_basis": "reported",
+ "role": "launchd starts it as the agent com.apple.Siri.agent for the logged-in user and keeps it alive. The job offers Mach services for Siri activation and invocation. Its frameworks cover the Siri interface and result snippets, and its entitlements include microphone and Bluetooth access. On macOS 27 with Siri AI, Apple lets you ask Siri from Spotlight with Command-Space, which fits user reports that this process now shows the Spotlight interface.",
+ "features": [
+  "Siri",
+  "Siri AI in Spotlight (Command-Space)",
+  "Siri icon in the menu bar",
+  "\"Hey Siri\" voice activation",
+  "System Settings > Siri"
+ ],
+ "busy": [],
+ "normal": "On macOS 27, users report that the process keeps running after Siri is turned off. Its presence alone is therefore not a sign of a problem. The genuine file is /System/Library/CoreServices/Siri.app/Contents/MacOS/Siri, with the signing identifier com.apple.Siri.",
+ "fixes": [
+  {
+   "step": "To stop using Siri, open System Settings > Siri and click Turn Off Siri.",
+   "risk": "Siri stops answering, and you may have to set it up again later. Users of macOS 27 report that the process itself keeps running.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-in/guide/mac-help/mchl3fd7fc15"
+  },
+  {
+   "step": "To leave Siri AI but keep Siri, open System Settings > Siri and select Use Siri Classic. Apple describes this choice as part of Turn On Siri.",
+   "risk": "You lose the Siri AI features, such as asking Siri from Spotlight. No source says that this lowers the resource use of the process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlb66b4ad6/mac"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri. This turns off the assistant. On macOS 27, users report that the process still runs.",
+ "breaks": [
+  {
+   "what": "The Spotlight interface on macOS 27. A user who killed the process saw the Spotlight item in the menu bar flash.",
+   "basis": "reported",
+   "source_url": "https://news.ycombinator.com/item?id=49786609"
+  },
+  {
+   "what": "Probably the Siri window and calling Siri from the menu bar, the keyboard or by voice, because this job owns the Siri activation and invocation services.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple says that Siri needs an internet connection and may send certain data to Apple to process requests. No source found shows which of these connections this process makes itself.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.siri.settings: Enabled",
+   "effect": "If false, disables Siri. Declarative configuration, macOS 26.4 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "com.apple.configuration.siri.settings: AllowSiriAI",
+   "effect": "If false, disables the features of Siri that are specific to Siri AI. macOS 27.0 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "com.apple.applicationaccess: allowAssistant",
+   "effect": "If false, disables Siri. macOS 14.0 and later. Deprecated in 26.4 in favor of the declarative Siri settings.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Apple brought Siri to the Mac with macOS Sierra in September 2016. On macOS 27, users report that the process that shows the Spotlight interface is now named Siri. It was named Spotlight before.",
+ "cves": [
+  {
+   "id": "CVE-2025-43514",
+   "component": "Siri",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://news.ycombinator.com/item?id=49786609",
+   "title": "Ask HN: Is it impossible to disable Siri on macOS 27?",
+   "site": "Hacker News",
+   "date": "2026",
+   "adds": "Users compare what happens after Siri is turned off, blocked in Screen Time, or killed.",
+   "quote": "The process that shows the Spotlight UI is now the one called \"Siri\", previously it was called \"Spotlight\".",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.tomsguide.com/ai/i-turned-off-siri-in-macos-27-so-why-is-it-still-running-heres-whats-happening",
+   "title": "I turned off Siri in macOS 27 — so why is it still running? Here’s what’s happening",
+   "site": "Tom's Guide",
+   "date": null,
+   "adds": "A plain-language article on why the process stays after Siri is turned off.",
+   "quote": "I turned off Siri in macOS 27 — so why is it still running?",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://herongyang.com/Mac/Process-Siri-Voice-Command-Interpreter.html",
+   "title": "\"Siri\" Processes - Voice Command Interpreter",
+   "site": "herongyang.com",
+   "date": "2026",
+   "adds": "Lists the helper executables related to Siri, such as SiriNCService. It does not state a macOS version.",
+   "quote": "\"Siri\" processes are created by the system app \"Siri\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

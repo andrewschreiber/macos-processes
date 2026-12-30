@@ -1,0 +1,100 @@
+{
+ "slug": "sirittsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Siri or another client asks it to speak text.",
+   "url": "https://github.com/Dan2552/better-say",
+   "verdict": "supported",
+   "why": "The page says better-say talks to sirittsd, the daemon Siri itself uses, to speak text with Siri voices.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A Siri voice is downloading. The better-say developer gives about 250 to 300 MB for a named voice.",
+   "url": "https://github.com/Dan2552/better-say",
+   "verdict": "supported",
+   "why": "The page says downloads go through sirittsd too, and that a named voice not yet installed is downloaded at about 250 to 300 MB.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Siri's spoken replies would probably be silent, because Siri uses this daemon for speech.",
+   "url": "https://github.com/Dan2552/better-say",
+   "verdict": "supported",
+   "why": "The page calls sirittsd the daemon Siri itself uses, and the claim is worded as an inference with 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On iOS 27.2.1, not macOS, a project that runs iOS on Android phones found Speak Selection silent while this service was disabled. The effect on a Mac is not confirmed.",
+   "url": "https://github.com/tiann/iDroid/pull/4388",
+   "verdict": "supported",
+   "why": "The pull request tested an iOS 27.2.1 guest on a Xiaomi phone. With com.apple.sirittsd disabled, Speak Selection delivered zero audio frames. The claim states the macOS limit.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"better-say\" (null) is about this process (score 1/2). Explains how a command-line tool uses the daemon for Siri voices, and the limits of that private interface. Quote: better-say instead talks to `sirittsd`, the daemon Siri itself uses, through the private SiriTTSService framework.",
+   "url": "https://github.com/Dan2552/better-say",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page explains use of the daemon for Siri voices and downloads, and warns that a macOS update could break the private API.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Working with audio from special and hidden sources\" (null) is about this process (score 1/2). Shows which processes play Siri and other system speech on each macOS version, for audio capture. Quote: com.apple.sirittsd",
+   "url": "https://rogueamoeba.com/support/knowledgebase/?showArticle=Misc-HiddenSources&product=SoundSource",
+   "verdict": "supported",
+   "why": "The page lists com.apple.sirittsd with com.apple.CoreSpeech as captured sources for Siri on macOS 14 and higher, and lists other speech sources by macOS version.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"fwprep: keep SiriTTS available on demand for speech synthesis\" (2026-12-22) is about this process (score 2/2). Tests speech with the service disabled and enabled. This is an iOS guest on Android, not a Mac. Quote: Speak Selection and other SiriTTS clients stayed silent",
+   "url": "https://github.com/tiann/iDroid/pull/4388",
+   "verdict": "supported",
+   "why": "The title, the date of December 22, 2026 and the quote match. The page compares speech with the service disabled and enabled on an iOS guest on an Android phone.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

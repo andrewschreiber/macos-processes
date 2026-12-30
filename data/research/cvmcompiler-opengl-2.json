@@ -1,0 +1,96 @@
+{
+ "slug": "cvmcompiler-opengl-2",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Core Virtual Machine Compiler, a short-lived helper inside Apple's OpenGL framework. It carries out tasks that CVMServer gives it.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a transient system daemon controlled by CVMServer, with no configuration options. It also says that users should not run it manually. On macOS 27.3, launchd defines two on-demand style services for it, com.apple.cvmsCompAgent_x86_64 and com.apple.cvmsCompAgent_x86_64_1, and both run as the logged-in user. The man page does not say what the tasks are.",
+ "features": [
+  "Apps that draw with OpenGL"
+ ],
+ "busy": [
+  {
+   "trigger": "An app uses an OpenGL operation that falls back to software rendering, according to a SideFX staff member in 2016.",
+   "basis": "reported",
+   "source_url": "https://www.sidefx.com/forum/topic/42966"
+  },
+  {
+   "trigger": "A Firefox Nightly user on OS X 10.7.1 saw it at 70 to 80% CPU while the browser froze. The bug was closed without a known cause.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For app developers: run the OpenGL app under Apple's OpenGL profiler with a break on software fallback. This finds the operation that triggers the fallback.",
+   "risk": "It only diagnoses the problem. The advice dates from 2016, and the profiler may not work on current macOS.",
+   "basis": "reported",
+   "source_url": "https://www.sidefx.com/forum/topic/42966"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably OpenGL work that CVMServer hands to this helper would fail or stall.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says that CVMCompiler first appeared in Mac OS X 10.6. In 2021, Trend Micro reported that it had the same flaw as CVMServer (CVE-2021-30724) and that Apple had fixed both.",
+ "cves": [
+  {
+   "id": "CVE-2021-30724",
+   "component": "CVMS",
+   "impact": "A local attacker may be able to elevate their privileges",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "title": "Houdini forum thread about slowness and CVMCompiler",
+   "site": "SideFX Forums",
+   "date": "2016-01-11",
+   "adds": "A SideFX staff member links the process to OpenGL software fallback and suggests a way to trace it.",
+   "quote": "OpenGL is dropping to software rendering for some GL operation",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html",
+   "title": "CVE-2021-30724: CVMServer Vulnerability in macOS and iOS",
+   "site": "Trend Micro",
+   "date": "2021-06-03",
+   "adds": "Explains how CVMServer works and the flaw that it shared with CVMCompiler, fixed in 2021.",
+   "quote": "we found that the binary CVMCompiler has the same issue",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "title": "687810 - CVMCompiler consumes high CPU usage, Nightly freezes.",
+   "site": "Mozilla Bugzilla",
+   "date": "2011-09-20",
+   "adds": "An early report of high CPU use tied to a browser, closed as incomplete.",
+   "quote": "Looking at Activity Monitor, CVMCompiler was running at 70-80% CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

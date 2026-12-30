@@ -1,0 +1,87 @@
+{
+ "slug": "validupdater",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/protected/trustd/: Folder where valid.sqlite3, the revocation database, was reported on macOS 11. The location on macOS 27 is not confirmed.",
+   "url": "https://lapcatsoftware.com/articles/trustd.html",
+   "verdict": "supported",
+   "why": "The page places the valid.sqlite3 files in /private/var/protected/trustd/ on Big Sur (macOS 11). The entry says the macOS 27 location is unconfirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/Library/Keychains/crls/valid.sqlite3: Older location of the database, reported on macOS 10.14 and 10.15.",
+   "url": "https://lapcatsoftware.com/articles/trustd.html",
+   "verdict": "supported",
+   "why": "The page gives /Library/Keychains/crls/ on Mojave (10.14), and the same directory on the Data volume on Catalina (10.15).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Mac trustd high CPU\" (2021-05-11) is about this process (score 1/2). Traces high trustd CPU use to the revocation database and its update host. Predates any mention of ValidUpdater. Quote: valid.apple.com",
+   "url": "https://lapcatsoftware.com/articles/trustd.html",
+   "verdict": "overstated",
+   "why": "Title, date and quote match. The author offers bad revocation data only as a 'postmortem theory', so 'traces' is too strong. The page never names ValidUpdater, but it does not show that it predates any mention of it.",
+   "fix": "Links high trustd CPU use to valid.apple.com and valid.sqlite3, and suggests bad revocation data as the cause.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"SecRevocationDb.c\" (null) is about this process (score 1/2). Mirror of Apple's older trustd source, with the database tables, update server and update intervals. Quote: Valid update fetching was initially enabled on macOS 10.13 and iOS 11.0.",
+   "url": "https://raw.githubusercontent.com/darlinghq/darling-security/master/trust/trustd/SecRevocationDb.c",
+   "verdict": "supported",
+   "why": "The file is a mirror of Apple source (copyright 2016-2020) with the table definitions, the valid.apple.com servers, the update intervals and the exact quote. It does not name ValidUpdater, which fits a score of 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"iPhone simulator: the certificate service doesn't update its revocation list mid-run (#848)\" (2026-11-04) is about this process (score 1/2). Shows a background revocation update locking trustd's database and stalling certificate checks in an iPhone simulator. Quote: trustd was updating Apple's revocation list (\"Valid\") in the background.",
+   "url": "https://github.com/itsMattGuenther/Linger/pull/862",
+   "verdict": "supported",
+   "why": "Title, date (Nov 4, 2026) and quote match. The page says the database was locked during a background revocation list update and that every certificate check waited behind it.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"High CPU Use From trustd\" (2021-08-24) is about this process (score 1/2). Summarizes the 2021 trustd problem, with reader comments on where the database is stored. Quote: blocking valid.apple.com is no longer necessary after removing and regenerating the valid.sqlite3 database.",
+   "url": "https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd",
+   "verdict": "supported",
+   "why": "Title and date match, and the quoted wording is in the Jeff Johnson passage. Reader comments discuss the database location on Catalina and Monterey.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

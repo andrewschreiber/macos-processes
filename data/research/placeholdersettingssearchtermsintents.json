@@ -1,0 +1,23 @@
+{
+ "slug": "placeholdersettingssearchtermsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably an Apple app extension that supplies App Intents related to search terms in System Settings. Apple does not describe it, and no public write-up was found.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed ExtensionKit extension that links Apple's AppIntents and PreferencePanesSupport frameworks. No launchd job is known for it, but it was seen running on macOS 27.3. Its entitlements refer to Apple Intelligence availability, local authentication, biometrics and App Intents attribution. These show what it may access, not what it does with that access.",
+ "features": [
+  "System Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

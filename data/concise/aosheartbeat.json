@@ -1,0 +1,25 @@
+{
+ "slug": "aosheartbeat",
+ "pairs": [
+  [
+   "Probably a small helper that makes a periodic check-in for the Apple Account or iCloud account of the logged-in user. Apple does not document it.",
+   "Probably a small helper that periodically checks in for the logged-in user's Apple Account or iCloud account. Apple does not document it."
+  ],
+  [
+   "It is an app bundle inside Apple's private AOSKit framework. A launchd agent runs it as the logged-in user. Its one listed entitlement, com.apple.private.iaaccounts, suggests that it works with account data. No source found says what it checks or sends.",
+   "A launchd agent runs this app bundle from Apple's private AOSKit framework. Its one listed entitlement, com.apple.private.iaaccounts, suggests that it works with account data, but no source found says what it checks or sends."
+  ],
+  [
+   "Its daily activity was already in the startup log of macOS Sierra 10.12.5 in 2017, and in a list of scheduled activities for macOS Catalina 10.15.7 in 2020. No source found says when it first appeared.",
+   "Its daily activity appears in a macOS Sierra 10.12.5 startup log from 2017 and a macOS Catalina 10.15.7 activity list from 2020. No source found says when it first appeared."
+  ],
+  [
+   "A scheduled background activity named com.apple.AOSHeartbeat.daily, listed among the user activities in macOS 10.15.7. The name suggests one run a day, but the source gives no interval.",
+   "The scheduled background activity com.apple.AOSHeartbeat.daily, listed among the user activities in macOS 10.15.7. The name suggests one daily run, but the source gives no interval."
+  ],
+  [
+   "Shows the daily activity among other services in a Sierra startup log.",
+   "Shows the daily activity in a Sierra startup log."
+  ]
+ ]
+}

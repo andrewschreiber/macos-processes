@@ -1,0 +1,24 @@
+{
+ "slug": "startupdiskwidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably provides a widget or control tied to the Startup Disk settings in System Settings. No public page was found that describes this process.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension in the system ExtensionKit folder, and its signing identifier starts with com.apple.StartupDisk. It has an entitlement in the com.apple.chrono family, which suggests a link to the macOS widget system. It links the AppIntents, Bootability, StorageKit and SystemAdministration frameworks, which fits a feature that deals with startup volumes. It runs in the app sandbox, and no launchd job for it was found.",
+ "features": [
+  "Startup Disk settings (probably)",
+  "Widgets or controls (probably)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

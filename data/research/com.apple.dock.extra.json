@@ -1,0 +1,104 @@
+{
+ "slug": "com.apple.dock.extra",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper of the Dock that loads Dock tile plug-ins from Apple's own apps. These plug-ins can change an app's Dock icon, badge or menu while the app is not running.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Dock.app. Apple documents that Dock tile plug-ins load in a system process at login, or when the app's tile is added to the Dock, but does not name the process. A security researcher reports that this process is reserved for Apple-signed apps, and that plug-ins from other developers load in com.apple.dock.external.extra. Its entitlements cover calendar notification counts, unread chats and call history, which probably serve badges of Apple apps.",
+ "features": [
+  "Dock",
+  "Dock icon badges",
+  "Dock menus of apps that are not running"
+ ],
+ "busy": [
+  {
+   "trigger": "Login, or adding an app to the Dock. The system loads Dock tile plug-ins at these times.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/appkit/nsdocktileplugin.md"
+  },
+  {
+   "trigger": "A faulty Dock tile plug-in. Its code runs inside this process, so its load or crash probably appears under this name.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Dock icons, badges and Dock menu items that Apple apps supply through plug-ins would probably not update while those apps are closed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Until macOS Catalina, this process ran all Dock tile plug-ins, a researcher reports. Apple then created com.apple.dock.external.extra for non-Apple plug-ins. macOS Big Sur 11.4 added a check that only Apple-signed plug-ins load here.",
+ "cves": [
+  {
+   "id": "CVE-2021-30673",
+   "component": "Dock",
+   "impact": "A malicious application may be able to access a user's call history",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212529"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://joshparnham.com/2023/08/accessing-sensitive-call-data-on-macos-cve-2021-30673/",
+   "title": "Accessing sensitive call data on macOS (CVE-2021-30673)",
+   "site": "joshparnham.com",
+   "date": "2023-08-27",
+   "adds": "Explains the split between the Apple and non-Apple plug-in processes, by the researcher credited with the CVE.",
+   "quote": "Until macOS Catalina, all dock tile plugins (from both Apple and non-Apple developers) ran in the com.apple.dock.extra process.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://theevilbit.github.io/beyond/beyond_0032",
+   "title": "Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins",
+   "site": "theevilbit.github.io",
+   "date": "2023-09-29",
+   "adds": "Covers the sibling process for non-Apple plug-ins and why defenders should watch Dock tile plug-ins.",
+   "quote": "The com.apple.dock.external.extra.arm64 process only loads external Dock tile plugins",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/4263912",
+   "title": "Process \"com.apple.dock.extra\" is monopolizing User %",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "An old user report of high CPU use by this process.",
+   "quote": "Process \"com.apple.dock.extra\" is monopolizing User %",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7503531",
+   "title": "com.apple.dock.extra quit unexpectedly",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "An old user report of this process crashing.",
+   "quote": "com.apple.dock.extra quit unexpectedly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

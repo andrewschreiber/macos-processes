@@ -1,0 +1,13 @@
+{
+ "slug": "wallpapersettingsintents",
+ "pairs": [
+  [
+   "Probably the App Intents extension that offers Wallpaper and Screen Saver settings as actions or controls to other parts of macOS, such as Shortcuts.",
+   "Probably the App Intents extension that offers Wallpaper and Screen Saver settings as actions or controls to Shortcuts and other parts of macOS."
+  ],
+  [
+   "It is an ExtensionKit extension in the system folder, and no launchd job was found for it. It links Apple's AppIntents, Wallpaper, ScreenSaver and WidgetKit frameworks. Its entitlements include private wallpaper access and a screen saver extension host right. It runs in the app sandbox. No public page that describes it was found.",
+   "This sandboxed ExtensionKit extension in the system folder links AppIntents, Wallpaper, ScreenSaver and WidgetKit, and has entitlements including private wallpaper access and a screen saver extension host right. No launchd job or public page describing it was found."
+  ]
+ ]
+}

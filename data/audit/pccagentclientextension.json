@@ -1,0 +1,35 @@
+{
+ "slug": "pccagentclientextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Private Cloud Compute Security Guide\" (null) is about this process (score 0/2). Apple's description of the server-side PCC Agent and its worker nodes. It does not name this Mac extension. Quote: PCC Agent executes application-specific workflows on proxy nodes, coordinating tool invocations across PCC nodes.",
+   "url": "https://security.apple.com/documentation/private-cloud-compute",
+   "verdict": "overstated",
+   "why": "The quote is on the page, as the one-line summary of the PCC Agent topic, and this Mac extension is not named. But the page is the guide's overview and does not mention worker nodes. Those are described on the PCC Agent subpage, /documentation/private-cloud-compute/pccagent. The text was read from the page's JSON data because the HTML shell showed only a title.",
+   "fix": "Overview of Apple's Private Cloud Compute guide, with a one-line summary of the server-side PCC Agent. It does not name this extension.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple Intelligence and privacy on Mac\" (null) is about this process (score 0/2). Shows how to export a report of requests your Mac sent to Private Cloud Compute. It does not name this process. Quote: The data being processed in Private Cloud Compute is not stored or made accessible to Apple.",
+   "url": "https://support.apple.com/guide/mac-help/mchlfc0d4779",
+   "verdict": "supported",
+   "why": "The page contains the quote and gives steps to export the Apple Intelligence Report of Private Cloud Compute requests from Privacy & Security settings. It does not name this process, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

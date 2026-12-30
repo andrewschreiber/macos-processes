@@ -1,0 +1,100 @@
+{
+ "slug": "themewidgetcontrolviewservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "The tiling menu on the green window button probably does not appear.",
+   "url": "https://innei.in/posts/tinkering/macos-zoom-button-hover-menu",
+   "verdict": "supported",
+   "why": "The page says the tiling menu items are serialized and handed to an XPC service for rendering, and names ThemeWidgetControlViewService in its diagram. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The button in the window-sharing indicator probably does not appear or respond.",
+   "url": "https://github.com/trycua/cua/issues/3909",
+   "verdict": "supported",
+   "why": "The issue says this service hosts the indicator's only control, an AXButton titled WindowSharingSessionButton. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[Bug]: macOS `list_windows` reports the system window-sharing indicator as an ordinary application window\" (2026-09-16) is about this process (score 1/2). Shows how the window-sharing indicator looks in window lists and how it was traced to this service. Quote: AppKit's theme-widget XPC service, which hosts the indicator's only control",
+   "url": "https://github.com/trycua/cua/issues/3909",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The issue describes the indicator in window lists and traces its 14x14 window to this service by process path.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"fix(cua-driver): mark overlay and input-dead rows in list_windows\" (2026-09-16) is about this process (score 1/2). Test on macOS 26.1 that tells the sharing indicator apart from the service's other views. Quote: ThemeWidgetControlViewService, the XPC service that hosts the indicator's only control",
+   "url": "https://github.com/trycua/cua/pull/3910",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The live test on macOS 26.1 classified only the indicator, while other views of this service stayed unclassified.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"复刻 macOS 红绿灯悬停菜单\" (null) is about this process (score 1/2). In Chinese. Explains how the green button menu passes between the app and the XPC service. Quote: remote view 将菜单项序列化后交给 XPC 服务渲染",
+   "url": "https://innei.in/posts/tinkering/macos-zoom-button-hover-menu",
+   "verdict": "supported",
+   "why": "The article is in Chinese, holds the quote, names the service in its diagram and explains the remote view and XPC path. No publication date is shown.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Add universalClick plus window-scoped and label lookups\" (2026-09-16) is about this process (score 0/2). For developers: UI tests that use tap() fail on macOS 27 and leave this service's placeholder in the tree. Quote: RemotePlaceholder (com.apple.appkit.xpc.ThemeWidgetControlViewService)",
+   "url": "https://github.com/sdkdev/SDKUITestHelper/pull/4",
+   "verdict": "supported",
+   "why": "The PR says tap() tests stop working on macOS 27 and that the tree afterwards degenerates to a RemotePlaceholder for this service. The service is only mentioned.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"Re: [GNC] Crash Report\" (2024-06-23) is about this process (score 0/2). Early sighting of the process beside a frozen app. It does not blame the service. Quote: along with PID 59349 ThemeWidgetControlViewService (Gnucash) with 0.20",
+   "url": "https://www.mail-archive.com/gnucash-user@gnucash.org/msg40916.html",
+   "verdict": "supported",
+   "why": "The message of 23 June 2024 lists the process in Activity Monitor next to a frozen GnuCash on macOS 14.5 and does not blame it.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

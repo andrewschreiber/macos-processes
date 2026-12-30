@@ -1,0 +1,87 @@
+{
+ "slug": "mdsync",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Spotlight indexes the Mac after first setup and after a software update or upgrade. Apple does not name mdsync, but it probably takes part.",
+   "url": "https://support.apple.com/en-us/102321",
+   "verdict": "supported",
+   "why": "The Apple page says Spotlight builds its index at first setup and after a software update or upgrade. The claim says Apple does not name mdsync and marks the link as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A Time Machine backup is running. An Apple Community user linked mdsync activity to backups but did not confirm the cause.",
+   "url": "https://discussions.apple.com/thread/251702573",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support homepage, also with a query string added. The thread text could not be read, and the homepage does not mention mdsync.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Rebuild the index of one disk or folder. In System Settings > Spotlight > Search Privacy, add it, wait a few seconds, then remove it. Apple gives this for search problems, not for mdsync. Risk: Spotlight indexes that location again, which can take hours or days. Search results can be incomplete until it ends.",
+   "url": "https://support.apple.com/en-us/102321",
+   "verdict": "overstated",
+   "why": "The steps match the page, and it says Spotlight then reindexes the disk or folder. The page gives no time for this reindexing: hours or days is stated for the initial index. It also does not say in the rebuild steps that search results are incomplete meanwhile.",
+   "fix": "Rebuild the index of one disk or folder. In System Settings > Spotlight > Search Privacy, add it, wait a few seconds, then remove it. Apple gives this for search problems, not for mdsync.",
+   "risk": "Spotlight indexes that location again. Apple gives no time for this, but says a first index can take hours or days.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Exclude a disk or folder that you do not need to search. Add it in System Settings > Spotlight > Search Privacy. This probably reduces the work for mdsync. Risk: Spotlight no longer finds files there. You may miss update notices for some apps. If you exclude the whole internal disk, you get no update notices.",
+   "url": "https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac",
+   "verdict": "supported",
+   "why": "The page gives the Search Privacy steps and says you may miss some app update notices, and all update notices if the entire internal disk is excluded. The effect on mdsync is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Time Machine could be affected. Apple says Spotlight indexing of the backup disk is necessary for Time Machine to work properly, but does not name mdsync.",
+   "url": "https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac",
+   "verdict": "supported",
+   "why": "The page says Spotlight indexing of a Time Machine backup disk is required for Time Machine and cannot be turned off. The claim is worded as a possibility and says Apple does not name mdsync.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/.Spotlight-V100: Hidden folder at the top of each volume that holds the Spotlight index. The source ties it to mds and its helpers and does not name mdsync.",
+   "url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/",
+   "verdict": "supported",
+   "why": "The page says each volume has its own hidden, top-level .Spotlight-V100 folder containing Spotlight indexes, served by mds, and it mentions mds and its helpers. It does not mention mdsync, as the claim states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "fseventsd",
+ "pairs": [
+  [
+   "Records file and folder changes on each volume and notifies apps that asked to watch them. It is the daemon behind Apple's File System Events (FSEvents) service.",
+   "Records file and folder changes on each volume and notifies apps that watch them, as part of File System Events (FSEvents)."
+  ],
+  [
+   "The kernel passes raw file events to user space through a special device. The daemon filters that stream, merges repeated changes in the same folder, and sends notifications to registered apps. It also keeps a history on disk, so an app can learn what changed while it was not running. launchd starts it as root at load and keeps it alive.",
+   "It filters raw events from the kernel, merges repeated changes in the same folder, and keeps a history on disk, so an app can learn what changed while it was not running. launchd starts it as root at load and keeps it alive."
+  ],
+  [
+   "Apple's guide says the File System Events API is available in OS X 10.5 and later.",
+   "Apple's guide says the API is available in OS X 10.5 and later."
+  ],
+  [
+   "The real process runs from the FSEvents framework inside /System/Library and as root. Elastic found malware that used the hidden file name /Users/Shared/.fseventsd. A program running from there is not Apple's daemon.",
+   "The real process runs as root from the FSEvents framework inside /System/Library. Elastic found malware at the hidden path /Users/Shared/.fseventsd, which is not Apple's daemon."
+  ],
+  [
+   "No system-wide switch found. Apple's archived guide turns off event storage for one volume with an empty file named no_log in the .fseventsd folder at its top level. A developer reports that this no longer works on macOS 15.5 with APFS.",
+   "No system-wide switch found. Apple's archived guide turns off event storage for one volume with an empty file named no_log in its top-level .fseventsd folder, but a developer reports that this no longer works on macOS 15.5 with APFS."
+  ],
+  [
+   "Very large software builds. Developers report memory growth and slow change notifications with massive Bazel build trees on macOS 26.7.1. The cause is not confirmed.",
+   "Massive Bazel build trees: developers report memory growth and slow notifications on macOS 26.7.1. The cause is not confirmed."
+  ],
+  [
+   "Builds that create many symbolic links. A developer saw significant CPU use during a Bazel build and suspected the links.",
+   "Builds that create many symbolic links, which a developer suspected after significant CPU use during a Bazel build."
+  ],
+  [
+   "Probably any job that changes a great many files in a short time, because each change produces events to filter and record.",
+   "Probably any job that changes a great many files in a short time."
+  ],
+  [
+   "If its memory has grown very large, run: sudo killall fseventsd. launchd starts it again. One user reported a drop from 93 GB to about 9 MB.",
+   "If its memory has grown very large, run: sudo killall fseventsd. launchd restarts it. One user reported a drop from 93 GB to about 9 MB."
+  ],
+  [
+   "This does not fix the cause, and the growth can return. Apps that watch files may miss changes, and Time Machine may need a slower scan.",
+   "The growth can return. Apps may miss file changes, and Time Machine may need a slower scan."
+  ],
+  [
+   "For very large build trees, try keeping the tree on its own APFS volume. This was suggested in the developer thread.",
+   "For very large build trees, try a separate APFS volume, as suggested in the developer thread."
+  ],
+  [
+   "It may not help. A later poster said that it did not stop the memory growth. Build paths also change.",
+   "Build paths change, and it may not help: a later poster said it did not stop the memory growth."
+  ],
+  [
+   "Apps that registered for file system events may stop getting change notifications.",
+   "Apps that registered for file system events may stop getting notifications."
+  ],
+  [
+   "Spotlight may miss changes to files, because it watches these events to update its index.",
+   "Spotlight may miss file changes, because it uses these events to update its index."
+  ],
+  [
+   "Event history as gzip-compressed files, at the top level of each volume. Only root can read it. Apple warns that the format may change at any time.",
+   "Gzip-compressed event history at the top level of each volume, readable only by root. Apple warns that the format may change at any time."
+  ],
+  [
+   "Example path from Apple's guide. This empty file asks the system not to store events for that volume.",
+   "Example path from Apple's guide. This empty file asks the system not to store that volume's events."
+  ],
+  [
+   "Detailed analysis of memory growth and slow notifications, with reports from several users. The cause is still a hypothesis.",
+   "Analyzes memory growth and slow notifications in detail, with reports from several users. The cause is still a hypothesis."
+  ],
+  [
+   "Explains the event database, how Time Machine uses it, why deep scans happen, and how Spotlight watches for file changes.",
+   "Explains the event database, Time Machine's use of it, deep scans, and how Spotlight watches for changes."
+  ],
+  [
+   "Shows defenders what the event logs hold, how long they last, and what they lack.",
+   "Shows defenders what the event logs hold and lack, and how long they last."
+  ],
+  [
+   "Tests the limits on watching clients: 512 per process and 1024 for the system, with the log messages.",
+   "Tests the limits on watching clients, 512 per process and 1024 for the system, with log messages."
+  ],
+  [
+   "A developer reports CPU use during builds and says the no_log file fails on macOS 15.5.",
+   "A developer reports CPU use during builds and the no_log failure on macOS 15.5."
+  ],
+  [
+   "Analysis of malware from a pirated app that used the hidden file /Users/Shared/.fseventsd. It is not about Apple's daemon.",
+   "Analyzes malware from a pirated app that used /Users/Shared/.fseventsd, not Apple's daemon."
+  ]
+ ]
+}

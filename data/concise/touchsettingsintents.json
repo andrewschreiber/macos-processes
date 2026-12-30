@@ -1,0 +1,13 @@
+{
+ "slug": "touchsettingsintents",
+ "pairs": [
+  [
+   "Probably offers the Mac's touch display settings as actions that system features such as Shortcuts, Siri and Spotlight can use. No source found describes this process by name.",
+   "Probably offers touch display settings as actions for Shortcuts, Siri and Spotlight. No source found describes it by name."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, and it links Apple's App Intents framework. Apple describes App Intents extensions as lightweight separate processes that handle intents without launching the full app. Which settings it covers is not confirmed. Its identifier says Touch-Settings, while the Touch ID pane uses a different one, com.apple.Touch-ID-Settings.extension, so the Touch Display pane is the more likely match.",
+   "This sandboxed app extension in the system ExtensionKit folder links Apple's App Intents framework, whose extensions Apple describes as lightweight separate processes that handle intents without launching the full app. Which settings it covers is not confirmed, but its identifier says Touch-Settings while the Touch ID pane uses com.apple.Touch-ID-Settings.extension, so the Touch Display pane is the more likely match."
+  ]
+ ]
+}

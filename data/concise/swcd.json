@@ -1,0 +1,85 @@
+{
+ "slug": "swcd",
+ "pairs": [
+  [
+   "Checks which apps and websites belong together, for features built on Associated Domains such as universal links and shared web credentials.",
+   "Checks which apps and websites belong together, for Associated Domains features such as universal links and shared web credentials."
+  ],
+  [
+   "An app lists its web domains in an entitlement, and each site publishes an apple-app-site-association file that names its apps. When an app is installed, macOS tries to download that file and verify the domains. Since macOS 11 the request goes to an Apple-managed content delivery network, not to the site's own server. Managed single sign-on extensions depend on the same validation, through the authsrv service.",
+   "An app lists its domains in an entitlement, and each site names its apps in an apple-app-site-association file. Managed single sign-on extensions depend on the same validation, through the authsrv service."
+  ],
+  [
+   "Its man page is dated November 20, 2016. Starting with macOS 11, association files come from an Apple-managed CDN instead of directly from each website.",
+   "Its man page is dated November 20, 2016. Since macOS 11, association files come from an Apple-managed CDN, not directly from each website."
+  ],
+  [
+   "A connection to Apple's association file servers after an app install, or about once a week, fits Apple's description. To watch validation and see errors, Microsoft suggests: sudo swcutil watch --verbose",
+   "Connections to Apple's association file servers after an app install, or about weekly, fit Apple's description. To watch validation and see errors, Microsoft suggests: sudo swcutil watch --verbose"
+  ],
+  [
+   "Downloads association files from Apple's CDN: app-site-association.cdn-apple.com and app-site-association.networking.apple, port 443. Developer mode or a managed direct-download setting makes the Mac contact the domain itself. Apple says its services fail connections that use HTTPS inspection.",
+   "Downloads association files from app-site-association.cdn-apple.com and app-site-association.networking.apple, port 443. Developer mode or a managed direct-download setting makes the Mac contact the domain itself. Apple says its services fail connections that use HTTPS inspection."
+  ],
+  [
+   "An app with associated domains was installed. The system then tries to download and verify the association file for each domain.",
+   "After an app with associated domains is installed, the system tries to download and verify each domain's association file."
+  ],
+  [
+   "The periodic update check. Devices look for new association files about once per week after an app is installed.",
+   "Devices look for new association files about once per week after an app is installed."
+  ],
+  [
+   "For your own domain, run sudo swcutil dl -d <domain> to test the download. Then run sudo swcutil verify -d <domain> -j <file> to check the file's contents.",
+   "For your own domain, test the download with sudo swcutil dl -d <domain>, then check the file's contents with sudo swcutil verify -d <domain> -j <file>."
+  ],
+  [
+   "Low. These commands are for diagnosis and do not repair a wrong file on the server.",
+   "Low. These commands only diagnose and do not repair a wrong file on the server."
+  ],
+  [
+   "Your inspection tool no longer sees the content of traffic to these two hosts.",
+   "Your inspection tool no longer sees traffic content for these two hosts."
+  ],
+  [
+   "Microsoft lists no risk on this page. The reset probably affects associated domains for other apps too.",
+   "Microsoft lists none on this page. The reset probably affects other apps' associated domains too."
+  ],
+  [
+   "If an app has an outdated association file, reinstall the app to download a newer copy.",
+   "If an app's association file is outdated, reinstall the app to download a newer copy."
+  ],
+  [
+   "Removing an app can remove its local data. Apple's CDN may still hold the old file, and Apple offers no direct way to invalidate it.",
+   "Can remove the app's local data. Apple's CDN may still hold the old file, and Apple offers no direct way to invalidate it."
+  ],
+  [
+   "Microsoft's Enterprise SSO extension may not work properly when its associated domains are not validated.",
+   "Microsoft's Enterprise SSO extension may not work properly without validated associated domains."
+  ],
+  [
+   "Probably password sharing between an app and its website, because the daemon provides the Shared Web Credentials service.",
+   "Probably password sharing between an app and its website, because swcd provides the Shared Web Credentials service."
+  ],
+  [
+   "Required array that maps app identifiers to their associated domains, each written as service:domain. macOS 10.15 and later.",
+   "Required array mapping app identifiers to associated domains, each written as service:domain. macOS 10.15 and later."
+  ],
+  [
+   "If true, the Mac downloads the domain's data directly, not through the CDN. Works only if the app's entitlement uses ?mode=managed. macOS 11 and later.",
+   "If true, the Mac downloads the domain's data directly, bypassing the CDN. Works only if the app's entitlement uses ?mode=managed. macOS 11 and later."
+  ],
+  [
+   "A Mac developer shows swcd connecting after an app install, and what blocking it does to universal links.",
+   "A Mac developer shows swcd connecting after an app install and how blocking it affects universal links."
+  ],
+  [
+   "Lists the hosts to exempt from TLS inspection and the swcd reset after a system update.",
+   "Lists hosts to exempt from TLS inspection and the swcd reset after a system update."
+  ],
+  [
+   "Explains the managed associated domains payload and a reset run in the logged-in user's session.",
+   "Explains the managed associated domains payload and a reset in the logged-in user's session."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "powerexperienced",
+ "pairs": [
+  [
+   "Probably manages power modes such as Low Power Mode, and applies power limits to other parts of the system. Apple does not document it.",
+   "Probably manages power modes such as Low Power Mode and applies power limits elsewhere in the system. Undocumented by Apple."
+  ],
+  [
+   "It is an Apple daemon that launchd runs as root. Its Mach services cover power modes, power mitigations, a power target controller and resource usage. It links the LowPowerMode and PerformanceControlKit frameworks, and has entitlements for battery intelligence, smart charging and the system management controller (SMC). These facts suggest that it coordinates power policy, but no Apple page that we found confirms it.",
+   "This Apple daemon, run as root by launchd, has Mach services for power modes, power mitigations, a power target controller and resource usage. It links LowPowerMode and PerformanceControlKit, and has entitlements for battery intelligence, smart charging and the system management controller (SMC), which suggests that it coordinates power policy."
+  ],
+  [
+   "A list of logging subsystems from macOS 15.4.1 already includes com.apple.powerexperienced. We found no source for when it first appeared.",
+   "Its logging subsystem, com.apple.powerexperienced, is already listed for macOS 15.4.1; we found no source for its first appearance."
+  ],
+  [
+   "Unified logging configuration for its subsystem, not user data. Listed for macOS 15.4.1; not checked on 27.3.",
+   "Unified logging configuration, not user data. Listed for macOS 15.4.1; not checked on 27.3."
+  ],
+  [
+   "Lists its logging subsystem among many others and shows where the logging configuration files are.",
+   "Lists its logging subsystem and shows where the logging configuration files are."
+  ]
+ ]
+}

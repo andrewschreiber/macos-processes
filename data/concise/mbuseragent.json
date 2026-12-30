@@ -1,0 +1,41 @@
+{
+ "slug": "mbuseragent",
+ "pairs": [
+  [
+   "Helper for Setup Assistant, the app that walks you through setting up a Mac or a new user account. It runs as that user and configures the account.",
+   "Helper for Setup Assistant, which sets up a new Mac or user account. It runs as that user and configures the account."
+  ],
+  [
+   "Apple's man page says Setup Assistant uses it and that it is not meant to be invoked directly. It sits inside the Setup Assistant app bundle, and a launchd agent job runs it as the logged-in user. Its entitlements cover Apple Account, iCloud, Touch ID enrollment, Apple Pay, Siri, Location Services and Lockdown Mode. That suggests it carries out many of the choices made in the setup screens, but Apple does not list its exact tasks.",
+   "Apple's man page says it is not meant to be invoked directly; a launchd agent job runs it from inside the Setup Assistant app bundle. Its entitlements cover Apple Account, iCloud, Touch ID enrollment, Apple Pay, Siri, Location Services and Lockdown Mode, which suggests it carries out many of the setup choices, but Apple does not list its exact tasks."
+  ],
+  [
+   "Its man page is dated November 2, 2016. A copy is also published in a set of macOS Mojave man pages. No source found says when the process first appeared.",
+   "Its man page is dated November 2, 2016, and also appears in a set of macOS Mojave man pages. No source found says when the process first appeared."
+  ],
+  [
+   "Probably when Setup Assistant is running for a user, such as at the first login to a new account.",
+   "Probably when Setup Assistant is running, such as at the first login to a new account."
+  ],
+  [
+   "Setup Assistant would probably be unable to apply some or all of its settings to the user account being set up.",
+   "Setup Assistant probably could not apply some or all settings to the new user account."
+  ],
+  [
+   "Skips the Apple Account step in Setup Assistant, the app this helper serves. Apple does not say how it affects the helper itself.",
+   "Skips the Apple Account step in Setup Assistant. Apple does not say how it affects this helper."
+  ],
+  [
+   "Skips the Touch ID step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "Skips the Touch ID step. Apple does not say how it affects this helper."
+  ],
+  [
+   "Skips the Siri step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "Skips the Siri step. Apple does not say how it affects this helper."
+  ],
+  [
+   "Online copy of Apple's short man page, from the Mojave set.",
+   "Apple's short man page, from the Mojave set."
+  ]
+ ]
+}

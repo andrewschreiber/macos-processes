@@ -1,0 +1,61 @@
+{
+ "slug": "translationd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when an app translates text on the Mac. Apple says its Translation API uses on-device machine learning models, and this process has Neural Engine and GPU entitlements.",
+   "url": "https://developer.apple.com/videos/play/wwdc2024/10117/",
+   "verdict": "supported",
+   "why": "The transcript says TranslationSession performs translation using on-device ML models. The page does not name translationd or mention the Neural Engine or GPU, but the claim attributes those to the process's entitlements and is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably while translation languages download. Apple says downloads started from an app continue in the background, even after the user leaves that app.",
+   "url": "https://developer.apple.com/videos/play/wwdc2024/10117/",
+   "verdict": "supported",
+   "why": "The transcript says downloads continue in the background when the user dismisses the sheet or leaves the app entirely. The link to this process is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "To remove downloaded languages you do not use, open System Settings > General > Language & Region > Translation Languages and click Remove next to each one. Risk: Those languages no longer work offline until you download them again. Apps share the downloaded models, so other apps lose them too.",
+   "url": "https://support.apple.com/guide/mac-help/mchldd8b3c15",
+   "verdict": "overstated",
+   "why": "The page supports the steps and the Remove button, and says downloads are for offline use. It does not say that apps share the models or that other apps lose them. The sharing statement comes from the WWDC 2024 video, which this claim does not cite.",
+   "fix": "To remove downloaded languages you do not use, open System Settings > General > Language & Region > Translation Languages and click Remove next to each one.",
+   "risk": "Those languages no longer work offline until you download them again.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "To process translations on the Mac even when it is online, download the languages you need in Translation Languages, then select On-Device Mode. Risk: Apple says offline translations may be less accurate than those from its servers. Siri and Safari still process translations online.",
+   "url": "https://support.apple.com/guide/mac-help/mchldd8b3c15",
+   "verdict": "supported",
+   "why": "The page says to select On-Device Mode to process translations on the Mac even when connected to the internet, that offline translations may be less accurate than those from Apple servers, and that Siri and Safari always process translations online.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

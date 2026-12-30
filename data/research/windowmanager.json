@@ -1,0 +1,133 @@
+{
+ "slug": "windowmanager",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Stage Manager, which keeps the current app's windows in the center and recent apps at the side. Its settings also cover window tiling and click wallpaper to show desktop.",
+ "summary_basis": "reported",
+ "role": "WindowManager is a per-user agent that launchd keeps alive. It is a different process from WindowServer. Eclectic Light describes Stage Manager as joint work between WindowManagement, Launch Services, SkyLight, RunningBoard and other parts of macOS. The preference domain com.apple.WindowManager holds the switches for Stage Manager, tiling by dragging, and hiding desktop items or widgets.",
+ "features": [
+  "Stage Manager",
+  "Window tiling by dragging to screen edges",
+  "Click wallpaper to show desktop",
+  "Hiding desktop items and widgets"
+ ],
+ "busy": [
+  {
+   "trigger": "A very large number of desktops (Spaces). One user on macOS 13.3.1 saw over 100% CPU after the screen saver, then found more than 950 desktops they had not created.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254842729"
+  },
+  {
+   "trigger": "Moving windows. The same user saw its CPU use rise whenever they dragged a window.",
+   "basis": "reported",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/254842729"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Open Mission Control and count the desktops. Close the ones you did not create. This solved high CPU use for one user on macOS 13.3.1.",
+   "risk": "Windows on a closed desktop move to another desktop, so your layout changes.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254842729"
+  },
+  {
+   "step": "If Stage Manager stalls after you minimize a Help window, turn Stage Manager off, close the Help window, then turn Stage Manager on. Reported for macOS 13.1 and 13.2 on Apple silicon.",
+   "risk": "Your windows are rearranged while Stage Manager is off.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/01/25/curious-bugs-in-help-viewer-and-stage-manager/"
+  },
+  {
+   "step": "If windows resize when you drag them, open System Settings > Desktop & Dock and turn off the options for dragging windows to screen edges and to the menu bar.",
+   "risk": "You lose tiling by dragging to those places.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/2024/11/08/how-to-tame-sequoias-window-tiling/"
+  }
+ ],
+ "setting": "System Settings > Desktop & Stage Manager > Stage Manager (off). Control Center has the same switch. This turns off Stage Manager only, not window tiling.",
+ "breaks": [
+  {
+   "what": "Stage Manager would probably stop working.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Tiling by dragging and click wallpaper to show desktop would probably stop too, because their settings are in this process's preference domain.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Stage Manager came to the Mac with macOS Ventura in 2022, and WindowManager is reported on Ventura 13.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/01/25/curious-bugs-in-help-viewer-and-stage-manager/",
+   "title": "Curious bugs in Help Viewer and Stage Manager",
+   "site": "The Eclectic Light Company",
+   "date": "2023-01-25",
+   "adds": "Follows a Stage Manager stall through log entries and gives a workaround.",
+   "quote": "Eventually, WindowManager reports the activity complete, and installs blocking overlays as normal",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/01/19/how-stage-manager-works-in-the-log/",
+   "title": "How Stage Manager works in the log",
+   "site": "The Eclectic Light Company",
+   "date": "2023-01-19",
+   "adds": "Shows which log subsystems to watch and how they work together when windows change.",
+   "quote": "watch the com.apple.windowmanagement subsystem for its distinctive messages.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254842729",
+   "title": "WindowManager Eating up Vast CPU Resources",
+   "site": "Apple Community",
+   "date": "2023",
+   "adds": "A user traces high CPU use to hundreds of unwanted desktops.",
+   "quote": "Every time I come out of screen saver WindowManager task goes to 100%-plus CPU utilization and hangs my system for 20-30 seconds.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2023/09/26/managing-the-click-wallpaper-to-reveal-desktop-setting-in-macos-sonoma/",
+   "title": "Managing the Click wallpaper to reveal desktop setting in macOS Sonoma",
+   "site": "Der Flounder",
+   "date": "2023-09-26",
+   "adds": "For admins: the preference key, its two values and a profile that enforces it.",
+   "quote": "wrote a profile which can enforce this",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/nix-darwin/nix-darwin/blob/ae70586711ad0be3f5a17b542809c9bc190f207a/modules/system/defaults/WindowManager.nix",
+   "title": "nix-darwin: WindowManager.nix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Lists 12 preference keys for Stage Manager, tiling, desktop icons and widgets.",
+   "quote": "Enable Stage Manager",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

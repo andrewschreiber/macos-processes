@@ -1,0 +1,25 @@
+{
+ "slug": "ifcstart",
+ "pairs": [
+  [
+   "Rebuilds the cache files that the international components of macOS use. launchd starts it at boot.",
+   "Rebuilds the cache files of macOS's international components at boot, started by launchd."
+  ],
+  [
+   "launchd runs it as root when the system loads the com.apple.IFCStart job. Apple's man page says it should only be started at boot time via launchd. The job offers no Mach services, and the binary has no entitlements. The man page does not say which caches it rebuilds.",
+   "The com.apple.IFCStart job runs it as root, and Apple's man page says it should only be started at boot time via launchd, without saying which caches it rebuilds. The job offers no Mach services, and the binary has no entitlements."
+  ],
+  [
+   "System startup, when it rebuilds the international file caches",
+   "System startup, during the cache rebuild"
+  ],
+  [
+   "The launchd job that starts it. This is configuration, not cache data.",
+   "The launchd job that starts it, not cache data."
+  ],
+  [
+   "Online copy of Apple's man page, from the macOS Mojave set.",
+   "Apple's man page, from the macOS Mojave set."
+  ]
+ ]
+}

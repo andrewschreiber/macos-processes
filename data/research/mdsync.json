@@ -1,0 +1,65 @@
+{
+ "slug": "mdsync",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a Spotlight helper that scans disks and folders so the search index matches the files on them. Apple does not describe it publicly.",
+ "summary_basis": "inferred",
+ "role": "It sits inside Apple's Metadata framework, and launchd runs it as root under the job com.apple.metadata.mds.scan. The job name points to scanning work for mds, the Spotlight daemon. Its entitlements cover file system event watching, volume snapshots and Time Machine backup sessions. It also links the TimeMachine framework, so its work probably includes backup disks.",
+ "features": [
+  "Spotlight",
+  "Time Machine"
+ ],
+ "busy": [
+  {
+   "trigger": "Spotlight indexes the Mac after first setup and after a software update or upgrade. Apple does not name mdsync, but it probably takes part.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/102321"
+  },
+  {
+   "trigger": "A Time Machine backup is running. An Apple Community user linked mdsync activity to backups but did not confirm the cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251702573"
+  }
+ ],
+ "normal": "Apple says Spotlight indexing can take hours or even days, depending on the amount of data. Later updates to the index are much faster. Apple does not give a figure for mdsync itself.",
+ "fixes": [
+  {
+   "step": "Rebuild the index of one disk or folder. In System Settings > Spotlight > Search Privacy, add it, wait a few seconds, then remove it. Apple gives this for search problems, not for mdsync.",
+   "risk": "Spotlight indexes that location again, which can take hours or days. Search results can be incomplete until it ends.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102321"
+  },
+  {
+   "step": "Exclude a disk or folder that you do not need to search. Add it in System Settings > Spotlight > Search Privacy. This probably reduces the work for mdsync.",
+   "risk": "Spotlight no longer finds files there. You may miss update notices for some apps. If you exclude the whole internal disk, you get no update notices.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac"
+  }
+ ],
+ "setting": "System Settings > Spotlight > Search Privacy excludes chosen disks and folders from Spotlight. It is not a switch for mdsync itself. Apple says indexing of a Time Machine backup disk cannot be turned off.",
+ "breaks": [
+  {
+   "what": "Spotlight results would probably become incomplete or out of date.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Time Machine could be affected. Apple says Spotlight indexing of the backup disk is necessary for Time Machine to work properly, but does not name mdsync.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac"
+  }
+ ],
+ "files": [
+  {
+   "path": "/.Spotlight-V100",
+   "note": "Hidden folder at the top of each volume that holds the Spotlight index. The source ties it to mds and its helpers and does not name mdsync.",
+   "source_url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

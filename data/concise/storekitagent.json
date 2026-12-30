@@ -1,0 +1,45 @@
+{
+ "slug": "storekitagent",
+ "pairs": [
+  [
+   "Background agent for StoreKit, Apple's framework for in-app purchases and App Store features inside apps. Apps contact it when they load products or check purchases.",
+   "Background agent for StoreKit, Apple's framework for in-app purchases and App Store features, contacted when apps load products or check purchases."
+  ],
+  [
+   "Apple's man page says only that it provides support for StoreKit. It runs as a launchd agent for the logged-in user, and apps reach it through the Mach service com.apple.storekitagent. Developer logs show StoreKit calls that sync purchases or list transactions failing when that connection breaks. Its entitlements also cover Apple Account access, payments and in-app purchases.",
+   "Apple's man page says only that it provides support for StoreKit. It is a launchd agent for the logged-in user, reached through the Mach service com.apple.storekitagent, with entitlements that also cover Apple Account access and payments."
+  ],
+  [
+   "Probably connects to Apple's App Store servers for product and purchase data. It has the network client entitlement, and its launchd job registers a push service name (com.apple.aps.storekitservice). No source found lists its hosts.",
+   "Probably connects to Apple's App Store servers for product and purchase data. It has the network client entitlement and registers a push service name (com.apple.aps.storekitservice), but no source found lists its hosts."
+  ],
+  [
+   "An app syncs purchases or lists transactions. Error logs from apps show these requests going to this agent.",
+   "An app syncs purchases or lists transactions, according to app error logs."
+  ],
+  [
+   "For developers: if a TestFlight build on your Mac still acts as if it is in the Xcode purchase environment, end the agent with: killall -9 storekitagent. One developer reported that this worked.",
+   "For developers: if a TestFlight build still acts as if it is in the Xcode purchase environment, run: killall -9 storekitagent. One developer reported that this worked."
+  ],
+  [
+   "This is a forced quit. A purchase or restore in progress in any app may fail. Apple has not confirmed this fix.",
+   "Forced quit; a purchase or restore in progress in any app may fail. Not confirmed by Apple."
+  ],
+  [
+   "Apps that cannot reach the agent get error 4097, \"connection to service named com.apple.storekitagent\". Developers report that StoreKit calls then fail and purchases are no longer available in the app.",
+   "Apps get error 4097, \"connection to service named com.apple.storekitagent\". Developers report that StoreKit calls then fail and purchases are unavailable in the app."
+  ],
+  [
+   "A thread devoted to the 4097 connection error, with several workarounds tried by users.",
+   "Users try several workarounds for the 4097 connection error."
+  ],
+  [
+   "A developer traces broken purchases in an iOS app on Mac to a sandbox denial when the receipt is written.",
+   "A developer traces broken purchases in an iOS app on Mac to a sandbox denial when writing the receipt."
+  ],
+  [
+   "RevenueCat purchases fail on a macOS 13.3 beta. One log error names this agent. Purchases recovered without a confirmed cause.",
+   "RevenueCat purchases fail on a macOS 13.3 beta, with one log error naming this agent, then recover without a confirmed cause."
+  ]
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "cloudkeychainproxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helps sync iCloud Keychain. It passes keychain sync data between the Mac's security code and iCloud key-value storage.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it is part of iCloud Keychain syncing. Apple's published source for older versions describes it as a go-between, because the main security code cannot link against Foundation, which provides the iCloud key-value storage interface. Apple's security guide says the signed list of trusted devices, called the syncing circle, is kept in the user's iCloud key-value storage. The process runs as a launchd agent for the logged-in user.",
+ "features": [
+  "iCloud Keychain",
+  "Passwords app",
+  "Passwords in iCloud settings (Sync this Mac)"
+ ],
+ "busy": [
+  {
+   "trigger": "Changes in iCloud key-value storage or in the keychain lock state. An older published launchd job lists both as events that start it.",
+   "basis": "documented",
+   "source_url": "https://opensource.apple.com/source/Security/Security-57336.1.9/OSX/CloudKeychainProxy/com.apple.security.cloudkeychainproxy.plist.auto.html"
+  },
+  {
+   "trigger": "A slow memory leak. Two users on macOS Mojave and Catalina saw its memory use grow until the Mac ran short of RAM.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/121858"
+  }
+ ],
+ "normal": "Memory use that rises steadily for days and never falls matches the leak that users reported on macOS Mojave and Catalina. No source gives a normal range.",
+ "fixes": [
+  {
+   "step": "If its memory use keeps growing, sign out of iCloud on that Mac. Two users on Mojave or Catalina said this helped, and one saw the leaked memory released within minutes.",
+   "risk": "iCloud features stop on this Mac while signed out. You are asked to keep or delete local keychain data, and you lose access to shared password groups.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/121858"
+  },
+  {
+   "step": "Turn off Sync this Mac under Passwords in iCloud settings, instead of signing out of iCloud completely. No source confirms that this stops the memory growth.",
+   "risk": "Passwords, passkeys and credit cards stay on this Mac but stop syncing. Shared password groups become unavailable on it.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-ke/109016"
+  }
+ ],
+ "setting": "System Settings > [your name] > iCloud > Passwords > Sync this Mac. In macOS Sonoma or earlier the item is called Passwords & Keychain.",
+ "breaks": [
+  {
+   "what": "iCloud Keychain syncing on this Mac would probably fail or fall behind, because this process carries its key-value storage traffic.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It uses iCloud key-value storage to exchange keychain sync data. No source found lists the servers it uses, or says whether it opens connections itself or leaves that to another system process.",
+ "mdm": [
+  {
+   "key": "allowCloudKeychainSync (com.apple.applicationaccess)",
+   "effect": "If false, the system disables iCloud Keychain synchronization. Available since macOS 10.12, not allowed with user enrollment. Use on unsupervised devices is deprecated.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated November 2, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/121858",
+   "title": "CloudKeychainProxy problems",
+   "site": "Apple Developer Forums",
+   "date": "2019-08",
+   "adds": "First-hand reports of the memory leak on Mojave and Catalina, with a 2023 follow-up. Apple staff did not reply.",
+   "quote": "For some reason the CloudKeychainProxy process gradually uses up all RAM and then some.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

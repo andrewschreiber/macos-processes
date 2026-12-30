@@ -1,0 +1,25 @@
+{
+ "slug": "usbpowerd",
+ "pairs": [
+  [
+   "Detects USB devices that use the Apple Extra Power Protocol and manages that protocol for them.",
+   "Detects USB devices that use the Apple Extra Power Protocol and manages it for them."
+  ],
+  [
+   "It is a system daemon that launchd runs as root. Its man page describes the job in one line and does not say which devices use the protocol or how much power is involved. The launchd job lists no Mach services, and the program has no entitlements. It links Apple's IOKit and IOUSBHost frameworks, which give programs access to hardware and USB devices.",
+   "Launchd runs it as root, with no Mach services or entitlements, and it links Apple's IOKit and IOUSBHost frameworks for hardware and USB access. Its one-line man page does not say which devices use the protocol or how much power is involved."
+  ],
+  [
+   "Probably USB devices that rely on the Apple Extra Power Protocol would not get extra power from the Mac. No source describes the exact effect.",
+   "USB devices that rely on the protocol would probably not get extra power from the Mac; no source describes the exact effect."
+  ],
+  [
+   "The launchd job that defines the daemon, listed in its man page.",
+   "The daemon's launchd job, listed in its man page."
+  ],
+  [
+   "The sandbox profile for the daemon, listed in its man page.",
+   "The daemon's sandbox profile, listed in its man page."
+  ]
+ ]
+}

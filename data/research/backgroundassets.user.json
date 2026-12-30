@@ -1,0 +1,82 @@
+{
+ "slug": "backgroundassets.user",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user service behind Apple's Background Assets framework, which downloads and updates extra content for apps and games in the background.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and offers two Mach services, com.apple.backgroundassets.user and com.apple.backgroundassets.system. It links Apple's ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor frameworks. Its entitlements let it launch app extensions, which fits Apple's description of the system running an app's downloader extension while the app is closed. Apple has no man page for it, and no Apple page that we read names it.",
+ "features": [
+  "Extra content for App Store apps and games",
+  "Background Assets framework",
+  "Apple-hosted asset packs",
+  "App Store setting: Automatically download in-app content"
+ ],
+ "busy": [
+  {
+   "trigger": "An app that uses Background Assets was just installed or updated. The system then fetches its content before the first launch. That this process does the work is inferred.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md"
+  },
+  {
+   "trigger": "The system runs its periodic background check for new content while the app is closed. That this process does the work is inferred.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md"
+  },
+  {
+   "trigger": "An app requests a large asset pack on demand. One developer describes a pack of about 6.2 GB, on iOS 27.",
+   "basis": "reported",
+   "source_url": "https://www.developer.apple.com/forums/tags/background-assets"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If content downloads are unwanted, open the App Store app, choose App Store > Settings, and turn off \"Automatically download in-app content\". Apple says a setting of this kind does not turn off Background Assets entirely.",
+   "risk": "Apps and games may have to download needed content after you open them, so the first launch can take longer.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-gb/guide/app-store/mchlp2257/mac"
+  }
+ ],
+ "setting": "App Store app > App Store > Settings > Automatically download in-app content. This limits background content downloads but does not turn off Background Assets entirely.",
+ "breaks": [
+  {
+   "what": "Apps and games that use Background Assets would probably not get their extra content, or updates to it, in the background.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/backgroundassets.md"
+  }
+ ],
+ "files": [],
+ "network": "Not documented for this process. Background Assets content comes from Apple's servers for Apple-hosted packs, or from servers that the app's developer chooses.",
+ "mdm": [],
+ "history": "Apple lists the Background Assets framework as available from macOS 13. No source that we found says when this process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/848686",
+   "title": "Managed asset pack download fails with `PipelineNotFound` at 100 % after the app is backgrounded (iOS 27)",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Developer report with log details from this process. It is about iOS 27. We read only the forum listing's excerpt.",
+   "quote": "On backgrounding, backgroundassets.user logs allows BG activity, pausing any foreground downloads",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/807154",
+   "title": "Apple-hosted managed asset pack not found on macOS",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Mac case; search results say it includes this process's log entries. We could not open the thread to check.",
+   "quote": "Apple-hosted managed asset pack not found on macOS",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

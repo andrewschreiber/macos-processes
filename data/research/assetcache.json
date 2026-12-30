@@ -1,0 +1,151 @@
+{
+ "slug": "assetcache",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the Mac's Content Caching service. It keeps local copies of software and content distributed by Apple, so other devices on the network can download them faster.",
+ "summary_basis": "documented",
+ "role": "The launchd job com.apple.AssetCache.builtin starts it as root and keeps it alive. It can store Apple software updates, apps, and iCloud data such as photos and documents, and it can work with peer and parent caches. Because launchd keeps the job alive, seeing the process probably does not prove that Content Caching is on. Check the Sharing settings to be sure.",
+ "features": [
+  "Content Caching in Sharing settings",
+  "Software updates for devices on the local network",
+  "App Store downloads",
+  "iCloud photos and documents",
+  "Caches tab in Activity Monitor"
+ ],
+ "busy": [
+  {
+   "trigger": "Many client devices request content at the same time. Apple says to check this process in Activity Monitor and add more caches if the processor stays heavily loaded.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep0504346e1"
+  },
+  {
+   "trigger": "The cache fills the disk. By default the CacheLimit setting is 0, which means unlimited.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/bn-in/guide/deployment/depc8f669b20/web"
+  },
+  {
+   "trigger": "It adds a row of statistics to its metrics database every minute while the cache runs.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep0504346e1"
+  }
+ ],
+ "normal": "Load that rises while client devices download is expected. Apple treats constant heavy processor use as a sign that the Mac needs help from more caches. In the Caches tab of Activity Monitor, lower cache pressure is better. At 100 percent, the cache has rejected requests for lack of space.",
+ "fixes": [
+  {
+   "step": "If you do not need this Mac to serve other devices, turn off Content Caching in System Settings > General > Sharing.",
+   "risk": "Devices that used this cache must get content from another cache or from Apple, which uses more internet bandwidth.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3b6c3720"
+  },
+  {
+   "step": "If the cache takes too much disk space, open the Content Caching options in Sharing settings and set a cache size.",
+   "risk": "A small cache may discard content sooner or reject requests, so clients download more from the internet.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchleaf1e61d"
+  },
+  {
+   "step": "If many clients overload one Mac, add another content cache to spread the requests.",
+   "risk": "Needs another Mac that stays awake and has free storage.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep0504346e1"
+  },
+  {
+   "step": "If caching does not work, read its messages in the unified log with the predicate subsystem == \"com.apple.AssetCache\". Registration entries show the public IP address and other known caches.",
+   "risk": "Reading the log changes nothing. The output can contain network addresses, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Content Caching",
+ "breaks": [
+  {
+   "what": "This Mac stops serving cached Apple updates, apps and iCloud content to other devices. The service also works only while the Mac is awake.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchleaf1e61d"
+  },
+  {
+   "what": "Client devices probably download from another cache or directly from Apple instead.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/Apple/AssetCache/Data",
+   "note": "Default store for cached content. The location can be changed.",
+   "source_url": "https://support.apple.com/guide/deployment/dep163612d39"
+  },
+  {
+   "path": "/Library/Application Support/Apple/AssetCache/Metrics",
+   "note": "SQLite database of statistics. Rows older than 30 days are deleted. It stays here even if the cached content is moved.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0504346e1"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.AssetCache.plist",
+   "note": "Configuration preferences, as listed in the man page.",
+   "source_url": null
+  }
+ ],
+ "network": "It registers with Apple at lcdn-registration.apple.com (TCP 443), gets its configuration from suconfig.apple.com (TCP 80), and sends usage reports to xp-cdn.apple.com (TCP 443). It also contacts the Apple hosts that supply the content. It listens for local clients on a TCP port that is random by default.",
+ "mdm": [
+  {
+   "key": "com.apple.AssetCache.managed: AutoActivation",
+   "effect": "Turns on content caching automatically. Users cannot turn the service off.",
+   "source_url": "https://support.apple.com/guide/deployment/dep163612d39"
+  },
+  {
+   "key": "com.apple.AssetCache.managed: CacheLimit",
+   "effect": "Sets the maximum number of bytes of storage used for the cache.",
+   "source_url": "https://support.apple.com/guide/deployment/dep163612d39"
+  },
+  {
+   "key": "com.apple.configuration.content-cache.settings",
+   "effect": "Declarative configuration for the Content Caching service, available from macOS 27.0.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/contentcaching.md"
+  }
+ ],
+ "history": "Content caching was first a feature of OS X Server, from 2012. It moved to the Sharing settings of every Mac in macOS 10.13 High Sierra (2017). macOS 27 added a declarative configuration for it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/",
+   "title": "Inside the Content Caching server: performance and troubleshooting",
+   "site": "eclecticlight.co",
+   "date": "2021-06-15",
+   "adds": "Explains how to read the service's log entries, including client requests, registration and periodic status summaries.",
+   "quote": "The Content Caching server doesn't maintain its own private log, but writes messages to the Unified log.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/dep0504346e1",
+   "title": "Content caching metrics (Apple Platform Deployment)",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's guide to measuring cache load, clients, storage and network use, with thresholds for adding caches.",
+   "quote": "Check the processor usage for the AssetCache process in Activity Monitor.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/09/27/a-brief-history-of-content-caching-services/",
+   "title": "A brief history of content caching services",
+   "site": "eclecticlight.co",
+   "date": "2025-09-27",
+   "adds": "Traces the service from Mac OS X Server to current macOS, including past problems with security data updates.",
+   "quote": "A brief history of content caching services",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

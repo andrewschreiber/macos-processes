@@ -1,0 +1,81 @@
+{
+ "slug": "launchd",
+ "pairs": [
+  [
+   "The first process macOS starts. It boots the rest of the system, then starts, stops and supervises daemons, agents and XPC services.",
+   "The first process macOS starts. It boots the system, then starts, stops and supervises daemons, agents and XPC services."
+  ],
+  [
+   "The kernel starts launchd at boot, and it runs as process ID 1 until shutdown. It reads property list files that describe each job, and where possible it starts a job only on demand. Daemons run once for the whole system, and agents run for each user. Users and admins control it through the launchctl tool, not directly.",
+   "It reads property list files that describe each job and, where possible, starts jobs only on demand. Users and admins control it through launchctl, not directly."
+  ],
+  [
+   "launchd first shipped in Mac OS X 10.4 Tiger in 2005, replacing the BSD-style init and SystemStarter. The last open source release came with OS X 10.9.5. In OS X 10.10 its code moved into the closed-source libxpc. macOS 26 added a third job folder, /System/Library/LaunchAngels.",
+   "launchd replaced the BSD-style init and SystemStarter in Mac OS X 10.4 Tiger (2005). Its last open source release came with OS X 10.9.5, and in 10.10 its code moved into the closed-source libxpc. macOS 26 added a third job folder, /System/Library/LaunchAngels."
+  ],
+  [
+   "launchd is always present as process ID 1, from boot to shutdown. Log messages that repeat about delaying the respawn of the same service point to a problem with that service.",
+   "launchd always runs as process ID 1, from boot to shutdown. Repeated log messages about delaying the respawn of one service point to a problem with that service."
+  ],
+  [
+   "A background job keeps crashing or quitting, and launchd restarts it about every 10 seconds. The log repeats \"Service only ran for 0 seconds. Pushing respawn out by 10 seconds.\"",
+   "A background job keeps crashing or quitting, and launchd restarts it about every 10 seconds, logging \"Service only ran for 0 seconds. Pushing respawn out by 10 seconds.\""
+  ],
+  [
+   "A crashed Bluetooth daemon (blued) was followed by high CPU use in launchd and coreaudiod on a hosted Mac. The macOS version is not stated.",
+   "On a hosted Mac (macOS version not stated), high CPU use in launchd and coreaudiod followed a Bluetooth daemon (blued) crash."
+  ],
+  [
+   "Find the service named in the repeated respawn messages in Console. Install the vendor's latest version of that software. If that fails, uninstall it by following the removal details in its original installer.",
+   "In Console, find the service named in the repeated respawn messages and install the vendor's latest version. If that fails, uninstall it by following the removal details in its original installer."
+  ],
+  [
+   "Removing the software ends its features. Deleting only its property list can leave other parts behind, which may cause problems.",
+   "Removal ends the software's features. Deleting only its property list can leave other parts behind, which may cause problems."
+  ],
+  [
+   "To check the current status of login and background items, run: sfltool dumpbtm",
+   "To check login and background items, run: sfltool dumpbtm"
+  ],
+  [
+   "The dump only prints status. The related command sfltool resetbtm resets login and background item data, so do not swap one for the other.",
+   "This only prints status, but sfltool resetbtm resets login and background item data."
+  ],
+  [
+   "macOS cannot boot or keep running, because launchd is the first process and brings up the rest of the system.",
+   "macOS cannot boot or keep running."
+  ],
+  [
+   "Daemons, agents and XPC services would not be started or managed.",
+   "Daemons, agents and XPC services are not started or managed."
+  ],
+  [
+   "Job files for third-party agents that apply to all users.",
+   "Jobs for third-party agents, for all users."
+  ],
+  [
+   "Job files for agents that apply only to the logged-in user.",
+   "Jobs for the logged-in user's agents only."
+  ],
+  [
+   "Job files for the daemons and agents that Apple supplies.",
+   "Jobs for Apple's own daemons and agents."
+  ],
+  [
+   "Rules (Label or LabelPrefix): Automatically approves background items whose launchd Label matches the rule. It does not control launchd itself.",
+   "Rules (Label or LabelPrefix): Automatically approves background items whose launchd Label matches. It does not control launchd itself."
+  ],
+  [
+   "Compares daemons, agents and the new LaunchAngels in macOS 26, with their property lists.",
+   "Compares daemons, agents and macOS 26 LaunchAngels, with their property lists."
+  ],
+  [
+   "Shows how to trace repeated respawn messages to the software that causes them.",
+   "Shows how to trace repeated respawn messages to their source."
+  ],
+  [
+   "One customer's fix for high CPU on a hosted Mac, by reloading the Bluetooth daemon.",
+   "One customer's fix for high CPU on a hosted Mac: reloading the Bluetooth daemon."
+  ]
+ ]
+}

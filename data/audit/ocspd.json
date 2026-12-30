@@ -1,0 +1,113 @@
+{
+ "slug": "ocspd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Security.framework needs a CRL or OCSP response that is not in the cache, or whose cached copy is no longer valid. ocspd then downloads it.",
+   "url": "https://keith.github.io/xcode-man-pages/ocspd.1.html",
+   "verdict": "supported",
+   "why": "The man page says Security.framework asks ocspd, which checks its cache for a valid CRL or OCSP response and fetches it from the network if there is none.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Repeated CRL downloads used a lot of bandwidth on OS X Mavericks in 2013. The author suggested a very short CRL lifespan or an app that asks for a refresh.",
+   "url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/",
+   "verdict": "supported",
+   "why": "The December 2013 post reports usage rising from about 1GB to over 3GB a day on Mavericks, traced to OCSPD, and gives both possible causes.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "A 2014 mailing list post says one analysis found ocspd downloading full CRLs again without checking whether they had changed.",
+   "url": "https://sourceforge.net/p/openca/mailman/message/33041361/",
+   "verdict": "supported",
+   "why": "The post, dated 2014-11-15, says one analysis showed that ocspd was doing unconditional http GETs for CRLs, in the context of Apple user reports.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For repeated CRL downloads on OS X Mavericks, one user set CRL to Off and OCSP to Best Attempt in the Certificates tab of Keychain Access preferences. This is not confirmed for current macOS. Risk: Turns off CRL checks, so a revoked certificate that is listed only in a CRL may be accepted. The author calls it a workaround, not a fix.",
+   "url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/",
+   "verdict": "supported",
+   "why": "The author set OCSP to Best Attempt and CRL to Off under Certificates in Keychain Access preferences, and calls it a workaround, not a fix. The stated risk follows from turning CRL checks off.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/crls/crlcache.db: CRL cache, as listed in the man page dated 2005.",
+   "url": "https://keith.github.io/xcode-man-pages/ocspd.1.html",
+   "verdict": "supported",
+   "why": "The man page lists this path as the CRL cache and is dated Mar 31 2005.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/private/var/db/crls/ocspcache.db: OCSP response cache, as listed in the man page dated 2005.",
+   "url": "https://keith.github.io/xcode-man-pages/ocspd.1.html",
+   "verdict": "supported",
+   "why": "The man page lists this path as the OCSP response cache and is dated Mar 31 2005.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"OS X Mavericks Bug Consumes A Lot Of Bandwidth [UPDATED x2]\" (2013-12-12) is about this process (score 2/2). First-hand account of heavy ocspd downloads, with possible causes and a workaround. Quote: A service called OCSPD was chewing up the bandwidth.",
+   "url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The post is a first-hand account of heavy OCSPD traffic with possible causes and a workaround.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"CERT/CC Vulnerability Note VU#811384\" (null) is about this process (score 1/2). Covers CVE-2006-4409, an old revocation checking flaw that Apple fixed in ocspd. Quote: This update addresses this issue by using the system proxy settings in ocpsd.",
+   "url": "https://kb.cert.org/vuls/id/811384",
+   "verdict": "supported",
+   "why": "The page holds CVE-2006-4409, describes the failure to retrieve CRLs behind an HTTP proxy, and contains the quote, including its spelling ocpsd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

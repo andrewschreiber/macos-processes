@@ -1,0 +1,81 @@
+{
+ "slug": "talagentd",
+ "pairs": [
+  [
+   "Saves and restores the state of app windows, so that apps can reopen where you left off. It belongs to the macOS feature known as Resume.",
+   "Saves and restores app windows so apps can reopen where you left off, a macOS feature known as Resume."
+  ],
+  [
+   "Apple's man page calls it a helper for the Transparent App Lifecycle feature. It runs as an agent for the logged-in user and offers a window restoration storage service that AppKit uses. It also stores encrypted pictures of windows and changes their encryption key from time to time. A related command line tool, talagent, can show the saved state of an app.",
+   "Apple's man page calls this per-user agent a helper for the Transparent App Lifecycle feature. It provides AppKit's window restoration storage and keeps encrypted pictures of windows."
+  ],
+  [
+   "The talagent tool first appeared in Mac OS X 10.7. From macOS 15, the saved state is kept in a protected container that belongs to talagentd.",
+   "The talagent tool first appeared in Mac OS X 10.7. Since macOS 15, a protected container belonging to talagentd holds the saved state."
+  ],
+  [
+   "System Settings > Desktop & Dock > Windows > Close windows when quitting an application. This stops windows from reopening after you quit an app. It is not documented to stop talagentd itself.",
+   "System Settings > Desktop & Dock > Windows > Close windows when quitting an application. This stops windows from reopening, but is not documented to stop talagentd itself."
+  ],
+  [
+   "An app with restorable windows changes its content all the time. One Ghostty terminal user on macOS 26.5.2 measured about 2.1 GB of writes in 17 hours. The Ghostty maintainers had not confirmed it.",
+   "An app with restorable windows constantly changes its content. One Ghostty user on macOS 26.5.2 measured about 2.1 GB of writes in 17 hours, which the Ghostty maintainers had not confirmed."
+  ],
+  [
+   "Periodic key rotation, which encrypts all existing window bitmaps again under a new key.",
+   "Periodic key rotation, which re-encrypts all existing window bitmaps."
+  ],
+  [
+   "If the disk writes come from Ghostty, set window-save-state to never in its configuration and reload it. The reporter saw the writes stop within seconds.",
+   "If Ghostty causes the disk writes, set window-save-state to never in its configuration and reload it. The reporter saw writes stop within seconds."
+  ],
+  [
+   "Ghostty no longer keeps its window layout across restarts.",
+   "Ghostty loses its window layout across restarts."
+  ],
+  [
+   "If one app reopens unwanted windows, hold Shift while you open that app.",
+   "If one app reopens unwanted windows, hold Shift while opening it."
+  ],
+  [
+   "The app forgets the windows that were open when you last quit it.",
+   "The app forgets its last open windows."
+  ],
+  [
+   "Apps may hang at launch if talagentd is stuck, because AppKit waits for its answer. One developer traced a two-hour hang to a keychain read inside talagentd.",
+   "Apps may hang at launch if talagentd is stuck, because AppKit waits for it. One developer traced a two-hour hang to a keychain read inside talagentd."
+  ],
+  [
+   "Apps would probably not restore their earlier windows, because AppKit depends on this process for saved state.",
+   "Apps would probably not restore their earlier windows."
+  ],
+  [
+   "Saved state on macOS 15 and later, in folders named by UUID. Reading it needs Full Disk Access.",
+   "Saved state on macOS 15 and later, in UUID-named folders. Reading it needs Full Disk Access."
+  ],
+  [
+   "Sits beside the saved state folders on macOS 15 and later. It links each UUID folder to its app.",
+   "Links each UUID folder to its app on macOS 15 and later."
+  ],
+  [
+   "Files in each saved state folder. They hold window details, encrypted app state and encrypted window pictures.",
+   "Window details, encrypted app state and encrypted window pictures in each saved state folder."
+  ],
+  [
+   "Explains the saved state file formats, encryption keys and the move to a daemon container in macOS 15.",
+   "Explains the file formats, encryption keys and macOS 15 move to a daemon container."
+  ],
+  [
+   "Has measurements of heavy disk writes, the setting that stopped them, and a maintainer's reply.",
+   "Measures heavy disk writes, with the setting that stopped them and a maintainer's reply."
+  ],
+  [
+   "For developers: traces an app launch hang to talagentd and shows how the app avoided it.",
+   "For developers: traces a launch hang to talagentd and shows how the app avoided it."
+  ],
+  [
+   "For forensics: how to match the UUID folders to app names.",
+   "For forensics: matching UUID folders to app names."
+  ]
+ ]
+}

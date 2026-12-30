@@ -1,0 +1,77 @@
+{
+ "slug": "assetcachelocatorservice",
+ "pairs": [
+  [
+   "Finds Macs on the local network that run Content Caching, so this Mac can get Apple software and iCloud content from them instead of the internet.",
+   "Finds Macs on the local network that run Content Caching, so this Mac can get Apple software and iCloud content locally."
+  ],
+  [
+   "Users discussed it on OS X Yosemite 10.10.1. The man page from macOS 10.12.6 says it finds \"Apple caching servers\". The current page says \"macOS Content Caches\".",
+   "Users discussed it on OS X Yosemite 10.10.1. The macOS 10.12.6 man page says it finds \"Apple caching servers\"; the current page says \"macOS Content Caches\"."
+  ],
+  [
+   "A short network request about once an hour, at startup or after a network change matches Apple's description. Finding no cache is an expected result on a network that has none. Apple says that result is held for 24 hours or until the device restarts.",
+   "Apple describes a short network request about once an hour, at startup or after a network change. Finding no cache is expected on a network without one, and Apple says that result is held for 24 hours or until the device restarts."
+  ],
+  [
+   "Connects to lcdn-locator.apple.com on TCP 443, Apple's content caching locator service. Apple also lists serverstatus.apple.com on TCP 443, which content caching clients use to determine their public IP address. Clients also send HTTP requests to caches on the local network to test them, and may query DNS for more public IP addresses.",
+   "Connects to Apple's locator service at lcdn-locator.apple.com on TCP 443. Apple also lists serverstatus.apple.com on TCP 443, which clients use to determine their public IP address. Clients also test local caches over HTTP and may query DNS for more public IP addresses."
+  ],
+  [
+   "The Mac starts up or changes networks, which starts a new search for caches.",
+   "Startup or a network change starts a new search for caches."
+  ],
+  [
+   "The search repeats every hour to keep the list of caches current.",
+   "The search repeats every hour."
+  ],
+  [
+   "If a known cache is not found, run AssetCacheLocatorUtil in Terminal on the client. It refreshes the list and shows which caches are found and reachable, for system daemons and for the current user.",
+   "If a known cache is not found, run AssetCacheLocatorUtil in Terminal on the client to refresh the list and show which caches are found and reachable, for system daemons and the current user."
+  ],
+  [
+   "Low. The refresh resets the health record of every cache it finds to healthy, so earlier failure marks are lost.",
+   "Low. Resets every found cache to healthy, losing earlier failure marks."
+  ],
+  [
+   "On a network with several public IP addresses, check the _aaplcache._tcp DNS TXT record with dig, then confirm with AssetCacheLocatorUtil that the client has picked it up.",
+   "With several public IP addresses, check the _aaplcache._tcp DNS TXT record with dig, then confirm with AssetCacheLocatorUtil that the client has picked it up."
+  ],
+  [
+   "Checking is harmless. Editing the record affects every client that uses that DNS domain.",
+   "Checking is harmless. Editing affects every client using that DNS domain."
+  ],
+  [
+   "If the network delivers its proxy PAC file over HTTPS and no caches are found, test with an HTTP PAC file or manual proxy settings. One administrator reported that this fixed discovery on iPadOS 17.",
+   "If the proxy PAC file is delivered over HTTPS and no caches are found, test with an HTTP PAC file or manual proxy settings. One administrator reported that this fixed discovery on iPadOS 17."
+  ],
+  [
+   "A PAC file sent over HTTP can be read or changed in transit. The report is about iOS and iPadOS, not macOS.",
+   "A PAC file sent over HTTP can be read or changed in transit. The report covers iOS and iPadOS, not macOS."
+  ],
+  [
+   "The Mac probably cannot discover local content caches, so supported downloads would come from Apple over the internet.",
+   "The Mac probably cannot discover local caches, so supported downloads would come from Apple over the internet."
+  ],
+  [
+   "App Store updates may stall. One user on an Apple Community thread from the Yosemite era blocked its network access, and updates began only after access was restored.",
+   "App Store updates may stall. One Yosemite-era Apple Community user blocked its network access, and updates began only after access was restored."
+  ],
+  [
+   "Detailed logs of failed cache discovery behind a proxy on iPadOS 17, with a workaround. No reply from Apple.",
+   "Detailed logs of failed discovery behind a proxy on iPadOS 17, with a workaround. No reply from Apple."
+  ],
+  [
+   "Apple's full description of how clients find, rank and test content caches, and how to restrict it.",
+   "Apple's full description of how clients find, rank and test caches, and how to restrict it."
+  ],
+  [
+   "Man page for the diagnostic tool that shows which caches a client found and their health.",
+   "Man page for the diagnostic tool that shows found caches and their health."
+  ],
+  [
+   "Users ask about its hourly connections. One tests the effect of blocking it on App Store updates.",
+   "Users ask about its hourly connections. One tests how blocking it affects App Store updates."
+  ]
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "slug": "softwareupdated-software-update",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The main macOS Software Update daemon. It checks for macOS updates and runs their download, preparation and installation.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as the _softwareupdate user. Log analysis of macOS 26 shows that it runs several state machines that scan for updates, download them and track progress. Other processes share the work: mobileassetd works out which mobile assets need updating, and UpdateBrainService prepares and verifies the update. After the update restart, softwareupdated starts again and runs clean-up steps.",
+ "features": [
+  "Software Update in System Settings",
+  "Automatic Updates",
+  "softwareupdate command",
+  "Updates managed by an organization (MDM)"
+ ],
+ "busy": [
+  {
+   "trigger": "Preparing a downloaded macOS update. This includes verifying its contents and can continue while the progress bar appears stuck.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/"
+  },
+  {
+   "trigger": "Scheduled checks for updates, about every 6 hours while the Mac is running. The exact time varies with other activity.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/12/in-the-background-software-update-backup-xprotect-remediator/"
+  },
+  {
+   "trigger": "Downloading the macOS update and related parts, such as cryptex, firmware, Rosetta and recoveryOS updates.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/"
+  },
+  {
+   "trigger": "Clean-up a few minutes after the Mac restarts into an updated macOS.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  }
+ ],
+ "normal": "High CPU use together with disk activity while an update is being prepared is a sign that the update is still working, even if the progress bar does not move. This was described for the macOS 26.4 update.",
+ "fixes": [
+  {
+   "step": "If an update seems frozen while it is being prepared, open Activity Monitor. Look for CPU use by softwareupdated or related processes, and for disk activity. If you see both, let the update finish.",
+   "risk": "No risk in looking. The wait can be long, and the time remaining shown can be wrong.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/"
+  },
+  {
+   "step": "If an expected update is missing, wait about an hour if it is new. Then restart the Mac so the update service starts again, and check again. If it is still missing, try Safe Mode.",
+   "risk": "A restart closes open apps, so save your work first. Do not restart while an update is being prepared or installed.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/08/03/find-an-expected-macos-or-security-data-update/"
+  },
+  {
+   "step": "On Big Sur and Monterey, admins fixed Macs that found no updates with: sudo launchctl kickstart -k system/com.apple.softwareupdated",
+   "risk": "It interrupts any update in progress. Since macOS 14.4, Apple does not permit this command for critical system processes, and an MDM vendor reports that it fails for softwareupdated.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/big-sur-can-t-find-updates-28223"
+  },
+  {
+   "step": "For managed Macs on macOS 14 or later, move from older MDM update commands to declarative device management for updates.",
+   "risk": "The MDM service must support it, and the update policies need to be set up and tested again.",
+   "basis": "reported",
+   "source_url": "https://addigy.com/?p=41521"
+  }
+ ],
+ "setting": "System Settings > General > Software Update > Info button next to Automatic Updates. Turn off \"Download new updates when available\" and \"Install macOS updates\". This stops automatic downloads and installs, not the daemon. Security updates then wait for you to install them.",
+ "breaks": [
+  {
+   "what": "Software Update may not find or offer updates that are available.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/08/03/find-an-expected-macos-or-security-data-update/"
+  },
+  {
+   "what": "macOS updates sent by an MDM service can stall, because this daemon runs the download, preparation and install stage.",
+   "basis": "reported",
+   "source_url": "https://addigy.com/?p=41521"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/AssetsV2/com_apple_MobileAsset_MacSoftwareUpdate/",
+   "note": "Where the main macOS update is downloaded, as seen in macOS 26 logs. Other update processes use it too.",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  }
+ ],
+ "network": "Apple lists the hosts that macOS updates use. They include gdmf.apple.com and mesu.apple.com for catalogs, and swscan.apple.com, swcdn.apple.com and updates.cdn-apple.com for updates, on TCP 443 and in some cases 80. Log analysis shows progress reports sent to xp.apple.com during an update. Downloads can come from a local Content Caching server instead.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.softwareupdate.settings: AutomaticActions (Download, InstallOSUpdates, InstallSecurityUpdate)",
+   "effect": "Allows, forces on or forces off automatic download and install of updates. For supervised Macs with macOS 15 or later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/softwareupdatesettings.md"
+  },
+  {
+   "key": "com.apple.configuration.softwareupdate.settings: Deferrals (MajorPeriodInDays, MinorPeriodInDays, SystemPeriodInDays)",
+   "effect": "Delays upgrades, updates or non-OS updates by 1 to 90 days after release.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0578d8b8a/web"
+  },
+  {
+   "key": "com.apple.SoftwareUpdate",
+   "effect": "The older profile payload for update policy. Apple lists it as removed, with availability ending at macOS 26.0, and points to the declarative configuration.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/softwareupdate.md"
+  }
+ ],
+ "history": "In macOS 14.4, Apple stopped permitting launchctl kickstart -k for critical system processes. The MDM vendor Addigy reported that its tool could then no longer force softwareupdated to restart.",
+ "cves": [
+  {
+   "id": "CVE-2025-43243",
+   "component": "Software Update",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/124149"
+  },
+  {
+   "id": "CVE-2025-30442",
+   "component": "Software Update",
+   "impact": "An app may be able to gain elevated privileges",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-24282",
+   "component": "Software Update",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-24254",
+   "component": "Software Update",
+   "impact": "A user may be able to elevate privileges",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-24231",
+   "component": "Software Update",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/",
+   "title": "Why the macOS 26.4 update appears to freeze",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-30",
+   "adds": "Explains why the progress bar stalls while the update is still being prepared.",
+   "quote": "open Activity Monitor and look for around 100% CPU from softwareupdated or related processes, and disk activity",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/",
+   "title": "How macOS 26 Tahoe updates: 2 Finite state machines",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-04",
+   "adds": "Shows how to follow the daemon's state machines in the log and trace a failed update.",
+   "quote": "used by softwareupdated to document the operation of the several FSMs it runs",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/",
+   "title": "How macOS 26 Tahoe updates: 3 Catalogues and preparing to download",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-09",
+   "adds": "Details the update catalogs and how work is split with mobileassetd.",
+   "quote": "softwareupdated determines and downloads the cryptex updates, any SFR software update, any Rosetta update",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/08/03/find-an-expected-macos-or-security-data-update/",
+   "title": "Find an expected macOS or security data update",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-03",
+   "adds": "Lists causes and steps when an expected update does not appear.",
+   "quote": "They work through the softwareupdated service that should be running in the background.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://addigy.com/?p=41521",
+   "title": "macOS 14.4 and the Addigy MDM Watchdog",
+   "site": "Addigy",
+   "date": "2024-03-07",
+   "adds": "Explains why admin scripts that restart the daemon fail since macOS 14.4.",
+   "quote": "run by the softwareupdated (Software Update Daemon)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/big-sur-can-t-find-updates-28223",
+   "title": "Big Sur can't find updates",
+   "site": "Jamf Nation",
+   "date": "2022-08-28",
+   "adds": "Several admins confirm the old restart command on Big Sur. Superseded since macOS 14.4.",
+   "quote": "sudo launchctl kickstart -k system/com.apple.softwareupdated",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

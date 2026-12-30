@@ -1,0 +1,61 @@
+{
+ "slug": "amsondevicestoraged",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Scheduled maintenance that launchd starts, roughly daily and weekly, according to a third-party page that cites no sources.",
+   "url": "https://bytetally.app/en/process/amsondevicestoraged/",
+   "verdict": "supported",
+   "why": "The page says launchd registers online maintenance with target intervals of about once a day and once a week, and it cites no sources. It does not mention high CPU or disk use, but the claim does not say that it does.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/Preferences/Logging/Subsystems/com.apple.amsondevicestoraged.plist: Unified logging configuration for its log subsystem, listed on macOS 15.4.1. This is a system file, not user data.",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The table, stated as of macOS 15.4.1, lists the subsystem com.apple.amsondevicestoraged with this exact plist path as its configuration file location.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"I just opened Activity Monitor - a process called \"dasd\" is the 5th largest cons...\" (2025-12-26) is about this process (score 0/2). Shows the host it tried to reach, in one user's Little Snitch list of Apple processes. Quote: amsondevicestoraged -> bag.itunes.apple.com",
+   "url": "https://news.ycombinator.com/item?id=46372135",
+   "verdict": "supported",
+   "why": "The comment by DetectDefect lists processes that attempted to contact Apple in the past 24 hours according to Little Snitch, including the quoted line. The process is only mentioned.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Accessing subsystem logging configurations used by the macOS unified logging on macOS Sequoia\" (2025-05-05) is about this process (score 0/2). Explains logging subsystem configurations and lists the identifier for this process on macOS 15.4.1. Quote: /System/Library/Preferences/Logging/Subsystems/com.apple.amsondevicestoraged.plist",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The article covers logging subsystem configurations and its macOS 15.4.1 table has the identifier and the quoted path. The process is only a table row.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

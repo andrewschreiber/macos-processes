@@ -1,0 +1,53 @@
+{
+ "slug": "stockswidget",
+ "pairs": [
+  [
+   "Probably the widget extension of Apple's Stocks app. It supplies the Symbol and Watchlist widgets shown on the desktop and in Notification Center.",
+   "Probably the widget extension of Apple's Stocks app, supplying its Symbol and Watchlist widgets on the desktop and in Notification Center."
+  ],
+  [
+   "The process is an app extension inside the Stocks app, and it links Apple's WidgetKit framework. Apple describes two types of Stocks widget: Symbol and Watchlist. The widgets can also show related news stories where available, which fits the Apple News frameworks that the process links. It has no launchd job of its own.",
+   "It links Apple's WidgetKit and Apple News frameworks, which fits the related news stories that the widgets can show where available. It has no launchd job of its own."
+  ],
+  [
+   "The process is not new in macOS 27. A Privacy Guides forum post from April 2023 already lists StocksWidget at the same place inside the Stocks app.",
+   "Not new in macOS 27: a Privacy Guides forum post from April 2023 already lists it at the same place inside the Stocks app."
+  ],
+  [
+   "Control-click the Stocks widget on the desktop or in Notification Center, then choose Remove Widget. This removes the widget only. The Stocks app stays installed.",
+   "Control-click the Stocks widget on the desktop or in Notification Center, then choose Remove Widget. The Stocks app stays installed."
+  ],
+  [
+   "A community Little Snitch rule set lists HTTPS connections from this process to apple-finance.query.yahoo.com and c.apple.news. These are probably for market data and news. The rules do not state a macOS version, so current hosts may differ.",
+   "A community Little Snitch rule set lists HTTPS connections to apple-finance.query.yahoo.com and c.apple.news, probably for market data and news. It states no macOS version, so current hosts may differ."
+  ],
+  [
+   "Probably when a Stocks widget refreshes its prices, charts or news stories.",
+   "Probably when a widget refreshes its prices, charts or news."
+  ],
+  [
+   "If you do not use the Stocks widgets, remove them. Control-click the widget and choose Remove Widget. This probably takes away the main reason for the process to run.",
+   "If you do not use the Stocks widgets, Control-click each one and choose Remove Widget. This probably removes the main reason for the process to run."
+  ],
+  [
+   "You lose the prices and news at a glance. You can add the widget again from Edit Widgets, but you may need to choose its symbol or watchlist again.",
+   "You lose prices and news at a glance. You can add the widget again from Edit Widgets, but may need to choose its symbol or watchlist again."
+  ],
+  [
+   "Stocks widgets on the desktop and in Notification Center would probably stop updating.",
+   "Stocks widgets would probably stop updating."
+  ],
+  [
+   "Firewall rules that list hosts for the Stocks app and two of its extensions, including this one.",
+   "Firewall rules listing hosts for the Stocks app and two of its extensions, including this one."
+  ],
+  [
+   "One user blocked network access for many Apple processes, including this one, and describes the result.",
+   "One user describes the result of blocking network access for many Apple processes, including this one."
+  ],
+  [
+   "Apple's guide to the two widget types and what you can customize. It does not name the process.",
+   "Apple's guide to the two widget types and their customization. It does not name the process."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "servicesuiagent",
+ "pairs": [
+  [
+   "Shows the user interface for AppKit services, the actions that apps offer to each other through the Services menu.",
+   "Shows the interface for AppKit services, the actions that apps offer each other through the Services menu."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Apple's man page says it has no configuration options and that users should not run it manually. Its launchd job offers a Touch Bar service, and its one entitlement covers Touch Bar workflows, so it probably also helps show workflows there. It is not CoreServicesUIAgent, a different process with a similar name.",
+   "This launchd agent runs as the logged-in user; Apple's man page says it has no configuration options and users should not run it manually. Its launchd job offers a Touch Bar service and its one entitlement covers Touch Bar workflows, so it probably also helps show workflows there, but it is not the similarly named CoreServicesUIAgent."
+  ],
+  [
+   "If an Automator Quick Action that controls another app's interface is refused, an administrator can add /System/Library/CoreServices/ServicesUIAgent to the Accessibility list in Privacy & Security. The source is undated and describes an older settings layout.",
+   "If an Automator Quick Action that controls another app's interface is refused, an administrator can add /System/Library/CoreServices/ServicesUIAgent to Accessibility in Privacy & Security. The undated source describes an older settings layout."
+  ],
+  [
+   "The permission belongs to the agent, not to one workflow. Other workflows that run through it may also be able to control apps.",
+   "Other workflows that run through the agent may also be able to control apps."
+  ],
+  [
+   "Interface elements that AppKit services show may not appear.",
+   "The interface of AppKit services may not appear."
+  ],
+  [
+   "Automator actions with scripts that use the Accessibility frameworks may fail, because an automation site says this agent executes them.",
+   "Automator actions with scripts that use the Accessibility frameworks may fail; an automation site says this agent executes them."
+  ],
+  [
+   "Illustrated steps for giving the agent Accessibility access. The page is marked as under construction.",
+   "Illustrated steps for giving the agent Accessibility access, on a page marked as under construction."
+  ],
+  [
+   "A macOS 10.13 user could not find the agent and gave Finder the Accessibility permission instead.",
+   "A macOS 10.13 user could not find the agent and gave Finder the permission instead."
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "applecentauribeta",
+ "pairs": [
+  [
+   "Driver for the Bluetooth and Thread part of N1, Apple's wireless chip in recent Macs. The Bluetooth service, bluetoothd, talks to the chip through it.",
+   "Driver through which bluetoothd, the Bluetooth service, reaches the Bluetooth and Thread part of N1, Apple's wireless chip in recent Macs."
+  ],
+  [
+   "It is a DriverKit extension, so it runs as its own process outside the kernel. Independent researchers describe three such drivers for the N1 chip: Alpha for Wi-Fi, Beta for Bluetooth with Thread, and Control for starting and looking after the chip. One user on a macOS 27.4 beta saw bluetoothd hold seven connections of one type to this driver, plus two others. There, threadradiod, the Thread service, opened an eighth of that type. Apple has no public description of it that we found.",
+   "Independent researchers describe three DriverKit extensions for the N1, each running as its own process outside the kernel: Alpha for Wi-Fi, Beta, and Control for starting and looking after the chip. We found no public description from Apple."
+  ],
+  [
+   "Bluetooth on Macs with the N1 chip would probably stop working, because bluetoothd reaches the chip through this driver.",
+   "Bluetooth on Macs with the N1 chip would probably stop working."
+  ],
+  [
+   "Thread would probably stop working too, because it shares this part of the chip with Bluetooth.",
+   "Thread would probably stop working too, because it shares this part of the chip."
+  ],
+  [
+   "Firmware package for the whole N1 chip, not only for this driver. Seen on an M6 Mac mini with macOS 27.0.1.",
+   "Firmware package for the whole N1 chip, seen on an M6 Mac mini with macOS 27.0.1."
+  ],
+  [
+   "Explains the three N1 drivers, the services that use them, and the chip's firmware, from a Mac's own files and logs.",
+   "Explains the three N1 drivers, their client services, and the chip's firmware, from a Mac's own files and logs."
+  ],
+  [
+   "Device listings from several Macs, including which services connect to this driver when Thread is active.",
+   "Device listings from several Macs, including which services connect when Thread is active."
+  ]
+ ]
+}

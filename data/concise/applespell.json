@@ -1,0 +1,85 @@
+{
+ "slug": "applespell",
+ "pairs": [
+  [
+   "Checks spelling and supports autocorrection for Mac apps that use the system spell checker.",
+   "Checks spelling and supports autocorrection for apps that use the system spell checker."
+  ],
+  [
+   "AppleSpell is the main spell server on macOS, according to a security researcher who studied it. Apps ask it for help through the system spelling interfaces, so many apps share one process. It runs as a per-user launch agent, under the logged-in user. Its entitlements also cover contacts, calendar suggestions and text replacements, probably so that it can recognize personal names and terms.",
+   "It is the main macOS spell server, according to a security researcher, and runs as a per-user launch agent shared by many apps. Its entitlements also cover contacts, calendar suggestions and text replacements, probably to recognize personal names and terms."
+  ],
+  [
+   "How-To Geek describes it as usually light on system resources, though some users have reported high use. No source found gives a firm limit.",
+   "Usually light on resources, according to How-To Geek, though some users have reported high use. No source found gives a firm limit."
+  ],
+  [
+   "Typing or checking text in apps that use the system spell checker.",
+   "Typing or checking text in apps that use it."
+  ],
+  [
+   "Users on macOS High Sierra reported AppleSpell at 100% CPU, very large memory use and slow input fields in Safari. No confirmed cause was found.",
+   "Users on macOS High Sierra reported 100% CPU, very large memory use and slow input fields in Safari, with no confirmed cause."
+  ],
+  [
+   "One user reported high CPU use and overheating that began around the upgrade to macOS 14.5. The user was not sure that the update was the cause.",
+   "One user reported high CPU use and overheating from around the upgrade to macOS 14.5, but was not sure the update was the cause."
+  ],
+  [
+   "If AppleSpell uses a lot of resources, try turning off automatic correction. This might help.",
+   "If it uses a lot of resources, try turning off automatic correction, which might help."
+  ],
+  [
+   "Typing mistakes are no longer corrected for you. This may not stop all AppleSpell activity.",
+   "No automatic typo correction; may not stop all AppleSpell activity."
+  ],
+  [
+   "Restart AppleSpell manually: run killall AppleSpell in Terminal.",
+   "Restart it: run killall AppleSpell in Terminal."
+  ],
+  [
+   "Spell checking may pause in open apps for a short time. Save your documents first. High use can return if the cause remains.",
+   "Save documents first. Spell checking may pause briefly in open apps, and high use can return if the cause remains."
+  ],
+  [
+   "If it accepts a misspelled word, type the word in TextEdit, select it, open the shortcut menu and choose Unlearn Spelling.",
+   "If it accepts a misspelled word, select the word in TextEdit, open the shortcut menu and choose Unlearn Spelling."
+  ],
+  [
+   "Spell checking and spelling suggestions probably stop in apps that use the system spell checker.",
+   "Spell checking and suggestions probably stop in apps that use the system spell checker."
+  ],
+  [
+   "Automatic spelling correction probably stops working.",
+   "Autocorrection probably stops working."
+  ],
+  [
+   "Holds learned words, according to users in 2026. One user removed a learned misspelling by editing it. It is not a plain text list.",
+   "Holds learned words, according to users in 2026, one of whom removed a misspelling by editing it. Not a plain text list."
+  ],
+  [
+   "Older plain text list of learned words. In 2026, one user found that an edit here had no visible effect.",
+   "Older plain text list of learned words. In 2026, one user found that editing it had no visible effect."
+  ],
+  [
+   "Location of the learned word list in 2016, one word per line. AppleSpell had to be quit before it saw edits.",
+   "Learned word list in 2016, one word per line. AppleSpell had to be quit before it saw edits."
+  ],
+  [
+   "The researcher explains how several spell server flaws relate and how Apple patched each one.",
+   "Explains how several spell server flaws relate and how Apple patched each one."
+  ],
+  [
+   "Users compare the old and new learned word files and test which one takes effect.",
+   "Users compare old and new learned word files and test which takes effect."
+  ],
+  [
+   "Covers editing and copying the older learned word list, with reader comments on language-specific files.",
+   "Covers editing and copying the older learned word list, with comments on language-specific files."
+  ],
+  [
+   "Short plain explanation. It notes that Microsoft Office is an exception to the shared spell checker.",
+   "Short explanation that notes Microsoft Office as an exception to the shared spell checker."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "fbahelperd",
+ "pairs": [
+  [
+   "Root helper for Apple's Feedback Assistant app. It gathers logs and runs diagnostic tools that need administrator rights, for use in bug reports to Apple.",
+   "Root helper for Apple's Feedback Assistant that gathers logs and runs diagnostic tools needing administrator rights, for bug reports to Apple."
+  ],
+  [
+   "The helper is stored inside the Feedback Assistant app and runs as a launchd daemon under the root account. A 2019 security write-up lists its functions at that time: copy log files, collect install logs and system logs, sample a process, and run diagnostics for Time Machine, Bluetooth, Wi-Fi and system profiling. The write-up says it was set to accept connections only from the Feedback Assistant app. That page is not linked here because it contains exploit code, and its details may not match current macOS.",
+   "The launchd daemon is stored inside the Feedback Assistant app; a 2019 security write-up says it was set to accept connections only from that app, and lists its functions then: copy log files, collect install and system logs, sample a process, and run diagnostics for Time Machine, Bluetooth, Wi-Fi and system profiling. The write-up is not linked because it contains exploit code, and its details may not match current macOS."
+  ],
+  [
+   "The helper existed by macOS Mojave. Apple fixed a race condition in Feedback Assistant in macOS 10.14.4 (March 2019), and a security write-up from April 2019 ties that flaw to this helper.",
+   "The helper existed by macOS Mojave. Apple fixed a Feedback Assistant race condition in macOS 10.14.4 (March 2019), which an April 2019 security write-up ties to this helper."
+  ],
+  [
+   "Probably when Feedback Assistant collects logs and diagnostics for a report.",
+   "Probably when Feedback Assistant collects data for a report."
+  ],
+  [
+   "Feedback Assistant would probably be unable to attach logs and diagnostics that need root access.",
+   "Feedback Assistant probably could not attach logs and diagnostics that need root access."
+  ]
+ ]
+}

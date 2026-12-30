@@ -1,0 +1,13 @@
+{
+ "slug": "aucrashhandlerservice",
+ "pairs": [
+  [
+   "Probably a helper service of Apple's AudioToolbox framework that deals with crash reports for Audio Unit plug-ins. Apple does not document it.",
+   "Probably an AudioToolbox helper that deals with crash reports for Audio Unit plug-ins. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside the AudioToolbox framework, not a launchd job of its own. Its one entitlement, com.apple.osanalytics.canusediagnosticmonitor, and its link to the OSAServicesClient framework suggest that it works with the macOS diagnostic report system. The Audio Unit part is inferred from its name and location. No public source that describes it was found.",
+   "This XPC service is not a launchd job of its own; its only entitlement, com.apple.osanalytics.canusediagnosticmonitor, and its link to OSAServicesClient suggest that it works with the macOS diagnostic report system. The Audio Unit part is inferred from its name and location, and no public source describing it was found."
+  ]
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "slug": "midiserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the shared MIDI service on a Mac. It loads MIDI driver plug-ins and passes MIDI data between music apps and drivers.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. One instance serves every app that uses the CoreMIDI framework. Its entitlements turn off library validation, which lets it load driver plug-ins signed by other developers. They also cover access to DriverKit drivers and Bluetooth.",
+ "features": [
+  "Audio MIDI Setup (MIDI Studio window)",
+  "Music apps that use MIDI, such as Logic Pro and Cubase",
+  "MIDI keyboards, controllers and interfaces",
+  "Bluetooth MIDI devices",
+  "Network MIDI sessions"
+ ],
+ "busy": [
+  {
+   "trigger": "An audio interface's control app. One user on macOS 10.14 saw a steady 56% CPU while RME TotalMix FX was open. The load stopped when TotalMix quit.",
+   "basis": "reported",
+   "source_url": "https://forum.rme-audio.de/viewtopic.php?id=27742"
+  }
+ ],
+ "normal": "It starts when an app first uses CoreMIDI and stops after the last such app quits. One developer measured about 5.4 seconds for that stop on macOS 27. So its absence with no MIDI app open is expected.",
+ "fixes": [
+  {
+   "step": "Quit the apps that use MIDI one at a time and watch MIDIServer in Activity Monitor. If the load stops with one app, look at that app or its device.",
+   "risk": "MIDI input and output stop in each app you quit. Save your work first.",
+   "basis": "inferred",
+   "source_url": "https://forum.rme-audio.de/viewtopic.php?id=27742"
+  },
+  {
+   "step": "After adding or removing a MIDI driver, quit every app that uses MIDI, then open one again. MIDIServer keeps the old drivers in memory until it restarts.",
+   "risk": "MIDI stops in all apps until you reopen them.",
+   "basis": "reported",
+   "source_url": "https://www.soundonsound.com/techniques/audio-midi-setup"
+  },
+  {
+   "step": "Update the driver and firmware of your MIDI or audio interface. The user with the RME load saw it go away after this, but could not confirm a lasting fix.",
+   "risk": "A firmware update can fail if it is interrupted. A new driver may not suit older apps or macOS versions.",
+   "basis": "reported",
+   "source_url": "https://forum.rme-audio.de/viewtopic.php?id=27742"
+  },
+  {
+   "step": "If an app gets CoreMIDI error -304 at launch, quit it, wait several seconds, then open it again. The app may have started while MIDIServer was shutting down.",
+   "risk": "Unsaved work in that app is lost if you do not save first.",
+   "basis": "inferred",
+   "source_url": "https://github.com/csound/csound/pull/3834"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that use CoreMIDI cannot exchange MIDI data with drivers and their devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "An app that makes its first CoreMIDI call while MIDIServer is shutting down gets error -304. Later CoreMIDI calls in that app fail too, until it is relaunched.",
+   "basis": "reported",
+   "source_url": "https://github.com/csound/csound/pull/3834"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Audio/MIDI Drivers",
+   "note": "Usual place for third-party MIDI driver plug-ins. MIDIServer loads them when it starts.",
+   "source_url": "https://www.soundonsound.com/techniques/audio-midi-setup"
+  },
+  {
+   "path": "~/Library/Audio/MIDI Configurations",
+   "note": "Configurations made in Audio MIDI Setup, according to a 2008 article. Not checked on current macOS.",
+   "source_url": "https://www.soundonsound.com/techniques/audio-midi-setup"
+  }
+ ],
+ "network": "No fixed servers are known. Audio MIDI Setup can create Network MIDI 2.0 or RTP sessions that share MIDI with other computers. Apple's guide does not say which process carries that traffic.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/radio-crestin/church-hub/pull/94",
+   "title": "midi: never crash at start-up when macOS stops its MIDI server",
+   "site": "GitHub",
+   "date": "2026-10-04",
+   "adds": "Measures the shutdown delay on macOS 27 and shows app crashes before and after a workaround.",
+   "quote": "macOS stops its MIDI server (`MIDIServer`) about 5.4 s after the last MIDI client exits.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/csound/csound/pull/3834",
+   "title": "test(coremidi): keep MIDIServer running during the tests",
+   "site": "GitHub",
+   "date": "2026-12-29",
+   "adds": "For developers: failure counts for error -304 and a helper process that keeps the server running.",
+   "quote": "macOS stops `MIDIServer` a few seconds after its last client leaves.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.rme-audio.de/viewtopic.php?id=27742",
+   "title": "macOS Mojave: TotalMix MIDIServer high CPU load",
+   "site": "RME User Forum",
+   "date": "2018-10-11",
+   "adds": "Links the load to one app and to the order in which devices were powered on.",
+   "quote": "CoreMIDI's \"MIDIServer\" daemon is running with 56% CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/audio-midi-setup",
+   "title": "Audio MIDI Setup",
+   "site": "Sound On Sound",
+   "date": "2008-11",
+   "adds": "Old but clear explanation of how the server starts, loads drivers and quits.",
+   "quote": "there will only ever be one MIDIServer running",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.steinberg.net/t/cubase-15-not-opening-spins-on-coremidi-on-mac-tahoe/1032712",
+   "title": "Cubase 15 not opening Spins on Coremidi on Mac Tahoe",
+   "site": "Steinberg Forums",
+   "date": "2026-05-16",
+   "adds": "Cubase hang on macOS 26.3. One user fixed it by rebooting. One suggested step deletes third-party MIDI drivers.",
+   "quote": "macOS will automatically restart the CoreMIDI service the next time it is needed.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "siriknowledged",
+ "pairs": [
+  [
+   "Probably keeps the personal knowledge that Siri uses to understand requests, such as names, vocabulary and conversation context.",
+   "Probably keeps the personal knowledge Siri uses to understand requests, such as names, vocabulary and conversation context."
+  ],
+  [
+   "It runs as a per-user launchd agent and has no man page. Its Mach services cover Siri entity matching, vocabulary administration, conversation context and reference resolution. Its entitlements allow access to contacts, calendars, HomeKit, Find My and significant locations, which suggests that it matches spoken names to a user's own data. This description is inferred from the launchd job, entitlements and frameworks, because no Apple description was found.",
+   "This per-user launchd agent has no man page or Apple description that we found, so its purpose is inferred from its launchd job, entitlements and frameworks. Its Mach services cover entity matching, vocabulary administration, conversation context and reference resolution, and its entitlements allow access to contacts, calendars, HomeKit, Find My and significant locations, which suggests that it matches spoken names to a user's own data."
+  ],
+  [
+   "A MacRumors thread reports it crashing on macOS High Sierra, so it has existed since at least macOS 10.13.",
+   "A MacRumors thread reports it crashing on macOS High Sierra, so it dates from at least macOS 10.13."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. This turns off Siri. No source confirms that it also stops this process.",
+   "System Settings > Siri > Turn Off Siri. No source confirms that this also stops the process."
+  ],
+  [
+   "Its entitlements allow outgoing connections, iCloud (CloudKit) and Apple Push Notification service. It probably uses them to sync Siri data between a user's devices. No source found confirms the exact traffic.",
+   "Its entitlements allow outgoing connections, iCloud (CloudKit) and Apple Push Notification service, probably to sync Siri data between a user's devices. No source found confirms the exact traffic."
+  ],
+  [
+   "If LockDown Browser still reports siriknowledged after you try its kill button, open Activity Monitor, choose View > All Processes, select siriknowledged, click the X button and choose Force Quit.",
+   "If LockDown Browser still reports siriknowledged after you try its kill button, open Activity Monitor, choose View > All Processes, select siriknowledged, click X and choose Force Quit."
+  ],
+  [
+   "The source names no risk. Siri requests in progress may fail, and launchd may start the process again.",
+   "None named by the source; Siri requests in progress may fail, and launchd may restart it."
+  ],
+  [
+   "Siri may fail to recognize personal names and terms, or to follow references to earlier parts of a conversation.",
+   "Siri may fail to recognize personal names and terms, or to follow references to earlier conversation."
+  ],
+  [
+   "University help desk steps for when LockDown Browser detects Siri on a Mac, including how to force quit siriknowledged.",
+   "University help desk steps for when LockDown Browser detects Siri on a Mac, including force quitting siriknowledged."
+  ],
+  [
+   "An old user report of repeated crashes on High Sierra, with no confirmed cause found.",
+   "An old user report of repeated High Sierra crashes, with no confirmed cause found."
+  ]
+ ]
+}

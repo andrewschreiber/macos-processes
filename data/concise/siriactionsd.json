@@ -1,0 +1,77 @@
+{
+ "slug": "siriactionsd",
+ "pairs": [
+  [
+   "Background daemon for the Shortcuts app. It coordinates running shortcuts and syncing them, and handles other Shortcuts-related tasks.",
+   "Background daemon for the Shortcuts app that coordinates running and syncing shortcuts and handles related tasks."
+  ],
+  [
+   "It can run even if you do not use Siri. The Eclectic Light Company saw it run during startup on macOS Tahoe with Siri Requests turned off.",
+   "It can run even without Siri: The Eclectic Light Company saw it during startup on macOS Tahoe with Siri Requests turned off."
+  ],
+  [
+   "Shortcuts sync between your devices through iCloud. The daemon has CloudKit and Apple push notification entitlements, which fit that job. Shortcuts themselves may contact other servers, depending on their actions.",
+   "It has CloudKit and Apple push notification entitlements, which fit syncing shortcuts through iCloud. Shortcuts may contact other servers, depending on their actions."
+  ],
+  [
+   "A shortcut that runs very often. One user traced constant activity to a third-party launcher that ran a simple shortcut every 15 seconds.",
+   "A shortcut that runs very often. One user traced constant activity to a third-party launcher running a simple shortcut every 15 seconds."
+  ],
+  [
+   "The minutes after startup on a macOS 27.0 beta. One tester logged about 4,820 lines from it in 30 seconds. It settled within minutes, and its own CPU use stayed low.",
+   "Startup on a macOS 27.0 beta. One tester logged about 4,820 lines from it in 30 seconds; it settled within minutes, and its own CPU use stayed low."
+  ],
+  [
+   "A temporary folder that keeps filling. One user reported millions of unwanted items in the daemon's folder under ~/Library/Shortcuts/Temporary.",
+   "A temporary folder that keeps filling. One user reported millions of unwanted items under ~/Library/Shortcuts/Temporary."
+  ],
+  [
+   "Look for a launcher or other third-party app that runs a shortcut on a short timer, and turn that automation off in the app. This solved the problem for one user.",
+   "Look for a launcher or other third-party app that runs a shortcut on a short timer, and turn that automation off there. This worked for one user."
+  ],
+  [
+   "Whatever that app did with the shortcut stops updating.",
+   "Whatever the app did with the shortcut stops updating."
+  ],
+  [
+   "In Shortcuts, click Automation and filter by Turned On. Open a shortcut you do not want to run by itself and remove its automation trigger.",
+   "In Shortcuts, click Automation, filter by Turned On, open any shortcut that should not run by itself and remove its automation trigger."
+  ],
+  [
+   "The shortcut no longer runs automatically. You must set the trigger up again to get it back.",
+   "The shortcut stops running automatically until you set the trigger up again."
+  ],
+  [
+   "If siriactionsd is listed under Full Disk Access, leave it off unless a shortcut fails without it. This limits file access and is not a fix for CPU use.",
+   "If siriactionsd is listed under Full Disk Access, leave it off unless a shortcut fails without it. This limits file access, not CPU use."
+  ],
+  [
+   "Shortcuts that need files in protected locations may fail.",
+   "Shortcuts that need protected files may fail."
+  ],
+  [
+   "Running and syncing shortcuts would probably fail, because the man page gives this daemon the job of coordinating both.",
+   "Running and syncing shortcuts would probably fail, because the man page says this daemon coordinates both."
+  ],
+  [
+   "Control Center control extensions for display, screenshot and window controls crashed at every login in one modified system image that had this daemon disabled.",
+   "Control Center control extensions for display, screenshot and window controls crashed at every login in one modified system image with this daemon disabled."
+  ],
+  [
+   "Temporary items. One user reported that it filled with millions of items, and that clearing the Temporary folder did not stop it.",
+   "Temporary items. One user reported that clearing the Temporary folder did not stop it from filling with millions of items."
+  ],
+  [
+   "A user traces constant activity to a launcher that ran a shortcut every 15 seconds.",
+   "A user traces constant activity to a launcher running a shortcut every 15 seconds."
+  ],
+  [
+   "A report of the daemon's temporary folder filling up again after it was cleared.",
+   "A report of the temporary folder refilling after it was cleared."
+  ],
+  [
+   "Explains what turning off Siri does and does not stop on macOS Tahoe.",
+   "What turning off Siri does and does not stop on macOS Tahoe."
+  ]
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "slug": "diskarbitrationagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If \"Disk Not Ejected Properly\" appears after sleep, look at the drive, not this agent. Forum users report that a different cable, or turning off the setting that puts hard disks to sleep, stopped the alerts. Risk: Drives that do not sleep use more power. These are user reports, not a confirmed fix for every drive.",
+   "url": "https://discussions.apple.com/thread/255875580",
+   "verdict": "unreachable",
+   "why": "The thread URL, with and without a query string, returns a 301 redirect to the Apple Support homepage. That page has nothing about this alert, cables or disk sleep, so the forum reports could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "To hide only the removal alert, users set DADisableEjectNotification to YES in /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist as an administrator, then restart the Mac. Risk: This hides the warning for all disks and does not stop the disconnects, so data loss can go unnoticed. The key is not in Apple's user documentation, and a macOS update may reset it.",
+   "url": "https://note.com/takuma3_/n/ncd063b6cca66?hl=en",
+   "verdict": "overstated",
+   "why": "The page gives the key, the plist path, the sudo command, the restart and the possible reset by an OS update. It is one author's article, not several users. It does not say that the setting covers all disks, that disconnects continue, or that Apple does not document the key.",
+   "fix": "To hide only the removal alert, one user sets DADisableEjectNotification to YES in /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist as an administrator, then restarts the Mac.",
+   "risk": "This hides the warning only. The author takes no responsibility for damage to cards or data, and says a macOS update may reset the setting.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "The alerts for disks removed without ejecting, disks that are not readable and disks that can't be repaired would probably not appear.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DiskArbitrationAgent.m",
+   "verdict": "supported",
+   "why": "The agent's message handler accepts exactly three actions: device removal, unreadable and unrepairable. Each one calls the matching dialog function. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The Eject and Initialize choices in the not readable alert would probably be missing. You would have to open Disk Utility yourself.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DADialog.m",
+   "verdict": "supported",
+   "why": "The unreadable dialog in this file offers Eject, Ignore and, for writable media, Initialize, which opens Disk Utility. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist: Preferences of the daemon diskarbitrationd, not of this agent. Users set DADisableEjectNotification here to hide the removal alert.",
+   "url": "https://note.com/takuma3_/n/ncd063b6cca66?hl=en",
+   "verdict": "supported",
+   "why": "The page gives this exact path and sets DADisableEjectNotification in it to stop the removal notification. The file name and the pkill command both point to diskarbitrationd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DADialog.m, DiskArbitrationAgent source\" (null) is about this process (score 2/2). Apple's code for all three alerts, with the exact text, the buttons and what each button does. Quote: The disk you attached was not readable by this computer.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DADialog.m",
+   "verdict": "supported",
+   "why": "The file holds the quoted header, the text of all three alerts, the buttons and the action for each button response.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"DADialog.c, diskarbitrationd source\" (null) is about this process (score 2/2). Shows how the daemon reaches the agent, and the three preferences that suppress each alert. Quote: connection = xpc_connection_create_mach_service( _kDAAgentName, NULL, 0 );",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/diskarbitrationd/DADialog.c",
+   "verdict": "supported",
+   "why": "The file holds the quoted connection line and sends the message to the agent for the console user. Each of the three dialog functions checks its own disable preference.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"DiskArbitrationAgent.m, main program source\" (null) is about this process (score 2/2). The agent's main program: its Mach service listener and the three actions it accepts. Quote: xpc_connection_create_mach_service( _kDAAgentName, NULL, XPC_CONNECTION_MACH_SERVICE_LISTENER )",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DiskArbitrationAgent.m",
+   "verdict": "supported",
+   "why": "The file creates the Mach service listener as quoted and handles exactly three actions.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 9,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Console user for diskarbitrationd, agent dialogs without XPC/CFUserNotification\" (2026-09-21) is about this process (score 1/2). Developers porting Disk Arbitration map which daemon code triggers each of the agent's alerts. Quote: unreadable/unrepairable via CFUserNotificationCreate",
+   "url": "https://github.com/nextbsd/nextbsd-userland/issues/199",
+   "verdict": "supported",
+   "why": "The issue, opened Sep 21, 2026, names DiskArbitrationAgent and its three dialogs. It lists the daemon call sites: DAServer.c for removal, DAStage.c for unreadable and unrepairable. The quote matches apart from code formatting around the function name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: \"The agent only shows the alert\" is contradicted by DADialog.m. The agent also acts on the user's choice: it ejects the disk when Eject is chosen and opens Disk Utility when Initialize is chosen."
+ ],
+ "summary_fix": null,
+ "role_fix": "The system daemon diskarbitrationd detects the disk event and sends this agent a message in the session of the logged-in user. Apple's published source has three alerts: a disk removed without ejecting, a disk that is not readable, and a disk that macOS can't repair. The not readable alert has Eject and Ignore buttons, and an Initialize button that opens Disk Utility if the media is writable. The agent shows the alert and carries out the button you choose. It does not detect the problem, so the cause usually lies with the disk, its connection or its file system."
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "biometrickitd",
+ "pairs": [
+  [
+   "The macOS biometric daemon. It supports biometric operations, which on a Mac means Touch ID fingerprint matching.",
+   "Supports biometric operations, which on a Mac means Touch ID fingerprint matching."
+  ],
+  [
+   "Apple's man page says only that it supports biometric operations and is not meant to be invoked directly. It runs as root from a launchd job. A log posted on Apple's developer forums shows it handling a fingerprint match, saving a lockout record and recording usage statistics. Apple says enrolled fingerprint data is encrypted and can be read only by the Secure Enclave.",
+   "It runs as root from a launchd job, and Apple's man page says it is not meant to be invoked directly. Apple says enrolled fingerprint data is encrypted and can be read only by the Secure Enclave."
+  ],
+  [
+   "The daemon already had a man page in macOS Mojave.",
+   "It already had a man page in macOS Mojave."
+  ],
+  [
+   "System Settings > Touch ID & Password: turn off the Touch ID options you do not want. This turns off those uses of Touch ID. No source says that it stops the daemon.",
+   "System Settings > Touch ID & Password: turn off the Touch ID options you do not want. No source says that this stops the daemon."
+  ],
+  [
+   "A Touch ID match. A posted log shows a burst of matching, lockout record and statistics messages within a few milliseconds.",
+   "A Touch ID match: a posted log shows matching, lockout record and statistics messages within a few milliseconds."
+  ],
+  [
+   "If Touch ID fails, open System Settings > Touch ID & Password, delete the fingerprint and add it again, or add a different finger.",
+   "If Touch ID fails, delete the fingerprint in System Settings > Touch ID & Password and add it again, or add a different finger."
+  ],
+  [
+   "Touch ID will not accept the deleted finger until you enroll it again. You need your password to change fingerprints.",
+   "The deleted finger will not work until re-enrolled. Changing fingerprints requires your password."
+  ],
+  [
+   "If only one Touch ID feature fails, check that its option is turned on in Touch ID & Password settings.",
+   "If only one Touch ID feature fails, check that its option is on in Touch ID & Password settings."
+  ],
+  [
+   "Turning an option on lets enrolled fingerprints approve that action.",
+   "Enrolled fingerprints can then approve that action."
+  ],
+  [
+   "For a Magic Keyboard with Touch ID, turn the keyboard off and on, connect it to the Mac by USB cable, and wait at least 10 seconds before trying again.",
+   "Turn a Magic Keyboard with Touch ID off and on, connect it to the Mac by USB cable, and wait at least 10 seconds before retrying."
+  ],
+  [
+   "The keyboard is briefly unavailable.",
+   "Keyboard briefly unavailable."
+  ],
+  [
+   "The daemon's preferences. A posted log shows it writing daily Touch ID statistics to this domain.",
+   "The daemon's preferences. A posted log shows it writing daily Touch ID statistics here."
+  ],
+  [
+   "If false, the system prevents Touch ID from unlocking the device. Available since macOS 10.12.4.",
+   "If false, Touch ID cannot unlock the device. Since macOS 10.12.4."
+  ],
+  [
+   "If false, the user cannot change Touch ID fingerprints. Available since macOS 14.0.",
+   "If false, the user cannot change Touch ID fingerprints. Since macOS 14.0."
+  ],
+  [
+   "Sets the seconds after which fingerprint unlock requires a password. The default is 172,800 seconds. Available since macOS 12.0.",
+   "Seconds after which fingerprint unlock requires a password. Default 172,800. Since macOS 12.0."
+  ],
+  [
+   "Real log lines from the daemon during a Touch ID match, useful for comparing with your own logs.",
+   "Real daemon log lines from a Touch ID match, to compare with your own."
+  ],
+  [
+   "Research notes, mostly in Chinese, on non-Apple hardware. They infer from disassembly how the daemon finds sensors and queues operations.",
+   "Research notes, mostly in Chinese, on non-Apple hardware, inferring from disassembly how the daemon finds sensors and queues operations."
+  ],
+  [
+   "Older reverse engineering slides on the iOS version of the daemon. Details may not apply to macOS.",
+   "Older reverse engineering slides on the iOS version. Details may not apply to macOS."
+  ]
+ ]
+}

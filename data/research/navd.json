@@ -1,0 +1,62 @@
+{
+ "slug": "navd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Works out when you need to leave for a calendar event, using your location, the event's location and traffic conditions.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Time to Leave Daemon and says only Calendar should use it. It runs as a launchd agent for the logged-in user and is kept alive, so seeing it while Calendar is closed is expected. Its entitlements cover location, Apple Maps and outgoing network connections. It also links Apple's private Navigation and MapsSupport frameworks, so it may do more Maps work than the man page, dated 2017, describes.",
+ "features": [
+  "Calendar: Time to Leave alerts",
+  "Maps: directions preference used for the travel estimate"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when upcoming calendar events have a location, because it must estimate travel time from your location and current traffic.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "One user on High Sierra named navd as a frequent trigger of locationd Wi-Fi scans. Force quitting navd and turning off Location Services did not stop the scans.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/8280552"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "In Calendar, choose Calendar > Settings, click Alerts, and deselect Time to Leave.",
+   "risk": "You no longer get notifications telling you when to leave for events with a map. Apple does not say that this stops the navd process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/calendar/icl40727/mac"
+  }
+ ],
+ "setting": "Calendar > Settings > Alerts > Time to Leave",
+ "breaks": [
+  {
+   "what": "Time to Leave notifications in Calendar would probably stop, since navd produces the estimates of when to leave.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections. It probably contacts Apple's Maps services for traffic and routes. No source found lists the servers it uses.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://manp.gs/mac/8/navd",
+   "title": "navd(8)",
+   "site": "manp.gs",
+   "date": "2017-05-09",
+   "adds": "Online copy of Apple's man page for macOS 27.3, useful for citing.",
+   "quote": "uses your location, calendar event's location and traffic conditions",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  }
+ ]
+}

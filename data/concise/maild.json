@@ -1,0 +1,29 @@
+{
+ "slug": "maild",
+ "pairs": [
+  [
+   "Probably the background helper for Apple Mail. It appears to handle email data and accounts for the logged-in user, outside the Mail app window.",
+   "Probably Apple Mail's background helper; it appears to handle email data and accounts for the logged-in user."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.email.maild. It links Apple's private mail frameworks, including IMAP, MailCore and EmailDaemon. Its entitlements cover protected Mail storage, accounts and contacts. No Apple page found describes its exact job on the Mac.",
+   "This launchd agent offers the Mach service com.apple.email.maild, links Apple's private mail frameworks, including IMAP, MailCore and EmailDaemon, and has entitlements for protected Mail storage, accounts and contacts. No Apple page found describes its exact job on the Mac."
+  ],
+  [
+   "On iOS, a 2020 security analysis published by Jamf says the iOS 13 Mail app passes data streaming to a background process named maild. A user reported the process on a Mac with macOS 14.4. No source found says when it first appeared on macOS.",
+   "A 2020 security analysis published by Jamf says the iOS 13 Mail app passes data streaming to maild. A user reported it on macOS 14.4, but no source found says when it first appeared on macOS."
+  ],
+  [
+   "One user on macOS 14.4 saw it running all the time with very little CPU use, even with no mail app open. It came back at once after being stopped in Activity Monitor. Its presence alone is therefore not a sign of a problem.",
+   "One user on macOS 14.4 saw it running all the time with very little CPU use, even with no mail app open, and returning at once after being stopped in Activity Monitor. Its presence alone is not a sign of a problem."
+  ],
+  [
+   "A Thunderbird user on macOS 14.4 asks why it always runs and sees it return after being stopped.",
+   "A Thunderbird user on macOS 14.4 asks why it always runs and returns after being stopped."
+  ],
+  [
+   "Describes maild on iOS 13 and two iOS Mail flaws. The authors say macOS is not vulnerable to them.",
+   "Describes maild on iOS 13 and two iOS Mail flaws that the authors say do not affect macOS."
+  ]
+ ]
+}

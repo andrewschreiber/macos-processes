@@ -1,0 +1,53 @@
+{
+ "slug": "authtrampoline",
+ "pairs": [
+  [
+   "Starts other programs as root on behalf of an app or script, after authorization. Developers report that AppleScript commands run \"with administrator privileges\" go through it.",
+   "Starts programs as root for an app or script after authorization, reportedly including AppleScript commands run \"with administrator privileges\"."
+  ],
+  [
+   "It is a root daemon that launchd starts. Apple's Security source code shows an internal function that connects to the com.apple.security.authtrampoline service and asks it to create a process. It is separate from /usr/libexec/security_authtrampoline, the older helper that the same source runs directly for the public, deprecated AuthorizationExecuteWithPrivileges call. Detection rules that name security_authtrampoline may therefore not match this process.",
+   "Apple's Security source code shows an internal function asking the com.apple.security.authtrampoline service to create a process. Detection rules that name /usr/libexec/security_authtrampoline, the separate older helper run directly for the public, deprecated AuthorizationExecuteWithPrivileges call, may not match this process."
+  ],
+  [
+   "Developers report that it runs as a launchd daemon with parent process 1, and that commands started through osascript with administrator privileges show it as their responsible process.",
+   "Developers report that it runs as a root launchd daemon with parent process 1, and is the responsible process for commands started through osascript with administrator privileges."
+  ],
+  [
+   "For developers: if a root command started through osascript fails with \"Operation not permitted\" on a removable disk, run the helper as the user and open the raw disk with Apple's authopen tool.",
+   "For developers: if a root osascript command fails with \"Operation not permitted\" on a removable disk, run the helper as the user and open the raw disk with Apple's authopen tool."
+  ],
+  [
+   "Needs a code change, and still asks for a password. Raw disk writes to the wrong device destroy data.",
+   "Needs a code change and still asks for a password. Writing to the wrong raw device destroys data."
+  ],
+  [
+   "For developers: look in the unified log for tccd refusals that name authtrampoline. They show that privacy permissions, not root rights, blocked the command.",
+   "For developers: check the unified log for tccd refusals naming authtrampoline, which show that privacy permissions, not root rights, blocked the command."
+  ],
+  [
+   "None. This only reads logs.",
+   "None, only reads logs."
+  ],
+  [
+   "Requests to start a root process through this service return an error. In Apple's source, this route does not fall back to the older helper.",
+   "Requests to start a root process through this service return an error, with no fallback to the older helper in Apple's source."
+  ],
+  [
+   "AppleScript commands that use \"with administrator privileges\" would probably fail, because developers report that they use this service.",
+   "AppleScript commands using \"with administrator privileges\" would probably fail, based on developer reports."
+  ],
+  [
+   "Shows log evidence of removable disk access being refused, and a fix tested on macOS 12.7.6 and 26.7.1.",
+   "Log evidence of refused removable disk access, and a fix tested on macOS 12.7.6 and 26.7.1."
+  ],
+  [
+   "Explains why root commands started this way can be denied changes to apps in the Applications folder.",
+   "Why root commands started this way can be denied changes to apps in the Applications folder."
+  ],
+  [
+   "Apple's client code for both routes: this daemon and the older security_authtrampoline helper.",
+   "Apple's client code for both this daemon and the older helper."
+  ]
+ ]
+}

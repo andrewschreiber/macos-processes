@@ -1,0 +1,41 @@
+{
+ "slug": "suhelperd",
+ "pairs": [
+  [
+   "Helper daemon for macOS Software Update. It runs as root and does privileged work for the update service, such as creating the folder for a download.",
+   "Root helper daemon for macOS Software Update that does privileged work, such as creating the folder for a download."
+  ],
+  [
+   "Apple's man page calls it a helper daemon for softwareupdate with no user interface. Other update processes reach it through the Mach service com.apple.suhelperd. A 2022 Trend Micro analysis counted 45 service routines behind that service and found that not all are open to unprivileged clients. Its entitlements include com.apple.rootless.install, which lets it write to locations that System Integrity Protection guards.",
+   "Apple's man page says it has no user interface; other update processes reach it through the Mach service com.apple.suhelperd, where a 2022 Trend Micro analysis counted 45 service routines, not all open to unprivileged clients. Its entitlements include com.apple.rootless.install, which lets it write to locations that System Integrity Protection guards."
+  ],
+  [
+   "System Settings > General > Software Update > Info button next to Automatic Updates. This turns off automatic downloads and installs. It is not a switch for suhelperd itself, and manual updates may still use it.",
+   "System Settings > General > Software Update > Info button next to Automatic Updates. This turns off automatic downloads and installs, not suhelperd itself, which manual updates may still use."
+  ],
+  [
+   "A Software Update or Command Line Tools download starts. The update service then asks suhelperd to create the download folder. The source shows activity, not high CPU use.",
+   "A Software Update or Command Line Tools download starts, and the update service asks suhelperd to create the download folder. The source shows activity, not high CPU use."
+  ],
+  [
+   "For a trimmed macOS VM image where downloads fail with SUErrorDomain 209: look in install.log for \"Failed allocation of suhelperd proxy object\". If it is there, restore the com.apple.suhelperd launchd job so it can start on demand.",
+   "If downloads fail with SUErrorDomain 209 in a trimmed macOS VM image and install.log shows \"Failed allocation of suhelperd proxy object\", restore the com.apple.suhelperd launchd job so it can start on demand."
+  ],
+  [
+   "The image again offers a root update service. Error 209 can have other causes, so check the log line first.",
+   "Brings back a root update service. Error 209 can have other causes, so check the log line first."
+  ],
+  [
+   "Command Line Tools requested by xcode-select --install or by the Homebrew installer do not install.",
+   "Command Line Tools requested by xcode-select --install or the Homebrew installer do not install."
+  ],
+  [
+   "suhelperd logs here when it starts. Failed connections to it from the update service also show up here.",
+   "Logs suhelperd starts and the update service's failed connections to it."
+  ],
+  [
+   "Earlier, unmerged work on the same failure, with device tests on a macOS 27.2.1 guest.",
+   "Earlier, unmerged work on the same failure, tested on a macOS 27.2.1 guest."
+  ]
+ ]
+}

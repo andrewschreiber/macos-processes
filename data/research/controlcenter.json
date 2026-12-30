@@ -1,0 +1,198 @@
+{
+ "slug": "controlcenter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Control Center and its controls in the macOS menu bar, such as Wi-Fi, Bluetooth, sound and display settings. It also listens for incoming AirPlay when AirPlay Receiver is on.",
+ "summary_basis": "documented",
+ "role": "It is a per-user launchd agent that is kept alive, so launchd starts it again if it exits. Its launchd job registers services for status items, system banners and Control Center modules. Developers report that on macOS 26 it also owns the windows of all menu bar status items, including those of other apps. Its entitlements cover Bluetooth, AirPlay, AirDrop, Focus and audio output.",
+ "features": [
+  "Control Center",
+  "Menu bar items and clock",
+  "AirPlay Receiver",
+  "Wi-Fi, Bluetooth and Sound controls",
+  "Focus"
+ ],
+ "busy": [
+  {
+   "trigger": "The menu bar clock shows seconds or flashes the time separators. Users measured about 2 to 3 percent CPU, which fell to almost nothing with these options off (2023 reports).",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2023/10/04/control-center-in-macos-always-using-cpu/"
+  },
+  {
+   "trigger": "A memory problem on macOS Monterey in 2021. Users reported Control Center growing to 20 GB of RAM or more.",
+   "basis": "reported",
+   "source_url": "https://www.macrumors.com/2021/11/01/macos-monterey-memory-leak-user-reports"
+  }
+ ],
+ "normal": "Listening on TCP ports 5000 and 7000 is expected while AirPlay Receiver is on. Apple lists both ports for AirPlay, and a developer reports that the listening stops when the receiver is turned off.",
+ "fixes": [
+  {
+   "step": "If it uses CPU all the time, open the menu bar clock options and turn off seconds and flashing time separators. One user had to change another clock option before this took effect.",
+   "risk": "The clock no longer shows seconds or blinks. The reports are from 2023, so the result may differ on newer versions.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2023/10/04/control-center-in-macos-always-using-cpu/"
+  },
+  {
+   "step": "If it holds port 5000 or 7000 that your own server needs, turn off AirPlay Receiver in System Settings > General > AirDrop & Continuity, or move your server to another port.",
+   "risk": "With the receiver off, other Apple devices cannot stream to this Mac with AirPlay.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/682332"
+  }
+ ],
+ "setting": "No switch for Control Center as a whole was found. For its AirPlay listener: System Settings > General > AirDrop & Continuity > AirPlay Receiver.",
+ "breaks": [
+  {
+   "what": "Control Center and the system controls that it provides in the menu bar.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "On macOS 26, probably the menu bar icons of other apps too, because developers report that Control Center owns their windows.",
+   "basis": "inferred",
+   "source_url": "https://github.com/pnikolaidis/icemelt/issues/44"
+  },
+  {
+   "what": "Probably receiving AirPlay streams from other devices, because this process holds the AirPlay ports.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/682332"
+  }
+ ],
+ "files": [],
+ "network": "Listens on TCP ports 5000 and 7000 for incoming AirPlay when AirPlay Receiver is on. Apple lists both ports for AirPlay.",
+ "mdm": [
+  {
+   "key": "allowAirPlayIncomingRequests (com.apple.applicationaccess)",
+   "effect": "If false, the system disables incoming AirPlay requests. Available since macOS 12.3. It does not control the rest of Control Center.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Control Center came to the Mac with macOS 11 Big Sur in 2020. The AirPlay port listeners were noticed with macOS 12 Monterey. Developers report that on macOS 26 it owns every status item window.",
+ "cves": [
+  {
+   "id": "CVE-2026-43756",
+   "component": "Control Center",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/128071"
+  },
+  {
+   "id": "CVE-2024-44271",
+   "component": "Control Center",
+   "impact": "An app may be able to record the screen without an indicator",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  },
+  {
+   "id": "CVE-2024-27869",
+   "component": "Control Center",
+   "impact": "An app may be able to record the screen without an indicator",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-27875",
+   "component": "Control Center",
+   "impact": "Privacy Indicators for microphone or camera access may be attributed incorrectly",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mjtsai.com/blog/2023/10/04/control-center-in-macos-always-using-cpu/",
+   "title": "Control Center in macOS Always Using CPU",
+   "site": "mjtsai.com",
+   "date": "2023-10-04",
+   "adds": "Collects developer measurements that trace constant CPU use to the menu bar clock options.",
+   "quote": "Root cause appears to be updating the time in the menu bar.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/682332",
+   "title": "Why is Control Center on Monterey listening on ports?",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "The original discussion of ports 5000 and 7000 and the AirPlay Receiver switch.",
+   "quote": "Control Center stops listening to those ports when I turn off \"AirPlay Receiver\" in the \"Sharing\" System Preference",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/steipete/CodexBar/issues/1169",
+   "title": "macOS 26.5 / CodexBar 0.29.1: ControlCenter still turns CodexBar into an ephemeral status item even though \"Allow in the Menu Bar\" is enabled",
+   "site": "GitHub",
+   "date": "2026-05-26",
+   "adds": "Logs and a test app show how Control Center can hide a third-party menu bar icon.",
+   "quote": "ControlCenter still turns CodexBar into an ephemeral status item even though \"Allow in the Menu Bar\" is enabled",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jundot/omlx/issues/1497",
+   "title": "Menubar icon hidden on macOS Tahoe 26.5: NSStatusItem frame pushed off-screen (y=-17)",
+   "site": "GitHub",
+   "date": "2026-05-28",
+   "adds": "Describes a menu bar icon placed off-screen after the update to macOS 26.5.",
+   "quote": "Third-party NSStatusItems are now governed by ControlCenter's layout engine, overriding the app's own frame settings.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/nextcloud/desktop/issues/10575",
+   "title": "macOS 26 menu bar extra is created but off-screen",
+   "site": "GitHub",
+   "date": "2026-08-10",
+   "adds": "Several users report the same missing icon and list the steps that did not help.",
+   "quote": "`killall ControlCenter` does not change the position.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/781797",
+   "title": "Port 5000 blocked by ControlCenter on M4 Pro Mac (403 from browser/Postman)",
+   "site": "Apple Developer Forums",
+   "date": "2025-04",
+   "adds": "Shows the port conflict as a developer meets it: a 403 error from a local server.",
+   "quote": "I noticed that the `ControlCenter` process is listening on port 5000 under the name `commplex-main`.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/2021/11/01/macos-monterey-memory-leak-user-reports",
+   "title": "Users Reporting 'Memory Leak' Issues After Updating to macOS Monterey",
+   "site": "MacRumors",
+   "date": "2021-11-01",
+   "adds": "Background on the 2021 memory reports for Control Center.",
+   "quote": "Some reports call out the macOS Control Center as the main culprit",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

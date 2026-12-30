@@ -1,0 +1,85 @@
+{
+ "slug": "com.apple.quicklook.thumbnailsagent",
+ "pairs": [
+  [
+   "Creates the small preview images (thumbnails) of files that Finder and other apps show in place of generic icons, and keeps them in a cache.",
+   "Creates and caches the thumbnails that Finder and other apps show in place of generic file icons."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's QuickLookThumbnailing framework. Security researchers found that it builds the thumbnail database and stores it in the user's cache folder. Its entitlements mark it as a host for Quick Look extensions, so it probably also starts the thumbnail extensions that apps supply for their own file types. A second Mach service, named CacheDelete, suggests that macOS can ask it to free cache space.",
+   "This per-user launchd agent in Apple's QuickLookThumbnailing framework is marked by its entitlements as a host for Quick Look extensions, so it probably also starts apps' thumbnail extensions for their own file types. A second Mach service, named CacheDelete, suggests that macOS can ask it to free cache space."
+  ],
+  [
+   "A user reported this process on a macOS 10.13 beta in June 2017. In June 2018, researchers showed that its cache kept previews of files from encrypted containers.",
+   "A user reported it on a macOS 10.13 beta in June 2017. In June 2018, researchers showed that its cache kept previews of files from encrypted containers."
+  ],
+  [
+   "Open Finder windows that show files needing thumbnails. One user saw CPU use drop after closing the open Finder windows.",
+   "Open Finder windows with files needing thumbnails. One user saw CPU use drop after closing them."
+  ],
+  [
+   "Possibly an iCloud Drive problem. One user on a macOS 10.13 beta saw constant CPU use end after turning iCloud Drive off and on.",
+   "Possibly an iCloud Drive problem. On a macOS 10.13 beta, turning it off and on ended constant CPU use for one user."
+  ],
+  [
+   "Close open Finder windows, especially folders with many or large files, and see if CPU use drops.",
+   "Close Finder windows, especially folders with many or large files, and see if CPU use drops."
+  ],
+  [
+   "No data risk. The load may return when you open the same folder again.",
+   "No data risk. The load may return when you reopen the folder."
+  ],
+  [
+   "Clear the thumbnail cache in Terminal with: qlmanage -r cache",
+   "Clear the thumbnail cache in Terminal: qlmanage -r cache"
+  ],
+  [
+   "Thumbnails must be created again, so they may appear slowly for a while. This is not a confirmed cure for high CPU use.",
+   "Thumbnails may appear slowly for a while. Not a confirmed cure for high CPU use."
+  ],
+  [
+   "Turn iCloud Drive off and on again in System Settings. One user on a macOS 10.13 beta said this ended the high CPU use.",
+   "Turn iCloud Drive off and on in System Settings. This worked for one user on a macOS 10.13 beta."
+  ],
+  [
+   "Turning iCloud Drive off can remove local copies of its files, and they must download again. Let uploads finish first.",
+   "Can remove local copies of iCloud Drive files, which must download again. Let uploads finish first."
+  ],
+  [
+   "Finder and other apps would probably show generic icons for files that have no cached thumbnail.",
+   "Files without a cached thumbnail would probably show generic icons in Finder and other apps."
+  ],
+  [
+   "Per-user thumbnail cache as described in 2018. The real path is under /private/var/folders. At that time, any code running as the user could read it.",
+   "Per-user thumbnail cache as described in 2018, really under /private/var/folders. Any code running as the user could read it then."
+  ],
+  [
+   "Database with the full paths and names of files that have thumbnails, as described in 2018.",
+   "Database with full paths and names of files that have thumbnails, as described in 2018."
+  ],
+  [
+   "The cached preview images, as described in 2018. They could remain after the original files were deleted.",
+   "Cached preview images, as described in 2018. They could outlast the original files."
+  ],
+  [
+   "Shows what the thumbnail cache records, when thumbnails are made, and how to clear it. Describes 2018 behavior.",
+   "What the thumbnail cache records, when thumbnails are made, and how to clear it, as of 2018."
+  ],
+  [
+   "The original research on previews from encrypted volumes that stay in the cache.",
+   "The original research on cached previews from encrypted volumes."
+  ],
+  [
+   "Explains step by step how recent macOS finds or creates a thumbnail. It does not name this agent.",
+   "How recent macOS finds or creates a thumbnail, step by step. Does not name this agent."
+  ],
+  [
+   "Help for files that do not show the right thumbnail, with log examples. It does not name this agent.",
+   "Help for wrong thumbnails, with log examples. Does not name this agent."
+  ],
+  [
+   "An early report in which turning iCloud Drive off and on ended the CPU use.",
+   "An early report of the iCloud Drive workaround."
+  ]
+ ]
+}

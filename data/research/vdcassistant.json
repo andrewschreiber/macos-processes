@@ -1,0 +1,97 @@
+{
+ "slug": "vdcassistant",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides video capture from some Apple FaceTime cameras and external USB webcams. It lets several apps use the same camera at the same time.",
+ "summary_basis": "documented",
+ "role": "It is the helper process for a CoreMediaIO Device Abstraction Layer plug-in, VDC.plugin. Apps reach these cameras through the AVFoundation capture APIs. launchd runs it as a daemon under the _cmiodalassistants account, not as the logged-in user. Its man page says it covers only some camera models, and Apple also provides a separate extension for standard USB video class cameras.",
+ "features": [
+  "FaceTime",
+  "Photo Booth",
+  "Video call apps",
+  "USB webcams",
+  "OBS and other video capture apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when one or more apps capture video from a camera that this process serves.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If apps report no camera, quit all apps that use the camera, then run: sudo killall VDCAssistant. Users report that the process starts again by itself.",
+   "risk": "Any video capture through this process stops. Users say the camera problem can return later. It may not help if another process handles your camera.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252707066"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Video capture from the FaceTime and USB cameras that this process serves, and sharing one of those cameras between apps.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "On macOS 10.14, an OBS user saw external cameras disappear for about a minute after killing it, until it restarted.",
+   "basis": "reported",
+   "source_url": "https://obsproject.com/forum/threads/vdcassistant-and-obs.123991/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowCamera",
+   "effect": "When set to false in a Restrictions profile (com.apple.applicationaccess), the system disables the camera. It controls the camera, not this process by name. Available on macOS 10.11 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "In 2021, a tester of a USB webcam project saw VDCAssistant handle the camera in some configurations and Apple's uvcassistantextension handle it in others. Apple deprecated DAL plug-ins in macOS 12.3 in favor of camera extensions. VDCAssistant is still present in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/showmewebcam/showmewebcam/issues/164",
+   "title": "No webcam is detected after updating to macOS 12.0.1",
+   "site": "GitHub",
+   "date": "2021-10-27",
+   "adds": "Logs and a confirmed fix for a USB webcam that Monterey rejected. Shows two different Apple camera processes at work.",
+   "quote": "I noticed VDCAssistant binds under certain configurations, uvcassistantextension binds under other circumstances.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/jptoto/3b2197dd652ef13bd7f3cab0f2152b19",
+   "title": "Camera on and off detection script, with comments",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Comments show log filters that reveal when a camera turns on, including a variant for macOS Monterey.",
+   "quote": "\"VDCAssistant_Power_State\" = On",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://obsproject.com/forum/threads/vdcassistant-and-obs.123991/",
+   "title": "VDCAssistant and OBS",
+   "site": "OBS Forums",
+   "date": "2020-06-06",
+   "adds": "One user describes what happens to external cameras when the process is killed. The system is a hackintosh.",
+   "quote": "VDCassistant is related to built in cameras and progs like facetime",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

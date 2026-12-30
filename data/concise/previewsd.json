@@ -1,0 +1,13 @@
+{
+ "slug": "previewsd",
+ "pairs": [
+  [
+   "It is a launchd agent that runs as the logged-in user, not as root. Its Mach service names cover previews, installs, message pipes, process exits and crashes. Its entitlements let it launch, debug and terminate apps, which suggests that it manages the processes that show a preview. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This launchd agent runs as the logged-in user, not root, with Mach services for previews, installs, message pipes, process exits and crashes. Its entitlements let it launch, debug and terminate apps, which suggests that it manages preview processes; Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "Probably when code is edited with a preview open. Xcode then recompiles the change and runs the preview again. No source measures the share of previewsd in this work.",
+   "Probably when code is edited with a preview open, as Xcode then recompiles and reruns it. No source measures previewsd's share of this work."
+  ]
+ ]
+}

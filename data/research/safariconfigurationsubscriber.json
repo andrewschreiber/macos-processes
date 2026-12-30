@@ -1,0 +1,93 @@
+{
+ "slug": "safariconfigurationsubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Applies Safari settings that an organization sends to a managed Mac through declarative device management, such as rules for Safari extensions.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside the private SafariFoundation framework, and it has Apple's private remote management subscriber entitlement. Published macOS Sequoia logs list it as a configuration subscriber plug-in. In those logs it fetches the com.apple.configuration.safari.extensions.settings type and applies it in user scope. It probably also handles the Safari bookmarks and settings declarations added in macOS 26, but no source found confirms that.",
+ "features": [
+  "Safari extensions managed by an organization",
+  "Declarative device management (MDM)",
+  "Safari"
+ ],
+ "busy": [
+  {
+   "trigger": "A short run when Safari extension configurations are fetched and processed. In one macOS Sequoia log this took a fraction of a second, close to a periodic management sync.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "normal": "In a macOS Sequoia log, a normal run shows WBSSafariExtensionsConfigurationApplicator starting and then finishing in user scope, followed by \\\"Fetching complete.\\\" The lines are under the com.apple.remotemanagementd subsystem.",
+ "fixes": [
+  {
+   "step": "If managed extension rules do not apply, have the MDM admin check the declaration against Apple's schema. State must be AlwaysOn without a space, and * matches all extensions or all domains.",
+   "risk": "A corrected rule takes effect for every user it targets. A * entry can turn all Safari extensions on or off.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/764613"
+  },
+  {
+   "step": "To see what it did, run: log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m",
+   "risk": "Read only. The output can be long and can include details of the organization's management setup.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Safari extension rules sent by an organization would probably not be applied or updated.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.safari.extensions.settings",
+   "effect": "Declaration type, macOS 15 or later. Controls Safari extension state, private browsing use and allowed or denied domains. On Mac it needs supervision and user scope. Logs show this process handling it.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/safariextensionsettings.md"
+  },
+  {
+   "key": "com.apple.configuration.safari.settings",
+   "effect": "Declaration type, macOS 26 or later. Sets the Safari start page, some restrictions and website privacy defaults. Probably handled by this process, but not confirmed.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/safarisettings.md"
+  },
+  {
+   "key": "com.apple.configuration.safari.bookmarks",
+   "effect": "Declaration type, macOS 26 or later. Adds managed bookmarks to Safari. Probably handled by this process, but not confirmed.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/safaribookmarks.md"
+  }
+ ],
+ "history": "It appears by name in macOS Sequoia (15) logs published in August 2025. Apple lists the Safari extension declaration as available from macOS 15, and the Safari settings and bookmarks declarations from macOS 26.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "derflounder.wordpress.com",
+   "date": "2025-08-19",
+   "adds": "Full log output that shows this process at work, with the commands to collect the same logs.",
+   "quote": "Applicator WBSSafariExtensionsConfigurationApplicator in user scope starting processing configurations of types",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/764613",
+   "title": "Safari Extension state using declarative device management",
+   "site": "developer.apple.com",
+   "date": "2024-09",
+   "adds": "An Apple engineer lists the mistakes in a Safari extension declaration that did not work.",
+   "quote": "To apply the settings to all extensions, the key in the `ManagedExtensions` dictionary must be set to `*`.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

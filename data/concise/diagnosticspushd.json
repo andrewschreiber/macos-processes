@@ -1,0 +1,21 @@
+{
+ "slug": "diagnosticspushd",
+ "pairs": [
+  [
+   "Manages push notifications for Apple Support diagnostic flows. It is a background process that macOS starts by itself.",
+   "Background process that manages push notifications for Apple Support diagnostic flows and is started by macOS itself."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.aps.diagnostics. Its man page says it has no configuration options and that users should not run it manually. It links Apple's push, account sign-in, user notification and enhanced logging frameworks. Its entitlements include a client entitlement for enhancedloggingd, so it probably also takes part in enhanced logging sessions.",
+   "This per-user launchd agent offers the Mach service com.apple.aps.diagnostics, and its man page lists no configuration options and says users should not run it manually. It links Apple's push, account sign-in, user notification and enhanced logging frameworks, and its client entitlement for enhancedloggingd means it probably also takes part in enhanced logging sessions."
+  ],
+  [
+   "Probably receives its messages through the Apple Push Notification service. This is inferred from its push entitlement, its ApplePushService framework and its Mach service name. No source lists the hosts it contacts.",
+   "Probably receives messages through the Apple Push Notification service, inferred from its push entitlement, ApplePushService framework and Mach service name. No source lists the hosts it contacts."
+  ],
+  [
+   "Push notifications for Apple Support diagnostic flows would probably not be handled on this Mac.",
+   "This Mac would probably not handle push notifications for Apple Support diagnostic flows."
+  ]
+ ]
+}

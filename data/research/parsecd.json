@@ -1,0 +1,131 @@
+{
+ "slug": "parsecd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Fetches and manages the data behind Siri Suggestions, Spotlight Suggestions, Safari Suggestions, Lookup, #images and Apple News article search.",
+ "summary_basis": "documented",
+ "role": "parsecd is Apple's support daemon for Siri Search. It runs as a launchd agent for the logged-in user, and its program file is inside the private CoreParsec framework. Apple's man page says it has no configuration options and that users should not run it manually. It is not part of the Parsec remote desktop app.",
+ "features": [
+  "Spotlight Suggestions",
+  "Safari Suggestions",
+  "Siri Suggestions",
+  "Lookup and #images",
+  "Apple News article search"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably searches in Spotlight, Safari or Lookup, because suggestions for them come from Apple's search servers.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/101555"
+  },
+  {
+   "trigger": "On macOS 10.14, users reported CPU spikes of 60% or more. One of them saw the spikes return only when Safari was opened again.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If CPU use climbs while Safari is open, open Safari > Settings > Search and deselect Include Safari Suggestions. Then see if parsecd calms down.",
+   "risk": "Safari no longer shows Safari Suggestions as you type. That this lowers parsecd's CPU use is an inference, not a confirmed fix.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/safari/sfria1042d31/mac"
+  },
+  {
+   "step": "If CPU use climbs during Spotlight searches, open System Settings > Spotlight and turn off Show Related Content.",
+   "risk": "Partner content disappears from searches and Lookup. The effect on parsecd's CPU use is not confirmed.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl54d95e8a/mac"
+  }
+ ],
+ "setting": "No single switch covers all of it. Partial switches: System Settings > Spotlight > Show Related Content, and Safari > Settings > Search > Include Safari Suggestions.",
+ "breaks": [
+  {
+   "what": "Probably online suggestions in Spotlight, Safari and Siri, since parsecd manages their access and data.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably Lookup results, #images search and Apple News article search.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to *.smoot.apple.com on TCP port 443. Apple lists those hosts for search services, including Siri, Spotlight, Lookup, Safari, News, Messages and Music, but does not name parsecd there.",
+ "mdm": [
+  {
+   "key": "allowSpotlightInternetResults",
+   "effect": "If false, the system disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowDefinitionLookup",
+   "effect": "If false, the system disables definition lookup. Available since macOS 10.11, deprecated in 26.4 in favor of the declarative keyboard settings configuration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowAssistant",
+   "effect": "If false, the system disables Siri. Available since macOS 14.0, deprecated in 26.4 in favor of the declarative Siri settings configuration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page shipped with macOS Mojave is dated November 2, 2016 and names only Siri Suggestions. The current page, dated July 12, 2020, also names Spotlight Suggestions, Safari Suggestions, Lookup, #images and Apple News.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/touristd-and-paresecd-want-to-use-your-confidential-information/m-p/201105",
+   "title": "Touristd and paresecd want to use your confidential information",
+   "site": "Jamf Nation Community",
+   "date": "2018-05-04",
+   "adds": "Admins trace repeated keychain prompts on High Sierra. One workaround opens a keychain item to all programs, which weakens its protection.",
+   "quote": "parsecd wants to use your confidential information stored in...",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025",
+   "title": "parsecd process gone crazy",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Users compare high CPU use on macOS 10.14 and link it to Safari.",
+   "quote": "parsecd process gone crazy",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bytetally.app/en/process/parsecd/",
+   "title": "parsecd on macOS: Network Use and Whether to Disable It",
+   "site": "Bytetally",
+   "date": "2026-08-08",
+   "adds": "Covers its network use and how it differs from Spotlight indexing. The publisher sells a network monitor.",
+   "quote": "an Apple system daemon that supports online search and suggestion features across macOS",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "One user lists the Apple daemons, parsecd included, that they blocked from the internet.",
+   "quote": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

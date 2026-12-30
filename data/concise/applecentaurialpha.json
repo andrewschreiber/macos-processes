@@ -1,0 +1,41 @@
+{
+ "slug": "applecentaurialpha",
+ "pairs": [
+  [
+   "Wi-Fi driver for Macs with Apple's N1 wireless chip. It runs outside the kernel and presents the chip to macOS as network interfaces.",
+   "Wi-Fi driver for Macs with Apple's N1 wireless chip, running outside the kernel and presenting the chip as network interfaces."
+  ],
+  [
+   "A published teardown of N1 says macOS uses a separate driver for each of the chip's three functions, and this one handles Wi-Fi. Each driver is its own DriverKit process. The Wi-Fi service airportd holds this driver open and answers apps that use CoreWLAN. Bluetooth with Thread, and chip startup and control, belong to the other two drivers.",
+   "A published teardown says N1 has three drivers, each its own DriverKit process; the other two handle Bluetooth with Thread, and chip startup and control. The Wi-Fi service airportd holds this driver open and answers apps that use CoreWLAN."
+  ],
+  [
+   "The first macOS version with this driver is not known yet. A teardown dated October 21, 2026 describes it on an M6 Mac mini with macOS 27.0.1.",
+   "The first macOS version with it is not known yet; a teardown dated October 21, 2026 describes it on an M6 Mac mini with macOS 27.0.1."
+  ],
+  [
+   "System Settings > Wi-Fi, then turn Wi-Fi off. This turns off the feature. No source says whether the driver process also exits.",
+   "Turn Wi-Fi off in System Settings > Wi-Fi. No source says whether the driver process also exits."
+  ],
+  [
+   "It presents the Wi-Fi interfaces that other software uses. On the Mac in the teardown these were en1 for ordinary traffic, awdl0 for Apple Wireless Direct Link and nan0 for Wi-Fi Aware. No source found describes connections of its own.",
+   "On the Mac in the teardown, its interfaces were en1 for ordinary traffic, awdl0 for Apple Wireless Direct Link and nan0 for Wi-Fi Aware. No source found describes connections of its own."
+  ],
+  [
+   "Wi-Fi on an N1 Mac would probably stop, because this driver provides the Wi-Fi network interfaces.",
+   "Wi-Fi on an N1 Mac would probably stop."
+  ],
+  [
+   "AirDrop would probably be affected, because it builds on Apple Wireless Direct Link, which uses one of the chip's Wi-Fi interfaces.",
+   "AirDrop would probably be affected, because it builds on Apple Wireless Direct Link."
+  ],
+  [
+   "The driver's settings file, part of macOS. It lists the Wi-Fi interfaces that the driver creates.",
+   "The driver's settings file, part of macOS, listing the Wi-Fi interfaces it creates."
+  ],
+  [
+   "Explains the N1 chip's three functions, their drivers and daemons, and how macOS starts the chip, with logs.",
+   "Explains N1's three functions, their drivers and daemons, and how macOS starts the chip, with logs."
+  ]
+ ]
+}

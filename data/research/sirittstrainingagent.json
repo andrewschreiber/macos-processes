@@ -1,0 +1,48 @@
+{
+ "slug": "sirittstrainingagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably trains custom text-to-speech voices on the Mac, such as the voice a user records for Personal Voice.",
+ "summary_basis": "inferred",
+ "role": "It is a per-user launchd agent inside Apple's private SiriTTSTraining framework. Its entitlements include a voice banking service and a training permission of its own, which is why a link to Personal Voice is likely. It also links Apple's DuetActivityScheduler framework, which suggests that it runs work as scheduled background activity. No Apple page found names this process.",
+ "features": [
+  "Personal Voice (probable)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a new Personal Voice is being processed after recording. Apple says this tuning happens on the device, overnight, while it is charging, locked and connected to Wi-Fi. Apple does not name this process.",
+   "basis": "inferred",
+   "source_url": "https://machinelearning.apple.com/research/personal-voice"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you recently recorded a Personal Voice, leave the Mac charging, locked and on Wi-Fi overnight so that processing can finish. Apple sends a notification when the voice is ready.",
+   "risk": "No data risk. The link between this process and Personal Voice is inferred.",
+   "basis": "inferred",
+   "source_url": "https://machinelearning.apple.com/research/personal-voice"
+  },
+  {
+   "step": "If you no longer want the Personal Voice, delete it in System Settings > Accessibility > Personal Voice. This may end related training work.",
+   "risk": "A deleted Personal Voice cannot be recovered. With Share across devices on, it is deleted from all devices signed in to the same Apple Account.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-eg/104993"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Creating a new Personal Voice would probably not finish.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,210 @@
+{
+ "slug": "bootpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's built-in DHCP and BOOTP server. It hands out IP addresses to devices that use Internet Sharing and to virtual machines on the Mac's shared network.",
+ "summary_basis": "documented",
+ "role": "launchd normally starts bootpd when a request arrives. It exits after 5 idle minutes. DHCP and BOOTP are off by default and are enabled through /etc/bootpd.plist or command-line options. It can also relay requests to another DHCP server. It is a server, so it is not what gets this Mac its own address from a router.",
+ "features": [
+  "Internet Sharing",
+  "Virtual machines on a shared (NAT) network",
+  "Multipass",
+  "Lima",
+  "Tart"
+ ],
+ "busy": [
+  {
+   "trigger": "Clients ask for or renew addresses. launchd starts bootpd for a request, and it logs the request and the reply.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/bootpd.8.html"
+  },
+  {
+   "trigger": "Many short-lived virtual machines are created. Each one takes a lease, and Tart's documentation says about 253 VMs a day can use up the address pool.",
+   "basis": "reported",
+   "source_url": "https://tart.run/faq/"
+  }
+ ],
+ "normal": "It is normal for bootpd to appear when a client asks for an address and to exit after 5 idle minutes. Multipass says only launchd and bootpd should hold UDP port 67. Check with: sudo lsof -iUDP:67 -n -P",
+ "fixes": [
+  {
+   "step": "If virtual machines get no address, open the macOS firewall options and check that \"Block all incoming connections\" is off. Also allow bootpd in any per-app firewall such as Little Snitch.",
+   "risk": "Other services on the Mac can then accept incoming connections, subject to the remaining firewall rules.",
+   "basis": "reported",
+   "source_url": "https://canonical.com/multipass/docs/latest/how-to-guides/troubleshoot/troubleshoot-networking/"
+  },
+  {
+   "step": "If the firewall still blocks it, add /usr/libexec/bootpd with socketfilterfw --add, then run socketfilterfw --unblock on the same path. Both need sudo.",
+   "risk": "Allows incoming connections to a root service. Some Lima users confirmed it on older systems. A minikube developer says it is not needed since macOS 15.",
+   "basis": "reported",
+   "source_url": "https://github.com/lima-vm/lima/issues/1259"
+  },
+  {
+   "step": "If many short-lived VMs use up the pool, set DHCPLeaseTimeSecs to 600 in the bootpd dictionary of /Library/Preferences/SystemConfiguration/com.apple.InternetSharing.default.plist. Tart's FAQ has the full command.",
+   "risk": "The change persists across reboots. Clients must renew their leases more often. The command writes the bootpd dictionary, so note any existing values first.",
+   "basis": "reported",
+   "source_url": "https://tart.run/faq/"
+  },
+  {
+   "step": "If the shorter lease time does not help, remove the old lease database with: sudo rm /var/db/dhcpd_leases. Tart says it is created again on the next VM run.",
+   "risk": "bootpd loses its record of addresses in use. Running clients could get a changed or conflicting address, so stop the VMs first.",
+   "basis": "reported",
+   "source_url": "https://tart.run/faq/"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Internet Sharing. Virtual machine apps can still use the sharing service in the background when this switch looks off.",
+ "breaks": [
+  {
+   "what": "Virtual machines on the shared network get no IP address, so they may fail to start or cannot be reached.",
+   "basis": "reported",
+   "source_url": "https://canonical.com/multipass/docs/latest/how-to-guides/troubleshoot/troubleshoot-networking/"
+  },
+  {
+   "what": "Devices that join the Mac's Internet Sharing network probably get no automatic IP address.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/bootpd.plist",
+   "note": "Default configuration file. Users report that the system's sharing service overwrites manual edits.",
+   "source_url": "https://keith.github.io/xcode-man-pages/bootpd.8.html"
+  },
+  {
+   "path": "/var/db/dhcpd_leases",
+   "note": "Database of dynamic address leases.",
+   "source_url": "https://keith.github.io/xcode-man-pages/bootpd.8.html"
+  },
+  {
+   "path": "/etc/bootptab",
+   "note": "Static bindings of IP addresses to hardware addresses.",
+   "source_url": "https://keith.github.io/xcode-man-pages/bootpd.8.html"
+  }
+ ],
+ "network": "Answers DHCP requests on UDP port 67 from clients on the interfaces it serves, such as virtual machines and Internet Sharing devices. If set up as a relay, it forwards requests to the configured server.",
+ "mdm": [
+  {
+   "key": "allowInternetSharingModification",
+   "effect": "In the Restrictions payload, macOS 14 or later. When false, users cannot change the Internet Sharing setting in System Settings. It locks the setting and does not control bootpd directly.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": "Users report that macOS 26 moved the shared virtual machine network to 192.168.2.0/24, and that manual changes to /etc/bootpd.plist were reverted after a reboot.",
+ "cves": [
+  {
+   "id": "CVE-2023-41065",
+   "component": "bootp",
+   "impact": "An app may be able to read sensitive location information. The entry names the bootp component, which contains bootpd and other code. It does not name bootpd.",
+   "fixed_in": "macOS Sonoma 14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-gu/120950"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/lima-vm/lima/issues/1259",
+   "title": "shared network mode not working on Mac M1",
+   "site": "GitHub (lima-vm/lima)",
+   "date": "2022-12-23",
+   "adds": "Long thread on VMs without an address, with the firewall workaround and reports from macOS 12 to 14.",
+   "quote": "With firewall on, `bootpd` somehow gets killed.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/danielraffel/tartci/pull/390",
+   "title": "feat(runner): host VM-DHCP breaker, stop cloning while VMs get no address (default on)",
+   "site": "GitHub (danielraffel/tartci)",
+   "date": "2026-10-05",
+   "adds": "Dated outages on a VM build host where bootpd stopped answering, with log findings and recovery steps.",
+   "quote": "That server is bootpd: socket-activated, in the system domain, managed by macOS Internet Sharing.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://canonical.com/multipass/docs/latest/how-to-guides/troubleshoot/troubleshoot-networking/",
+   "title": "Troubleshoot networking",
+   "site": "Canonical Multipass documentation",
+   "date": null,
+   "adds": "Step-by-step checks for VMs without an address, including port conflicts, firewalls and DNS.",
+   "quote": "Apple’s `bootpd` service appears to stop answering address requests.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/canonical/multipass/issues/4383",
+   "title": "macOS 26 Tahoe: bridge subnet changed to 192.168.2.0/24, conflicts with local network",
+   "site": "GitHub (canonical/multipass)",
+   "date": "2025-09-22",
+   "adds": "Covers the macOS 26 subnet change, conflicts with VPNs and local networks, and a QEMU address range workaround.",
+   "quote": "a reboot causes the `bootpd.plist` revert back to `192.168.2.0/24`",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/kubernetes/minikube/pull/24219",
+   "title": "Remove the bootpd firewall unblock that runs sudo on macOS",
+   "site": "GitHub (kubernetes/minikube)",
+   "date": "2026-12-09",
+   "adds": "Explains why minikube dropped its automatic firewall fix for bootpd.",
+   "quote": "The firewall is rarely the cause since macOS 15.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/utmapp/UTM/issues/3294",
+   "title": "Configure shared networking IP address",
+   "site": "GitHub (utmapp/UTM)",
+   "date": null,
+   "adds": "How to choose the VM address range in UTM, with an update for macOS 26.4.",
+   "quote": "com.apple.NetworkSharing is stomping on /etc/bootpd.plist and ignoring com.apple.vmnet.plist",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://tart.run/faq/",
+   "title": "Frequently Asked Questions",
+   "site": "Tart",
+   "date": null,
+   "adds": "Full command for shortening DHCP leases on hosts that run many short-lived VMs.",
+   "quote": "allocates IP-addresses to the VMs for the duration of 86,400 seconds (one day)",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/bootpd.8.html",
+   "title": "BOOTPD(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Web copy of Apple's man page with every configuration key, including subnets, lease times and MAC address filters.",
+   "quote": "bootpd reads its configuration from bootpd.plist, a plist that by default is expected to exist as /etc/bootpd.plist.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

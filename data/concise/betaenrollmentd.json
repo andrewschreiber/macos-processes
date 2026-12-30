@@ -1,0 +1,37 @@
+{
+ "slug": "betaenrollmentd",
+ "pairs": [
+  [
+   "Reads and sets whether this Mac is enrolled in an Apple beta software program. It is a background daemon for Apple's Seeding framework.",
+   "Background daemon of Apple's Seeding framework that reads and sets whether this Mac is enrolled in an Apple beta software program."
+  ],
+  [
+   "It runs as root and offers a Mach service named com.apple.seeding.enrollment-helper, through which other software can reach it. Its entitlements cover software update preferences, software update assets and outgoing network connections. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "It runs as root, offers the Mach service com.apple.seeding.enrollment-helper to other software, and has entitlements for software update preferences and assets. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. Apple says a managed device checks its beta token with the Apple Seeding Server and receives an updated software update configuration. This daemon probably takes part, but Apple does not name it there.",
+   "It has the entitlement for outgoing connections. Apple says a managed device checks its beta token with the Apple Seeding Server and receives an updated software update configuration; this daemon probably takes part, but Apple does not name it."
+  ],
+  [
+   "Probably active when someone turns beta updates on or off, or picks another beta program.",
+   "Probably when someone turns beta updates on or off, or picks another beta program."
+  ],
+  [
+   "Probably active when a device management service enrolls the Mac in a beta program or removes it from one.",
+   "Probably when a device management service enrolls the Mac in a beta program or removes it."
+  ],
+  [
+   "Reading or changing the Mac's beta enrollment would probably fail, including the Beta updates choice in Software Update settings.",
+   "Reading or changing beta enrollment would probably fail, including the Beta updates choice in Software Update settings."
+  ],
+  [
+   "Enrolls a supervised Mac automatically in one beta program when ProgramEnrollment is AlwaysOn. It needs a description and an organization token.",
+   "Enrolls a supervised Mac automatically in one beta program when ProgramEnrollment is AlwaysOn. Needs a description and an organization token."
+  ],
+  [
+   "Lists the organization's beta programs that users can choose to join. This is the only one of the three that works on unsupervised devices.",
+   "Lists the organization's beta programs that users can join. Only this one of the three works on unsupervised devices."
+  ]
+ ]
+}

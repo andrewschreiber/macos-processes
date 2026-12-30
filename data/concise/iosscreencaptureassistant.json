@@ -1,0 +1,33 @@
+{
+ "slug": "iosscreencaptureassistant",
+ "pairs": [
+  [
+   "Lets Mac apps capture audio and video from a connected iPhone or iPad, and lets several apps capture from the same device at once.",
+   "Lets Mac apps, several at once if needed, capture audio and video from a connected iPhone or iPad."
+  ],
+  [
+   "It is the helper for a CoreMediaIO plug-in that offers iOS devices as capture sources through Apple's AVFoundation capture APIs. launchd runs it as a root daemon. A developer on Apple's forums says an app must first opt in through CoreMediaIO before connected devices become visible to it, and that they take a moment to appear.",
+   "This root daemon, run by launchd, helps a CoreMediaIO plug-in that offers iOS devices as capture sources through AVFoundation. A developer on Apple's forums says apps must first opt in through CoreMediaIO, and devices take a moment to appear."
+  ],
+  [
+   "Probably active while an app such as QuickTime Player records or previews a connected iPhone or iPad.",
+   "Probably active while an app such as QuickTime Player records or previews a connected device."
+  ],
+  [
+   "Probably, Mac apps could not capture the screen or audio of a connected iPhone or iPad, including through QuickTime Player.",
+   "Probably, Mac apps, including QuickTime Player, could not capture a connected device's screen or audio."
+  ],
+  [
+   "A developer who examined it on macOS 27.2.1 reports that its sandbox lets it write only to these places.",
+   "A developer who examined it on macOS 27.2.1 reports that its sandbox allows writing only here."
+  ],
+  [
+   "Measured tests of USB iPhone capture, including two recorders swapping phones and the camera permission needed.",
+   "Tests USB iPhone capture, including two recorders swapping phones and the camera permission needed."
+  ],
+  [
+   "Apple's steps for recording a connected iPhone or iPad, the feature this process supports.",
+   "Apple's steps for recording a connected iPhone or iPad."
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "aned",
+ "pairs": [
+  [
+   "System daemon that gives apps access to the Apple Neural Engine. It has machine learning models compiled for the chip, then signs and caches the results.",
+   "System daemon that gives apps access to the Apple Neural Engine and has models compiled, signed and cached for it."
+  ],
+  [
+   "Third-party researchers describe aned as the broker between apps and the Neural Engine: a client without the right entitlement sends its request to this daemon. Compilation runs in a separate sandboxed service, ANECompilerService, and aned holds an entitlement to use it. launchd runs aned as root and publishes the com.apple.appleneuralengine Mach service. A related per-user daemon is called aneuserd.",
+   "Third-party researchers say clients without the right entitlement send their requests to aned, which is entitled to use the separate sandboxed compiler, ANECompilerService. launchd runs aned as root and publishes the com.apple.appleneuralengine Mach service; a related per-user daemon is called aneuserd."
+  ],
+  [
+   "A slow first load followed by fast loads fits normal compile and cache behavior. Compiling the same model again on every load suggests a problem. In one report, low free disk space was the cause.",
+   "A slow first load followed by fast loads is normal; compiling the same model on every load suggests a problem, in one report caused by low free disk space."
+  ],
+  [
+   "An app loads a model for the first time. The model is compiled for this Mac's Neural Engine. One M6 Mac mini user reported that almost all compile time was CPU time in ANECompilerService.",
+   "An app loads a model for the first time, so it is compiled. One M6 Mac mini user reported that almost all compile time was CPU time in ANECompilerService."
+  ],
+  [
+   "Low free disk space. A developer says macOS can then reclaim compiled programs, so model loads fail and the app compiles them again.",
+   "Low free disk space. A developer says macOS can then reclaim compiled programs, so loads fail and the app recompiles."
+  ],
+  [
+   "If large local models fail to load or recompile each time, free disk space before you compile them. The Anemll developer suggests 30 GB or more. One user saw the errors stop with 44 GB free.",
+   "If large local models fail to load or recompile each time, free disk space before compiling. The Anemll developer suggests 30 GB or more; one user saw the errors stop with 44 GB free."
+  ],
+  [
+   "Low, if you remove only files you know. Very large models can need far more space than this.",
+   "Low, if you remove only files you know. Very large models can need far more space."
+  ],
+  [
+   "Deleting only the aned cache can leave Core AI records that point to missing programs, and those models then fail to load. If you delete the Core AI cache, the next load compiles the models again.",
+   "Deleting only the aned cache can leave Core AI records pointing to missing programs, so those models fail to load. Deleting the Core AI cache forces a recompile at next load."
+  ],
+  [
+   "Apps would probably lose access to the Neural Engine, because their requests go through this daemon. Models might fail to load, or run on the CPU or GPU if the app allows it.",
+   "Apps would probably lose Neural Engine access. Models might fail to load, or run on the CPU or GPU if the app allows it."
+  ],
+  [
+   "Explains how low disk space breaks compiled models, with logs, tests and cleanup advice from the developer.",
+   "Developer's logs, tests and cleanup advice on how low disk space breaks compiled models."
+  ],
+  [
+   "Measures how the aned cache fills the internal disk with a very large model.",
+   "Measures the aned cache filling the internal disk with a very large model."
+  ],
+  [
+   "Shows where aned sits between apps, the compiler service and the kernel driver.",
+   "Shows aned's place between apps, the compiler service and the kernel driver."
+  ],
+  [
+   "Research paper, tested on macOS 26, that describes how work reaches the Neural Engine.",
+   "Research paper, tested on macOS 26, on how work reaches the Neural Engine."
+  ]
+ ]
+}

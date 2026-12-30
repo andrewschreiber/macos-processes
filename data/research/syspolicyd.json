@@ -1,0 +1,206 @@
+{
+ "slug": "syspolicyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Decides whether software may be installed, loaded or run on the Mac. It carries out Gatekeeper checks when apps open and manages the system policy database.",
+ "summary_basis": "documented",
+ "role": "Other parts of macOS ask this root daemon for a verdict on a proposed operation. Log studies of app launches show it starting the Gatekeeper assessment, checking the notarization ticket and recording XProtect results. Its launchd job also offers separate services for program execution and kernel extensions.",
+ "features": [
+  "Gatekeeper",
+  "App notarization checks",
+  "XProtect malware checks at app launch",
+  "Privacy & Security settings: Allow apps downloaded from",
+  "Kernel extension policy"
+ ],
+ "busy": [
+  {
+   "trigger": "Opening downloaded software for the first time. Gatekeeper checks the developer, the notarization and whether the software was altered.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web"
+  },
+  {
+   "trigger": "Malware scans of large apps at launch. Scan time grows with app size, and the XProtect rule file grew from 147 KB to 947 KB between two tests on Ventura and Sequoia.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/"
+  },
+  {
+   "trigger": "An app that starts a helper again and again, which can cause a new check each time. Users of the Codex desktop app reported this in 2026, with high CPU and 8.5 GB of memory in one case. The exact cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/25719"
+  }
+ ],
+ "normal": "Work when an app opens is expected. In one test on macOS 15.4.1, the XProtect scan took about 0.13 seconds. Load that stays high while one app is open, with thousands of open files pointing to that app, matches the reported runaway cases.",
+ "fixes": [
+  {
+   "step": "Run sudo lsof -c syspolicyd in Terminal. If one app's files appear again and again, quit that app and see if the load drops.",
+   "risk": "The command only reads. Quitting the app can lose unsaved work, and the load can return when the app opens again.",
+   "basis": "reported",
+   "source_url": "https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849"
+  },
+  {
+   "step": "Watch the system log for the process syspolicyd and the sender AppleSystemPolicy while you open the app that has trouble.",
+   "risk": "Reading the log changes nothing. The output is large and technical.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/706442"
+  },
+  {
+   "step": "If you develop the app, run syspolicy_check distribution on the app bundle. It needs macOS 14 or later and finds many signing and notarization faults.",
+   "risk": "It is a diagnostic check. Apple says there are a few issues it cannot diagnose.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/706442"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Other system components lose the service that gives the policy verdict on what may be installed, loaded or executed.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "App launches can freeze across the whole system when it runs out of file descriptors. The spctl command then fails with \"Too many open files\".",
+   "basis": "reported",
+   "source_url": "https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/SystemPolicyConfiguration/SystemPolicy",
+   "note": "The master system policy database, according to the man page. Older articles give the path /var/db/SystemPolicy.",
+   "source_url": null
+  },
+  {
+   "path": "/var/db/SystemPolicyConfiguration/ExecPolicy",
+   "note": "SQLite database that Gatekeeper uses for scan results and execution history. Protected by SIP. Reading it needs root access.",
+   "source_url": "https://www.zscaler.com/blogs/cybersecurity-best-practices/gatekeeper"
+  },
+  {
+   "path": "/var/db/SystemPolicyConfiguration/KextPolicy",
+   "note": "SQLite database with kernel extension approval records.",
+   "source_url": "https://doc.sophos.com/central/Mobile/help/en-us/AdminHelp/Policies/MacDevice/KernelExtensionPolicy/"
+  }
+ ],
+ "network": "Notarization tickets are looked up with Apple through CloudKit, even on Macs not signed in to iCloud. Apple lists api.apple-cloudkit.com on TCP port 443 for app notarization. Gatekeeper's online checks also cover revoked developer certificates.",
+ "mdm": [
+  {
+   "key": "com.apple.systempolicy.control: EnableAssessment",
+   "effect": "If true, enables Gatekeeper. If false, disables Gatekeeper.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.systempolicy.control.yaml"
+  },
+  {
+   "key": "com.apple.systempolicy.control: AllowIdentifiedDevelopers",
+   "effect": "If true, allows apps from the Mac App Store and identified developers. If false, only the Mac App Store. Has no effect unless EnableAssessment is true.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.systempolicy.control.yaml"
+  },
+  {
+   "key": "com.apple.systempolicy.control: EnableXProtectMalwareUpload",
+   "effect": "If false, Gatekeeper does not ask the user to upload blocked malware to Apple. Needs macOS 15 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.systempolicy.control.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2021-30853",
+   "component": "Gatekeeper",
+   "impact": "A malicious application may bypass Gatekeeper checks",
+   "fixed_in": "macOS Big Sur 11.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212804"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openai/codex/issues/25719",
+   "title": "Codex Desktop for macOS repeatedly triggers syspolicyd / trustd CPU and memory runaway",
+   "site": "GitHub",
+   "date": "2026-06-01",
+   "adds": "Long thread with measurements on several macOS versions, competing explanations, and workarounds that did and did not help.",
+   "quote": "/usr/libexec/syspolicyd immediately rises to very high CPU usage",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849",
+   "title": "Codex Desktop 26.609.71450 on macOS triggers syspolicyd FD/CPU runaway",
+   "site": "OpenAI Developer Community",
+   "date": "2026-06-16",
+   "adds": "Shows the file descriptor pattern in lsof and lists attempts that did not solve it.",
+   "quote": "lsof shows thousands of syspolicyd file descriptors pointing to the same Codex executable.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/706442",
+   "title": "Resolving Trusted Execution Problems",
+   "site": "Apple Developer Forums",
+   "date": "2025-08-06",
+   "adds": "Step-by-step diagnosis for apps that macOS blocks, with the full log command.",
+   "quote": "syspolicy, per the syspolicyd man page",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/",
+   "title": "Last Week on My Mac: Checking code can take longer now",
+   "site": "The Eclectic Light Company",
+   "date": "2025-05-04",
+   "adds": "Timings from Ventura and Sequoia, and a debate about why app launches are slow.",
+   "quote": "it's indisputable that the syspolicyd process is running a malware check with Yara rules",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/03/09/how-does-ventura-check-an-apps-security/",
+   "title": "How does Ventura check an app's security?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-03-09",
+   "adds": "Follows the checks through the log in order, from Gatekeeper assessment to XProtect result.",
+   "quote": "syspolicyd then initiates the Gatekeeper (GK) assessment",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.zscaler.com/blogs/cybersecurity-best-practices/gatekeeper",
+   "title": "Gatekeeper",
+   "site": "Zscaler (originally Red Canary)",
+   "date": "2023-03-08",
+   "adds": "Describes the policy databases and their tables for defenders.",
+   "quote": "Gatekeeper runs in the system domain as a LaunchDaemon (with root privileges) at: /usr/libexec/syspolicyd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/knightsc/system_policy/blob/master/README.md",
+   "title": "system_policy",
+   "site": "GitHub",
+   "date": null,
+   "adds": "An osquery extension that reads execution history and kernel extension policy for fleet inventory.",
+   "quote": "to talk directly to syspolicyd to get this information",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

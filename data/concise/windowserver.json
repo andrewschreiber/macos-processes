@@ -1,0 +1,101 @@
+{
+ "slug": "windowserver",
+ "pairs": [
+  [
+   "Draws the Mac's screen. It manages windows, combines them into the image on each display, and routes keyboard, mouse and trackpad events to apps.",
+   "Manages windows, combines them into each display's image, and routes keyboard, mouse and trackpad events to apps."
+  ],
+  [
+   "launchd starts it as a system daemon. Apple's man page says that users do not start it and that it has no options. It sits between the apps that draw windows and the display drivers. It works from the moment the login window appears, and it is part of the private SkyLight framework.",
+   "launchd starts it as a system daemon, and it works from the moment the login window appears. Apple's man page says that users do not start it and that it has no options."
+  ],
+  [
+   "It runs all the time, and its work grows with windows, Spaces and displays. Repeated WindowServer crashes are not normal. The Eclectic Light Company says that they suggest a graphics driver or hardware problem.",
+   "It runs all the time, and its work grows with windows, Spaces and displays. Repeated crashes are not normal and suggest a graphics driver or hardware problem, says The Eclectic Light Company."
+  ],
+  [
+   "Many open windows and tabs, several Spaces, or multiple displays. Windows and tabs that are not visible still have to be managed.",
+   "Many open windows and tabs, even hidden ones, several Spaces, or multiple displays."
+  ],
+  [
+   "Stage Manager, which can substantially increase its CPU and memory demands.",
+   "Stage Manager, which can substantially increase CPU and memory use."
+  ],
+  [
+   "Photoshop 27.5 and later on macOS 26 and 27, with Application Frame on. Users report high WindowServer GPU use.",
+   "Photoshop 27.5 and later on macOS 26 and 27 with Application Frame on. Users report high GPU use."
+  ],
+  [
+   "Update apps that are built with Electron. The shadow fix is in Electron 36.9.2, 37.6.0, 38.2.0 and 39.0.0-alpha.7.",
+   "Update Electron apps. The shadow fix is in Electron 36.9.2, 37.6.0, 38.2.0 and 39.0.0-alpha.7."
+  ],
+  [
+   "Little risk. Each app must ship the newer Electron version itself.",
+   "Little risk. Each app must ship the newer Electron itself."
+  ],
+  [
+   "Reduce its work: close windows and tabs, use fewer Spaces, turn off Stage Manager, and quit apps that you do not need.",
+   "Close windows and tabs, use fewer Spaces, turn off Stage Manager, and quit unneeded apps."
+  ],
+  [
+   "You lose that window layout. Save open work before you quit apps.",
+   "You lose that window layout. Save open work first."
+  ],
+  [
+   "If Photoshop triggers it, turn off Window > Application Frame, or set the display to 60 Hz.",
+   "For Photoshop, turn off Window > Application Frame, or set the display to 60 Hz."
+  ],
+  [
+   "Changes the Photoshop window layout or makes motion less smooth. Users say that Application Frame is grayed out in some later versions.",
+   "Changes the Photoshop layout or makes motion less smooth. Users say that Application Frame is grayed out in some later versions."
+  ],
+  [
+   "If a display arrangement stays wrong, reset the saved display configuration with Plugable's steps. They remove the WindowServer preference files and then restart the Mac.",
+   "If a display arrangement stays wrong, follow Plugable's steps to remove the WindowServer preference files and restart the Mac."
+  ],
+  [
+   "Everything on the displays freezes.",
+   "All displays freeze."
+  ],
+  [
+   "Clicks, taps and other input no longer reach apps.",
+   "Input no longer reaches apps."
+  ],
+  [
+   "The Mac can panic and restart. The panic report says \"userspace watchdog timeout: no successful checkins from WindowServer\".",
+   "The Mac can panic and restart, reporting \"userspace watchdog timeout: no successful checkins from WindowServer\"."
+  ],
+  [
+   "Display configuration for one user, according to Plugable.",
+   "One user's display configuration, according to Plugable."
+  ],
+  [
+   "/Library/Preferences/com.apple.windowserver.plist: Display configuration for the whole system, according to Plugable.",
+   "/Library/Preferences/com.apple.windowserver.plist: System-wide display configuration, according to Plugable."
+  ],
+  [
+   "Clear overview of its work, what adds load, and what happens when it fails.",
+   "Clear overview of its work, load and failures."
+  ],
+  [
+   "The code change behind the Electron fix, with its cause and every release that contains it.",
+   "The Electron fix's code change, cause and every release that contains it."
+  ],
+  [
+   "Users' GPU measurements on macOS 26 and 27, workarounds, and replies from Adobe staff.",
+   "Users' GPU measurements on macOS 26 and 27, workarounds, and Adobe staff replies."
+  ],
+  [
+   "Collects the cause, workarounds, scripts that find old Electron apps, and the reported fix in the macOS 26.2 betas.",
+   "Cause, workarounds, scripts that find old Electron apps, and the reported fix in the macOS 26.2 betas."
+  ],
+  [
+   "Covers its history and the log subsystems to check for display problems.",
+   "Its history and the log subsystems to check for display problems."
+  ],
+  [
+   "Detailed panic timeline and log lines from a Mac mini. It had no replies when checked.",
+   "Panic timeline and log lines from a Mac mini. It had no replies when checked."
+  ]
+ ]
+}

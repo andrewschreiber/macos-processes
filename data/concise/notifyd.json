@@ -1,0 +1,65 @@
+{
+ "slug": "notifyd",
+ "pairs": [
+  [
+   "Passes short event messages between programs and system services. It is the server behind Apple's notify(3) programming interface, and launchd starts it during system startup.",
+   "Server behind Apple's notify(3) interface, passing short event messages between programs and system services. launchd starts it during system startup."
+  ],
+  [
+   "A program posts an event under a name, and notifyd tells the programs that registered for that name. The events are stateless, and several quick posts of one name can arrive as a single notification. Programs can receive them by Mach message, signal, file descriptor or dispatch queue, or check for them through shared memory. Apple says this mechanism has no per-user sessions, so all of its notifications are system-wide.",
+   "Programs register for named events and receive them by Mach message, signal, file descriptor or dispatch queue, or check shared memory. Events are stateless, several quick posts of one name can arrive as one, and Apple says all are system-wide, with no per-user sessions."
+  ],
+  [
+   "The notifyd man page that ships with macOS is dated March 24, 2003.",
+   "The man page that ships with macOS is dated March 24, 2003."
+  ],
+  [
+   "Probably many posts or registrations from other programs, because notifyd handles these requests for the whole system. The source of the load may then be another process.",
+   "Probably many posts or registrations from other programs, so the source of the load may be another process."
+  ],
+  [
+   "Only for IBM Notifier's error \"Notifications are not allowed for this application\" right after its notification profile is installed: IBM's wiki says to run sudo killall notifyd, then try the alert again.",
+   "Only for IBM Notifier's error \"Notifications are not allowed for this application\" right after its notification profile is installed: IBM's wiki says to run sudo killall notifyd, then retry the alert."
+  ],
+  [
+   "Needs administrator rights and interrupts a system-wide service, so other programs may miss events. IBM says it works only after the error has occurred, not as prevention.",
+   "Needs administrator rights; other programs may miss events. IBM says it works only after the error, not as prevention."
+  ],
+  [
+   "Programs and system services that wait for notify(3) events would probably not receive them.",
+   "Programs and system services waiting for notify(3) events would probably not receive them."
+  ],
+  [
+   "Programs that cannot reach notifyd get a server-not-found status from the notify interface. Apple says the usual reason is that sandboxing blocks access.",
+   "Programs that cannot reach notifyd get a server-not-found status, usually because sandboxing blocks access, Apple says."
+  ],
+  [
+   "Default log file for debug messages, used when notifyd runs with the -d option.",
+   "Default debug log, used when notifyd runs with -d."
+  ],
+  [
+   "Configuration file path set in Apple's published source.",
+   "Configuration file, per Apple's published source."
+  ],
+  [
+   "Status report that notifyd can write. The long form lists names, subscriptions and per-process counts.",
+   "Status report notifyd can write; the long form lists names, subscriptions and per-process counts."
+  ],
+  [
+   "The finder's account of the notifyd flaw, its limits, and the fixed version of each system.",
+   "The finder's account of the notifyd flaw, its limits, and each system's fixed version."
+  ],
+  [
+   "Apple's own source code shows how the server posts events, counts clients and writes status reports.",
+   "Apple's source code for posting events, counting clients and writing status reports."
+  ],
+  [
+   "Apple's manual for the interface: delivery methods, naming rules, merged events and queue limits.",
+   "Apple's manual: delivery methods, naming rules, merged events and queue limits."
+  ],
+  [
+   "Full deployment workflow for admins whose IBM Notifier alerts fail right after the profile is installed.",
+   "Full deployment workflow for admins whose IBM Notifier alerts fail right after profile installation."
+  ]
+ ]
+}

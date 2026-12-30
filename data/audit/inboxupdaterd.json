@@ -1,0 +1,22 @@
+{
+ "slug": "inboxupdaterd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Your next MacBook may come out of the box already up to date–but how?\" (2025-07-09) is about this process (score 0/2). Background on sealed-box updates for Macs. It does not name inboxupdaterd, so the connection is inferred. Quote: Code in macOS 26 suggests a sealed in-box update process similar to iPhones.",
+   "url": "https://www.macworld.com/article/2843766/your-next-macbook-may-come-out-of-the-box-already-up-to-date-but-how.html",
+   "verdict": "supported",
+   "why": "The page has this title and date (July 9, 2025), and the quote is its subtitle. It covers a possible sealed in-box update system for MacBooks, based on macOS 26 beta 3 code. The extracted text does not name inboxupdaterd, and the description says so and marks the connection as inferred. The article is about the feature this process probably serves, so it is rated 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

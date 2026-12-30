@@ -1,0 +1,182 @@
+{
+ "slug": "audioaccessoryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles AirPods and other audio accessories for the logged-in user, including automatic switching of AirPods between a Mac and an iPhone.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent that starts at login and is kept alive. Logs published by users show it scoring what each device plays, then deciding whether the Mac or the iPhone owns the AirPods. One developer reports that it also sends a notification when AirPods trigger a mute action. Its signing identifier, launchd job name and CloudKit entitlements suggest that it also shares Bluetooth pairings through iCloud.",
+ "features": [
+  "AirPods automatic switching",
+  "Connect to This Mac setting for AirPods",
+  "Mute and unmute from AirPods",
+  "Bluetooth accessory notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "AirPods are connected to a Mac and an iPhone, and it keeps comparing which device should own them. One user on a macOS 27.0 beta counted 773 routing log lines in 15 minutes on an idle Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/28"
+  },
+  {
+   "trigger": "Two users are logged in at once. On one Intel iMac with macOS 15.8.3, the two copies kept displacing each other's connection, which kept coreaudiod busy.",
+   "basis": "reported",
+   "source_url": "https://github.com/InsaneArts/atlas/issues/107"
+  },
+  {
+   "trigger": "No user is logged in, so this agent is not running. audiomxd then retries the connection to it without a pause, and audiomxd and configd use the CPU. Reported on macOS 27.3.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/865453"
+  }
+ ],
+ "normal": "One copy per logged-in user is expected, because it is a per-user agent. A log line that says \\\"audioaccessoryd died\\\" on a Mac with no logged-in user can come from the audiomxd retry loop, not from a crash.",
+ "fixes": [
+  {
+   "step": "If AirPods move to the Mac when you do not want it, open System Settings > Bluetooth, click the Info button next to the AirPods, and set them to connect only when last connected to this Mac.",
+   "risk": "The AirPods no longer switch to this Mac automatically. Some users report that the setting changes back after a restart or a new login.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlb49d4552/mac"
+  },
+  {
+   "step": "On a headless Mac where audiomxd and configd loop and the log says \"audioaccessoryd died\", log in at the console, then lock the screen instead of logging out.",
+   "risk": "A user session stays open on the Mac. One user confirmed the effect over about 20 seconds only.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/865453"
+  },
+  {
+   "step": "If AirPods connect but do not appear as an audio device, put them in the case, close it, and take them out again.",
+   "risk": "Audio on the AirPods stops for a moment. This is one user's workaround on macOS 27.0 beta, and it does not remove the cause.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/28"
+  }
+ ],
+ "setting": "System Settings > Bluetooth > Info button next to the AirPods > Connect to This Mac > When Last Connected to This Mac. This turns off automatic switching for those AirPods. It does not stop the process.",
+ "breaks": [
+  {
+   "what": "audiomxd cannot deliver its Bluetooth audio routing updates. On some macOS versions it then retries without a pause and uses a lot of CPU.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/865453"
+  },
+  {
+   "what": "Automatic switching of AirPods between this Mac and other Apple devices probably stops, because this process makes that decision.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Mute actions from AirPods probably no longer reach the Mac, because this process sends the mute notification.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements and Mach services point to Apple Push Notification service and iCloud (CloudKit), probably to share pairing data between the user's devices. No source that lists its actual connections was found.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/865453",
+   "title": "`audiomxd` consuming CPU after macOS 27.3 update",
+   "site": "Apple Developer Forums",
+   "date": "2026-12",
+   "adds": "Logs, stack and tested workarounds for the loop on Macs with no logged-in user.",
+   "quote": "audiomxd retries audioaccessoryd with no delay when no user is signed in",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/mhijazi1/librepods/issues/257",
+   "title": "Hardware (macOS): Which Mac audio takes the AirPods from the iPhone, and what does the Mac send when its playback stops?",
+   "site": "GitHub",
+   "date": "2026-11-09",
+   "adds": "Timed tests that show which Mac sounds take AirPods from a playing iPhone.",
+   "quote": "MacBook on macOS 27.2; iPhone on iOS 27.3; `audioaccessoryd` log",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/InsaneArts/atlas/issues/107",
+   "title": "Feature request: Detect competing audioaccessoryd connections that keep coreaudiod busy across logins",
+   "site": "GitHub",
+   "date": "2026-12-19",
+   "adds": "Measurements of two user sessions whose copies compete and keep coreaudiod busy.",
+   "quote": "Both copies of `audioaccessoryd` stayed alive for minutes and repeatedly displaced each other's connection",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/mhijazi1/librepods/issues/255",
+   "title": "Hardware: What does macOS do with AirPods ownership when 'Connect to This Mac' changes right after playback stops?",
+   "site": "GitHub",
+   "date": "2026-11-09",
+   "adds": "Shows in logs what the Connect to This Mac setting changes.",
+   "quote": "Connect to This Mac: Automatically / When Last Connected to This Mac",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/28",
+   "title": "AirPods connect but never publish an audio device: A2DP stuck at 0 Kbps/SBC/Freq Unknown",
+   "site": "GitHub",
+   "date": "2026-08-22",
+   "adds": "Routing logs and a log command for AirPods that connect without sound output.",
+   "quote": "/usr/bin/log stream --predicate 'process == \"audioaccessoryd\"' --style syslog",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/je4yfc/macos-audiomxd-governor-bugfix",
+   "title": "macos-audiomxd-governor-bugfix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains the earlier form of the loop, which the author says macOS 26.6.1 fixed.",
+   "quote": "It is loaded only when an interactive user desktop session exists.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/dendotai/io/issues/71",
+   "title": "Fix: io takes macOS's own move to AirPods for a hand pick, so a lower device stays in use",
+   "site": "GitHub",
+   "date": "2026-11-06",
+   "adds": "Log timeline of macOS moving the sound output to AirPods twice within seconds.",
+   "quote": "22:11:56.863: audioaccessoryd moves the output to the AirPods.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/cyanicr/podsmute",
+   "title": "PodsMute, system wide microphone mute utility for AirPods Max/Pro",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes the mute notification that this process sends for AirPods.",
+   "quote": "The app listens for Darwin notifications from `audioaccessoryd`, the macOS daemon that handles audio accessory events.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

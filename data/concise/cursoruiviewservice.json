@@ -1,0 +1,69 @@
+{
+ "slug": "cursoruiviewservice",
+ "pairs": [
+  [
+   "Reported to draw the small indicators at the text cursor, such as the Caps Lock badge and the input language bubble. It is part of macOS, not the Cursor code editor.",
+   "Reported to draw indicators at the text cursor, such as Caps Lock and input language. Not part of the Cursor code editor."
+  ],
+  [
+   "It is an XPC service inside Apple's private TextInputUIMacHelper framework. A developer's log shows an app connecting to it and creating a remote view controller, so the indicator is drawn outside the app that you type in. No Apple page that describes this process was found. The description comes from users and developers.",
+   "It is an XPC service in Apple's private TextInputUIMacHelper framework, and a developer's log shows an app connecting to it and creating a remote view controller, so the indicator is drawn outside that app. No Apple page describing it was found; the description comes from users and developers."
+  ],
+  [
+   "The text cursor indicators arrived with macOS Sonoma (14). Users have reported hangs of this process since then, and one developer still reproduced the problem on macOS Tahoe 26.5.1.",
+   "The indicators arrived with macOS Sonoma (14). Users have reported hangs since then, and one developer still reproduced the problem on macOS Tahoe 26.5.1."
+  ],
+  [
+   "Memory growth on Apple silicon. One developer blames XPC transactions that never finish, and reproduced it on three Macs with macOS Tahoe. The post quotes an Apple engineer as aware of the issue, not confirming this cause.",
+   "Memory growth on Apple silicon. One developer blames XPC transactions that never finish, reproduced on three Macs with macOS Tahoe, and quotes an Apple engineer as aware of the issue, not confirming this cause."
+  ],
+  [
+   "Automatic input source switching by a tool such as Keyboard Maestro. One user on macOS 15.5 saw the hangs stop after turning off that switching.",
+   "Automatic input source switching by a tool such as Keyboard Maestro. For one user on macOS 15.5, the hangs stopped after turning it off."
+  ],
+  [
+   "If a tool such as Keyboard Maestro switches your input source automatically, turn off that switching and see if the hangs stop.",
+   "Turn off automatic input source switching in tools such as Keyboard Maestro and see if the hangs stop."
+  ],
+  [
+   "You must switch the input source yourself. This rests on one user's report.",
+   "You must switch input sources yourself. Based on one user's report."
+  ],
+  [
+   "Apple does not support this flag. The Caps Lock indicator at the cursor goes away, and other indicators return to the older style. A future macOS version may ignore it. To undo, use YES and restart.",
+   "Unsupported by Apple. The Caps Lock indicator at the cursor goes away, and other indicators return to the older style. A future macOS version may ignore the flag. To undo, use YES and restart."
+  ],
+  [
+   "Save your work, then kill the hung process in Terminal: sudo kill -9 $(pgrep CursorUIView). This gives short-term relief only.",
+   "For short-term relief, save your work, then kill the hung process in Terminal: sudo kill -9 $(pgrep CursorUIView)"
+  ],
+  [
+   "One developer warns that killing an active instance can occasionally freeze the interface and force a reboot. The problem can come back.",
+   "One developer warns that killing an active instance can occasionally freeze the interface and force a reboot. The problem can return."
+  ],
+  [
+   "The Caps Lock and input source indicators at the text cursor probably do not appear.",
+   "The Caps Lock and input source indicators probably do not appear."
+  ],
+  [
+   "Shows log lines, a check command and a detailed theory of the leak, tested on Tahoe.",
+   "Gives log lines, a check command and a detailed leak theory, tested on Tahoe."
+  ],
+  [
+   "Links the hangs to automatic input source switching, with a follow-up after ten days.",
+   "Links the hangs to automatic input source switching, with a ten-day follow-up."
+  ],
+  [
+   "A developer's logs show how an app connects to the service and which window appears.",
+   "A developer's logs show how an app connects and which window appears."
+  ],
+  [
+   "Explains the unsupported flag, how to undo it and what changes. It covers the feature, not the process name.",
+   "Explains the unsupported flag, its effects and how to undo it, but does not name the process."
+  ],
+  [
+   "Shows the common mix-up with the Cursor code editor.",
+   "Shows the common mix-up with the Cursor editor."
+  ]
+ ]
+}

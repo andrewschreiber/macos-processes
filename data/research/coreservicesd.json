@@ -1,0 +1,54 @@
+{
+ "slug": "coreservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides various services for Apple's CoreServices frameworks, which apps and macOS itself use. Apple's manual page says it must not be terminated.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as a root daemon, and it offers the Mach service com.apple.CoreServices.coreservicesd. Apple's manual page does not list the individual services it provides. A comment in Apple's kernel source names it with fseventsd, mds and revisiond as a system service that watches file system events. It is a different process from launchservicesd, corespotlightd and CoreServicesUIAgent.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple's manual page says it must not be terminated, but does not list what fails. Software that relies on the CoreServices frameworks would probably be affected.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://osv.dev/vulnerability/MAL-2026-22463",
+   "title": "MAL-2026-22463",
+   "site": "osv.dev",
+   "date": "2026-12-29",
+   "adds": "Malicious package that hides its payload under this process name in the user's Library folder, not the system path.",
+   "quote": "macOS ~/Library/Application Support/AppleCoreServices/coreservicesd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/vfs/vfs_fsevents.c",
+   "title": "vfs_fsevents.c in Apple's XNU kernel source",
+   "site": "github.com",
+   "date": null,
+   "adds": "Apple's kernel code that names this daemon among the system services watching file system events.",
+   "quote": "#define WATCHER_APPLE_SYSTEM_SERVICE 0x0010 // fseventsd, coreservicesd, mds, revisiond",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

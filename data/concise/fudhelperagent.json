@@ -1,0 +1,17 @@
+{
+ "slug": "fudhelperagent",
+ "pairs": [
+  [
+   "Probably shows notifications to the logged-in user about firmware updates for Apple accessories, on behalf of the MobileAccessoryUpdater system.",
+   "Probably notifies the logged-in user about Apple accessory firmware updates for the MobileAccessoryUpdater system."
+  ],
+  [
+   "Its launchd job already appears in a list of launchctl services generated on macOS 10.15 Catalina (gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26). When it first appeared is not known.",
+   "Its launchd job is in a list of launchctl services generated on macOS 10.15 Catalina (gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26); its first appearance is not known."
+  ],
+  [
+   "Notifications about accessory firmware updates would probably not appear. Whether the updates themselves would still install is not known.",
+   "Accessory firmware update notifications would probably not appear; whether updates would still install is not known."
+  ]
+ ]
+}

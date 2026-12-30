@@ -1,0 +1,139 @@
+{
+ "slug": "localspeechrecognition",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs speech-to-text on the Mac itself for apps that use Apple's Speech framework, such as voice assistants, dictation tools and live transcription.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Speech.framework. Developers report that each SFSpeechRecognizer in an app opens its own connection to it, and that macOS runs a separate instance per app. A process sample in one report showed it running acoustic model inference on the Neural Engine. Its entitlements also cover the Neural Engine and the system model catalog.",
+ "features": [
+  "Apps that transcribe speech with Apple's Speech framework",
+  "Third-party dictation and voice assistant apps",
+  "Live transcription in meeting apps",
+  "Speech Recognition in Privacy & Security settings"
+ ],
+ "busy": [
+  {
+   "trigger": "An app is transcribing speech. A sample in one report showed acoustic model inference on the Neural Engine.",
+   "basis": "reported",
+   "source_url": "https://github.com/openclaw/openclaw/issues/133486"
+  },
+  {
+   "trigger": "An app creates a new SFSpeechRecognizer for every session. One user on macOS 26.6.2 saw about 42 GB of memory and 1 to 1.8 CPU cores in use. The reporter calls the cause inferred, not proven.",
+   "basis": "reported",
+   "source_url": "https://github.com/openclaw/openclaw/issues/133486"
+  }
+ ],
+ "normal": "In one report, instances serving other apps used 14 to 37 MB, while the faulty one grew to about 42 GB. That one kept working about 8 hours after the voice session ended, with no client attached. Heavy work long after all speech use has stopped points to a problem.",
+ "fixes": [
+  {
+   "step": "Find the app that uses speech recognition and turn off its access in System Settings > Privacy & Security > Speech Recognition.",
+   "risk": "Voice features in that app stop working until you turn access back on. It may not end an instance that is already stuck.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/control-access-to-speech-recognition-on-mac-mchl48fbbd25/mac"
+  },
+  {
+   "step": "If one instance keeps growing after speech use has ended, quit it in Activity Monitor. One user got about 40 GB back this way, and macOS started it again on demand.",
+   "risk": "Any transcription in progress is cut off. On macOS 26, some apps then failed to transcribe until they were relaunched.",
+   "basis": "reported",
+   "source_url": "https://github.com/openclaw/openclaw/issues/133486"
+  },
+  {
+   "step": "Developers: keep one SFSpeechRecognizer and reuse it, and replace it only when the language changes. OpenClaw made this change in September 2026.",
+   "risk": "The project says this does not prove that every cause of the memory growth is fixed.",
+   "basis": "reported",
+   "source_url": "https://github.com/openclaw/openclaw/pull/135401"
+  },
+  {
+   "step": "Developers on macOS 26: decide whether a language is ready from SpeechTranscriber.installedLocales, not from the reservation status, which can be wrong after this service exits.",
+   "risk": "This is a code change in the app. One project reports that it passed tests on macOS 26.6.2 and 27.0.1.",
+   "basis": "reported",
+   "source_url": "https://github.com/steerlabs/opensteer/pull/396"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Speech Recognition turns speech recognition access on or off for each app. No single switch for this process is known.",
+ "breaks": [
+  {
+   "what": "Speech-to-text in apps that use the Speech framework fails. Developers logged XPC error 4099 when an app could not connect to this service.",
+   "basis": "reported",
+   "source_url": "https://github.com/saurabhav88/EnviousWispr/issues/4937"
+  },
+  {
+   "what": "On macOS 26, after the service exits, an app's language reservations can stay wrong until the app is relaunched. Some apps then wrongly say a speech model must be downloaded.",
+   "basis": "reported",
+   "source_url": "https://github.com/steerlabs/opensteer/pull/396"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The process name appears in an iOS 16.7.2 log posted in October 2023. Developers report that macOS 26 mishandles language reservations after this service exits, and that macOS 27 does not have this problem.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openclaw/openclaw/issues/133486",
+   "title": "macOS Talk Mode leaks localspeechrecognition: new SFSpeechRecognizer per session grows the service to 42 GB RSS",
+   "site": "GitHub (openclaw)",
+   "date": "2026-08-30",
+   "adds": "Detailed logs, timeline and process sample of a runaway instance. Closed as stale, not confirmed fixed.",
+   "quote": "macOS Talk Mode leaks localspeechrecognition: new SFSpeechRecognizer per session grows the service to 42 GB RSS",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/steerlabs/opensteer/pull/396",
+   "title": "fix: decide Apple dictation readiness from installed locales",
+   "site": "GitHub (steerlabs)",
+   "date": "2026-11-02",
+   "adds": "Explains what goes wrong in an app when the idle service is killed, with tests on macOS 26 and 27.",
+   "quote": "the kernel idle-kills it after about 30 minutes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/saurabhav88/EnviousWispr/issues/4937",
+   "title": "Live Preview shows no words for most macOS 26 users (session refuses to start)",
+   "site": "GitHub (EnviousWispr)",
+   "date": "2026-11-24",
+   "adds": "Shows the exact connection error and launch times of the service on an affected Mac.",
+   "quote": "com.apple.speech.localspeechrecognition:SpeechFramework Failed to connect with remote process: NSCocoaErrorDomain 4099",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/saurabhav88/EnviousWispr/pull/4938",
+   "title": "fix(live-preview): keep working when macOS 26 loses the language claim (#4937)",
+   "site": "GitHub (EnviousWispr)",
+   "date": "2026-11-24",
+   "adds": "The app-side fix: keep transcribing without a language claim after the service exits.",
+   "quote": "After Apple's per-app speech helper (`localspeechrecognition`) exits",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/715516",
+   "title": "Error throws while using the speech recognition service in my app",
+   "site": "Apple Developer Forums",
+   "date": "2022-09",
+   "adds": "Apple engineer ties errors 1101 and 1107 to XPC trouble. An iOS log shows a memory limit kill.",
+   "quote": "EXC_RESOURCE -> localspeechrecognition[17858] exceeded mem limit: ActiveSoft 300 MB (non-fatal)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

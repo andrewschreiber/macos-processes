@@ -1,0 +1,35 @@
+{
+ "slug": "historicalaudiod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Hey Siri stops working while the Sapphire app runs, update Sapphire. Its developer says the latest update fixes an error that counted historicalaudiod as an app using the microphone. Risk: Low. It changes only the third-party app, not the daemon. It does not help if you do not use Sapphire.",
+   "url": "https://github.com/cshariq/Sapphire/issues/176",
+   "verdict": "supported",
+   "why": "The issue reports Hey Siri failing while Sapphire runs because historicalaudiod was counted as a microphone-using app. The owner wrote on Oct 16, 2026 that the issue is fixed in the latest update and closed it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Mic usage detector counts `historicalaudiod` and opens the mic, which blocks \"Hey Siri\" · Issue #176\" (2026-09-26) is about this process (score 2/2). Logs show how a third-party microphone monitor misread this daemon and blocked Hey Siri. The developer later fixed the app. Quote: PID 585 is /usr/libexec/historicalaudiod, a macOS daemon that keeps an input stream open all the time.",
+   "url": "https://github.com/cshariq/Sapphire/issues/176",
+   "verdict": "supported",
+   "why": "The title, the date (Sep 26, 2026) and the quote match, apart from code formatting around the path. The issue is about Sapphire misreading historicalaudiod, and the owner later said it was fixed.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

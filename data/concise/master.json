@@ -1,0 +1,85 @@
+{
+ "slug": "master",
+ "pairs": [
+  [
+   "Runs Postfix, the mail server built into macOS. It starts the Postfix helper processes that queue, send and deliver mail when they are needed.",
+   "Runs Postfix, the mail server built into macOS, and starts its helpers to queue, send and deliver mail when needed."
+  ],
+  [
+   "master is the parent of the other Postfix daemons, and its settings file master.cf controls which ones it may start. In Apple's published source, launchd starts it when a file appears in the Postfix maildrop folder and passes \"-e 60\". That option makes master exit after 60 seconds. Apple Developer Technical Support calls the built-in Postfix an implementation detail and advises people who ship a mail server to embed their own copy.",
+   "Its settings file master.cf controls which Postfix daemons it may start. Apple Developer Technical Support calls the built-in Postfix an implementation detail and advises people who ship a mail server to embed their own copy."
+  ],
+  [
+   "Apple updated Postfix to version 3.2.2 in macOS High Sierra 10.13. A user reported that macOS 12.5 still had 3.2.2.",
+   "macOS High Sierra 10.13 updated Postfix to 3.2.2, and a user reported the same version in macOS 12.5."
+  ],
+  [
+   "A short run that ends by itself fits Apple's published launchd job, which tells master to exit after 60 seconds. If it keeps coming back, files may be stuck in the maildrop folder.",
+   "A short run fits Apple's published launchd job, which passes \"-e 60\" to make master exit after 60 seconds. If it keeps coming back, files may be stuck in the maildrop folder."
+  ],
+  [
+   "Its Postfix services can send and receive mail over the network. A Mojave user reported that Apple's copy held ports 25 and 587 for about 60 seconds at boot, which blocked a second mail server.",
+   "Its services can send and receive mail over the network. A Mojave user reported that Apple's copy held ports 25 and 587 for about 60 seconds at boot, blocking a second mail server."
+  ],
+  [
+   "A file is waiting in the maildrop folder. launchd watches that folder and starts master when it is not empty.",
+   "launchd starts master when a file is waiting in the maildrop folder."
+  ],
+  [
+   "Stale files stay in the maildrop folder, so master exits and starts again repeatedly. One macOS 12 user found four empty files from the year before.",
+   "Stale files in the maildrop folder make master exit and restart repeatedly. One macOS 12 user found four empty files from the year before."
+  ],
+  [
+   "A file in this folder can be a message that was not sent yet. Deleting it loses that message.",
+   "Deleting a file can lose an unsent message."
+  ],
+  [
+   "If you run your own mail server, disable Apple's job with: sudo launchctl disable system/com.apple.postfix.master. A Sequoia user reported that this solved it, together with disabling com.apple.postfix.newaliases.",
+   "If you run your own mail server, use: sudo launchctl disable system/com.apple.postfix.master. A Sequoia user reported that this, together with disabling com.apple.postfix.newaliases, solved it."
+  ],
+  [
+   "Mail handed to the built-in Postfix stays in the queue. Another guide says the job still starts at the next boot, so check after a restart.",
+   "Mail handed to the built-in Postfix stays queued. Another guide says the job still starts at the next boot, so check after a restart."
+  ],
+  [
+   "To keep Postfix running all the time, create your own job in /Library/LaunchDaemons with a different label and without the \"-e 60\" arguments. Apple's own job file is on the read-only system volume.",
+   "To keep Postfix running all the time, create your own job in /Library/LaunchDaemons with a different label and without the \"-e 60\" arguments."
+  ],
+  [
+   "Apple says built-in services can change in incompatible ways.",
+   "Apple says built-in services can change incompatibly."
+  ],
+  [
+   "Mail handed to the built-in Postfix by command line tools or scripts waits in the queue and is not processed.",
+   "Mail that command line tools or scripts hand to the built-in Postfix stays queued and unprocessed."
+  ],
+  [
+   "Postfix settings file. The guide adds its own configuration directives at the end of it.",
+   "Postfix settings file, where the guide adds its own directives at the end."
+  ],
+  [
+   "Folder for new outgoing mail. launchd starts master when it contains files.",
+   "Folder for new outgoing mail."
+  ],
+  [
+   "Apple's launchd job for this process, on the read-only system volume.",
+   "Apple's launchd job, on the read-only system volume."
+  ],
+  [
+   "Follows a repeating Postfix launch on macOS 12 to leftover maildrop files and explains both launchd jobs.",
+   "Traces repeating Postfix launches on macOS 12 to leftover maildrop files and explains both launchd jobs."
+  ],
+  [
+   "Has Apple's position on the built-in Postfix and a complete replacement launchd job from a Sequoia user.",
+   "Apple's position on the built-in Postfix, plus a Sequoia user's complete replacement launchd job."
+  ],
+  [
+   "Describes the boot time port conflict between Apple's Postfix and a MacPorts copy on Mojave.",
+   "Describes the boot time port conflict with a MacPorts copy on Mojave."
+  ],
+  [
+   "Deprecated guide to a separate configuration folder and custom job on macOS 11 and 12. Its boot scripts are marked incorrect.",
+   "Deprecated guide to a separate configuration folder and custom job on macOS 11 and 12, with boot scripts marked incorrect."
+  ]
+ ]
+}

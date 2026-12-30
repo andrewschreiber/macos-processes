@@ -1,0 +1,29 @@
+{
+ "slug": "startupdiskhelper",
+ "pairs": [
+  [
+   "Does the privileged work for Startup Disk settings, where you choose which disk or system the Mac starts from.",
+   "Does the privileged work for Startup Disk settings, where you choose the disk or system the Mac starts from."
+  ],
+  [
+   "Apple's Mojave man page calls it a helper that the Startup Disk preference pane uses for privileged operations, and says it is not meant to be run directly. In macOS 27.3 it is a launchd daemon that runs as root and offers the Mach service com.apple.startupdiskhelper. Its entitlements cover system NVRAM, the recovery boot mode, bootability, FileVault keys, and volume ownership and secure token records in Open Directory.",
+   "Apple's Mojave man page says it is not meant to be run directly. In macOS 27.3 it is a launchd daemon that runs as root, offers the Mach service com.apple.startupdiskhelper, and has entitlements for system NVRAM, the recovery boot mode, bootability, FileVault keys, and volume ownership and secure token records in Open Directory."
+  ],
+  [
+   "macOS Mojave included a man page for it, dated November 11, 2016. macOS 27.3 has no man page for it.",
+   "macOS Mojave had a man page for it, dated November 11, 2016; macOS 27.3 has none."
+  ],
+  [
+   "Probably starts work when someone opens Startup Disk settings or selects another startup disk.",
+   "Probably when someone opens Startup Disk settings or selects another startup disk."
+  ],
+  [
+   "Changing the startup disk in System Settings would probably fail, because the pane relies on this helper for its privileged operations.",
+   "Changing the startup disk in System Settings would probably fail."
+  ],
+  [
+   "A copy of Apple's own short man page, which macOS 27.3 no longer includes.",
+   "A copy of Apple's short man page."
+  ]
+ ]
+}

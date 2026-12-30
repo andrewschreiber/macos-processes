@@ -1,0 +1,53 @@
+{
+ "slug": "coreauthd",
+ "pairs": [
+  [
+   "Runs Apple's LocalAuthentication service. It keeps track of authentication sessions and shows the prompts that ask for Touch ID or a password.",
+   "Runs Apple's LocalAuthentication service, which tracks authentication sessions and shows Touch ID and password prompts."
+  ],
+  [
+   "launchd defines two jobs for it: a daemon that runs as root and an agent that runs as the logged-in user. Seeing both is expected. Apps use the LocalAuthentication framework to ask for authentication, and Apple says they receive only a success or failure result. Apple also says the Secure Enclave manages the fingerprint data, out of reach of apps and the operating system.",
+   "Apple says apps using the LocalAuthentication framework receive only a success or failure result. It also says the Secure Enclave manages the fingerprint data, out of reach of apps and the operating system."
+  ],
+  [
+   "Its man page is dated January 17, 2017. How-To Geek described the process in December 2017. No source found says when it first appeared.",
+   "Its man page is dated January 17, 2017, and How-To Geek described it in December 2017. No source found says when it first appeared."
+  ],
+  [
+   "System Settings > Touch ID & Password turns individual uses of Touch ID and Apple Watch on or off. It does not turn off coreauthd itself.",
+   "System Settings > Touch ID & Password turns individual uses of Touch ID and Apple Watch on or off, but not coreauthd itself."
+  ],
+  [
+   "An app or a system feature asks the user to authenticate, so it creates a context and shows a prompt.",
+   "An app or system feature asks the user to authenticate."
+  ],
+  [
+   "Touch ID and password prompts that apps request through LocalAuthentication would probably fail or not appear.",
+   "Touch ID and password prompts requested through LocalAuthentication would probably fail or not appear."
+  ],
+  [
+   "Approving app requests with Apple Watch would probably fail, because logs show coreauthd choosing the Touch ID or Watch method.",
+   "Approving app requests with Apple Watch would probably fail, because logs show coreauthd choosing between Touch ID and Watch."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false stops Touch ID from unlocking the Mac. Available from macOS 10.12.4.",
+   "In com.apple.applicationaccess, false stops Touch ID from unlocking the Mac (macOS 10.12.4 or later)."
+  ],
+  [
+   "Log lines from macOS 27.0.1 show how a request made as root can lose the Touch ID option.",
+   "macOS 27.0.1 logs show how a request made as root can lose the Touch ID option."
+  ],
+  [
+   "Logs of a prompt that times out after logout and login on macOS 10.15.4. Apple's engineer asked for a bug report.",
+   "Logs of a prompt timing out after logout and login on macOS 10.15.4; Apple's engineer asked for a bug report."
+  ],
+  [
+   "Sample audit record for defenders: a successful Touch ID authentication logged with coreauthd as the process, on macOS 10.15.",
+   "Sample audit record for defenders: a successful Touch ID authentication logged under coreauthd on macOS 10.15."
+  ],
+  [
+   "Plain explanation for Mac users, including the claim that it manages how long elevated permissions last.",
+   "Plain explanation for Mac users, claiming it manages how long elevated permissions last."
+  ]
+ ]
+}

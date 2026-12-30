@@ -1,0 +1,97 @@
+{
+ "slug": "screencaptureui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the interface for the Mac's built-in screenshots and screen recordings. Apple's manual page calls it a daemon that presents the UI for screencapture.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user. One published guide says it draws the screenshot toolbar and the thumbnail that appears after a capture. Apple's manual page says it has no options and that users should not run it manually. It links Apple's MarkupUI and AVKit frameworks, which probably serve the editing and playback of captures.",
+ "features": [
+  "Screenshot toolbar (Shift-Command-5)",
+  "Floating screenshot thumbnail",
+  "Built-in screen recording",
+  "Markup of new screenshots"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the screenshot toolbar or thumbnail is frozen, search for screencaptureui in Activity Monitor, select it, and click the Stop button to quit it.",
+   "risk": "A capture that is still in progress, or shown only as a thumbnail and not yet saved, may be lost.",
+   "basis": "reported",
+   "source_url": "https://macepic.com/blog/screenshot-not-working-mac"
+  },
+  {
+   "step": "If screenshots stopped saving after an upgrade to macOS Tahoe, check whether the type setting in com.apple.screencapture is pdf, and change it to png.",
+   "risk": "New screenshots are saved as PNG instead of PDF. The report comes from one Mac admin.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/screenshot-bug-in-macos-tahoe-57450"
+  }
+ ],
+ "setting": "Press Shift-Command-5, click Options, and deselect Show Floating Thumbnail. This turns off only the thumbnail, not screenshots or the process.",
+ "breaks": [
+  {
+   "what": "Probably the screenshot toolbar and the floating thumbnail do not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Desktop",
+   "note": "Default place where finished screenshots are saved. The Options menu of the Screenshot app can change it.",
+   "source_url": "https://support.apple.com/en-us/102646"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowScreenShot (com.apple.applicationaccess)",
+   "effect": "If false, macOS disables saving screenshots and capturing screen recordings. It also stops the Classroom app from observing remote screens. Available from macOS 10.14.4.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Its manual page is dated July 4, 2018.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/DeweyMarco/shotpin",
+   "title": "ShotPin: keep macOS screenshots pinned in the corner",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes an undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6.",
+   "quote": "defaults write com.apple.screencaptureui thumbnailExpiration -float 600",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://cloudy.dev/code/mac-screenshot-floating-thumbnail-pro-tip/",
+   "title": "Mac screenshot floating thumbnail pro tip",
+   "site": "Tim's Tech Thoughts",
+   "date": "2023-01-25",
+   "adds": "Short tip on making the screenshot thumbnail stay for 30 seconds instead of 5.",
+   "quote": "defaults write com.apple.screencaptureui \"thumbnailExpiration\" -float 30 && killall SystemUIServer",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/churris-x/macos-screencapture-fix",
+   "title": "macos-screencapture-fix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Workaround for a thumbnail setting that keeps turning itself back on. It names this agent as a possible cause to test.",
+   "quote": "launchctl disable gui/501/com.apple.screencaptureui.agent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

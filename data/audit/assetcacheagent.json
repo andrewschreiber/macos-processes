@@ -1,0 +1,87 @@
+{
+ "slug": "assetcacheagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If content caching alerts are unwanted on a managed Mac, check the profile for DisplayAlerts and set it to false. Risk: You no longer see alerts about exceptional conditions in the cache.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml",
+   "verdict": "supported",
+   "why": "The page defines DisplayAlerts as a boolean, default false. If true, content caching shows exceptional conditions as system notifications. Setting it to false stops those alerts. The page also marks this profile payload as deprecated in macOS 27.0.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "If this Mac does not need to serve a cache, turn off Content Caching in System Settings > General > Sharing. Risk: Other devices can no longer get cached content from this Mac. A profile with AutoActivation prevents turning it off.",
+   "url": "https://support.apple.com/guide/mac-help/mchl3b6c3720",
+   "verdict": "overstated",
+   "why": "The page supports the step: System Settings > General > Sharing, then turn off Content Caching. In the text I retrieved, it says nothing about a profile or AutoActivation preventing this. That fact is in the com.apple.AssetCache.managed YAML, not on the cited page.",
+   "fix": "If this Mac does not need to serve a cache, turn off Content Caching in System Settings > General > Sharing.",
+   "risk": "Other devices can no longer get cached content from this Mac.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "DisplayAlerts (com.apple.AssetCache.managed): If true, content caching shows exceptional conditions as system notifications. The default is false. Available since macOS 10.15.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml",
+   "verdict": "supported",
+   "why": "The page lists DisplayAlerts as introduced in macOS 10.15 with default false, and says that true displays exceptional conditions (alerts) as system notifications.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "AutoActivation (com.apple.AssetCache.managed): If true, macOS turns on the content cache when possible and prevents disabling it. Removing the profile does not turn the cache off.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml",
+   "verdict": "supported",
+   "why": "The page says true automatically activates the content cache when possible and prevents disabling it, and that removing the profile doesn't deactivate the cache.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "allowContentCaching (com.apple.applicationaccess): If false, macOS disables content caching. The default is true. Not supported on the user channel.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The page says that if false, the system disables content caching, that the default is true, and that the restriction is not supported on the user channel.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Content caching declarative configuration for Apple devices\" (null) is about this process (score 1/2). Lists the macOS 27 declarative settings for content caching, including the one for alerts. Quote: If turned on, content caching displays exceptional conditions (alerts) as system notifications.",
+   "url": "https://support.apple.com/guide/deployment/depa23d42e67/web",
+   "verdict": "supported",
+   "why": "The title and quote match the page. It gives macOS 27 as the minimum version and has a Display alerts setting. It covers the content caching feature but does not name AssetCacheAgent, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

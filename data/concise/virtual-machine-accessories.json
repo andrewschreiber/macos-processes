@@ -1,0 +1,61 @@
+{
+ "slug": "virtual-machine-accessories",
+ "pairs": [
+  [
+   "Probably shows the Virtual Machine Accessories item in the menu bar, where you choose whether a USB device goes to a virtual machine app or stays with your Mac.",
+   "Probably shows the menu bar item where you choose whether a USB device goes to a virtual machine app or your Mac."
+  ],
+  [
+   "Apple lists the AccessoryAccess framework as available from macOS 27.0. The macOS 27 release notes list two fixed issues: it did not work inside App Sandbox, and it was not supported within a macOS virtual machine.",
+   "Apple lists AccessoryAccess as available from macOS 27.0, whose release notes list two fixed issues: it did not work inside App Sandbox or within a macOS virtual machine."
+  ],
+  [
+   "The menu is expected when a virtual machine app has asked for USB devices and a matching one is connected. A USB drive attached to a virtual machine is unmounted on the host, and it mounts again after release.",
+   "The menu is expected when a virtual machine app has asked for USB devices and a matching one is connected. An attached USB drive is unmounted on the host and mounts again after release."
+  ],
+  [
+   "A USB device that matches an app's request is connected, and the accessory menu appears.",
+   "A USB device matching an app's request is connected, and the menu appears."
+  ],
+  [
+   "If a USB drive vanished from the Mac after you attached it to a virtual machine, eject it inside the virtual machine. Then use the accessory menu to release it to the Mac.",
+   "If a USB drive vanished from the Mac after you attached it to a virtual machine, eject it there, then release it to the Mac in the accessory menu."
+  ],
+  [
+   "The virtual machine loses access to the drive. Apple's demo safely ejects it in the guest before releasing it.",
+   "The virtual machine loses the drive. Apple's demo safely ejects it in the guest first."
+  ],
+  [
+   "If a device does not reach the virtual machine, open the menu and choose the Use with row for that app. Tools started from a shell can appear as the terminal app.",
+   "If a device does not reach the virtual machine, choose that app's Use with row in the menu. Tools started from a shell can appear as the terminal app."
+  ],
+  [
+   "macOS remembers one app per device, so the choice may stay in place until you change it.",
+   "macOS remembers one app per device, so the choice may persist until changed."
+  ],
+  [
+   "Probably the menu for attaching USB devices to virtual machine apps, or releasing them to the Mac, would be missing. One developer reports that no API can assign a device, so a person must choose.",
+   "Probably the menu for attaching or releasing USB devices would be missing. One developer reports that no API can assign a device, so a person must choose."
+  ],
+  [
+   "Apple demonstrates the accessory menu with a USB drive and explains when it appears.",
+   "Apple demonstrates the menu with a USB drive and explains when it appears."
+  ],
+  [
+   "User-level steps for a stuck attach, including Macs reached only over SSH.",
+   "Steps for a stuck attach, including on Macs reached only over SSH."
+  ],
+  [
+   "Shows the menu step for a command-line tool, where the terminal app is the one to select.",
+   "Shows the menu step for a command-line tool, where you select the terminal app."
+  ],
+  [
+   "Explains how UTM uses the menu's assignments and what happens on suspend and resume.",
+   "Explains how UTM uses the menu's assignments and handles suspend and resume."
+  ],
+  [
+   "Apple's reference for the framework that contains this app.",
+   "Apple's reference for the parent framework."
+  ]
+ ]
+}

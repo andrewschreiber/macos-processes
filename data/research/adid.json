@@ -1,0 +1,21 @@
+{
+ "slug": "adid",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service for Apple's private CoreADI framework, which outside researchers link to device provisioning and one-time codes for Apple Account sign-in.",
+ "summary_basis": "inferred",
+ "role": "Apple does not document this daemon. launchd keeps it alive under the _fpsd system account, so it starts again if it quits. Its two entitlements give access to FairPlay kernel interfaces. Third-party research says the ADI library family produces one-time codes for Apple's sign-in servers, but that research does not name this daemon, so the link is an inference.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is not new. A developer's blog post from May 2019 shows adid at the same path inside CoreADI.framework. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

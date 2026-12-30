@@ -1,0 +1,68 @@
+{
+ "slug": "ipconfigurationhelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads and parses network configuration data for configd, the macOS network configuration daemon. It runs without root rights and starts only when asked.",
+ "summary_basis": "documented",
+ "role": "The IPConfiguration agent inside configd runs as root and hands this work to the helper, which does not run as a privileged user. Apple's published source shows one job: fetching extra details about a network's provisioning domain (PvD) as JSON over HTTPS, as described in RFC 8801. The helper checks the reply and passes the result back over XPC. The source accepts only clients that hold a private Apple entitlement.",
+ "features": [
+  "Network connections (Wi-Fi and Ethernet)",
+  "IPv6 automatic configuration"
+ ],
+ "busy": [
+  {
+   "trigger": "The IPConfiguration agent in configd asks it to download or parse configuration data from the network.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/IPConfigurationHelper.8.html"
+  },
+  {
+   "trigger": "Probably joining a network whose IPv6 router advertises a provisioning domain with extra information to fetch.",
+   "basis": "inferred",
+   "source_url": "https://www.rfc-editor.org/rfc/rfc8801"
+  }
+ ],
+ "normal": "It is an on-demand XPC service, so it is normal for it to appear only at times. Apple's source switches it to the unprivileged user nobody at launch. The man page says users should not launch it manually.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably macOS would not get the additional provisioning domain information that some IPv6 networks offer.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/IPConfigurationHelper/IPHPvDInfoRequestServer.m"
+  }
+ ],
+ "files": [],
+ "network": "In Apple's published source, it sends an HTTPS GET to https://<PvD ID>/.well-known/pvd, bound to the network interface that configd names. The PvD ID is a domain name supplied by the network, so the host varies. The session is ephemeral and stores no HTTP cache or cookies.",
+ "mdm": [],
+ "history": "It first appeared in macOS 15.0, according to its man page.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/bootp/tree/main/IPConfigurationHelper",
+   "title": "IPConfigurationHelper source folder in bootp",
+   "site": "GitHub (Apple OSS Distributions)",
+   "date": null,
+   "adds": "Apple's own source code, with the request, the validation rules and the privilege drop.",
+   "quote": "IPConfigurationHelper.8, IPHPvDInfoRequestServer.m, IPHXPCServer.m",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.rfc-editor.org/rfc/rfc8801",
+   "title": "RFC 8801: Discovering Provisioning Domain Names and Data",
+   "site": "RFC Editor",
+   "date": null,
+   "adds": "The standard behind the HTTPS request. It explains when a host may fetch the data and what the JSON contains.",
+   "quote": "MAY attempt to retrieve the PvD Additional Information",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

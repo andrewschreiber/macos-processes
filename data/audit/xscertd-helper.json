@@ -1,0 +1,48 @@
+{
+ "slug": "xscertd-helper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "On macOS Server 5.3 or earlier, if logs mention getCACerts, open Keychain Access. Check that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control. Risk: This changes which programs can use the certificate authority's private keys. Add only the exact paths that Apple lists. The article is archived and does not cover current macOS.",
+   "url": "https://support.apple.com/en-mo/101266",
+   "verdict": "supported",
+   "why": "The archived Apple article for macOS Server 5.3 and earlier says getCACerts log messages suggest an Access Control problem. It has you confirm that xscertd-helper is allowed on the private keys of the root and intermediate CA identities, and gives the path /usr/libexec/xscertd-helper.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Verify your certificates for macOS Server 5.3 and earlier\" (2024-06-07) is about this process (score 1/2). Apple's full steps for checking which tools can use the Open Directory certificate authority keys. Quote: For the xscertd-helper item, enter the path /usr/libexec/xscertd-helper",
+   "url": "https://support.apple.com/en-mo/101266",
+   "verdict": "supported",
+   "why": "Title, date (June 7, 2024) and quote match the page. xscertd-helper is one of four tools covered, with slapconfig, xscertadmin and servermgrd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"mojave man page for xscertd\" (2019-06-01) is about this process (score 1/2). Man page of the parent daemon that this helper serves. Quote: xscertd is a daemon which signs certificate requests and distributes CRLs using the SCEP protocol.",
+   "url": "https://www.unix.com/man-page/mojave/8/xscertd/",
+   "verdict": "overstated",
+   "why": "The title, date and quote match, but the page never mentions xscertd-helper. It is a two-sentence description of xscertd, so it does not treat the helper's work in depth, and it does not state the parent and helper relationship.",
+   "fix": "Short man page for xscertd, the certificate signing daemon. It does not mention the helper.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

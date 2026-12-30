@@ -1,0 +1,61 @@
+{
+ "slug": "previewshell",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If Xcode shows \"PreviewShell quit unexpectedly\" and the canvas stays broken, run: xcrun simctl --set previews shutdown all. Then reload the preview. An Apple engineer gave this step for Xcode 16. Risk: It shuts down all simulators in the previews device set, so running previews stop. It acts on simulators and may not help with previews that run directly on the Mac.",
+   "url": "https://developer.apple.com/forums/thread/762993",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 429 (Too Many Requests) on every attempt, so the command, the Apple engineer attribution and the Xcode version were not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Quit Xcode and open it again. The Apple engineer in the thread confirmed that this also works around the broken canvas. Risk: Running builds, debug sessions and previews stop. The crash can come back.",
+   "url": "https://developer.apple.com/forums/thread/762993",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 429 on every attempt, so the engineer's confirmation of the restart workaround was not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "In Xcode, turn on Editor > Canvas > Use Legacy Previews Execution. One developer said this stopped the crashes in Xcode 16. Risk: Previews use the older execution method. This is one person's result, and the option may differ in newer Xcode versions.",
+   "url": "https://developer.apple.com/forums/thread/762993",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 429 on every attempt, so the legacy previews report and the menu path were not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"PreviewShell crashes and breaks the preview canvas\" (2024-08) is about this process (score 2/2). An Apple engineer confirms a known issue in Xcode 16, and developers compare workarounds. The macOS version is not stated. Quote: Since the first beta of Xcode 16, randomly when editing a SwiftUI view a crash report opens with the message \"PreviewShell quit unexpectedly.\"",
+   "url": "https://developer.apple.com/forums/thread/762993",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 429 on every attempt, so the quote, date, description and score were not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

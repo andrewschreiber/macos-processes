@@ -1,0 +1,57 @@
+{
+ "slug": "sessionlogoutd",
+ "pairs": [
+  [
+   "Helps finish a user logout. The login window starts it near the end of the logout sequence, and it records the logout in system logs.",
+   "Helps finish a user logout: the login window starts it near the end, and it records the logout in system logs."
+  ],
+  [
+   "It is a launchd daemon that runs as root. An analysis of the logout sequence lists a loginwindow state named Startsessionlogoutd as step 10, after the user confirms the logout. An audit log sample from macOS 10.15 shows it as the process behind a successful AUE_logout event, with launchd as its parent. Its entitlements also cover user personas, privacy permissions (TCC) and startup settings in NVRAM, but no source found explains how it uses them.",
+   "This launchd daemon runs as root; one analysis lists the loginwindow state Startsessionlogoutd as step 10, after the user confirms the logout. Its entitlements also cover user personas, privacy permissions (TCC) and startup settings in NVRAM, but no source found explains how it uses them."
+  ],
+  [
+   "First appearance not known. It shows up in a macOS Sierra log published in 2017. A 2026 test on macOS 26.6.2 no longer found its older message \"logout is complete\", but still found \"Setting lastUserName\".",
+   "First appearance not known; it is in a macOS Sierra log published in 2017. A 2026 test on macOS 26.6.2 no longer found its older message \"logout is complete\", but still found \"Setting lastUserName\"."
+  ],
+  [
+   "Log entries from it around a logout are expected. In the system log they pair with the loginwindow login entries. One analysis says the logout states normally finish within about 0.5 seconds of confirmation.",
+   "Log entries around a logout are expected and pair with the loginwindow login entries. One analysis says the logout states normally finish within about 0.5 seconds of confirmation."
+  ],
+  [
+   "The Mac logs a user out after a set idle time. One admin found these logouts by searching the log for this process.",
+   "The Mac logs a user out after a set idle time, which one admin found by searching the log for this process."
+  ],
+  [
+   "If its log entries match logouts that nobody asked for, check the inactivity setting. In older macOS, open System Preferences > Security & Privacy > Advanced and untick \"Log out after\" if you do not want idle logouts.",
+   "If its log entries match logouts nobody asked for, check the inactivity setting. In older macOS, untick \"Log out after\" in System Preferences > Security & Privacy > Advanced to stop idle logouts."
+  ],
+  [
+   "An idle Mac then stays logged in. An organization may require this setting.",
+   "An idle Mac stays logged in; an organization may require this setting."
+  ],
+  [
+   "Logging out would probably not complete normally, because the login window starts this daemon as one of its logout steps.",
+   "Logging out would probably not complete normally."
+  ],
+  [
+   "For defenders: which of its log messages name the user, how noisy it is, and what changed between macOS versions.",
+   "For defenders: which log messages name the user, how noisy it is, and changes between macOS versions."
+  ],
+  [
+   "Lists the loginwindow logout states in order and shows where this daemon starts.",
+   "Lists the loginwindow logout states in order, including this daemon's start."
+  ],
+  [
+   "Shows a log search for this process that traced surprise logouts to the inactivity setting.",
+   "Log search for this process that traced surprise logouts to the inactivity setting."
+  ],
+  [
+   "Forensic guide to pairing login and logout entries in Mac logs.",
+   "Forensic guide to pairing Mac login and logout log entries."
+  ],
+  [
+   "Older look at logout log entries, including an error 5000 recorded at logout.",
+   "Older look at logout log entries, including an error 5000."
+  ]
+ ]
+}

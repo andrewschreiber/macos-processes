@@ -1,0 +1,35 @@
+{
+ "slug": "diskspaced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the warning repeats on a small disk, users lowered its limit to 10 GB with: defaults write com.apple.diskspaced minFreeSpace 10. The agent reads this only when it starts. Risk: You get less warning before the disk fills up. The key is not documented by Apple. The advice is from the Sierra era, another user believed the key was already gone, and we found no test on current macOS.",
+   "url": "https://qastack.id/apple/254485/silencing-your-disk-is-almost-full-notification",
+   "verdict": "supported",
+   "why": "The page gives this command to lower the free space limit to 10 GB, because the 20 GB default is too high for small SSDs. It says preferences are read only at startup. Another user believed the parameters no longer exist.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The almost full and full disk notifications stop, so a disk can fill up without this warning.",
+   "url": "https://qastack.id/apple/254485/silencing-your-disk-is-almost-full-notification",
+   "verdict": "overstated",
+   "why": "The page offers unloading or stopping the agent as a way to silence the almost full warning, and one user reported success on Sierra. Another said the commands had no effect on Mojave. The page does not state that a disk can then fill up without this warning.",
+   "fix": "The almost full disk notification may stop, as a user reported on Sierra. Another saw no effect on Mojave.",
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

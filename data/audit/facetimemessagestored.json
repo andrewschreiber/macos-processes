@@ -1,0 +1,100 @@
+{
+ "slug": "facetimemessagestored",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Group Containers/group.com.apple.FaceTime/com.apple.facetimemessagestored/Data Store/FaceTimeMessageStore-local.sqlitedb: Core Data SQLite database of messages, reported on macOS 26 and later. Recent records may be only in the write-ahead log beside it.",
+   "url": "https://github.com/mattt/iMCP/issues/252",
+   "verdict": "overstated",
+   "why": "The issue gives this path, the Core Data store and macOS 26+. It says only that the write-ahead log sits beside the database, not that recent records may be only there.",
+   "fix": "Core Data SQLite database of messages, reported on macOS 26 and later. Its write-ahead log sits beside it.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "Assets folder beside the database: Message audio and video files, named by record ID. Reported types are .amr, .m4a and .MOV. On macOS 27, carrier voicemails were seen as audio-only .MOV files.",
+   "url": "https://github.com/mattt/iMCP/pull/253",
+   "verdict": "overstated",
+   "why": "The PR supports the Assets folder, the .amr, .m4a and .MOV types, and audio-only .MOV carrier voicemails on macOS 27.2. It does not say that files are named by record ID.",
+   "fix": "Message audio and video files. Reported types are .amr, .m4a and .MOV. On macOS 27.2, carrier voicemails were seen as audio-only .MOV files.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Feature request: Visual Voicemail service (list, transcripts, and audio for carrier and FaceTime voicemails)\" (2026-09-28) is about this process (score 1/2). Describes the database, its message table and the media file layout, checked on a live Mac. Quote: On macOS 26+, the facetimemessagestored daemon mirrors carrier and FaceTime voicemails into a CoreData store at",
+   "url": "https://github.com/mattt/iMCP/issues/252",
+   "verdict": "supported",
+   "why": "The quote is on the page. The issue describes the store, the ZSTOREDMESSAGE table and the Assets layout, and says it was verified on a live Mac.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Add Visual Voicemail service\" (2026-09-28) is about this process (score 1/2). Reports tests on macOS 27.2, including the changed carrier voicemail format and missing transcripts. Quote: The facetimemessagestored daemon mirrors voicemails into a Core Data SQLite store inside the FaceTime group container",
+   "url": "https://github.com/mattt/iMCP/pull/253",
+   "verdict": "supported",
+   "why": "The PR names the daemon and holds the quoted sentence. It reports live tests on macOS 27.2, audio-only .MOV carrier voicemails and untranscribed messages.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"FTMSTOOL(8)\" (2024-12-31) is about this process (score 2/2). Copy of Apple's man page for the companion command-line tool. It names the message types stored. Quote: ftmstool is program that can be used to create, read, edit, and delete messages stored by facetimemessagestored.",
+   "url": "https://manp.gs/mac/1/ftmstool",
+   "verdict": "supported",
+   "why": "The page is FTMSTOOL(8), dated December 31, 2024. It holds the quote and names carrier voicemails, Live Voicemails and video messages.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"arraypress/swift-call-log\" (null) is about this process (score 1/2). Shows how the voicemail store sits next to call history, and that reading it needs Full Disk Access. Quote: Group Containers/group.com.apple.FaceTime/com.apple.facetimemessagestored/Data Store/FaceTimeMessageStore-local.sqlitedb",
+   "url": "https://github.com/arraypress/swift-call-log",
+   "verdict": "supported",
+   "why": "The README lists this store path beside the call history database and says that all of these stores sit behind Full Disk Access.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"Add FaceTime Messages\" (2026-11-01) is about this process (score 1/2). Forensic parser for the same database on iOS, with tests on how records match media files. Quote: Adds FaceTime Messages, read from FaceTimeMessageStore-local.sqlitedb, which nothing parsed before.",
+   "url": "https://github.com/abrignoni/iLEAPP/pull/2652",
+   "verdict": "supported",
+   "why": "The PR holds the quote, covers iOS 17.2 and later, and reports that media files matched record UUIDs in 17 of 17 test rows. It does not name the process, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

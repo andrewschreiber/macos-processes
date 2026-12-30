@@ -1,0 +1,17 @@
+{
+ "slug": "uarpassetmanagerserviceicloud",
+ "pairs": [
+  [
+   "Probably fetches firmware update files for accessories from Apple's iCloud servers, on behalf of the UARPAssetManager framework.",
+   "Probably fetches accessory firmware updates from Apple's iCloud servers for the UARPAssetManager framework."
+  ],
+  [
+   "Probably connects to Apple's CloudKit servers to look for and download accessory firmware. This is inferred from its CloudKit framework link and its iCloud and network client entitlements. The exact hosts are not known.",
+   "Probably connects to Apple's CloudKit servers to find and download accessory firmware, inferred from its CloudKit framework link and its iCloud and network client entitlements. The exact hosts are not known."
+  ],
+  [
+   "Accessory firmware updates that are delivered through iCloud would probably not be found or downloaded by this Mac.",
+   "This Mac would probably not find or download accessory firmware updates delivered through iCloud."
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "slug": "userfsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages file systems that run in user space instead of in the kernel. It loads UVFSService, the helper that reads external drives in formats such as FAT and exFAT.",
+ "summary_basis": "reported",
+ "role": "userfsd is a launchd daemon that runs as root. A 2022 look at macOS Ventura found that it loads UVFSService, which in turn loads the \"livefiles\" plug-ins for FAT, exFAT and NTFS. Volumes mounted this way showed the type \"lifs\" in the output of the mount command. Newer macOS versions also have FSKit, and we found no source that says which formats still go through userfsd in macOS 27.",
+ "features": [
+  "External USB drives and memory cards",
+  "FAT and exFAT volumes",
+  "Mounting volumes in Finder and Disk Utility"
+ ],
+ "busy": [
+  {
+   "trigger": "An external SSD is connected. One user reported constant reads, up to 2 TB per day, and could not tell whether userfsd or Spotlight was the cause.",
+   "basis": "reported",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/256160624"
+  },
+  {
+   "trigger": "An exFAT drive freezes during heavy use, such as a backup. A restic user saw the related helper UVFSService, not userfsd itself, at 100% CPU.",
+   "basis": "reported",
+   "source_url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an exFAT drive hangs and UVFSService stays at high CPU, first stop the app that uses the drive and try to eject it. One user ended the hang by force-quitting UVFSService.",
+   "risk": "Force-quitting UVFSService unmounts the drive. Data that is still being written can be lost or damaged.",
+   "basis": "reported",
+   "source_url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Volumes that depend on user-space file system plug-ins would probably not mount, or would stop responding. On macOS Ventura these included FAT and exFAT drives.",
+   "basis": "inferred",
+   "source_url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A June 2022 article described userfsd and UVFSService handling external drives in macOS Ventura. Apple's macOS Sonoma release notes, as quoted by Michael Tsai, describe file system services that run in user space instead of as kernel extensions.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/",
+   "title": "Quick look at user mode file systems on macOS Ventura",
+   "site": "threedots.ovh",
+   "date": "2022-06-09",
+   "adds": "Shows how userfsd, UVFSService and the file system plug-ins fit together, with command output and entitlements.",
+   "quote": "Those are loaded by the UVFSService process, which is itself loaded by userfsd.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673",
+   "title": "Mac issues with ExFAT external hard drive",
+   "site": "forum.restic.net",
+   "date": "2024-11-05",
+   "adds": "Follows exFAT hangs during backups and ties them to UVFSService, the helper that userfsd loads.",
+   "quote": "I also noticed that after the problem occured, UVFSService was running at 100% CPU.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/",
+   "title": "macOS 14 Sonoma vs. exFAT",
+   "site": "mjtsai.com",
+   "date": "2024-04-17",
+   "adds": "Quotes Apple's release note on the move to user space and collects reports of exFAT mounting trouble in Sonoma.",
+   "quote": "services running in user-space instead of by kernel extensions.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.iru.com/blog/macos-audit-story-part1",
+   "title": "macOS audit story part 1",
+   "site": "iru.com",
+   "date": "2024-11-08",
+   "adds": "Explains a fixed flaw in how macOS mounted user-space file systems. It does not name userfsd.",
+   "quote": "The vulnerability existed in the handling of UserFS file systems.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

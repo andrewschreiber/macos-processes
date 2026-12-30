@@ -1,0 +1,33 @@
+{
+ "slug": "thermaltrap",
+ "pairs": [
+  [
+   "Shows a warning to the user when the Mac's temperature exceeds usable limits.",
+   "Warns the user when the Mac's temperature exceeds usable limits."
+  ],
+  [
+   "The man page in macOS 27.3 is dated November 10, 2016. The app is older than that: a MacRumors forum reply reports it in a fresh install of OS X 10.10.5.",
+   "The man page in macOS 27.3 is dated November 10, 2016, but a MacRumors forum reply reports the app in a fresh install of OS X 10.10.5."
+  ],
+  [
+   "Use a Mac laptop on a stable surface with good ventilation, where the air is between 50 and 95 degrees F (10 and 35 degrees C).",
+   "Use a Mac laptop on a stable, well-ventilated surface, in air between 50 and 95 degrees F (10 and 35 degrees C)."
+  ],
+  [
+   "None known. This addresses the heat, not the process.",
+   "None known; addresses the heat, not the process."
+  ],
+  [
+   "If a Mac laptop gets warm without demanding work, open Activity Monitor and check CPU activity to find the app that is causing the load.",
+   "If a Mac laptop gets warm without demanding work, check CPU activity in Activity Monitor to find the app causing the load."
+  ],
+  [
+   "Looking is harmless. Quitting an app you find there can lose unsaved work.",
+   "Looking is harmless; quitting an app can lose unsaved work."
+  ],
+  [
+   "The user would probably not see the thermal warnings that this app presents.",
+   "The user would probably not see its thermal warnings."
+  ]
+ ]
+}

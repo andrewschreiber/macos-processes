@@ -1,0 +1,29 @@
+{
+ "slug": "com.apple.cloudphotosconfiguration",
+ "pairs": [
+  [
+   "Probably a helper that reports and changes iCloud Photos setup on this Mac, such as its on or off status and which library is the system photo library.",
+   "Probably a helper that reports and changes iCloud Photos setup, such as its status and which library is the system photo library."
+  ],
+  [
+   "It is an XPC service inside Apple's private CloudPhotoServices framework, and no launchd job for it was found. A user's crash report shows it running code that returns the iCloud Photos status and information about the system photo library. Its entitlements cover iCloud account access and photo library management, and it is sandboxed. Apple has no man page for it, so its full role is not confirmed.",
+   "It is a sandboxed XPC service in Apple's private CloudPhotoServices framework, with entitlements for iCloud account access and photo library management; no launchd job for it was found. Apple has no man page for it, so its full role is not confirmed."
+  ],
+  [
+   "It has existed since at least the macOS Sierra public beta (build 16A312a), where a MacRumors user reported it crashing.",
+   "It dates back to at least the macOS Sierra public beta (build 16A312a), where a MacRumors user reported it crashing."
+  ],
+  [
+   "System Settings > your name > iCloud > Photos > Sync this Mac. This turns off iCloud Photos on this Mac. No source says that the process then stops running.",
+   "System Settings > your name > iCloud > Photos > Sync this Mac turns off iCloud Photos on this Mac. No source says that the process then stops running."
+  ],
+  [
+   "Apps and settings that ask it for the iCloud Photos status or the system photo library would probably get no answer.",
+   "Apps and settings that ask it for iCloud Photos status or the system photo library would probably get no answer."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false disables iCloud Photos, the feature this helper serves. Photos not fully downloaded are removed from local storage. macOS 10.12 or later.",
+   "In the com.apple.applicationaccess payload, false disables iCloud Photos and removes photos not fully downloaded from local storage. macOS 10.12 or later."
+  ]
+ ]
+}

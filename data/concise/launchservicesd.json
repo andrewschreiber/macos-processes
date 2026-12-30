@@ -1,0 +1,81 @@
+{
+ "slug": "launchservicesd",
+ "pairs": [
+  [
+   "Keeps track of the applications running on the Mac and coordinates information about them for the rest of macOS.",
+   "Tracks running applications and coordinates information about them for the rest of macOS."
+  ],
+  [
+   "It is a launchd daemon that runs as root and starts at load. It is one of two LaunchServices daemons, along with lsd. The lsappinfo command can query the state it tracks, such as the list of running apps and the front app. Its entitlements also tie it to RunningBoard, which manages process states and assertions.",
+   "This launchd daemon runs as root, starts at load, and is one of two LaunchServices daemons, along with lsd. The lsappinfo command queries its state, such as the front app, and its entitlements tie it to RunningBoard, which manages process states and assertions."
+  ],
+  [
+   "One user had 97 MB after 37 days of uptime. The reporter of the memory bug saw a few \\\"didn't match expected\\\" log errors per minute as background, and tens of thousands per hour with the bug. Judge memory by footprint, because compressed memory does not show in RSS.",
+   "One user had 97 MB after 37 days of uptime. The memory bug's reporter saw a few \\\"didn't match expected\\\" log errors per minute normally, and tens of thousands per hour with the bug. Judge memory by footprint, because RSS omits compressed memory."
+  ],
+  [
+   "A known bug makes its memory grow over long uptimes. One user on macOS 15.7.7 saw about 2 GB after 9 days and 4 GB after 20 days. An Apple engineer confirmed the issue in July 2026 and said it can still occur in newer versions.",
+   "A known bug grows its memory over long uptimes: one user on macOS 15.7.7 saw about 2 GB after 9 days and 4 GB after 20. An Apple engineer confirmed it in July 2026 and said it can still occur in newer versions."
+  ],
+  [
+   "Bursts of failed process lookups with a session mismatch. The same user logged about 55,000 of these errors in one hour. The original trigger is not known.",
+   "Bursts of failed process lookups with a session mismatch. The same user logged about 55,000 in one hour; the original trigger is not known."
+  ],
+  [
+   "An app that starts helper processes in a fast loop. In one report on macOS 26.5, launchservicesd hit its limit of 512 dispatch threads before a WindowServer watchdog panic.",
+   "An app that starts helper processes in a fast loop. In one report on macOS 26.5, launchservicesd hit its 512 dispatch thread limit before a WindowServer watchdog panic."
+  ],
+  [
+   "A backlog of undelivered notifications to background extensions, such as widgets. One user on macOS 27.0.1 saw memory reach about 4,305 MiB. It fell after they were ended.",
+   "A backlog of undelivered notifications to background extensions, such as widgets. One user on macOS 27.0.1 saw about 4,305 MiB, which fell after they were ended."
+  ],
+  [
+   "It only reads data. The log search can take a while.",
+   "Read-only, but the log search can take a while."
+  ],
+  [
+   "If the footprint has grown to gigabytes, save your work and plan a reboot before the daemon crashes. The reporter found that only a reboot reset the memory.",
+   "If the footprint reaches gigabytes, save your work and plan a reboot before the daemon crashes. The reporter found that only a reboot reset the memory."
+  ],
+  [
+   "Open apps close. The growth can come back, because a reboot does not fix the cause.",
+   "Open apps close, and the growth can come back."
+  ],
+  [
+   "Look for an app updater that has been stuck for days. Quit that app, update it manually, then restart the Mac.",
+   "Look for an app updater stuck for days. Quit that app, update it manually, then restart the Mac."
+  ],
+  [
+   "Unsaved work in open apps can be lost. The updater link is one user's theory, and the app's developer questioned it.",
+   "Unsaved work can be lost. The updater link is one user's theory, questioned by the app's developer."
+  ],
+  [
+   "File a report in Feedback Assistant that cites FB23457397. Apple's engineer asked for duplicates of it.",
+   "File a Feedback Assistant report citing FB23457397, as Apple's engineer asked for duplicates."
+  ],
+  [
+   "A sysdiagnose contains private details about your Mac. It does not fix the problem by itself.",
+   "A sysdiagnose contains private details. Reporting does not fix the problem by itself."
+  ],
+  [
+   "An app that cannot reach the LaunchServices services can abort at startup. This was reproduced with Electron 43.1.0 on macOS 26.6 in a sandbox that blocked them.",
+   "An app that cannot reach LaunchServices can abort at startup, as reproduced with Electron 43.1.0 on macOS 26.6 in a sandbox that blocked it."
+  ],
+  [
+   "Apple's engineer confirms the memory bug and explains why a fix is hard. Includes logs and memory maps.",
+   "Apple's engineer confirms the memory bug and explains why a fix is hard, with logs and memory maps."
+  ],
+  [
+   "For developers who run GUI apps in sandboxes: the crash stack and a reproduction.",
+   "Crash stack and reproduction for developers who run GUI apps in sandboxes."
+  ],
+  [
+   "Explains where LaunchServices fits among the systems that manage apps in macOS.",
+   "Explains where LaunchServices fits among macOS app management systems."
+  ],
+  [
+   "Man page of the command that queries running app state, with all its options.",
+   "The lsappinfo man page, with all options."
+  ]
+ ]
+}

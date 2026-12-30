@@ -1,0 +1,141 @@
+{
+ "slug": "installd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Installs software packages (.pkg files) in the background. macOS calls it when an installer package runs. Apple says it should not be started by hand.",
+ "summary_basis": "documented",
+ "role": "installd is part of Apple's private PackageKit framework. launchd defines two jobs for it: a daemon that runs as root and an agent that runs as the logged-in user. A second daemon, system_installd, shares the work: security researchers report that it handles Apple-signed packages and has an entitlement to write to protected system locations. They report that installd does not have that entitlement.",
+ "features": [
+  "Installer app and .pkg files",
+  "installer command",
+  "App installs and updates"
+ ],
+ "busy": [
+  {
+   "trigger": "A large app or game is being installed.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/"
+  },
+  {
+   "trigger": "App updates are being downloaded or installed, especially several apps of a suite at once.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/"
+  },
+  {
+   "trigger": "A large app is being uninstalled.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/"
+  }
+ ],
+ "normal": "One Mac blog reports that temporary CPU and memory use is normal during installs, updates and uninstalls. Look closer if the load continues when none of these is running.",
+ "fixes": [
+  {
+   "step": "If a package install fails on macOS 13 because files cannot be moved to a protected folder, give Full Disk Access to the app that starts the install, such as Terminal or Installer.",
+   "risk": "That app can then read protected data, such as mail and messages. Remove the access after the install.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/724202"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Installer packages that depend on it would probably fail to install, including third-party .pkg files.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/InstallerSandboxes/.PKInstallSandboxManager",
+   "note": "Working area for packages during an install. Apple-signed packages for the system volume use a separate, protected folder. PackageKit removes a package's sandbox when the install ends.",
+   "source_url": "https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2024-27822",
+   "component": "PackageKit",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Sonoma 14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/120903"
+  },
+  {
+   "id": "CVE-2024-27824",
+   "component": "PackageKit",
+   "impact": "An app may be able to elevate privileges",
+   "fixed_in": "macOS Sonoma 14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/120903"
+  },
+  {
+   "id": "CVE-2024-44305",
+   "component": "PackageKit",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Sonoma 14.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120911"
+  },
+  {
+   "id": "CVE-2024-40781",
+   "component": "PackageKit",
+   "impact": "A local attacker may be able to elevate their privileges.",
+   "fixed_in": "macOS Sonoma 14.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120911"
+  },
+  {
+   "id": "CVE-2024-40823",
+   "component": "PackageKit",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Sonoma 14.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120911"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.iru.com/blog/apple-mitigates-vulnerabilities-installer-scripts",
+   "title": "How Apple Mitigates Vulnerabilities in Installer Scripts",
+   "site": "Iru",
+   "date": "2024-03-15",
+   "adds": "Explains how installd differs from system_installd and how PackageKit restricts or rewrites risky installer scripts.",
+   "quote": "In macOS, two daemons handle the installation of package installers: installd and system_installd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/724202",
+   "title": "[installd/PackageKit] Known issue with trashed sandbox?",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Discusses package installs that fail when the installer sandbox disappears, and the Full Disk Access requirement on Ventura.",
+   "quote": "[installd/PackageKit] Known issue with trashed sandbox?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/",
+   "title": "Was ist installd und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "Sir Apfelot",
+   "date": "2024-02-22",
+   "adds": "German article for users on what installd does and when high CPU or memory use is expected.",
+   "quote": "Vorübergehend ist es also normal, dass installd und verwandte Prozesse mal mehr CPU und RAM verbrauchen.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

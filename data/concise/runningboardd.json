@@ -1,0 +1,77 @@
+{
+ "slug": "runningboardd",
+ "pairs": [
+  [
+   "Tracks running apps and services through \"assertions\", which are requests to keep a process in a given state. macOS uses it to launch, monitor and, for some apps, limit processes.",
+   "Launches, monitors and, for some apps, limits processes, using \"assertions\", which are requests to keep a process in a given state."
+  ],
+  [
+   "It is the root daemon of the RunningBoard subsystem. LaunchServices passes app launch requests to it, and it then follows the app until it exits. Eclectic Light found that it mainly supervises ordinary Mac apps, but can deny GPU access for Catalyst and iPad apps, and sets memory limits for iPad apps. It also sets the memory priority (Jetsam priority) of some background services, which decides what macOS quits first when memory is short.",
+   "The root daemon of the RunningBoard subsystem mainly supervises ordinary Mac apps until they exit, but can deny GPU access for Catalyst and iPad apps and sets memory limits for iPad apps, Eclectic Light found. It also sets the Jetsam priority of some background services, which decides what macOS quits first when memory is short."
+  ],
+  [
+   "It appeared in macOS 10.15 Catalina and iOS 13. Eclectic Light describes it as the replacement for the older assertiond service. Before Catalina, LaunchServices coordinated much of the app launch work.",
+   "It appeared in macOS 10.15 Catalina and iOS 13, replacing the older assertiond service, according to Eclectic Light. Before Catalina, LaunchServices coordinated much of the app launch work."
+  ],
+  [
+   "Many log entries are normal, even during a successful app launch. Eclectic Light says high CPU use, sometimes seen together with PerfPowerServices, should settle by itself. Its name in a crash report does not by itself mean that it caused the crash.",
+   "Many log entries are normal, even during a successful app launch. Eclectic Light says high CPU use, sometimes seen with PerfPowerServices, should settle by itself. Being named in a crash report does not by itself mean it caused the crash."
+  ],
+  [
+   "An app launches. RunningBoard creates assertions, writes a job description and starts to monitor the app.",
+   "An app launches, so it creates assertions, writes a job description and starts monitoring."
+  ],
+  [
+   "Widget extensions and other XPC services start, update their data and are suspended again.",
+   "Widget extensions and other XPC services start, update and are suspended again."
+  ],
+  [
+   "In Activity Monitor, check whether PerfPowerServices is busy at the same time. If it is, give both time to settle.",
+   "In Activity Monitor, check whether PerfPowerServices is also busy. If so, give both time to settle."
+  ],
+  [
+   "None. This only observes the system.",
+   "None, only observes."
+  ],
+  [
+   "If the load continues, read the log entries of the subsystem com.apple.runningboard and look for one app or service that appears again and again. That process may be the real cause.",
+   "If the load continues, check the log entries of the subsystem com.apple.runningboard for one app or service that keeps appearing. It may be the real cause."
+  ],
+  [
+   "Reading the log changes nothing. The output is long and can contain app names.",
+   "None, but the output is long and can contain app names."
+  ],
+  [
+   "App launches would probably fail or stall, because LaunchServices hands launch requests to RunningBoard.",
+   "App launches would probably fail or stall, because LaunchServices hands them to RunningBoard."
+  ],
+  [
+   "Processes would probably no longer be kept in the state that their assertions ask for.",
+   "Processes would probably no longer be kept in the state their assertions request."
+  ],
+  [
+   "Shows log evidence for limits on Catalyst and iPad apps, and covers the high CPU reports.",
+   "Log evidence for Catalyst and iPad app limits, and the high CPU reports."
+  ],
+  [
+   "Follows an app launch through the log and explains entries that look alarming but are normal.",
+   "Follows an app launch through the log and explains alarming but normal entries."
+  ],
+  [
+   "Explains how to read assertion IDs and what they do to memory priority.",
+   "How to read assertion IDs and their effect on memory priority."
+  ],
+  [
+   "Gives search terms that find app launches and extension runs in the log. Useful for investigators.",
+   "Log search terms for app launches and extension runs, useful for investigators."
+  ],
+  [
+   "Covers its work with background services and widget updates.",
+   "Its work with background services and widget updates."
+  ],
+  [
+   "Case study of an app that was force quit with RunningBoard named in the crash report.",
+   "Case study of a force-quit app whose crash report named RunningBoard."
+  ]
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "slug": "airplayxpchelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finds AirPlay devices and runs the Mac's connections to them, for example when you mirror the screen or send audio to an Apple TV or speaker.",
+ "summary_basis": "reported",
+ "role": "It is a launchd daemon that runs as root. Its launchd job offers Core Media services for endpoints, route discovery and routing, which other processes can call. In logs from macOS 26, it finds receivers over Bluetooth LE, connects to them over the network, and activates or deactivates the AirPlay endpoint. In the same logs, a separate process, audiomxd, tracks the route and ends a session that does not finish activating.",
+ "features": [
+  "AirPlay",
+  "Screen mirroring to an Apple TV or other receiver",
+  "AirPlay audio to speakers"
+ ],
+ "busy": [
+  {
+   "trigger": "An active AirPlay session. One user reported very high CPU use while streaming to an Apple TV after the upgrade to OS X El Capitan. The report is from 2015 and gives no cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7258110"
+  },
+  {
+   "trigger": "AirPlay devices nearby. The process contacts receivers it discovers, so network activity can appear when you are not using AirPlay.",
+   "basis": "reported",
+   "source_url": "https://qastack.cn/apple/217253/little-snitch-reports-outgoing-connections-for-airplayxpchelper-for-wrong-subnets"
+  }
+ ],
+ "normal": "Short connections to port 7000 on a nearby AirPlay device fit normal discovery. The address can belong to another subnet: one user traced such attempts to neighbors' Apple TVs. That is a user's explanation, not Apple's.",
+ "fixes": [
+  {
+   "step": "If mirroring or audio fails between VLANs, check the firewall between them. One admin fixed it by letting the Apple TV open connections back to the Mac's network on high ports.",
+   "risk": "This opens a range of ports from the Apple TV's network to the Mac's network. Limit the rule to the Apple TV's address.",
+   "basis": "reported",
+   "source_url": "https://fy.blackhats.net.au/blog/2020-05-03-resolving-airplayxpchelper-perr-null-kcancelederr-with-apple-tv-and-macos/"
+  },
+  {
+   "step": "If an AirPlay speaker connects but does not play, one article suggests quitting AirPlayXPCHelper in Activity Monitor. It starts again by itself.",
+   "risk": "Needs an administrator password. Any AirPlay session in progress will probably drop. The cause of the fault stays unknown.",
+   "basis": "reported",
+   "source_url": "https://lewnnaz.pages.dev/posts/how-i-fixed-my-airplay-speaker-not-playing-apple-music-from-a-mac"
+  },
+  {
+   "step": "If mirroring to a third-party receiver stops after about a minute, check that the receiver has AirPlay audio support turned on. Without it, macOS 26 timed out the session in one logged case.",
+   "risk": "The receiver may then play the Mac's sound.",
+   "basis": "reported",
+   "source_url": "https://github.com/jqssun/android-airplay-server/issues/54"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably finding AirPlay devices, mirroring the screen and sending audio to AirPlay speakers.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It connects to AirPlay receivers, usually on TCP port 7000, to query them and to control a session. Users also saw attempts on port 5000. An Apple TV may need to connect back to the Mac on high ports to synchronize clocks.",
+ "mdm": [
+  {
+   "key": "com.apple.airplay: Whitelist",
+   "effect": "Limits AirPlay to the listed destination devices. If the list is empty, the Mac can connect to any device.",
+   "source_url": "https://support.apple.com/guide/deployment/dep5e646123a/web"
+  },
+  {
+   "key": "com.apple.airplay: Passwords",
+   "effect": "Supplies passwords for password-protected AirPlay destinations, so users do not need to know them.",
+   "source_url": "https://support.apple.com/guide/deployment/dep5e646123a/web"
+  }
+ ],
+ "history": "User reports name this process as early as 2015, on OS X El Capitan. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jqssun/android-airplay-server/issues/54",
+   "title": "Mac screen mirroring drops: 64 s timeout with audio advertising off, and \"Allow new connections\" drops the session on Bluetooth LE discovery probes",
+   "site": "GitHub",
+   "date": "2026-10-05",
+   "adds": "Timestamped macOS 26 logs show how this process and audiomxd share a mirroring session, with a log command to reuse.",
+   "quote": "AirPlayXPCHelper Activating endpoint [0x4373] 'Android AirPlay' with features 0x7 < Screen Audio Playback >",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://fy.blackhats.net.au/blog/2020-05-03-resolving-airplayxpchelper-perr-null-kcancelederr-with-apple-tv-and-macos/",
+   "title": "Resolving AirPlayXPCHelper Perr NULL kCanceledErr with Apple TV and MacOS",
+   "site": "fy.blackhats.net.au",
+   "date": "2020-05-03",
+   "adds": "Traces a logged error to a firewall between VLANs, using logs from both the Mac and the Apple TV.",
+   "quote": "AirPlayXPCHelper ### Error: CID 0xACF10006, Peer NULL, -6723/0xFFFFE5BD kCanceledErr",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/rodgod-rr/XeGfx-intel-drivers/issues/35",
+   "title": "AirPlay screen mirroring: about 6 new frames per second, the XeGfx encoder is not registered in VTEncoderXPCService",
+   "site": "GitHub",
+   "date": "2026-12-27",
+   "adds": "Uses this process's logs to study slow mirroring. Applies to third-party Intel graphics drivers, not to Apple hardware.",
+   "quote": "AirPlayXPCHelper is the same process in both sessions (PID 172).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://charlesgillham.me.uk/blog/airplay-2-is-not-always-awdl/",
+   "title": "AirPlay 2 Is Not Always AWDL",
+   "site": "charlesgillham.me.uk",
+   "date": "2026-04-30",
+   "adds": "Packet capture of AirPlay audio sent to a Mac, with the ports used and what this process logs.",
+   "quote": "gives connection events and BLE discovery",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

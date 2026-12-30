@@ -1,0 +1,100 @@
+{
+ "slug": "installcoordinationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably coordinates app installs and updates, such as those from the App Store. It tracks each install's progress and starts the install when the download is ready.",
+ "summary_basis": "inferred",
+ "role": "Apple has no man page for this daemon. A Mac log from December 2025 shows it handling an App Store update: it tracks download progress, marks the update ready to install, then acquires a \"termination assertion\" for the app. Its entitlements cover app installation, install notifications and managed app installs. It runs as its own user, _installcoordinationd, and launchd keeps it alive, so seeing it with no install in progress is expected.",
+ "features": [
+  "App Store app installs and updates",
+  "TestFlight"
+ ],
+ "busy": [
+  {
+   "trigger": "An App Store app update is downloading or installing. A Mac log shows the daemon tracking progress and then starting the install.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/67e4bfa4-1ab6-44bb-811f-7c8958e082c7"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an App Store install fails with \"Coordinated install exists with different intent\", install pending macOS updates and try again. One affected user said software updates and time solved it.",
+   "risk": "It may not help. The report is from one user and gives no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://community.firecore.com/t/cant-download-update-new-from-mac-app-store/57382"
+  },
+  {
+   "step": "If App Store installs still fail, remove TestFlight fully and reinstall it. One user in the same thread said this resolved the problem.",
+   "risk": "Test apps may not update while TestFlight is removed. Only one user reported success.",
+   "basis": "reported",
+   "source_url": "https://community.firecore.com/t/cant-download-update-new-from-mac-app-store/57382"
+  },
+  {
+   "step": "Install the affected app with mas, a command line tool for the App Store. Two users in the same thread said it helped.",
+   "risk": "mas is third-party software. This works around the failed install and does not fix the cause.",
+   "basis": "reported",
+   "source_url": "https://community.firecore.com/t/cant-download-update-new-from-mac-app-store/57382"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "App Store installs and updates would probably fail or stall, because the daemon handles the install step for them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Installs of managed apps may also fail. The daemon holds an entitlement for managed app installs.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/content/attachment/67e4bfa4-1ab6-44bb-811f-7c8958e082c7",
+   "title": "Log attachment: App Store update of a Mac app",
+   "site": "Apple Developer Forums",
+   "date": "2025-12-02",
+   "adds": "Raw Mac log of the daemon handling an App Store update, step by step.",
+   "quote": "Acquiring termination assertion to install [com.our.app/Invalid/[user-defined//Applications/OurApp.app]]",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.firecore.com/t/cant-download-update-new-from-mac-app-store/57382",
+   "title": "Can't download update/new from Mac App Store",
+   "site": "Firecore Community",
+   "date": "2025-09",
+   "adds": "Users on macOS 26 compare workarounds for a coordinated install error. The daemon itself is not named.",
+   "quote": "Coordinated install exists with different intent.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/x86sim/x86sim/issues/279",
+   "title": "install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable",
+   "site": "GitHub",
+   "date": "2026-12-11",
+   "adds": "Simulator tool bug, not a normal Mac install. Logs show the daemon failing when its helper service is missing.",
+   "quote": "process == \"installcoordinationd\" OR process == \"installd\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

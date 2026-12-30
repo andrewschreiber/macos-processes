@@ -1,0 +1,97 @@
+{
+ "slug": "mdworker_shared",
+ "pairs": [
+  [
+   "Spotlight's indexing worker. It reads new and changed files, extracts their metadata and text through importer plugins, and passes the result to the Spotlight index.",
+   "Spotlight's indexing worker, which extracts metadata and text from new and changed files through importer plugins for the Spotlight index."
+  ],
+  [
+   "When a file changes, a worker checks its type and uses the matching mdimporter plugin to extract content. The mds_stores process then compresses the indexed data. In a test on macOS 27.0.1, each new file got its own worker, so many copies at once can be expected. Microsoft describes mdworker as a heavily sandboxed task that runs the plugin code.",
+   "The mds_stores process compresses the data that workers extract. Microsoft describes mdworker as a heavily sandboxed task that runs the plugin code."
+  ],
+  [
+   "A bug in Apple's Rich Text importer stopped the contents of Rich Text files from being indexed from macOS 10.15.6 until 11.3. macOS 27.0 fixed long-standing bugs in the indexing of some plain text files.",
+   "A bug in Apple's Rich Text importer kept the contents of Rich Text files out of the index from macOS 10.15.6 until 11.3. macOS 27.0 fixed long-standing indexing bugs with some plain text files."
+  ],
+  [
+   "System Settings > Spotlight > Search Privacy. A disk or folder in this list is not indexed or searched by Spotlight. This excludes chosen locations and does not turn all of Spotlight off.",
+   "System Settings > Spotlight > Search Privacy. Spotlight does not index or search disks and folders in this list, but the rest of Spotlight stays on."
+  ],
+  [
+   "A macOS upgrade. Several recent upgrades appear to have caused prolonged Spotlight indexing at startup.",
+   "A macOS upgrade. Several recent ones appear to have caused prolonged indexing at startup."
+  ],
+  [
+   "A malformed file or a buggy importer that makes the worker crash and restart repeatedly.",
+   "A malformed file or buggy importer that makes the worker crash repeatedly."
+  ],
+  [
+   "Let indexing finish. It completes more quickly when the Mac is not in use, connected to power and online.",
+   "Let indexing finish. It is quicker when the Mac is not in use, connected to power and online."
+  ],
+  [
+   "It can take hours or even days, depending on the amount of data.",
+   "Can take hours or even days."
+  ],
+  [
+   "Look in the log for repeated mdworker crashes. If you can identify the file that causes them, remove it. Run mdimport -L to list the installed importers.",
+   "Look in the log for repeated mdworker crashes and remove the file that causes them, if you can identify it. Run mdimport -L to list installed importers."
+  ],
+  [
+   "Reindex one disk or folder. In System Settings > Spotlight > Search Privacy, add it to the list, wait a few seconds, remove it, then click Done.",
+   "Reindex one disk or folder: in System Settings > Spotlight > Search Privacy, add it, wait a few seconds, remove it, then click Done."
+  ],
+  [
+   "Spotlight reindexes the contents of that item. Indexing can take hours or even days, depending on the amount of data.",
+   "Reindexing that item can take hours or even days."
+  ],
+  [
+   "New and changed files would probably not get their metadata and text into the Spotlight index, so searches would miss them or show old results.",
+   "Searches would probably miss new and changed files or show old results."
+  ],
+  [
+   "Hidden Spotlight index folder at the top level of each volume. The indexed content from the workers ends up here.",
+   "Hidden Spotlight index folder at the top level of each volume."
+  ],
+  [
+   "Importer plugins that come with macOS, for example RichText.mdimporter.",
+   "Importer plugins included with macOS, for example RichText.mdimporter."
+  ],
+  [
+   "Additional importer plugins for all users.",
+   "Additional importers for all users."
+  ],
+  [
+   "Sometimes holds additional importer plugins for one user.",
+   "Sometimes holds additional importers for one user."
+  ],
+  [
+   "Log-based timeline of the workers, PDF text extraction and image analysis on macOS 27.0.1.",
+   "Log-based timeline of workers, PDF text extraction and image analysis on macOS 27.0.1."
+  ],
+  [
+   "Explains why long indexing after login or an upgrade may well be normal, with measurements.",
+   "Measurements showing why long indexing after login or an upgrade may well be normal."
+  ],
+  [
+   "Explains how malformed files crash mdworker, how to list importers, and how to tackle busy mds_stores, including external disks.",
+   "How malformed files crash mdworker, how to list importers, and how to tackle busy mds_stores, including external disks."
+  ],
+  [
+   "Follows a changed file from the worker to the index and describes the index folder.",
+   "Follows a changed file from worker to index and describes the index folder."
+  ],
+  [
+   "Background on CVE-2025-31199 and how the worker sandbox and importer plugins relate to privacy controls.",
+   "Background on CVE-2025-31199 and how the worker sandbox and importers relate to privacy controls."
+  ],
+  [
+   "Hunting queries for defenders and advice on setting a baseline for Spotlight activity.",
+   "Hunting queries for defenders and advice on a baseline for Spotlight activity."
+  ],
+  [
+   "Short plain introduction for beginners. It is old, so menu names differ.",
+   "Short beginner introduction. It is old, so menu names differ."
+  ]
+ ]
+}

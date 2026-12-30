@@ -1,0 +1,131 @@
+{
+ "slug": "trustedpeershelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps track of which of your devices trust each other for iCloud Keychain, and handles devices joining, leaving or recovering that trusted group.",
+ "summary_basis": "documented",
+ "role": "It is an XPC service inside Apple's Security framework and works for Octagon, the trust system behind iCloud Keychain. Apple's published source shows calls to create a trust set, join it, vouch for a device, remove a device, manage recovery keys and check trust health. It keeps a local database of peers and syncs changes with an Apple service called Cuttlefish, which is backed by CloudKit. Clients need a private Apple entitlement to talk to it.",
+ "features": [
+  "iCloud Keychain",
+  "Passwords app sync",
+  "Apple Account trusted devices",
+  "Keychain recovery"
+ ],
+ "busy": [
+  {
+   "trigger": "A damaged trust database. One Catalina user saw sustained high CPU use on a Mac and blamed this database. The load stopped after the database was moved away and trust was reset.",
+   "basis": "reported",
+   "source_url": "https://www.waldonell.com/thoughts/articles/did-i-just-fix-my-apple-watch-5-battery-life-issue"
+  },
+  {
+   "trigger": "Changes in the trusted group, such as a device joining or leaving, probably cause short bursts of work and network traffic.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/TrustedPeersHelper/TrustedPeersHelperProtocol.h"
+  }
+ ],
+ "normal": "One documented repair case shows signs of a real problem: the process logs the SQLite error \\\"database disk image is malformed\\\", and the otctl tool reports \\\"State: Error\\\". After the repair, otctl reported \\\"State: Ready\\\".",
+ "fixes": [
+  {
+   "step": "On Catalina, users moved the TrustedPeersHelper .db, .db-shm and .db-wal files out of ~/Library/Keychains/<UUID>/, ran tpctl reset in Terminal, restarted, and signed in to iCloud again.",
+   "risk": "This resets iCloud Keychain trust, so your devices may ask you to sign in again. Move the files to a backup, do not delete them. Not an Apple procedure, and not confirmed on current macOS.",
+   "basis": "reported",
+   "source_url": "https://www.waldonell.com/thoughts/articles/did-i-just-fix-my-apple-watch-5-battery-life-issue"
+  },
+  {
+   "step": "If the log says the database is malformed, note that a second copy can exist in a protected system container. One user had to remove both copies from Recovery, because the old copy was migrated again at boot.",
+   "risk": "Deleting the wrong files can lose keychain data. A review on that page warns that the script may delete files after a failed backup. Only one Mac was tested.",
+   "basis": "reported",
+   "source_url": "https://github.com/jsamuel1/dot-files/pull/7"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > Passwords (Passwords & Keychain on macOS Sonoma or earlier) > Sync this Mac. This turns off iCloud Keychain sync. No source says that it stops this process completely.",
+ "breaks": [
+  {
+   "what": "This Mac probably cannot join or confirm the trusted device group, so iCloud Keychain sync of passwords and passkeys can stall.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/TrustedPeersHelper/TrustedPeersHelperProtocol.h"
+  },
+  {
+   "what": "With a corrupt trust database, one user's Mac was stuck outside the trust circle and iCloud Keychain needed repair.",
+   "basis": "reported",
+   "source_url": "https://github.com/jsamuel1/dot-files/pull/7"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Keychains/<UUID>/com.apple.security.keychain-defaultContext.TrustedPeersHelper.db",
+   "note": "Trust database, with .db-shm and .db-wal files next to it. A 2026 report calls this the legacy copy.",
+   "source_url": "https://appletoolbox.com/this-icloud-keychain-feature-could-be-draining-the-battery-on-all-your-devices-heres-how-to-fix-it/"
+  },
+  {
+   "path": "/private/var/containers/Data/ProtectedSystem/<UUID>/Data/",
+   "note": "Protected container that holds a copy of the trust database, according to one user. System Integrity Protection can block even root from it.",
+   "source_url": "https://github.com/jsamuel1/dot-files/pull/7"
+  }
+ ],
+ "network": "It talks to Apple's Cuttlefish service, which is backed by a CloudKit container named com.apple.security.keychain. It fetches changes to the trusted device group from there. Its entitlements also include Apple push notifications.",
+ "mdm": [
+  {
+   "key": "allowCloudKeychainSync",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system disables iCloud Keychain synchronization. macOS 10.12 and later. Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "AppleToolBox reports that the process first appeared in macOS Catalina (10.15).",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/TrustedPeersHelper/TrustedPeersHelperProtocol.h",
+   "title": "TrustedPeersHelperProtocol.h",
+   "site": "Apple open source (GitHub)",
+   "date": null,
+   "adds": "Apple's own list of every operation that the service offers, with comments.",
+   "quote": "'com.apple.private.trustedpeershelper.client' set to boolean YES.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jsamuel1/dot-files/pull/7",
+   "title": "Add scripts to repair iCloud Keychain trust after Octagon DB corruption",
+   "site": "GitHub",
+   "date": "2026-12-01",
+   "adds": "Log messages and database locations from a recent corruption case. Read the review warning about failed backups first.",
+   "quote": "Two scripts for repairing iCloud Keychain when this Mac is stuck out of the Octagon trust circle",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.waldonell.com/thoughts/articles/did-i-just-fix-my-apple-watch-5-battery-life-issue",
+   "title": "Did I Just Fix my Apple Watch 5 Battery Life Issue?",
+   "site": "waldonell.com",
+   "date": "2019-12-15",
+   "adds": "Before and after CPU and battery measurements for a trust reset on Catalina, with later follow-ups.",
+   "quote": "the DB of trusted peers for iCloud authentication got messed up",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://appletoolbox.com/this-icloud-keychain-feature-could-be-draining-the-battery-on-all-your-devices-heres-how-to-fix-it/",
+   "title": "This iCloud Keychain feature could be draining the battery on all your devices. Here's how to fix it",
+   "site": "AppleToolBox",
+   "date": "2020-03-04",
+   "adds": "Full order of steps for several devices. It deletes the database without a backup, so make one first.",
+   "quote": "macOS Catalina introduced a process called TrustedPeersHelper.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

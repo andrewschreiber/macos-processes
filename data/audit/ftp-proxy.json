@@ -1,0 +1,61 @@
+{
+ "slug": "ftp-proxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If your own server cannot use port 8021, move that server to another port. A FreeSWITCH user did this in event_socket.conf.xml and left Apple's job alone. Risk: Clients of your server must be changed to use the new port.",
+   "url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html",
+   "verdict": "overstated",
+   "why": "The user wrote \"I'll just change the setting in event_socket.conf.xml and get back to work\" and chose not to disable ftp-proxy. That is a stated plan, not a confirmed result. The page does not mention changing clients, so the risk is the writer's own inference.",
+   "fix": "If your own server cannot use port 8021, move that server to another port. A FreeSWITCH user chose to do this in event_socket.conf.xml and left Apple's job alone.",
+   "risk": "Clients of your server will probably need the new port too.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.ftp-proxy.plist: The launchd job. A user reported that it defines a listener on localhost port 8021.",
+   "url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html",
+   "verdict": "supported",
+   "why": "The message names /System/Library/LaunchDaemons/com.apple.ftp-proxy.plist and says it defines localhost and port 8021 as a listener.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"FTP-PROXY(8) System Manager's Manual\" (null) is about this process (score 2/2). Copy of the macOS man page, with all options, a pf redirect example and the known limits. Quote: com.apple/100.InternetSharing/ftp-proxy PF anchor is required for this daemon to correctly function.",
+   "url": "https://keith.github.io/xcode-man-pages/ftp-proxy.8.html",
+   "verdict": "supported",
+   "why": "The page is the ftp-proxy(8) man page. It has the options, a pf rdr example, the known limits (EPSV, IPv6) and the quoted anchor sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"[Freeswitch-users] ftp-proxy interferes with event_socket on mac os x 10.8.5\" (2013-10-16) is about this process (score 2/2). Traces a port 8021 conflict from launchd to this job and avoids it by changing the other program's port. Quote: I found there's an ftp-proxy running there.",
+   "url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html",
+   "verdict": "supported",
+   "why": "The message traces the port 8021 listener from launchd to the ftp-proxy job and chooses to change the FreeSWITCH port. The quote is on the page. The original post is dated October 16, 2013, but the linked page is a reply dated October 17 that quotes it.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

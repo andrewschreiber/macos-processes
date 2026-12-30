@@ -1,0 +1,22 @@
+{
+ "slug": "cloudtelemetryd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"cloudtelemetryd.md, iOS 27.2 24B5110a vs 24B115\" (null) is about this process (score 2/2). Shows small binary changes to the iOS copy between two 27.2 builds. It does not explain what they do. Quote: /System/Library/PrivateFrameworks/CloudTelemetry.framework/Support/cloudtelemetryd",
+   "url": "https://github.com/blacktop/ipsw-diffs/blob/main/iOS/27_2_24B5110a_vs_27_2_24B115/MACHOS/filesystem/System/Library/PrivateFrameworks/CloudTelemetry.framework/Support/cloudtelemetryd.md",
+   "verdict": "supported",
+   "why": "The page is a diff of the cloudtelemetryd binary between iOS 27.2 builds 24B5110a and 24B115. It shows the quoted path, a slightly smaller __text section and two slightly smaller functions, with no explanation of the changes.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

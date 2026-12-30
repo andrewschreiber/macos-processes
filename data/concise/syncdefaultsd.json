@@ -1,0 +1,77 @@
+{
+ "slug": "syncdefaultsd",
+ "pairs": [
+  [
+   "Runs Apple's iCloud key-value store. It syncs small app settings and state between devices signed in to the same Apple Account.",
+   "Runs Apple's iCloud key-value store, which syncs small app settings and state between devices on the same Apple Account."
+  ],
+  [
+   "Apple's man page calls it the system daemon behind NSUbiquitousKeyValueStore, the interface apps use to share settings through iCloud. launchd runs it as an agent for the logged-in user. Each app can store up to 1024 keys and 1 MB of values. It has no configuration options, and Apple says users should not run it manually.",
+   "Apple's man page calls it the system daemon behind NSUbiquitousKeyValueStore, with no configuration options, and says users should not run it manually. launchd runs it as an agent for the logged-in user, and each app can store up to 1024 keys."
+  ],
+  [
+   "Apple lists the key-value store interface as available since macOS 10.7. A 2011 user thread about Lion already names syncdefaultsd.",
+   "Apple lists the interface as available since macOS 10.7, and a 2011 user thread about Lion already names syncdefaultsd."
+  ],
+  [
+   "It exchanges app key-value data with Apple's iCloud servers. Its entitlements also cover CloudKit and Apple push notifications. Apple lists *.icloud.com, *.apple-cloudkit.com and *.push.apple.com for these services, but does not say which hosts this process uses.",
+   "It exchanges key-value data with Apple's iCloud servers, and its entitlements also cover CloudKit and Apple push notifications. Apple lists *.icloud.com, *.apple-cloudkit.com and *.push.apple.com for these services, but not which hosts this process uses."
+  ],
+  [
+   "An app changes a synced value, or iCloud reports a change from another device. Apple says iCloud typically limits updates to several times per minute.",
+   "An app changes a synced value, or iCloud reports a change from another device."
+  ],
+  [
+   "Signing in to an Apple Account. Local changes are sent to iCloud and reconciled with the values there.",
+   "Signing in to an Apple Account, when local changes are sent to iCloud and reconciled."
+  ],
+  [
+   "Turning off iCloud Drive sync. One Ventura user reported 100% CPU use at that moment.",
+   "Turning off iCloud Drive sync, when one Ventura user reported 100% CPU use."
+  ],
+  [
+   "Repeated large uploads after an update to Big Sur. A user reported gigabytes of data, with no confirmed cause.",
+   "Repeated large uploads after a Big Sur update: a user reported gigabytes, with no confirmed cause."
+  ],
+  [
+   "For constant uploads, sign out of iCloud and sign in again. A Big Sur user said this stopped them for some days, but they came back after a reboot.",
+   "For constant uploads, sign out of iCloud and back in. A Big Sur user said this stopped them for some days, until a reboot."
+  ],
+  [
+   "All iCloud syncing stops while you are signed out, and local copies of iCloud data may be removed. Make sure important data has finished syncing or is backed up.",
+   "Stops all iCloud syncing while signed out and may remove local copies of iCloud data; first make sure important data is synced or backed up."
+  ],
+  [
+   "If you develop an app that syncs poorly, keep its stored data far below the limits. Apple's support engineer suggests CloudKit for tens of KiB or more.",
+   "If you develop an app that syncs poorly, keep its data far below the limits; Apple's support engineer suggests CloudKit for tens of KiB or more."
+  ],
+  [
+   "Moving to CloudKit needs code changes and a migration of existing user data.",
+   "CloudKit needs code changes and migration of user data."
+  ],
+  [
+   "Apps that use the iCloud key-value store would probably stop sending and receiving synced settings. Changes would stay on this Mac.",
+   "Apps that use the store would probably stop syncing settings, and changes would stay on this Mac."
+  ],
+  [
+   "Database that a user saw the process holding open, with its -wal and -shm files. Reported on Big Sur, not confirmed for macOS 27.",
+   "Database a user saw held open, with its -wal and -shm files, on Big Sur; not confirmed for macOS 27."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system disables document and key-value syncing to iCloud. Available since macOS 10.11, but not with user enrollment.",
+   "In the com.apple.applicationaccess payload, false disables document and key-value syncing to iCloud. Available since macOS 10.11, but not with user enrollment."
+  ],
+  [
+   "A report of long-running high CPU use on an Intel iMac with Ventura 13.3.1.",
+   "Long-running high CPU use on an Intel iMac with Ventura 13.3.1."
+  ],
+  [
+   "Links high CPU use to the moment iCloud Drive sync is turned off.",
+   "Links high CPU use to turning off iCloud Drive sync."
+  ],
+  [
+   "Apple's support engineer explains how much data belongs in the store that this process syncs.",
+   "Apple's support engineer explains how much data belongs in the store."
+  ]
+ ]
+}

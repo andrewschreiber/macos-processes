@@ -1,0 +1,89 @@
+{
+ "slug": "cron",
+ "pairs": [
+  [
+   "Runs commands on a schedule. It reads crontab files and checks every minute whether a listed command is due.",
+   "Runs scheduled commands from crontab files, checking every minute whether one is due."
+  ],
+  [
+   "cron came with Mac OS X. Apple released launchd in Mac OS X 10.4 Tiger in 2005 and intended it to replace cron. macOS Sequoia removed the related periodic tool, but cron remained.",
+   "cron came with Mac OS X. Apple intended launchd, released in Mac OS X 10.4 Tiger in 2005, to replace it. macOS Sequoia removed the related periodic tool but kept cron."
+  ],
+  [
+   "A scheduled command is due. cron starts it, and the load normally belongs to that command, not to cron itself.",
+   "A scheduled command is due; the load normally belongs to that command, not to cron."
+  ],
+  [
+   "Run crontab -l for your account and sudo crontab -l for root to see which jobs cron runs. Then edit the unwanted line with crontab -e.",
+   "List jobs with crontab -l for your account and sudo crontab -l for root, then edit the unwanted line with crontab -e."
+  ],
+  [
+   "Listing changes nothing. Removing a line stops that job, which may be a backup or a task that other software needs.",
+   "Listing changes nothing. Removing a line stops that job, which may be a backup or needed by other software."
+  ],
+  [
+   "If jobs fail with \"Operation not permitted\", add /usr/sbin/cron in System Settings > Privacy & Security > Full Disk Access. Press Shift-Command-G in the file dialog to reach /usr/sbin.",
+   "If jobs fail with \"Operation not permitted\", add /usr/sbin/cron in System Settings > Privacy & Security > Full Disk Access. Press Shift-Command-G to reach /usr/sbin."
+  ],
+  [
+   "Every command that cron starts also gets full disk access.",
+   "Every command cron starts also gets full disk access."
+  ],
+  [
+   "If jobs are missed during sleep, move them to a launchd job that uses StartCalendarInterval. It runs when the Mac wakes.",
+   "Move jobs missed during sleep to a launchd job with StartCalendarInterval, which runs when the Mac wakes."
+  ],
+  [
+   "The job must be rewritten as a property list. Remove the old crontab line, or the job runs twice. A Mac that is turned off still misses the scheduled time.",
+   "Needs a property list. Remove the old crontab line, or the job runs twice. A Mac that is off still misses the job."
+  ],
+  [
+   "Commands in user crontabs and /etc/crontab do not run at their scheduled times.",
+   "Jobs in user crontabs and /etc/crontab do not run on schedule."
+  ],
+  [
+   "Backups, scripts or third-party tools that depend on a crontab entry stop without a visible error.",
+   "Backups, scripts or third-party tools that need a crontab entry stop without a visible error."
+  ],
+  [
+   "Crontab files, one per user account and named after the account.",
+   "One crontab file per user account, named after the account."
+  ],
+  [
+   "Where the crontab command stores the files, according to a security researcher. Only root can read it.",
+   "Where crontab stores the files, according to a security researcher. Only root can read it."
+  ],
+  [
+   "Optional system crontab. It uses a different format from the user crontabs.",
+   "Optional system crontab, in a different format from user crontabs."
+  ],
+  [
+   "The launchd job that starts cron.",
+   "Launchd job that starts cron."
+  ],
+  [
+   "Shows a nightly backup that failed under cron on Ventura, and how Full Disk Access fixed it.",
+   "A nightly backup that failed under cron on Ventura, fixed with Full Disk Access."
+  ],
+  [
+   "Apple's comparison of cron and launchd, including what happens when the Mac sleeps or is off.",
+   "Apple's comparison of cron and launchd, including when the Mac sleeps or is off."
+  ],
+  [
+   "For defenders: where crontabs are stored and which tools notice a new cron job.",
+   "For defenders: crontab locations and tools that notice a new cron job."
+  ],
+  [
+   "Compares ways to handle jobs missed during sleep: scheduled wake, caffeinate and launchd.",
+   "Compares scheduled wake, caffeinate and launchd for jobs missed during sleep."
+  ],
+  [
+   "Places cron in the history of Mac scheduling, from early Mac OS X to macOS Sequoia.",
+   "History of Mac scheduling, from early Mac OS X to macOS Sequoia."
+  ],
+  [
+   "Step-by-step Full Disk Access guide for older macOS versions, with a warning about the security cost.",
+   "Full Disk Access steps for older macOS versions, with a warning about the security cost."
+  ]
+ ]
+}

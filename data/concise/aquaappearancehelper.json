@@ -1,0 +1,57 @@
+{
+ "slug": "aquaappearancehelper",
+ "pairs": [
+  [
+   "Probably helps the macOS window system apply the light or dark appearance. It is a built-in part of macOS, known mainly for a false screen recording notice in macOS Sequoia.",
+   "Built-in macOS process that probably helps apply the light or dark appearance, known mainly for a false screen recording notice in macOS Sequoia."
+  ],
+  [
+   "It is a sandboxed agent inside Apple's private SkyLight framework, and it runs as the logged-in user. launchd registers it under the Mach service com.apple.aquaappearancehelper. One of its private entitlements is named for suppressing the ScreenCaptureKit screen indicator, which suggests that it can capture screen content as part of its work. Apple does not publish a man page for it, and third-party sites link it to Light and Dark Mode.",
+   "This sandboxed agent in Apple's private SkyLight framework runs as the logged-in user, under the Mach service com.apple.aquaappearancehelper. A private entitlement named for suppressing the ScreenCaptureKit screen indicator suggests that it can capture screen content, and Apple publishes no man page for it."
+  ],
+  [
+   "In late 2024, users of macOS Sequoia reported notices that this process was recording the screen. A December 2024 article said the author did not see the problem on a macOS 15.2 build.",
+   "Users of macOS Sequoia reported the notices in late 2024. The author of a December 2024 article did not see them on a macOS 15.2 build."
+  ],
+  [
+   "On macOS Sequoia, users saw a notice that this process was recording the screen, for example after wake or a change of appearance mode. One site says Apple Support told users that this is a known bug, not a security breach. We found no public statement from Apple.",
+   "On macOS Sequoia, the notice appeared, for example, after wake or a change of appearance mode. One site says Apple Support called it a known bug, not a security breach, but we found no public statement from Apple."
+  ],
+  [
+   "If the screen recording notice appears on an early macOS Sequoia version, install the latest update in System Settings > General > Software Update. One writer did not see the notice on a 15.2 build.",
+   "If the notice appears on an early macOS Sequoia version, install the latest update in System Settings > General > Software Update."
+  ],
+  [
+   "No confirmed fix version was found, so the notice may return.",
+   "No confirmed fix version found; the notice may return."
+  ],
+  [
+   "If the notice keeps coming back on macOS Sequoia, turn off Night Shift or avoid fullscreen mode in apps such as Chrome.",
+   "If the notice keeps coming back, turn off Night Shift or avoid fullscreen mode in apps such as Chrome."
+  ],
+  [
+   "You lose the Night Shift color change or fullscreen video. The source calls these workarounds, not solutions.",
+   "You lose Night Shift or fullscreen video; the source calls these workarounds, not solutions."
+  ],
+  [
+   "Collects user reports, the answer attributed to Apple Support, and a check on a macOS 15.2 build.",
+   "Collects user reports, the answer attributed to Apple Support, and a macOS 15.2 check."
+  ],
+  [
+   "The user thread that other articles cite about the screen recording notice.",
+   "The user thread that other articles cite."
+  ],
+  [
+   "A second user discussion of the same notice on macOS Sequoia.",
+   "A second user discussion of the notice."
+  ],
+  [
+   "A report of the process appearing at login, not during video playback.",
+   "Reports the process appearing at login, not during video playback."
+  ],
+  [
+   "Explains the notice and where to review screen recording permissions.",
+   "Shows where to review screen recording permissions."
+  ]
+ ]
+}

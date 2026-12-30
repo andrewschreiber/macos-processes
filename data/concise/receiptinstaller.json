@@ -1,0 +1,45 @@
+{
+ "slug": "receiptinstaller",
+ "pairs": [
+  [
+   "Probably writes the App Store receipt, the signed proof of purchase, into the bundle of a Mac app when another App Store process asks for it.",
+   "Probably writes the App Store receipt, a signed proof of purchase, into a Mac app's bundle when another App Store process asks."
+  ],
+  [
+   "It ships inside Apple's private CommerceKit framework. launchd runs it as root under the job com.apple.storereceiptinstaller, and other processes reach it through a Mach service of the same name. Developer logs from 2020 show receipts staged in a cache folder named com.apple.receiptInstaller before they reach the app's _MASReceipt folder. Those logs name storeuid as the process that reported the error, not ReceiptInstaller itself.",
+   "Part of Apple's private CommerceKit framework, it is run as root by launchd under the job com.apple.storereceiptinstaller and reached through a Mach service of the same name. The 2020 developer logs name storeuid, not ReceiptInstaller, as the process that reported the error."
+  ],
+  [
+   "Probably runs when an App Store app is installed or updated, or when an app asks for a new receipt.",
+   "Probably when an App Store app is installed or updated, or an app requests a new receipt."
+  ],
+  [
+   "If a receipt fetch fails with NSCocoaErrorDomain 512 and \"Cross-device link\", move the app or its Xcode build folder from the other volume to the startup volume, then try again.",
+   "If a receipt fetch fails with NSCocoaErrorDomain 512 and \"Cross-device link\", move the app or its Xcode build folder to the startup volume and retry."
+  ],
+  [
+   "Scripts, shortcuts or build settings that use the old location need an update. The reports date from 2020 to 2023.",
+   "Scripts, shortcuts or build settings using the old location need an update. Reports date from 2020 to 2023."
+  ],
+  [
+   "Probably new or refreshed receipts would not reach the app bundle. Apps that check their receipt could then treat the purchase as not valid.",
+   "Probably new or refreshed receipts would not reach the app bundle, and apps that check them could treat the purchase as not valid."
+  ],
+  [
+   "Staging folder for receipts, seen in developer error logs from 2020. Not confirmed for current macOS versions.",
+   "Receipt staging folder, seen in developer error logs from 2020. Not confirmed for current macOS versions."
+  ],
+  [
+   "Folder inside an App Store app that holds its receipt. The same error logs show it as the location being updated.",
+   "Holds an App Store app's receipt. The same logs show it being updated."
+  ],
+  [
+   "A storeuid log from Catalina that shows the receipt staging folder and the failure on a separate volume.",
+   "A Catalina storeuid log showing the staging folder and the failure on a separate volume."
+  ],
+  [
+   "Describes receipt caching and installation on macOS 15.2. It does not name this process.",
+   "Covers receipt caching and installation on macOS 15.2, without naming this process."
+  ]
+ ]
+}

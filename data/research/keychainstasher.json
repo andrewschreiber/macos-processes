@@ -1,0 +1,69 @@
+{
+ "slug": "keychainstasher",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Holds a temporary copy of the key that unlocks your login keychain. securityd hands it the key to store, then asks for it back later.",
+ "summary_basis": "documented",
+ "role": "This is based on Apple's published Security source code, which may differ from the version in macOS 27. securityd contacts this per-user agent to store or load the login keychain's master key. The agent keeps the key as an item labeled \"loginstash\" in the data protection keychain, readable only on this device while unlocked, with syncing turned off. After it returns the key, it tries to delete the stored copy.",
+ "features": [
+  "Login keychain"
+ ],
+ "busy": [],
+ "normal": "Apple's launchd job file lets the system stop this agent under memory pressure and registers it as an on-request service. It is therefore probably normal for it to be absent much of the time.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "securityd cannot store or load the login keychain key through this agent. In the published source it also tries an older stash in securityd_service, and reports an error only if both fail.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Comments in Apple's published source describe this agent as a new stash. securityd stored the key both here and in the older securityd_service stash \"during transition\". The source pages read do not give a macOS version.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/KeychainStasher.m",
+   "title": "KeychainStasher.m",
+   "site": "Apple open source (GitHub)",
+   "date": null,
+   "adds": "The agent's own code: how it stores, returns and deletes the key, and which failures it logs.",
+   "quote": "Caller does not need to wait for our delete",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp",
+   "title": "kcdatabase.cpp",
+   "site": "Apple open source (GitHub)",
+   "date": null,
+   "adds": "Shows when securityd calls the agent, and the exact log messages for stash failures.",
+   "quote": "Also load masterkey from KeychainStasher and compare to make sure new stash works properly",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/com.apple.security.KeychainStasher.sb",
+   "title": "com.apple.security.KeychainStasher.sb",
+   "site": "Apple open source (GitHub)",
+   "date": null,
+   "adds": "The agent's sandbox profile. Useful to defenders who want to know what it is allowed to touch.",
+   "quote": "(deny default)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

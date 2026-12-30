@@ -1,0 +1,77 @@
+{
+ "slug": "mobiledeviceupdater",
+ "pairs": [
+  [
+   "Shows the \"A software update is required to connect\" prompt when a Mac needs newer support software for a connected iPhone or iPad, then installs that update.",
+   "Prompts for and installs the support software a Mac needs to connect to an iPhone or iPad with newer software."
+  ],
+  [
+   "An iPhone or iPad with software newer than the Mac recognizes is connected, and the support update is downloaded and installed.",
+   "A device with software newer than the Mac recognizes is connected, and the update is downloaded and installed."
+  ],
+  [
+   "A macOS virtual machine app needs newer device support to install a newer macOS guest. A UTM user saw the updater fail in this case.",
+   "A virtual machine app needs newer device support to install a newer macOS guest. A UTM user saw the updater fail here."
+  ],
+  [
+   "Click Install in the alert. If the alert comes back or the install does not work, install the latest macOS updates on the Mac.",
+   "Click Install in the alert. If it comes back or the install fails, install the latest macOS updates."
+  ],
+  [
+   "A macOS update takes time and needs a restart. Back up first.",
+   "Takes time and needs a restart. Back up first."
+  ],
+  [
+   "Look for Device Support Update in System Settings > General > Software Update and install it there. TidBITS found that it is the same update as the one in the prompt.",
+   "Install Device Support Update from System Settings > General > Software Update. TidBITS found that it is the same update as the one in the prompt."
+  ],
+  [
+   "Low. It was reported not to need a reboot. It is no longer listed once the update is installed through the prompt.",
+   "Low. Reportedly needs no reboot. Not listed once installed through the prompt."
+  ],
+  [
+   "For \"Installation Failed\": turn off the active services in System Settings > General > Sharing, including Content Caching, Media Sharing and AirPlay Receiver. Reconnect the device, click Install, then turn the services back on.",
+   "For \"Installation Failed\", turn off active services in System Settings > General > Sharing, including Content Caching, Media Sharing and AirPlay Receiver. Reconnect the device, click Install, then turn them back on."
+  ],
+  [
+   "Those services stop until you turn them on again. The cause is unproven, and the author could not promise that it works for others.",
+   "Those services stop meanwhile. The cause is unproven, and the author could not promise that it works for others."
+  ],
+  [
+   "If a macOS guest install stops with \"A software update is required to install macOS\", update Xcode on the host and open it, or install Apple's Device Support package for that macOS version.",
+   "If a macOS guest install stops with \"A software update is required to install macOS\", update and open Xcode on the host, or install Apple's Device Support package for that macOS version."
+  ],
+  [
+   "Xcode is a large download. The package changes the host's device support, and the user who posted the fix had not tried going back to the older version.",
+   "Xcode is a large download. The package changes the host's device support, and the user who posted the fix had not tried reverting."
+  ],
+  [
+   "Without the support update, the Mac may not connect to an iPhone or iPad that has newer software.",
+   "Without the update, the Mac may not connect to a device that has newer software."
+  ],
+  [
+   "Installing a newer macOS version as a virtual machine guest can fail on a host that lacks the matching device support.",
+   "Installing a newer macOS guest can fail on a host without matching device support."
+  ],
+  [
+   "Workarounds for failed macOS guest installs, confirmed by several users on hosts from macOS 13 to 15.",
+   "Workarounds for failed macOS guest installs, confirmed by several users on macOS 13 to 15 hosts."
+  ],
+  [
+   "Full steps and test notes for the Installation Failed error, seen on macOS 12.",
+   "Full steps and test notes for Installation Failed, seen on macOS 12."
+  ],
+  [
+   "Apple's own explanation of the alert and what to do when the install does not work.",
+   "Apple's explanation of the alert and what to do if the install fails."
+  ],
+  [
+   "Shows that Device Support Update and the updater's prompt install the same thing.",
+   "Shows that Device Support Update and the prompt install the same thing."
+  ],
+  [
+   "Readers debate whether Content Caching causes the failed installs.",
+   "Reader debate on whether Content Caching causes the failures."
+  ]
+ ]
+}

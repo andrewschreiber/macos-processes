@@ -1,0 +1,131 @@
+{
+ "slug": "spotlight",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs the Spotlight search window that opens with Command-Space. It finds apps, files, messages and clipboard items, and runs quick actions.",
+ "summary_basis": "inferred",
+ "role": "launchd starts it as an agent for the logged-in user and keeps it alive, so it is present even when no search window is open. Its frameworks include AppKit, SearchUI and SpotlightUIInternal, which fits a program that draws the search window. Its entitlements cover contacts, Safari history, location, App Intents and Apple's search service, which fits the range of results that Spotlight shows. File indexing is separate work, done by processes such as mds_stores and mdworker.",
+ "features": [
+  "Spotlight search window (Command-Space)",
+  "Spotlight clipboard history",
+  "Spotlight actions and quick keys",
+  "Siri conversations started from Spotlight in macOS 27",
+  "System Settings > Spotlight"
+ ],
+ "busy": [],
+ "normal": "Check the exact process name first. Work under mdworker, mdworker_shared or mds_stores is file indexing, and text recognition in images runs in mediaanalysisd. Those are different processes from Spotlight.",
+ "fixes": [
+  {
+   "step": "If Spotlight shows copied text that should not be there, open System Settings > Spotlight, click Clear Clipboard History, then click Clear.",
+   "risk": "Older copied items can no longer be found in Spotlight.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl54d95e8a/mac"
+  },
+  {
+   "step": "If one app fills the results with unwanted items, turn that app off under Results from Apps in System Settings > Spotlight.",
+   "risk": "The app and its content no longer appear in Spotlight results.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl54d95e8a/mac"
+  },
+  {
+   "step": "If quick keys behave in an unexpected way, use Reset Quick Keys in System Settings > Spotlight.",
+   "risk": "Quick keys go back to the defaults, so custom ones are lost.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl54d95e8a/mac"
+  }
+ ],
+ "setting": "No single off switch was found. System Settings > Spotlight has separate switches for results from apps, from the system and from the clipboard.",
+ "breaks": [
+  {
+   "what": "The Spotlight search window probably does not open with Command-Space.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Clipboard history, actions and quick keys in the Spotlight window are probably unavailable.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple lists *.smoot.apple.com on TCP port 443 for its search services, including Siri, Spotlight, Lookup and Safari. Apple also says that Spotlight searches may send certain data to Apple to process requests. The source describes the feature, not this process by name.",
+ "mdm": [
+  {
+   "key": "allowSpotlightInternetResults",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The Spotlight feature replaced Sherlock 3 in 2005. macOS Tahoe 26 redesigned it and added browse modes, actions and clipboard history. macOS 26.1 added a choice of how long clipboard history is kept. In macOS 27, Spotlight is also where a Siri conversation starts when Siri AI (Beta) is on.",
+ "cves": [
+  {
+   "id": "CVE-2026-145417",
+   "component": "Spotlight",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.7.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150144"
+  },
+  {
+   "id": "CVE-2026-132346",
+   "component": "Spotlight",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.7.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150144"
+  },
+  {
+   "id": "CVE-2026-132360",
+   "component": "Spotlight",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Tahoe 26.7.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150144"
+  },
+  {
+   "id": "CVE-2026-132335",
+   "component": "Spotlight",
+   "impact": "A malicious app may be able to break out of its sandbox",
+   "fixed_in": "macOS Tahoe 26.7.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150144"
+  },
+  {
+   "id": "CVE-2026-112557",
+   "component": "Spotlight",
+   "impact": "A malicious application may be able to bypass Privacy preferences",
+   "fixed_in": "macOS Tahoe 26.7.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149522"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.macrumors.com/how-to/do-more-with-spotlight-in-macos-tahoe/",
+   "title": "Do More With Spotlight in macOS Tahoe",
+   "site": "MacRumors",
+   "date": "2025-12-03",
+   "adds": "Shows the browse modes, actions, quick keys and clipboard retention choices in the search window.",
+   "quote": "a major update with a visual overhaul, clipboard access, and Actions",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/12/last-week-on-my-mac-spotlights-eternal-quest/",
+   "title": "Last Week on My Mac: Spotlight's eternal quest",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-12",
+   "adds": "Explains how Spotlight ranks results, with sample scores, and why Finder searches give different results.",
+   "quote": "searches made in the Finder's Find window are unranked",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

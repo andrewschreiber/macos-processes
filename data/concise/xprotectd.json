@@ -1,0 +1,101 @@
+{
+ "slug": "xprotectd",
+ "pairs": [
+  [
+   "The XProtect daemon. It is part of the macOS system that detects and blocks known malware, and it watches running programs, scripts and pasted commands.",
+   "The XProtect daemon, which helps detect and block known malware by watching running programs, scripts and pasted commands."
+  ],
+  [
+   "Apple's man page calls it a subsystem of XProtect. It runs as root and uses the Endpoint Security system to be asked about events such as program launches, file opens and pastes. Log lines posted by users show it stopping a group of processes after a \"rules engine deny\" and then asking for a malware alert. The syspolicyd process records the block and shows the alert.",
+   "Apple's man page calls it a subsystem of XProtect. User-posted logs show it stopping a group of processes after a \"rules engine deny\" and requesting a malware alert, which syspolicyd records and shows."
+  ],
+  [
+   "A researcher found paste event strings in xprotectd in macOS 26.3. The paste protections shipped in macOS 26.4. The sources read do not say when the daemon itself first appeared.",
+   "A researcher found its paste event strings in macOS 26.3, and paste protections shipped in 26.4. The sources read do not say when the daemon first appeared."
+  ],
+  [
+   "It is normal for it to run all the time as root, because launchd keeps it alive. Repeated exits with \"Failed to get matching service\" in the log are not normal. One developer traced them to a missing EndpointSecurity driver.",
+   "It normally runs all the time as root, kept alive by launchd. Repeated exits with \"Failed to get matching service\" are not normal; one developer traced them to a missing EndpointSecurity driver."
+  ],
+  [
+   "Apple says XProtect checks network artifacts associated with pasted commands against its Safe Browsing Service. A log posted by a user shows Safe Browsing hash replies inside xprotectd. The daemon also links Apple's SafariSafeBrowsing framework.",
+   "Apple says XProtect checks network artifacts associated with pasted commands against its Safe Browsing Service. A user's log shows Safe Browsing hash replies inside xprotectd, which also links Apple's SafariSafeBrowsing framework."
+  ],
+  [
+   "Commands pasted into a terminal app. Apple says XProtect traces the resulting process tree and inspects its behavior.",
+   "Commands pasted into a terminal app, because Apple says XProtect traces and inspects the resulting process tree."
+  ],
+  [
+   "Many program launches or file operations, such as large builds. It subscribes to exec, open, rename, unlink and copy events, so each one is probably extra work.",
+   "Many program launches or file operations, such as large builds. Each exec, open, rename, unlink and copy event is probably extra work."
+  ],
+  [
+   "A restart loop on systems without the EndpointSecurity driver, such as some custom installs. One developer counted 33 restarts in five and a half minutes.",
+   "A restart loop without the EndpointSecurity driver, as on some custom installs. One developer counted 33 restarts in five and a half minutes."
+  ],
+  [
+   "If an app or script is killed without a clear error, run this right after: log show --last 15m --info --predicate 'process == \"xprotectd\" OR process == \"syspolicyd\"'. Look for \"Killing container due to rules engine deny\" at the time of the kill.",
+   "Right after an app or script is killed without a clear error, run: log show --last 15m --info --predicate 'process == \"xprotectd\" OR process == \"syspolicyd\"'. Look for \"Killing container due to rules engine deny\" at that time."
+  ],
+  [
+   "None, it only reads logs. The log may not show what triggered the block.",
+   "None, it only reads logs. They may not show the trigger."
+  ],
+  [
+   "If the block came from a web domain that you know is flagged in error, report the domain to Apple at websitereview.apple.com.",
+   "If the block came from a web domain that you know is flagged in error, report it at websitereview.apple.com."
+  ],
+  [
+   "The block stays until Apple changes the listing. Make sure that the domain is not really compromised.",
+   "The block stays until Apple changes the listing. Make sure the domain is not really compromised."
+  ],
+  [
+   "If a tool's bundled browser is killed at launch, update the tool. One user fixed this by moving from Playwright 1.58.2 to 1.62.1, which ships a newer Chromium.",
+   "If a tool's bundled browser is killed at launch, update the tool. One user fixed this by moving from Playwright 1.58.2 to 1.62.1, with its newer Chromium."
+  ],
+  [
+   "If you change the version inside another tool yourself, that tool's next upgrade may undo it. The reporter did not determine whether the detection was a false positive.",
+   "A version you change inside another tool may be undone by its next upgrade. The reporter did not determine whether the detection was a false positive."
+  ],
+  [
+   "XProtect's behavior checks. One developer notes that they were missing on a system where the daemon could not start.",
+   "XProtect's behavior checks, which one developer found missing where the daemon could not start."
+  ],
+  [
+   "Paste protection also does not work with System Integrity Protection off. The daemon is reported to check this at startup and to disable itself.",
+   "Paste protection, which also fails with System Integrity Protection off: the daemon reportedly checks this at startup and disables itself."
+  ],
+  [
+   "The launchd job that starts the daemon, as listed in its man page. This is configuration, not user data.",
+   "The launchd job that starts the daemon, per its man page. It is configuration, not user data."
+  ],
+  [
+   "Patrick Wardle's analysis of the daemon: its event subscriptions, entitlements, and why other security tools cannot use the paste event.",
+   "Patrick Wardle's analysis of its event subscriptions, entitlements, and why other security tools cannot use the paste event."
+  ],
+  [
+   "Explains how a file name that looks like a web domain can trigger a block, and how to find the trigger.",
+   "How a file name that looks like a web domain can trigger a block, and how to find the trigger."
+  ],
+  [
+   "Apple's own description of paste warnings, pasted command blocking and script scanning, with the conditions for each.",
+   "Apple's conditions for paste warnings, pasted command blocking and script scanning."
+  ],
+  [
+   "For builders of custom macOS installs: why the daemon exits and restarts when the EndpointSecurity driver is missing.",
+   "For builders of custom macOS installs: why the daemon restarts without the EndpointSecurity driver."
+  ],
+  [
+   "For admins: why a compliance check should not expect XProtectPluginService to run all the time, unlike xprotectd.",
+   "For admins: why compliance checks should not expect XProtectPluginService to run constantly, unlike xprotectd."
+  ],
+  [
+   "Timestamped log of a block during an installer run on macOS 27.2.1. The block did not return on retry.",
+   "Timestamped log of a block during an installer run on macOS 27.2.1, which did not return on retry."
+  ],
+  [
+   "Shows how a kill of an old bundled Chromium looks like a launch timeout, and which update fixed it.",
+   "How a kill of an old bundled Chromium looks like a launch timeout, and which update fixed it."
+  ]
+ ]
+}

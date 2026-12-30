@@ -1,0 +1,17 @@
+{
+ "slug": "managedcorespotlightd",
+ "pairs": [
+  [
+   "Probably a companion to corespotlightd that works on Core Spotlight indexes, which hold content that apps hand to Spotlight. No Apple description of it was found.",
+   "Probably a companion to corespotlightd that works on indexes of content apps hand to Spotlight. No Apple description was found."
+  ],
+  [
+   "It is a launchd agent inside Apple's Metadata framework and runs as the logged-in user. It links the CoreSpotlight, SpotlightIndex and SpotlightDaemon frameworks, which points to index work rather than the search window. One third-party guide lists it as a helper of corespotlightd. What \"managed\" means here, and how its work differs from corespotlightd, is not confirmed by any source found.",
+   "This launchd agent in Apple's Metadata framework runs as the logged-in user and links CoreSpotlight, SpotlightIndex and SpotlightDaemon, which points to index work rather than the search window. One third-party guide lists it as a corespotlightd helper, but no source found confirms what \"managed\" means or how its work differs."
+  ],
+  [
+   "Lists its launchd start behavior and default state, and explains how SIP limits launchd overrides.",
+   "Lists its launchd start behavior and default state, and how SIP limits launchd overrides."
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "gameoverlayui",
+ "pairs": [
+  [
+   "Probably draws Game Overlay, the panel that opens over a full-screen game when you press Command-Esc or click the Game icon in the menu bar.",
+   "Probably draws Game Overlay, the panel opened over a full-screen game with Command-Esc or the menu bar's Game icon."
+  ],
+  [
+   "It is an app in CoreServices, started by a launchd job that runs as the logged-in user. It links Apple's GameCenterOverlayService, GameCenterUI, GameStoreKit and GameController frameworks, which fits a game panel with Game Center, store and controller features. Its entitlements also cover contacts, FaceTime calls, payments and App Store services. No Apple page found names the process itself.",
+   "This CoreServices app is started by a launchd job as the logged-in user and links Apple's GameCenterOverlayService, GameCenterUI, GameStoreKit and GameController frameworks. Its entitlements also cover contacts, FaceTime calls, payments and App Store services, but no Apple page found names the process."
+  ],
+  [
+   "Apple's support page lists Game Overlay for macOS Tahoe 26 or later. On macOS Sonoma 14 and Sequoia 15, Game Mode is switched from the Game menu in the menu bar instead.",
+   "Apple lists Game Overlay for macOS Tahoe 26 or later; Sonoma 14 and Sequoia 15 switch Game Mode from the menu bar's Game menu."
+  ],
+  [
+   "System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay. This is reported to turn off the Command-Esc shortcut. It is not confirmed that it stops the process.",
+   "System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay reportedly turns off the Command-Esc shortcut; it is not confirmed that it stops the process."
+  ],
+  [
+   "If Command-Esc no longer works in another app, open System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay, and turn off Game Overlay.",
+   "If Command-Esc no longer works in another app, turn off System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay."
+  ],
+  [
+   "Command-Esc no longer opens Game Overlay in games.",
+   "Command-Esc stops opening Game Overlay."
+  ],
+  [
+   "To open Game Overlay, put the game in full screen. Then press Command-Esc or click the Game icon in the menu bar.",
+   "To open Game Overlay, put the game in full screen, then press Command-Esc or click the menu bar's Game icon."
+  ],
+  [
+   "Game Overlay would probably not appear over games, including its Game Mode switch and its Game Center panels.",
+   "Game Overlay, with its Game Mode switch and Game Center panels, would probably not appear over games."
+  ],
+  [
+   "If false, the system disables Game Center. Apple's text does not mention Game Overlay, so the effect on this process is not confirmed.",
+   "If false, disables Game Center; Apple's text does not mention Game Overlay, so the effect on this process is not confirmed."
+  ],
+  [
+   "Explains how the overlay shortcut can block Command-Esc in other apps, and where to turn it off.",
+   "How the shortcut can block Command-Esc in other apps, and where to turn it off."
+  ],
+  [
+   "Apple's steps to open Game Overlay and to switch Game Mode for one game.",
+   "Apple's steps to open Game Overlay and switch Game Mode for one game."
+  ],
+  [
+   "German hands-on test on macOS 26.2. Describes each overlay tab and the failures the author saw.",
+   "German hands-on test on macOS 26.2 covering each overlay tab and the failures the author saw."
+  ]
+ ]
+}

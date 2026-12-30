@@ -1,0 +1,125 @@
+{
+ "slug": "pbs",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finds the Services that apps and service bundles offer, and supplies the list that fills the Services menu.",
+ "summary_basis": "documented",
+ "role": "pbs is a per-user agent. It normally starts the first time Services are needed in a login session. It reads the Services declarations in each app's or bundle's Info.plist and caches them, so it does not scan the whole system at every boot. It is not related to the pasteboard, which the pboard agent manages.",
+ "features": [
+  "Services menu in the app menu",
+  "Services in the shortcut (right-click) menu",
+  "System Settings > Keyboard > Keyboard Shortcuts > Services"
+ ],
+ "busy": [
+  {
+   "trigger": "A complete rescan for apps that offer Services, after its cache was erased with pbs -flush. The man page warns that this rescan may be very expensive.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/pbs.8.html"
+  },
+  {
+   "trigger": "Apps that were installed or changed. pbs detects them through file system events and has to read their Services information.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/pbs.8.html"
+  }
+ ],
+ "normal": "It is normal for pbs to appear when Services are first needed after login. A long, heavy scan is expected after its cache was erased.",
+ "fixes": [
+  {
+   "step": "If a new or changed Service is missing, run /System/Library/CoreServices/pbs in Terminal with no options. It scans for changed Services, updates the menu in running apps and logs invalid declarations.",
+   "risk": "Low. Apple describes the tool as for debugging only, so its options can change between macOS versions.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html"
+  },
+  {
+   "step": "If a renamed Service still shows its old name, run /System/Library/CoreServices/pbs -update. It rescans all apps that offer Services and updates the cache.",
+   "risk": "The complete rescan can use a lot of CPU and disk for a while. The report that it helped is from 2018.",
+   "basis": "reported",
+   "source_url": "https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/"
+  },
+  {
+   "step": "If a Service is still missing, run /System/Library/CoreServices/pbs -flush, then open a Services menu so that pbs builds a new list.",
+   "risk": "This erases the Services cache and resets pbs. The next scan may be very expensive. The man page says a flush is not needed just because you installed a new Service.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/01/22/at-your-service-services-menus/"
+  }
+ ],
+ "setting": "System Settings > Keyboard > Keyboard Shortcuts > Services: deselect items to remove them from the Services menu. This hides individual Services and is not described as a way to turn pbs off.",
+ "breaks": [
+  {
+   "what": "The Services menu probably cannot be filled or updated, so Services from other apps may be missing.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/pbs.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.ServicesMenu.Services.plist",
+   "note": "List of available Services, maintained by pbs, according to a 2018 article. Not confirmed for current macOS.",
+   "source_url": "https://eclecticlight.co/2018/01/22/at-your-service-services-menus/"
+  },
+  {
+   "path": "~/Library/Preferences/pbs.plist",
+   "note": "Preferences domain named pbs. A 2017 forum thread reads the NSServicesStatus key there, which holds on and off states for individual Services. Not confirmed for current macOS.",
+   "source_url": "https://www.macscripter.net/t/applescript-to-manage-keyboard-contextual-services/70314"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says pbs first appeared in NextStep. Its past jobs ranged from pasteboard management to Unicode glyph generation. Now it only handles Services.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2018/01/22/at-your-service-services-menus/",
+   "title": "At your service: Services menus",
+   "site": "The Eclectic Light Company",
+   "date": "2018-01-22",
+   "adds": "Explains how Services are collected and how to check whether a missing one was recognized.",
+   "quote": "pbs may not notice Services items offered directly by an app in /Applications for a little while",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html",
+   "title": "Providing a Service",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Apple's guide for developers on where to install a Service and how to test it with pbs.",
+   "quote": "The pbs tool is for debugging purposes only. It does not have a guaranteed interface",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/",
+   "title": "Réinitialiser la liste des Services de macOS",
+   "site": "blog.gete.net",
+   "date": "2018-09-20",
+   "adds": "French post on a renamed Service that kept its old name until pbs rescanned.",
+   "quote": "/System/Library/CoreServices/pbs -update",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macscripter.net/t/applescript-to-manage-keyboard-contextual-services/70314",
+   "title": "Applescript to manage keyboard contextual services",
+   "site": "MacScripter",
+   "date": "2017-01-16",
+   "adds": "Shows how the pbs preferences store the state of each Service. Written for macOS Sierra.",
+   "quote": "This is an extract from a pbs.plist file:",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "slug": "captiveagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks whether a network your Mac joins has a captive portal, the web login page used by hotels, cafes and airports. It can also log in to and out of the portal.",
+ "summary_basis": "documented",
+ "role": "It sends HTTP requests to learn whether a web portal stands between the Mac and the internet. Logins and logouts may use HTTPS. launchd runs it as a daemon under its own account, _captiveagent. One published guide says the login window itself belongs to a separate app, Captive Network Assistant.",
+ "features": [
+  "Public Wi-Fi login pages",
+  "Captive Network Assistant login window",
+  "Wi-Fi"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac joins a network and macOS needs to know whether it has a login page.",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/captiveagent-mac"
+  },
+  {
+   "trigger": "It logs in to or out of a web portal over HTTPS.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "Short runs around network changes match the published observations. One author counted 19 launches in 29 days on one Mac with macOS 27.0.1, and found that launchd starts it only on demand.",
+ "fixes": [
+  {
+   "step": "If the login page does not appear and you use an outbound firewall such as Little Snitch, allow connections for /usr/libexec/captiveagent.",
+   "risk": "The process can then contact any host without asking you.",
+   "basis": "reported",
+   "source_url": "https://spin.atomicobject.com/secure-vpn-little-snitch/"
+  },
+  {
+   "step": "Check firewall block lists for the macOS portal check. One user found that a Little Snitch block list stopped a portal from loading.",
+   "risk": "Turning off a whole block list also unblocks its other entries. Allow only the portal check if you can.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/absolutely-unable-to-connect-to-a-captive-portal-wifi.2225921"
+  },
+  {
+   "step": "If one portal misbehaves, forget that network in System Settings > Wi-Fi, then join it again.",
+   "risk": "You need the Wi-Fi password again, if the network has one, and must repeat the portal login.",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/captiveagent-mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "macOS may not recognize a login network, and the login window may not open.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/captiveagent/"
+  },
+  {
+   "what": "If the check's traffic is blocked, the network can take longer to become usable. Mullvad says macOS waits for the check to finish or time out before it publishes a default route.",
+   "basis": "reported",
+   "source_url": "https://github.com/mullvad/mullvadvpn-app/blob/master/docs/allow-macos-network-check.md"
+  }
+ ],
+ "files": [],
+ "network": "It sends HTTP requests to detect a portal and may use HTTPS to log in or out. Published guides name captive.apple.com as the test host. Mullvad also lists netcts.cdn-apple.com for the macOS check.",
+ "mdm": [
+  {
+   "key": "ProxyCaptiveLoginAllowed",
+   "effect": "In the Global HTTP Proxy payload, lets the device bypass the proxy to show the login page of a captive network. It does not turn detection off.",
+   "source_url": "https://developer.apple.com/business/documentation/Configuration-Profile-Reference.pdf"
+  }
+ ],
+ "history": "The man page is dated February 16, 2017. One published guide says a configd bundle did this job in earlier macOS versions.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.ribbonmac.com/guides/captiveagent-mac",
+   "title": "What Is captiveagent on Mac? The Captive Portal Daemon",
+   "site": "ribbonmac.com",
+   "date": "2026-12-13",
+   "adds": "Measurements from one Mac on macOS 27.0.1, with launch counts and the split between daemon and login window.",
+   "quote": "When the probe comes back captive, that is the window the system puts on screen.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bytetally.app/en/process/captiveagent/",
+   "title": "captiveagent on macOS: Network Use and Traffic",
+   "site": "bytetally.app",
+   "date": "2026-08-08",
+   "adds": "Covers its network traffic, the newer Captive Portal API and the effects of blocking it.",
+   "quote": "Its traffic is normally small and brief.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://spin.atomicobject.com/secure-vpn-little-snitch/",
+   "title": "Supplementing your VPN with Little Snitch",
+   "site": "spin.atomicobject.com",
+   "date": "2018-11-04",
+   "adds": "Shows a Little Snitch and VPN setup that still lets portal logins work.",
+   "quote": "Allow all connections for /usr/libexec/captiveagent",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

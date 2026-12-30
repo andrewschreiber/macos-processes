@@ -1,0 +1,22 @@
+{
+ "slug": "languageassetd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Internals\" (2022-10-04) is about this process (score 0/2). Lists the process under Mobile Assets and names the related service and download server. Quote: launchd services: com.apple.languageassetd (language-dependent assets), com.apple.mobileassetd; server: mesu.apple.com",
+   "url": "https://gist.github.com/extratone/44d3919bff9b755cb364decf1595d049",
+   "verdict": "supported",
+   "why": "The gist (AppleInternals.csv, created 2022-10-04) has a Mobile Assets entry with the quoted text verbatim. It names com.apple.languageassetd (language-dependent assets), com.apple.mobileassetd and the server mesu.apple.com. It is only a one-line mention of the process. I read the first 100,000 of about 221,000 characters.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "generativeexperiencesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs behind Apple Intelligence features such as summaries and text composition. Researchers found it is the first stop for Apple Intelligence requests from any app.",
+ "summary_basis": "documented",
+ "role": "It runs as an agent for the logged-in user. Researchers who studied macOS 15.5 found that it tries local models first and passes a request to privatecloudcomputed only when they cannot handle that request type. Its launchd job also registers services for feature availability, external AI providers and the provider credentials. Its entitlements cover model inference and the model catalog.",
+ "features": [
+  "Apple Intelligence",
+  "Writing Tools",
+  "Summaries",
+  "Siri AI",
+  "External AI providers (extensions)"
+ ],
+ "busy": [
+  {
+   "trigger": "An app sends an Apple Intelligence request. The daemon receives it first and tries to handle it with local models.",
+   "basis": "reported",
+   "source_url": "https://arxiv.org/html/2605.24239"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Siri AI (com.apple.campo) uses over 100% CPU on macOS 27, check whether a debloat script disabled this agent. Re-enable it with: launchctl enable gui/$(id -u)/com.apple.generativeexperiencesd. Then start the agent and restart Siri AI.",
+   "risk": "This undoes the script's change, so the agent runs again. The same loop occurs if com.apple.GenerativeFunctions.agentstored is disabled, so check that one too.",
+   "basis": "reported",
+   "source_url": "https://github.com/OleksandrKrupko/mac-os-debloat/issues/31"
+  }
+ ],
+ "setting": "On macOS 27: System Settings > Screen Time > Content & Privacy > Intelligence & Siri, then turn off Apple Intelligence. This blocks Writing Tools, Image Creation and Intelligence Extensions. No source confirms that it stops the process itself.",
+ "breaks": [
+  {
+   "what": "On macOS 27, Siri AI can retry the missing service in a tight loop. One test measured about 117% CPU with this agent and agentstored disabled, and 0% with both enabled.",
+   "basis": "reported",
+   "source_url": "https://github.com/OleksandrKrupko/mac-os-debloat/pull/32"
+  },
+  {
+   "what": "Summaries and text composition would probably fail, because the man page says this daemon powers them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Researchers found that it hands requests that local models cannot handle to privatecloudcomputed, which manages the exchange with Apple's Private Cloud Compute. No source found lists the hosts this daemon contacts itself.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.intelligence.settings: AllowWritingTools",
+   "effect": "Declarative setting for macOS 26.4 and later that controls whether Writing Tools is available. It controls the feature, not the process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/intelligence.settings.yaml"
+  },
+  {
+   "key": "com.apple.configuration.external-intelligence.settings: Enabled",
+   "effect": "Declarative setting for macOS 26.4 and later. Set to false, it disables external intelligence integrations.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/external-intelligence.settings.yaml"
+  },
+  {
+   "key": "com.apple.applicationaccess: allowWritingTools",
+   "effect": "Restriction that can disable Writing Tools. Introduced in macOS 15.0 and deprecated in 26.4 in favor of the declarative setting.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/OleksandrKrupko/mac-os-debloat/pull/32",
+   "title": "fix: take generativeexperiencesd and agentstored out of balanced (0.14.1)",
+   "site": "GitHub",
+   "date": "2026-11-19",
+   "adds": "Measures the Siri AI retry loop with different agents disabled and explains its cause.",
+   "quote": "When a service it subscribes to stops while it is running, Siri AI retries the XPC lookup in a tight loop.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/OleksandrKrupko/mac-os-debloat/issues/31",
+   "title": "Siri AI stuck at high CPU when generativeexperiencesd is disabled (macOS 27)",
+   "site": "GitHub",
+   "date": "2026-11-09",
+   "adds": "The original report on macOS 27.2, with the steps that fixed it for the reporter.",
+   "quote": "Turning generativeexperiencesd back on and restarting the Siri proccecss fixed it immediately.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://arxiv.org/html/2605.24239",
+   "title": "Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence",
+   "site": "arXiv",
+   "date": "2026-05-22",
+   "adds": "Traces how requests move from this daemon to privatecloudcomputed, studied mainly on macOS 15.5.",
+   "quote": "the first point of contact is the generativeexperiencesd daemon, which handles the request",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/peatedapp/peated-ios/pull/71",
+   "title": "ci: Suppress the Apple Intelligence banner before UI tests",
+   "site": "GitHub",
+   "date": "2026-10-20",
+   "adds": "For people who build iOS simulator images: why the Apple Intelligence banner appears after first boot.",
+   "quote": "generativeexperiencesd skips the banner once the readiness default records a send date.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/pingdotgg/t3code/pull/9548",
+   "title": "fix(mobile): keep store screenshots free of system banners and show dictation",
+   "site": "GitHub",
+   "date": "2026-09-04",
+   "adds": "A second, separate account of the readiness banner on iOS 26 simulators, with a log line.",
+   "quote": "The banner is a CoreFollowUp item that generativeexperiencesd posts on an eligible iOS 26 simulator's first boot.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

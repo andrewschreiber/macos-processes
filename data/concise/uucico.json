@@ -1,0 +1,101 @@
+{
+ "slug": "uucico",
+ "pairs": [
+  [
+   "Transfers files and remote command requests between computers over UUCP, an old Unix-to-Unix copy system. Its background service is off by default in macOS.",
+   "Transfers files and remote command requests between computers over UUCP, an old Unix-to-Unix copy system. Off by default in macOS."
+  ],
+  [
+   "It handles requests queued by the uucp and uux commands. In master mode it calls a remote system, and in slave mode, the default, it accepts a call. When it ends, it normally starts uuxqt, which runs the work orders that arrived. Apple's published launchd job is marked disabled; when enabled, launchd listens on the uucp service port and starts uucico with a login prompt.",
+   "In master mode it calls a remote system; in slave mode, the default, it accepts a call and, if started by launchd, shows a login prompt. When it ends, it normally starts uuxqt, which runs the work orders that arrived."
+  ],
+  [
+   "The UUCP service is disabled at startup by default. If uucico runs on a Mac where nobody set up UUCP, find out what started it: a uucp or uux command, a cron entry, or an enabled com.apple.uucp job.",
+   "If uucico runs on a Mac where nobody set up UUCP, find out what started it: a uucp or uux command, a cron entry, or an enabled com.apple.uucp job."
+  ],
+  [
+   "sudo launchctl disable system/com.apple.uucp (this is already the default state)",
+   "sudo launchctl disable system/com.apple.uucp (already the default)"
+  ],
+  [
+   "It connects to the remote UUCP systems that an administrator configured. If the com.apple.uucp job is enabled, launchd accepts incoming connections on the uucp service port and hands them to uucico.",
+   "It connects to UUCP systems that an administrator configured. If com.apple.uucp is enabled, launchd accepts incoming connections on the uucp service port and hands them to uucico."
+  ],
+  [
+   "Someone or a script ran uucp or uux without the -r option, which starts uucico to transfer the queued work.",
+   "Someone or a script ran uucp or uux without -r, which starts uucico to transfer the queued work."
+  ],
+  [
+   "A crontab entry starts it periodically to call other systems.",
+   "A crontab entry starts it periodically."
+  ],
+  [
+   "The com.apple.uucp job was enabled and another system connected to the uucp service port.",
+   "The com.apple.uucp job is enabled and another system connected."
+  ],
+  [
+   "It was started with -e or --loop, which keeps it running and in control of a port until it is killed.",
+   "It was started with -e or --loop, which keeps it running and in control of a port until killed."
+  ],
+  [
+   "If you do not use UUCP but the service is active, run: sudo launchctl bootout system/com.apple.uucp, then sudo launchctl disable system/com.apple.uucp.",
+   "If the service is active but unused, run: sudo launchctl bootout system/com.apple.uucp, then sudo launchctl disable system/com.apple.uucp."
+  ],
+  [
+   "Other systems can no longer start UUCP sessions with this Mac through launchd. A restart may be needed.",
+   "Other systems can no longer start UUCP sessions through launchd. A restart may be needed."
+  ],
+  [
+   "If calls started by uucp or uuto fail, queue the work with -r, then run uucico as the _uucp user.",
+   "If calls started by uucp or uuto fail, queue with -r, then run uucico as the _uucp user."
+  ],
+  [
+   "Queued files wait until uucico is run. This was reported on macOS Catalina and may differ on newer versions.",
+   "Queued files wait until uucico runs. Reported on macOS Catalina; may differ on newer versions."
+  ],
+  [
+   "If uucico refuses to retry after a failed call, use uucico -S with the system name to call it without the required wait.",
+   "If uucico refuses to retry after a failed call, run uucico -S with the system name to skip the wait."
+  ],
+  [
+   "It skips the configured retry delay, so repeated use can keep calling a system that is not answering.",
+   "Repeated use can keep calling a system that is not answering."
+  ],
+  [
+   "Files and commands queued by uucp and uux stay in the queue and are not sent.",
+   "Files and commands queued by uucp and uux are not sent."
+  ],
+  [
+   "Other systems cannot deliver UUCP files or work orders to this Mac.",
+   "Other systems cannot deliver files or work orders to this Mac."
+  ],
+  [
+   "Configuration folder. Apple's build installs the passwd, port and sys files here.",
+   "Configuration folder, where Apple's build installs passwd, port and sys."
+  ],
+  [
+   "Spool folder for UUCP work, owned by the _uucp user.",
+   "Spool folder, owned by _uucp."
+  ],
+  [
+   "Log folder, owned by the _uucp user.",
+   "Log folder, owned by _uucp."
+  ],
+  [
+   "Gives audit commands that check whether the UUCP service is enabled or running on macOS 26, with the compliance reason.",
+   "Audit commands that check whether the service is enabled or running on macOS 26, with the compliance reason."
+  ],
+  [
+   "Explains the launchd route for a UUCP node and a protection problem with the configuration files in macOS 10.14 and 10.15.",
+   "Explains the launchd route for a UUCP node and a configuration file protection problem in macOS 10.14 and 10.15."
+  ],
+  [
+   "First-hand report of failed UUCP calls over SSH on a Mac, with a comparison of binary permissions against Linux.",
+   "First-hand report of failed UUCP calls over SSH on a Mac, comparing binary permissions with Linux."
+  ],
+  [
+   "Apple's published source for the UUCP tools, including the launchd job and default configuration files.",
+   "Apple's published UUCP source, including the launchd job and default configuration files."
+  ]
+ ]
+}

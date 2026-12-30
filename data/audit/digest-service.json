@@ -1,0 +1,113 @@
+{
+ "slug": "digest-service",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Windows clients that log in to a Mac server again and again. Users reported a console flooded with digest-request messages between 2014 and 2016.",
+   "url": "https://discussions.apple.com/thread/6016250",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com homepage, which does not mention digest-service. The thread text could not be read, so neither the Windows clients nor the 2014 to 2016 dates could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-112590, Heimdal, An app may be able to cause a denial-of-service. Apple names the Heimdal component, not this process., fixed in macOS 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.3 page lists Heimdal, impact 'An app may be able to cause a denial-of-service', CVE-2026-112590.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2026-112518, Heimdal, An attacker in a privileged network position may be able to impersonate a Kerberos KDC. Apple names the Heimdal component, not this process., fixed in macOS 27.2, names-component",
+   "url": "https://support.apple.com/en-us/149521",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.2 page lists Heimdal, impact 'An attacker in a privileged network position may be able to impersonate a Kerberos KDC', CVE-2026-112518.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 2,
+   "basis": null,
+   "claim": "CVE-2026-86943, Heimdal, A remote attacker may be able to cause a denial-of-service. Apple names the Heimdal component, not this process., fixed in macOS 27.2, names-component",
+   "url": "https://support.apple.com/en-us/149521",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.2 page lists Heimdal, impact 'A remote attacker may be able to cause a denial-of-service', CVE-2026-86943.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 3,
+   "basis": null,
+   "claim": "CVE-2026-112410, Heimdal, A remote attacker may cause an unexpected process termination. Apple names the Heimdal component, not this process., fixed in macOS 27.2, names-component",
+   "url": "https://support.apple.com/en-us/149521",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.2 page lists Heimdal, impact 'A remote attacker may cause an unexpected process termination', CVE-2026-112410.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "cves",
+   "i": 4,
+   "basis": null,
+   "claim": "CVE-2026-86868, Heimdal, An attacker may be able to impersonate other users. Apple names the Heimdal component, not this process., fixed in macOS 27, names-component",
+   "url": "https://support.apple.com/en-us/149035",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27 page lists Heimdal, impact 'An attacker may be able to impersonate other users', CVE-2026-86868 (entry added October 19, 2026).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"digest-service.c in Apple's Heimdal source\" (null) is about this process (score 2/2). Apple's source code. Shows the order of login checks and the meaning of each log message. Quote: heim_sipc_launchd_mach_init(\"org.h5l.ntlm-service\"",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kdc/digest-service.c",
+   "verdict": "supported",
+   "why": "The file is the source of digest-service. It contains the quoted heim_sipc_launchd_mach_init call, the ordered backends (netr, od, kdc, guest) and the log messages with the conditions that trigger them.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"digest-service spamming console with digest-request errors\" (2014) is about this process (score 2/2). Log excerpts from a Mac server on OS X 10.9 with Windows clients. No confirmed fix found. Quote: digest-service spamming console with digest-request errors",
+   "url": "https://discussions.apple.com/thread/6016250",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com homepage, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

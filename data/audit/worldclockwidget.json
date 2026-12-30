@@ -1,0 +1,48 @@
+{
+ "slug": "worldclockwidget",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a clock widget shows the wrong city, Control-click it, choose Edit \"Clock\", click the city name, then choose another location. Risk: Changes only which city that widget shows.",
+   "url": "https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac",
+   "verdict": "supported",
+   "why": "The page says to Control-click a City or World Clock widget, choose Edit \"Clock\", click the city name, then choose another location from the list. The risk matches the scope of that step.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If you do not want a clock widget in Notification Center, Control-click it and choose Remove Widget. For one on the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button. Risk: The widget disappears. You must add it again and choose its cities again if you want it back.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "overstated",
+   "why": "The removal steps are on the page, except that its desktop removal step says to click the wallpaper, not Control-click it (Control-click appears in the step for adding). The page says nothing about having to choose the cities again after removal.",
+   "fix": "If you do not want a clock widget in Notification Center, Control-click it and choose Remove Widget. For one on the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "The widget disappears. You must add it again if you want it back.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Clock User Guide for Mac: World Clock\" (null) is about this process (score 1/2). Apple's steps for adding cities, changing a widget's city, and reordering cities in a World Clock widget. Quote: To customize a widget, control-click a City or World Clock widget, then choose Edit \"Clock.\"",
+   "url": "https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page covers adding cities in Clock, changing a widget's location, and rearranging cities in a World Clock widget. It treats the feature in depth but does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

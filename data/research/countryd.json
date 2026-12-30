@@ -1,0 +1,74 @@
+{
+ "slug": "countryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Estimates which country the Mac is in, using location, mobile country code and nearby Wi-Fi access points. It shares the answer with other system software.",
+ "summary_basis": "documented",
+ "role": "It stores incoming country codes in a cache and computes one estimate from them. The estimate combines what the Mac works out from its own sensors with what nearby devices believe. Other software reads the result through RegulatoryDomain.framework. launchd runs it as a root daemon, and the man page says not to start it by hand.",
+ "features": [
+  "Features limited by country or region"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Software that asks RegulatoryDomain.framework for the current country would probably get no fresh estimate.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Checks for region-limited features could probably be affected, because its entitlements let it supply input to eligibilityd.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It uses country codes from nearby 802.11d Wi-Fi access points and country answers from nearby devices. Its entitlements include CompanionLink and Rapport status updates, which probably carry the nearby device answers. No internet server is known.",
+ "mdm": [],
+ "history": "The man page says countryd first appeared in macOS 13. 9to5Mac reported in April 2023 that it was also added to iPhones with iOS 16.2.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://9to5mac.com/2023/04/25/ios-16-restrict-features-based-on-location/",
+   "title": "iOS 16 can restrict features based on location",
+   "site": "9to5Mac",
+   "date": "2023-04-25",
+   "adds": "Early report on countryd in iOS code, its inputs, and its likely use for rules set by regulators.",
+   "quote": "the new system internally called “countryd” was silently added with iOS 16.2",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2024/01/25/apple-check-iphone-eligible-sideloading/",
+   "title": "How Apple checks whether an iPhone is eligible for sideloading",
+   "site": "9to5Mac",
+   "date": "2024-01-25",
+   "adds": "Lists the other signals iOS reportedly checks beside current country, such as billing address and region setting.",
+   "quote": "\"countryd\" that combines multiple pieces of information to determine the region where the user is located.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2023/04/27/countryd/",
+   "title": "countryd",
+   "site": "Michael Tsai",
+   "date": "2023-04-27",
+   "adds": "Collects reactions from developers and writers to location-based feature limits. About iOS, not the Mac.",
+   "quote": "the new system internally called “countryd” was silently added with iOS 16.2",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

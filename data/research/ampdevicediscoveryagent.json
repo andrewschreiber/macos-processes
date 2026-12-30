@@ -1,0 +1,125 @@
+{
+ "slug": "ampdevicediscoveryagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Discovers iPhones, iPads and iPods attached to the Mac, for the logged-in user. It is part of the system that lets Finder show and sync those devices.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a per-user daemon that discovers attached iOS and iPod devices. It has no configuration options, and users should not run it by hand. One technical blog says it works alongside AMPDevicesAgent, which handles the sync itself, and that it also finds devices over Wi-Fi when that option is on in Finder. launchd runs it as the logged-in user, and it offers Mach services that other processes can connect to.",
+ "features": [
+  "iPhone, iPad and iPod in the Finder sidebar",
+  "Finder device sync",
+  "Show this iPhone when on Wi-Fi"
+ ],
+ "busy": [
+  {
+   "trigger": "An iPhone, iPad or iPod is attached to the Mac, which is the event this process looks for.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Devices that come and go on Wi-Fi. The author of one blog read a log entry from this process as a wireless disconnect of an iPhone or other device.",
+   "basis": "reported",
+   "source_url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/"
+  },
+  {
+   "trigger": "Failed startup of its device listener. One Big Sur log shows the same three errors about every five seconds.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/349932-big-sur-crashes-few-minutes-after-loggin-in/"
+  }
+ ],
+ "normal": "A log entry about a device disconnect can simply mean that an iPhone or other device left the Wi-Fi connection, according to one technical blog. It does not by itself point to a problem with an external drive.",
+ "fixes": [
+  {
+   "step": "If the log entries come from Wi-Fi devices, connect each device, select it in Finder, click General, clear \"Show this [device] when on Wi-Fi\", then click Apply. This may not stop every log entry.",
+   "risk": "The device no longer syncs over Wi-Fi. You need a cable to sync it with Finder.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/wi-fi-syncing-mchlada1d602/mac"
+  }
+ ],
+ "setting": "Wi-Fi discovery only, per device: Finder > select the device > General > clear \\\"Show this [device] when on Wi-Fi\\\" > Apply. Devices connected by USB still appear.",
+ "breaks": [
+  {
+   "what": "Finder would probably stop noticing iPhones, iPads and iPods that you connect.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Sync and local backup through Finder would probably fail, because the device must be found first.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "One technical blog says it finds devices on the local Wi-Fi network when the Finder Wi-Fi option is on. Its entitlements also allow outgoing network connections, but no source found lists the servers it contacts.",
+ "mdm": [],
+ "history": "The man page is dated December 6, 2018. A 2019 article describes its companion, AMPDevicesAgent, as new in macOS Catalina, when device sync moved from iTunes to Finder.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/",
+   "title": "AMPDevicesAgent explained",
+   "site": "George Garside",
+   "date": "2019-12-13",
+   "adds": "Explains how the two agents divide the work, the keychain prompt, and settings that stop automatic sync.",
+   "quote": "works alongside AMPDevicesAgent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.insanelymac.com/forum/topic/349932-big-sur-crashes-few-minutes-after-loggin-in/",
+   "title": "Big Sur crashes few minutes after loggin in",
+   "site": "InsanelyMac",
+   "date": "2021-12-12",
+   "adds": "Shows the exact errors when the agent cannot start its device listener. The thread has no replies and no fix.",
+   "quote": "AMPDeviceDiscoveryAgent[787]: Failed to create mux listener",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254805890",
+   "title": "[Ventura 13.3.1] System.log spam by AMPDeviceDiscoveryAgent every single minute",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report of repeated log entries from this process on Ventura.",
+   "quote": "System.log spam by AMPDeviceDiscoveryAgent every single minute",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254137999",
+   "title": "Regarding AMPDeviceDiscoveryAgent filling up system log",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Another user report of this process filling the system log.",
+   "quote": "Regarding AMPDeviceDiscoveryAgent filling up system log",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/how-do-i-silence-ampdevicediscoveryagent-entries-in-console.2423226/",
+   "title": "How do I silence AMPDeviceDiscoveryAgent entries in Console",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user asks how to silence repeated device disconnect entries in Console.",
+   "quote": "AMMuxedDeviceDisconnected",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

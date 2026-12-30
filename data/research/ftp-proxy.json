@@ -1,0 +1,76 @@
+{
+ "slug": "ftp-proxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Relays old-style FTP connections. The packet filter (pf) redirects FTP control traffic to it, and it helps the data connections get through network address translation.",
+ "summary_basis": "documented",
+ "role": "This is a proxy for FTP clients, not an FTP server that shares files from the Mac. Apple's man page says it needs a packet filter anchor named com.apple/100.InternetSharing/ftp-proxy, which ties it to Internet Sharing. It runs from a launchd job as the _ftp user. Users report that the job's configuration has a listener on localhost port 8021.",
+ "features": [
+  "Internet Sharing",
+  "FTP clients on a network shared by the Mac"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably only when a client on a network shared by this Mac opens FTP connections, because its traffic then passes through the proxy.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "A listener on localhost port 8021 can belong to this job. In a 2013 report, lsof showed launchd (PID 1, root) on the port under the name intu-ec-client. That name is only the registered label for port 8021.",
+ "fixes": [
+  {
+   "step": "If your own server cannot use port 8021, move that server to another port. A FreeSWITCH user did this in event_socket.conf.xml and left Apple's job alone.",
+   "risk": "Clients of your server must be changed to use the new port.",
+   "basis": "reported",
+   "source_url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "FTP transfers that need the proxy, mainly active mode, would probably fail for devices that reach the internet through this Mac's Internet Sharing.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.ftp-proxy.plist",
+   "note": "The launchd job. A user reported that it defines a listener on localhost port 8021.",
+   "source_url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html"
+  }
+ ],
+ "network": "Receives FTP control connections that a packet filter rule redirects to it, then connects to the FTP server the client asked for. Users report a listener on localhost TCP port 8021. By default its data connections use ports 49152 to 65535.",
+ "mdm": [],
+ "history": "The launchd job was already present in OS X 10.8.5, according to a mailing list post from October 2013.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/ftp-proxy.8.html",
+   "title": "FTP-PROXY(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Copy of the macOS man page, with all options, a pf redirect example and the known limits.",
+   "quote": "com.apple/100.InternetSharing/ftp-proxy PF anchor is required for this daemon to correctly function.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html",
+   "title": "[Freeswitch-users] ftp-proxy interferes with event_socket on mac os x 10.8.5",
+   "site": "lists.freeswitch.org",
+   "date": "2013-10-16",
+   "adds": "Traces a port 8021 conflict from launchd to this job and avoids it by changing the other program's port.",
+   "quote": "I found there's an ftp-proxy running there.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

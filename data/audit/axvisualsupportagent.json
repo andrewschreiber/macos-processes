@@ -1,0 +1,100 @@
+{
+ "slug": "axvisualsupportagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A MacBook Air M2 owner reported about 1 GB of memory used by this process. No cause was confirmed.",
+   "url": "https://discussions.apple.com/thread/254698250",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support homepage, which has no thread and no mention of the process. A second attempt gave the same result.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A user on macOS Catalina reported memory use that grew slowly over about a week of uptime. The user linked it to the zoom keyboard shortcuts setting.",
+   "url": "https://copyprogramming.com/howto/what-is-axvisualsupportagent-and-why-does-it-eat-my-ram",
+   "verdict": "unreachable",
+   "why": "The server returned HTTP 403 Forbidden, so the page text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "It can send accessibility text queries to other apps. Logs on macOS 26.6.2 show such a query timing out as an Electron app crashed.",
+   "url": "https://github.com/pingdotgg/t3code/issues/17476",
+   "verdict": "supported",
+   "why": "The issue shows an AXVisualSupportAgent log line with an AXFUIElement timeout for AXTextMarkerRangeForLine against the crashed app's PID, on macOS 26.6.2 (25G83), at the crash boundary.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the indicator is unexpected, open System Settings > Privacy & Security > System & App Protection Override. Review the listed apps, and remove any that should not control other apps. Risk: Apple warns that an app might not work as expected after you remove its access.",
+   "url": "https://support.apple.com/en-us/149699",
+   "verdict": "overstated",
+   "why": "The page supports the settings path, removing an app, and the risk. It does not mention a menu bar indicator, so it does not document this as a response to an unexpected indicator.",
+   "fix": "To review which apps can control other apps, open System Settings > Privacy & Security > System & App Protection Override. Remove any app that should not have this access.",
+   "risk": "Apple warns that an app might not work as expected after you remove its access.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If memory keeps growing, check whether \"Use keyboard shortcuts to zoom\" is on in the Accessibility zoom settings, and test with it off. One Catalina user linked this setting to the process. Risk: You lose the zoom keyboard shortcuts. This is one old report, not a confirmed fix.",
+   "url": "https://copyprogramming.com/howto/what-is-axvisualsupportagent-and-why-does-it-eat-my-ram",
+   "verdict": "unreachable",
+   "why": "The server returned HTTP 403 Forbidden, so the page text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[Bug]: macOS main-process crash in accessibility line-range handling (SIGTRAP)\" (2026-10-09) is about this process (score 1/2). Log lines show the agent querying text in an Electron app as it crashed. The root cause was not established. Quote: Apple's AXVisualSupportAgent is observed making that query against T3 at the crash boundary.",
+   "url": "https://github.com/pingdotgg/t3code/issues/17476",
+   "verdict": "supported",
+   "why": "Title and date match, and the exact quote is in the issue body. The logs show the agent's text query at the crash boundary, and the issue says the underlying cause of the mismatch is not established.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Multiple system performance oddities\" (null) is about this process (score 0/2). An EtreCheck report lists five crashes of the agent in September 2025. No fix for them is given. Quote: 2025-09-18 14:05:23 AXVisualSupportAgent - Crash (5 times)",
+   "url": "https://www.mac-forums.com/threads/multiple-system-performance-oddities.379841/",
+   "verdict": "supported",
+   "why": "The EtreCheck report in post 13 contains the quoted line, with a first occurrence on 2025-09-16. No reply addresses these crashes. The process is only mentioned.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "atrun",
+ "pairs": [
+  [
+   "Runs commands that users queued with the at and batch command line tools, once their start time has passed. It is turned off by default in macOS.",
+   "Runs commands queued with at and batch once their start time has passed. Off by default in macOS."
+  ],
+  [
+   "launchd starts atrun periodically as root when its job is enabled. Each time, it starts every at job that is due. It also starts at most one batch job, if the system load is below a limit. Before it starts a job, it checks the owner's account and refuses if that account is locked or expired.",
+   "When its job is enabled, launchd starts atrun periodically as root. Before starting a job, atrun checks the owner's account and refuses if it is locked or expired."
+  ],
+  [
+   "By default atrun is never invoked. If it runs, its launchd job was enabled on this Mac by an administrator, a script or other software. When enabled, repeated launches are expected: a 2018 copy of its launchd job shows a 30 second interval. To review what is waiting, run atq as root, which lists the pending jobs of all users.",
+   "By default atrun is never invoked; if it runs, an administrator, a script or other software enabled its launchd job. Repeated launches are then expected: a 2018 copy of the job shows a 30 second interval. To list the pending jobs of all users, run atq as root."
+  ],
+  [
+   "Off by default. If it was enabled, the reverse of the command in Apple's man page is: sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.atrun.plist",
+   "Off by default. To reverse the enabling command in Apple's man page: sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.atrun.plist"
+  ],
+  [
+   "Queued at jobs reach their start time. atrun starts all the due jobs in the lowercase queues in one pass.",
+   "Queued at jobs reach their start time. All due jobs in the lowercase queues start in one pass."
+  ],
+  [
+   "If at jobs never run, enable the job: sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.atrun.plist",
+   "If at jobs never run, enable atrun: sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.atrun.plist"
+  ],
+  [
+   "Due jobs that are already in the queue will start. Users who are allowed to use at can then schedule commands.",
+   "Due jobs already in the queue will start, and users allowed to use at can schedule commands."
+  ],
+  [
+   "Queued commands may gain access to private data such as mail, messages and backups.",
+   "Queued commands may access private data such as mail, messages and backups."
+  ],
+  [
+   "A deleted job does not run and must be scheduled again. Keep a copy first if you are investigating an incident.",
+   "A deleted job must be scheduled again. Keep a copy first if investigating an incident."
+  ],
+  [
+   "To limit who can schedule jobs, list the permitted user names in /usr/lib/cron/at.allow.",
+   "To limit who can schedule jobs, list permitted users in /usr/lib/cron/at.allow."
+  ],
+  [
+   "When this file exists, users who are not listed in it cannot use at. The superuser always can.",
+   "Once this file exists, only listed users and the superuser can use at."
+  ],
+  [
+   "Jobs queued with at and batch do not run. This is the default state of macOS.",
+   "Jobs queued with at and batch do not run, which is the macOS default."
+  ],
+  [
+   "Directory with the queued job files. A 2021 article gives the location as /private/var/at/jobs.",
+   "Queued job files. A 2021 article gives the location as /private/var/at/jobs."
+  ],
+  [
+   "Directory with the output spool files.",
+   "Output spool files."
+  ],
+  [
+   "PAM configuration that atrun uses for the account check.",
+   "PAM configuration for the account check."
+  ],
+  [
+   "Lists that decide which users may use at.",
+   "Lists of who may use at."
+  ],
+  [
+   "Describes atrun as a persistence method, explains the job file names and shows how to list and read queued jobs.",
+   "Describes atrun as a persistence method, explains job file names and shows how to list and read queued jobs."
+  ],
+  [
+   "Prints the launchd job, with its interval and Disabled key, and contrasts at with cron. Also covers periodic.",
+   "Prints the launchd job with its interval and Disabled key, contrasts at with cron and covers periodic."
+  ],
+  [
+   "Setup steps with Full Disk Access. The author says a restart disables atrun again.",
+   "Setup with Full Disk Access. The author says a restart disables atrun again."
+  ]
+ ]
+}

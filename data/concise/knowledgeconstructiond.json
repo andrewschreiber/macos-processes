@@ -1,0 +1,69 @@
+{
+ "slug": "knowledgeconstructiond",
+ "pairs": [
+  [
+   "Analyzes content on your Mac to help build a private knowledge graph, a database of facts about the device and its user.",
+   "Analyzes content on your Mac to help build a private knowledge graph of facts about the device and its user."
+  ],
+  [
+   "Apple's man page says it does some of the heavy processing for intelligenceplatformd, its partner process. Other parts of the system can query the finished graph through intelligenceplatformd. It runs as an agent for the logged-in user. Its entitlements cover data such as contacts, calendar suggestions, photos, visited locations, HomeKit, Wallet and the Medical ID.",
+   "Apple's man page says it does some of the heavy processing for intelligenceplatformd, through which other parts of the system can query the graph. It runs as an agent for the logged-in user, with entitlements covering data such as contacts, calendar suggestions, photos, visited locations, HomeKit, Wallet and the Medical ID."
+  ],
+  [
+   "It does heavy processing of on-device content to generate the knowledge graph.",
+   "It is processing on-device content for the knowledge graph."
+  ],
+  [
+   "MacRumors users reported 100% CPU use, including on Macs with Siri turned off. The cause was not established.",
+   "MacRumors users reported 100% CPU use, even on Macs with Siri off; the cause was not established."
+  ],
+  [
+   "One user with a 2017 iMac on Ventura reported about 120 GB of memory use. The thread spells the process knowledgeconstructd.",
+   "One user with a 2017 iMac on Ventura reported about 120 GB of memory use, in a thread that spells it knowledgeconstructd."
+  ],
+  [
+   "Turn off \"Learn from this application\" for apps such as Messages, Mail, Photos and Contacts. Look in System Settings > Apple Intelligence & Siri > About Siri, Dictation & Privacy.",
+   "In System Settings > Apple Intelligence & Siri > About Siri, Dictation & Privacy, turn off \"Learn from this application\" for apps such as Messages, Mail, Photos and Contacts."
+  ],
+  [
+   "Siri learns less from those apps. This may reduce the input, but it is not shown to stop the process or erase existing data.",
+   "Siri learns less from those apps. May reduce the input, but not shown to stop the process or erase existing data."
+  ],
+  [
+   "You lose Siri. Other users still saw high CPU use with Siri off, so it may not help.",
+   "You lose Siri, and it may not help: other users still saw high CPU use."
+  ],
+  [
+   "Quit the process in Activity Monitor for temporary relief. It is reported to return on its next scheduled run.",
+   "Quit it in Activity Monitor for temporary relief; it reportedly returns on its next scheduled run."
+  ],
+  [
+   "The current analysis is interrupted, and the high use may come back.",
+   "Interrupts the current analysis; high use may return."
+  ],
+  [
+   "Probably the knowledge graph stops being updated, so system features that query it would work from old or missing data. No source lists which features these are.",
+   "Probably the graph stops updating, so system features that query it would use old or missing data. No source lists these features."
+  ],
+  [
+   "The main store of the knowledge graph. It also has a table for expired facts.",
+   "Main store of the knowledge graph, with a table for expired facts."
+  ],
+  [
+   "Scores for how each person may be related to you, such as family, mother or coworker.",
+   "Scores for how people may be related to you, such as family, mother or coworker."
+  ],
+  [
+   "Original research on the databases, data sources and family scoring behind the graph.",
+   "Original research on the graph's databases, data sources and family scoring."
+  ],
+  [
+   "Compares the ways people try to stop or limit the process, with the limits of each.",
+   "Compares ways people try to stop or limit the process, and their limits."
+  ],
+  [
+   "Explains which privacy settings limit exposure of the graph and what Apple does not document.",
+   "Explains which privacy settings limit the graph's exposure and what Apple does not document."
+  ]
+ ]
+}

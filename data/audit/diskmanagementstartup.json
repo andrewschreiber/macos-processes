@@ -1,0 +1,22 @@
+{
+ "slug": "diskmanagementstartup",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Startup cleanup and configuration actions armed by DiskManagement or diskmanagementd would probably not be carried out. Apple does not list what these actions are.",
+   "url": "https://www.unix.com/man-page/mojave/8/diskmanagementstartup/",
+   "verdict": "supported",
+   "why": "The page says the tool runs at startup to perform certain cleanup and configuration actions armed by the DiskManagement framework and its diskmanagementd daemon, and it does not specify those actions. The claim words the consequence as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

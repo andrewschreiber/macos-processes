@@ -1,0 +1,85 @@
+{
+ "slug": "timed",
+ "pairs": [
+  [
+   "Keeps the Mac's clock accurate. It compares the system clock with time servers and other reference clocks, then corrects it.",
+   "Keeps the Mac's clock accurate by comparing it with time servers and other reference clocks, then correcting it."
+  ],
+  [
+   "It is normal for it to run all the time, because launchd keeps it alive. In published logs, healthy syncs appear as \\\"Received time\\\" entries under the com.apple.timed subsystem. A message that it wants time but has no network means it is waiting for a connection.",
+   "It normally runs all the time, because launchd keeps it alive. In published logs, healthy syncs appear as \"Received time\" entries under com.apple.timed; a message that it wants time but has no network means it is waiting for a connection."
+  ],
+  [
+   "Connects to the time server set in Date & Time, normally time.apple.com. Apple lists time.apple.com and time-macos.apple.com on UDP port 123 as the hosts Macs use to set date and time. A custom server changes the destination.",
+   "Connects to the server set in Date & Time, normally time.apple.com. Apple lists time.apple.com and time-macos.apple.com on UDP port 123 for setting date and time."
+  ],
+  [
+   "Startup: it reads its cached state, sets the system time, and waits for the network so it can reach a time server.",
+   "Startup: it reads its cached state, sets the system time, and waits for the network to reach a time server."
+  ],
+  [
+   "If the clock is wrong, look at recent activity in Terminal: log show --last 1h --predicate 'subsystem == \"com.apple.timed\"'. Check whether time is being received and from which source.",
+   "If the clock is wrong, check in Terminal whether time is being received and from which source: log show --last 1h --predicate 'subsystem == \"com.apple.timed\"'"
+  ],
+  [
+   "None from checking. If you turn the VPN off, your traffic is not protected by it.",
+   "None from checking. Turning the VPN off removes its protection."
+  ],
+  [
+   "In Date & Time settings, turn off automatic time, set the time by hand, and restart. Then turn automatic time back on. One macOS 26.2 user fixed a clock that was 23 hours behind this way.",
+   "In Date & Time settings, turn off automatic time, set the time by hand, restart, and turn automatic time back on. This fixed a clock 23 hours behind for one macOS 26.2 user."
+  ],
+  [
+   "A wrong manual time can upset secure connections and file dates. The clock is not corrected until automatic time is on again.",
+   "A wrong manual time can upset secure connections and file dates, and is not corrected until automatic time is on again."
+  ],
+  [
+   "Needs an administrator password and changes the system clock. Its effect on timed is unclear, and the cause may remain.",
+   "Needs an administrator password and changes the system clock. Effect on timed is unclear; the cause may remain."
+  ],
+  [
+   "Automatic clock correction stops, so the clock can slowly drift from the correct time.",
+   "Automatic correction stops, so the clock can slowly drift."
+  ],
+  [
+   "Services that depend on an accurate clock, such as Kerberos sign-in and certificate checks, can fail once the clock is far enough off.",
+   "Services that need an accurate clock, such as Kerberos sign-in and certificate checks, can fail once it is far enough off."
+  ],
+  [
+   "NTP server configuration. It holds the time server chosen in Date & Time settings.",
+   "Holds the NTP server chosen in Date & Time settings."
+  ],
+  [
+   "Cached state of timed, including details of the last NTP attempt.",
+   "Cached state, including details of the last NTP attempt."
+  ],
+  [
+   "The launchd job. It is part of the protected system.",
+   "The launchd job, part of the protected system."
+  ],
+  [
+   "Sets the time server for the Mac. The last payload installed wins, and removing it does not restore the earlier setting.",
+   "Sets the Mac's time server. The last payload installed wins, and removing it does not restore the earlier setting."
+  ],
+  [
+   "Walks through timed log entries from startup to first sync, and explains VPN and virtual machine clock problems.",
+   "Walks through log entries from startup to first sync and explains VPN and virtual machine clock problems."
+  ],
+  [
+   "Describes the three timed property lists and discusses a prompt about incoming connections to timed.",
+   "Describes the three timed property lists and a prompt about incoming connections to timed."
+  ],
+  [
+   "A user's early observations of timed polling, and an adjtime bug during the 10.13 beta.",
+   "A user's early observations of timed polling and an adjtime bug in the 10.13 beta."
+  ],
+  [
+   "Places timed in the longer history of Mac clock syncing, from System 8.5 onward.",
+   "Covers the history of Mac clock syncing from System 8.5 onward."
+  ],
+  [
+   "A macOS 26.2 case of a clock 23 hours behind, with effects on Maps and Weather.",
+   "A macOS 26.2 case of a clock 23 hours behind, affecting Maps and Weather."
+  ]
+ ]
+}

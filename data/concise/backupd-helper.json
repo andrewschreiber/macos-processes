@@ -1,0 +1,93 @@
+{
+ "slug": "backupd-helper",
+ "pairs": [
+  [
+   "Helps the Time Machine backup daemon, backupd, by scheduling backups and starting them when appropriate.",
+   "Schedules Time Machine backups and starts them when appropriate."
+  ],
+  [
+   "It is a launchd daemon that runs as root. The copying itself is done by a separate process, backupd. In macOS 26.5.2 logs, the helper read the backup settings after a backup and set the timing of the com.apple.backupd-auto activity to match. It also registers a service named com.apple.TMCacheDelete and links the CacheDelete framework, so it probably has a part in freeing space used by Time Machine.",
+   "A launchd daemon running as root, it leaves the copying to backupd; in macOS 26.5.2 logs, it read the backup settings after a backup and set the timing of com.apple.backupd-auto to match. It also registers a service named com.apple.TMCacheDelete and links the CacheDelete framework, so it probably helps free space used by Time Machine."
+  ],
+  [
+   "It was already part of Time Machine in macOS 10.12 Sierra. Before macOS 14 Sonoma, its launchd job set a backup interval of 3600 seconds. Since Sonoma the default is 1800 seconds, which is then adjusted to the user's setting.",
+   "It was already in macOS 10.12 Sierra. Its launchd job set a backup interval of 3600 seconds before macOS 14 Sonoma, and since then defaults to 1800 seconds, adjusted to the user's setting."
+  ],
+  [
+   "It is normal to see it when Time Machine is not set up. A 2026 test found backupd and backupd-helper present with Time Machine off, using a little CPU and about 5 MB of memory together.",
+   "It is normal to see it when Time Machine is not set up. With Time Machine off, a 2026 test found it and backupd using a little CPU and about 5 MB of memory together."
+  ],
+  [
+   "System Settings > General > Time Machine > Options > Backup Frequency: choose manual backups. This stops automatic backups, but the process can still be present.",
+   "System Settings > General > Time Machine > Options > Backup Frequency: choose manual backups. The process can still be present."
+  ],
+  [
+   "Low-priority throttling was turned off with the sysctl debug.lowpri_throttle_enabled to speed up backups. Background processes can then use noticeably more CPU and memory.",
+   "Low-priority throttling was turned off with the sysctl debug.lowpri_throttle_enabled to speed up backups, so background processes can use noticeably more CPU and memory."
+  ],
+  [
+   "If automatic backups stop, extract the scheduler log entries with the DAS Scheduling button in the app Mints. Check whether com.apple.backupd-auto is being scheduled and run.",
+   "If automatic backups stop, use the DAS Scheduling button in the app Mints to check whether the log shows com.apple.backupd-auto being scheduled and run."
+  ],
+  [
+   "Low. It only reads the log, but it needs a third-party app.",
+   "Low: only reads the log, but needs a third-party app."
+  ],
+  [
+   "Run a backup manually as an interim measure, then restart the Mac. Do not kill the scheduling services.",
+   "Run a manual backup, then restart the Mac. Do not kill the scheduling services."
+  ],
+  [
+   "A manual backup is only a stopgap. The source says a restart is normally the best remedy, and that killing related services usually makes matters worse.",
+   "A manual backup is only a stopgap. The source says a restart is normally the best remedy, and killing related services usually makes matters worse."
+  ],
+  [
+   "If you turned off low-priority throttling to speed up backups, turn it back on: sudo sysctl debug.lowpri_throttle_enabled=1",
+   "If you turned off low-priority throttling, turn it back on: sudo sysctl debug.lowpri_throttle_enabled=1"
+  ],
+  [
+   "Backups run slower again. The setting affects all low-priority work, not only Time Machine.",
+   "Slower backups; affects all low-priority work."
+  ],
+  [
+   "Automatic Time Machine backups would probably not start on schedule, because this helper schedules and initiates them.",
+   "Automatic Time Machine backups would probably not start on schedule."
+  ],
+  [
+   "If true, which is the default, Time Machine performs automatic backups at regular intervals.",
+   "If true (the default), Time Machine backs up automatically at regular intervals."
+  ],
+  [
+   "Sets the URL of the backup destination. This key is required.",
+   "Sets the backup destination URL (required)."
+  ],
+  [
+   "If true, which is the default, the Mac creates local backup snapshots when it is not connected to the network.",
+   "If true (the default), the Mac creates local backup snapshots when not connected to the network."
+  ],
+  [
+   "Follows log entries that show how the backup interval is reset to match the user's setting.",
+   "Shows log entries where the backup interval is reset to the user's setting."
+  ],
+  [
+   "Explains why the process stays when Time Machine is off, and why its launchd job cannot be edited.",
+   "Explains why the process stays with Time Machine off and why its launchd job cannot be edited."
+  ],
+  [
+   "Gives steps to diagnose scheduled activities that stop, with Time Machine as the example.",
+   "Shows how to diagnose scheduled activities that stop, using Time Machine as the example."
+  ],
+  [
+   "Shows the helper's log message when it skips a backup, and an old scheduling bug in Sierra.",
+   "Shows the helper's log message for a skipped backup and an old Sierra scheduling bug."
+  ],
+  [
+   "Walks through a full automatic backup in the log, from trigger to cleanup.",
+   "Follows a full automatic backup in the log, from trigger to cleanup."
+  ],
+  [
+   "Describes the three Time Machine processes and how they were launched in Sierra.",
+   "Describes the three Time Machine processes and their launch in Sierra."
+  ]
+ ]
+}

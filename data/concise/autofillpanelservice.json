@@ -1,0 +1,25 @@
+{
+ "slug": "autofillpanelservice",
+ "pairs": [
+  [
+   "Probably shows the system AutoFill panel, which offers saved passwords, contact details and payment cards for text fields in apps.",
+   "Probably shows the system AutoFill panel, which offers saved passwords, contact details and payment cards in app text fields."
+  ],
+  [
+   "It is an app bundle inside Apple's private AutoFillUI framework. A launchd agent, com.apple.AutoFillPanel, runs it as the logged-in user and offers the Mach service com.apple.rti-autofill. Its entitlements cover contacts, payment cards, keychain groups, authentication and a private AutoFill panel right, so access to that kind of data fits its apparent job. No Apple page or public report that names this process was found.",
+   "The launchd agent com.apple.AutoFillPanel runs this app bundle from Apple's private AutoFillUI framework as the logged-in user and offers the Mach service com.apple.rti-autofill. Its entitlements cover contacts, payment cards, keychain groups, authentication and a private AutoFill panel right; no Apple page or public report naming it was found."
+  ],
+  [
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This turns off password and passkey AutoFill. No source confirms that it stops this process or turns off contact and card AutoFill.",
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys turns off password and passkey AutoFill. No source confirms that it stops this process or contact and card AutoFill."
+  ],
+  [
+   "The AutoFill panel for passwords, contacts or cards in app text fields would probably not appear.",
+   "The AutoFill panel would probably not appear in app text fields."
+  ],
+  [
+   "If false, turns off prompts to use saved passwords in Safari or apps, and strong password suggestions. Does not block contact and card AutoFill in Safari. Apple does not name this process.",
+   "If false, turns off saved password prompts in Safari or apps and strong password suggestions, but not contact and card AutoFill in Safari. Apple does not name this process."
+  ]
+ ]
+}

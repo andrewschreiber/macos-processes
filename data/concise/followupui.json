@@ -1,0 +1,25 @@
+{
+ "slug": "followupui",
+ "pairs": [
+  [
+   "Probably shows the windows for CoreFollowUp, the private Apple framework behind follow-up prompts such as \"Verify your Apple ID\".",
+   "Probably shows the windows for CoreFollowUp, Apple's private framework behind follow-up prompts such as \"Verify your Apple ID\"."
+  ],
+  [
+   "It is a helper app inside the private CoreFollowUp framework. A launchd agent runs it as the logged-in user and offers the Mach service com.apple.corefollowup.uihelper. A separate daemon, followupd, takes follow-up requests from other system components. FollowUpUI also links MapKit and holds a Maps entitlement, so some of its windows probably show a map, but no source found confirms this.",
+   "A launchd agent runs it as the logged-in user and offers the Mach service com.apple.corefollowup.uihelper, while a separate daemon, followupd, takes requests from other system components. It links MapKit and holds a Maps entitlement, so some windows probably show a map, but no source found confirms this."
+  ],
+  [
+   "No source found says when FollowUpUI first appeared. Security researcher Guilherme Rambo reports that macOS 12.3 made followupd accept only clients with the com.apple.private.followup entitlement. FollowUpUI holds that entitlement.",
+   "No source found says when it first appeared. Security researcher Guilherme Rambo reports that macOS 12.3 made followupd accept only clients with the com.apple.private.followup entitlement, which FollowUpUI holds."
+  ],
+  [
+   "Explains the CoreFollowUp framework and its daemon, and how macOS 12.3 fixed spoofed prompts. Does not name FollowUpUI.",
+   "Explains CoreFollowUp, its daemon and how macOS 12.3 fixed spoofed prompts. Does not name FollowUpUI."
+  ],
+  [
+   "Lists the system programs that hold the same follow-up entitlement, including Apple Account, Family and software update components.",
+   "Lists system programs with the same entitlement, including Apple Account, Family and software update components."
+  ]
+ ]
+}

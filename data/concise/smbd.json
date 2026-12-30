@@ -1,0 +1,61 @@
+{
+ "slug": "smbd",
+ "pairs": [
+  [
+   "Apple's SMB file server. It answers requests from other computers that open folders this Mac shares through File Sharing.",
+   "Apple's SMB file server, which gives other computers access to folders this Mac shares through File Sharing."
+  ],
+  [
+   "smbd is the server side of SMB on macOS. Connecting from this Mac to another server uses separate client components. launchd normally starts it as root, and it listens on TCP port 445. Cisco Talos describes the server as proprietary Apple code called SmbX, not Samba, so advice about Samba's smbd on Linux or a NAS often does not apply.",
+   "launchd normally starts it as root; connecting from this Mac to another server uses separate client components. Cisco Talos describes it as proprietary Apple code, not Samba, so advice about Samba's smbd on Linux or a NAS often does not apply."
+  ],
+  [
+   "Accepts incoming SMB connections from client computers, normally on TCP port 445. The -ports option can change the port and is typically only for debugging.",
+   "Accepts incoming SMB connections, normally on TCP port 445. The -ports option can change the port, typically only for debugging."
+  ],
+  [
+   "Other computers read, write or list files in this Mac's shared folders.",
+   "Other computers read, write or list files in shared folders."
+  ],
+  [
+   "Another Mac may be backing up to a folder this Mac shares as a Time Machine backup destination.",
+   "Another Mac may be backing up to a shared Time Machine folder on this Mac."
+  ],
+  [
+   "Other computers can no longer open this Mac's shared folders. Backups from other Macs to a shared folder here will fail.",
+   "Other computers lose access to this Mac's shared folders, and other Macs' backups to them will fail."
+  ],
+  [
+   "In File Sharing, click the Info button. Remove shared folders you do not need, and limit the users for the rest.",
+   "In File Sharing, click the Info button, remove shared folders you do not need, and limit users for the rest."
+  ],
+  [
+   "People and devices that relied on a removed folder or account lose access.",
+   "People and devices relying on a removed folder or account lose access."
+  ],
+  [
+   "To make smbd re-read its configuration, send it the SIGHUP signal, as its man page describes.",
+   "To make smbd re-read its configuration, send it SIGHUP, as its man page describes."
+  ],
+  [
+   "Needs administrator rights. The man page does not say how open connections are affected.",
+   "Needs administrator rights; the man page does not state the effect on open connections."
+  ],
+  [
+   "Other Macs probably cannot back up with Time Machine to a shared folder on this Mac.",
+   "Other Macs probably cannot back up to this Mac with Time Machine."
+  ],
+  [
+   "Main configuration for the SMB stack. System services update it. The man page says not to edit it by hand.",
+   "Main SMB configuration, updated by system services; the man page says not to edit it by hand."
+  ],
+  [
+   "The launchd job file for the service.",
+   "The service's launchd job file."
+  ],
+  [
+   "Explains how Apple's own SMB server is built and lists seven flaws found in it.",
+   "Explains how Apple's SMB server is built and lists seven flaws found in it."
+  ]
+ ]
+}

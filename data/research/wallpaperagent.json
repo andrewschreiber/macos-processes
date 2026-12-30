@@ -1,0 +1,187 @@
+{
+ "slug": "wallpaperagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the desktop wallpaper for the logged-in user. It keeps the wallpaper and screen saver choices and works with separate extensions for images and video.",
+ "summary_basis": "reported",
+ "role": "launchd runs it as a per-user agent and keeps it alive, so it comes back after it quits. Its entitlements let it host wallpaper and screen saver extensions. Users report that it holds the wallpaper settings in memory and writes them to Index.plist, so a manual edit of that file has no effect until the agent restarts. It also keeps a cache of converted wallpaper images.",
+ "features": [
+  "System Settings > Wallpaper",
+  "Desktop picture on each Space and display",
+  "Aerial and Dynamic Wallpapers",
+  "Screen saver selection"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or script changes the wallpaper often, each time with a new image file. The agent saves a full-size uncompressed bitmap for each one. One report on macOS 27 counted about 24 GB in 5 days.",
+   "basis": "reported",
+   "source_url": "https://github.com/zamanworks/iconscape/issues/1"
+  },
+  {
+   "trigger": "A third-party wallpaper app rotates a playlist and also sets each picture as the macOS desktop picture. A user on macOS 27.2.1 saw the cache grow without limit.",
+   "basis": "reported",
+   "source_url": "https://github.com/MMFoundation/WallpaperMachine/issues/421"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the wallpaper cache keeps growing, find the app that changes the wallpaper often. Turn off its option to set the macOS desktop picture. In WallpaperMachine this is \"Use the wallpaper as the macOS desktop picture\".",
+   "risk": "The app no longer updates the real macOS desktop picture. Cache files that already exist stay on disk.",
+   "basis": "reported",
+   "source_url": "https://github.com/MMFoundation/WallpaperMachine/issues/421"
+  },
+  {
+   "step": "To recover the space, one user quit the wallpaper app, deleted the BMP files in the agent's image cache, then ran: killall WallpaperAgent. Only the current wallpaper's files came back.",
+   "risk": "The same report says Apple's developer support considers changing these files unsupported. Deleted files cannot be recovered, and the cache grows again if the app keeps changing pictures.",
+   "basis": "reported",
+   "source_url": "https://github.com/zamanworks/iconscape/issues/1"
+  },
+  {
+   "step": "If a change to the wallpaper settings file is ignored, run: killall WallpaperAgent right after the edit. launchd starts it again.",
+   "risk": "The desktop briefly flashes to black. A bad edit to Index.plist can lose the wallpaper and screen saver choices, so keep a copy.",
+   "basis": "reported",
+   "source_url": "https://forum.iscreensaver.com/t/understanding-the-macos-sonoma-screensaver-plist/718/2"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The desktop picture can turn black. One source saw a brief black flash each time the agent restarted.",
+   "basis": "reported",
+   "source_url": "https://forum.iscreensaver.com/t/understanding-the-macos-sonoma-screensaver-plist/718/2"
+  },
+  {
+   "what": "Changes made in Wallpaper settings would probably not take effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/com.apple.wallpaper/Store/Index.plist",
+   "note": "Wallpaper and screen saver choices. The agent can overwrite manual edits with the values it has in memory.",
+   "source_url": "https://github.com/JohnCoates/Aerial/issues/1332"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/com.apple.wallpaper.caches/",
+   "note": "Cache of uncompressed wallpaper bitmaps. Users report that it can reach tens of GB.",
+   "source_url": "https://github.com/zamanworks/iconscape/issues/1"
+  },
+  {
+   "path": "~/Library/Application Support/com.apple.wallpaper/aerials/",
+   "note": "Downloaded aerial videos on macOS 27, according to the author of a third-party tool. Earlier versions kept them in a system folder.",
+   "source_url": "https://github.com/TylerJamesNz/aerial-rotate"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.wallpaper.extension.image/",
+   "note": "Container of the image extension. On macOS 26 it holds the list of wallpaper folders that the user added.",
+   "source_url": "https://bartreardon.github.io/2025/12/04/adding-wallpaper-folders-to-macos-system-settings.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.desktop: override-picture-path",
+   "effect": "Sets the path to the desktop picture. If set, the picture is always locked.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.desktop.yaml"
+  },
+  {
+   "key": "com.apple.applicationaccess: allowWallpaperModification",
+   "effect": "If false, the system prevents changing the wallpaper. Available from macOS 10.13, not with User Enrollment.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Users identified it as the manager of the wallpaper settings file in macOS Sonoma in October 2023. A bug report says the image cache growth was reportedly fixed in macOS 15.1, then reported again in macOS 26.",
+ "cves": [
+  {
+   "id": "CVE-2026-132358",
+   "component": "Wallpaper",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/zamanworks/iconscape/issues/1",
+   "title": "Wallpaper updates fill the disk via macOS WallpaperAgent cache (~24 GB in 5 days)",
+   "site": "GitHub",
+   "date": "2026-12-09",
+   "adds": "File counts, sizes, growth per day, Apple feedback numbers and a before-and-after test of clearing the cache.",
+   "quote": "keeps a BMP for every wallpaper URL it has ever been given, without any size cap",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/MMFoundation/WallpaperMachine/issues/421",
+   "title": "[macOS 27] com.apple.wallpaper.caches still grows unboundedly during 1-minute playlist rotation",
+   "site": "GitHub",
+   "date": "2026-12-22",
+   "adds": "Explains why playlist rotation creates new bitmaps, with a 7-day test after turning the option off.",
+   "quote": "WallpaperAgent still accumulates uncompressed 24-bit `.bmp` files continuously in:",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/MMFoundation/WallpaperMachine/discussions/75",
+   "title": "com.apple.wallpaper.caches taking up 100GB in space",
+   "site": "GitHub",
+   "date": "2026-10-23",
+   "adds": "Shows how picture count and display size add up to 104 GB, and which app version reduced the growth.",
+   "quote": "That folder is macOS's own WallpaperAgent cache, not WallpaperMachine's library",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/JohnCoates/Aerial/issues/1332",
+   "title": "MacOS Sonoma Screen Saver Configuration plist",
+   "site": "GitHub",
+   "date": "2023-10-02",
+   "adds": "Developers work out the format of Index.plist and why edits need an agent restart.",
+   "quote": "I think I found a solution - WallpaperAgent is the key.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.iscreensaver.com/t/understanding-the-macos-sonoma-screensaver-plist/718/2",
+   "title": "Understanding the macOS Sonoma screensaver plist",
+   "site": "iScreensaver Forum",
+   "date": "2023-10-20",
+   "adds": "Short explanation for admins who set the screen saver by file on Sonoma.",
+   "quote": "the _WallpaperAgent_ process is managing the data.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://bartreardon.github.io/2025/12/04/adding-wallpaper-folders-to-macos-system-settings.html",
+   "title": "Adding wallpaper folders to macOS System Settings",
+   "site": "bartreardon.github.io",
+   "date": "2025-12-04",
+   "adds": "For admins: how macOS 26 stores added wallpaper folders, and a tool that adds them.",
+   "quote": "a daemon called `WallpaperAgent` looking after it",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "nexusd",
+ "pairs": [
+  [
+   "Apple's Nexus daemon. Its man page says only that it enables communication between devices. Apple does not say which devices or features use it.",
+   "Apple's Nexus daemon, which its man page says enables communication between devices. Apple does not say which devices or features."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.nexus. Its entitlements cover HomeKit, device pairing, Companion Link, Bluetooth, peer-to-peer Wi-Fi, and media playback. These show what it is allowed to use, not what it does on a given Mac. One third-party catalog, macosbin.com, links it to Apple TV and HomePod features, but we found no Apple page that confirms this.",
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.nexus. Its entitlements cover HomeKit, device pairing, Companion Link, Bluetooth, peer-to-peer Wi-Fi, and media playback, which shows what it may use, not what it does on a given Mac."
+  ],
+  [
+   "Its entitlements allow outgoing and incoming network connections and multicast. The man page says it handles communication between devices. No source found names the hosts, ports, or protocols it uses.",
+   "Its entitlements allow outgoing and incoming connections and multicast. No source found names its hosts, ports, or protocols."
+  ]
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "slug": "accessibilityuiserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows interface elements for macOS accessibility features and runs some of their background work. An Apple engineer's forum reply ties its microphone use to Vocal Shortcuts.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple app bundle in CoreServices that links SwiftUI, AppKit and Apple's private accessibility frameworks. Its entitlements cover sound recognition, name recognition, Personal Voice, system audio taps and speech services. This suggests that it serves several accessibility features, but an entitlement does not prove that a feature is in use. No Apple page found describes its full role.",
+ "features": [
+  "Vocal Shortcuts",
+  "Accessibility settings"
+ ],
+ "busy": [
+  {
+   "trigger": "Vocal Shortcuts is on, so it keeps the microphone in use to listen for phrases. An Apple engineer made this link in a thread about an iOS 18 beta.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/759055"
+  },
+  {
+   "trigger": "One user on macOS Sequoia 15.0 said the microphone use came back at each boot, even with the option off and no shortcut set up.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/759055"
+  }
+ ],
+ "normal": "An orange dot next to the Control Center icon is expected while Vocal Shortcuts listens. Apple says the audio is processed on the device. Microphone use that continues with Vocal Shortcuts off matches a bug report from macOS Sequoia 15.0.",
+ "fixes": [
+  {
+   "step": "If it holds the microphone, turn off Vocal Shortcuts in System Settings > Accessibility > Speech > Vocal Shortcuts. An Apple engineer suggested turning the feature off for the same symptom on an iOS 18 beta.",
+   "risk": "Your spoken shortcuts stop working until you turn it on again. One Sequoia 15.0 user said the problem returned at boot with the option off.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/759055"
+  },
+  {
+   "step": "If there is no off switch, create one vocal shortcut. The switch then appears and you can turn the feature off. Users reported this in a thread about an iOS 18 beta.",
+   "risk": "The feature listens through the microphone until you turn it off.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/759055"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Speech > Vocal Shortcuts. This turns off Vocal Shortcuts only, not the whole process.",
+ "breaks": [
+  {
+   "what": "Vocal Shortcuts would probably stop responding, because its microphone use runs through this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A forum post from September 2024 reports it on macOS Sequoia 15.0. In October 2025 a macOS Tahoe user reported the message \"Accessibility UI Server has no window\" at every boot. When it first appeared on the Mac is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/759055",
+   "title": "AccessibilityUIServer has microphone locked",
+   "site": "Apple Developer Forums",
+   "date": "2024-07",
+   "adds": "An Apple engineer names Vocal Shortcuts as the likely cause. Users confirm it, and one reports the bug on Sequoia.",
+   "quote": "I am seeing my AccessibilityUIServer using the microphone and this is causing no notification sounds",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.applevis.com/forum/macos-mac-apps/accessibility-window-appears-after-logging-mac-os-tahoe",
+   "title": "Accessibility window appears after logging into Mac OS Tahoe",
+   "site": "AppleVis",
+   "date": null,
+   "adds": "VoiceOver users compare notes on an empty window announced after login on Tahoe.",
+   "quote": "Accessibility UI server has no windows",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mail-archive.com/macvisionaries@googlegroups.com/msg197750.html",
+   "title": "Accessibility UI Server",
+   "site": "MacVisionaries mailing list",
+   "date": "2025-10-26",
+   "adds": "A second, separate report of the Tahoe startup message, with four replies.",
+   "quote": "Accessibility UI Server has no window",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/760698",
+   "title": "AccessibilityUIServer",
+   "site": "Apple Developer Forums",
+   "date": "2024-07",
+   "adds": "A user finds that the off switch appears only after adding a command. The device is not stated.",
+   "quote": "When I activated the Voice Commands(AccessibilityUIServer) function, I realized that this was not what I needed",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

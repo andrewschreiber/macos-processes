@@ -1,0 +1,157 @@
+{
+ "slug": "master",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Postfix, the mail server built into macOS. It starts the Postfix helper processes that queue, send and deliver mail when they are needed.",
+ "summary_basis": "documented",
+ "role": "master is the parent of the other Postfix daemons, and its settings file master.cf controls which ones it may start. In Apple's published source, launchd starts it when a file appears in the Postfix maildrop folder and passes \"-e 60\". That option makes master exit after 60 seconds. Apple Developer Technical Support calls the built-in Postfix an implementation detail and advises people who ship a mail server to embed their own copy.",
+ "features": [
+  "Mail sent from Terminal or scripts",
+  "Local system mail to user accounts",
+  "Postfix mail server"
+ ],
+ "busy": [
+  {
+   "trigger": "A file is waiting in the maildrop folder. launchd watches that folder and starts master when it is not empty.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/postfix/main/Postfix.LaunchDaemons/com.apple.postfix.master.plist"
+  },
+  {
+   "trigger": "Stale files stay in the maildrop folder, so master exits and starts again repeatedly. One macOS 12 user found four empty files from the year before.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  }
+ ],
+ "normal": "A short run that ends by itself fits Apple's published launchd job, which tells master to exit after 60 seconds. If it keeps coming back, files may be stuck in the maildrop folder.",
+ "fixes": [
+  {
+   "step": "If master keeps returning, run mailq and look in /var/spool/postfix/maildrop for old or empty files. One user removed four empty files, relaunched his own mail server, and the Postfix processes stopped.",
+   "risk": "A file in this folder can be a message that was not sent yet. Deleting it loses that message.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  },
+  {
+   "step": "If you run your own mail server, disable Apple's job with: sudo launchctl disable system/com.apple.postfix.master. A Sequoia user reported that this solved it, together with disabling com.apple.postfix.newaliases.",
+   "risk": "Mail handed to the built-in Postfix stays in the queue. Another guide says the job still starts at the next boot, so check after a restart.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/816382?answerId=877047022"
+  },
+  {
+   "step": "To keep Postfix running all the time, create your own job in /Library/LaunchDaemons with a different label and without the \"-e 60\" arguments. Apple's own job file is on the read-only system volume.",
+   "risk": "You then run a permanent mail server as root and must secure it. Apple says built-in services can change in incompatible ways.",
+   "basis": "reported",
+   "source_url": "https://brianreiter.org/2020/06/24/postfix-macos/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mail handed to the built-in Postfix by command line tools or scripts waits in the queue and is not processed.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/postfix/master.cf",
+   "note": "Lists the Postfix services that master can start and their limits.",
+   "source_url": "https://nohair-github.github.io/postfix/postfix_on_macos_2.html"
+  },
+  {
+   "path": "/etc/postfix/main.cf",
+   "note": "Main Postfix settings. The man page says master does not pick up changes to this file automatically.",
+   "source_url": "https://nohair-github.github.io/postfix/postfix_on_macos_2.html"
+  },
+  {
+   "path": "/var/spool/postfix/maildrop",
+   "note": "Folder for new outgoing mail. launchd starts master when it contains files.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/postfix/main/Postfix.LaunchDaemons/com.apple.postfix.master.plist"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.postfix.master.plist",
+   "note": "Apple's launchd job for this process, on the read-only system volume.",
+   "source_url": "https://nohair-github.github.io/postfix/postfix_on_macos_2.html"
+  }
+ ],
+ "network": "Its Postfix services can send and receive mail over the network. A Mojave user reported that Apple's copy held ports 25 and 587 for about 60 seconds at boot, which blocked a second mail server.",
+ "mdm": [],
+ "history": "Apple updated Postfix to version 3.2.2 in macOS High Sierra 10.13. A user reported that macOS 12.5 still had 3.2.2.",
+ "cves": [
+  {
+   "id": "CVE-2017-10140",
+   "component": "Postfix",
+   "impact": "Multiple issues in Postfix",
+   "fixed_in": "macOS High Sierra 10.13",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-gb/103806"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704",
+   "title": "Why is postfix running on my Mac?",
+   "site": "TidBITS Talk",
+   "date": "2022-08-09",
+   "adds": "Follows a repeating Postfix launch on macOS 12 to leftover maildrop files and explains both launchd jobs.",
+   "quote": "postfix terminates itself, but like the Energizer bunny, the service keeps popping up.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/816382?answerId=877047022",
+   "title": "How to modify the launchctl config to start Postfix?",
+   "site": "Apple Developer Forums",
+   "date": "2026-02",
+   "adds": "Has Apple's position on the built-in Postfix and a complete replacement launchd job from a Sequoia user.",
+   "quote": "I had to fully disable the 'System' starting of the 2 postfix related daemons.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://brianreiter.org/2020/06/24/postfix-macos/",
+   "title": "Configurig the postfix MTA to securely forward to a smarthost on macOS",
+   "site": "brianreiter.org",
+   "date": "2020-06-24",
+   "adds": "Full setup for relaying mail through an outside server, with comments on the 60 second exit.",
+   "quote": "deliberately set up to exit after 60 seconds if you enable the LaunchDaemon.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://lists.macports.org/pipermail/macports-users/2020-November/049031.html",
+   "title": "Fix for postfix not launching reliably at boot time",
+   "site": "MacPorts mailing list",
+   "date": "2020-11-29",
+   "adds": "Describes the boot time port conflict between Apple's Postfix and a MacPorts copy on Mojave.",
+   "quote": "When Apple's postfix master launches first (there is no control in launchd what launches first)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://nohair-github.github.io/postfix/postfix_on_macos_2.html",
+   "title": "Postfix on macos - 2",
+   "site": "nohair-github.github.io",
+   "date": "2022-04-20",
+   "adds": "Shows a separate configuration folder and custom job on macOS 11 and 12. Its boot scripts are marked untested.",
+   "quote": "does not unload the program",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "dwell-control",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the pointer clicks by itself when it rests on an item, choose Pause in the dwell actions. Dwell on any dwell action in the Accessibility Keyboard to resume. Risk: Dwell actions stop until you resume. A person who depends on eye or head tracking cannot click by dwelling during that time.",
+   "url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac",
+   "verdict": "supported",
+   "why": "Apple lists Pause as a dwell action that takes no action as you move around or dwell on items. It says to resume by dwelling on any dwell action in the Accessibility Keyboard. The risk follows from this.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "If you do not use Dwell, open System Settings > Accessibility > Keyboard, open the Accessibility Keyboard options, go to Dwell, and turn off the dwell options that are on. Risk: Dwell actions may become unavailable. Check first that nobody who uses this Mac needs them to control the pointer.",
+   "url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac",
+   "verdict": "supported",
+   "why": "The page gives this exact path (Accessibility > Keyboard, Info button, Dwell) for turning the dwell options on. It does not describe turning them off, but that is a reasonable inference, the claim is marked inferred, and the risk is hedged with 'may'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use Dwell on Mac\" (null) is about this process (score 1/2). Apple's guide to the feature: dwell actions, how to pause, and the menu bar and panel options. Quote: When you turn on Accessibility Keyboard, you can use Dwell and perform mouse actions using eye- or head-tracking technology.",
+   "url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac",
+   "verdict": "supported",
+   "why": "The quote is on the page word for word. The page covers dwell actions, pausing, the menu bar option and the panel options. It treats the feature in depth and does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Change Keyboard settings for accessibility on Mac\" (null) is about this process (score 1/2). Lists every Dwell option, including dwell time, movement tolerance and default action. Quote: Post-action movement tolerance",
+   "url": "https://support.apple.com/guide/mac-help/mchlae61a6de/mac",
+   "verdict": "supported",
+   "why": "The page has a section of Dwell options that includes dwell times, movement tolerance, default dwell action and 'Post-action movement tolerance'. It also covers other keyboard accessibility settings.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to use Dwell in macOS 26 Tahoe\" (2025-11-14) is about this process (score 1/2). Step-by-step setup guide for Dwell from an accessibility charity. Quote: When you turn on the Accessibility Keyboard, the Dwell Home panel will appear on the screen.",
+   "url": "https://mcmw.abilitynet.org.uk/how-to-use-dwell-in-macos-26-tahoe",
+   "verdict": "supported",
+   "why": "The title, the November 14, 2025 date and the quote match. AbilityNet is a UK charity and the page is a step-by-step Dwell setup guide. It covers the feature, not the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"eXtensions - Sunday 25 September 2016\" (2016-09-25) is about this process (score 1/2). Describes Dwell Control when it was new in macOS Sierra. Quote: Dwell Control is the latest addition to Accessibility preferences and complements the features in Switch Control.",
+   "url": "https://extensions.in.th/amitiae/2016/prefs/access_3.html",
+   "verdict": "supported",
+   "why": "The quote is on the page word for word, the date is September 25, 2016, and the page covers macOS 10.12 Sierra. Dwell Control is one of two main subjects, with Switch Control.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

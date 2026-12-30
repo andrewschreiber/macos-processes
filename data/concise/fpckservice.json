@@ -1,0 +1,77 @@
+{
+ "slug": "fpckservice",
+ "pairs": [
+  [
+   "Runs FPCK, the consistency check for File Provider, the system behind iCloud Drive and other cloud folders. It compares files on disk with File Provider's records and can repair mismatches.",
+   "Checks files in iCloud Drive and other cloud folders against File Provider's records and can repair mismatches."
+  ],
+  [
+   "It is an XPC service inside Apple's private FileProviderDaemon framework, next to the fileproviderd daemon. A log examined by The Eclectic Light Company showed fileproviderd launching FPCK during a check. The fileproviderctl tool has check and repair commands, and its help text describes both as \"run FPCK\". The Eclectic Light Company compares FPCK to fsck, the disk checking tool.",
+   "It is an XPC service inside Apple's private FileProviderDaemon framework, and a log examined by The Eclectic Light Company showed fileproviderd launching FPCK during a check. The Eclectic Light Company compares FPCK to fsck, the disk checking tool."
+  ],
+  [
+   "The check and repair commands that run FPCK were already in fileproviderctl in macOS 14.3.1. macOS 14.4 added an option to run the check in an XPC service or in the daemon, with the daemon as default.",
+   "fileproviderctl already had the check and repair commands in macOS 14.3.1. macOS 14.4 added an option to run the check in an XPC service or in the daemon, the default."
+  ],
+  [
+   "A few failed files in a check do not prove a sync fault. The Eclectic Light Company saw 23 of 17,470 files fail on an iCloud Drive with no apparent problems, and 19 still failed after a repair.",
+   "A few failed files do not prove a sync fault: The Eclectic Light Company saw 23 of 17,470 fail on an iCloud Drive with no apparent problems, and 19 after a repair."
+  ],
+  [
+   "A scheduled job named com.apple.FileProvider.maintenance.fpck-repair lists fileproviderd and FPCKService. One guide found it set to run at most once a day and only on external power (macOS 27.0.1).",
+   "The scheduled job com.apple.FileProvider.maintenance.fpck-repair lists fileproviderd and FPCKService. One guide found it set to run at most once a day, only on external power (macOS 27.0.1)."
+  ],
+  [
+   "Someone, or an app, runs fileproviderctl check or fileproviderctl repair.",
+   "A person or app runs fileproviderctl check or fileproviderctl repair."
+  ],
+  [
+   "Probably a very large number of files in cloud folders, because a check goes through them. One user's check covered 159,988 files.",
+   "Probably a very large number of files in cloud folders. One user's check covered 159,988 files."
+  ],
+  [
+   "Run \"fileproviderctl check -v -o [outputFilePath]\" in Terminal to get a report of files with broken invariants.",
+   "Run \"fileproviderctl check -v -o [outputFilePath]\" in Terminal to report files with broken invariants."
+  ],
+  [
+   "The report is hard to interpret. Checks can end with FPCKDomain error 65, and healthy setups can show failures.",
+   "Hard to interpret; checks can end with FPCKDomain error 65, and healthy setups can show failures."
+  ],
+  [
+   "If the check shows failures and sync is misbehaving, run \"fileproviderctl repair -v -o [outputFilePath]\". Then run the check again.",
+   "If the check shows failures and sync is misbehaving, run \"fileproviderctl repair -v -o [outputFilePath]\", then check again."
+  ],
+  [
+   "It changes File Provider's state, so back up first. In the published test it claimed to fix only 4 of 23 failing files.",
+   "Changes File Provider's state, so back up first. In the published test it claimed to fix only 4 of 23 failing files."
+  ],
+  [
+   "Everything syncs again, with high CPU use meanwhile. The user ended up with duplicated contacts and calendars. Confirm that files are uploaded first.",
+   "Confirm that files are uploaded first. Everything syncs again with high CPU use, and the user got duplicated contacts and calendars."
+  ],
+  [
+   "Probably the File Provider consistency check and repair, both scheduled and started by hand. Mismatches between disk and File Provider records could then stay unnoticed.",
+   "Probably scheduled and manual File Provider checks and repairs. Mismatches could then stay unnoticed."
+  ],
+  [
+   "Tests check and repair on a working iCloud Drive and reads the log while FPCK runs.",
+   "Tests check and repair on a working iCloud Drive and reads the log during FPCK."
+  ],
+  [
+   "Shows the scheduled job that names FPCKService, with its interval and power condition.",
+   "Shows the scheduled job's interval and power condition."
+  ],
+  [
+   "FPCK results before and after a repair, in a bug report that suspects a cleanup app of corrupting File Provider metadata.",
+   "Bug report with FPCK results before and after a repair; it suspects a cleanup app of corrupting File Provider metadata."
+  ],
+  [
+   "One user's full path from failed checks to a working fix, with the side effects.",
+   "One user's path from failed checks to a working fix, with side effects."
+  ],
+  [
+   "Compares the fileproviderctl help text before and after macOS 14.4, including the FPCK options.",
+   "Compares fileproviderctl help text before and after macOS 14.4, including FPCK options."
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "storeuid",
+ "pairs": [
+  [
+   "Shows App Store windows on behalf of other apps, such as the prompt that asks you to rate an app. It is part of Apple's private CommerceKit framework.",
+   "Shows App Store windows for other apps, such as rating prompts. Part of Apple's private CommerceKit framework."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user. A Mac developer found that rating windows requested through StoreKit are presented by storeuid, not by the app that asks. Console output in a developer forum thread also shows it fetching a missing receipt for a sandbox app. Its entitlements cover App Store accounts and the installation of Mac App Store receipts.",
+   "It runs as a launchd agent for the logged-in user. Its entitlements cover App Store accounts and the installation of Mac App Store receipts."
+  ],
+  [
+   "In August 2025 a developer reported that, after the update to macOS 15.6, window lists showed storeuid as having normal windows with nothing visible. The thread does not say whether this was fixed.",
+   "In August 2025 a developer reported that, after updating to macOS 15.6, window lists showed storeuid with normal but invisible windows. The thread does not mention a fix."
+  ],
+  [
+   "An app asks for a rating or review, and storeuid presents the window.",
+   "An app asks for a rating or review."
+  ],
+  [
+   "If rating prompts bother you, open the App Store app, choose App Store > Settings, and turn off In-App Ratings & Reviews.",
+   "To stop rating prompts, open the App Store app, choose App Store > Settings, and turn off In-App Ratings & Reviews."
+  ],
+  [
+   "Apps can no longer ask for your feedback this way.",
+   "Apps can no longer request feedback this way."
+  ],
+  [
+   "For developers: if the rating window opens behind your app on macOS 14 or later, call NSApp.yieldActivation(toApplicationWithBundleIdentifier: \"com.apple.storeuid\") before you request the review.",
+   "For developers: if the rating window opens behind your app on macOS 14 or later, call NSApp.yieldActivation(toApplicationWithBundleIdentifier: \"com.apple.storeuid\") before requesting the review."
+  ],
+  [
+   "It relies on the bundle identifier of a private Apple process, which Apple could change.",
+   "Apple could change this private bundle identifier."
+  ],
+  [
+   "Rating and review windows that apps request would probably not appear.",
+   "Rating and review windows would probably not appear."
+  ],
+  [
+   "Explains why rating windows can open in the background since macOS Sonoma, with code that fixes it.",
+   "Explains why rating windows can open in the background since macOS Sonoma, with a code fix."
+  ],
+  [
+   "Useful if a window manager or script picks up storeuid. Apple staff replied only with a request for a bug report.",
+   "Useful if a window manager or script picks up storeuid. Apple staff only requested a bug report."
+  ]
+ ]
+}

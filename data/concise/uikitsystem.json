@@ -1,0 +1,41 @@
+{
+ "slug": "uikitsystem",
+ "pairs": [
+  [
+   "Background app that supports Mac Catalyst apps and iPhone or iPad apps on a Mac. It bridges the iOS services they use to macOS.",
+   "Background app that bridges iOS services to macOS for Mac Catalyst apps and iPhone or iPad apps."
+  ],
+  [
+   "The Eclectic Light Company reports that Catalyst apps depend on this process together with RunningBoard, FrontBoard, FuseBoard and BaseBoard. Its launchd job is an agent that runs as the logged-in user. The job registers Mach services with names for hosted keyboard management, a status bar server and FrontBoard system app services. Its entitlements include launching apps, ending them and reading process state.",
+   "The Eclectic Light Company reports that Catalyst apps also depend on RunningBoard, FrontBoard, FuseBoard and BaseBoard. Its launchd agent runs as the logged-in user and registers Mach services named for hosted keyboard management, a status bar server and FrontBoard system app services, while its entitlements include launching apps, ending them and reading process state."
+  ],
+  [
+   "In macOS Catalina, it was reported to start when a Catalyst app runs and to quit a little while after the last one closes. Seeing it come and go with these apps fits that pattern. Newer versions may differ.",
+   "In macOS Catalina, it was reported to start when a Catalyst app runs and quit a little while after the last one closes; newer versions may differ."
+  ],
+  [
+   "A Catalyst app opens. The process was seen to start on demand at that point in macOS Catalina.",
+   "A Catalyst app opens, which was seen to start the process on demand in macOS Catalina."
+  ],
+  [
+   "Mac Catalyst apps would probably fail to open or work correctly, because they are reported to depend on it.",
+   "Mac Catalyst apps, reported to depend on it, would probably fail to open or work correctly."
+  ],
+  [
+   "Describes when the process starts and quits, and the subsystems that work inside it.",
+   "When the process starts and quits, and the subsystems inside it."
+  ],
+  [
+   "Extends the picture from Catalyst apps to iOS apps, using Big Sur 11.2.3.",
+   "Extends the picture to iOS apps, using Big Sur 11.2.3."
+  ],
+  [
+   "A more recent comparison of how regular, Catalyst and iPadOS apps are launched and managed.",
+   "More recent comparison of how regular, Catalyst and iPadOS apps are launched and managed."
+  ],
+  [
+   "Follows an iOS app launch on an M1 Mac and shows how FrontBoard tracks this process.",
+   "Follows an iOS app launch on an M1 Mac, showing how FrontBoard tracks this process."
+  ]
+ ]
+}

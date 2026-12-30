@@ -1,0 +1,162 @@
+{
+ "slug": "appstoreagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent that supports the App Store. Reports tie it to app downloads, installs and updates, plus Apple Arcade background tasks.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that it provides support for App Store. It runs as the logged-in user, and launchd starts it again on demand. Its launchd job also registers services for push notifications, on-demand resources, app installs and cache deletion. User logs show it registering Apple Arcade tasks with dasd, the system's background task scheduler.",
+ "features": [
+  "App Store",
+  "Automatic app updates",
+  "Apple Arcade",
+  "TestFlight"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 27.0, the weekly Apple Arcade task ArcadeResetPO could be scheduled in the past. It then ran again and again, keeping both dasd and appstoreagent busy.",
+   "basis": "reported",
+   "source_url": "https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix"
+  },
+  {
+   "trigger": "On macOS 27.0 developer betas, a failing database query (no such column: active_launch_events.recent_launch_times) was logged while the process kept about one CPU core busy.",
+   "basis": "reported",
+   "source_url": "https://ye-yu.com/en/blog/macos-golden-gate-27-0-beta-2-fixing-appstoreagent-at-100-cpu-with-sigstop/"
+  },
+  {
+   "trigger": "App downloads and updates, including automatic updates and extra in-app content, probably use network and disk through this agent.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/app-store/mchlp2257/mac"
+  }
+ ],
+ "normal": "One user's notes give a test for the macOS 27.0 loop. The ArcadePayoutResetDate value in com.apple.appstored stays in the past, and the log fills with ArcadeResetPO entries. On a healthy Mac, the task runs and gets a future date.",
+ "fixes": [
+  {
+   "step": "For the ArcadeResetPO loop on macOS 27.0, update to 27.0.1 or later. One user logged normal scheduling after 27.0.1, and no return on 27.2 or 27.2.1.",
+   "risk": "Apple's notes do not name this bug, so the fix rests on user observation.",
+   "basis": "reported",
+   "source_url": "https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix"
+  },
+  {
+   "step": "If you must stay on 27.0, back up ArcadePayoutResetDate in the com.apple.appstored preferences, set it about 7 days ahead, then run killall appstoreagent.",
+   "risk": "It changes a private setting, and the loop can return the next week. Ending the agent can interrupt App Store downloads or updates.",
+   "basis": "reported",
+   "source_url": "https://github.com/phobox360/dasd-arcade-loop-fix"
+  }
+ ],
+ "setting": "No switch for the whole agent is known. To stop automatic app updates: App Store > Settings > Automatic Updates.",
+ "breaks": [
+  {
+   "what": "App Store downloads, installs and updates can fail or pause.",
+   "basis": "reported",
+   "source_url": "https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix"
+  },
+  {
+   "what": "Automatic App Store updates pause while the process is suspended.",
+   "basis": "reported",
+   "source_url": "https://peanut996.com/macos-appstoreagent-high-cpu/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.appstoreagent",
+   "note": "Cache folder. One user cleared it during the macOS 27 beta CPU problem, and it did not help.",
+   "source_url": "https://peanut996.com/macos-appstoreagent-high-cpu/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.appstore: restrict-store-softwareupdate-only",
+   "effect": "If true, prevents the App Store from launching. In macOS 10.10 through 10.13 it limited installs to software updates. Apple does not say how it affects this agent.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/appstore.json"
+  },
+  {
+   "key": "com.apple.appstore: restrict-store-disable-app-adoption",
+   "effect": "If true, users cannot adopt apps in the App Store. Apple does not say how it affects this agent.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/appstore.json"
+  }
+ ],
+ "history": "The man page is dated 2018-03-01. High CPU use was reported on macOS 27.0 developer betas in June and July 2026, and a weekly Apple Arcade task loop on the 27.0 release in September 2026.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix",
+   "title": "macos27-appstoreagent-cpu-fix",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Explains the weekly Arcade loop, how to check for it, and what changed after macOS 27.0.1.",
+   "quote": "On macOS 27.0 it computed the start of the current week, which had already passed.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/shelken/nix-config/issues/82",
+   "title": "macOS 27: dasd 与 appstoreagent 因 ArcadeResetPO 调度死循环导致高 CPU 占用及规避方案",
+   "site": "GitHub",
+   "date": "2026-09-26",
+   "adds": "Chinese issue with log lines. Shows appstoreagent rejecting a date set to 2099 and the loop resuming.",
+   "quote": "Scheduled date 2099-01-01 08:00:00+0800 is invalid, recalculating date",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/",
+   "title": "High CPU usage due to processes \"appstoreagent\" and \"dasd\" exactly between midnight and 9 am",
+   "site": "MacRumors Forums",
+   "date": "2026-09-27",
+   "adds": "User thread on the overnight loop. One poster says 27.2 fixed it.",
+   "quote": "High CPU usage due to processes \"appstoreagent\" and \"dasd\" exactly between midnight and 9 am",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/phobox360/dasd-arcade-loop-fix",
+   "title": "dasd-arcade-loop-fix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Workaround script with backup and rollback. States its limits; read it before running.",
+   "quote": "The task may become overdue again the following week.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://ye-yu.com/en/blog/macos-golden-gate-27-0-beta-2-fixing-appstoreagent-at-100-cpu-with-sigstop/",
+   "title": "macOS Golden Gate 27.0 Beta 2: Fixing appstoreagent at 100% CPU with SIGSTOP",
+   "site": "YeYu",
+   "date": "2026-07-04",
+   "adds": "Traces the beta 2 CPU problem to a missing database column. Its workaround suspends the agent.",
+   "quote": "appstoreagent: (libsqlite3.dylib) [com.apple.libsqlite3:logging] no such column: active_launch_events.recent_launch_times",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://peanut996.com/macos-appstoreagent-high-cpu/",
+   "title": "记一次 macOS appstoreagent 进程高 CPU 占用排查与解决",
+   "site": "peanut996.com",
+   "date": "2026-06-24",
+   "adds": "Chinese write-up with a process sample that points to the ArcadeManager thread. Lists attempts that failed.",
+   "quote": "updateTaskRequest called for an already running/updated task com.apple.appstored.ArcadePostPO",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

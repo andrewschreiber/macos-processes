@@ -1,0 +1,211 @@
+{
+ "slug": "mdnsresponder",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Looks up DNS names for apps, caches the answers, and runs Bonjour, which lets the Mac find and advertise services on the local network.",
+ "summary_basis": "documented",
+ "role": "It starts at boot and runs as the _mdnsresponder user. It answers Multicast DNS queries on UDP port 5353 and sends both unicast and multicast DNS queries for other processes. Because apps hand their lookups to it, DNS traffic on the network usually comes from mDNSResponder and not from the app that asked. Tools such as dig and nslookup can still work when lookups through Apple's libraries fail.",
+ "features": [
+  "Bonjour",
+  "DNS lookups in Safari and other apps",
+  "AirPlay",
+  "Printer discovery",
+  "Home Sharing"
+ ],
+ "busy": [
+  {
+   "trigger": "Blocked iCloud Private Relay names. One Pi-hole user on macOS 15.2 saw high CPU and failed sleep while mask.icloud.com was blocked. Another user with the same block did not.",
+   "basis": "reported",
+   "source_url": "https://discourse.pi-hole.net/t/solution-pihole-and-high-mac-cpu-usage-failed-sleep-on-mdnsresponder/75064"
+  },
+  {
+   "trigger": "The AlwaysAppendSearchDomains option is on. The man page says it creates extra DNS traffic and hurts battery life.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "Network traffic from this process is expected, because it sends DNS queries for other apps. If dig or nslookup works but Safari and curl cannot resolve names, the system lookup path is failing, not the DNS server.",
+ "fixes": [
+  {
+   "step": "For stale DNS answers, clear the cache: sudo killall -HUP mDNSResponder. Apple's archived article gives this command for OS X 10.10.4 or later.",
+   "risk": "Cached answers are lost, so names are looked up again. Some users say it did not cure the DNS failures seen on macOS 27.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-tm/101481"
+  },
+  {
+   "step": "If lookups fail on macOS 26 or 27 while dig works, check the DNS servers for a bogus \"::\" entry. One user fixed this by setting DNS servers by hand.",
+   "risk": "The Mac stops using DNS servers supplied by the network. Internal names, VPNs or public Wi-Fi sign-in pages may fail.",
+   "basis": "reported",
+   "source_url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27/"
+  },
+  {
+   "step": "If CPU is high behind Pi-hole, set BLOCK_ICLOUD_PR to false so that mask.icloud.com resolves.",
+   "risk": "Devices on that network can use iCloud Private Relay, so their Safari lookups may bypass Pi-hole filtering.",
+   "basis": "reported",
+   "source_url": "https://discourse.pi-hole.net/t/solution-pihole-and-high-mac-cpu-usage-failed-sleep-on-mdnsresponder/75064"
+  },
+  {
+   "step": "If DNS dies after sleep on a Mac with Microsoft Defender, check for a newer Defender build. One user saw the failures stop when Defender was removed and return when it was reinstalled.",
+   "risk": "Removing or changing Defender reduces protection and may break company policy. Ask the IT admin first. The root cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27/"
+  }
+ ],
+ "setting": "Turns off Bonjour advertising only, not DNS or browsing: sudo defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool true, then reboot. Some apps may stop working properly.",
+ "breaks": [
+  {
+   "what": "DNS lookups through the system fail, so browsers and most apps cannot reach servers by name.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Bonjour discovery and .local names stop working. This affects features that use Multicast DNS, such as AirPlay, Home Sharing and printer discovery.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/103229"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.mDNSResponder.plist",
+   "note": "Holds the optional AlwaysAppendSearchDomains and NoMulticastAdvertisements keys. Changes need a reboot.",
+   "source_url": null
+  }
+ ],
+ "network": "Uses UDP port 5353 for Multicast DNS on the local network. Sends DNS queries for apps to the configured DNS servers. It also queries _dns.resolver.arpa to see if a server offers encrypted DNS, and can upgrade to DNS over HTTPS or TLS.",
+ "mdm": [
+  {
+   "key": "com.apple.dnsSettings.managed: DNSSettings > DNSProtocol",
+   "effect": "Sets the encrypted transport used to reach the DNS server: HTTPS or TLS.",
+   "source_url": "https://support.apple.com/guide/deployment/dep86469ba99/web"
+  },
+  {
+   "key": "com.apple.dnsSettings.managed: DNSSettings > ServerURL",
+   "effect": "Sets the https:// URL of the DNS over HTTPS server. Required when the protocol is HTTPS.",
+   "source_url": "https://support.apple.com/guide/deployment/dep86469ba99/web"
+  }
+ ],
+ "history": "First appeared in Mac OS X 10.2 Jaguar. OS X 10.10 Yosemite replaced it with discoveryd, which users linked to many network bugs. Apple brought mDNSResponder back in OS X 10.10.4 in June 2015.",
+ "cves": [
+  {
+   "id": "CVE-2026-64724",
+   "component": "mDNSResponder",
+   "impact": "An attacker on the local network may be able to cause a denial-of-service",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  },
+  {
+   "id": "CVE-2026-43806",
+   "component": "mDNSResponder",
+   "impact": "A local attacker may be able to cause a denial of service",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  },
+  {
+   "id": "CVE-2026-43668",
+   "component": "mDNSResponder",
+   "impact": "A remote attacker may be able to cause unexpected system termination or corrupt kernel memory",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/127115"
+  },
+  {
+   "id": "CVE-2026-43666",
+   "component": "mDNSResponder",
+   "impact": "An attacker on the local network may be able to cause a denial-of-service",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/127115"
+  },
+  {
+   "id": "CVE-2025-31222",
+   "component": "mDNSResponder",
+   "impact": "A user may be able to elevate privileges",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/122716"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/856056",
+   "title": "[macOS 27.2]: System-Wide DNS Resolution Failures After Sleep/Wake – mDNSResponder and NETransparentProxyProvider",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "Spindumps show the resolver queue waiting in the kernel after wake. An Apple engineer asks whether a content filter is key.",
+   "quote": "System-Wide DNS Resolution Failures After Sleep/Wake – mDNSResponder and NETransparentProxyProvider",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27/",
+   "title": "DNS resolution failures in macOS 26 & 27",
+   "site": "wadetregaskis.com",
+   "date": "2026-10",
+   "adds": "Compares several workarounds for failed lookups. Comments cover Defender, configd and later macOS 27 builds.",
+   "quote": "If I try a kill -9 mDNSResponder, the process hangs and becomes defunct.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/adamamyl/81b78eced40feae50eae7c4f3bec1f5a",
+   "title": "macOS 26 breaks /etc/resolver/ supplemental DNS for custom TLDs",
+   "site": "GitHub Gist",
+   "date": "2026-03",
+   "adds": "For developers with private domains: a reproduction, plus resolver file changes that worked for some commenters.",
+   "quote": "intercepts queries for custom/private TLDs",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://fleetdm.com/articles/monitor-dns-traffic-on-macos",
+   "title": "Monitor DNS traffic on macOS",
+   "site": "Fleet",
+   "date": null,
+   "adds": "For defenders: why DNS telemetry names this process, and why encrypted DNS can hide queries from a DNS proxy.",
+   "quote": "The DNS traffic on the network originates from `mDNSResponder`, not from the application that initiated the lookup.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discourse.pi-hole.net/t/solution-pihole-and-high-mac-cpu-usage-failed-sleep-on-mdnsresponder/75064",
+   "title": "Solution: PiHole and high Mac CPU Usage, failed sleep on mDNSResponder",
+   "site": "Pi-hole Userspace",
+   "date": "2025-01-09",
+   "adds": "One user's trace of high CPU and failed sleep to blocked Private Relay names, with a dissenting reply.",
+   "quote": "Apple is trying to resolve mask.icloud.com, and mDNSResponder is going haywire",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2015/05/27/mac-os-x-10-10-4-replaces-discoveryd-with-mdnsresponder/",
+   "title": "Mac OS X 10.10.4 Replaces discoveryd With mDNSResponder",
+   "site": "Michael Tsai",
+   "date": "2015-05-27",
+   "adds": "Collects reactions from the time Apple dropped discoveryd and brought this process back.",
+   "quote": "Mac OS X 10.10.4 Replaces discoveryd With mDNSResponder",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

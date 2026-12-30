@@ -1,0 +1,48 @@
+{
+ "slug": "setregion",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably runs when a coded DVD is first played in a drive, or when you agree to change the drive's region in DVD Player.",
+   "url": "https://support.apple.com/guide/dvd-player/cpdv1503/mac",
+   "verdict": "supported",
+   "why": "The page says the drive region is set automatically the first time a coded DVD is played, and that DVD Player asks whether to change it on a mismatch. The claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a disc's region does not match the drive, insert the disc and choose the matching region when DVD Player asks. Risk: A drive's region can be set only five times, including the original setting. The fifth change is permanent.",
+   "url": "https://support.apple.com/guide/dvd-player/cpdv1503/mac",
+   "verdict": "supported",
+   "why": "The page gives these steps: insert a DVD with a different region, then choose the matching region when asked. It says the region can be set only five times including the original setting, and the fifth is permanent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Script to set region code\" (2005-10-30) is about this process (score 2/2). An early admin question about scripting the drive region. It got no solution. Quote: looking at the man page for it (/usr/bin/setregion) the synopsis says it has no command line interface",
+   "url": "https://www.afp548.com/forums/topic/script-to-set-region-code/amp/",
+   "verdict": "supported",
+   "why": "The thread, dated October 30, 2005, asks how to script the drive region on NetRestored Macs and discusses /usr/bin/setregion. The quote is on the page. The one reply suggests Apple Remote Desktop, and no confirmed solution follows.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

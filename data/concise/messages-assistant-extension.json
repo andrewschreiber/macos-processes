@@ -1,0 +1,17 @@
+{
+ "slug": "messages-assistant-extension",
+ "pairs": [
+  [
+   "Probably lets Siri and other system features work with Apple's Messages app, for example to send, read, or search messages.",
+   "Probably lets Siri and other system features send, read, or search messages in Apple's Messages app."
+  ],
+  [
+   "It is an app extension inside Messages.app, not a launchd job. Its entitlements include a private Intents extension entitlement, access to the Messages database, access to contacts, and access to the iMessage agent, imagent. Other entitlements cover Screen Time, which suggests that it checks communication limits. No public Apple documentation for this process was found, so its role is inferred from these facts.",
+   "This app extension inside Messages.app, not a launchd job, has entitlements for a private Intents extension, the Messages database, contacts, the iMessage agent imagent, and Screen Time, which suggests that it checks communication limits. No public Apple documentation was found, so its role is inferred from these facts."
+  ],
+  [
+   "Siri requests that send, read, or search messages in Apple's Messages app would probably fail.",
+   "Siri requests to send, read, or search messages would probably fail."
+  ]
+ ]
+}

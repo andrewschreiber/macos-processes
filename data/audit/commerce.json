@@ -1,0 +1,100 @@
+{
+ "slug": "commerce",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Opening the App Store causes a bit of activity.",
+   "url": "https://www.howtogeek.com/340724/what-is-the-commerce-process-and-why-is-it-running-on-my-mac/",
+   "verdict": "supported",
+   "why": "The article says that when you open the Mac App Store \"you'll see a bit of activity\", and that commerce should use no CPU while idle.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On macOS 10.15.6 and 10.15.7 in 2020, users saw commerce and accountsd busy together, with accountsd above 400% CPU. No cause was confirmed.",
+   "url": "https://www.insanelymac.com/forum/topic/345285-issues-with-accountsd-and-commerce-services-after-10157-update/",
+   "verdict": "overstated",
+   "why": "Only the first poster gives the 400+ percent accountsd figure and names commerce, on 10.15.7. The 10.15.6 report only says it \"was same\" and gives no process names or numbers. No cause was confirmed.",
+   "fix": "In 2020, a user on macOS 10.15.7 saw commerce and accountsd busy together, with accountsd above 400% CPU. Another reported the same on 10.15.6. No cause was confirmed.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If accountsd is very busy at the same time, force quit commerce in Activity Monitor and see whether accountsd calms down. This is a test, not a cure. Risk: It starts again by itself, and users saw the problem return within minutes. A purchase in progress could be interrupted.",
+   "url": "https://www.insanelymac.com/forum/topic/345285-issues-with-accountsd-and-commerce-services-after-10157-update/",
+   "verdict": "overstated",
+   "why": "The first poster says force quitting commerce brings things back to normal for a few minutes until it restarts. That is one user on this page, not several. The page does not mention interrupted purchases, so that part must read as a caution.",
+   "fix": "If accountsd is very busy at the same time, force quit commerce in Activity Monitor and see whether accountsd calms down. This is a test, not a cure.",
+   "risk": "It starts again by itself, and one user saw the problem return within minutes. It may interrupt a purchase in progress.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Remove the Apple Account and other internet accounts from the Mac, then watch whether the load stops. One user on macOS 10.15.7 said this helped. Risk: iCloud, mail and other synced data can leave the Mac until you sign in again. Check first that everything has synced.",
+   "url": "https://www.insanelymac.com/forum/topic/345285-issues-with-accountsd-and-commerce-services-after-10157-update/",
+   "verdict": "overstated",
+   "why": "Neblogas removed the Apple ID and other online accounts and says it has been quiet since, but states no macOS version. The first poster removed and recreated email accounts with no change.",
+   "fix": "Remove the Apple Account and other internet accounts from the Mac, then watch whether the load stops. One user said it had been quiet since.",
+   "risk": "iCloud, mail and other synced data can leave the Mac until you sign in again. Check first that everything has synced. Another user removed only email accounts and saw no change.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What Is the \"commerce\" Process, and Why Is It Running on My Mac?\" (2018-01-29) is about this process (score 2/2). Plain explanation of the process and its place in CommerceKit. Quote: commerce is part of CommerceKit, which is the service macOS uses to enable your app, music, and book purchases.",
+   "url": "https://www.howtogeek.com/340724/what-is-the-commerce-process-and-why-is-it-running-on-my-mac/",
+   "verdict": "supported",
+   "why": "The title subject, the date (Jan 29, 2018) and the quote match. The whole article explains commerce and its place in CommerceKit.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Issues with 'accountsd' and 'commerce' Services after 10.15.7 Update\" (2020-09-27) is about this process (score 2/2). Three users describe the 2020 load problem and what they tried. Their machines are Hackintoshes or custom builds. Quote: Once I force quit commerce everything returns to normal",
+   "url": "https://www.insanelymac.com/forum/topic/345285-issues-with-accountsd-and-commerce-services-after-10157-update/",
+   "verdict": "overstated",
+   "why": "The quote is present and three users post. The posts do not say that the machines are Hackintoshes or custom builds. They name an i9 10850K desktop, a Lenovo T530 and an Acer, and one poster gives no hardware. The thread covers accountsd and commerce together.",
+   "fix": "Three users describe the 2020 accountsd and commerce load problem and what they tried. At least two used non-Apple computers.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Catalina 10.15.7 Update: accountsd using 400%+ if using iCloud Mail\" (2020-09-28) is about this process (score 0/2). Collects many workarounds for the accountsd problem. Some delete mail or keychain data, so read the warnings first. Quote: killing the process 'commerce' is a only a temp 'solution' for minutes and then same problem appears again.",
+   "url": "https://mrmacintosh.com/catalina-10-15-7-update-accountsd-using-400-if-using-icloud-mail/",
+   "verdict": "overstated",
+   "why": "The quote is present and the page collects many accountsd workarounds. The page warns about backing up passwords before the keychain step, but gives no explicit warning for deleting the Mail store, so \"read the warnings first\" is not enough. The heading on the page also differs: \"Catalina 10.15.7 Update = accountsd hitting 400% CPU if using iCloud\".",
+   "fix": "Collects many workarounds for the accountsd problem. Some delete local mail or keychain data, so back up first.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

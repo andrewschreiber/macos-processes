@@ -1,0 +1,48 @@
+{
+ "slug": "mdwrite",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive. The cause was not established.",
+   "url": "https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both attempts, with and without a trailing slash, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mdwrite process on m1 takes 100 cpu\" (null) is about this process (score 2/2). A user report of sustained high CPU on an M1 Mac mini with an encrypted Time Machine drive. Quote: The process works all the time, even when I unmount and disconnect the external backup drive.",
+   "url": "https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Process mds: Metadata Server for Spotlight\" (2026) is about this process (score 0/2). Shows mdwrite beside the other Spotlight processes in ps and top output. Quote: background processes, \"mds\", \"mdwrite\", \"mds_stores\", \"mdworker\" that index files on you Mac.",
+   "url": "https://herongyang.com/Mac/Process-mds-Metadata-Server-Spotlight.html",
+   "verdict": "supported",
+   "why": "The page contains the quote, is marked updated in 2026, and lists mdwrite in both the ps and top output. It only mentions mdwrite and does not explain its separate job.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

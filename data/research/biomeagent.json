@@ -1,0 +1,128 @@
+{
+ "slug": "biomeagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles real-time events for Biome, the macOS system that records app and user activity in streams. It passes those events to other parts of macOS that subscribe to them.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the \"Biome operation graph execution launch agent\" and says it accepts downstream subscriptions for real time event processing. It runs as the logged-in user. Its launchd job also registers services named for Apple's Intelligence Platform, and its entitlements cover the Biome, Intelligence Platform and Siri data stores. The man page points to two related processes, biomed and biomesyncd.",
+ "features": [
+  "Contextual suggestions",
+  "Siri data (by entitlement)"
+ ],
+ "busy": [
+  {
+   "trigger": "Scheduled view updates. One review of its launchd job lists runs every 2 hours, every 4 hours, daily and weekly.",
+   "basis": "reported",
+   "source_url": "https://trythrum.app/processes/biomeagent/"
+  },
+  {
+   "trigger": "Daily pruning of old events and nightly database maintenance.",
+   "basis": "reported",
+   "source_url": "https://trythrum.app/processes/biomeagent/"
+  },
+  {
+   "trigger": "A process that seems stuck. One user of an Intel iMac on macOS Tahoe saw it go above 90% CPU at times.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/activitiy-monitor/biomeagent-high-cpu-usage.html"
+  }
+ ],
+ "normal": "One third-party guide says short bursts during scheduled work are expected. It says hours of continuous high CPU are not typical, and that high use for days or repeated crashes are worth reporting to Apple.",
+ "fixes": [
+  {
+   "step": "Run this in Terminal to see why launchd started it: launchctl blame gui/$(id -u)/com.apple.BiomeAgent",
+   "risk": "None expected. The command only reads information.",
+   "basis": "reported",
+   "source_url": "https://trythrum.app/processes/biomeagent/"
+  },
+  {
+   "step": "If it stays stuck at high CPU, select BiomeAgent in Activity Monitor and quit it. One user reported that this lowered its CPU use.",
+   "risk": "Work in progress is interrupted. launchd starts it again when it is needed, so the load can return.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/activitiy-monitor/biomeagent-high-cpu-usage.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably real-time Biome events stop reaching the parts of macOS that subscribe through this agent. No source found lists the visible effects.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Biome",
+   "note": "Biome's data for the user, shared with other Biome processes. A 2022 article gives a typical size of around 150 MB.",
+   "source_url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/"
+  },
+  {
+   "path": "~/Library/Biome/streams/restricted",
+   "note": "Event streams. On macOS 26, researchers found one here, App.MenuItem, that logs the menu items a user selects.",
+   "source_url": "https://unit42.paloaltonetworks.com/new-macos-artifact-discovered/"
+  },
+  {
+   "path": "~/Library/Biome/sync/sync.db",
+   "note": "SQLite database in the sync folder. A developer forum post describes rows by stream, site and day.",
+   "source_url": "https://developer.apple.com/forums/thread/842219"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 9, 2021. A 2022 article says Biome seems to have emerged around macOS Catalina and was quite active in Monterey, with BiomeAgent normally visible in Activity Monitor.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/",
+   "title": "Biome isn't about biometrics, but suggestions",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-27",
+   "adds": "Maps the Biome executables, launchd jobs, folders and stream names, as seen in Monterey.",
+   "quote": "The end result are two processes, biomesyncd and BiomeAgent, normally seen in Activity Monitor.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://trythrum.app/processes/biomeagent/",
+   "title": "BiomeAgent on Mac: What It Is and Why CPU Is High",
+   "site": "Thrum",
+   "date": "2026-11-19",
+   "adds": "Lists its scheduled tasks and Terminal commands to inspect it. The publisher sells a CPU monitor.",
+   "quote": "BiomeAgent on Mac: What It Is and Why CPU Is High",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://ihowto.tips/en/activitiy-monitor/biomeagent-high-cpu-usage.html",
+   "title": "BiomeAgent - High CPU usage (macOS Tahoe)",
+   "site": "iHowTo.Tips",
+   "date": "2025-10-20",
+   "adds": "One user's account of high CPU on an Intel iMac, and what helped.",
+   "quote": "BiomeAgent - High CPU usage (macOS Tahoe)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://unit42.paloaltonetworks.com/new-macos-artifact-discovered/",
+   "title": "New macOS Artifact Discovered",
+   "site": "Unit 42, Palo Alto Networks",
+   "date": "2026-06-12",
+   "adds": "Shows what a Biome stream records on macOS 26 and how examiners read it. Does not name BiomeAgent.",
+   "quote": "a new Biome stream, App.MenuItem, which logs specific menu selections made by users",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

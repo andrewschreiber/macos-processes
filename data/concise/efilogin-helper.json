@@ -1,0 +1,65 @@
+{
+ "slug": "efilogin-helper",
+ "pairs": [
+  [
+   "It is a helper inside Apple's private EFILogin framework, and launchd runs it as root on demand. Apple's published kext_tools source calls that framework to make localized graphics for the pre-boot login screen. A 2013 log shows the helper running while kextcache rebuilt that cache. No source found describes what it does on Apple silicon or on current macOS.",
+   "It belongs to Apple's private EFILogin framework, and launchd runs it as root on demand. No source found describes what it does on Apple silicon or on current macOS."
+  ],
+  [
+   "It was already in use in June 2013, when an administrator posted a log that contains its name.",
+   "It was already in use in June 2013, when an administrator posted a log naming it."
+  ],
+  [
+   "The desktop picture changes. Users of older macOS versions saw the helper start at every change, for example with a live wallpaper app.",
+   "The desktop picture changes: users of older macOS versions saw the helper start every time, for example with a live wallpaper app."
+  ],
+  [
+   "The cache for the pre-boot login screen is rebuilt. A 2013 log shows the helper running during a rebuild by kextcache.",
+   "The pre-boot login screen cache is rebuilt, as a 2013 log shows during a kextcache run."
+  ],
+  [
+   "The current desktop picture causes trouble. A 2018 article reports 69% CPU use and suggests choosing an Apple picture.",
+   "The current desktop picture causes trouble: a 2018 article reports 69% CPU use and suggests an Apple picture."
+  ],
+  [
+   "Choose one of Apple's own desktop pictures in the wallpaper settings. Check in Activity Monitor that the helper has gone quiet, then try your own picture again.",
+   "Choose an Apple desktop picture in the wallpaper settings, check in Activity Monitor that the helper has gone quiet, then retry your own."
+  ],
+  [
+   "You lose the current wallpaper choice. The report is from 2018 and is not confirmed for current macOS.",
+   "You lose the current wallpaper choice. Reported in 2018, not confirmed for current macOS."
+  ],
+  [
+   "If the wallpaper rotates or a live wallpaper app is in use, switch to one fixed picture or make changes less frequent.",
+   "If the wallpaper rotates or a live wallpaper app is in use, switch to one fixed picture or less frequent changes."
+  ],
+  [
+   "The wallpaper no longer changes by itself. The reports come from old macOS versions.",
+   "The wallpaper stops changing by itself. Reports are from old macOS versions."
+  ],
+  [
+   "The FileVault login screen shown before startup on Intel Macs may keep old text, language or background.",
+   "The FileVault login screen on Intel Macs may keep old text, language or background."
+  ],
+  [
+   "Cache of localized login screen resources in Apple's published kext_tools source. This is an older layout and may not exist on current macOS.",
+   "Localized login screen cache in Apple's published kext_tools source. This older layout may not exist on current macOS."
+  ],
+  [
+   "Listed in the same source as the background image for the encrypted-disk login screen. May not exist on current macOS.",
+   "Background image for the encrypted-disk login screen, per the same source. May not exist on current macOS."
+  ],
+  [
+   "Shows the helper in a log while the pre-boot login cache is rebuilt. The commands are for old macOS versions.",
+   "Log showing the helper during a pre-boot login cache rebuild. The commands are for old macOS versions."
+  ],
+  [
+   "Italian article with the wallpaper workaround. Its claim that the process checks EFI integrity has no support in Apple's source.",
+   "Italian article with the wallpaper workaround. Apple's source does not support its claim that the process checks EFI integrity."
+  ],
+  [
+   "Apple code that calls the EFILogin framework to rebuild login screen resources. It does not name the helper itself.",
+   "Apple code that calls the EFILogin framework to rebuild login screen resources, without naming the helper."
+  ]
+ ]
+}

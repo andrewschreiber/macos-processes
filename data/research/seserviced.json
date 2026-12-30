@@ -1,0 +1,57 @@
+{
+ "slug": "seserviced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides Secure Element services to other software. The Secure Element is the protected chip area that holds payment cards and similar credentials.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the \"SE service daemon\" and says it must not be invoked directly. It runs as a launchd agent for the logged-in user. Its entitlements cover payment cards, NFC, Bluetooth, nearby interaction, HomeKit and car pairing. This suggests a role in Wallet cards and digital keys, but Apple does not describe which of these it handles on a Mac.",
+ "features": [
+  "Probably Apple Pay and Wallet (from its payment and card entitlements)",
+  "Probably digital car keys and home keys (from its CarKit and HomeKit entitlements)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Software that relies on its Secure Element services would probably lose them. Apple Pay and Wallet credentials are the likely candidates, but no source confirms the effect on a Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated November 29, 2022. When the process first appeared on macOS is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ar5iv.labs.arxiv.org/html/2205.06114",
+   "title": "Evil Never Sleeps: When Wireless Malware Stays On After Turning Off iPhones",
+   "site": "arXiv (ar5iv)",
+   "date": "2022",
+   "adds": "iPhone research that observed seserviced in system logs, checking the state of ultra-wideband Express mode at a low-battery shutdown.",
+   "quote": "the seserviced checking if UWB Express is active on battery-low shutdown when other LPM features are disabled.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://newosxbook.com/ent.php?exec=seserviced&osVer=iOS18",
+   "title": "J's Entitlement DataBase",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Lists the iOS 18 version's entitlements with values, including storage paths and key sharing topics. The macOS values may differ.",
+   "quote": "com.apple.seserviced.contactlessCredential.settings",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

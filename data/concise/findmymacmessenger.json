@@ -1,0 +1,29 @@
+{
+ "slug": "findmymacmessenger",
+ "pairs": [
+  [
+   "Probably shows the on-screen messages and alerts of Find My Mac, such as the alert that appears when you play a sound on a lost Mac.",
+   "Probably shows Find My Mac's on-screen messages and alerts, such as the one when you play a sound on a lost Mac."
+  ],
+  [
+   "It is a small app inside Apple's private FindMyMac framework. launchd defines it twice under one label: as an agent for the logged-in user and as a daemon that runs as root. Other processes can reach it through the Mach service com.apple.findmymacmessenger. It links AppKit and SkyLight, which fits a program that draws on the screen, but no Apple document found describes its job.",
+   "Part of Apple's private FindMyMac framework, it is defined twice in launchd under one label, as an agent for the logged-in user and as a root daemon, and is reachable through the Mach service com.apple.findmymacmessenger. It links AppKit and SkyLight, which fits a program that draws on the screen, but no Apple document found describes its job."
+  ],
+  [
+   "It is not new. A public script repository keeps a copy of its launchd daemon file in a folder for OS X 10.8, and a list of OS X 10.10 launchd jobs shows the same program path.",
+   "A public script repository has its launchd daemon file in a folder for OS X 10.8, and a list of OS X 10.10 launchd jobs shows the same program path."
+  ],
+  [
+   "System Settings > your name > iCloud > See All (or Show More Apps) > Find My Mac. This turns off all of Find My Mac and also disables Activation Lock. It asks for your Apple Account password.",
+   "System Settings > your name > iCloud > See All (or Show More Apps) > Find My Mac. This turns off all of Find My Mac and Activation Lock, and requires your Apple Account password."
+  ],
+  [
+   "Probably the Find My Mac alerts and messages on this Mac's screen. No source found confirms which ones depend on this process.",
+   "Probably Find My Mac alerts and messages on this Mac's screen; no source found confirms which ones."
+  ],
+  [
+   "Copy of the older launchd daemon file, with its Mach service and one-second throttle interval.",
+   "Older launchd daemon file, with its Mach service and one-second throttle interval."
+  ]
+ ]
+}

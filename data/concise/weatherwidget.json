@@ -1,0 +1,49 @@
+{
+ "slug": "weatherwidget",
+ "pairs": [
+  [
+   "Supplies the Weather app's widgets, which show conditions and forecasts on the desktop and in Notification Center.",
+   "Supplies the Weather app's widgets, showing conditions and forecasts on the desktop and in Notification Center."
+  ],
+  [
+   "It is a sandboxed WidgetKit extension inside Weather.app, not a launchd job. It links WeatherKit, WeatherDaemon and WidgetKit. Its entitlements allow outgoing network connections and access to location. It is a separate process from the Weather app itself.",
+   "It is a sandboxed WidgetKit extension inside Weather.app, not a launchd job, and runs separately from the app. It links WeatherKit, WeatherDaemon and WidgetKit, and its entitlements allow location access."
+  ],
+  [
+   "OS X Daily says it typically uses minimal system resources. Heavy CPU use that made the Mac slow was the problem case, and it ended after the process reloaded.",
+   "Typically uses minimal system resources, says OS X Daily; heavy CPU use that slowed the Mac was the problem case."
+  ],
+  [
+   "Its entitlements allow outgoing connections, probably to fetch weather data. No source opened for this entry names the servers it uses.",
+   "Its entitlements allow outgoing connections, probably to fetch weather data. No source opened for this entry names the servers."
+  ],
+  [
+   "The widget process can get stuck using a lot of CPU. OS X Daily saw this on one Mac and did not find the cause.",
+   "It can get stuck using a lot of CPU; OS X Daily saw this on one Mac and did not find the cause."
+  ],
+  [
+   "The widget may be blank or out of date until it reloads. The cause is not known, so the problem can return.",
+   "Widget may be blank or out of date until it reloads; the problem can return."
+  ],
+  [
+   "If it keeps happening, remove the Weather widgets from the desktop and Notification Center, then add them back if you want them.",
+   "If it keeps happening, remove the Weather widgets, then add them back if you want them."
+  ],
+  [
+   "You lose the chosen size, position and location of each widget. No source confirms that this cures high CPU use.",
+   "Loses each widget's size, position and location; not confirmed to cure high CPU use."
+  ],
+  [
+   "Weather widgets on the desktop and in Notification Center would probably stop updating.",
+   "Weather widgets would probably stop updating."
+  ],
+  [
+   "A first-hand report of high CPU use by this process, with the Activity Monitor steps that ended it.",
+   "A first-hand report of high CPU use, with the Activity Monitor steps that ended it."
+  ],
+  [
+   "Apple's steps to add, edit, resize and remove any widget, including Weather widgets.",
+   "Apple's steps to add, edit, resize and remove widgets."
+  ]
+ ]
+}

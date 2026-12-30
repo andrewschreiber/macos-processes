@@ -1,0 +1,61 @@
+{
+ "slug": "keychainstasher",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "documented",
+   "claim": "securityd cannot store or load the login keychain key through this agent. In the published source it also tries an older stash in securityd_service, and reports an error only if both fail.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp",
+   "verdict": "overstated",
+   "why": "The code does try both stashes, but it logs an error with secerror when either one fails, for example \"KCdb: failed to load stash from KeychainStasher\". Only the thrown error and simulated crash require both to fail. So \"reports an error only if both fail\" is not accurate.",
+   "fix": "securityd cannot store or load the login keychain key through this agent. In the published source it also tries an older stash in securityd_service, and the operation fails only if both fail.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"KeychainStasher.m\" (null) is about this process (score 2/2). The agent's own code: how it stores, returns and deletes the key, and which failures it logs. Quote: Caller does not need to wait for our delete",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/KeychainStasher.m",
+   "verdict": "supported",
+   "why": "The file is the agent's own code. It stores the key, returns it, then deletes it, and logs add and update results and a failed delete. The quoted comment is present.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"kcdatabase.cpp\" (null) is about this process (score 1/2). Shows when securityd calls the agent, and the exact log messages for stash failures. Quote: Also load masterkey from KeychainStasher and compare to make sure new stash works properly",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp",
+   "verdict": "supported",
+   "why": "stashDb and stashDbCheck call the agent and contain the KeychainStasher failure log messages. The quoted comment is present. The file is mainly about securityd's keychain database.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"com.apple.security.KeychainStasher.sb\" (null) is about this process (score 2/2). The agent's sandbox profile. Useful to defenders who want to know what it is allowed to touch. Quote: (deny default)",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/com.apple.security.KeychainStasher.sb",
+   "verdict": "supported",
+   "why": "The file is the sandbox profile for KeychainStasher. It contains \"(deny default)\" and a short list of allowed operations.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

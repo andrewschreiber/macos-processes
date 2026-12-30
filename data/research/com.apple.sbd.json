@@ -1,0 +1,83 @@
+{
+ "slug": "com.apple.sbd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Secure Backup daemon for iCloud. It reportedly helps keep the encrypted backup of iCloud Keychain and other iCloud keys, so you can regain access after losing your devices.",
+ "summary_basis": "reported",
+ "role": "The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logged-in user. Its entitlements cover the escrow service, keychain backup, keybags and Octagon. Apple describes iCloud Keychain escrow as a protected copy that Apple cannot read, but its guide does not name this process. A reader comment on The Eclectic Light Company says it backs up the root keys that protect iCloud containers, not the data itself. The article's author thinks it may do more.",
+ "features": [
+  "iCloud Keychain",
+  "Passwords app",
+  "Keychain recovery on a new device",
+  "Apple Account sign-in"
+ ],
+ "busy": [
+  {
+   "trigger": "A Secure Backup run. The Eclectic Light Company cites Apple for a once-daily schedule, and saw a run start shortly after login on a Mac.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/"
+  },
+  {
+   "trigger": "Very high memory use, reported in an old MacRumors thread as a memory leak. It is not known whether current macOS versions are affected.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If its memory use keeps growing, turn off iCloud Keychain in System Settings. One user in an old MacRumors thread said this ended the problem.",
+   "risk": "Passwords and passkeys stop syncing on this Mac, and you lose access to shared password groups. Passwords stay stored locally. Check them in the Passwords app first.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/"
+  }
+ ],
+ "setting": "System Settings > [your name] > iCloud > Passwords > Sync this Mac (Passwords & Keychain on macOS Sonoma or earlier). This turns off iCloud Keychain. No separate switch for this process is known.",
+ "breaks": [
+  {
+   "what": "Probably updates to this Mac's iCloud Keychain escrow record, which could affect recovery of the keychain if you lose all your devices.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/security/secure-icloud-keychain-recovery-secdeb202947/web"
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's iCloud escrow service, based on its com.apple.escrowservice.access entitlement. The Eclectic Light Company noted that Secure Backup on the Mac seems to prefer Wi-Fi. Exact host names are not known.",
+ "mdm": [
+  {
+   "key": "allowCloudKeychainSync",
+   "effect": "In the com.apple.applicationaccess payload, false turns off iCloud Keychain sync. Available since macOS 10.12. Apple does not say whether it stops this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The Eclectic Light Company described it at work in macOS Big Sur in March 2021. The macOS version that first included it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/",
+   "title": "iCloud Secure Backup comes to macOS",
+   "site": "The Eclectic Light Company",
+   "date": "2021-03-10",
+   "adds": "Lists the task names in its log, shows error messages, and debates in the comments what it backs up.",
+   "quote": "I stumbled across what appeared at first to be a linked sub-system, SecureBackupDaemon (SBD).",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/",
+   "title": "com.apple.sbd-Memory leak",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "An old user report of heavy memory use, with iCloud Keychain named as the trigger.",
+   "quote": "com.apple.sbd-Memory leak",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

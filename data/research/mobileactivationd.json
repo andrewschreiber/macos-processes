@@ -1,0 +1,164 @@
+{
+ "slug": "mobileactivationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles device activation on the Mac. It obtains the User Identity Certificate (UCRT) from Apple, which automated device enrollment and Activation Lock rely on.",
+ "summary_basis": "reported",
+ "role": "Published logs show this daemon running a background task called UCRT OOB to get the certificate, and answering a request from mdmclient about enrollment state. One researcher found that teslad, the enrollment configuration daemon, requests the UCRT through this daemon's code. Apple's security guide says the certificate carries policy constraints that are enforced when an Apple silicon Mac validates its LocalPolicy (startup security policy). The Apple guide does not name this daemon.",
+ "features": [
+  "Mac activation during setup",
+  "Activation Lock (Find My Mac)",
+  "Automated Device Enrollment (MDM)",
+  "Startup security policy on Apple silicon"
+ ],
+ "busy": [
+  {
+   "trigger": "The UCRT OOB background task runs to get the certificate. The system's activity scheduler decides when, and can hold it back on a hot Mac (seen on macOS Catalina).",
+   "basis": "reported",
+   "source_url": "https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/"
+  },
+  {
+   "trigger": "An app keeps asking for a DeviceCheck token while the UCRT is unavailable. One user counted 1,008 identical errors from this daemon in three hours.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/54923"
+  }
+ ],
+ "normal": "In a published log of a working Mac, the line \\\"Performing UCRT OOB.\\\" is followed seconds later by \\\"Successfully performed UCRT OOB.\\\" Repeated \\\"UCRT is unavailable\\\" errors (MobileActivation.ErrorDomain Code=-4) mean that it could not supply the certificate.",
+ "fixes": [
+  {
+   "step": "If activation or enrollment fails on a filtered network, check that the Mac can reach albert.apple.com on TCP port 443. Apple lists this host for device activation.",
+   "risk": "Low. It needs a firewall or proxy change that your network admin should approve.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-am/101555"
+  },
+  {
+   "step": "If a macOS 27 virtual machine fails MDM enrollment with a MobileActivation \"Failed to create reference key\" error, update the VM to macOS 27.3 or later.",
+   "risk": "A normal system update. Take a snapshot or copy of the VM first.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2026/12/16/enrolling-macos-golden-gate-virtual-machines-with-mdm-servers-now-works-as-of-27-3-0/"
+  },
+  {
+   "step": "If enrollment fails with \"UCRT is unavailable\" right after a reinstall, let the Mac cool down, then run: sudo profiles renew -type enrollment. This was reported on macOS Catalina.",
+   "risk": "The command starts enrollment again if the Mac is assigned to an organization. It does not request a UCRT by itself.",
+   "basis": "reported",
+   "source_url": "https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/"
+  }
+ ],
+ "setting": "No known switch for the daemon. To remove Activation Lock only: System Settings > your name > iCloud > See All > Find My Mac > turn off. This also removes Find My protection for a lost Mac.",
+ "breaks": [
+  {
+   "what": "Automated device enrollment can fail. Without a UCRT, the profiles command reported \"The cloud configuration server is unavailable\" (error 34006) on macOS Catalina.",
+   "basis": "reported",
+   "source_url": "https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/"
+  },
+  {
+   "what": "Apps that depend on Apple's DeviceCheck may not get a token when the UCRT is unavailable. Users linked this to failures in the Codex desktop app, but no root cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/54923"
+  },
+  {
+   "what": "Probably activation of a newly erased Mac, because this daemon handles activation.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to albert.apple.com on TCP port 443. Apple lists that host for device activation on macOS and says it supports proxies, but does not name the process that uses it.",
+ "mdm": [],
+ "history": "The daemon's UCRT task was already present in macOS Catalina, where a 2020 article describes enrollment failures that were first reported to Apple in October 2019.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/",
+   "title": "Mitigating Mac Enrollment Failures",
+   "site": "nwstrauss.com",
+   "date": "2020-08-11",
+   "adds": "Traces with logs how a hot Mac delays the UCRT task and breaks enrollment. Includes a retry script.",
+   "quote": "com.apple.mobileactivationd.UCRT.OOB, a system launch daemon task to get a UCRT.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://khronokernel.com/macos/2023/08/18/AS-VM-SERIAL.html",
+   "title": "Apple Silicon and Virtual Machines: Custom Serials, DEP Enrolment and the Secure Enclave",
+   "site": "khronokernel.com",
+   "date": "2023-08-18",
+   "adds": "Follows the UCRT request between system processes and explains why it fails in a virtual machine.",
+   "quote": "mobileactivationd: [com.apple.mobileactivationd:daemon] UCRT DEP enrollment state requested by mdmclient",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/54923",
+   "title": "[macOS][26.1013.40934] Your dot missing and workspace settings blocked; DeviceCheck fails with UCRT unavailable",
+   "site": "github.com",
+   "date": "2026-10-17",
+   "adds": "Logs from several macOS 27 users with the UCRT error. Closed without a confirmed system fix.",
+   "quote": "mobileactivationd: UCRT is unavailable",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/52001",
+   "title": "[macOS M1][26.1002.52244] New-chat composer blocked by DeviceCheck failure; existing chats still work",
+   "site": "github.com",
+   "date": "2026-10-08",
+   "adds": "Shows the same error on macOS 15.7.4 and 27.3. For these users, a restart or system update did not clear it.",
+   "quote": "Error Domain=com.apple.MobileActivation.ErrorDomain Code=-4",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/",
+   "title": "Enrolling macOS Golden Gate 27.0.0 virtual machines with MDM servers does not work correctly",
+   "site": "derflounder.wordpress.com",
+   "date": "2026-09-15",
+   "adds": "Compares logs from a failing macOS 27.0 VM and a working macOS 26.6.2 VM. Names MobileActivation, not the daemon.",
+   "quote": "Without the reference key from the MobileActivation process, a BAA device identity certificate cannot be retrieved.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2026/12/16/enrolling-macos-golden-gate-virtual-machines-with-mdm-servers-now-works-as-of-27-3-0/",
+   "title": "Enrolling macOS Golden Gate virtual machines with MDM servers now works as of 27.3.0",
+   "site": "derflounder.wordpress.com",
+   "date": "2026-12-16",
+   "adds": "Confirms with logs that VM enrollment works again in macOS 27.3. Does not name the daemon.",
+   "quote": "MDM enrollment of virtual machines now works correctly as of macOS Golden Gate 27.3.0.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/security/localpolicy-signing-key-creation-management-sec1f90fbad1/web",
+   "title": "LocalPolicy signing-key creation and management",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's own explanation of the ucrt and how it ties Activation Lock to startup security.",
+   "quote": "When an Activation Lock/ucrt is successfully retrieved, it's stored in a database on the server side and also returned to the device.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

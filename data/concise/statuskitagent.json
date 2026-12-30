@@ -1,0 +1,37 @@
+{
+ "slug": "statuskitagent",
+ "pairs": [
+  [
+   "Sends and receives status updates for Apple's private StatusKit framework. Forensic research links that framework to Focus status sharing, which tells contacts you have silenced notifications.",
+   "Sends and receives status updates for Apple's private StatusKit framework, which forensic research links to sharing Focus status with contacts."
+  ],
+  [
+   "Its man page calls it the agent backing the StatusKit framework. It runs as the logged-in user, and launchd registers separate services for publishing statuses, subscribing to them and presence. The man page says users should not launch it manually. Apple does not say publicly which features use it.",
+   "It runs as the logged-in user, with separate launchd services for publishing statuses, subscribing to them and presence. Its man page says users should not launch it manually, and Apple does not say publicly which features use it."
+  ],
+  [
+   "System Settings > Focus > Focus status > turn off Share Focus status. This stops sharing your Focus status. No source says that it stops the process.",
+   "System Settings > Focus > Focus status > turn off Share Focus status. No source says that this stops the process."
+  ],
+  [
+   "Its launchd services and entitlements point to Apple's push notification service, iCloud (CloudKit) and Apple's identity and messaging service (IDS). These probably carry status updates and sharing keys. No source lists the exact hosts.",
+   "Its launchd services and entitlements point to Apple's push notification service, iCloud (CloudKit) and identity and messaging service (IDS), probably for status updates and sharing keys. No source lists the exact hosts."
+  ],
+  [
+   "Sharing your Focus status with contacts, and seeing theirs, would probably stop updating.",
+   "Sharing your Focus status and seeing contacts' statuses would probably stop updating."
+  ],
+  [
+   "Holds statuskit-*.db files with sharing invitations, invited users and statuses. Documented from an iOS 17 iPhone. The location on a Mac is not confirmed.",
+   "Holds statuskit-*.db files with sharing invitations, invited users and statuses. Documented from an iOS 17 iPhone; the Mac location is not confirmed."
+  ],
+  [
+   "Per-app temporary folder. macOS protects it, so cleanup scripts that try to remove it get \"Operation not permitted\".",
+   "Per-app temporary folder. macOS protects it, so cleanup scripts get \"Operation not permitted\"."
+  ],
+  [
+   "Shows which records the StatusKit databases keep on an iPhone, and what those records cannot prove.",
+   "Shows which records the StatusKit databases keep on an iPhone, and what they cannot prove."
+  ]
+ ]
+}

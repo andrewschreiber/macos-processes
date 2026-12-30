@@ -1,0 +1,35 @@
+{
+ "slug": "crashreportersupporthelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background helper that provides functions to Apple's CrashReporterSupport framework through an XPC service. Apple does not say which functions.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as a system daemon with root rights. Other code reaches it through the Mach service com.apple.CrashReporterSupportHelper. It is a separate program from ReportCrash. The man page, dated March 6, 2017, does not list the tasks it performs.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/",
+   "title": "How macOS reports crashes",
+   "site": "The Eclectic Light Company",
+   "date": "2021-12-10",
+   "adds": "Shows where this helper sits among ReportCrash, Problem Reporter and their launchd property lists.",
+   "quote": "Another System LaunchDaemon is responsible for launchd running CrashReporterSupportHelper.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

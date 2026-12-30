@@ -1,0 +1,30 @@
+{
+ "slug": "donotdisturbappintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably offers Focus and Do Not Disturb actions to the system through App Intents, Apple's framework for exposing app actions to features such as Shortcuts and Siri.",
+ "summary_basis": "inferred",
+ "role": "It is an ExtensionKit extension in the system folder, and it runs in the App Sandbox. It links Apple's AppIntents and private DoNotDisturb frameworks. Its private entitlements cover Do Not Disturb mode assertions and settings requests, which suggests that it can turn a Focus on or off and work with Focus settings. No launchd job is known for it, so the system probably starts it on demand.",
+ "features": [
+  "Focus",
+  "Do Not Disturb"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Focus actions that other parts of the system request through App Intents would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

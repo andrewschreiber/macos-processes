@@ -1,0 +1,124 @@
+{
+ "slug": "sidecardisplayagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides the virtual display that Sidecar uses when an iPad works as a second screen for the Mac.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Sidecar Virtual Display Service. It runs as a launchd agent for the logged-in user. Logs posted by users show it reporting Sidecar session errors, while the system process avconferenced logs the video encoding. It also links Apple's Universal Control framework, but no source found explains what it does there.",
+ "features": [
+  "Sidecar",
+  "Screen Mirroring to an iPad",
+  "System Settings > Displays, when an iPad is connected"
+ ],
+ "busy": [
+  {
+   "trigger": "An active Sidecar session. One user's logs show the agent setting a 60 frames per second stream when the iPad connects.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5609"
+  },
+  {
+   "trigger": "Toggling the Sidecar sidebar or Touch Bar. A developer reports that the agent then sets a new layout mode, and that sidebar toggles recreate the virtual display.",
+   "basis": "reported",
+   "source_url": "https://github.com/Game-5040/sidecar-fit-macos"
+  }
+ ],
+ "normal": "Its presence does not mean that an iPad is connected. On macOS 27.2, a user and an app developer found that it stays running after Sidecar has been used once. They also report that launchd starts it again within seconds if it is ended. Check the display list to see if Sidecar is active.",
+ "fixes": [
+  {
+   "step": "If the Mac firewall blocks all incoming connections and Sidecar fails, add com.apple.sidecar-display-agent and com.apple.sidecar-relay to the firewall allow list.",
+   "risk": "It opens the firewall to these two services. The admin who reported it said Sidecar worked, then stopped again after a few days.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/allow-sidecar-through-block-all-incoming-connections-35359"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Sidecar: the iPad could not extend or mirror the Mac desktop, because this agent provides the virtual display.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Sidecar connects the Mac to the user's iPad, by USB or wirelessly within 10 meters (30 feet). Apple requires Bluetooth, Wi-Fi and Handoff for wireless use. No source found lists the ports or hosts that this process itself uses.",
+ "mdm": [],
+ "history": "The man page is dated October 1, 2018. Sidecar requires macOS Catalina 10.15 or later, and a user's log shows this process on macOS 10.15.1 in November 2019.",
+ "cves": [
+  {
+   "id": "CVE-2024-44145",
+   "component": "Sidecar",
+   "impact": "An attacker with physical access to a macOS device with Sidecar enabled may be able to bypass the Lock Screen",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/skyhua0224/moonlight-macos-enhanced/issues/134",
+   "title": "[Bug] AWDL Helper 因后台常驻的 SidecarDisplayAgent 进程误判，导致未连接随航时也持续跳过",
+   "site": "GitHub",
+   "date": "2026-11-25",
+   "adds": "Shows that the agent stays running after Sidecar ends, and why apps should check the display list. In Chinese.",
+   "quote": "只要用过一次随航，这个进程就会一直常驻，被结束后几秒内也会被系统重新拉起",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/5609",
+   "title": "On using (and documenting) Sidecar at 120hz with the virtual display trick",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Measurements of Sidecar frame rates on macOS 27.2.1, and why the stream is limited.",
+   "quote": "com.apple.sidecar-display-agent.connection-generation",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Game-5040/sidecar-fit-macos",
+   "title": "sidecar-fit-macos",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains blur and letterboxing in Sidecar on macOS 26 Hackintosh systems, step by step.",
+   "quote": "registers the exact active iPad layout mode via applyProxyModes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/allow-sidecar-through-block-all-incoming-connections-35359",
+   "title": "Allow Sidecar through block all incoming connections",
+   "site": "Jamf Nation",
+   "date": "2025-04-20",
+   "adds": "An admin's attempt to allow Sidecar through a strict Mac firewall. The later failure is not solved.",
+   "quote": "I've added the bundle ids com.apple.sidecar-relay and com.apple.sidecar-display-agent to the allow list.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/acidanthera/bugtracker/issues/589",
+   "title": "Sidecar not working with iMacPro1,1 on machines without iGPU",
+   "site": "GitHub",
+   "date": "2019-11-30",
+   "adds": "Logs from the agent, SidecarRelay and avconferenced during a failed session on a Hackintosh.",
+   "quote": "=== Sidecar Error SidecarErrorDomain (-401) ===",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

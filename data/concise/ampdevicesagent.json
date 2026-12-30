@@ -1,0 +1,81 @@
+{
+ "slug": "ampdevicesagent",
+ "pairs": [
+  [
+   "Manages iPhones, iPads and iPods attached to the Mac, including syncing. Finder relies on it to sync and back up these devices.",
+   "Syncs iPhones, iPads and iPods with the Mac and backs them up through Finder."
+  ],
+  [
+   "Apple's man page calls it the devices agent for managing iOS/iPod device syncing. It runs as a launchd agent for the logged-in user, not as root. It has no configuration options according to the man page, which also says that users should not run it manually. A 2019 article says it works alongside AMPDeviceDiscoveryAgent, which finds devices over Wi-Fi.",
+   "It runs as a launchd agent for the logged-in user, not as root; Apple's man page lists no configuration options and says users should not run it manually. A 2019 article says it works alongside AMPDeviceDiscoveryAgent, which finds devices over Wi-Fi."
+  ],
+  [
+   "Reported as new in macOS Catalina (10.15), when device syncing moved from iTunes to Finder.",
+   "Reported as new in macOS Catalina (10.15), when syncing moved from iTunes to Finder."
+  ],
+  [
+   "One 2019 article says high CPU use is normal during a sync or backup and drops when that work ends. High use with no sync or backup in progress does not fit that pattern.",
+   "One 2019 article says high CPU use is normal during a sync or backup and drops afterward. High use at other times does not fit that pattern."
+  ],
+  [
+   "Wi-Fi syncing only: Finder > select the device > General > \\\"Show this [device] when on Wi-Fi\\\". We found no supported switch that turns the whole process off.",
+   "Wi-Fi syncing only: Finder > select the device > General > \"Show this [device] when on Wi-Fi\". We found no supported switch for the whole process."
+  ],
+  [
+   "A device sync or local backup is running. Over Wi-Fi this can happen in the background without a cable.",
+   "A device sync or local backup is running, possibly in the background over Wi-Fi."
+  ],
+  [
+   "A device set up for Wi-Fi syncing is plugged into power. Apple says it then syncs automatically over Wi-Fi.",
+   "A device set up for Wi-Fi syncing is plugged into power, which Apple says starts an automatic sync."
+  ],
+  [
+   "If background Wi-Fi syncs keep it busy, connect the device and select it in the Finder sidebar. Under General, clearing \"Show this [device] when on Wi-Fi\" and clicking Apply should stop them.",
+   "If background Wi-Fi syncs keep it busy, connect the device and select it in the Finder sidebar. Clearing \"Show this [device] when on Wi-Fi\" under General and clicking Apply should stop them."
+  ],
+  [
+   "The device will probably no longer sync over Wi-Fi. You may need a cable to sync with the Mac.",
+   "The device will probably no longer sync over Wi-Fi, so you may need a cable."
+  ],
+  [
+   "The process keeps access to that keychain item without asking again. Do not approve a prompt from a process at another path.",
+   "The process keeps access to that keychain item. Do not approve a prompt from a process at another path."
+  ],
+  [
+   "To stop automatic syncing when a device connects, run: defaults write com.apple.AMPDevicesAgent dontAutomaticallySyncIPods -bool true. Then log out and back in.",
+   "To stop automatic syncing on connection, run: defaults write com.apple.AMPDevicesAgent dontAutomaticallySyncIPods -bool true. Then log out and back in."
+  ],
+  [
+   "You must start syncs yourself. This was reported for Catalina, and we found no confirmation for current macOS. The published undo command, defaults delete com.apple.AMPDevicesAgent, removes all of the agent's preferences.",
+   "You must start syncs yourself. Reported for Catalina, not confirmed for current macOS. The published undo command, defaults delete com.apple.AMPDevicesAgent, removes all of the agent's preferences."
+  ],
+  [
+   "Any running sync or backup is interrupted. The report is from one user on a Catalina beta.",
+   "Interrupts any running sync or backup. Reported by one user on a Catalina beta."
+  ],
+  [
+   "Syncing of iPhones, iPads and iPods with this Mac.",
+   "Syncing of iPhones, iPads and iPods."
+  ],
+  [
+   "Local iPhone and iPad backups made through Finder.",
+   "Local iPhone and iPad backups through Finder."
+  ],
+  [
+   "Local iPhone and iPad backups. Manage them in Finder with Manage Backups. Apple warns that a deleted backup cannot be recovered.",
+   "Local iPhone and iPad backups. Use Manage Backups in Finder; Apple warns that a deleted backup cannot be recovered."
+  ],
+  [
+   "Covers the keychain access list, sync settings and high CPU use, with reader comments. Written for Catalina.",
+   "Covers the keychain access list, sync settings and high CPU use on Catalina, with reader comments."
+  ],
+  [
+   "Has log lines from a failed connection, useful to compare with your own logs.",
+   "Has log lines from a failed connection to compare with your own."
+  ],
+  [
+   "Short question and answer about whether to accept the \"iOS Backup\" keychain prompt.",
+   "Short Q&A on whether to accept the \"iOS Backup\" keychain prompt."
+  ]
+ ]
+}

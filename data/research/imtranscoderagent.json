@@ -1,0 +1,98 @@
+{
+ "slug": "imtranscoderagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably prepares and converts photos, audio and other attachments for Messages, in a helper process separate from the Messages app.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private IMTranscoding framework. It links ImageIO, and its entitlements cover AMR audio encoding and decoding and access to protected Messages storage. Google Project Zero described it on iOS in 2021 as the process that handled received files with a .gif extension, outside the BlastDoor sandbox. Apple told Project Zero that this GIF code was removed from it in iOS 15.0.",
+ "features": [
+  "Messages",
+  "iMessage attachments"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Messages sends or receives attachments that need conversion, such as large photos. No measurements were found.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Attachments that need conversion would probably fail to send or prepare in Messages.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "On iOS, Apple limited the image formats it could reach in 14.8.1 and removed its GIF code in 15.0, according to Google Project Zero. No source found gives the matching macOS versions.",
+ "cves": [
+  {
+   "id": "CVE-2021-30860",
+   "component": "CoreGraphics",
+   "impact": "Processing a maliciously crafted PDF may lead to arbitrary code execution. Apple was aware of a report of active exploitation. Citizen Lab tied the exploit files to IMTranscoderAgent crashes on a phone.",
+   "fixed_in": "macOS Big Sur 11.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103147"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html",
+   "title": "A deep dive into an NSO zero-click iMessage exploit",
+   "site": "Google Project Zero",
+   "date": "2021-12-15",
+   "adds": "Explains what the process did with received GIF files on iOS and how Apple changed it.",
+   "quote": "completely removed the GIF code path from IMTranscoderAgent starting in iOS 15.0",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
+   "title": "FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild",
+   "site": "Citizen Lab",
+   "date": "2021-09-13",
+   "adds": "Original report linking crashes of this process to malicious attachments, with the affected Mac versions.",
+   "quote": "Each copy of this file caused an IMTranscoderAgent crash on the device.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/60415",
+   "title": "Messages MCP reports send timestamp for JPEG that fails with iMessage error 34",
+   "site": "GitHub",
+   "date": "2026-11-09",
+   "adds": "Logs from macOS 27.2 show the process failing to open an image that another tool passed to Messages.",
+   "quote": "IMTranscoderAgent: can't open",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://projectzero.google/2022/03/forcedentry-sandbox-escape.html",
+   "title": "FORCEDENTRY: Sandbox Escape",
+   "site": "Google Project Zero",
+   "date": "2022-03-31",
+   "adds": "Background on the process's sandbox on iOS and how attackers got out of it.",
+   "quote": "The attackers have escaped the IMTranscoderAgent sandbox",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

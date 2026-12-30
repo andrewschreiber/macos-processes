@@ -1,0 +1,100 @@
+{
+ "slug": "tmp_cleaner",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The daily run is reported to start at midnight, or at the next wake if the Mac was asleep then.",
+   "url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289",
+   "verdict": "supported",
+   "why": "The PR says the job runs \"daily at midnight, or on the next wake if the machine was asleep\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If files you need vanish from /tmp, store them in a permanent folder. One project moved its regular files to its state folder and left only sockets in /tmp. Risk: Programs that expect the old path must be reconfigured. Files outside /tmp are not removed by this cleaner.",
+   "url": "https://github.com/muruhq/muru/issues/948",
+   "verdict": "supported",
+   "why": "The issue moves every regular file to the state location and keeps only sockets under /tmp. It is closed as done by PR #954. The cleaner's configured directory is only /tmp.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you develop a long-running program that must keep files in /tmp, refresh their timestamps regularly. One project does this every 60 seconds through the open file descriptor. Risk: If the program stops refreshing them, the files can age out and be deleted. Holding a lock on a file does not protect it.",
+   "url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289",
+   "verdict": "supported",
+   "why": "The PR describes a 60 s heartbeat that refreshes each file with futimens through the held descriptor. It says flock touches no timestamp and that files are unlinked while still held.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS: background process manager becomes unreachable after 3 days, because tmp_cleaner deletes its pid and config files in /tmp\" (2026-10-24) is about this process (score 2/2). Shows the cleanup rule on macOS 27.0.1 and how a background tool fails when its files are deleted. Quote: It deletes every regular file under /tmp whose atime, mtime, and ctime are all older than 3 days",
+   "url": "https://github.com/cachix/devenv/issues/3316",
+   "verdict": "supported",
+   "why": "The title, date, macOS 27.0.1 and quote match. The issue shows the find rule and the failure after the pid and config files are deleted.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"fix(daemon): keep held runtime files fresh and exit when one is lost\" (2026-09-21) is about this process (score 1/2). Explains why locked files still get deleted, and gives a merged fix with timing evidence. Quote: daily at midnight, or on the next wake if the machine was asleep",
+   "url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289",
+   "verdict": "supported",
+   "why": "The PR is merged, contains the quote, explains why flock does not protect files, and notes that failures began in the morning, when a missed midnight job runs. The cleaner is the cause, but the PR is mainly about the project's daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Only sockets under /tmp: macOS's nightly cleaner deletes an instance's registry entry and run files after three days\" (2026-11-26) is about this process (score 2/2). Traces lost files to a midnight run and explains the choice to keep only sockets in /tmp. Quote: macOS runs /usr/libexec/tmp_cleaner from the launchd job com.apple.tmp_cleaner every day at 00:00",
+   "url": "https://github.com/muruhq/muru/issues/948",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The issue describes the 00:00 run, the three-day deletion rule and the decision to keep only sockets under /tmp.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Understanding Temporary Files on macOS\" (null) is about this process (score 1/2). Reads the launchd job's settings and puts the cleaner in the wider context of temporary files on macOS. Quote: a launchd daemon called com.apple.tmp_cleaner",
+   "url": "https://www.joshmedeski.com/posts/understanding-temporary-files-on-macos/",
+   "verdict": "supported",
+   "why": "The article contains the quote, shows the launchd job's plist settings and covers temporary files on macOS more broadly.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

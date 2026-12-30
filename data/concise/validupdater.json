@@ -1,0 +1,45 @@
+{
+ "slug": "validupdater",
+ "pairs": [
+  [
+   "Updates the certificate revocation database that trustd uses. trustd is the macOS service that decides whether certificates can be trusted.",
+   "Updates the certificate revocation database used by trustd, the macOS service that decides whether certificates can be trusted."
+  ],
+  [
+   "launchd starts it as a root daemon, and its man page says it is not meant to be run by hand. Its entitlements give it access to trustd's private storage. It links Apple's BackgroundSystemTasks framework, so it probably does its work as scheduled background tasks. Apple's older published source calls this revocation data \"Valid\" and shows that it holds issuing CA hashes and SHA-256 hashes of certificates.",
+   "launchd starts it as a root daemon, not meant to be run by hand per its man page, with entitlements to trustd's private storage. It links Apple's BackgroundSystemTasks framework, so it probably runs as scheduled background tasks; Apple's older source calls the revocation data \"Valid\" and shows it holds issuing CA hashes and SHA-256 certificate hashes."
+  ],
+  [
+   "Apple's older source says fetching of Valid updates was first enabled in macOS 10.13. In that source, trustd's own code scheduled the updates. The ValidUpdater man page is dated January 29, 2025.",
+   "Apple's older source says fetching Valid updates was first enabled in macOS 10.13, scheduled by trustd's own code. The ValidUpdater man page is dated January 29, 2025."
+  ],
+  [
+   "Probably gets revocation data from valid.apple.com. Apple's older trustd source names that host as the update server, and a 2021 report saw nsurlsessiond make the connection. No source confirms the host for ValidUpdater itself.",
+   "Probably valid.apple.com, which Apple's older trustd source names as the update server; a 2021 report saw nsurlsessiond connect to it. No source confirms the host for ValidUpdater itself."
+  ],
+  [
+   "Probably when a new revocation update arrives and has to be written to the database.",
+   "Probably when a new revocation update must be written to the database."
+  ],
+  [
+   "The revocation database that trustd reads would probably go stale, so newly revoked certificates could be missed by checks that rely on it.",
+   "The revocation database would probably go stale, so checks that rely on it could miss newly revoked certificates."
+  ],
+  [
+   "Folder where valid.sqlite3, the revocation database, was reported on macOS 11. The location on macOS 27 is not confirmed.",
+   "Folder where valid.sqlite3, the revocation database, was reported on macOS 11; not confirmed on macOS 27."
+  ],
+  [
+   "Older location of the database, reported on macOS 10.14 and 10.15.",
+   "Older database location, reported on macOS 10.14 and 10.15."
+  ],
+  [
+   "Mirror of Apple's older trustd source, with the database tables, update server and update intervals.",
+   "Mirror of Apple's older trustd source, with database tables, update server and intervals."
+  ],
+  [
+   "Summarizes the 2021 trustd problem, with reader comments on where the database is stored.",
+   "Summarizes the 2021 trustd problem, with reader comments on the database location."
+  ]
+ ]
+}

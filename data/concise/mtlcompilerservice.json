@@ -1,0 +1,61 @@
+{
+ "slug": "mtlcompilerservice",
+ "pairs": [
+  [
+   "Compiles Metal shaders, the small programs that run on the GPU, for apps that need them at run time. It runs as a helper separate from the app.",
+   "Compiles Metal shaders, small GPU programs, at run time for apps, in a helper process separate from the app."
+  ],
+  [
+   "It is an XPC service inside Apple's Metal framework. A developer's crash log from 2015 shows it crashing while an app compiled a shader at run time, with the GPU compiler code on the crashing thread. In a 2025 thread about a shader compiler crash, an Apple engineer asked for its crash logs. On macOS 27.3 it carries Apple's hardened process and hardened heap entitlements.",
+   "It is an XPC service inside Apple's Metal framework. On macOS 27.3 it carries Apple's hardened process and hardened heap entitlements."
+  ],
+  [
+   "The service existed by July 2015, when a developer posted its crash log from iOS 8.4. A user reported it crashing during shader compilation on macOS 10.13.6 in 2018.",
+   "It existed by July 2015, when a developer posted its iOS 8.4 crash log. A user reported it crashing during shader compilation on macOS 10.13.6 in 2018."
+  ],
+  [
+   "For Rhino, long work that ends by itself is expected. One user saw it finish in about 8 to 12 minutes, and a Rhino developer says Rhino's kernel compiler stops itself after 30 minutes. No general limit for other apps was found.",
+   "For Rhino, long work that ends by itself is expected: one user saw about 8 to 12 minutes, and a Rhino developer says its kernel compiler stops itself after 30 minutes. No general limit for other apps was found."
+  ],
+  [
+   "An app compiles a large set of GPU programs. A Rhino 8 user saw about 70 to 75% CPU per instance and more than 3 GB of memory while Rhino built its Cycles render kernels.",
+   "An app compiles many GPU programs. A Rhino 8 user saw about 70 to 75% CPU per instance and more than 3 GB of memory while Rhino built its Cycles render kernels."
+  ],
+  [
+   "The GPU driver changed, for example after a macOS update. A Rhino developer says this makes Rhino compile its render kernels again.",
+   "The GPU driver changed, for example after a macOS update, which a Rhino developer says makes Rhino recompile its render kernels."
+  ],
+  [
+   "High memory use on macOS 26.0.1, up to about 2 GB, was reported by a user in Apple's community forum. No confirmed cause was found.",
+   "A user in Apple's community forum reported memory use up to about 2 GB on macOS 26.0.1. No confirmed cause was found."
+  ],
+  [
+   "CPU and memory use stay high until it ends. Killing the process helped that user only briefly, because it started again at once.",
+   "CPU and memory use stay high until it ends. Killing the process helped that user only briefly, as it restarted at once."
+  ],
+  [
+   "If it crashes, take a sysdiagnose right after the crash. Send it with the MTLCompilerService crash logs through Feedback Assistant. Developers should add the shader source.",
+   "If it crashes, take a sysdiagnose right away and send it with the MTLCompilerService crash logs through Feedback Assistant. Developers should add the shader source."
+  ],
+  [
+   "This does not fix the crash. A sysdiagnose holds detailed system logs, so check it before you share it with anyone but Apple.",
+   "Does not fix the crash. A sysdiagnose holds detailed system logs, so check it before sharing it with anyone but Apple."
+  ],
+  [
+   "A Rhino developer explains what starts the compile and when it stops.",
+   "A Rhino developer explains what starts and stops the compile."
+  ],
+  [
+   "An Apple engineer lists what to attach to a report about a shader compiler crash.",
+   "An Apple engineer lists what to attach to a shader compiler crash report."
+  ],
+  [
+   "Has a crash log of the service from iOS 8.4, with its parent process and stack.",
+   "Has an iOS 8.4 crash log of the service, with parent process and stack."
+  ],
+  [
+   "Shows what a user sees in a game when the service crashes on macOS 10.13.",
+   "Shows how a game looks when the service crashes on macOS 10.13."
+  ]
+ ]
+}

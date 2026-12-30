@@ -1,0 +1,61 @@
+{
+ "slug": "remotepairingd",
+ "pairs": [
+  [
+   "Pairs the Mac with physical Apple devices used for development, such as an iPhone or Apple Watch, and sets up the trusted tunnel that Xcode tools use to reach them.",
+   "Pairs the Mac with physical Apple development devices, such as an iPhone or Apple Watch, and sets up Xcode's trusted tunnel."
+  ],
+  [
+   "The pymobiledevice3 notes tie this pairing and tunnel system to iOS 17, when Apple reworked how iOS devices communicate with the Mac.",
+   "The pymobiledevice3 notes tie this system to iOS 17, when Apple reworked how iOS devices communicate with the Mac."
+  ],
+  [
+   "A log line such as \\\"Tunnel established - interface: utun5\\\" is part of a working device connection. A console flooded with \\\"No more data can be received, connection was closed\\\" was reported together with high CPU use.",
+   "A log line such as \"Tunnel established - interface: utun5\" is part of a working connection. A console flooded with \"No more data can be received, connection was closed\" was reported together with high CPU use."
+  ],
+  [
+   "Connects to paired Apple devices over USB or the local network, not to a known internet server. Paired devices with iOS 17 or later advertise _remotepairing._tcp over Bonjour on Wi-Fi. One report shows it connecting to a device on port 49152. The tunnel uses a utun interface with IPv6 addresses.",
+   "Connects to paired Apple devices over USB or the local network, not to a known internet server. Paired devices with iOS 17 or later advertise _remotepairing._tcp over Bonjour on Wi-Fi. One report shows a connection to device port 49152. The tunnel uses a utun interface with IPv6 addresses."
+  ],
+  [
+   "Opening a tunnel to a paired device. The system log then shows a \"Tunnel established\" line with the utun interface name.",
+   "Opening a tunnel to a paired device, which logs a \"Tunnel established\" line."
+  ],
+  [
+   "Close apps that can keep a device tunnel open, such as Xcode, Console and Safari, then connect to the device again.",
+   "Close apps that can keep a device tunnel open, such as Xcode, Console and Safari, then reconnect to the device."
+  ],
+  [
+   "Ends running debug sessions and live device logs.",
+   "Ends debug sessions and live device logs."
+  ],
+  [
+   "To force a new tunnel, the Hex-Rays debugging guide ends the process with: sudo pkill -9 remotepairingd. Then connect to the device again.",
+   "To force a new tunnel, the Hex-Rays debugging guide runs: sudo pkill -9 remotepairingd. Then reconnect to the device."
+  ],
+  [
+   "Force-quits a system process and drops current device tunnels, so debugging or an app install can fail. Apple does not document this step.",
+   "Force-quits a system process and drops current tunnels, so debugging or an app install can fail. Not documented by Apple."
+  ],
+  [
+   "Pairing new development devices with the Mac would probably fail.",
+   "Pairing new development devices would probably fail."
+  ],
+  [
+   "Xcode and devicectl would probably lose the trusted tunnel they need to run and debug apps on devices with iOS 17 or later.",
+   "Xcode and devicectl would probably lose the tunnel they need to run and debug apps on devices with iOS 17 or later."
+  ],
+  [
+   "Shows why an idle wireless tunnel closes after about 10 seconds, and one workaround for xctrace.",
+   "Shows why an idle wireless tunnel closes after about 10 seconds, and one xctrace workaround."
+  ],
+  [
+   "Gives a log command that finds the tunnel details, tested on macOS 15.0 with Xcode 16.0.",
+   "Gives a log command for finding tunnel details, tested on macOS 15.0 with Xcode 16.0."
+  ],
+  [
+   "The original high CPU report with its console error. It has no replies.",
+   "The original high CPU report, with its console error and no replies."
+  ]
+ ]
+}

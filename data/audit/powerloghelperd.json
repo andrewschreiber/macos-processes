@@ -1,0 +1,48 @@
+{
+ "slug": "powerloghelperd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On jailbroken iPhones with iOS 13, not on a Mac: repeated CPU spikes while the Battery page failed to load. One user linked it to too many old logs.",
+   "url": "https://github.com/checkra1n/BugTracker/issues/343",
+   "verdict": "overstated",
+   "why": "The page reports repeated spikes to about 90% CPU on a jailbroken iPhone X with iOS 13.2.2 while battery settings would not load. In the parts read, the 'too many logs' remark explains why new Jetsam crash logs stopped being created, not the CPU spikes.",
+   "fix": "On jailbroken iPhones with iOS 13, not on a Mac: repeated CPU spikes to about 90% while the Battery page failed to load.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On jailbroken iPhones with iOS 13, the Battery page hung or did not load when the system killed this process for its memory use.",
+   "url": "https://github.com/checkra1n/BugTracker/issues/343",
+   "verdict": "supported",
+   "why": "A user saw many Jetsam logs when the battery page got into a loop of not loading. Another found a log line saying powerlogHelperd was killed for its per-process limit. A later Substrate build that changed memory limits made the page load again.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Powerloghelperd causing massive battery drain\" (2019-11-14) is about this process (score 2/2). Jailbroken iPhones only. Shows the link between this process, its memory limit and a Battery page that does not load. Quote: Process powerlogHelperd [1145] killed by jetsam reason per-process-limit",
+   "url": "https://github.com/checkra1n/BugTracker/issues/343",
+   "verdict": "supported",
+   "why": "The title, the November 14, 2019 date and the quoted log line are on the page. The thread is about this process, its memory limit and the Battery page that does not load on jailbroken iPhones.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

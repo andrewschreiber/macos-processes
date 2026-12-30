@@ -1,0 +1,56 @@
+{
+ "slug": "avbdeviced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the persistent AVB (Audio Video Bridging) entities that the Mac advertises, which let it exchange audio and video with AVB devices over Ethernet.",
+ "summary_basis": "documented",
+ "role": "Its man page says it manages persistent AVB entities, is launched automatically, and should not be launched by hand. On macOS 27.3 it is a launchd daemon that runs as root and is kept alive, so seeing it does not show that AVB hardware is in use. Its Mach services cover AVB audio configuration, the audio driver, acquire mode and daemon configuration. An older man page, for OS X 10.8, describes it as discovering, configuring and controlling Ethernet AVB devices.",
+ "features": [
+  "AVB audio devices on Ethernet",
+  "Network Device Browser in Audio MIDI Setup",
+  "Virtual audio entity (the Mac as an AVB device)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Mac would probably stop advertising its configured AVB entities, and AVB audio devices could become unavailable.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/Apple/com.apple.avbdeviced.devices",
+   "note": "Configured entities, according to the man page.",
+   "source_url": null
+  },
+  {
+   "path": "/Library/Application Support/Apple/com.apple.avbdeviced.entityIDs",
+   "note": "Allocated entity IDs, according to the man page.",
+   "source_url": null
+  }
+ ],
+ "network": "It manages AVB entities that the Mac advertises to other AVB devices. AVB devices connect over the local Ethernet network. No source found describes it contacting internet servers.",
+ "mdm": [],
+ "history": "Introduced with OS X 10.7, according to its 2012 man page. That version listed options to turn AVB on or off per interface. The man page dated 2014, still shipped in macOS 27.3, lists no options.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.manpagez.com/man/1/avbdeviced/",
+   "title": "man page avbdeviced section 1",
+   "site": "manpagez.com",
+   "date": "2012-08-19",
+   "adds": "Older man page with the per-interface options that the current man page no longer lists.",
+   "quote": "The avbdeviced is a daemon used for discovering, configuring and controlling Ethernet AVB devices.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "fairplaydeviceidentityd",
+ "pairs": [
+  [
+   "Probably manages the device identity that Apple's FairPlay copy protection uses on this Mac, with keys held by the system.",
+   "Probably manages the device identity that Apple's FairPlay copy protection uses, with keys held by the system."
+  ],
+  [
+   "launchd runs it as a system daemon under the _fpsd account, and other processes reach it through one Mach service. Its entitlements cover FairPlay kernel drivers, the system keychain, keystore keys, attestation, and device identifiers from mobileactivationd, the device activation service. It also links Apple's DeviceIdentity framework. Apple has no man page for it, and its exact tasks are not publicly documented.",
+   "launchd runs it as a system daemon under the _fpsd account, reached through one Mach service, and it links Apple's DeviceIdentity framework. Its entitlements cover FairPlay kernel drivers, the system keychain, keystore keys, attestation, and device identifiers from mobileactivationd, the device activation service; Apple has no man page for it, and its exact tasks are not publicly documented."
+  ],
+  [
+   "German article on the related fairplayd daemon. It only names this process as a companion and does not explain it.",
+   "German article on the related fairplayd daemon that only names this process as a companion."
+  ]
+ ]
+}

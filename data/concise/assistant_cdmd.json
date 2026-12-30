@@ -1,0 +1,53 @@
+{
+ "slug": "assistant_cdmd",
+ "pairs": [
+  [
+   "Handles natural language understanding for Siri and for other internal Apple teams. It works out what the words of a request mean.",
+   "Handles natural language understanding for Siri and other internal Apple teams, working out what a request means."
+  ],
+  [
+   "Apple's man page calls it the CDM/NLX Daemon. It runs as a launch agent for the logged-in user and offers the Mach service com.apple.assistant.cdm. Its entitlements cover Contacts suggestions, the Shortcuts library, Siri vocabulary and on-device model assets, which suggests that it matches requests against personal names and shortcuts. One researcher's reading of a macOS 27 beta places it at the step that turns a request into a structured intent.",
+   "Apple's man page calls it the CDM/NLX Daemon; it runs as a launch agent for the logged-in user and offers the Mach service com.apple.assistant.cdm. Its entitlements cover Contacts suggestions, the Shortcuts library, Siri vocabulary and on-device model assets, which suggests that it matches requests against personal names and shortcuts."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. This turns off Siri. Apple does not say whether the process still runs for its other internal clients.",
+   "System Settings > Siri > Turn Off Siri. Apple does not say whether the process still runs for its other internal clients."
+  ],
+  [
+   "Probably when Siri receives a request, because the process has to interpret the words.",
+   "Probably when Siri receives a request."
+  ],
+  [
+   "Probably when Siri language models or other assets are updated and loaded again. Its entitlements give it access to model assets and Trial data.",
+   "Probably when Siri language models or other assets are updated and reloaded; its entitlements cover model assets and Trial data."
+  ],
+  [
+   "If you do not use Siri, open System Settings, click Siri in the sidebar, then click Turn Off Siri. No source confirms that this stops the process.",
+   "If you do not use Siri, click System Settings > Siri > Turn Off Siri. No source confirms that this stops the process."
+  ],
+  [
+   "Siri stops working. You may need to set it up again if you turn it back on.",
+   "Siri stops working and may need setup again if turned back on."
+  ],
+  [
+   "Siri probably cannot interpret requests, because this daemon does its natural language understanding.",
+   "Siri probably cannot interpret requests."
+  ],
+  [
+   "Other Apple features may also be affected. The man page says it serves other internal Apple teams but does not name them.",
+   "Other Apple features may also be affected; the man page does not name the other internal teams it serves."
+  ],
+  [
+   "If false, disables Siri. For supervised Macs with macOS 26.4 or later. Apple does not mention this process.",
+   "If false, disables Siri on supervised Macs with macOS 26.4 or later. Apple does not mention this process."
+  ],
+  [
+   "If false, disables the features specific to Siri AI. For macOS 27 or later. Its effect on this process is not documented.",
+   "If false, disables features specific to Siri AI on macOS 27 or later. Its effect on this process is not documented."
+  ],
+  [
+   "If false, the system disables Siri. Available from macOS 14 and deprecated in macOS 26.4 in favor of the Siri settings declaration.",
+   "If false, disables Siri. Available from macOS 14, deprecated in macOS 26.4 in favor of the Siri settings declaration."
+  ]
+ ]
+}

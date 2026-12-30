@@ -1,0 +1,101 @@
+{
+ "slug": "searchpartyd",
+ "pairs": [
+  [
+   "Handles offline finding for Apple's Find My network. It manages the encryption keys and reports that let nearby Apple devices locate lost devices and accessories.",
+   "Manages the encryption keys and reports that let nearby Apple devices locate lost devices through Apple's Find My network."
+  ],
+  [
+   "Researchers at TU Darmstadt describe it as the main daemon for offline finding, running as root. It creates the keys, does the cryptographic work, and builds the location reports for lost devices that this Mac detects over Bluetooth. Its launchd job also offers services for beacon management, accessory discovery and pairing. Apple's man page says only that it is a daemon and that users should not run it manually.",
+   "Researchers at TU Darmstadt describe it as the main daemon for offline finding, running as root and building location reports for lost devices this Mac detects over Bluetooth. Its launchd job also offers beacon management, accessory discovery and pairing, and Apple's man page says users should not run it manually."
+  ],
+  [
+   "An OpenHaystack developer says offline finding on the Mac needs macOS Catalina or later. macOS 10.15.7 moved cached location keys to a protected folder. Users report that macOS 15 moved the BeaconStore key to the iCloud keychain.",
+   "An OpenHaystack developer says offline finding needs macOS Catalina or later. macOS 10.15.7 moved cached location keys to a protected folder. Users report that macOS 15 moved the BeaconStore key to the iCloud keychain."
+  ],
+  [
+   "One firewall vendor says short bursts after a macOS update are expected, while high CPU that lasts for days is not normal. Apple gives no guidance on this.",
+   "One firewall vendor says short bursts after a macOS update are expected, but high CPU for days is not normal. Apple gives no guidance."
+  ],
+  [
+   "Research from 2021 found that offline finding uploads and downloads encrypted location reports over HTTPS at gateway.icloud.com. On macOS, a separate helper did this server communication. The entitlements also cover Apple push notifications, CloudKit and Apple's IDS messaging service.",
+   "Research from 2021 found that offline finding exchanges encrypted location reports over HTTPS with gateway.icloud.com, through a separate helper on macOS. The entitlements also cover Apple push notifications, CloudKit and Apple's IDS messaging service."
+  ],
+  [
+   "Some users report it using about a full CPU core for a long time, for example on macOS Sequoia 15.5. We found no cause published by Apple.",
+   "Some users report about a full CPU core of use for a long time, for example on macOS Sequoia 15.5. We found no cause published by Apple."
+  ],
+  [
+   "One developer saw high CPU time together with repeated sandbox denials for the contacts service, on a Mac where Find My had never been opened.",
+   "One developer saw high CPU time with repeated sandbox denials for the contacts service on a Mac where Find My had never been opened."
+  ],
+  [
+   "Small uploads. On one firewall vendor's test Mac, a publish task ran about every 15 minutes. One run sent 230 bytes, another sent nothing.",
+   "On one firewall vendor's test Mac, a publish task ran about every 15 minutes; one run sent 230 bytes, another nothing."
+  ],
+  [
+   "If Find My has never been opened on this Mac, open the app once and answer its Location Services request. One forum user linked the high CPU time to this missing first run.",
+   "If Find My has never been opened on this Mac, open it once and answer its Location Services request. One forum user linked the high CPU time to this."
+  ],
+  [
+   "If you allow it, Find My can use this Mac's location. The fix rests on one user's report.",
+   "If allowed, Find My can use this Mac's location. Rests on one user's report."
+  ],
+  [
+   "Turn off Find My Mac in the iCloud settings. One blog says this can reduce the CPU use.",
+   "Turn off Find My Mac in the iCloud settings, which one blog says can reduce CPU use."
+  ],
+  [
+   "You must enter your Apple Account password. The blog does not mention that you then cannot locate the Mac with Find My, or that Activation Lock is turned off.",
+   "Needs your Apple Account password. Not mentioned by the blog: you can no longer locate the Mac with Find My, and Activation Lock is turned off."
+  ],
+  [
+   "Probably finding this Mac through the Find My network while it is offline.",
+   "Probably finding this Mac through the Find My network while offline."
+  ],
+  [
+   "Probably pairing and locating AirTag and other Find My accessories from this Mac.",
+   "Probably pairing and locating AirTag and other Find My accessories here."
+  ],
+  [
+   "Probably this Mac's part in reporting other people's lost devices.",
+   "Probably reporting other people's lost devices."
+  ],
+  [
+   "Data folder of the Find My network. It holds encrypted beacon records. A 2021 report names a MasterBeacons subfolder.",
+   "Holds encrypted beacon records. A 2021 report names a MasterBeacons subfolder."
+  ],
+  [
+   "Encrypted .record files for Find My accessories such as AirTags, as named in a public script.",
+   "Encrypted .record files for Find My accessories such as AirTags, per a public script."
+  ],
+  [
+   "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables Find My Device in the Find My app. macOS 10.15 and later. Apple does not say that it stops this daemon.",
+   "In the Restrictions payload (com.apple.applicationaccess), false disables Find My Device in the Find My app on macOS 10.15 and later. Apple does not say that it stops this daemon."
+  ],
+  [
+   "In the same payload. If false, the system disables Find My Friends in the Find My app. macOS 10.15 and later. Apple does not say that it stops this daemon.",
+   "In the same payload, false disables Find My Friends in the Find My app on macOS 10.15 and later. Apple does not say that it stops this daemon."
+  ],
+  [
+   "Explains the protocol, keys, servers and daemons in depth, plus the flaw fixed in macOS 10.15.7.",
+   "Explains the protocol, keys, servers, daemons and the flaw fixed in macOS 10.15.7."
+  ],
+  [
+   "Discusses where the encrypted beacon records and their key are kept, including a reported change in macOS 15.",
+   "Discusses where the encrypted beacon records and their key are kept, including a reported macOS 15 change."
+  ],
+  [
+   "Links high CPU time to sandbox denials on a Mac where Find My had never been opened.",
+   "Links high CPU time to sandbox denials where Find My had never been opened."
+  ],
+  [
+   "Measures its network traffic on a test Mac. The author sells a firewall app.",
+   "Measures its traffic on a test Mac. The author sells a firewall app."
+  ],
+  [
+   "For forensic examiners: lists the record types this daemon keeps, tested on iOS images rather than macOS.",
+   "Lists this daemon's record types for forensic examiners, tested on iOS images, not macOS."
+  ]
+ ]
+}

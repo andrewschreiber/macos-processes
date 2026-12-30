@@ -1,0 +1,29 @@
+{
+ "slug": "safeejectgpustartupdaemon",
+ "pairs": [
+  [
+   "Probably does startup work for the macOS feature that safely disconnects an external GPU (eGPU). Apple does not document this daemon.",
+   "Probably does startup work for safely disconnecting an external GPU (eGPU). Apple does not document this daemon."
+  ],
+  [
+   "It is a launchd daemon that runs as root and sits inside the SafeEjectGPUExtra menu bar bundle. What it does at startup is not documented. Apple's man page for the related SafeEjectGPU command says that tool prepares eGPUs for disconnection and gets apps to move off them. Apple says eGPUs need a Mac with an Intel processor, so this daemon probably has little to do on Apple silicon.",
+   "This launchd daemon runs as root from inside the SafeEjectGPUExtra menu bar bundle. Apple says eGPUs need a Mac with an Intel processor, so it probably has little to do on Apple silicon."
+  ],
+  [
+   "A forum user named its job file in December 2018, while testing the macOS 10.14.3 beta. A list generated on macOS 10.15 also includes it. The version that first shipped it is not known.",
+   "A forum user named its job file in December 2018, while testing the macOS 10.14.3 beta, and a list generated on macOS 10.15 includes it. The version that first shipped it is not known."
+  ],
+  [
+   "The launchd job file, as listed on macOS 10.15. It is configuration, not user data.",
+   "The launchd job file, as listed on macOS 10.15; not user data."
+  ],
+  [
+   "Apple's eGPU requirements and disconnect steps. It covers the feature and does not name this daemon.",
+   "Apple's eGPU requirements and disconnect steps; does not name this daemon."
+  ],
+  [
+   "One user's report of SafeEjectGPUService memory use and console spam. The workaround renames system files, which is risky.",
+   "One user's report of SafeEjectGPUService memory use and console spam. The workaround, renaming system files, is risky."
+  ]
+ ]
+}

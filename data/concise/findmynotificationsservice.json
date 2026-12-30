@@ -1,0 +1,25 @@
+{
+ "slug": "findmynotificationsservice",
+ "pairs": [
+  [
+   "Probably prepares incoming Find My notifications before they appear on the Mac, such as alerts about people, devices and items. It can also hold back an alert.",
+   "Probably prepares incoming Find My alerts about people, devices and items before they appear, and can hold one back."
+  ],
+  [
+   "It is an app extension inside Find My. Its name and its use of the UserNotifications framework suggest a notification service extension, a type that macOS launches on demand and that has no window of its own. Its filtering entitlement lets such an extension receive a remote notification without showing it to the user. Other entitlements refer to Find My friendship, location and beacon services, so it can probably look up people and items for the alert text.",
+   "Its name and use of the UserNotifications framework suggest a notification service extension inside Find My, a type with no window of its own. Its entitlements cover receiving a remote notification without showing it, and Find My friendship, location and beacon services, so it can probably look up people and items for the alert text."
+  ],
+  [
+   "Probably a Find My push notification arriving. macOS launches this type of extension on demand and gives it a limited time to finish.",
+   "Probably an arriving Find My push notification; macOS launches this type of extension on demand and limits its time to finish."
+  ],
+  [
+   "Find My alerts may appear with their original, unprocessed content. Apple says the system does this when a notification service extension does not finish in time.",
+   "Find My alerts may appear with their original, unprocessed content, as Apple says happens when a notification service extension does not finish in time."
+  ],
+  [
+   "Alerts that the extension would have held back may be shown, because its entitlement covers silencing notifications after it receives them.",
+   "Alerts that the extension would have silenced under its entitlement may be shown."
+  ]
+ ]
+}

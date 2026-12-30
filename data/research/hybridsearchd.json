@@ -1,0 +1,33 @@
+{
+ "slug": "hybridsearchd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Powers on-device search on this Mac, according to its man page. It runs in the background as the logged-in user.",
+ "summary_basis": "documented",
+ "role": "Its launchd job is a per-user agent that offers two Mach services, one for indexing and one for search, both under the com.apple.generativesearch name. It links Apple's HybridSearch and HybridSearchRuntime frameworks. Its entitlements cover model inference, the media analysis service, calendar data and Biome data. Apple's man page does not say which apps or features use it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably when it builds or updates its search index, because its launchd job registers an indexing service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the on-device search that depends on its indexing and search services. Which apps are affected is not documented.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

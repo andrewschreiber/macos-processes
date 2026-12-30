@@ -1,0 +1,163 @@
+{
+ "slug": "calaccessd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Coordinates access to calendar data for the system and apps, and posts calendar notifications. Apple calls it the calendar data process.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user. It registers the Mach service com.apple.CalendarAgent as well as its own, so app logs can show either name. Its launchd job also registers services for Spotlight and for Calendar notifications. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Calendar app",
+  "Calendar notifications",
+  "Apps that ask for access to your calendars",
+  "Calendar accounts in Internet Accounts"
+ ],
+ "busy": [
+  {
+   "trigger": "An Exchange sync problem. A user on Ventura reported exchangesyncd and calaccessd stuck in a loop with more than 25% CPU time.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2022/12/27/ventura-issues/"
+  },
+  {
+   "trigger": "A third-party app that keeps asking for calendar access. A user of MacCalendar on a macOS 27 beta saw ongoing calaccessd activity together with high tccd CPU use.",
+   "basis": "reported",
+   "source_url": "https://github.com/bylinxx/MacCalendar/issues/57"
+  },
+  {
+   "trigger": "Outlook accounts in Calendar on Sequoia. A user reported excessive CPU and memory use.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255768907"
+  }
+ ],
+ "normal": "On one Mac with macOS 27.0.1, a software developer measured well under a second of CPU time per day. Extra copies appeared while iOS simulators were running, because each simulator runtime has its own copy.",
+ "fixes": [
+  {
+   "step": "If an Exchange calendar stops updating, turn that account off and on again in System Settings > Internet Accounts. One user got all events back this way after restarting calaccessd did not help.",
+   "risk": "Turning off an account or a feature can remove its data from your apps. Events that have not synced to the server may be lost.",
+   "basis": "reported",
+   "source_url": "https://techcommunity.microsoft.com/discussions/outlookgeneral/re-some-events-not-syncing-with-all-apps/4428660"
+  },
+  {
+   "step": "To find an account that causes the load, turn off Calendar for one account at a time in System Settings > Internet Accounts, then watch calaccessd in Activity Monitor.",
+   "risk": "That account's events leave this Mac while Calendar is off. Apple warns that turning off features can remove data stored in your apps.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-my/guide/mac-help/mh35705/mac"
+  },
+  {
+   "step": "If the load began with a third-party calendar app, quit that app and check for an update.",
+   "risk": "The app stops showing or changing events while it is closed.",
+   "basis": "inferred",
+   "source_url": "https://github.com/bylinxx/MacCalendar/issues/57"
+  }
+ ],
+ "setting": "No switch for the process itself. To stop calendar sync for an account: System Settings > Internet Accounts > select the account > turn off Calendar.",
+ "breaks": [
+  {
+   "what": "Coordinated access to calendar data for the system, and calendar notifications.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Calendar access in apps that use EventKit. An app that could not reach the service logged a calaccessd connection error, and its access request failed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/745752"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.calendar",
+   "note": "Holds the calendar store, according to a developer's guide. A plain ls in Terminal reports Operation not permitted.",
+   "source_url": "https://www.ribbonmac.com/guides/calaccessd-mac"
+  }
+ ],
+ "network": "A developer who examined it on macOS 27.0.1 reports a persistent connection for calendar sync and monitoring of the Wi-Fi link. No Apple page that lists its hosts was found.",
+ "mdm": [
+  {
+   "key": "allowCloudCalendar",
+   "effect": "In the Restrictions payload. If false, the system disables iCloud Calendar services. It does not turn off calaccessd. Available in macOS 10.12 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.ribbonmac.com/guides/calaccessd-mac",
+   "title": "What Is calaccessd on Mac? The Calendar Data Daemon",
+   "site": "ribbonmac.com",
+   "date": "2026-11-18",
+   "adds": "Measurements from one Mac on macOS 27.0.1, with notes on dataaccessd, sleep delays and simulator copies.",
+   "quote": "holds a persistent connection for calendar sync",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/usetrmnl/trmnl-companion/issues/2",
+   "title": "Issue #2: calendar access fails on macOS",
+   "site": "github.com",
+   "date": "2026-07-17",
+   "adds": "For developers: a log shows how a missing calendar entitlement makes access fail. The maintainer reports a fix.",
+   "quote": "requesting={identifier=com.apple.calaccessd, ...}",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/745752",
+   "title": "Permission issue accessing Reminders through EventKit in MacOS app",
+   "site": "developer.apple.com",
+   "date": "2024-02",
+   "adds": "Shows the calaccessd sandbox error on macOS 14.2.1 and the App Sandbox setting that solved it for the poster.",
+   "quote": "Received error from calaccessd connection: Error Domain=NSCocoaErrorDomain Code=4099",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/bylinxx/MacCalendar/issues/57",
+   "title": "MacCalendar repeatedly requests calendar permission, causing high tccd CPU use and battery drain (in Chinese)",
+   "site": "github.com",
+   "date": "2026-09-17",
+   "adds": "Logs of an app that repeats calendar access requests on a macOS 27 beta.",
+   "quote": "calaccessd 也持续出现相关活动",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://techcommunity.microsoft.com/discussions/outlookgeneral/re-some-events-not-syncing-with-all-apps/4428660",
+   "title": "Re: Some events not syncing with all apps",
+   "site": "techcommunity.microsoft.com",
+   "date": "2025-06-30",
+   "adds": "A user tries several steps for missing Exchange events and reports which one worked.",
+   "quote": "I've tried restarting calaccessd, refreshing calendars from Outlook and Calendar, but nothing changes.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2022/12/27/ventura-issues/",
+   "title": "Ventura Issues",
+   "site": "mjtsai.com",
+   "date": "2022-12-27",
+   "adds": "A reader comment ties the CPU load to exchangesyncd, among many other Ventura reports.",
+   "quote": "it seems like the exchangesyncd and calaccessd are getting stuck in a loop with >25% CPU time.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

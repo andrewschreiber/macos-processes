@@ -1,0 +1,53 @@
+{
+ "slug": "modelcatalogd",
+ "pairs": [
+  [
+   "Keeps the system's catalog of AI models, adapters and tokenizers, so that other parts of macOS can find and use them.",
+   "Keeps the catalog of AI models, adapters and tokenizers that other parts of macOS use."
+  ],
+  [
+   "It runs as root as a launchd daemon and answers requests on the Mach service com.apple.modelcatalog.catalog. Its man page says that it stores base models and adapters. Its entitlements cover generative model assets and Apple Intelligence storage. Developer reports show that apps using Apple's Foundation Models framework can reach this service.",
+   "This root launchd daemon answers on the Mach service com.apple.modelcatalog.catalog, which apps using Apple's Foundation Models framework can reach, according to developer reports. Its entitlements cover generative model assets and Apple Intelligence storage."
+  ],
+  [
+   "The man page is dated June 6, 2022. Developers reported errors from its Mach service in the macOS 26 and iOS 26 betas in June 2025. No source found says which macOS version first included it.",
+   "The man page is dated June 6, 2022. Developers reported Mach service errors in the macOS 26 and iOS 26 betas in June 2025. No source found says which macOS version first included it."
+  ],
+  [
+   "In the 2025 betas, apps could log a sandbox error 159 for com.apple.modelcatalog.catalog. Apple staff called it a known issue in iOS 26 beta 2 and said to disregard it. An Apple engineer saw the same message on macOS 26 beta 2 while the sample app still worked.",
+   "In the 2025 betas, apps could log sandbox error 159 for com.apple.modelcatalog.catalog. Apple staff called it a known issue in iOS 26 beta 2 and said to disregard it. On macOS 26 beta 2, an Apple engineer saw it while the sample app still worked."
+  ],
+  [
+   "This only diagnoses and repairs nothing. A sysdiagnose can contain private data, so check it before you share it.",
+   "Repairs nothing. A sysdiagnose can contain private data, so check it before sharing."
+  ],
+  [
+   "Probably Apple Intelligence features and apps that look up on-device models through the catalog service.",
+   "Probably Apple Intelligence features and apps that look up on-device models."
+  ],
+  [
+   "Lock folder for the com.apple.modelcatalog asset set. One user on macOS 27.2.1 found it empty while the on-device model stayed at modelNotReady. No source says that modelcatalogd itself writes here.",
+   "Lock folder for the com.apple.modelcatalog asset set. One user on macOS 27.2.1 found it empty while the model stayed at modelNotReady. No source says that modelcatalogd itself writes here."
+  ],
+  [
+   "Text dump of the model catalog that lists feature availability. The command /usr/bin/modelcatalogdump creates it.",
+   "Text dump of feature availability, created by /usr/bin/modelcatalogdump."
+  ],
+  [
+   "Apple staff answer: the catalog connection error is a known beta issue and needs no extra entitlements.",
+   "Apple staff say the error is a known beta issue and needs no extra entitlements."
+  ],
+  [
+   "Detailed symptoms and log messages for a model asset set that never activates. No replies when checked.",
+   "Symptoms and logs for a model asset set that never activates. No replies when checked."
+  ],
+  [
+   "Shows admins how to read the catalog dump to see which Apple Intelligence features are available.",
+   "Shows admins how to read the catalog dump."
+  ],
+  [
+   "Maps the asset set to the foundation models. The script removes models and relies on undocumented Apple interfaces.",
+   "Maps the asset set to the foundation models. The script removes models using undocumented Apple interfaces."
+  ]
+ ]
+}

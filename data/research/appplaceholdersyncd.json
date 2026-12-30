@@ -1,0 +1,34 @@
+{
+ "slug": "appplaceholdersyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Syncs basic app information between your devices so that your Mac can show the icons of apps installed on your other devices.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it syncs a minimally sized \"placeholder\" for each app, not the app itself. The placeholder holds enough information to register the app with LaunchServices and to draw its icon. It runs as a launchd agent for the logged-in user and starts at load. Its entitlements show that it is a data provider for Apple's private replicator system.",
+ "features": [
+  "Icons of apps installed on your other devices"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Icons of apps installed on your other devices may be missing or out of date, because this agent supplies the data for them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The list of iPhone apps in the Mac's notification settings may be empty. One user on macOS 27.3 linked this to the agent holding no app placeholders. Apple has not confirmed the cause.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/iphone-notification-app-list-keeps-disappearing-even-after-factory-resets-and-updating-both-devices-to-27-3.2496712/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 1, 2024.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "fskit_helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably opens disk devices for FSKit, Apple's system for file systems that run in user space, on behalf of the main FSKit daemon, fskitd.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers one Mach service, com.apple.fskit.fskit_helper. Logs in an Apple Developer Forums thread show fskitd connecting to that service while it opens a block device for a mount. Its private entitlements cover disk device access and privacy (TCC) permissions, which fits that job. Apple does not appear to describe the helper itself.",
+ "features": [
+  "File system extensions (FSKit modules)",
+  "Mounting disks with an FSKit file system",
+  "The mount command with an FSKit module"
+ ],
+ "busy": [
+  {
+   "trigger": "An FSKit module is being mounted from a disk, and fskitd asks the helper to open the block device.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/788609"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an FSKit mount of a disk image fails with \"Permission denied\", attach the image with hdiutil and mount it without sudo. One developer says sudo can leave the device node owned by root.",
+   "risk": "Low risk. It is one developer's guess, not a confirmed cause, and it may not help with physical disks.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/798328?answerId=856416022"
+  },
+  {
+   "step": "If fskitd logs \"Attempt to start disabled extension\", turn the module on in System Settings > General > Login Items & Extensions, using the info button next to File System Extensions.",
+   "risk": "This lets the module's code handle your disks. Enable only modules from a developer you trust.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/776322"
+  }
+ ],
+ "setting": "System Settings > General > Login Items & Extensions > info button next to File System Extensions. This turns individual FSKit modules on or off, not the helper itself.",
+ "breaks": [
+  {
+   "what": "FSKit file systems would probably fail to mount from disk devices, because fskitd contacts this helper when it opens them.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/788609"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple lists the FSKit framework as available from macOS 15.4. No source found says when this helper first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/788609",
+   "title": "FSKit module mount fails with permission error on physical disks",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Shows fskitd calling the helper, then error 13 on a physical disk, with a device ownership workaround.",
+   "quote": "That sequence called out to \"fskit_helper\" and I'd expect there to be logging from it",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

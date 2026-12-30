@@ -1,0 +1,141 @@
+{
+ "slug": "desktopserviceshelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A file copy in the Finder, including copies to network volumes and mounted disk images.",
+   "url": "https://developer.apple.com/forums/thread/811022",
+   "verdict": "unreachable",
+   "why": "The Apple forum thread returned HTTP 429 on every attempt, so the claim was not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A script that tells the Finder to duplicate a file. The helper opens the file, not the script.",
+   "url": "https://github.com/vulnix0x4/a-better-antivirus/pull/13",
+   "verdict": "supported",
+   "why": "The page says that when a script tells Finder to duplicate a file, the file is opened by DesktopServicesHelper, whose parent is launchd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Finder copies fail while an Endpoint Security product is installed, test whether its file scan delays the copy. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds. Risk: Excluding files from scanning, even for a test, leaves them unchecked during that time.",
+   "url": "https://developer.apple.com/forums/thread/811022",
+   "verdict": "unreachable",
+   "why": "The Apple forum thread returned HTTP 429 on every attempt, so the claim was not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If ClearanceKit 5 tamper protection blocks a Finder copy of an app, add a temporary Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove the entry. Risk: While the entry is active, it loosens protection for app bundles in general, not only the one you copy.",
+   "url": "https://github.com/Ikalus1988/MisakaNet/issues/3297",
+   "verdict": "supported",
+   "why": "The issue describes a temporary Bundle Updaters entry for com.apple.DesktopServicesHelper with Platform binary (Apple) enabled, a fresh Finder copy, then removal. It says the exception affects app bundles generally while active.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "On macOS Tahoe, update to 26.6 or later to get the fix for CVE-2026-43783. Risk: This is a full system update, so check that your security tools support the new version first.",
+   "url": "https://support.apple.com/en-us/128067",
+   "verdict": "supported",
+   "why": "Apple lists CVE-2026-43783 in the security content of macOS Tahoe 26.6. The risk is general update advice, not a statement from the page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-43783, DesktopServices, A malicious app may be able to gain root privileges, fixed in macOS Tahoe 26.6, names-component",
+   "url": "https://support.apple.com/en-us/128067",
+   "verdict": "supported",
+   "why": "The page holds the ID under DesktopServices, for macOS Tahoe, with the impact \"A malicious app may be able to gain root privileges\", in macOS Tahoe 26.6.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DesktopServicesHelper appears to delete or unlink the source file before the ESF auth event deadline is reached\" (2025-12) is about this process (score 2/2). An Apple engineer discusses copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause. Quote: during file copies through finder application, DesktopServicesHelper unlinks the source file if the ESF authorization response is delayed for ~5 seconds",
+   "url": "https://developer.apple.com/forums/thread/811022",
+   "verdict": "unreachable",
+   "why": "The Apple forum thread returned HTTP 429 on every attempt, so the title, quote and description were not checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macOS research spike: detection, attribution, response (do not merge)\" (2026-11-21) is about this process (score 1/2). Tests on macOS 15 and 26 show how to tie a Finder copy back to the script that asked. Quote: DesktopServicesHelper, an Apple helper whose parent is launchd",
+   "url": "https://github.com/vulnix0x4/a-better-antivirus/pull/13",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page covers measurements on macOS 15 and 26 and uses Finder's log of Apple event senders to link a copy to the script. The helper is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 9,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"[Intake] On macOS with ClearanceKit 5 application tamper protection enabled, copying a ve\" (2026-10-15) is about this process (score 1/2). A Finder app copy blocked by a security tool, with the exception used and the checks made afterward. Quote: Apple's separate DesktopServicesHelper running as a normal user with launchd ancestry",
+   "url": "https://github.com/Ikalus1988/MisakaNet/issues/3297",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The issue covers the blocked Finder app copy, the temporary exception, and the hash, codesign and Gatekeeper checks afterward.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 10,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"kernel: let Finder copy apps into /Applications on a macOS guest\" (2026-12-17) is about this process (score 1/2). For people who build macOS guests: system calls that made Finder app copies fail, found by tracing this helper. Quote: A Finder trace (--log trap --only Finder,DesktopServicesHelper,DesktopServicesScriptingHelper) showed four causes.",
+   "url": "https://github.com/tiann/iDroid/pull/3215",
+   "verdict": "supported",
+   "why": "Title, first post date and quote match. The page lists four system call causes of failed Finder app copies on a macOS guest, found with a trace that included this helper.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: \"launchd starts it as a root daemon\" is too absolute. The ClearanceKit issue (https://github.com/Ikalus1988/MisakaNet/issues/3297) reports DesktopServicesHelper \"running as a normal user with launchd ancestry\", and says the tool's built-in allowance failed because it requires the helper to run as root."
+ ],
+ "summary_fix": null,
+ "role_fix": "launchd starts it, and it takes requests over the Mach service com.apple.DesktopServicesHelper. It can run as root, but one report also saw it running as a normal user during a Finder copy. Security researchers at PT SWARM report that it checks who is calling: sandboxed apps get a short list of allowed requests, and other callers need a private Apple entitlement. One of its jobs is to repair permissions on iCloud files. In security logs, a file copied by the Finder can show this helper as the process that opened it, with launchd as its parent."
+}

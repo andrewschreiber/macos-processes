@@ -1,0 +1,21 @@
+{
+ "slug": "thunderboltaccessoryupdaterservice",
+ "pairs": [
+  [
+   "Probably installs firmware updates on Thunderbolt accessories. It is a helper inside Apple's private MobileAccessoryUpdater framework.",
+   "Helper in Apple's private MobileAccessoryUpdater framework that probably installs firmware updates on Thunderbolt accessories."
+  ],
+  [
+   "It is an XPC service, so another process starts it when needed. It has no launchd job of its own in the facts recorded here. Its entitlements cover Thunderbolt, USB-C, certain downloadable system assets and writing to NVRAM, which fits firmware update work. Apple has no man page for it, and we found no Apple page that names it or lists the accessories it handles.",
+   "This XPC service is started by another process when needed, with no launchd job recorded here, and its entitlements cover Thunderbolt, USB-C, certain downloadable system assets and writing to NVRAM, which fits firmware updates. Apple has no man page for it, and we found no Apple page that names it or lists the accessories it handles."
+  ],
+  [
+   "Probably a firmware check or update for a connected Thunderbolt accessory.",
+   "Probably a firmware check or update for a connected accessory."
+  ],
+  [
+   "Probably firmware updates that macOS delivers to Thunderbolt accessories. Which accessories depend on this service is not known.",
+   "Probably macOS firmware updates for Thunderbolt accessories; which ones depend on it is not known."
+  ]
+ ]
+}

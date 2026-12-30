@@ -1,0 +1,21 @@
+{
+ "slug": "managedsettingssubscriber",
+ "pairs": [
+  [
+   "Probably applies certain settings that an organization's device management service sends to a Mac. In a macOS Sequoia log, it handled the Math and Calculator settings type.",
+   "Probably applies certain settings from an organization's device management service, such as Math and Calculator settings in a macOS Sequoia log."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework, and it has private entitlements to act as a remote management subscriber and to apply managed settings. A published macOS Sequoia log shows it fetching configurations by type and running a part named ManagedSettingsApplicator in user scope. The only type listed in those log lines is com.apple.configuration.math.settings. Newer macOS versions may give it other types, but no source found confirms that.",
+   "This XPC service in Apple's private RemoteManagement framework has private entitlements to act as a remote management subscriber and apply managed settings. The Sequoia log shows it running ManagedSettingsApplicator in user scope and lists only the type com.apple.configuration.math.settings; newer macOS versions may add others, but no source found confirms that."
+  ],
+  [
+   "In a macOS Sequoia log, it started, fetched an empty list of math settings configurations and finished processing in under a second. So its presence alone does not show that such a setting is in force.",
+   "In a macOS Sequoia log, it fetched an empty list of math settings configurations and finished in under a second, so its presence alone does not show that such a setting is in force."
+  ],
+  [
+   "Math and Calculator settings sent by a device management service would probably not be applied or updated for the user.",
+   "Managed Math and Calculator settings would probably not be applied or updated for the user."
+  ]
+ ]
+}

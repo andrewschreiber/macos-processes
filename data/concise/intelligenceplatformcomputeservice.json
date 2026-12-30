@@ -1,0 +1,41 @@
+{
+ "slug": "intelligenceplatformcomputeservice",
+ "pairs": [
+  [
+   "Probably runs background computing jobs for Apple's Intelligence Platform, the system that builds a private, on-device knowledge graph about the user.",
+   "Probably runs background computing jobs for Apple's Intelligence Platform, which builds a private, on-device knowledge graph about the user."
+  ],
+  [
+   "It is an XPC service inside the private IntelligencePlatformCompute framework, and it has no man page or launchd job of its own. Its entitlements cover contacts, email, significant locations, Spotlight search, photo analysis, Biome event streams and the Neural Engine. Apple's man page for the related daemon intelligenceplatformd describes a general purpose knowledge graph that other system components can query. No Apple page found explains how this service divides the work with that daemon.",
+   "This XPC service in the private IntelligencePlatformCompute framework has no man page or launchd job, and no Apple page found explains how it divides work with the related daemon intelligenceplatformd, whose man page describes a general purpose knowledge graph that other system components can query. Its entitlements cover contacts, email, significant locations, Spotlight search, photo analysis, Biome event streams and the Neural Engine."
+  ],
+  [
+   "Users reported it by name on macOS 14.1 Sonoma, before Apple Intelligence was released for the Mac. The version that introduced it is not known.",
+   "Users reported it on macOS 14.1 Sonoma, before Apple Intelligence was released for the Mac; the version that introduced it is not known."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. Which servers it contacts, and why, is not documented.",
+   "Its entitlements allow outgoing connections, but the servers and purpose are not documented."
+  ],
+  [
+   "For repeated \"quit unexpectedly\" alerts, one user on macOS 14.1 said that ending the process seemed to help.",
+   "For repeated \"quit unexpectedly\" alerts, one user on macOS 14.1 said ending the process seemed to help."
+  ],
+  [
+   "This is one user's report. It interrupts any work in progress, does not address the cause, and the alerts may return.",
+   "Interrupts work in progress; does not address the cause, and alerts may return."
+  ],
+  [
+   "Folder of Intelligence Platform databases. A forum commenter saw this process with databases open there. Other Apple daemons also use the folder.",
+   "Intelligence Platform databases, also used by other Apple daemons; a forum commenter saw this process with databases open there."
+  ],
+  [
+   "A user report of heavy disk writes, with a reply that lists the databases the process had open.",
+   "User report of heavy disk writes, with a reply listing the databases the process had open."
+  ],
+  [
+   "A report of repeated crash alerts after an upgrade to Sonoma 14.1.",
+   "Repeated crash alerts after an upgrade to Sonoma 14.1."
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "deviceinterfaced",
+ "pairs": [
+  [
+   "Gives Apple's restore software access to the low-level Debug USB interface of a connected iPhone, iPad or Mac in DFU mode.",
+   "Gives Apple's restore software low-level Debug USB access to a connected iPhone, iPad or Mac in DFU mode."
+  ],
+  [
+   "Developers of open source restore tools report that Apple's MobileDevice framework restores newer devices through this daemon. It holds the private entitlement com.apple.private.debug-usb.access, which they say is required to open the Debug USB interface, even for root. Tools can ask the daemon to list a device and to load and boot restore images. A developer of idevicerestore says it runs as root.",
+   "Developers of open source restore tools say its private entitlement com.apple.private.debug-usb.access is required to open the interface, even for root. Tools can ask it to list a device and to load and boot restore images, and an idevicerestore developer says it runs as root."
+  ],
+  [
+   "An iPhone or iPad in DFU mode is connected by USB. The daemon detects it and takes exclusive hold of its USB interface.",
+   "An iPhone or iPad in DFU mode is connected by USB, and the daemon takes exclusive hold of its USB interface."
+  ],
+  [
+   "A device in DFU mode disconnects and reconnects during a restore. The daemon can claim the USB interface before a third-party restore tool does.",
+   "A device in DFU mode reconnects during a restore, and the daemon can claim the USB interface before a third-party restore tool does."
+  ],
+  [
+   "Several restores run at the same time, with more than one program sending requests to the daemon.",
+   "Several restores run at once, with more than one program sending requests to the daemon."
+  ],
+  [
+   "If a third-party restore tool fails on a Debug USB device in DFU mode, let only one program talk to that device at a time, then retry. The daemon rejects a request while it handles another client's request.",
+   "If a third-party restore tool fails on a Debug USB device in DFU mode, let only one program talk to that device at a time, then retry. The daemon rejects requests while it handles another client's."
+  ],
+  [
+   "A restore can erase the device. Do not close a program that is in the middle of a restore.",
+   "A restore can erase the device. Do not close a program in the middle of one."
+  ],
+  [
+   "If you use pymobiledevice3 to restore a device with an A16 or later chip from DFU mode, use version 11.48.0 or later. On macOS, it works through this daemon.",
+   "To restore a device with an A16 or later chip from DFU mode with pymobiledevice3, use version 11.48.0 or later, which works through this daemon on macOS."
+  ],
+  [
+   "It is a third-party tool that Apple does not support, and a restore can erase the device.",
+   "Not supported by Apple; a restore can erase the device."
+  ],
+  [
+   "Restores from DFU mode of devices that use the Debug USB interface would probably fail, because Apple's MobileDevice framework is reported to restore them through this daemon.",
+   "DFU restores of devices that use the Debug USB interface would probably fail, because Apple's MobileDevice framework is reported to restore them through this daemon."
+  ],
+  [
+   "Explains why parallel restores fail and how one tool takes turns, with tests on macOS 27.3.",
+   "Why parallel restores fail and how one tool takes turns, tested on macOS 27.3."
+  ],
+  [
+   "Shows how a failed read through the daemon can hide an attached Mac, with measured results.",
+   "How a failed read through the daemon can hide an attached Mac, with measured results."
+  ],
+  [
+   "Describes the daemon's place in the restore path and a completed iPhone restore through it.",
+   "The daemon's place in the restore path and a completed iPhone restore through it."
+  ]
+ ]
+}

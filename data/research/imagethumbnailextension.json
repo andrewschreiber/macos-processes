@@ -1,0 +1,125 @@
+{
+ "slug": "imagethumbnailextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Makes the small preview pictures (thumbnails) of image files, including camera RAW photos, that Finder shows in place of generic icons.",
+ "summary_basis": "reported",
+ "role": "It is an app extension that ships with macOS and belongs to the Quick Look thumbnail system. A published log shows its identifier as the generator in a thumbnail request for a JPEG file, queued by QuickLookThumbnailingDaemon after the cache lookup failed. Its entitlements include a private one for RAW images, and it links Apple's ImageIO and CoreSVG frameworks. It has no launchd job, so it probably starts only when a thumbnail is requested.",
+ "features": [
+  "Finder icon previews",
+  "Quick Look thumbnails",
+  "Camera RAW photos in Finder"
+ ],
+ "busy": [
+  {
+   "trigger": "Canon CR3 RAW photos shot with the HDR PQ option. Users on macOS 15 report that it keeps several performance cores busy and may produce no thumbnail.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255833122"
+  },
+  {
+   "trigger": "Opening a folder with at least one DNG file. A user on macOS 15.0 to 15.3.2 saw very high CPU use and up to 12 GB of memory.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256017291"
+  },
+  {
+   "trigger": "Opening a folder with many images that have no cached thumbnails yet.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you are on an early macOS 15 release, update to 15.5 or later. The user with the DNG problem says the CPU and memory spike stopped with 15.5.",
+   "risk": "The fix may be partial. The same user still saw some black DNG thumbnails, and another user reported that CR3 HDR PQ files still failed on 15.5.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256017291"
+  },
+  {
+   "step": "For Canon CR3 files, turn off HDR PQ in the camera before you shoot. A user reports that thumbnails then worked in macOS 15.1.",
+   "risk": "New photos lose the HDR PQ option. Photos you already took do not change.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255833122"
+  },
+  {
+   "step": "Open the folder that triggers it, choose View > Show View Options in Finder, and uncheck Show icon preview.",
+   "risk": "Image files in that folder show generic icons instead of thumbnails.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255833122"
+  },
+  {
+   "step": "Reset the Quick Look caches with the command qlmanage -r in Terminal.",
+   "risk": "Thumbnails can be slow for a while because macOS must make them again. It may not help if one file causes the problem.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/"
+  }
+ ],
+ "setting": "Finder > View > Show View Options > uncheck Show icon preview. Use as Defaults applies it more widely, but folders with their own view settings may keep previews. This stops Finder icon previews only.",
+ "breaks": [
+  {
+   "what": "New image files would probably show generic icons in Finder, because no thumbnail is made for them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255833122",
+   "title": "QuickLook Thumbnail generation problems with Canon CR3 RAW images (Sequoia)",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users trace the CPU load to CR3 files shot with HDR PQ and compare workarounds.",
+   "quote": "QuickLook Thumbnail generation problems with Canon CR3 RAW images (Sequoia)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256017291",
+   "title": "Finder stops rendering thumbnails after opening folder with DNG files",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Describes the DNG trigger across several macOS 15 versions and what changed in 15.5.",
+   "quote": "Finder stops rendering thumbnails after opening folder with DNG files",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255830113",
+   "title": "Missing QuickLook thumbnail for supported (Canon R Series) camera RAW file type (Sequoia)",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Discusses missing CR3 thumbnails and a suspected link to HEVC previews inside the files.",
+   "quote": "Missing QuickLook thumbnail for supported (Canon R Series) camera RAW file type (Sequoia)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/",
+   "title": "Tackle QuickLook problems",
+   "site": "The Eclectic Light Company",
+   "date": "2026-05-20",
+   "adds": "Shows how to follow a thumbnail request in the log and find where it fails.",
+   "quote": "g:com.apple.quicklook.thumbnail.ImageExtension-1",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

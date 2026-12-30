@@ -1,0 +1,29 @@
+{
+ "slug": "photosrelivewidget",
+ "pairs": [
+  [
+   "Probably the widget extension of the Photos app. It appears to supply the Photos widgets that show recent photos and memories on the desktop and in Notification Center.",
+   "Probably the Photos app's widget extension, which appears to supply the desktop and Notification Center widgets showing recent photos and memories."
+  ],
+  [
+   "The program is an app extension inside Photos.app, and it links WidgetKit, SwiftUI and the private Photos frameworks. Its entitlements cover Photos storage, changes to memories, and access to the photo and media analysis services. It runs in the app sandbox. No Apple page found names this process, so its link to the Photos widgets is inferred from its location and frameworks.",
+   "The sandboxed extension sits inside Photos.app, links WidgetKit, SwiftUI and the private Photos frameworks, and has entitlements for Photos storage, changes to memories, and the photo and media analysis services. No Apple page found names this process, so its link to the Photos widgets is inferred from its location and frameworks."
+  ],
+  [
+   "Probably when a Photos widget is added or refreshes its content, because the process then has to read the photo library and prepare images.",
+   "Probably when a Photos widget is added or refreshes, because the process then has to read the photo library and prepare images."
+  ],
+  [
+   "If the process causes trouble, remove the Photos widget. Click the wallpaper, choose Edit Widgets, then click the Remove button on the Photos widget. Also check Notification Center for a second one. That this stops the process is inferred.",
+   "If the process causes trouble, click the wallpaper, choose Edit Widgets, then click the Remove button on the Photos widget. Also check Notification Center for a second one. That this stops the process is inferred."
+  ],
+  [
+   "The widget no longer shows photos and memories. You can add it again from the widget gallery.",
+   "No photos and memories in the widget until you add it again from the widget gallery."
+  ],
+  [
+   "Photos widgets on the desktop and in Notification Center would probably stop updating or show no content.",
+   "Photos widgets would probably stop updating or show no content."
+  ]
+ ]
+}

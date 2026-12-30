@@ -1,0 +1,132 @@
+{
+ "slug": "com.apple.appkit.xpc.openandsavepanelservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Draws the Open and Save dialogs for Mac apps in a separate process, so an app only gets the files or folders you choose.",
+ "summary_basis": "documented",
+ "role": "It is an XPC service inside AppKit, shown to users as Open and Save Panel Service. Apple says the system always draws these panels in a separate process, and that choosing a file adds it to a sandboxed app's sandbox. If you choose a folder, the access covers the items inside it, including nested folders. Access given this way counts as user intent, so it does not go through the Files & Folders privacy controls.",
+ "features": [
+  "Open dialog in apps",
+  "Save and Save As dialogs",
+  "File upload and attachment pickers",
+  "iCloud Drive folders in Open and Save dialogs"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 26.1, items in the top level of iCloud Drive made Open and Save panels lag badly. The report points to the FileProvider subsystem.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "trigger": "Very large numbers of Finder tags. DEVONthink users on macOS Catalina, one with close to 20,000 tags, saw the panel freeze.",
+   "basis": "reported",
+   "source_url": "https://discourse.devontechnologies.com/t/openandsavepanelservice-freezes-and-uses-substantial-cpu-88/56642?page=2"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If dialogs lag on macOS 26.1, update macOS. An Apple engineer said the iCloud Drive bug should be fixed as of macOS 26.2 beta 2.",
+   "risk": "A system update can affect older apps. We found no confirmation for the final 26.2 release.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "step": "If you must stay on 26.1, move items from the top level of iCloud Drive into a folder such as Documents.",
+   "risk": "File paths change, so aliases, scripts and recent file lists may stop finding the moved items.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "step": "On 26.1, turn off Desktop & Documents Folders in the iCloud Drive settings.",
+   "risk": "Desktop and Documents stop syncing to your other devices. Check where your files are before and after. One writer saw the lag return when it was turned back on.",
+   "basis": "reported",
+   "source_url": "https://bgr.com/2024640/macos-tahoe-slow-file-browser-bug-fix"
+  },
+  {
+   "step": "If you use DEVONthink with thousands of tags, exclude that database from Spotlight indexing, or remove tags you do not need.",
+   "risk": "Spotlight no longer finds items in that database. Removed tags are lost unless you have a backup.",
+   "basis": "reported",
+   "source_url": "https://discourse.devontechnologies.com/t/openandsavepanelservice-freezes-and-uses-substantial-cpu-88/56642?page=2"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that use the standard macOS panels probably cannot show their Open and Save dialogs.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "A process that is blocked from reaching the service cannot show a file dialog. This happened to the Flash plugin in Firefox on macOS 10.15.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1578907"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.appkit.xpc.openAndSavePanelService.plist",
+   "note": "Preferences file of the service, as named in user reports.",
+   "source_url": "https://discussionskorea.apple.com/thread/256354624"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Since macOS 10.15, the system draws Open panels in a separate process for every app. Before that, it did so only for sandboxed apps.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/806709",
+   "title": "macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Describes the 26.1 slowdown, a workaround, and an Apple engineer's reply about the fix.",
+   "quote": "Severe lag in Open/Save panels when iCloud Drive root contains any items",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/04/07/privacy-protected-folders/",
+   "title": "Privacy: protected folders",
+   "site": "The Eclectic Light Company",
+   "date": "2026-04-07",
+   "adds": "Explains how access by user intent differs from the privacy controls on protected folders.",
+   "quote": "This is handled by a separate XPC process, the Open and Save Panel Service, which has automatic approval.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discourse.devontechnologies.com/t/openandsavepanelservice-freezes-and-uses-substantial-cpu-88/56642",
+   "title": "OpenAndSavePanelService freezes and uses substantial CPU (~88%)",
+   "site": "DEVONtechnologies Community",
+   "date": "2020-06-16",
+   "adds": "Long troubleshooting thread on Catalina. Several users traced the freezes to very large numbers of tags.",
+   "quote": "When using the OpenAndSavePanelService top open or save files the service freezes for 20–30 seconds.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1578907",
+   "title": "Bug 1578907",
+   "site": "Mozilla Bugzilla",
+   "date": "2019",
+   "adds": "Shows what happens when a sandboxed process cannot reach the service, and how Firefox fixed it.",
+   "quote": "sandboxing violations are logged for the Flash plugin process trying to connect to the following com.apple services",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "uarphidd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages Apple's UARP system for HID accessories, the device class that includes keyboards, mice and trackpads.",
+ "summary_basis": "documented",
+ "role": "Apple's man page gives one line: \"Manage UARP ecosystem for HID accessories.\" launchd runs it as a daemon under the _accessoryupdater account, not as root. That account, the UARPKit framework and its UARP transport entitlement suggest that it helps deliver firmware updates to accessories. Apple's man page does not confirm that or say which accessories it handles.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably firmware updates for some HID accessories. No source found describes the effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated August 15, 2024. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

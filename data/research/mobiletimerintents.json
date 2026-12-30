@@ -1,0 +1,31 @@
+{
+ "slug": "mobiletimerintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the extension that lets Siri and Shortcuts work with timers and alarms from the Clock app. No source found describes this process by name.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Apple's private MobileTimer framework, and it runs in the app sandbox. It links the Intents framework, which apps use to handle requests from Siri and Shortcuts. It holds the com.apple.private.mobiletimerd entitlement. A developer blog says the Clock app uses that same entitlement to talk to the mobile timer daemon, so this extension probably passes requests to that daemon.",
+ "features": [
+  "Clock",
+  "Siri",
+  "Shortcuts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Requests to Siri or Shortcuts that set or change Clock timers and alarms would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

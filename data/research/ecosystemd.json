@@ -1,0 +1,87 @@
+{
+ "slug": "ecosystemd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks when apps use certain macOS functionality, can have the user notified about it, and collects information that Apple uses to improve its products.",
+ "summary_basis": "documented",
+ "role": "It runs as root and is started by launchd. Its man page says it can inform the user through ecosystemagent, a companion process that displays information to the current user. Its launchd job registers services named for Rosetta, supported Rosetta usage, unsupported apps and deprecation warnings. It therefore probably plays a part in the warnings about Intel-based apps, but no source found says so directly.",
+ "features": [
+  "Rosetta and Intel-based apps (probable, from its service names)",
+  "Warnings about unsupported apps (probable, from its service names)"
+ ],
+ "busy": [
+  {
+   "trigger": "An app uses system functionality that the daemon tracks. The man page does not list which functionality.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/ecosystemd"
+  },
+  {
+   "trigger": "Probably when an Intel-based app opens through Rosetta, because the daemon registers Rosetta usage services.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Notices that ecosystemagent shows on behalf of this daemon would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://manp.gs/mac/8/ecosystemagent"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowRosettaUsageAwareness",
+   "effect": "Restrictions key that controls the notices shown when users open apps that need Rosetta, from macOS 26.4. Apple does not name ecosystemd here; the link is inferred from its service names.",
+   "source_url": "https://support.apple.com/en-us/124963"
+  }
+ ],
+ "history": "The man page says ecosystemd first appeared in macOS 16. Apple released no version with that number; macOS 26 Tahoe followed macOS 15.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://manp.gs/mac/8/ecosystemagent",
+   "title": "ECOSYSTEMAGENT(8)",
+   "site": "manp.gs",
+   "date": "2025-02-06",
+   "adds": "Man page of the companion process that shows this daemon's messages to the user.",
+   "quote": "will display information to the current user on behalf of ecosystemd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/",
+   "title": "Disabling Rosetta awareness messages on macOS Tahoe",
+   "site": "Der Flounder",
+   "date": "2026-03-25",
+   "adds": "Sample configuration profile that turns off Rosetta notices. It does not name ecosystemd.",
+   "quote": "This setting can be managed by a configuration profile.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-us/102527",
+   "title": "Using Intel-based apps on a Mac with Apple silicon",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Explains the Intel app notice and where macOS 27 lists Intel-based apps. It does not name ecosystemd.",
+   "quote": "When opening an Intel-based app, you might be notified that support is ending for Intel-based apps.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

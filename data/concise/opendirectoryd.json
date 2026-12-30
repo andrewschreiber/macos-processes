@@ -1,0 +1,117 @@
+{
+ "slug": "opendirectoryd",
+ "pairs": [
+  [
+   "Answers macOS questions about users, groups and passwords. It looks them up in the local account database or in network directories such as Active Directory and LDAP.",
+   "Looks up macOS users, groups and passwords in the local account database or network directories such as Active Directory and LDAP."
+  ],
+  [
+   "It is the daemon behind Open Directory, the shared interface that macOS and apps use for users, groups, mounts and managed settings. Its modules verify and change passwords, run queries, and find directory servers. It also resolves group membership and user identity for other processes, and caches the results. launchd runs it as root and keeps it alive on every Mac, including Macs that are not joined to a directory.",
+   "It is the daemon behind Open Directory, and also handles mounts, managed settings and password changes. launchd runs it as root and keeps it alive on every Mac, even those not joined to a directory."
+  ],
+  [
+   "It replaced the older DirectoryService daemon. OS X 10.9 added native modules that run as separate processes and talk to opendirectoryd over XPC.",
+   "It replaced DirectoryService. OS X 10.9 added native modules that run as separate processes and talk to it over XPC."
+  ],
+  [
+   "When the Mac is set up to use a network directory, it finds and contacts Active Directory or LDAP servers for account lookups and password checks. The local database needs no network.",
+   "If a network directory is set up, it finds and contacts Active Directory or LDAP servers for account lookups and password checks. The local database needs no network."
+  ],
+  [
+   "Software repeatedly looks up paths under /home. On macOS that is an automount point, so each lookup can wake automountd and then opendirectoryd. A developer tool that adds a /home folder to PATH is a reported trigger.",
+   "Software repeatedly looks up paths under /home, an automount point, so each lookup can wake automountd and then opendirectoryd. A reported trigger is a developer tool that adds a /home folder to PATH."
+  ],
+  [
+   "The Mac is bound to Active Directory and was updated to OS X 10.9.5. Apple's archived article covers only that old version.",
+   "The Mac is bound to Active Directory and was updated to OS X 10.9.5, the only version Apple's archived article covers."
+  ],
+  [
+   "A leftover launchd job from a badly removed app starts again and again. One user linked this to an incomplete Avast removal in 2019.",
+   "A leftover launchd job from a badly removed app keeps restarting. One user linked this to an incomplete Avast removal in 2019."
+  ],
+  [
+   "An app makes macOS try to read nonexistent paths. A Mozilla engineer said a 2017 case was likely due to the way Firefox was built.",
+   "An app makes macOS try to read nonexistent paths. A Mozilla engineer said a 2017 case was likely due to how Firefox was built."
+  ],
+  [
+   "Find the process that sends the requests. Run odutil show statistics. If detailed statistics are off, turn them on with odutil set statistics on, and turn them off afterward.",
+   "Find the process that sends the requests with odutil show statistics. If detailed statistics are off, run odutil set statistics on, and turn them off afterward."
+  ],
+  [
+   "The man page says statistics are memory intensive and should not normally be on. The setting survives a restart.",
+   "Memory intensive; the man page says statistics should not normally be on. The setting survives a restart."
+  ],
+  [
+   "If automountd is busy too, look for tools that add /home paths, such as /home/linuxbrew, to PATH. The reported fix is for the tool to leave out those entries on macOS.",
+   "If automountd is busy too, look for tools that add /home paths, such as /home/linuxbrew, to PATH. The reported fix is for the tool to omit them on macOS."
+  ],
+  [
+   "You may not be able to change a path that is built into a signed app. It may need an update from the developer.",
+   "A path built into a signed app may need a developer update."
+  ],
+  [
+   "On a Mac bound to Active Directory, open Directory Utility, then Search Policy, then Authentication. Remove the domain-specific entry and keep the All Domains entry. Apple wrote this for OS X 10.9.5.",
+   "On a Mac bound to Active Directory, open Directory Utility, then Search Policy, then Authentication. Remove the domain-specific entry and keep All Domains. Apple wrote this for OS X 10.9.5."
+  ],
+  [
+   "The article is archived, so the steps may not match newer macOS. Removing the wrong entry may stop network accounts from logging in.",
+   "Archived steps may not match newer macOS. Removing the wrong entry may block network account logins."
+  ],
+  [
+   "Debug logging can write large amounts of log messages, and the level stays set after a restart.",
+   "Debug logs can be large, and the level survives a restart."
+  ],
+  [
+   "User identity and group membership lookups would probably fail, because this daemon resolves and caches them.",
+   "User identity and group membership lookups, which it resolves and caches, would probably fail."
+  ],
+  [
+   "A developer reports that ending the process makes some macOS versions unresponsive, even for minutes, although launchd starts it again.",
+   "A developer reports that ending it makes some macOS versions unresponsive, even for minutes, although launchd restarts it."
+  ],
+  [
+   "Data store for locally hosted directory nodes, kept as plist files.",
+   "Plist data store for local directory nodes."
+  ],
+  [
+   "Log location given in Apple's OS X Server article. Not confirmed for current macOS.",
+   "Log location from Apple's OS X Server article, not confirmed for current macOS."
+  ],
+  [
+   "Sets the Active Directory domain that the Mac joins.",
+   "Sets the Active Directory domain to join."
+  ],
+  [
+   "Makes the Mac prefer the named domain server. Needs ADPreferredDCServerFlag set to true.",
+   "Prefers the named domain server. Needs ADPreferredDCServerFlag set to true."
+  ],
+  [
+   "Traces high CPU to /home lookups with odutil and fs_usage data. A commenter reproduced the lookups on macOS 26.2.",
+   "Traces high CPU to /home lookups with odutil and fs_usage. A commenter reproduced the lookups on macOS 26.2."
+  ],
+  [
+   "Shows CPU time before and after test files were moved out of /home paths.",
+   "Compares CPU time before and after moving test files out of /home paths."
+  ],
+  [
+   "Apple engineer answers whether opendirectoryd can load a new module without a restart, and advises against signals in production.",
+   "Apple engineer answers whether a new module can load without a restart, and advises against signals in production."
+  ],
+  [
+   "Apple's full steps for the Active Directory search path. Archived, and written for OS X 10.9.5.",
+   "Apple's full, archived steps for the Active Directory search path on OS X 10.9.5."
+  ],
+  [
+   "Lists every logging level and explains when to use info instead of debug.",
+   "Lists every logging level and when to use info instead of debug."
+  ],
+  [
+   "Another measured /home case, this time from Go tests. The exact call site was not pinned down.",
+   "Another measured /home case, from Go tests; the exact call site was not pinned down."
+  ],
+  [
+   "Shows how the system log led one user to a leftover job that kept restarting.",
+   "Shows how the system log led one user to the leftover job."
+  ]
+ ]
+}

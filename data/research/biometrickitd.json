@@ -1,0 +1,129 @@
+{
+ "slug": "biometrickitd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The macOS biometric daemon. It supports biometric operations, which on a Mac means Touch ID fingerprint matching.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it supports biometric operations and is not meant to be invoked directly. It runs as root from a launchd job. A log posted on Apple's developer forums shows it handling a fingerprint match, saving a lockout record and recording usage statistics. Apple says enrolled fingerprint data is encrypted and can be read only by the Secure Enclave.",
+ "features": [
+  "Touch ID",
+  "Touch ID & Password settings",
+  "Unlocking the Mac with a fingerprint",
+  "Apple Pay approval with Touch ID",
+  "Password autofill with Touch ID"
+ ],
+ "busy": [
+  {
+   "trigger": "A Touch ID match. A posted log shows a burst of matching, lockout record and statistics messages within a few milliseconds.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Touch ID fails, open System Settings > Touch ID & Password, delete the fingerprint and add it again, or add a different finger.",
+   "risk": "Touch ID will not accept the deleted finger until you enroll it again. You need your password to change fingerprints.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102356"
+  },
+  {
+   "step": "If only one Touch ID feature fails, check that its option is turned on in Touch ID & Password settings.",
+   "risk": "Turning an option on lets enrolled fingerprints approve that action.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102356"
+  },
+  {
+   "step": "For a Magic Keyboard with Touch ID, turn the keyboard off and on, connect it to the Mac by USB cable, and wait at least 10 seconds before trying again.",
+   "risk": "The keyboard is briefly unavailable.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102356"
+  }
+ ],
+ "setting": "System Settings > Touch ID & Password: turn off the Touch ID options you do not want. This turns off those uses of Touch ID. No source says that it stops the daemon.",
+ "breaks": [
+  {
+   "what": "Touch ID would probably stop working for unlocking, Apple Pay, store purchases, autofill and fast user switching.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.biometrickitd.plist",
+   "note": "The daemon's preferences. A posted log shows it writing daily Touch ID statistics to this domain.",
+   "source_url": "https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowFingerprintForUnlock",
+   "effect": "If false, the system prevents Touch ID from unlocking the device. Available since macOS 10.12.4.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowFingerprintModification",
+   "effect": "If false, the user cannot change Touch ID fingerprints. Available since macOS 14.0.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "enforcedFingerprintTimeout",
+   "effect": "Sets the seconds after which fingerprint unlock requires a password. The default is 172,800 seconds. Available since macOS 12.0.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The daemon already had a man page in macOS Mojave.",
+ "cves": [
+  {
+   "id": "CVE-2025-24237",
+   "component": "BiometricKit",
+   "impact": "An app may be able to cause unexpected system termination.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f",
+   "title": "Log attachment on the Apple Developer Forums",
+   "site": "developer.apple.com",
+   "date": "2024-03-18",
+   "adds": "Real log lines from the daemon during a Touch ID match, useful for comparing with your own logs.",
+   "quote": "biometrickitd 0 Daemon-Mesa MesaCoreAnalytics matchAttemptFinished: 1",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/counhopig/xiaomipad-8pro-macos-linux/issues/41",
+   "title": "[RFC / Research handoff] Goodix GF3656 / Touch ID on piano: verified QTEE + sensor path, biometrickitd blocker, open questions",
+   "site": "github.com",
+   "date": "2026-12-29",
+   "adds": "Research notes on how the daemon finds sensors and queues operations. Concerns non-Apple hardware, and partly in Chinese.",
+   "quote": "verified QTEE + sensor path, biometrickitd blocker, open questions",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.slideshare.net/slideshow/demystifying-apple-pie-touchid/45514781",
+   "title": "Demystifying Apple 'Pie' & TouchID",
+   "site": "slideshare.net",
+   "date": null,
+   "adds": "Older reverse engineering slides on the iOS version of the daemon. Details may not apply to macOS.",
+   "quote": "biometrickitd daemon creates and modifies the content of a file called TemplateList.cat.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

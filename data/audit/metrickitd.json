@@ -1,0 +1,87 @@
+{
+ "slug": "metrickitd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A maintenance-priority background activity in its launchd job. The job requires the screen to be asleep and allows battery power.",
+   "url": "https://developer.apple.com/forums/thread/821002",
+   "verdict": "supported",
+   "why": "The launchd plist shown by the Apple engineer has an XPC activity with Priority Maintenance, RequireScreenSleep true and AllowBattery true.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Delivery of metric reports, at most once per day for each app, covering the previous 24 hours.",
+   "url": "https://developer.apple.com/tutorials/data/documentation/metrickit.json",
+   "verdict": "supported",
+   "why": "The page says the system delivers metric reports about the previous 24 hours to your app at most once per day.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Relaunch of a MetricKit app after it crashed. The diagnostic report is delivered promptly after the relaunch.",
+   "url": "https://developer.apple.com/forums/thread/821002",
+   "verdict": "supported",
+   "why": "The engineer says MetricKit delivers the diagnostic payload immediately after the user relaunches a crashed app, and that you should see it delivered promptly.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "For developers whose app gets no reports: make a test build crash, then relaunch it. A diagnostic report should arrive promptly if the basic setup works. Risk: The crash loses unsaved data in the test app. It does not prove that daily metric reports will arrive.",
+   "url": "https://developer.apple.com/forums/thread/821002",
+   "verdict": "supported",
+   "why": "The engineer gives this crash and relaunch test (killall -ABRT) as a way to check whether the basics work. The risk is a fair caution, since the test covers only the diagnostic payload.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Need MetricKit Implementation details for MacOS background Application\" (2026-03) is about this process (score 1/2). An Apple engineer shows the launchd job and explains why system extensions cannot use MetricKit. Quote: The MetricKit 'daemon' is not actually a daemon but rather a launchd agent.",
+   "url": "https://developer.apple.com/forums/thread/821002",
+   "verdict": "supported",
+   "why": "The quote is on the page. An Apple DTS engineer shows the com.apple.metrickitd job and explains that system extensions run in the global context and cannot use an agent's services. The thread dates from March 2026.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Metric Reports\" (null) is about this process (score 0/2). Lists the macOS and Xcode versions an app needs to receive MetricKit metric reports. Quote: On macOS, MetricKit delivers metric payloads from macOS 26, and only to apps built with Xcode 26 or later.",
+   "url": "https://docs.sentry.io/platforms/apple/guides/macos/metric-kit/metric-reports/",
+   "verdict": "supported",
+   "why": "The quote is on the page and the description is fair. The page covers MetricKit metric reports and does not name metrickitd.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "homed",
+ "pairs": [
+  [
+   "homed runs as a launchd agent for the logged-in user and is kept alive, so it is expected to be present even when the Home app is closed. Its launchd job offers services to other processes under HomeKit and Matter names, and it can receive Apple push notifications. Its man page says that it has no options and that users should not run it manually.",
+   "homed is a launchd agent for the logged-in user and is kept alive, so expect it even when the Home app is closed. Its launchd job offers HomeKit and Matter services to other processes, and its man page says it has no options and should not be run manually."
+  ],
+  [
+   "One reported sign of the iCloud fault is homed logging the same few errors in Console, in batches, every second, together with constant high use on all devices of the same account.",
+   "One reported sign of the iCloud fault is homed logging the same few errors in Console, in batches, every second, with constant high use on all devices of the account."
+  ],
+  [
+   "It syncs home data with iCloud through CloudKit, as a developer's report about homed and cloudd shows. Its launchd job also has push notification services. Apple says a Mac can control accessories on the same Wi-Fi network directly, and that remote control needs a home hub.",
+   "It syncs home data with iCloud through CloudKit, as a developer's report shows, and its launchd job has Apple push notification services. Apple says a Mac can control accessories directly on the same Wi-Fi network, but remote control needs a home hub."
+  ],
+  [
+   "A corrupted home in iCloud. A developer saw homed and cloudd retry failed CloudKit fetches at once, without a pause, which caused constant activity and battery drain.",
+   "A corrupted home in iCloud. A developer saw homed and cloudd retry failed CloudKit fetches without a pause, causing constant activity and battery drain."
+  ],
+  [
+   "Repeated changes to its CloudKit database files. One user on macOS 13.4 saw about 50% CPU while two files in the BLECache folder kept changing size.",
+   "Repeated changes to its CloudKit database files. One user on macOS 13.4 saw about 50% CPU while two BLECache files kept changing size."
+  ],
+  [
+   "Look at homed messages in Console. If the same CloudKit errors repeat every second on several devices, contact Apple. In one case, only an Apple engineer could remove the corrupted home from iCloud.",
+   "If homed repeats the same CloudKit errors every second in Console on several devices, contact Apple. In one case, only an Apple engineer could remove the corrupted home from iCloud."
+  ],
+  [
+   "Looking at the log changes nothing. If Apple removes a broken home, expect to lose that home's setup.",
+   "Looking at the log changes nothing. If Apple removes a broken home, expect to lose its setup."
+  ],
+  [
+   "Sign out of your Apple Account and check whether the CPU use of homed drops, before you delete any HomeKit files. A forum user suggested this order.",
+   "Before you delete any HomeKit files, sign out of your Apple Account and check whether homed's CPU use drops, as a forum user suggested."
+  ],
+  [
+   "Signing out stops iCloud services on this Mac and can remove local copies of iCloud data. It did not help in the corrupted home case.",
+   "Stops iCloud services on this Mac and can remove local copies of iCloud data. It did not help in the corrupted home case."
+  ],
+  [
+   "Control of HomeKit accessories from this Mac, because homed is the daemon that manages home state and controls them.",
+   "Control of HomeKit accessories from this Mac."
+  ],
+  [
+   "Matter features in apps on this Mac probably fail too, because homed provides the Matter services in its launchd job.",
+   "Probably also Matter features in apps on this Mac, because homed's launchd job provides the Matter services."
+  ],
+  [
+   "The main HomeKit database. A developer who reads it reports that it is a Core Data store and that Terminal needs Full Disk Access to open it.",
+   "The main HomeKit database. A developer reports that it is a Core Data store and that Terminal needs Full Disk Access to open it."
+  ],
+  [
+   "Follows constant homed activity to a corrupted home in iCloud, with failed attempts and the final fix by Apple.",
+   "Traces constant homed activity to a corrupted home in iCloud, with failed attempts and Apple's final fix."
+  ],
+  [
+   "Reports a homed preference file that becomes corrupted at the same time each day on macOS 13.7.8.",
+   "Reports a homed preference file that is corrupted at the same time each day on macOS 13.7.8."
+  ],
+  [
+   "Describes how homed stores home data on a Mac and what access is needed to read it.",
+   "Describes how homed stores home data and what access is needed to read it."
+  ]
+ ]
+}

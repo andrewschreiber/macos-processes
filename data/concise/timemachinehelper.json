@@ -1,0 +1,25 @@
+{
+ "slug": "timemachinehelper",
+ "pairs": [
+  [
+   "Helper for Apple's Time Machine Diagnostic Extension, a system component for Time Machine diagnostics. It is not meant to be run on its own.",
+   "Helper for Apple's Time Machine Diagnostic Extension, a system component not meant to be run on its own."
+  ],
+  [
+   "It is an XPC service inside the osx-timemachine plug-in of Apple's private DiagnosticExtensions framework. A launchd daemon job runs it as root and offers one Mach service. Security research from 2019 reported that it ran the tmdiagnose tool as root and copied the resulting report to a folder chosen by the caller. That describes macOS 10.14.3 and earlier, and no source found confirms the same behavior in macOS 27.",
+   "This XPC service in the osx-timemachine plug-in of Apple's private DiagnosticExtensions framework is run as root by a launchd daemon job and offers one Mach service. Security research from 2019 reported that in macOS 10.14.3 and earlier it ran tmdiagnose as root and copied the report to a folder chosen by the caller; no source found confirms this in macOS 27."
+  ],
+  [
+   "Its man page is dated August 13, 2018. In 2019, macOS Mojave 10.14.4 fixed two flaws that a security researcher tied to this helper and the tmdiagnose tool it ran.",
+   "Its man page is dated August 13, 2018. In 2019, macOS Mojave 10.14.4 fixed two flaws that a security researcher tied to this helper and tmdiagnose."
+  ],
+  [
+   "Probably while a Time Machine diagnostic report is being collected. The tmdiagnose tool it was reported to run gathers a spindump, process samples, file system activity, logs, and disk and backup details.",
+   "Probably while a Time Machine diagnostic report is being collected: tmdiagnose, which it reportedly ran, gathers a spindump, process samples, file system activity, logs, and disk and backup details."
+  ],
+  [
+   "Probably the collection of Time Machine diagnostics through this extension. No source found says that backups themselves depend on it.",
+   "Probably Time Machine diagnostics collection through this extension; no source found says backups themselves depend on it."
+  ]
+ ]
+}

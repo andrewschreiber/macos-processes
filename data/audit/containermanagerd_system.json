@@ -1,0 +1,87 @@
+{
+ "slug": "containermanagerd_system",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when apps are installed, updated or removed, because it manages containers for appinstalld.",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "The page says the daemon creates, destroys and manages system containers for application bundles used by appinstalld. The claim is worded as an inference from that.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "App installs, updates or removals that go through appinstalld would probably fail, because this daemon creates and destroys the containers they use.",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "The page holds the base fact (it creates and destroys containers for bundles used by appinstalld), and the claim says 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/containers: Listed in the man page. Probably where the system containers are kept.",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "/private/var/containers is in the FILES section. The page gives no description, and the claim marks the purpose as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/private/var/root/Library/ContainerManager/System: The daemon's own directory in the root user's Library, listed in the man page.",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "The path is in the FILES section, without a description. The wording follows from the path itself.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 2,
+   "basis": null,
+   "claim": "/private/var/root/Library/Caches/com.apple.containermanagerd/System: Cache directory in the root user's Library, listed in the man page.",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "The path is in the FILES section, without a description. That it is a cache directory follows from the path itself.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"containermanagerd_system(8)\" (null) is about this process (score 2/2). Web copy of Apple's man page, with the full file list and history. Quote: containermanagerd_system creates, destroys, and otherwise manages system containers for application bundles used by appinstalld(8).",
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "verdict": "supported",
+   "why": "The page is the man page for this process, has the FILES and HISTORY sections, and contains the quoted sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

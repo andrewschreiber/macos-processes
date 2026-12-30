@@ -1,0 +1,59 @@
+{
+ "slug": "worldclockwidget",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the Clock app's world clock widgets, which show the time in chosen cities on the desktop or in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is a widget extension stored inside Clock.app, and it uses Apple's WidgetKit and SwiftUI frameworks. It runs in the app sandbox. It has no launchd job of its own. A private entitlement refers to mobiletimerd, the background service that the Clock app uses for timers.",
+ "features": [
+  "Clock app",
+  "City and World Clock widgets",
+  "Desktop widgets",
+  "Notification Center"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a clock widget shows the wrong city, Control-click it, choose Edit \"Clock\", click the city name, then choose another location.",
+   "risk": "Changes only which city that widget shows.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac"
+  },
+  {
+   "step": "If you do not want a clock widget in Notification Center, Control-click it and choose Remove Widget. For one on the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "The widget disappears. You must add it again and choose its cities again if you want it back.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/108996"
+  }
+ ],
+ "setting": "System Settings > Desktop & Dock > Widgets > Show Widgets turns widgets on or off for the desktop and Stage Manager. It covers all widgets, not only Clock. Widgets in Notification Center are removed one by one.",
+ "breaks": [
+  {
+   "what": "Clock widgets that show city times would probably stop updating or appear blank.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its sandbox entitlements allow outgoing network connections. No source found says what it connects to or why.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac",
+   "title": "Clock User Guide for Mac: World Clock",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's steps for adding cities, changing a widget's city, and reordering cities in a World Clock widget.",
+   "quote": "To customize a widget, control-click a City or World Clock widget, then choose Edit \"Clock.\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

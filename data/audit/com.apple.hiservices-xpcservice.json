@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.hiservices-xpcservice",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If it shows Not Responding, use Activity Monitor to create a spindump of the process. It gives a rough idea of where the process is stuck. Risk: It only collects data and does not end the hang. The report can reveal which apps and processes are running.",
+   "url": "https://developer.apple.com/forums/thread/113858",
+   "verdict": "supported",
+   "why": "In the thread, Apple DTS engineer Quinn says to use Activity Monitor to create a spindump of the process to get a rough idea of where it hung.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Note the time of the hang, trigger a sysdiagnose, and attach it to a bug report to Apple. An Apple engineer recommended this in the developer forums. Risk: It does not fix the hang. A sysdiagnose is large and can contain private data, such as file names and network details.",
+   "url": "https://developer.apple.com/forums/thread/113858",
+   "verdict": "supported",
+   "why": "Quinn asks users to note the time of the hang, trigger a sysdiagnose, and attach it to a bug report.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Back to XPC: Mapping Tahoe's Service Surface\" (2026-05-11) is about this process (score 1/2). Shows how the service handles requests, with its operations and entitlements on macOS 26.4. Quote: The single service I will use as a running example through the rest of this post is com.apple.hiservices-xpcservice.",
+   "url": "https://mykalseceng.github.io/posts/back-to-xpc-mapping-tahoe/",
+   "verdict": "supported",
+   "why": "The post, dated May 11, 2026, uses this service as its running example and shows its request dispatch, operations and entitlements, with macOS 26.4.0 as the target OS.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"com.apple.hiservices-xpcservice (Not Responding)\" (null) is about this process (score 2/2). Long thread about the hang, with a reply from an Apple engineer on how to diagnose and report it. Quote: com.apple.hiservices-xpcservice (Not Responding)",
+   "url": "https://developer.apple.com/forums/thread/113858",
+   "verdict": "supported",
+   "why": "The thread has this title, is about the process not responding, and holds an Apple DTS engineer's advice on diagnosing and reporting it.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"[macOS] Create sandbox extension to HI service when UniversalAccess zoom is enabled\" (2020-12-07) is about this process (score 2/2). Names the exact accessibility Zoom call that needed this service. Quote: access to the service 'com.apple.hiservices-xpcservice' is needed in the WebContent process",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=219592",
+   "verdict": "supported",
+   "why": "The bug, reported 2020-12-07, contains the quote, and comment 6 names UAZoomChangeFocus as the call that requires the access.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"[macOS] Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process\" (2021-01-05) is about this process (score 2/2). Records the change that cut off web content processes from this service. Quote: Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process on macOS",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=220321",
+   "verdict": "supported",
+   "why": "The bug, reported 2021-01-05, contains the quote in its description and records the landed change, r271777.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"M3 Air: Hiservices-xpcservice not responding after sleep\" (null) is about this process (score 2/2). A user report that ties the hang to sleep on an Apple silicon laptop. Quote: M3 Air: Hiservices-xpcservice not responding after sleep",
+   "url": "https://discussions.apple.com/thread/256226674",
+   "verdict": "unreachable",
+   "why": "The URL returned a 301 redirect to the support.apple.com home page on both attempts, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

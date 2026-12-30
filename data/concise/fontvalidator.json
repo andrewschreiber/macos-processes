@@ -1,0 +1,57 @@
+{
+ "slug": "fontvalidator",
+ "pairs": [
+  [
+   "Checks font files for errors and reports what it finds. Font Book uses it, and so does the App Store's check of fonts inside submitted apps.",
+   "Checks font files for errors, for Font Book and for the App Store's check of fonts inside submitted apps."
+  ],
+  [
+   "It reads a font file's internal tables and looks for damaged data, missing tables, and formats that a platform cannot install. A launchd agent offers it as a service in the logged-in user's session. Developers can also run it by its full path in Terminal, where it writes a JSON report. Apple's technote covers version 3.5 or later, which ships with macOS 27.2 and later.",
+   "It looks in a font's internal tables for damaged data, missing tables, and formats a platform cannot install. A launchd agent offers it in the logged-in user's session, and developers can run it by its full path in Terminal, where it writes a JSON report."
+  ],
+  [
+   "Apple put FontValidator in a sandbox in OS X 10.11.5 (2016) as a security fix. Version 3.5, with the command options in Apple's technote, ships with macOS 27.2 and later.",
+   "Apple sandboxed FontValidator in OS X 10.11.5 (2016) as a security fix. Version 3.5, with the command options in Apple's technote, ships with macOS 27.2 and later."
+  ],
+  [
+   "Installing a font in Font Book, which validates the font automatically.",
+   "Installing a font in Font Book, which validates it automatically."
+  ],
+  [
+   "Choosing Validate Selection or Validate File in Font Book, especially with many fonts selected.",
+   "Choosing Validate Selection or Validate File in Font Book, especially with many fonts."
+  ],
+  [
+   "Running the tool in Terminal on a folder or app. It searches every directory inside for fonts.",
+   "Running it in Terminal on a folder or app, where it searches every directory for fonts."
+  ],
+  [
+   "This deletes the font. Documents and apps that use it may look different.",
+   "Deletes the font; documents and apps that use it may look different."
+  ],
+  [
+   "If a good font fails only from certain folders, move the file to the Desktop and install it from there. A user on OS X 10.11.5 reported that this worked.",
+   "If a good font fails only from certain folders, install it from the Desktop, which a user on OS X 10.11.5 reported worked."
+  ],
+  [
+   "Low. The report is from 2016 and may not apply to current macOS.",
+   "Low. The 2016 report may not apply to current macOS."
+  ],
+  [
+   "For a font you ship in an app, run FontValidator with -reportType full. For code -101, re-save the font in a font editor or rebuild it from source.",
+   "For a font you ship in an app, run FontValidator with -reportType full. For code -101, re-save it in a font editor or rebuild it from source."
+  ],
+  [
+   "Re-saving changes the font file. Keep the original and validate the new copy.",
+   "Changes the font file. Keep the original and validate the new copy."
+  ],
+  [
+   "Font validation in Font Book would probably fail, including the check made when a font is installed.",
+   "Font Book validation would probably fail, including the check at installation."
+  ],
+  [
+   "Apple's guide to the command options, JSON report, result codes, and how to fix each kind of font failure.",
+   "Apple's guide to the command options, JSON report, result codes, and fixes for each kind of font failure."
+  ]
+ ]
+}

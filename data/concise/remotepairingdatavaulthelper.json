@@ -1,0 +1,25 @@
+{
+ "slug": "remotepairingdatavaulthelper",
+ "pairs": [
+  [
+   "Probably reads or writes protected pairing records for Apple's RemotePairing framework, which is used when a Mac pairs with an iPhone or iPad for development.",
+   "Probably reads or writes protected pairing records for Apple's RemotePairing framework, used when pairing an iPhone or iPad for development."
+  ],
+  [
+   "The helper sits inside Apple's private RemotePairing framework, and its signing identifier places it in the CoreDevice family. Its only entitlement is com.apple.private.security.storage.Lockdown, which suggests access to a protected Lockdown storage area. It has no launchd job of its own, so another process probably starts it on demand. No Apple document found describes it.",
+   "Its signing identifier places it in the CoreDevice family, and its only entitlement, com.apple.private.security.storage.Lockdown, suggests access to a protected Lockdown storage area. It has no launchd job, so another process probably starts it on demand, and no Apple document found describes it."
+  ],
+  [
+   "A MacRumors user reported the file on macOS Ventura 13.4. In March 2024 a commenter on the Santa project wrote that this binary had signing issues in previous Sonoma versions.",
+   "A MacRumors user reported the file on macOS Ventura 13.4. In March 2024 a Santa project commenter wrote that it had signing issues in previous Sonoma versions."
+  ],
+  [
+   "Pairing with an iPhone or iPad for development might fail, or saved pairings might not be found.",
+   "Development pairing with an iPhone or iPad might fail, or saved pairings might not be found."
+  ],
+  [
+   "Shows Santa blocking the helper, with codesign output. Notes earlier Sonoma signing issues. Closed without a cause.",
+   "Shows Santa blocking the helper, with codesign output; closed without a cause."
+  ]
+ ]
+}

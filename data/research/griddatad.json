@@ -1,0 +1,43 @@
+{
+ "slug": "griddatad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies information about the local electricity grid to macOS features such as Grid Forecast in the Home app. Apple does not document this process.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple daemon that launchd runs as root, and it offers a Mach service named com.apple.griddatad.registration. It links the private GridDataServices framework along with CoreLocation and MapKit, so it probably matches grid data to a location. The link to Grid Forecast is an inference from these names and frameworks. No Apple page found names the process.",
+ "features": [
+  "Probably Grid Forecast in the Home app (contiguous U.S. only)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably features that need grid data, such as Grid Forecast in the Home app. No source confirms this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement to make outgoing network connections, probably to fetch grid data. No source found names the servers it contacts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/griddatad/",
+   "title": "griddatad",
+   "site": "Shindan knowledge base",
+   "date": null,
+   "adds": "Stub in a mobile forensics reference. It shows that iOS has a daemon with the same name and path.",
+   "quote": "/usr/libexec/griddatad",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

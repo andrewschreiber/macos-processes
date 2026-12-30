@@ -1,0 +1,29 @@
+{
+ "slug": "bosupdateproxy",
+ "pairs": [
+  [
+   "A third-party entitlement database lists the process in macOS 15. That list does not show com.apple.private.necp.drop_all_bypass, which the macOS 27.3 copy has.",
+   "A third-party entitlement database lists it in macOS 15, without com.apple.private.necp.drop_all_bypass, which the macOS 27.3 copy has."
+  ],
+  [
+   "Users report large amounts of sent data in Activity Monitor, about 439 MB in one snapshot. The threads found give no confirmed cause.",
+   "Users report large amounts of sent data in Activity Monitor, about 439 MB in one snapshot, with no confirmed cause."
+  ],
+  [
+   "Updates to bridgeOS that are delivered through macOS would probably fail on Macs with a T-series chip.",
+   "bridgeOS updates delivered through macOS would probably fail on Macs with a T-series chip."
+  ],
+  [
+   "Lists the macOS 15 entitlements, useful for comparing versions.",
+   "Lists the macOS 15 entitlements."
+  ],
+  [
+   "Users discuss a large amount of sent data. No confirmed cause was found.",
+   "Users discuss large amounts of sent data, with no confirmed cause."
+  ],
+  [
+   "Another user report of many sent packets.",
+   "Another user reports many sent packets."
+  ]
+ ]
+}

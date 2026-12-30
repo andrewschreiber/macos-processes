@@ -1,0 +1,87 @@
+{
+ "slug": "displaypolicyd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If graphics switching fails on a 2012 MacBook Pro running Big Sur through OpenCore Legacy Patcher, use a current build of the patcher. One affected user said a March 2021 build fixed it. Risk: This applies only to unsupported Macs with a patched macOS. The patcher changes how the Mac boots, so have a backup first.",
+   "url": "https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116",
+   "verdict": "overstated",
+   "why": "The issue is about MacBookPro9,1 and OpenCore Legacy Patcher, and a tester confirmed on March 25, 2021 that the latest build from main worked. The page never names Big Sur or any other macOS version.",
+   "fix": "If graphics switching fails on a 2012 MacBook Pro (MacBookPro9,1) running OpenCore Legacy Patcher, use a current build of the patcher. One affected user said a March 2021 build fixed it.",
+   "risk": "This applies only to Macs that run macOS through the patcher. The patcher changes how the Mac boots, so have a backup first.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/log/displaypolicy/displaypolicyd.log: Log file that a user saw the daemon hold open on macOS Mojave. Not confirmed on current versions.",
+   "url": "https://github.com/barrykn/big-sur-micropatcher/issues/25",
+   "verdict": "supported",
+   "why": "The path is in the reporter's list of files opened by displaypolicyd in Mojave.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/private/var/log/displaypolicyd.stdout.log: Standard output log, seen open on macOS Mojave. Not confirmed on current versions.",
+   "url": "https://github.com/barrykn/big-sur-micropatcher/issues/25",
+   "verdict": "supported",
+   "why": "The path is in the reporter's list of files opened by displaypolicyd in Mojave.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 2,
+   "basis": null,
+   "claim": "/var/run/displaypolicyd/state: State file, seen open on macOS Mojave. Its contents were not described.",
+   "url": "https://github.com/barrykn/big-sur-micropatcher/issues/25",
+   "verdict": "supported",
+   "why": "The path is in the same Mojave list, and the page does not explain what the file contains.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"MacBook Pro Retina mid-2012 : Automatic GPU switching does not work\" (2020-08-22) is about this process (score 2/2). Compares behavior with the daemon stopped and started, and lists the files it opened on Mojave. Quote: The main difference is a process \"displaypolicyd\" that is \"blocking\" the automatic GPU switching.",
+   "url": "https://github.com/barrykn/big-sur-micropatcher/issues/25",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The issue names displaypolicyd as the cause, compares stopping and starting it, and a comment lists the files it opened in Mojave.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Blocking `displaypolicyd` on MacBookPro9,1 to allow GPU Switching\" (2021-03-24) is about this process (score 2/2). Patcher developers and testers discuss the graphics switching conflict. One tester confirms a later build works. Quote: Blocking displaypolicyd on MacBookPro9,1 to allow GPU Switching",
+   "url": "https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116",
+   "verdict": "supported",
+   "why": "Title and date match, and the quote is the title. The maintainer and testers discuss blocking the daemon, and one tester confirms that the latest build works.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

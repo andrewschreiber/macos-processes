@@ -1,0 +1,105 @@
+{
+ "slug": "rpc.statd",
+ "pairs": [
+  [
+   "Tracks whether computers that share NFS file locks with this Mac have restarted, and tells them when this Mac restarts after a crash.",
+   "Tracks restarts of computers that share NFS file locks with this Mac, and reports this Mac's restart after a crash."
+  ],
+  [
+   "rpc.statd is the status monitor that works beside rpc.lockd, the NFS file locking daemon. It has two launchd services. The statd service runs whenever rpc.lockd runs, and the statd.notify service (com.apple.statd.notify) runs when the Mac must tell other hosts that it restarted. It exchanges these notices with the rpc.statd daemons on the other hosts.",
+   "It has two launchd services: statd, which works beside the lock daemon rpc.lockd, and statd.notify (com.apple.statd.notify), which tells other hosts that the Mac restarted."
+  ],
+  [
+   "It is expected to run whenever rpc.lockd runs. rpc.lockd runs when the Mac serves NFS, or when a program has asked for a file lock on a mounted NFS share. It exits a short time after it is no longer needed.",
+   "Expected whenever rpc.lockd runs: when the Mac serves NFS, or a program has asked for a file lock on a mounted NFS share. It exits shortly after it is no longer needed."
+  ],
+  [
+   "It exchanges RPC status messages with the NFS servers and clients that it monitors, including restart notices (SM_NOTIFY). It accepts UDP and TCP on any available port by default, and uses UDP to contact other hosts unless nfs.statd.send_using_tcp is set.",
+   "Exchanges RPC status messages, including restart notices (SM_NOTIFY), with the NFS servers and clients it monitors. By default it accepts UDP and TCP on any available port, and contacts hosts over UDP unless nfs.statd.send_using_tcp is set."
+  ],
+  [
+   "The Mac restarted after a crash while it was monitoring other hosts. The statd.notify service then contacts each of those hosts.",
+   "The Mac restarted after a crash while monitoring other hosts, so statd.notify contacts each of them."
+  ],
+  [
+   "A monitored host is gone for good. The daemon cannot detect this, so statd.notify probably retries for 10 minutes, then hourly, for up to 24 hours.",
+   "A monitored host is gone for good, which the daemon cannot detect. statd.notify probably retries for 10 minutes, then hourly, for up to 24 hours."
+  ],
+  [
+   "If a mount fails with \"can't mount with remote locks when server is not running rpc.statd\", start the statd service on the NFS server. The message is about the server, not the Mac.",
+   "If a mount fails with \"can't mount with remote locks when server is not running rpc.statd\", start statd on the NFS server, not the Mac."
+  ],
+  [
+   "It changes the server and opens another RPC service on it. You need admin access there.",
+   "Opens another RPC service on the server; needs admin access there."
+  ],
+  [
+   "If the server cannot run statd, mount the NFSv2 or NFSv3 share with the locallocks option. The Mac then handles locks itself.",
+   "If the server cannot run statd, mount the NFSv2 or NFSv3 share with the locallocks option, so the Mac handles locks itself."
+  ],
+  [
+   "The server and other clients do not know about these locks. Two computers that write to the same file can damage it.",
+   "The server and other clients do not see these locks, so two computers writing to the same file can damage it."
+  ],
+  [
+   "Run rpc.statd -l to list the monitored hosts. For a host that no longer exists, run rpc.statd -N hostname to stop the attempts to notify it.",
+   "Run rpc.statd -l to list the monitored hosts, then rpc.statd -N hostname to stop notifying one that no longer exists."
+  ],
+  [
+   "If that host still exists, it will not be told that this Mac restarted, so it may keep old locks.",
+   "If the host still exists, it is not told of this Mac's restart and may keep old locks."
+  ],
+  [
+   "To make statd use a fixed port, set nfs.statd.port in /etc/nfs.conf. By default it uses any available port.",
+   "To give statd a fixed port, set nfs.statd.port in /etc/nfs.conf."
+  ],
+  [
+   "A port that another service already uses may stop statd from working.",
+   "A port already in use may stop statd from working."
+  ],
+  [
+   "rpc.lockd depends on the statd service, so monitored file locking on NFS shares would be affected.",
+   "Monitored file locking on NFS shares would be affected, because rpc.lockd depends on statd."
+  ],
+  [
+   "Other hosts are not told that this Mac restarted, so locks from before the crash may stay in place on them.",
+   "Other hosts are not told that this Mac restarted, so locks from before the crash may stay on them."
+  ],
+  [
+   "If this Mac is the NFS server, a Mac client that mounts with remote locks, the default, should fail with \"RPC prog. not avail\".",
+   "If this Mac is the NFS server, Mac clients mounting with remote locks, the default, should fail with \"RPC prog. not avail\"."
+  ],
+  [
+   "Lasting record of the monitored hosts. View it with rpc.statd -l.",
+   "Lasting record of the monitored hosts."
+  ],
+  [
+   "NFS configuration file. The nfs.statd options set the port, the transport and the log level.",
+   "NFS configuration; nfs.statd options set the port, transport and log level."
+  ],
+  [
+   "Process ID of the current statd daemon.",
+   "Process ID of the current statd."
+  ],
+  [
+   "Process ID of the current statd.notify daemon.",
+   "Process ID of the current statd.notify."
+  ],
+  [
+   "Shows the full error on Big Sur 11.1 and the commands that start statd on a Raspbian server.",
+   "Full error on Big Sur 11.1 and the commands that start statd on a Raspbian server."
+  ],
+  [
+   "Explains the lock options, the missing statd error, and how to check a server with rpcinfo.",
+   "Lock options, the missing statd error, and checking a server with rpcinfo."
+  ],
+  [
+   "Lists every nfs.statd option with its default value.",
+   "Every nfs.statd option with its default."
+  ],
+  [
+   "Describes the lock daemon that starts statd, and when it runs and exits.",
+   "The lock daemon that starts statd, and when it runs and exits."
+  ]
+ ]
+}

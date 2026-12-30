@@ -1,0 +1,25 @@
+{
+ "slug": "linkd",
+ "pairs": [
+  [
+   "Lets Siri and Shortcuts interact with apps through the App Intents interfaces that those apps provide.",
+   "Lets Siri and Shortcuts interact with apps through their App Intents interfaces."
+  ],
+  [
+   "Apple's man page also calls it AppIntentsDaemon. It runs as a launchd agent for the logged-in user. Its launchd job offers separate services for an app registry, automatic shortcuts, suggestions and a transcript. Its entitlements include launching apps and sending Apple events.",
+   "Apple's man page also calls this per-user launchd agent AppIntentsDaemon. It offers services for an app registry, automatic shortcuts, suggestions and a transcript, and its entitlements include launching apps and sending Apple events."
+  ],
+  [
+   "Probably Siri and Shortcuts lose access to the actions that apps offer through App Intents.",
+   "Siri and Shortcuts probably lose access to apps' App Intents actions."
+  ],
+  [
+   "On an iPadOS 27.2.1 system modified to run on other hardware, Control widgets crashed while linkd and siriactionsd were disabled. This was not tested on a Mac.",
+   "Control widgets crashed with linkd and siriactionsd disabled on iPadOS 27.2.1 modified to run on other hardware; not tested on a Mac."
+  ],
+  [
+   "Traces Control widget crashes to disabled linkd and siriactionsd services, on modified iPadOS rather than macOS.",
+   "Traces the Control widget crashes on modified iPadOS, not macOS, to the disabled services."
+  ]
+ ]
+}

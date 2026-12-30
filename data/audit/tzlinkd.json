@@ -1,0 +1,100 @@
+{
+ "slug": "tzlinkd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An entitled system client asks to change the time zone. The daemon then validates the time zone file and rewrites the link.",
+   "url": "https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.h",
+   "verdict": "supported",
+   "why": "The header says any sufficiently entitled client can overwrite the time zone link, and that a root daemon does the validation and file system work. It does not name tzlinkd. Its note that ENOTSUP is always returned on OS X looks outdated, because tzlink.c compiles the call for macOS.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Time zone changes made through Apple's tzlink call. The call returns the error EIO when it cannot communicate with the daemon.",
+   "url": "https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.h",
+   "verdict": "supported",
+   "why": "The header lists EIO as 'Failed to communicate with backing daemon.' The breakage follows directly from the call depending on that daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/timezone/localtime: The system time zone link. A developer who worked on iOS 27 reports that only tzlinkd moves it.",
+   "url": "https://github.com/owngoal-dev/icli/pull/2",
+   "verdict": "supported",
+   "why": "The pull request says the system time zone is the /var/db/timezone/localtime link and that only tzlinkd moves it. The work was done on iOS 27, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/db/timezone/zoneinfo: The time zone directory that the link points into. The tzset man page lists it.",
+   "url": "https://keith.github.io/xcode-man-pages/tzset.3.html",
+   "verdict": "overstated",
+   "why": "The tzset man page lists /var/db/timezone/zoneinfo as the 'time zone directory', but it does not say that a link points into it. It only mentions /etc/localtime as the local time zone file.",
+   "fix": "The time zone directory, as listed in the tzset man page.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"libutil: tzlink.h\" (null) is about this process (score 2/2). Apple's own description of the call, its checks and every error code it can return. Quote: It communicates with a root daemon that does the necessary validation and file system work.",
+   "url": "https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.h",
+   "verdict": "overstated",
+   "why": "The quote is accurate, but the header does not list every error code. It says 'And possibly others not documented here.' It also describes the tzlink call and an unnamed root daemon, not tzlinkd by name.",
+   "fix": "Apple's description of the tzlink call, the root daemon behind it, the file checks and the main error codes.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"libutil: tzlink.c\" (null) is about this process (score 2/2). Shows how a client sends the time zone name to the privileged Mach service and reads the reply. Quote: connection = xpc_connection_create_mach_service(TZLINK_SERVICE_NAME, NULL, XPC_CONNECTION_MACH_SERVICE_PRIVILEGED);",
+   "url": "https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.c",
+   "verdict": "supported",
+   "why": "The quoted line is in the source. The code sends the time zone name to the privileged Mach service and reads the error from the reply. It covers the client side and does not name tzlinkd, so the score should be 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"device timezone: read and set the system time zone\" (2026-10-04) is about this process (score 1/2). Developer notes on how tzlinkd, timed and notifyd interact. Tested on iOS 27, not on macOS. Quote: The system time zone is the /var/db/timezone/localtime link into /var/db/timezone/zoneinfo, and only tzlinkd moves it.",
+   "url": "https://github.com/owngoal-dev/icli/pull/2",
+   "verdict": "supported",
+   "why": "The quote, the date of Oct 4, 2026 and the iOS 27.0 test guest all match. The page covers tzlinkd, timed and notifyd together, and reports no macOS test.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

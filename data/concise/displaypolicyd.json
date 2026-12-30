@@ -1,0 +1,41 @@
+{
+ "slug": "displaypolicyd",
+ "pairs": [
+  [
+   "Probably applies system rules for displays and graphics processors, such as which GPU is in use on Macs with two. Apple does not document it.",
+   "Probably applies system rules for displays and GPUs, such as which GPU dual-GPU Macs use. Apple does not document it."
+  ],
+  [
+   "It is a root daemon that launchd starts at load and keeps alive. It links Apple's private GPUWrangler framework. Its private entitlements cover GPUWrangler, power assertions on lid close, and dark wake control, which suggests a link to graphics and closed-lid behavior. In 2020 and 2021, users of 2012 MacBook Pro models running patched Big Sur reported that automatic graphics switching failed while it ran.",
+   "This root daemon is started by launchd at load and kept alive. It links Apple's private GPUWrangler framework, and its private entitlements cover GPUWrangler, power assertions on lid close, and dark wake control, which suggests a link to graphics and closed-lid behavior."
+  ],
+  [
+   "The first release that included it is not known. A user listed its open files on macOS Mojave in an August 2020 report about Big Sur.",
+   "Its first release is not known. A user listed its open files on macOS Mojave in an August 2020 report about Big Sur."
+  ],
+  [
+   "If graphics switching fails on a 2012 MacBook Pro (MacBookPro9,1) running OpenCore Legacy Patcher, use a current build of the patcher. One affected user said a March 2021 build fixed it.",
+   "If graphics switching fails on a 2012 MacBook Pro (MacBookPro9,1) running OpenCore Legacy Patcher, use a current build; one affected user said a March 2021 build fixed it."
+  ],
+  [
+   "This applies only to Macs that run macOS through the patcher. The patcher changes how the Mac boots, so have a backup first.",
+   "Only for Macs that run macOS through the patcher. It changes how the Mac boots, so back up first."
+  ],
+  [
+   "Log file that a user saw the daemon hold open on macOS Mojave. Not confirmed on current versions.",
+   "Log file a user saw open on macOS Mojave; not confirmed on current versions."
+  ],
+  [
+   "Standard output log, seen open on macOS Mojave. Not confirmed on current versions.",
+   "Standard output log, seen open on Mojave; not confirmed on current versions."
+  ],
+  [
+   "State file, seen open on macOS Mojave. Its contents were not described.",
+   "State file, seen open on Mojave; contents not described."
+  ],
+  [
+   "Compares behavior with the daemon stopped and started, and lists the files it opened on Mojave.",
+   "Compares behavior with the daemon stopped and started, and lists its open files on Mojave."
+  ]
+ ]
+}

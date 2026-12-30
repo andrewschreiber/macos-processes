@@ -1,0 +1,45 @@
+{
+ "slug": "threadradiod",
+ "pairs": [
+  [
+   "Runs the Mac's side of Thread, the low-power wireless mesh network used by some smart home accessories, and talks to the Thread radio inside the Mac.",
+   "Runs the Mac's side of Thread, a low-power mesh network for some smart home accessories, using the built-in Thread radio."
+  ],
+  [
+   "One researcher describes it as a modified version of the OpenThread daemon. It runs as root, and launchd starts it only when another program connects to its Mach service, com.apple.wpantund.xpc. On an M6 Mac mini with Apple's N1 wireless chip, it opened its own channel to the Thread radio code in the chip's Bluetooth firmware. It also holds entitlements for Thread network credentials, Bluetooth and Wi-Fi.",
+   "One researcher describes it as a modified OpenThread daemon that runs as root, launched when a program connects to its Mach service, com.apple.wpantund.xpc, and holding entitlements for Thread network credentials, Bluetooth and Wi-Fi. On an M6 Mac mini with Apple's N1 wireless chip, it opened its own channel to the Thread radio code in the chip's Bluetooth firmware."
+  ],
+  [
+   "No source found says when the daemon first appeared. In June 2024, press reports said that M3 Macs contained a Thread radio that Apple had not announced.",
+   "No source found says when it first appeared. In June 2024, press reports said M3 Macs contained a Thread radio that Apple had not announced."
+  ],
+  [
+   "It starts on demand, not at boot, and nothing keeps it running. The system may stop it when it is idle and memory is low. It is therefore normal for it to be absent from the process list. This was observed on macOS 27.0.1.",
+   "It starts on demand, not at boot, and the system may stop it when it is idle and memory is low, so its absence is normal. Observed on macOS 27.0.1."
+  ],
+  [
+   "It is built to use the Mac's Thread radio, which is separate from Wi-Fi. Its entitlements also allow incoming and outgoing network connections and multicast. No source found describes its internet traffic, if any.",
+   "It is built to use the Thread radio, which is separate from Wi-Fi. Its entitlements also allow incoming and outgoing connections and multicast, but no source found describes any internet traffic."
+  ],
+  [
+   "HomeKit using Matter accessories over Thread. A researcher says this is currently the only thing that uses the daemon.",
+   "HomeKit using Matter accessories over Thread, currently its only user according to a researcher."
+  ],
+  [
+   "Quit the Home app. A researcher says the daemon will then likely stop on its own.",
+   "Quit the Home app; a researcher says the daemon will then likely stop."
+  ],
+  [
+   "You cannot control accessories from the Home app on this Mac until you open it again.",
+   "No accessory control from the Home app on this Mac until you reopen it."
+  ],
+  [
+   "Probably the Mac's own radio link to Thread accessories. Accessories reached through a home hub or another Thread border router may not depend on it.",
+   "Probably the Mac's own radio link to Thread accessories; those reached through a home hub or another Thread border router may not depend on it."
+  ],
+  [
+   "Shows with logs and the launchd job how the daemon starts and opens its channel to the N1 chip.",
+   "Logs and the launchd job showing how the daemon starts and opens its N1 channel."
+  ]
+ ]
+}

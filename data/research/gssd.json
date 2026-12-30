@@ -1,0 +1,94 @@
+{
+ "slug": "gssd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gives the macOS kernel access to the Generic Security Services API, so it can set up authenticated sessions, such as Kerberos sign-in for NFS network mounts.",
+ "summary_basis": "documented",
+ "role": "The kernel sends requests to gssd as Mach messages, and gssd sets up or accepts the security contexts on its behalf. In Apple's published NFS client code, the kernel passes each step of the Kerberos token exchange to gssd. The daemon is launched on demand and has no configuration options. Apple's man page says users should not run it manually.",
+ "features": [
+  "NFS network mounts that use Kerberos (sec=krb5)",
+  "Kerberos sign-in"
+ ],
+ "busy": [
+  {
+   "trigger": "The kernel needs a security context, for example when a Kerberos-protected share is mounted. launchd then starts gssd on demand.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c"
+  },
+  {
+   "trigger": "An NFS Kerberos negotiation fails or the server rejects a token. In older published kernel code, the client starts over and tries the next encryption type, with a new call to gssd.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c"
+  }
+ ],
+ "normal": "It is normal for gssd to come and go. Apple's published source says it waits a short time for more requests, then exits, and launchd starts it again when needed. The default wait in that source is 30 seconds.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "NFS mounts that use Kerberos cannot authenticate. In Apple's older published kernel code, a failed call to gssd returns an authentication error.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated June 29, 2006, and Apple's published gssd source carries a 2006-2017 copyright. A user log from Mac OS X 10.5 already shows the NFS client calling gssd.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c",
+   "title": "gssd.c, Apple's published source for gssd",
+   "site": "github.com",
+   "date": null,
+   "adds": "Shows the calls gssd accepts from the kernel, its idle exit, and its error logging.",
+   "quote": "Gssd is used to proxy requests from the kernel to set up or accept GSS security contexts.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.cl.cam.ac.uk/~mgk25/osx-kerberos-nfs.html",
+   "title": "OS X Kerberized NFS is incompatible with Active Directory",
+   "site": "cl.cam.ac.uk",
+   "date": null,
+   "adds": "Explains the encryption type mismatch that broke Kerberos NFS in OS X 10.10 and 10.11, fixed in macOS 10.12.",
+   "quote": "The list of supported RPCSEC_GSS encryption types in OS X (Darwin) can be seen for example in [gssd/gssd-64/gssd.c].",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c",
+   "title": "nfs_gss.c, Apple's published kernel NFS source",
+   "site": "github.com",
+   "date": null,
+   "adds": "Shows the kernel side: how the NFS client calls gssd, retries, and reports failures.",
+   "quote": "Make an upcall to the gssd using Mach RPC",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://pagure.io/freeipa/issue/2152",
+   "title": "#2152 NFS with IPA does not work on Mac",
+   "site": "pagure.io",
+   "date": "2011-12-02",
+   "adds": "Shows the log lines from a failed Kerberos NFS mount on Mac OS X 10.5. No fix was found.",
+   "quote": "nfs_gss_clnt_gssd_upcall: gssd port not valid",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

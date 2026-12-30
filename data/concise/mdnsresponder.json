@@ -1,0 +1,97 @@
+{
+ "slug": "mdnsresponder",
+ "pairs": [
+  [
+   "Looks up DNS names for apps, caches the answers, and runs Bonjour, which lets the Mac find and advertise services on the local network.",
+   "Looks up and caches DNS names for apps, and runs Bonjour, which finds and advertises services on the local network."
+  ],
+  [
+   "It starts at boot and runs as the _mdnsresponder user. It answers Multicast DNS queries on UDP port 5353 and sends both unicast and multicast DNS queries for other processes. Because apps hand their lookups to it, DNS traffic on the network usually comes from mDNSResponder and not from the app that asked. Tools such as dig and nslookup can still work when lookups through Apple's libraries fail.",
+   "It starts at boot and runs as the _mdnsresponder user."
+  ],
+  [
+   "First appeared in Mac OS X 10.2 Jaguar. OS X 10.10 Yosemite replaced it with discoveryd, which users linked to many network bugs. Apple brought mDNSResponder back in OS X 10.10.4 in June 2015.",
+   "First appeared in Mac OS X 10.2 Jaguar. OS X 10.10 Yosemite replaced it with discoveryd, which users linked to many network bugs, until 10.10.4 restored it in June 2015."
+  ],
+  [
+   "Network traffic from this process is expected, because it sends DNS queries for other apps. If dig or nslookup works but Safari and curl cannot resolve names, the system lookup path is failing, not the DNS server.",
+   "DNS traffic usually comes from this process, not the app that asked. If dig or nslookup works but Safari and curl cannot resolve names, the system lookup path is failing, not the DNS server."
+  ],
+  [
+   "Turns off Bonjour advertising only, not DNS or browsing: sudo defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool true, then reboot. Some apps may stop working properly.",
+   "Turns off only Bonjour advertising: sudo defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool true, then reboot. Some apps may stop working properly."
+  ],
+  [
+   "Uses UDP port 5353 for Multicast DNS on the local network. Sends DNS queries for apps to the configured DNS servers. It also queries _dns.resolver.arpa to see if a server offers encrypted DNS, and can upgrade to DNS over HTTPS or TLS.",
+   "Uses UDP port 5353 for Multicast DNS and queries the configured DNS servers. It also queries _dns.resolver.arpa to see if a server offers encrypted DNS, and can upgrade to DNS over HTTPS or TLS."
+  ],
+  [
+   "Blocked iCloud Private Relay names. One Pi-hole user on macOS 15.2 saw high CPU and failed sleep while mask.icloud.com was blocked. Another user with the same block did not.",
+   "Blocked iCloud Private Relay names. One Pi-hole user on macOS 15.2 saw high CPU and failed sleep with mask.icloud.com blocked; another with the same block did not."
+  ],
+  [
+   "The AlwaysAppendSearchDomains option is on. The man page says it creates extra DNS traffic and hurts battery life.",
+   "AlwaysAppendSearchDomains is on, which the man page says creates extra DNS traffic and hurts battery life."
+  ],
+  [
+   "For stale DNS answers, clear the cache: sudo killall -HUP mDNSResponder. Apple's archived article gives this command for OS X 10.10.4 or later.",
+   "For stale DNS answers, clear the cache: sudo killall -HUP mDNSResponder (for OS X 10.10.4 or later, per Apple's archived article)."
+  ],
+  [
+   "Cached answers are lost, so names are looked up again.",
+   "Cached answers are lost."
+  ],
+  [
+   "If lookups fail on macOS 27 while dig works, check the DNS servers for a bogus \"::\" entry. One user on 27.2 fixed this by setting DNS servers by hand.",
+   "If lookups fail on macOS 27 while dig works, check for a bogus \"::\" DNS server. One user on 27.2 fixed this by setting DNS servers by hand."
+  ],
+  [
+   "The Mac stops using DNS servers supplied by the network. Internal names, VPNs or public Wi-Fi sign-in pages may fail.",
+   "Network-supplied DNS servers go unused, so internal names, VPNs or public Wi-Fi sign-in pages may fail."
+  ],
+  [
+   "If CPU is high behind Pi-hole, set BLOCK_ICLOUD_PR to false so that mask.icloud.com resolves.",
+   "If CPU is high behind Pi-hole, set BLOCK_ICLOUD_PR to false so mask.icloud.com resolves."
+  ],
+  [
+   "Devices on that network can use iCloud Private Relay, so their Safari lookups may bypass Pi-hole filtering.",
+   "Safari lookups from devices on that network may bypass Pi-hole filtering through iCloud Private Relay."
+  ],
+  [
+   "If DNS dies after sleep on a Mac with Microsoft Defender, check for a newer Defender build. One user saw the failures stop when Defender was removed and return when it was reinstalled.",
+   "If DNS dies after sleep with Microsoft Defender installed, check for a newer build. One user saw failures stop when Defender was removed and return when it was reinstalled."
+  ],
+  [
+   "DNS lookups through the system fail, so browsers and most apps cannot reach servers by name.",
+   "System DNS lookups fail, so browsers and most apps cannot reach servers by name."
+  ],
+  [
+   "Bonjour discovery probably stops working. This may affect features that use Multicast DNS, such as AirPlay, Home Sharing and printer discovery.",
+   "Bonjour discovery probably stops, which may affect AirPlay, Home Sharing and printer discovery."
+  ],
+  [
+   "Sets the encrypted transport used to reach the DNS server: HTTPS or TLS.",
+   "Sets the encrypted DNS transport: HTTPS or TLS."
+  ],
+  [
+   "Sets the https:// URL of the DNS over HTTPS server. Required when the protocol is HTTPS.",
+   "Sets the https:// URL of the DNS over HTTPS server; required for HTTPS."
+  ],
+  [
+   "Compares several workarounds for failed lookups. Comments cover Defender, configd and later macOS 27 builds.",
+   "Compares workarounds for failed lookups, with comments on Defender, configd and later macOS 27 builds."
+  ],
+  [
+   "For developers with private domains: a reproduction, plus resolver file changes that worked for some commenters.",
+   "For developers with private domains: a reproduction and resolver file changes that worked for some commenters."
+  ],
+  [
+   "One user's trace of high CPU and failed sleep to blocked Private Relay names, with a dissenting reply.",
+   "One user traces high CPU and failed sleep to blocked Private Relay names; one reply dissents."
+  ],
+  [
+   "Collects reactions from the time Apple dropped discoveryd and brought this process back.",
+   "Collects reactions from when Apple dropped discoveryd for this process."
+  ]
+ ]
+}

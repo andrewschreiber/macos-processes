@@ -1,0 +1,37 @@
+{
+ "slug": "findmywidgetitems",
+ "pairs": [
+  [
+   "Probably the widget extension of the Find My app that supplies the Items widget, which shows where an AirTag or other item is.",
+   "Probably the Find My widget extension that supplies the Items widget, which shows where an AirTag or other item is."
+  ],
+  [
+   "It is an app extension inside FindMy.app and links WidgetKit, SwiftUI and AppIntents. Its entitlements cover the beacon manager and owner session services of searchpartyd, so it probably reads item data from that daemon. It also has entitlements for the Find My location and friendship services and for contacts. It runs in the App Sandbox and has no launchd job of its own.",
+   "This sandboxed extension inside FindMy.app links WidgetKit, SwiftUI and AppIntents, and has no launchd job of its own. Its entitlements cover contacts, the Find My location and friendship services, and the beacon manager and owner session services of searchpartyd, from which it probably reads item data."
+  ],
+  [
+   "To remove the widget, Control-click it and choose Remove Widget. To hide all desktop widgets, go to System Settings > Desktop & Dock > Widgets and clear On Desktop.",
+   "To remove the widget, Control-click it and choose Remove Widget. To hide all desktop widgets, clear On Desktop in System Settings > Desktop & Dock > Widgets."
+  ],
+  [
+   "The system probably starts it when a Find My Items widget needs new content.",
+   "Probably starts when a Find My Items widget needs new content."
+  ],
+  [
+   "If the Items widget misbehaves, Control-click it, choose Remove Widget, then add it again with Edit Widgets. Apple documents these controls, but no source confirms that this fixes a fault in this process.",
+   "If the widget misbehaves, Control-click it, choose Remove Widget, then add it again with Edit Widgets. Apple documents these controls, but no source confirms that this fixes a fault in this process."
+  ],
+  [
+   "You lose the widget's position and must choose its item again.",
+   "Loses the widget's position and chosen item."
+  ],
+  [
+   "The Find My Items widget would probably show old content or stay empty.",
+   "The Items widget would probably show old content or stay empty."
+  ],
+  [
+   "Apple's page on the Find My widgets, with a picture of the Items widget. It does not name the process.",
+   "Apple's page on the Find My widgets pictures the Items widget but does not name the process."
+  ]
+ ]
+}

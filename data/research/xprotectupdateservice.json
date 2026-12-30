@@ -1,0 +1,148 @@
+{
+ "slug": "xprotectupdateservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the malware rules used by XProtect, the malware protection built into macOS, up to date. It fetches new versions from iCloud or copies one that Software Update installed.",
+ "summary_basis": "reported",
+ "role": "Since macOS Sequoia, XProtect reads its rules from a bundle in /private/var/protected/xprotect. This service updates that copy. It asks Apple's iCloud servers for a newer version through CloudKit, and it can also copy in a newer bundle from the older location that Software Update maintains. The xprotect command-line tool is a front end to it.",
+ "features": [
+  "XProtect malware protection",
+  "The xprotect command in Terminal",
+  "Automatic security data updates"
+ ],
+ "busy": [
+  {
+   "trigger": "The scheduled check, which runs at least once a day and looks for a new version in iCloud.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/"
+  },
+  {
+   "trigger": "Installing a new XProtect bundle, either downloaded from iCloud or copied from the older location.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/"
+  },
+  {
+   "trigger": "Someone runs the xprotect command to check for or install an update.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/"
+  }
+ ],
+ "normal": "A short run about once a day is expected. In one published log, an update took about one second, and the service then waited for its next run 24 hours later.",
+ "fixes": [
+  {
+   "step": "Run \"xprotect version\" to see the installed version, then \"sudo xprotect check\" to see the version that iCloud offers.",
+   "risk": "Neither command installs anything. The check can return an error when the fault is on the iCloud side.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/"
+  },
+  {
+   "step": "If iCloud offers a newer version, run \"sudo xprotect update\" to install it.",
+   "risk": "It changes only the XProtect data. It does nothing if Apple has not released the new version in iCloud.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/"
+  },
+  {
+   "step": "If iCloud has no update, install the XProtect update offered by the softwareupdate command, then leave the Mac running. The service should copy it to the new location within about a day.",
+   "risk": "XProtect keeps using the older rules until the service has made the copy.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The XProtect rules in /private/var/protected/xprotect would probably stay at an old version, so newer known malware could be missed.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The xprotect check and xprotect update commands would probably fail, because they work through this service.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/protected/xprotect/XProtect.bundle",
+   "note": "The primary copy of the XProtect data since macOS Sequoia. This service updates it.",
+   "source_url": "https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/"
+  },
+  {
+   "path": "/Library/Apple/System/Library/CoreServices/XProtect.bundle",
+   "note": "The older location, updated by Software Update. The service can copy a newer version from here.",
+   "source_url": "https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/"
+  }
+ ],
+ "network": "It connects to Apple's iCloud servers through CloudKit to look for and download XProtect updates. The Mac does not need to be signed in to an Apple Account.",
+ "mdm": [],
+ "history": "macOS Sequoia introduced XProtect updates over iCloud, a new location for the data and the xprotect command. From macOS 15.2, a manual xprotect update could no longer install the copy delivered by Software Update.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/",
+   "title": "Yule log: XProtect updates and MACLs",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-24",
+   "adds": "Follows one complete run of the service through the log, from the iCloud check to the finished update.",
+   "quote": "macOS now runs a background XProtectUpdateService at least once a day",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/",
+   "title": "Why your Mac may struggle to update XProtect",
+   "site": "The Eclectic Light Company",
+   "date": "2026-11-04",
+   "adds": "Shows the iCloud errors that blocked updates on Sequoia 15.8, and which macOS versions were affected.",
+   "quote": "XProtectUpdateService appears able to use an updated secondary copy to update the primary location.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/",
+   "title": "How XProtect is updated",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-20",
+   "adds": "Compares the Software Update and iCloud routes, and explains the options of the xprotect command.",
+   "quote": "The xprotect command tool is a front man for the background service XProtectUpdateService.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/",
+   "title": "Explainer: How is XProtect's data updated?",
+   "site": "The Eclectic Light Company",
+   "date": "2025-10-11",
+   "adds": "Explains how the update process changed from Sequoia to Tahoe.",
+   "quote": "XProtectUpdateService runs and detects an update available from iCloud, so downloads and installs that in the new location.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2024/12/19/xprotect-has-changed-again-in-macos-sequoia-15-2/",
+   "title": "XProtect has changed again in macOS Sequoia 15.2",
+   "site": "The Eclectic Light Company",
+   "date": "2024-12-19",
+   "adds": "Records what changed in macOS 15.2. It describes the iCloud service without naming the process.",
+   "quote": "Sequoia obtains XProtect updates through a connection to iCloud",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

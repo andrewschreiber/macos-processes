@@ -1,0 +1,21 @@
+{
+ "slug": "cameraispd",
+ "pairs": [
+  [
+   "Probably runs the built-in camera on Apple silicon Macs. It appears to link the camera's image signal processor (ISP) to the macOS camera system.",
+   "Probably runs the built-in camera on Apple silicon Macs, apparently linking its image signal processor (ISP) to the macOS camera system."
+  ],
+  [
+   "launchd starts it as a system daemon under the account _cmiodalassistants, not as the logged-in user. It has entitlements for access to camera hardware drivers and the Neural Engine. It also has entitlements for camera extension settings, privacy permission checks and publishing system status. It links CoreMediaIO, the macOS framework for camera devices. We found no Apple description of its exact job.",
+   "launchd starts it as a system daemon under the account _cmiodalassistants; it links CoreMediaIO, the macOS camera framework, and has entitlements for camera hardware drivers, the Neural Engine, camera extension settings, privacy permission checks and publishing system status. We found no Apple description of its exact job."
+  ],
+  [
+   "Probably an app that is using the built-in camera.",
+   "Probably an app using the built-in camera."
+  ],
+  [
+   "Probably video from the built-in camera in all apps.",
+   "Probably built-in camera video in all apps."
+  ]
+ ]
+}

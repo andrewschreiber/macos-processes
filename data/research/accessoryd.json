@@ -1,0 +1,68 @@
+{
+ "slug": "accessoryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the system service that manages connections to hardware accessories, checks their authentication, and passes accessory information to other parts of macOS.",
+ "summary_basis": "inferred",
+ "role": "It is a root launchd daemon inside Apple's private CoreAccessories framework. Its Mach services cover accessory connection information, External Accessory, HID, Now Playing and accessory transport. Its entitlements include USB authentication and access to Apple's authentication coprocessor driver, which suggests that it helps verify accessories. It is a different process from accessoryupdaterd, which appears in many reports of high CPU use.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On iOS, a developer found that CoreAccessories could not open its transport server when this job was disabled, so accessory identification could not start. This was not tested on a Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/2707"
+  },
+  {
+   "what": "Mac features that rely on its External Accessory, HID or Now Playing services would probably lose their accessory connection.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-132467",
+   "component": "CoreAccessories",
+   "impact": "An app may be able to cause unexpected system termination or corrupt process memory. Apple names the component, not accessoryd itself.",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/tiann/iDroid/pull/2707",
+   "title": "location: let iOS use connected GPS accessories alongside Android location",
+   "site": "GitHub",
+   "date": "2026-12-16",
+   "adds": "Shows on iOS how accessoryd's Mach services are needed before an iAP2 accessory can be identified.",
+   "quote": "A virtual iAP2 receiver needs accessoryd even without a USB device.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/819144",
+   "title": "EASession(accessory:forProtocol:) always returns nil — MFI accessory iAP2",
+   "site": "Apple Developer Forums",
+   "date": "2026-04",
+   "adds": "An accessory developer uses the accessoryd-packets log from a sysdiagnose to debug a failed session.",
+   "quote": "We captured a sysdiagnose on-device and analysed the accessoryd-packets log.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

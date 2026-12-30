@@ -1,0 +1,179 @@
+{
+ "slug": "pkd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages app extensions (plug-ins) for the PlugInKit subsystem. It keeps the registry of extensions that apps and macOS provide, such as share, Quick Look and Finder extensions.",
+ "summary_basis": "documented",
+ "role": "pkd is a launch agent that runs as the logged-in user. Shortly after login, PlugInKit fills its registry, apparently from the LaunchServices database. It then keeps the registry current as apps with extensions are added or removed. The pluginkit command queries this registry and can make limited changes for debugging and development.",
+ "features": [
+  "Share menu extensions",
+  "Quick Look previews and thumbnails",
+  "Finder Sync extensions and Finder actions",
+  "Photos editing extensions",
+  "System Settings > General > Login Items & Extensions"
+ ],
+ "busy": [
+  {
+   "trigger": "Shortly after login, PlugInKit builds its registry and looks up extensions in batches.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/"
+  },
+  {
+   "trigger": "A new app with an extension is added. PlugInKit then runs discovery again for all extensions of the same type.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/"
+  },
+  {
+   "trigger": "Sharing a file or photo from some apps. One user saw high CPU use after sharing from Viber or Telegram.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251038868"
+  },
+  {
+   "trigger": "Possibly one installed app. One user said pkd seemed to slow down after they uninstalled Luminar. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/extreme-slowing-down-of-macbook-pro-due-to-pkd-process.2230242/page-2"
+  }
+ ],
+ "normal": "Extension discovery shortly after login, and again when an app with an extension is added or removed, is expected work.",
+ "fixes": [
+  {
+   "step": "Run \"pluginkit -m -v\" in Terminal to list the registered extensions and their paths. Look for one from an app you recently added or deleted.",
+   "risk": "None expected. This command only reads the registry.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/pluginkit.8.html"
+  },
+  {
+   "step": "Turn off a suspect extension in System Settings > General > Login Items & Extensions, then see if the problem stops.",
+   "risk": "The feature that the extension adds is not available while it is off.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/"
+  },
+  {
+   "step": "Remove a stale registration with \"pluginkit -r\" and the path of the extension.",
+   "risk": "The extension stops being registered. The change is not permanent: discovery can add it back if the file is still present.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/pluginkit.8.html"
+  },
+  {
+   "step": "To see what pkd is doing, enable info or debug logging for the com.apple.PlugInKit subsystem and read its log entries.",
+   "risk": "More log data is written while the higher level is on.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "setting": "No switch for pkd itself was found. Individual extensions can be turned off in System Settings > General > Login Items & Extensions.",
+ "breaks": [
+  {
+   "what": "Probably app extensions that PlugInKit manages: they could not be found or registered, so share, Finder and Quick Look extensions could fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/folders/",
+   "note": "pkd keeps working files and folders in a locked directory deep inside this location. The source does not give the exact path.",
+   "source_url": "https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AllowedExtensions (payload com.apple.NSExtension)",
+   "effect": "Lists the bundle identifiers of extensions that are allowed to run.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/nsextensionmanagement.md"
+  },
+  {
+   "key": "DeniedExtensions (payload com.apple.NSExtension)",
+   "effect": "Lists the bundle identifiers of extensions that are not allowed to run.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/nsextensionmanagement.md"
+  },
+  {
+   "key": "DeniedExtensionPoints (payload com.apple.NSExtension)",
+   "effect": "Blocks whole extension types. AllPublicExtensionPoints blocks all public types, including Apple's, but system-critical ones still run.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/nsextensionmanagement.md"
+  }
+ ],
+ "history": "The man page says pkd was introduced in OS X 10.9. It once had a -v option for more logging. The logging system now does this through the com.apple.PlugInKit subsystem.",
+ "cves": [
+  {
+   "id": "CVE-2022-32838",
+   "component": "PluginKit",
+   "impact": "An app may be able to read arbitrary files",
+   "fixed_in": "macOS Monterey 12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/102891"
+  },
+  {
+   "id": "CVE-2019-8715",
+   "component": "PluginKit",
+   "impact": "An application may be able to execute arbitrary code with system privileges",
+   "fixed_in": "Security Update 2019-001 (macOS Mojave 10.14.6) and Security Update 2019-006 (macOS High Sierra 10.13.6)",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103110"
+  },
+  {
+   "id": "CVE-2019-8708",
+   "component": "PluginKit",
+   "impact": "A local user may be able to check for the existence of arbitrary files",
+   "fixed_in": "Security Update 2019-001 (macOS Mojave 10.14.6) and Security Update 2019-006 (macOS High Sierra 10.13.6)",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103110"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/",
+   "title": "How PlugInKit enables app extensions",
+   "site": "The Eclectic Light Company",
+   "date": "2025-04-16",
+   "adds": "Explains startup and continuous discovery from log entries, and how LaunchServices damage affects extensions.",
+   "quote": "At the heart of PlugInKit is its management daemon pkd, in /usr/libexec",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/extreme-slowing-down-of-macbook-pro-due-to-pkd-process.2230242/",
+   "title": "Extreme slowing down of MacBook Pro due to pkd process",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Several users compare pkd slowdowns, suspected apps and workarounds. The cause is not confirmed.",
+   "quote": "I uninstalled Luminar and it looks like the pkd process slows down",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/828372",
+   "title": "AutoFill extension loading woes",
+   "site": "Apple Developer Forums",
+   "date": "2026-06",
+   "adds": "Shows real pkd log lines for an extension that is discovered on macOS 26.5, with replies from an Apple engineer.",
+   "quote": "pkd: (PlugInKit) [com.apple.PlugInKit:sandbox] issued file extension for",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1385332",
+   "title": "[mac] Remove com.apple.pluginkit.pkd access from content process",
+   "site": "Mozilla Bugzilla",
+   "date": "2017",
+   "adds": "Shows why Firefox blocked its sandboxed content process from reaching the pkd Mach service.",
+   "quote": "This mach service is used by PluginKit, which is an API used to allow 3rd party plugins in a process on macOS.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

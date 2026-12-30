@@ -1,0 +1,13 @@
+{
+ "slug": "icloudusernotificationsd",
+ "pairs": [
+  [
+   "Probably a background helper that shows system notifications about the user's iCloud account. Apple does not describe it publicly.",
+   "Probably shows system notifications about the user's iCloud account; Apple does not describe it publicly."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.icloudusernotification.agent, so other processes can send it requests. It ships inside Apple's private AOSAccounts framework. Its only entitlement is com.apple.private.notificationcenter-system, which suggests that it posts notifications as part of the system. No source found says which notifications it handles.",
+   "This launchd agent from Apple's private AOSAccounts framework runs as the logged-in user and takes requests from other processes through the Mach service com.apple.icloudusernotification.agent. Its only entitlement, com.apple.private.notificationcenter-system, suggests that it posts notifications as part of the system, but no source found says which ones it handles."
+  ]
+ ]
+}

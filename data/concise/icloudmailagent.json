@@ -1,0 +1,65 @@
+{
+ "slug": "icloudmailagent",
+ "pairs": [
+  [
+   "It is a launchd agent with no man page. It links Apple's mail frameworks, a categorization framework (MCCKitCategorization_macOS) and an iCloud framework (icloudMCCKit). Its entitlements cover Mail's protected storage, Apple accounts and push notifications, and its launchd job registers a push service named com.apple.aps.icloud.mcc. Apple does not describe the process publicly, so its link to Mail categories is inferred from these facts.",
+   "This launchd agent has no man page or public description from Apple, so its link to Mail categories is inferred from the frameworks it links: Apple's mail frameworks, MCCKitCategorization_macOS and icloudMCCKit. Its entitlements also cover Mail's protected storage and Apple accounts."
+  ],
+  [
+   "Users began to report high CPU use by this process in April 2025, right after macOS 15.4, the release that brought Mail categories to the Mac. No source found says when the process first shipped.",
+   "Users began to report high CPU use in April 2025, right after macOS 15.4 brought Mail categories to the Mac. No source found says when it first shipped."
+  ],
+  [
+   "On macOS 15.4, some users saw the load end by itself, after about half an hour in one case and many hours in others. One user suspected a one-time cleanup after the upgrade, but this is unconfirmed.",
+   "On macOS 15.4, some users saw the load end by itself, after about half an hour in one case and many hours in others. One user suspected a one-time cleanup after the upgrade (unconfirmed)."
+  ],
+  [
+   "Its launchd job and entitlements show that it uses the Apple Push Notification service, with a push service named com.apple.aps.icloud.mcc. It probably also contacts iCloud for mail category data. No source lists its server names.",
+   "Its launchd job and entitlements show that it uses the Apple Push Notification service, as com.apple.aps.icloud.mcc. It probably also contacts iCloud for category data, but no source lists its server names."
+  ],
+  [
+   "Mail is open after an update to macOS 15.4. Several users saw 150 to 500 percent CPU, and one saw it drop to 0 when Mail quit.",
+   "Mail is open after an update to macOS 15.4. Several users saw 150 to 500 percent CPU."
+  ],
+  [
+   "If you run macOS 15.7.2, update to 15.7.3 or later. A user in an Apple Community thread said that 15.7.3 ended the high CPU use.",
+   "On macOS 15.7.2, update to 15.7.3 or later, which ended the high CPU use for one user in an Apple Community thread."
+  ],
+  [
+   "This is a user report, not a fix that Apple has announced. It may not cover other causes.",
+   "Not a fix announced by Apple; may not cover other causes."
+  ],
+  [
+   "Keep the Mac awake and let the process finish. One user did this with the command caffeinate sleep 1d, and the load then fell to 0 on one MacBook.",
+   "Keep the Mac awake until the process finishes. One user ran caffeinate sleep 1d, and the load fell to 0 on one MacBook."
+  ],
+  [
+   "It can take many hours, with heat, fan noise and battery drain. An older MacBook in the same report needed 53 hours of CPU time. Keep the Mac on power.",
+   "Can take many hours, with heat, fan noise and battery drain, so stay on power. An older MacBook in the same report needed 53 hours of CPU time."
+  ],
+  [
+   "Quit Mail when you do not need it. One user saw the process drop to 0 percent CPU as soon as Mail quit.",
+   "Quit Mail when you do not need it. One user saw CPU use drop to 0 percent at once."
+  ],
+  [
+   "Mail does not fetch messages or run its rules while it is closed. The load may return when you open it.",
+   "No new messages or rules while Mail is closed; the load may return when you open it."
+  ],
+  [
+   "Sorting of iCloud Mail messages into categories in Mail would probably stop or fall out of date.",
+   "Mail's sorting of iCloud messages into categories would probably stop or fall out of date."
+  ],
+  [
+   "German thread with tests on several Macs: Safe Mode, no network, categories off, and how long the load lasted.",
+   "German thread with tests on several Macs: Safe Mode, no network, categories off, and load duration."
+  ],
+  [
+   "German thread on high CPU use in 15.7.2, with a report that 15.7.3 fixed it.",
+   "German thread on high CPU use in 15.7.2, reportedly fixed by 15.7.3."
+  ],
+  [
+   "For Hackintosh users only: one user says that updating the VirtualSMC kext ended the load on 15.4.1.",
+   "Hackintosh only: one user says updating the VirtualSMC kext ended the load on 15.4.1."
+  ]
+ ]
+}

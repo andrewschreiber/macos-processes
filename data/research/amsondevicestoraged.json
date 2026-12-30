@@ -1,0 +1,60 @@
+{
+ "slug": "amsondevicestoraged",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages encrypted on-device databases for Apple's media services software. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, from Apple's private OnDeviceStorage framework. It links AppleMediaServices and has entitlements for SQLite encryption, iCloud containers, push connections and background activity scheduling. A third-party page by the maker of the Bytetally network monitor says it handles database access credentials, size limits, expiry and removal of data after apps are uninstalled. That page cites no sources, so treat those details as unconfirmed.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Scheduled maintenance that launchd starts, roughly daily and weekly, according to a third-party page that cites no sources.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/amsondevicestoraged/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/System/Library/Preferences/Logging/Subsystems/com.apple.amsondevicestoraged.plist",
+   "note": "Unified logging configuration for its log subsystem, listed on macOS 15.4.1. This is a system file, not user data.",
+   "source_url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/"
+  }
+ ],
+ "network": "One Little Snitch user reported in December 2025 that it tried to contact bag.itunes.apple.com. A third-party page says it fetches an Apple Media Services configuration file, called a bag. Its entitlements also allow Apple push connections.",
+ "mdm": [],
+ "history": "Its logging subsystem was already present in macOS 15.4.1. No source found says which release first included it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://news.ycombinator.com/item?id=46372135",
+   "title": "I just opened Activity Monitor - a process called \"dasd\" is the 5th largest cons...",
+   "site": "Hacker News",
+   "date": "2025-12-26",
+   "adds": "Shows the host it tried to reach, in one user's Little Snitch list of Apple processes.",
+   "quote": "amsondevicestoraged -> bag.itunes.apple.com",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "title": "Accessing subsystem logging configurations used by the macOS unified logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-05-05",
+   "adds": "Explains logging subsystem configurations and lists the identifier for this process on macOS 15.4.1.",
+   "quote": "/System/Library/Preferences/Logging/Subsystems/com.apple.amsondevicestoraged.plist",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "packagethumbnailextension",
+ "pairs": [
+  [
+   "Probably makes Quick Look thumbnails for files that macOS treats as packages. Apple does not document this process, and we found no page that names it.",
+   "Probably makes Quick Look thumbnails for files macOS treats as packages. Apple does not document it, and we found no page naming it."
+  ],
+  [
+   "It is an Apple extension in the system ExtensionKit folder, and it links the QuickLookThumbnailing framework. Apple says that thumbnail extensions let the system and other apps show rich thumbnails instead of generic file icons. Its identifier points to packages, but it is not known if that means document packages, installer packages or both. It has no launchd job, so the system probably starts it on request.",
+   "This Apple extension in the system ExtensionKit folder links the QuickLookThumbnailing framework and has no launchd job, so the system probably starts it on request. Its identifier points to packages, but it is not known if that means document packages, installer packages or both."
+  ],
+  [
+   "Files that it handles would probably show a generic icon instead of a thumbnail of their contents.",
+   "Files it handles would probably show a generic icon instead of a thumbnail."
+  ]
+ ]
+}

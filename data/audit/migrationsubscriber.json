@@ -1,0 +1,61 @@
+{
+ "slug": "migrationsubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.migration-assistant.settings: Declaration that configures Migration Assistant when it runs during Setup Assistant. Needs macOS 26.4 or later and supervision. Its link to this process is inferred.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/migrationassistantsettings.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type, says it configures Migration Assistant during Setup Assistant, lists macOS 26.4.0 and later, and allows it only in supervised enrollment. The claim says the link to the process is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"MigrationAssistantSettings\" (2026) is about this process (score 0/2). Shows an example declaration and the status items a Mac reports. Does not name this process. Quote: This declaration allows the device management service to configure Migration Assistant when it runs during Setup Assistant on a Mac.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/migrationassistantsettings.md",
+   "verdict": "supported",
+   "why": "The quote is on the page. It shows an example declaration and names the StatusMigrationAssistantState and StatusMigrationAssistantReport status items. It does not name the process, as the description says, but it covers in depth the feature the process probably handles.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Managed Migration Assistant for macOS\" (2026-03-24) is about this process (score 0/2). Lists requirements, connection options and reporting for managed migration. Does not name this process. Quote: The declarative device status channel provides status insights during the migration.",
+   "url": "https://support.apple.com/guide/deployment/dep4f861792f/web",
+   "verdict": "supported",
+   "why": "The page lists requirements, connection options and status reporting, and is dated March 24, 2026. The quoted words are there, but the sentence continues with 'and additional details in a report after the transfer process completes', so the quote is cut short without changing its meaning. The page does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Managed Migration Assistant: Mac-to-Mac migration with Fleet\" (null) is about this process (score 0/2). Explains the unknown declaration type error on older Macs and other limits. Does not name this process. Quote: The `~/Library` folder always transfers. You cannot exclude it.",
+   "url": "https://fleetdm.com/guides/managed-migration-assistant-mac-to-mac-migration-with-fleet",
+   "verdict": "supported",
+   "why": "The page covers the Unknown Declaration Type error, says the declaration exists only on macOS 26.4 and later, lists items that cannot be migrated, and contains the ~/Library quote. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

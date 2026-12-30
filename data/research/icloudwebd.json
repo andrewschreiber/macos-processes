@@ -1,0 +1,38 @@
+{
+ "slug": "icloudwebd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The background daemon behind iCloud Web features. Probably helps your Mac answer search requests from iCloud.com for iCloud Drive and Photos.",
+ "summary_basis": "inferred",
+ "role": "Apple's man page says only that it backs iCloud Web features and has no configuration options. It runs as a launchd agent for the logged-in user. Its entitlements cover Spotlight search, Photos, file providers, push notifications and Apple's IDS device messaging. That fits Search on iCloud.com, where a trusted device answers searches from its local index, but Apple's pages do not name this process.",
+ "features": [
+  "iCloud.com",
+  "Search on iCloud.com",
+  "iCloud Drive",
+  "iCloud Photos"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when someone signed in to your account searches iCloud Drive or iCloud Photos on iCloud.com and this Mac supplies the results.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/security/sec0057159bf/web"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > your name > iCloud > Data Access on iCloud.com: Allow Search and Allow Data Access (macOS 26.4 or later). Apple does not say whether turning these off stops this process.",
+ "breaks": [
+  {
+   "what": "Probably this Mac could no longer provide search results for iCloud Drive and iCloud Photos on iCloud.com.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/102630"
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections, Apple push connections and IDS messaging. Apple says Search on iCloud.com sends its messages over IDS with end-to-end encryption. That this process carries them is an inference.",
+ "mdm": [],
+ "history": "The man page is dated August 1, 2025. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

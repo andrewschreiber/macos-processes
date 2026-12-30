@@ -1,0 +1,98 @@
+{
+ "slug": "dwell-control",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs Dwell, the accessibility feature that clicks, drags or scrolls when the pointer rests on an item for a set time.",
+ "summary_basis": "inferred",
+ "role": "Apple documents Dwell as a way to perform mouse actions with eye- or head-tracking technology, used with the Accessibility Keyboard. Apple's pages do not name this process. The link is inferred from its name, its accessibility entitlements and its AssistiveControlSupport framework. It is a launchd agent that runs as the logged-in user.",
+ "features": [
+  "Dwell",
+  "Accessibility Keyboard",
+  "Dwell status menu in the menu bar",
+  "System Settings > Accessibility > Keyboard"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the pointer clicks by itself when it rests on an item, choose Pause in the dwell actions. Dwell on any dwell action in the Accessibility Keyboard to resume.",
+   "risk": "Dwell actions stop until you resume. A person who depends on eye or head tracking cannot click by dwelling during that time.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac"
+  },
+  {
+   "step": "If you do not use Dwell, open System Settings > Accessibility > Keyboard, open the Accessibility Keyboard options, go to Dwell, and turn off the dwell options that are on.",
+   "risk": "Dwell actions may become unavailable. Check first that nobody who uses this Mac needs them to control the pointer.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Keyboard > Accessibility Keyboard options > Dwell",
+ "breaks": [
+  {
+   "what": "Clicking, dragging and scrolling by resting the pointer on an item would probably stop. This can leave a person who uses eye or head tracking without a way to click.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A September 2016 article described Dwell Control as a new section of the Accessibility preferences in macOS Sierra. It covers the feature, not this process.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/mac-help/mchl437b47b0/mac",
+   "title": "Use Dwell on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's guide to the feature: dwell actions, how to pause, and the menu bar and panel options.",
+   "quote": "When you turn on Accessibility Keyboard, you can use Dwell and perform mouse actions using eye- or head-tracking technology.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/mac-help/mchlae61a6de/mac",
+   "title": "Change Keyboard settings for accessibility on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Lists every Dwell option, including dwell time, movement tolerance and default action.",
+   "quote": "Post-action movement tolerance",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://mcmw.abilitynet.org.uk/how-to-use-dwell-in-macos-26-tahoe",
+   "title": "How to use Dwell in macOS 26 Tahoe",
+   "site": "mcmw.abilitynet.org.uk",
+   "date": "2025-11-14",
+   "adds": "Step-by-step setup guide for Dwell from an accessibility charity.",
+   "quote": "When you turn on the Accessibility Keyboard, the Dwell Home panel will appear on the screen.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://extensions.in.th/amitiae/2016/prefs/access_3.html",
+   "title": "eXtensions - Sunday 25 September 2016",
+   "site": "extensions.in.th",
+   "date": "2016-09-25",
+   "adds": "Describes Dwell Control when it was new in macOS Sierra.",
+   "quote": "Dwell Control is the latest addition to Accessibility preferences and complements the features in Switch Control.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

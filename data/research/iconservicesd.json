@@ -1,0 +1,121 @@
+{
+ "slug": "iconservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the shared icon cache in macOS. The system uses it to add and remove images in that cache, so that apps such as Finder can show icons quickly.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that starts at load and runs as the _iconservices user, not as root. It offers the Mach service com.apple.iconservices.store. According to The Eclectic Light Company, Finder asks IconServices for an icon, and IconServices calls iconservicesd to check the cache. A separate process, iconservicesagent, reads icon resources and generates the icon images.",
+ "features": [
+  "Finder icons",
+  "App icons",
+  "Document icons"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when many icons must be stored again, for example after the icon cache was deleted. The source describes iconservicesagent, not this daemon, as busy during a rebuild.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If icons stay wrong or generic, some users delete the main icon store at /Library/Caches/com.apple.iconservices.store with administrator rights, then restart and let macOS rebuild it. The instructions date from macOS Mojave.",
+   "risk": "It needs a sudo delete command, and a typing error can remove other data. The author says to make a full backup first. Icons need time to rebuild. Some users report that it did not help.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the shared icon cache is not updated, so icons could load slowly or appear generic or out of date.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Caches/com.apple.iconservices.store",
+   "note": "The main icon store. Permissions block normal access to it.",
+   "source_url": "https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/"
+  },
+  {
+   "path": "/private/var/folders/.../C/com.apple.iconservices",
+   "note": "Additional IconServices cache data. The middle of the path differs. The source does not say which process writes it.",
+   "source_url": "https://eclecticlight.co/2024/11/02/a-brief-history-of-icons-thumbnails-and-quicklook/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/",
+   "title": "How QuickLook provides thumbnails and previews",
+   "site": "The Eclectic Light Company",
+   "date": "2026-05-18",
+   "adds": "Explains how Icon Services, the thumbnail cache and QuickLook work together, step by step.",
+   "quote": "the primary purpose of iconservicesd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/",
+   "title": "Why doesn't that document's icon display properly? Beyond QuickLook",
+   "site": "The Eclectic Light Company",
+   "date": "2019-01-30",
+   "adds": "Traces how a document gets its icon, and covers clearing the caches, with warnings.",
+   "quote": "its main service, iconservicesd (also in /System/Library/CoreServices) to check its icon cache.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2019/02/01/clearing-the-icon-services-cache-in-mojave/",
+   "title": "Clearing the Icon Services Cache in Mojave",
+   "site": "Michael Tsai",
+   "date": "2019-02-01",
+   "adds": "Collects reader results from Mojave to Monterey, including cases where clearing the cache failed.",
+   "quote": "Apple still doesn't provide any tool to rebuild the IconServices cache.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/11/02/a-brief-history-of-icons-thumbnails-and-quicklook/",
+   "title": "A brief history of icons, thumbnails and QuickLook",
+   "site": "The Eclectic Light Company",
+   "date": "2024-11-02",
+   "adds": "Gives the history of Mac icons and shows where this daemon fits.",
+   "quote": "This calls on its main service, iconservicesd in /System/Library/CoreServices, to check its icon cache.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=220014",
+   "title": "[macOS] Deny mach-lookup to the service 'com.apple.iconservices.store' in the WebContent process",
+   "site": "WebKit Bugzilla",
+   "date": "2020-12-18",
+   "adds": "Shows why WebKit blocked its web content process from reaching this daemon's Mach service.",
+   "quote": "Deny mach-lookup to the service 'com.apple.iconservices.store' in the WebContent process",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

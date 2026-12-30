@@ -1,0 +1,74 @@
+{
+ "slug": "ssinvitationagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Respondus LockDown Browser says you must close SSInvitationAgent, quit LockDown Browser. Sign out of Messages and quit it, along with other messaging apps. In Activity Monitor, quit SSInvitationAgent and SSMenuAgent, then reopen LockDown Browser. Risk: You get no messages on this Mac until you sign in again. Quitting the agents may end a screen sharing session or lose a waiting invitation. You may have to quit them more than once.",
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598",
+   "verdict": "supported",
+   "why": "The article gives these steps: close LockDown Browser, sign out of and close Messages and other messaging apps, stop SSInvitationAgent and SSMenuAgent in Activity Monitor, then restart LockDown Browser. It also says you may need to force quit more than once. The page does not state the effect on sessions or invitations, but the risk text words that as a possibility.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If one person sends unwanted screen sharing invitations, hold the pointer over Decline in the invitation, click the menu button, then click Block User. Risk: That person can no longer send you these invitations. Check who it is before you block.",
+   "url": "https://support.apple.com/en-au/guide/messages/icht11883/26.0/mac/27",
+   "verdict": "supported",
+   "why": "Apple's page says that if you don't want someone to send you screen sharing invitations, hold the pointer over Decline in their invitation, click the Menu button, then click Block User. The page does not describe what happens after blocking, but the risk follows from its stated purpose.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"You must close SSInvitationAgent in a Mac\" (2026-04-23) is about this process (score 2/2). Explains why LockDown Browser names this process and gives the full steps to get past the prompt. Quote: The \"SSInvitationAgent\" is actually a component of other applications such as Apple Messages",
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598",
+   "verdict": "supported",
+   "why": "The title, the April 23, 2026 modified date and the quote match; the quoted sentence continues on the page. The article explains the LockDown Browser prompt and gives the full steps.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Respondus - Error \"SSInvitationAgent Error\" on Mac\" (2026-10-27) is about this process (score 2/2). Step-by-step help for the same LockDown Browser error, with a recent revision date. Quote: Locate the SSInvitationAgent and SSMenuAgent processes.",
+   "url": "https://tdx.msu.edu/TDClient/32/Portal/KB/PrintArticle?ID=1635",
+   "verdict": "supported",
+   "why": "The title, the quote and the October 27, 2026 modified date match. The article gives steps for the same LockDown Browser error.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Respondus Mac \"SSInvitationAgent\" Error\" (null) is about this process (score 2/2). Says when the error appears: while LockDown Browser starts up. Quote: The \"SSInvitationAgent\" error typically appears during the start up or launch phase",
+   "url": "https://services.gvsu.edu/TDClient/60/Portal/KB/ArticleDet?ID=24928",
+   "verdict": "supported",
+   "why": "The title and quote match. The page says the error appears when LockDown Browser starts up or launches.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

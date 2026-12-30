@@ -1,0 +1,29 @@
+{
+ "slug": "analyticsagent",
+ "pairs": [
+  [
+   "It is part of Apple's CoreAnalytics framework and runs as a launchd agent for the logged-in user. Its man page says it takes no arguments and that users should not launch it manually. Its entitlements include access to location, Apple account information, Bluetooth and read-only Biome data. An entitlement shows what it is allowed to reach, not what it collects.",
+   "Part of Apple's CoreAnalytics framework, it is a launchd agent that takes no arguments and, per its man page, should not be launched manually by users. Its entitlements allow, but do not prove, access to location, Apple account information, Bluetooth and read-only Biome data."
+  ],
+  [
+   "The man page says it first appeared in macOS 15.1 and iOS 18.1.",
+   "First appeared in macOS 15.1 and iOS 18.1, per its man page."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sharing analytics with Apple. Apple does not say that it stops this process, and Console can still show analytics data when sharing is off.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. Turning it off stops sharing with Apple, but Apple does not say it stops this process, and Console can still show analytics data."
+  ],
+  [
+   "The man page describes only a local handoff to analyticsd on the same Mac. No direct internet connection by this process is documented in the sources checked.",
+   "The man page describes only a local handoff to analyticsd; the sources checked document no direct internet connection."
+  ],
+  [
+   "Diagnostics and usage data from the user's session would probably not reach analyticsd.",
+   "Session diagnostics and usage data would probably not reach analyticsd."
+  ],
+  [
+   "When false, the Mac does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. Apple does not say that it stops this process.",
+   "When false, stops automatic submission of diagnostic reports to Apple (macOS 10.13 and later). Apple does not say it stops this process."
+  ]
+ ]
+}

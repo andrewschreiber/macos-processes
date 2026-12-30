@@ -1,0 +1,29 @@
+{
+ "slug": "osduihelper",
+ "pairs": [
+  [
+   "Draws on-screen graphics such as the volume and brightness overlays. On macOS 26 and later, Control Center reportedly draws the usual volume pop-up instead.",
+   "Draws the volume and brightness overlays. On macOS 26 and later, Control Center reportedly draws the usual volume pop-up instead."
+  ],
+  [
+   "It is the user interface helper of Apple's OSDFramework, and its man page says it is not meant to be run directly. launchd defines it as an agent for the logged-in user, reached through the Mach service com.apple.OSDUIHelper. The program still ships in macOS 27.3. One open source volume tool, whose author lists macOS 27 as tested, says it uses this helper to show the older square overlay.",
+   "Part of Apple's OSDFramework, it is a launchd agent for the logged-in user, reached through the Mach service com.apple.OSDUIHelper, and its man page says not to run it directly. It still ships in macOS 27.3, and one open source volume tool, whose author lists macOS 27 as tested, says it uses this helper to show the older square overlay."
+  ],
+  [
+   "The man page is dated November 2, 2016. In October 2025 a developer reported that the process was no longer running on macOS 26 after the overlay redesign. A later article says Control Center draws the volume pop-up there.",
+   "The man page is dated November 2, 2016. In October 2025 a developer reported that the process no longer ran on macOS 26 after the overlay redesign."
+  ],
+  [
+   "On macOS 15 and earlier, the built-in volume and brightness overlays do not appear. A developer killed the process for this reason, to show his own overlays.",
+   "On macOS 15 and earlier, the built-in volume and brightness overlays do not appear. A developer killed it to show his own overlays."
+  ],
+  [
+   "Third-party tools that ask this helper to draw the square overlay probably cannot show it.",
+   "Third-party tools that use this helper probably cannot show the square overlay."
+  ],
+  [
+   "Describes how a tool still uses this helper on recent macOS, and why it cannot show the newer banner.",
+   "Describes how a tool uses this helper on recent macOS, and why it cannot show the newer banner."
+  ]
+ ]
+}

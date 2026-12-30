@@ -1,0 +1,37 @@
+{
+ "slug": "viewbridgeauxiliary",
+ "pairs": [
+  [
+   "Probably a helper for ViewBridge, the private Apple framework that lets one process show its views inside another app's window.",
+   "Probably a helper for ViewBridge, Apple's private framework for showing one process's views inside another app's window."
+  ],
+  [
+   "It is an XPC service stored inside Apple's private ViewBridge framework. A 2016 reverse engineering article says an extension can vend its view through ViewBridge into a host app. No Apple description of this helper was found, so its exact share of that work is not known. Security tools have seen it register event taps, which are hooks that can observe input events.",
+   "A 2016 reverse engineering article says an extension can vend its view through ViewBridge into a host app, but no Apple description of this XPC service was found, so its exact share of that work is not known. Security tools have seen it register event taps, hooks that can observe input events."
+  ],
+  [
+   "An event tap alert that names this process is not proof of a keylogger. ReiKey users reported repeated alerts for it, and Binalyze AIR filters it out as a common system process. Check that the path is inside /System/Library/PrivateFrameworks/ViewBridge.framework and that Apple signed the file.",
+   "An event tap alert for this process is not proof of a keylogger: ReiKey users reported repeated alerts, and Binalyze AIR filters it out as a common system process. Check that the path is inside /System/Library/PrivateFrameworks/ViewBridge.framework and that Apple signed the file."
+  ],
+  [
+   "If ReiKey keeps alerting on this process, turn on its preference to ignore Apple signed processes. The developer added it in version 1.1.0 after this report.",
+   "If ReiKey keeps alerting on this process, turn on its preference to ignore Apple signed processes, added in version 1.1.0 after this report."
+  ],
+  [
+   "ReiKey then stays silent about event taps from every Apple signed process, not only this one.",
+   "Silences ReiKey for event taps from every Apple signed process."
+  ],
+  [
+   "Shows why an event tap monitor flagged this process and how the tool's developer handled it.",
+   "Why an event tap monitor flagged this process and how its developer responded."
+  ],
+  [
+   "Shows that a forensic collector leaves this process out of its event tap results.",
+   "A forensic collector leaves this process out of its event tap results."
+  ],
+  [
+   "For developers: a reproduced threading crash in the parent framework on macOS 27.3. It does not name this helper.",
+   "For developers: a reproduced threading crash in the parent framework on macOS 27.3; does not name this helper."
+  ]
+ ]
+}

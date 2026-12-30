@@ -1,0 +1,85 @@
+{
+ "slug": "pkd",
+ "pairs": [
+  [
+   "Manages app extensions (plug-ins) for the PlugInKit subsystem. It keeps the registry of extensions that apps and macOS provide, such as share, Quick Look and Finder extensions.",
+   "Keeps PlugInKit's registry of extensions that apps and macOS provide, such as share, Quick Look and Finder extensions."
+  ],
+  [
+   "pkd is a launch agent that runs as the logged-in user. Shortly after login, PlugInKit fills its registry, apparently from the LaunchServices database. It then keeps the registry current as apps with extensions are added or removed. The pluginkit command queries this registry and can make limited changes for debugging and development.",
+   "pkd is a launch agent that runs as the logged-in user. PlugInKit fills the registry apparently from the LaunchServices database, and the pluginkit command can query it and make limited changes for debugging and development."
+  ],
+  [
+   "The man page says pkd was introduced in OS X 10.9. It once had a -v option for more logging. The logging system now does this through the com.apple.PlugInKit subsystem.",
+   "The man page says pkd was introduced in OS X 10.9. Its former -v option for more logging was replaced by the com.apple.PlugInKit logging subsystem."
+  ],
+  [
+   "Extension discovery shortly after login, and again when an app with an extension is added or removed, is expected work.",
+   "Extension discovery is expected shortly after login and when an app with an extension is added or removed."
+  ],
+  [
+   "Shortly after login, PlugInKit builds its registry and looks up extensions in batches.",
+   "Shortly after login, PlugInKit builds its registry, looking up extensions in batches."
+  ],
+  [
+   "A new app with an extension is added. PlugInKit then runs discovery again for all extensions of the same type.",
+   "Adding an app with an extension makes PlugInKit rediscover all extensions of the same type."
+  ],
+  [
+   "Run \"pluginkit -m -v\" in Terminal to list the registered extensions with more detail. Look for one from an app you recently added or deleted.",
+   "Run \"pluginkit -m -v\" in Terminal to list registered extensions in detail, and look for one from an app you recently added or deleted."
+  ],
+  [
+   "None expected. The man page describes this as a query of registered extensions.",
+   "None expected; the man page describes this as a query."
+  ],
+  [
+   "Extensions are controlled in System Settings > General > Login Items & Extensions. Turning off a suspect one may show if it is the cause.",
+   "Turn off a suspect extension in System Settings > General > Login Items & Extensions, which may show if it is the cause."
+  ],
+  [
+   "The feature that the extension adds is probably not available while it is off.",
+   "The extension's feature is probably unavailable while it is off."
+  ],
+  [
+   "The extension stops being registered. The change is not permanent: discovery can add it back if the file is still present.",
+   "The extension is unregistered, but discovery can add it back if the file is still present."
+  ],
+  [
+   "To see what pkd is doing, enable info or debug logging for the com.apple.PlugInKit subsystem and read its log entries.",
+   "To see what pkd is doing, enable info or debug logging for the com.apple.PlugInKit subsystem and read its entries."
+  ],
+  [
+   "More log data is written while the higher level is on.",
+   "More log data is written meanwhile."
+  ],
+  [
+   "Probably app extensions that PlugInKit manages: they could not be found or registered, so share, Finder and Quick Look extensions could fail.",
+   "Probably app extensions: share, Finder and Quick Look extensions could fail because they could not be found or registered."
+  ],
+  [
+   "Lists the bundle identifiers of extensions that are allowed to run.",
+   "Lists bundle identifiers of extensions allowed to run."
+  ],
+  [
+   "Lists the bundle identifiers of extensions that are not allowed to run.",
+   "Lists bundle identifiers of extensions not allowed to run."
+  ],
+  [
+   "Blocks whole extension types. AllPublicExtensionPoints blocks all public types, including Apple's, but system-critical ones still run.",
+   "Blocks whole extension types. AllPublicExtensionPoints blocks all public types, including Apple's, except system-critical ones."
+  ],
+  [
+   "Explains startup and continuous discovery from log entries, and how LaunchServices damage affects extensions.",
+   "Explains startup and continuous discovery from logs, and how LaunchServices damage affects extensions."
+  ],
+  [
+   "Shows real pkd log lines for an extension that is discovered on macOS 26.5, with replies from an Apple engineer.",
+   "Shows pkd log lines for an extension discovered on macOS 26.5, with replies from an Apple engineer."
+  ],
+  [
+   "Shows why Firefox blocked its sandboxed content process from reaching the pkd Mach service.",
+   "Shows why Firefox blocked its sandboxed content process from the pkd Mach service."
+  ]
+ ]
+}

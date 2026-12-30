@@ -1,0 +1,190 @@
+{
+ "slug": "xprotect",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Main program of the XProtect app, known as XProtect Remediator. The app scans the Mac in the background for known malware and removes what it finds.",
+ "summary_basis": "reported",
+ "role": "The app holds separate scanning modules, most aimed at one malware family. Scans run as scheduled background activity, in paired sets as the user and as root. This is different from the XProtect check that runs when an app is first opened or has changed. Apple's guide says only that XProtect includes an engine that remediates infections and checks for them periodically.",
+ "features": [
+  "Built-in malware protection (XProtect)",
+  "XProtect Remediator background scans",
+  "Automatic security updates"
+ ],
+ "busy": [
+  {
+   "trigger": "The daily scan set, which is marked as intensive for both CPU and disk. It is dispatched when the Mac is awake, lightly loaded and on mains power.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/"
+  },
+  {
+   "trigger": "The weekly slow scan, when the modules are given time to finish. Daily sets are normally cut short by a timer.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/"
+  },
+  {
+   "trigger": "The Adload module, which has over 1,000 detection rules and takes a long time to scan.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/08/11/inside-xprotect-remediator-and-how-it-could-save-us-from-disaster/"
+  },
+  {
+   "trigger": "Several external disks or a long series of Time Machine backups. These Macs may complete few standard scans, as seen with version 151.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/"
+  }
+ ],
+ "normal": "A burst of CPU and disk work about once a day on mains power fits the reported schedule. A scan reported as PluginCanceled with status_code 30 was stopped by its timer. That status is not a malware detection.",
+ "fixes": [
+  {
+   "step": "If scans never run on a laptop, leave it awake, on mains power and lightly loaded. Daily and weekly scans do not run on battery.",
+   "risk": "No data risk. The scan uses CPU and disk while it runs, and the system still decides when it starts.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/"
+  },
+  {
+   "step": "If scans keep being canceled, eject old Time Machine or external volumes that you do not need mounted. One author found that this seemed to help with version 151.",
+   "risk": "Backups to an ejected disk stop until you connect it again.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Scheduled scans that find and remove malware already on the Mac would not run.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Apple/System/Library/CoreServices/XProtect.app",
+   "note": "The app itself, on the Data volume. It holds the scanning modules and is updated separately from macOS.",
+   "source_url": "https://eclecticlight.co/2026/09/28/silently-updated-security-data-files-in-golden-gate/"
+  },
+  {
+   "path": "/Library/Apple/System/Library/CoreServices/XProtect.app (bastion.sb and BastionMeta.plist inside)",
+   "note": "Bastion rules used by the separate XProtect Behaviour Service.",
+   "source_url": "https://eclecticlight.co/2026/09/28/silently-updated-security-data-files-in-golden-gate/"
+  },
+  {
+   "path": "/var/protected/xprotect/XPdb",
+   "note": "Database of the XProtect Behaviour Service. This process has an entitlement whose name refers to an XProtect database.",
+   "source_url": "https://eclecticlight.co/2026/09/28/silently-updated-security-data-files-in-golden-gate/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "XProtect Remediator first appeared in macOS 12.3 and was also brought to older systems back to Catalina. It succeeded the Malware Removal Tool. macOS 27.0 shipped with version 159, an Arm-only build. Since version 163, released on September 18, 2026, users can no longer start a scan by opening the app. Version 171 followed in November 2026.",
+ "cves": [
+  {
+   "id": "CVE-2024-40842",
+   "component": "XProtect",
+   "impact": "An app may be able to access user-sensitive data.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-40843",
+   "component": "XProtect",
+   "impact": "An app may be able to modify protected parts of the file system.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/",
+   "title": "Why your Mac may not scan for malware",
+   "site": "The Eclectic Light Company",
+   "date": "2026-11-05",
+   "adds": "Explains why scans are missed or cut short, and shows a log entry that names this process.",
+   "quote": "Attempts to run the XProtect app result in silent failure.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/09/25/xprotect-remediator-163-doesnt-run/",
+   "title": "XProtect Remediator 163 doesn't run",
+   "site": "The Eclectic Light Company",
+   "date": "2026-09-25",
+   "adds": "Describes what happens when you open the app by hand, with a reader report from macOS 27.0.",
+   "quote": "appears to open, then quits immediately without reporting any error",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/",
+   "title": "Last Week on My Mac: Does your laptop Mac get scanned for malware?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-01-11",
+   "adds": "Details the three scan schedules, the scan timer and the mains power rule on Tahoe.",
+   "quote": "XPR scans are CPU-intensive and involve heavy disk use as well.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/",
+   "title": "Watch your background: Scheduling XProtect Remediator scans",
+   "site": "The Eclectic Light Company",
+   "date": "2025-02-05",
+   "adds": "Shows how the system schedules and defers the user and root scans.",
+   "quote": "Once a day XPR runs a paired set of scans to detect and remove or remediate known malicious software.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/12/21/checking-malware-scans-is-very-different-in-xprocheck-version-2-0/",
+   "title": "Checking malware scans is very different in XProCheck version 2.0",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-21",
+   "adds": "Shows how to find past scan reports, even when the active log no longer holds them.",
+   "quote": "XProCheck will look for its scan reports in your Mac's active log.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/",
+   "title": "XProtect Remediator has changed its behaviour",
+   "site": "The Eclectic Light Company",
+   "date": "2025-03-11",
+   "adds": "Covers canceled scans, the timer log message and the link with many backup disks.",
+   "quote": "XP Timer fired, killing activity",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/",
+   "title": "What has happened with XProtect",
+   "site": "The Eclectic Light Company",
+   "date": "2026-09-16",
+   "adds": "Sorts out the different XProtect parts and what changed in macOS 27.",
+   "quote": "there's now no way to hasten an update manually in Golden Gate.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

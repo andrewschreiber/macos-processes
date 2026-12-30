@@ -1,0 +1,53 @@
+{
+ "slug": "tailspind",
+ "pairs": [
+  [
+   "Helper daemon for Apple's tailspin tool, which continuously samples process callstacks and selected kernel events so that recent system activity can be saved for diagnosis.",
+   "Helper daemon for Apple's tailspin tool, which continuously samples callstacks and selected kernel events to save recent activity for diagnosis."
+  ],
+  [
+   "The tailspin tool configures sampling into the kernel trace buffer. A saved file covers roughly the 20 seconds before the save. launchd runs tailspind as root, and Apple's man page says it should be used only by tailspin(1), not started by hand. Saved files can be viewed with ktrace, spindump or fs_usage.",
+   "launchd runs tailspind as root, and Apple's man page says only tailspin(1) should use it. Saved files cover roughly the 20 seconds before the save and open in ktrace, spindump or fs_usage."
+  ],
+  [
+   "sudo tailspin disable (turn it back on with sudo tailspin enable)",
+   "sudo tailspin disable (undo with sudo tailspin enable)"
+  ],
+  [
+   "Constant CPU use together with spindump, at least one core each, in one user's report on the macOS 10.14 beta. The report gives no cause.",
+   "Constant CPU use together with spindump, at least one core each, cause not given, in one user's macOS 10.14 beta report."
+  ],
+  [
+   "Probably saving a tailspin file and adding symbols to it, since tailspin does both and the daemon has a symbolication entitlement.",
+   "Probably saving and symbolicating a tailspin file, since tailspin does both and the daemon has a symbolication entitlement."
+  ],
+  [
+   "Run tailspin info in Terminal to see the current configuration. If collection is on and you do not need it, turn it off with sudo tailspin disable.",
+   "Check the configuration with tailspin info in Terminal. If collection is on and you do not need it, run sudo tailspin disable."
+  ],
+  [
+   "The setting persists across reboots and upgrade installs. Recent activity is then not recorded for later diagnosis of hangs. No source confirms that this cures high CPU use.",
+   "Persists across reboots and upgrade installs. Recent activity is not recorded for diagnosing hangs. No source confirms that this cures high CPU use."
+  ],
+  [
+   "If someone changed the sampling periods, filter or buffer size, run sudo tailspin reset to return to the system default.",
+   "If someone changed the sampling periods, filter or buffer size, restore the system default with sudo tailspin reset."
+  ],
+  [
+   "Removes all custom tailspin configuration.",
+   "Removes all custom configuration."
+  ],
+  [
+   "Probably the tailspin tool's functions, such as saving recent trace data, because tailspind is its helper daemon.",
+   "Probably the tailspin tool's functions, such as saving recent trace data."
+  ],
+  [
+   "Mirror of Apple's man page with every tailspin subcommand, sampling option and filter setting.",
+   "Mirror of Apple's man page with every subcommand, sampling option and filter setting."
+  ],
+  [
+   "Copy of a bug report to Apple about constant CPU use on the macOS 10.14 beta. No cause given.",
+   "Copy of the macOS 10.14 beta bug report to Apple about constant CPU use."
+  ]
+ ]
+}

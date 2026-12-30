@@ -1,0 +1,74 @@
+{
+ "slug": "com.apple.speech.speechsynthesisd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the Mac speaks when you do not expect it, VoiceOver may be on. Press Command-F5 to turn it off. Risk: People who depend on the VoiceOver screen reader lose spoken access to the Mac until it is turned on again.",
+   "url": "https://support.apple.com/en-gb/guide/mac-help/spch638/mac",
+   "verdict": "supported",
+   "why": "Apple's page says that if the Mac speaks when you have not set it to, VoiceOver may have been turned on inadvertently, and to press Command-F5 to turn it off. It calls VoiceOver the built-in screen reader, which fits the risk.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2017-2534, Speech Framework, An application may be able to escape its sandbox. Zero Day Initiative ties this CVE to speechsynthesisd., fixed in macOS Sierra 10.12.5, names-component",
+   "url": "https://support.apple.com/103450",
+   "verdict": "supported",
+   "why": "The Apple page lists CVE-2017-2534 under Speech Framework for macOS Sierra 10.12.4, with the impact 'An application may be able to escape its sandbox', fixed in 10.12.5. ZDI-17-347 lists this CVE and places the flaw in the speechsynthesisd service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2017-6977, Speech Framework, An application may be able to escape its sandbox. Zero Day Initiative ties this CVE to speechsynthesisd., fixed in macOS Sierra 10.12.5, names-component",
+   "url": "https://support.apple.com/103450",
+   "verdict": "supported",
+   "why": "The Apple page lists CVE-2017-6977 under Speech Framework for macOS Sierra 10.12.4, with the impact 'An application may be able to escape its sandbox', fixed in 10.12.5. ZDI-17-347 lists this CVE and places the flaw in the speechsynthesisd service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"(Pwn2Own) Apple macOS speechsynthesisd Unsigned Dylib Loading Privilege Escalation Vulnerability\" (2017-05-15) is about this process (score 2/2). Explains the 2017 library loading flaw in this service, with the disclosure timeline and credits. Quote: The issue results from the lack of proper validation of a library prior to loading it.",
+   "url": "https://zerodayinitiative.com/advisories/ZDI-17-347",
+   "verdict": "supported",
+   "why": "The title, the date of May 15, 2017 and the quote match. The advisory says the flaw exists within the speechsynthesisd service, and it includes a disclosure timeline and credits.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Working with audio from special and hidden sources\" (null) is about this process (score 1/2). Lists which processes play spoken audio on each macOS version up to 15, useful for audio capture. Quote: On MacOS 12 and lower, all text-to-speech audio is played by a system process.",
+   "url": "https://rogueamoeba.com/support/knowledgebase/?showArticle=LB2HiddenSources",
+   "verdict": "supported",
+   "why": "The title and quote match. The page lists captured audio sources by macOS version for text to speech, Siri and VoiceOver, and names com.apple.speech.speechsynthesisd among several processes.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "datetimeintentsextension",
+ "pairs": [
+  [
+   "Probably makes Date & Time settings, such as the clock and time zone, available as system actions through Apple's App Intents framework.",
+   "Probably offers Date & Time settings, such as the clock and time zone, as system actions through Apple's App Intents framework."
+  ],
+  [
+   "It is a sandboxed app extension in the system's ExtensionKit folder, with an Apple settings-intents identifier. It links App Intents, WidgetKit, CoreTime and SystemAdministration. Its entitlements refer to the time service, time zone updates, Location Services and writing admin configuration. That fits reading and changing Date & Time settings, but no Apple page found describes this process.",
+   "This sandboxed extension in the system's ExtensionKit folder has an Apple settings-intents identifier, links App Intents, WidgetKit, CoreTime and SystemAdministration, and has entitlements for the time service, time zone updates, Location Services and writing admin configuration. That fits reading and changing these settings, but no Apple page found describes the process."
+  ],
+  [
+   "Probably only actions that read or change Date & Time settings from outside System Settings would fail. This has not been tested.",
+   "Probably only actions that read or change Date & Time settings from outside System Settings; not tested."
+  ]
+ ]
+}

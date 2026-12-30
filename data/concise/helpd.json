@@ -1,0 +1,73 @@
+{
+ "slug": "helpd",
+ "pairs": [
+  [
+   "Manages the help content of macOS and installed apps. It registers each app's Help book and keeps the indexes that the help viewer uses.",
+   "Registers the Help books of macOS and installed apps and keeps the indexes that the help viewer uses."
+  ],
+  [
+   "Apple's man page says only that helpd is an agent that manages software documentation, and that users should not run it manually. Howard Oakley of The Eclectic Light Company describes it as an on-demand service that runs as the user. File system events activate it when an app is added to a watched Applications folder, and it then checks the app for a Help book. When a user opens a Help book, helpd supplies the stored data to the viewer app.",
+   "Apple's man page calls helpd an agent that manages software documentation and says users should not run it manually. Howard Oakley of The Eclectic Light Company describes it as an on-demand service that runs as the user, activated by file system events when an app is added to a watched Applications folder."
+  ],
+  [
+   "The help system was revised internally between macOS 10.13 and 10.13.4, and the contents of the helpd cache changed. In Ventura, Apple revised help again and renamed HelpViewer to Tips.",
+   "The help system and the contents of the helpd cache changed between macOS 10.13 and 10.13.4. In Ventura, Apple revised help again and renamed HelpViewer to Tips."
+  ],
+  [
+   "It runs on demand, and most of its work happens in the background. One 2023 test found that it can take about ten seconds to deal with a Help book.",
+   "It runs on demand, mostly in the background. One 2023 test found that it can take about ten seconds to deal with a Help book."
+  ],
+  [
+   "Its cache folder on macOS 13.3.1 held a record of the last connection to help.apple.com. Many Help books use online content, which helpd is reported to refresh. No source found gives a full list of servers.",
+   "Its cache folder on macOS 13.3.1 recorded the last connection to help.apple.com. helpd is reported to refresh the online content that many Help books use. No full list of servers was found."
+  ],
+  [
+   "An app is added to /Applications or /Applications/Utilities, and helpd checks it for a Help book to register.",
+   "An app is added to /Applications or /Applications/Utilities, and helpd checks it for a Help book."
+  ],
+  [
+   "Help with online content is opened, and helpd refreshes and updates its databases.",
+   "Help with online content is opened, and helpd updates its databases."
+  ],
+  [
+   "Some Big Sur users reported long periods of high CPU use that began again when they opened the Help menu of any app.",
+   "Some Big Sur users reported long periods of high CPU use that restarted when they opened any app's Help menu."
+  ],
+  [
+   "In Ventura, if a new or updated app shows a help error, leave its Help menu alone for ten minutes, then retry.",
+   "In Ventura, if a new or updated app shows a help error, avoid its Help menu for ten minutes, then retry."
+  ],
+  [
+   "No data risk. The advice was written for Ventura and may not help on other versions. Apps outside the watched folders may not be registered.",
+   "No data risk. Written for Ventura; may not help on other versions. Apps outside the watched folders may not be registered."
+  ],
+  [
+   "Run hiutil -P in Terminal as the affected user. It ends Help Viewer and helpd if they are running, then purges the help caches.",
+   "Run hiutil -P in Terminal as the affected user to end Help Viewer and helpd if running, then purge the help caches."
+  ],
+  [
+   "Open help windows close, and the help indexes must be built again. The man page used here dates from 2019, so check man hiutil on your Mac first.",
+   "Open help windows close, and help indexes must be rebuilt. The man page used dates from 2019, so check man hiutil first."
+  ],
+  [
+   "Help content opened from an app's Help menu would probably be missing or out of date, because the viewer relies on data from helpd.",
+   "Help opened from an app's Help menu would probably be missing or out of date, because the viewer relies on helpd's data."
+  ],
+  [
+   "Help cache with indexes, databases and property lists. On macOS 13.3.1 it held Cache.db, HelpCache.plist, HSTS.plist and an index.spotlightV3 folder.",
+   "Help cache. On macOS 13.3.1 it held Cache.db, HelpCache.plist, HSTS.plist and an index.spotlightV3 folder."
+  ],
+  [
+   "Follows a Help book from app install to display, and explains why help fails for new or updated apps.",
+   "Follows a Help book from install to display and explains why help fails for new or updated apps."
+  ],
+  [
+   "Puts helpd in the longer story of Mac help, up to the Tips app in Sequoia.",
+   "Traces the history of Mac help up to the Tips app in Sequoia."
+  ],
+  [
+   "Covers help problems in Big Sur and the lack of a way to force helpd to update.",
+   "Covers Big Sur help problems and the lack of a way to force helpd to update."
+  ]
+ ]
+}

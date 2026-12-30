@@ -1,0 +1,27 @@
+{
+ "slug": "sportsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles sports data in the background for Apple apps, with updates arriving through Apple's push service. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "launchd runs it as an agent for the logged-in user, under the job com.apple.sportsd. It links Apple's private SportsKit framework, along with ApplePushService, AppleMediaServices and BackgroundSystemTasks. Its Mach services include one for push messages and one with \"session\" in its name, which suggests that other software connects to it to follow sports sessions. No public description of its exact job was found.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably incoming push messages. It has push entitlements and a push Mach service, and one entitlement name suggests that pushes can reach it during dark wake, when the display is off.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Probably receives messages from the Apple Push Notification service, based on its push entitlements and Mach service. The links to AppleMediaServices suggest requests to Apple media servers too. No source confirms specific hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

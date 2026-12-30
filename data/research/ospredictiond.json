@@ -1,0 +1,35 @@
+{
+ "slug": "ospredictiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A background daemon that predicts operating system conditions, according to its man page. Apple does not say there which conditions it predicts.",
+ "summary_basis": "documented",
+ "role": "launchd manages it as a system daemon that runs as root. Its job registers OSIntelligence services named battery, charging and lastlock, so its predictions probably concern power and device use. Its entitlements cover usage history, visited locations, calendars and Low Power Mode, which are probably inputs or controls for those predictions. One developer reports that the macOS 27.3 build registers the battery and charging services but never starts them, so the names alone do not prove that a Mac uses them.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 6, 2021. No source found says which macOS version first included the daemon.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/summythq/anathema/pull/537",
+   "title": "apply: drop two names from ospredictiond's job that it never opens",
+   "site": "GitHub",
+   "date": "2026-12-24",
+   "adds": "Tests on a non-Apple PC: how dasd waits for a charging prediction. It edits a system job, so not general advice.",
+   "quote": "The macOS build of ospredictiond has classes for both services, but `main` starts only the other two.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

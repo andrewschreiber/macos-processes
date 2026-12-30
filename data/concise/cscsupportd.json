@@ -1,0 +1,17 @@
+{
+ "slug": "cscsupportd",
+ "pairs": [
+  [
+   "System check daemon that listens for requests to return a system property. Apple's manual does not say which property or who asks for it.",
+   "Daemon that listens for requests to return a system property; Apple's manual does not say which or who asks."
+  ],
+  [
+   "The manual page is dated August 3, 2018. An online archive has a copy of it from macOS Mojave, so the daemon dates back at least to that release.",
+   "The manual page is dated August 3, 2018, and an archived copy comes from macOS Mojave, so the daemon dates back at least to that release."
+  ],
+  [
+   "Archived copy of Apple's manual page, showing that the daemon was already documented in macOS Mojave.",
+   "Archived copy of Apple's manual page from macOS Mojave."
+  ]
+ ]
+}

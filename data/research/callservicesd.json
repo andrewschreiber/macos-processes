@@ -1,0 +1,113 @@
+{
+ "slug": "callservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps track of the state of calls on the Mac. FaceTime, iPhone calls relayed to the Mac, and apps that use CallKit probably depend on it.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the call server, the system daemon responsible for maintaining call state. It has no configuration options, and Apple says users should not run it by hand. It runs as an agent for the logged-in user. Its launchd job registers services for CallKit, FaceTime wake messages, group activities and conversation accessibility.",
+ "features": [
+  "FaceTime",
+  "Phone app",
+  "Calls from iPhone",
+  "SharePlay and group activities",
+  "Calling apps that use CallKit"
+ ],
+ "busy": [
+  {
+   "trigger": "Memory use grew to several gigabytes after a moderately long FaceTime call, according to a user on macOS Monterey in November 2021.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/11/15/montereys-memory-leak-and-how-to-avoid-it/"
+  },
+  {
+   "trigger": "High CPU while the Music app was open. One Monterey user saw the process go away when Music quit and the load return when Music reopened.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/facetime-memory-leak.2321051/"
+  },
+  {
+   "trigger": "High CPU together with soagent. A 2015 bug report for Mac OS X 10.10.2 describes both processes often hanging at full load.",
+   "basis": "reported",
+   "source_url": "https://www.openradar.appspot.com/20449610"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If CPU use stays high, try removing the Google account in the Internet Accounts settings, then add it again. This helped some users on an older macOS version.",
+   "risk": "Contacts, calendars and mail from that account leave the Mac until you add it again. Items not yet synced could be lost.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250717802"
+  },
+  {
+   "step": "If CPU use is high while Music is open, quit Music and check whether the load drops. This is a test from one user's report, not a confirmed fix.",
+   "risk": "Playback stops. The load may return when Music opens again.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/facetime-memory-leak.2321051/"
+  }
+ ],
+ "setting": "FaceTime > Settings > General > deselect Calls From iPhone. This stops iPhone calls on the Mac. It is not a switch for the process or for FaceTime calls.",
+ "breaks": [
+  {
+   "what": "The system loses the daemon that maintains call state.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "FaceTime calls and iPhone calls on the Mac would probably fail or not ring, because the process hosts the FaceTime wake and call services.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Third-party calling apps that use CallKit would probably lose system call handling, because the process hosts the CallKit services.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "SharePlay and other group activities would probably stop working, because the process hosts the group activities conversation service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably uses Apple's push notification service for incoming calls. This is inferred from its push entitlements and its FaceTime wake services. No source with a list of hosts was found.",
+ "mdm": [],
+ "history": "It was already present in OS X Yosemite: a 2015 bug report names it on version 10.10.2. The man page is dated November 14, 2016.",
+ "cves": [
+  {
+   "id": "CVE-2015-3785",
+   "component": "Telephony",
+   "impact": "A local attacker can place phone calls without the user's knowledge when using Continuity",
+   "fixed_in": "OS X El Capitan 10.11",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103562"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.openradar.appspot.com/20449610",
+   "title": "rdar://20449610: Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage",
+   "site": "Open Radar",
+   "date": "2015",
+   "adds": "Public copy of a bug report to Apple about high CPU in callservicesd and soagent.",
+   "quote": "Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2021/11/15/montereys-memory-leak-and-how-to-avoid-it/",
+   "title": "Monterey's memory leak and how to avoid it",
+   "site": "The Eclectic Light Company",
+   "date": "2021-11-15",
+   "adds": "A reader comment reports the memory growth after FaceTime. The article itself covers a different leak.",
+   "quote": "After finishing up a moderately long facetime call, callservicesd ends up using multiple gigabytes of ram",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

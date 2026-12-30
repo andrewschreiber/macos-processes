@@ -1,0 +1,35 @@
+{
+ "slug": "startupdiskhelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Changing the startup disk in System Settings would probably fail, because the pane relies on this helper for its privileged operations.",
+   "url": "https://www.unix.com/man-page/mojave/8/startupdiskhelper/",
+   "verdict": "supported",
+   "why": "The page says the helper is used by the Startup Disk preference pane for privileged operations, and the claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mojave man page for startupdiskhelper\" (2016-11-11) is about this process (score 2/2). A copy of Apple's own short man page, which macOS 27.3 no longer includes. Quote: startupdiskhelper -- helper for the Startup Disk preference pane.",
+   "url": "https://www.unix.com/man-page/mojave/8/startupdiskhelper/",
+   "verdict": "supported",
+   "why": "The page is the Mojave man page for startupdiskhelper, dated November 11, 2016, and contains the quoted line. The page itself cannot confirm that macOS 27.3 lacks the man page.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

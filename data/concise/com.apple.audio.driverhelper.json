@@ -1,0 +1,25 @@
+{
+ "slug": "com.apple.audio.driverhelper",
+ "pairs": [
+  [
+   "Probably a Core Audio helper that checks audio driver plug-ins for the Mac's sound system. Logs show it reporting which system services a plug-in needs to reach through the sandbox.",
+   "Probably a Core Audio helper that checks audio driver plug-ins and reports which system services they need through the sandbox."
+  ],
+  [
+   "It is an XPC service inside Apple's CoreAudio framework, so it runs on request and has no launchd job of its own. In a 2017 log it named the AirPlay.driver and InstantOn.driver plug-ins and listed the Mach services each one needed the sandbox opened for. Its only entitlement refers to a protected storage class named AudioSettings, which suggests that it works with protected audio settings. No Apple document that describes it was found.",
+   "It is an XPC service inside Apple's CoreAudio framework, so it runs on request and has no launchd job; no Apple document describing it was found. A 2017 log names the AirPlay.driver and InstantOn.driver plug-ins and the Mach services each needed, and its only entitlement, for a protected storage class named AudioSettings, suggests that it works with protected audio settings."
+  ],
+  [
+   "The app that owns the plug-in loses its audio features until you reinstall it. A log line that names a plug-in does not prove that the plug-in is at fault.",
+   "The app loses its audio features until reinstalled. Being named in the log does not prove the plug-in is at fault."
+  ],
+  [
+   "Shows this process's log messages about plug-ins, and a no-sound problem that several users fixed by removing a driver.",
+   "Shows its log messages about plug-ins and a no-sound problem that several users fixed by removing a driver."
+  ],
+  [
+   "Has a log with this process's preference and missing-file errors. The thread does not explain them or blame this process.",
+   "Logs this process's preference and missing-file errors, without explaining them or blaming it."
+  ]
+ ]
+}

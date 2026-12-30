@@ -1,0 +1,37 @@
+{
+ "slug": "previewshell",
+ "pairs": [
+  [
+   "Probably the macOS host for Xcode Previews. It appears to launch and manage the processes that draw live SwiftUI and other interface previews in the Xcode canvas.",
+   "Probably the macOS host for Xcode Previews, which appears to manage the processes that draw live interface previews, including SwiftUI."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, from the job com.apple.previewshellapp. Its Mach service names refer to pipes between a host, a shell and an agent, which suggests that it passes messages between Xcode and the preview processes. Its entitlements let it launch and terminate other processes, and one is a RunningBoard assertion named for Xcode Previews. Apple has no man page for it, so its exact duties are not confirmed.",
+   "This launchd agent runs as the logged-in user from the job com.apple.previewshellapp, and its Mach service names suggest that it passes messages between Xcode and the preview processes. Its entitlements let it launch and terminate other processes, and one is a RunningBoard assertion named for Xcode Previews; Apple has no man page for it, so its exact duties are not confirmed."
+  ],
+  [
+   "Probably when Xcode loads or refreshes a preview in the canvas.",
+   "Probably when Xcode loads or refreshes a preview."
+  ],
+  [
+   "If Xcode shows \"PreviewShell quit unexpectedly\" and the canvas stays broken, run: xcrun simctl --set previews shutdown all. Then reload the preview. An Apple engineer gave this step for Xcode 16.",
+   "If Xcode shows \"PreviewShell quit unexpectedly\" and the canvas stays broken, run: xcrun simctl --set previews shutdown all. Then reload the preview, as an Apple engineer advised for Xcode 16."
+  ],
+  [
+   "It shuts down all simulators in the previews device set, so running previews stop. It acts on simulators and may not help with previews that run directly on the Mac.",
+   "Shuts down all simulators in the previews device set, stopping running previews. May not help with previews that run directly on the Mac."
+  ],
+  [
+   "Quit Xcode and open it again. The Apple engineer in the thread confirmed that this also works around the broken canvas.",
+   "Quit and reopen Xcode, a workaround the Apple engineer also confirmed."
+  ],
+  [
+   "Xcode Previews that run on the Mac would probably fail to load or update in the canvas.",
+   "Xcode Previews that run on the Mac would probably fail to load or update."
+  ],
+  [
+   "An Apple engineer confirms a known issue in Xcode 16, and developers compare workarounds. The macOS version is not stated.",
+   "An Apple engineer confirms a known Xcode 16 issue, and developers compare workarounds; the macOS version is not stated."
+  ]
+ ]
+}

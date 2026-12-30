@@ -1,0 +1,67 @@
+{
+ "slug": "appleaccounttransparencyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Stores and retrieves Apple Account transparency events for the signed-in user, and hands them to approved system software that asks for them.",
+ "summary_basis": "documented",
+ "role": "It is a per-user agent that launchd starts on demand. Other software reaches it only through the com.apple.appleaccount.transparency Mach service. Clients with the basic entitlement can fetch the user's events, while clients that also hold a utility entitlement can create, change and delete them. Apple's man page does not say what counts as a transparency event or which apps show them.",
+ "features": [
+  "Apple Account"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "System software that asks this service for Apple Account transparency events would probably get no answer. Which visible features depend on it is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.appleaccount.transparency/transparency.db",
+   "note": "SQLite database that keeps the transparency events for the current user.",
+   "source_url": "https://manp.gs/mac/8/appleaccounttransparencyd"
+  },
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.appleaccounttransparencyd.plist",
+   "note": "The launchd property list that registers the agent.",
+   "source_url": "https://manp.gs/mac/8/appleaccounttransparencyd"
+  }
+ ],
+ "network": "Its entitlements allow outgoing network connections and Apple Push Notification service connections, and it registers a Mach service whose name ends in .aps. The servers it contacts and the reason are not documented.",
+ "mdm": [],
+ "history": "The man page is dated March 10, 2026. A MacRumors forum commenter listed an Apple Account Transparency daemon as new in the iOS 26.5 betas. The first macOS version that included it is not confirmed.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://manp.gs/mac/8/appleaccounttransparencyd",
+   "title": "APPLEACCOUNTTRANSPARENCYD(8)",
+   "site": "manp.gs",
+   "date": "2026-03-10",
+   "adds": "Web copy of Apple's man page, with the entitlements that clients need and the database path.",
+   "quote": "Apple Account Transparency daemon",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  },
+  {
+   "url": "https://www.macrumors.com/2026/05/08/apple-seeds-ios-26-5-rc-2/",
+   "title": "Apple Seeds Second iOS 26.5 and iPadOS 26.5 Release Candidates to Developers",
+   "site": "MacRumors",
+   "date": "2026-05-08",
+   "adds": "A reader comment, not the article, lists the daemon among changes found in the iOS 26.5 betas.",
+   "quote": "AppleAccountTransparency daemon introduced.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

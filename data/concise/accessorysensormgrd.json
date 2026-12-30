@@ -1,0 +1,25 @@
+{
+ "slug": "accessorysensormgrd",
+ "pairs": [
+  [
+   "Schedules the sensors in AirPods and other audio accessories, and works with Exclave to process their data for what Apple calls intelligent features.",
+   "Schedules sensors in AirPods and other audio accessories, and processes their data with Exclave for what Apple calls intelligent features."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.AccessorySensorManager. Its man page says it takes no arguments and that users should not launch it manually. Apple does not say which features depend on it. In August 2026, 9to5Mac and MacRumors reported code in macOS 26.7 prerelease builds that ties the similarly named AccessorySensorMgrd and AccessorySensorManager to unreleased AirPods with cameras.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.AccessorySensorManager, takes no arguments and, per its man page, should not be launched manually. In August 2026, 9to5Mac and MacRumors reported code in macOS 26.7 prerelease builds that ties the similarly named AccessorySensorMgrd and AccessorySensorManager to unreleased AirPods with cameras."
+  ],
+  [
+   "The man page says it first appeared in macOS 16.0, the version Apple released as macOS 26. The page is dated February 4, 2025.",
+   "Its man page, dated February 4, 2025, says it first appeared in macOS 16.0, released as macOS 26."
+  ],
+  [
+   "Probably the features that need sensor data from AirPods or other audio accessories on this Mac. Apple does not list them.",
+   "Probably features that need sensor data from AirPods or other audio accessories; Apple does not list them."
+  ],
+  [
+   "Details the related AccessorySensorManager framework: capture modes, calibration and person detection. Apple has not confirmed it.",
+   "Details the related AccessorySensorManager framework: capture modes, calibration and person detection. Not confirmed by Apple."
+  ]
+ ]
+}

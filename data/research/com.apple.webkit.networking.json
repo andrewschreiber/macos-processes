@@ -1,0 +1,130 @@
+{
+ "slug": "com.apple.webkit.networking",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads web content over the network for Safari and other apps that use WebKit, and manages WebKit's disk cache and website storage.",
+ "summary_basis": "documented",
+ "role": "WebKit splits its work across several processes. Pages run in WebContent processes, and several of those can share one browsing session that lives in a shared network process. That process also manages the storage behind web features such as Web Storage and IndexedDB. It ships as an XPC service inside WebKit.framework, so its own name does not show which app it is working for.",
+ "features": [
+  "Safari",
+  "Apps that show web content with WebKit"
+ ],
+ "busy": [
+  {
+   "trigger": "Web pages are loading or streaming, or WebKit is reading and writing its disk cache and website storage.",
+   "basis": "inferred",
+   "source_url": "https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html"
+  },
+  {
+   "trigger": "In Safari 14, a ServiceWorkers cache folder that was not writable caused nearly 100% CPU use and a repeating database error in the log. WebKit fixed this bug in January 2021.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=220220"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If CPU use stays high, look in Console for a repeating error from this process, such as \"Failed to open Service Worker registration database\". That error pointed to a folder that was not writable in a 2021 bug.",
+   "risk": "Reading the log changes nothing. The known bug was fixed in 2021, so a similar error today may have another cause.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=220220"
+  },
+  {
+   "step": "One user stopped a continuing high CPU loop by force quitting this process in Activity Monitor.",
+   "risk": "Page loads and downloads in progress can fail. The cause remains, so the loop can return.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252120255"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Web pages in Safari and other WebKit apps cannot load from the network, because this process handles all of WebKit's network access.",
+   "basis": "inferred",
+   "source_url": "https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html"
+  },
+  {
+   "what": "Loads that are waiting on the process are expected to fail if it crashes.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=105592"
+  },
+  {
+   "what": "WebKit tries to launch the process again after a crash, including a crash at startup.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=187065"
+  }
+ ],
+ "files": [],
+ "network": "It connects to the servers that web pages and web views ask for, so the destinations depend on the app and the sites in use. An Apple engineer said in 2018 that no public API links this process to the app responsible for it.",
+ "mdm": [],
+ "history": "WebKit added support for running its networking process as an XPC service in January 2013. In September 2020, WebKit moved ownership of the network process from the web process pool to the website data store.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=318878",
+   "title": "REGRESSION (Safari 26.5.2): Random page crashes due to invalid IPC message WebResourceLoader_WillSendRequestReply",
+   "site": "WebKit Bugzilla",
+   "date": "2026-07-08",
+   "adds": "Explains page crashes in Safari 26.5.2 where the network process rejected a message and had the page's process terminated.",
+   "quote": "Received an invalid message 'WebResourceLoader_WillSendRequestReply'",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=220220",
+   "title": "Safari Networking high % CPU when Caches/WebKit/ServiceWorkers folder not writable",
+   "site": "WebKit Bugzilla",
+   "date": "2021-01-01",
+   "adds": "Traces one high CPU case to a locked folder, with log messages and a WebKit fix.",
+   "quote": "Safari Networking high % CPU when Caches/WebKit/ServiceWorkers folder not writable",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/95612",
+   "title": "How to find the pid of the UI process associated with the networking process? (ex Safari and WebKit.WebContent.xpc)",
+   "site": "Apple Developer Forums",
+   "date": "2018",
+   "adds": "An Apple engineer explains why tools cannot easily link this process to the app behind it.",
+   "quote": "The system has a 'responsibility' mechanism that it uses to track these relationships, and there's no public API for that facility.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html",
+   "title": "WebKit2 architecture",
+   "site": "WebKit Documentation",
+   "date": null,
+   "adds": "The WebKit project's own description of how its processes divide the work.",
+   "quote": "Multiple WebContent processes can share a browsing session, which lives in a shared network process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=245796",
+   "title": "[macOS] Stop leaking a boost on GPU and Network processes",
+   "site": "WebKit Bugzilla",
+   "date": "2022-09-28",
+   "adds": "Shows why the process once held high CPU and I/O priority on macOS, and how WebKit changed that.",
+   "quote": "leaking a boost on the GPU process and Network process to grant high CPU and I/O priorities",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

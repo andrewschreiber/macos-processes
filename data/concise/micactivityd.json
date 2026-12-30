@@ -1,0 +1,17 @@
+{
+ "slug": "micactivityd",
+ "pairs": [
+  [
+   "A Core Audio daemon, according to its man page. Apple does not say what it does in detail. Its entitlements suggest work with microphone activity.",
+   "A Core Audio daemon, per its man page; Apple gives no details, but its entitlements suggest work with microphone activity."
+  ],
+  [
+   "launchd runs it as root under the job com.apple.audio.isolated.micactivityd, and it offers two Mach services to other processes. Its entitlements include hosting a conclave, which Apple describes as isolated address spaces grouped with a Darwin daemon. Others cover managing its own sensor use and suppressing the microphone indicator. Probably it links the normal audio system with isolated microphone processing, but no source found confirms this.",
+   "launchd runs it as root under the job com.apple.audio.isolated.micactivityd, with two Mach services and entitlements for hosting a conclave (isolated address spaces grouped with a Darwin daemon, per Apple), managing its own sensor use and suppressing the microphone indicator. Probably it links the normal audio system with isolated microphone processing, but no source found confirms this."
+  ],
+  [
+   "The man page says it first appeared in macOS 15.4.",
+   "First appeared in macOS 15.4, per its man page."
+  ]
+ ]
+}

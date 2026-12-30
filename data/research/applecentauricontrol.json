@@ -1,0 +1,58 @@
+{
+ "slug": "applecentauricontrol",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Driver for the control function of Apple's N1 wireless chip, which macOS calls Centauri. That function is how macOS starts the chip and looks after it.",
+ "summary_basis": "reported",
+ "role": "It is a DriverKit driver, so it runs as its own process outside the kernel. A teardown by Almamater Technologies found three N1 drivers: one for Wi-Fi, one for Bluetooth and Thread, and this one for the chip itself. The same teardown says the system service centaurid holds most connections to this driver and sends the chip its firmware at boot. Its entitlements cover PCI access, coprocessor logging and core dumps, so it probably also helps collect chip logs and crash data.",
+ "features": [
+  "Wi-Fi",
+  "Bluetooth",
+  "Thread"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Wi-Fi, Bluetooth and Thread on Macs with the N1 chip, because macOS starts and manages the chip through its control function.",
+   "basis": "inferred",
+   "source_url": "https://almamatertech.com/notes/n1-1-meet-n1/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The first version is not known. A developer reported in May 2026 that panic logs from an M5 Pro Mac on macOS 26.4.1 name this driver.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "title": "Meet N1: Apple's wireless chip",
+   "site": "Almamater Technologies",
+   "date": "2026-10-21",
+   "adds": "Explains the N1 chip's three functions and drivers, with a boot log from an M6 Mac mini on macOS 27.0.1.",
+   "quote": "One function carries Wi-Fi, one carries both Bluetooth and Thread, and the third is for controlling the chip itself.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/821372",
+   "title": "Kernel panics on M5 devices with network extension",
+   "site": "Apple Developer Forums",
+   "date": "2026-05",
+   "adds": "Panic logs that name the driver. The thread is about a network extension bug, and Apple did not blame this driver.",
+   "quote": "Centauri wireless silicon (AppleCentauriAlpha, AppleCentauriBeta, AppleCentauriControl), which are not present on the Air.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

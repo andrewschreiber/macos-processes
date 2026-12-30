@@ -1,0 +1,73 @@
+{
+ "slug": "swd",
+ "pairs": [
+  [
+   "Handles the aftermath of a failed sleep or wake. It collects the saved failure data and has spindump turn it into a Sleep Wake Failure report.",
+   "Collects saved data after a failed sleep or wake and has spindump turn it into a Sleep Wake Failure report."
+  ],
+  [
+   "Apple's published source shows that swd reads the sleep/wake failure code that the kernel recorded. It then runs spindump with the saved stack snapshot, if there is one, and the failure text. For a failure in the EFI firmware phase, it takes a new snapshot itself, so that snapshot does not show the moment of the failure. The source may differ from the build in macOS 27.3.",
+   "Apple's published source, which may differ from the build in macOS 27.3, shows that swd reads the failure code recorded by the kernel and passes the failure text to spindump with any saved stack snapshot. For a failure in the EFI firmware phase, it takes a new snapshot itself, which does not show the moment of the failure."
+  ],
+  [
+   "An older published version of the launchd job watched SleepWakeLog.dump and AppleOSXWatchdogLog.dump in /var/log. The later published version watches SleepWakeStacks.gz instead. The man page is dated January 8, 2018.",
+   "An older published launchd job watched SleepWakeLog.dump and AppleOSXWatchdogLog.dump in /var/log; the later one watches SleepWakeStacks.gz instead. The man page is dated January 8, 2018."
+  ],
+  [
+   "The published launchd job ties swd to the file /var/log/SleepWakeStacks.gz, and swd deletes that file after spindump finishes. A short run after a failed sleep or wake fits this design. Repeated starts every 30 seconds suggest that a watched file was not removed.",
+   "A short run after a failed sleep or wake fits the published design, in which swd deletes /var/log/SleepWakeStacks.gz after spindump finishes. Repeated starts every 30 seconds suggest that a watched file was not removed."
+  ],
+  [
+   "A sleep or wake failed and left /var/log/SleepWakeStacks.gz. swd unpacks the snapshot and runs spindump on it.",
+   "A failed sleep or wake left /var/log/SleepWakeStacks.gz, which swd unpacks and runs spindump on."
+  ],
+  [
+   "A watched log file stays on disk, so launchd starts swd again and again. One user saw log messages that it ran for 0 seconds, with a 30 second delay before each new start.",
+   "A watched log file stays on disk, so launchd keeps restarting swd. One user saw log messages that it ran for 0 seconds, with a 30 second delay before each new start."
+  ],
+  [
+   "If the log repeats that com.apple.powerd.swd ran for 0 seconds, check /var/log for the files named in its launchd job. One user stopped the messages by removing the leftover file, /var/log/OSXWatchdogStacks.gz.",
+   "If the log repeats that com.apple.powerd.swd ran for 0 seconds, check /var/log for the files named in its launchd job. One user stopped the messages by removing the leftover /var/log/OSXWatchdogStacks.gz."
+  ],
+  [
+   "The file holds failure data, so copy it first. The watched file differs between macOS versions. This is one user's workaround, not Apple advice.",
+   "Copy the file first, as it holds failure data. The watched file differs between macOS versions. One user's workaround, not Apple advice."
+  ],
+  [
+   "If a Sleep Wake Failure report names swd as the process, the cause is probably elsewhere. Start with the failure code. swd handles the failure after it happens.",
+   "If a Sleep Wake Failure report names swd as the process, start with the failure code. The cause is probably elsewhere, as swd runs after the failure."
+  ],
+  [
+   "None. This only changes where you look.",
+   "None."
+  ],
+  [
+   "Failed sleeps and wakes would probably no longer produce a Sleep Wake Failure report through this path, and the saved snapshot would stay in /var/log.",
+   "Failed sleeps and wakes would probably no longer produce a Sleep Wake Failure report this way, and the saved snapshot would stay in /var/log."
+  ],
+  [
+   "Compressed stack snapshot file for sleep/wake failures. Apple's header lists it with the snapshots and logs of the sleep/wake failure code.",
+   "Compressed stack snapshot of sleep/wake failures, listed in Apple's header."
+  ],
+  [
+   "Text file for the sleep/wake failure string, as named in Apple's header.",
+   "Text file for the sleep/wake failure string, per Apple's header."
+  ],
+  [
+   "If the Mac restarted after the failure and no panic file exists, swd links the new report here.",
+   "swd links the new report here if the Mac restarted after the failure and no panic file exists."
+  ],
+  [
+   "Apple's own source code. It shows each step from failure code to report.",
+   "Apple's source code, showing each step from failure code to report."
+  ],
+  [
+   "A user's log of the repeated 0 second starts, and the leftover file that caused them.",
+   "A user's log of the repeated 0 second starts and the leftover file that caused them."
+  ],
+  [
+   "The older launchd job, with its 30 second throttle and the files it watched.",
+   "The older launchd job, with its 30 second throttle and watched files."
+  ]
+ ]
+}

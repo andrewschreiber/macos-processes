@@ -1,0 +1,46 @@
+{
+ "slug": "assetcachesubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably links declarative device management to Content Caching, so that a management service can configure the content cache on a Mac and receive its status.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. It holds a private entitlement for managing AssetCacheServices and another that marks it as a remote management subscriber. Apple documents a Content caching declarative configuration for supervised Macs with macOS 27, and this process probably applies it. No Apple page found names the process, so this role is inferred from its path, entitlements and frameworks.",
+ "features": [
+  "Content Caching",
+  "Declarative device management"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, content caching settings sent by a device management service as a declarative configuration would not be applied, and cache status might not be reported.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "Deny activation (Content caching declarative configuration)",
+   "effect": "Turns off content caching and overrides Auto activation. Apple does not say whether it stops this process.",
+   "source_url": "https://support.apple.com/guide/deployment/content-caching-declarative-configuration-depa23d42e67/web"
+  },
+  {
+   "key": "Auto activation (Content caching declarative configuration)",
+   "effect": "Activates the content cache automatically when possible and prevents disabling it.",
+   "source_url": "https://support.apple.com/guide/deployment/content-caching-declarative-configuration-depa23d42e67/web"
+  },
+  {
+   "key": "Declarative status interval (Content caching declarative configuration)",
+   "effect": "Sets how often the system sends a status report to the management service, from 60 to 86400 seconds. The default is 0, which is off.",
+   "source_url": "https://support.apple.com/guide/deployment/content-caching-declarative-configuration-depa23d42e67/web"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "gssd",
+ "pairs": [
+  [
+   "Gives the macOS kernel access to the Generic Security Services API, so it can set up authenticated sessions, such as Kerberos sign-in for NFS network mounts.",
+   "Gives the macOS kernel access to the Generic Security Services API for authenticated sessions, such as Kerberos sign-in for NFS mounts."
+  ],
+  [
+   "The kernel sends requests to gssd as Mach messages, and gssd sets up or accepts the security contexts on its behalf. In Apple's published NFS client code, the kernel passes each step of the Kerberos token exchange to gssd. The daemon is launched on demand and exits when idle. Apple's man page says users should not run it manually.",
+   "The kernel sends gssd Mach messages, and gssd sets up or accepts security contexts, including each step of the Kerberos token exchange in Apple's published NFS client code. Apple's man page says users should not run it manually."
+  ],
+  [
+   "The man page is dated June 29, 2006, and Apple's published gssd source carries a 2006-2017 copyright. A user log from Mac OS X 10.5 already shows the NFS client calling gssd.",
+   "The man page is dated June 29, 2006, and Apple's published source is copyrighted 2006-2017. A user log from Mac OS X 10.5 already shows the NFS client calling gssd."
+  ],
+  [
+   "It is normal for gssd to come and go. Apple's published source says it waits a short time for more requests, then exits, and launchd starts it again when needed. The default wait in that source is 30 seconds.",
+   "It is normal for gssd to come and go. In Apple's published source, it exits after a default 30 seconds without requests, and launchd restarts it when needed."
+  ],
+  [
+   "The kernel needs a security context, for example when a Kerberos-protected share is mounted. launchd then starts gssd on demand.",
+   "The kernel needs a security context, for example to mount a Kerberos-protected share, so launchd starts gssd."
+  ],
+  [
+   "An NFS Kerberos negotiation fails or the server rejects a token. In older published kernel code, the client starts over and tries the next encryption type, with a new call to gssd.",
+   "An NFS Kerberos negotiation fails or the server rejects a token. In older published kernel code, the client then calls gssd again with the next encryption type."
+  ],
+  [
+   "NFS mounts that use Kerberos cannot authenticate. In Apple's older published kernel code, a failed call to gssd returns an authentication error.",
+   "NFS mounts that use Kerberos cannot authenticate; in Apple's older published kernel code, a failed gssd call returns an authentication error."
+  ],
+  [
+   "Shows the calls gssd accepts from the kernel, its idle exit, and its error logging.",
+   "Shows the kernel calls gssd accepts, its idle exit, and its error logging."
+  ],
+  [
+   "Shows the kernel side: how the NFS client calls gssd, retries, and reports failures.",
+   "Shows how the kernel's NFS client calls gssd, retries, and reports failures."
+  ]
+ ]
+}

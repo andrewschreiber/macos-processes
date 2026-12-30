@@ -1,0 +1,35 @@
+{
+ "slug": "airdropui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the AirDrop screens on a Mac, such as transfer prompts, progress and notifications.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple app bundle in CoreServices, started by launchd as an angel job that runs as the logged-in user. Its entitlements include AirDrop client and settings access, Live Activity requests, Contacts and Photos storage. One of its Mach services is a notification delegate for AirDropUIRemoteNotifications. These facts point to the visible side of AirDrop, but no Apple page or other source that describes this process was found.",
+ "features": [
+  "AirDrop"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "Control Center in the menu bar > AirDrop: click the AirDrop icon to turn AirDrop off. This turns off the feature. Whether it also stops this process is not known.",
+ "breaks": [
+  {
+   "what": "Probably the AirDrop prompts, progress display and notifications would not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowAirDrop",
+   "effect": "If false, the system disables AirDrop. Available since macOS 10.13. Apple does not say what happens to this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

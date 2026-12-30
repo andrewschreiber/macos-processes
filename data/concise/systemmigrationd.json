@@ -1,0 +1,69 @@
+{
+ "slug": "systemmigrationd",
+ "pairs": [
+  [
+   "Background daemon that carries out Mac migrations. It serves requests from Setup Assistant when you move accounts, apps, files and settings to a Mac.",
+   "Carries out Mac migrations, serving Setup Assistant requests to move accounts, apps, files and settings to a Mac."
+  ],
+  [
+   "It runs as root and offers several Mach services. Microsoft researchers found that Migration Assistant does not call it directly: requests pass through Setup Assistant. The daemon only accepts callers with a private Apple entitlement. It holds com.apple.rootless.install.heritable, which lets its child processes write to locations protected by System Integrity Protection, so unexpected child processes deserve attention.",
+   "It runs as root, offers several Mach services and only accepts callers with a private Apple entitlement; Microsoft researchers found that Migration Assistant reaches it only through Setup Assistant. Its com.apple.rootless.install.heritable entitlement lets child processes write to locations protected by System Integrity Protection, so unexpected child processes deserve attention."
+  ],
+  [
+   "In May 2023 Microsoft described a System Integrity Protection bypass, named Migraine, that worked through this daemon's child processes. Apple had fixed it on May 18, 2023.",
+   "In May 2023 Microsoft described Migraine, a System Integrity Protection bypass through this daemon's child processes, which Apple had fixed on May 18, 2023."
+  ],
+  [
+   "Apple says Migration Assistant picks the fastest link to the other Mac: direct Wi-Fi, infrastructure Wi-Fi, Ethernet or Thunderbolt. The daemon's Wi-Fi entitlements fit this, but no source shows which process opens the connections.",
+   "Apple says Migration Assistant picks the fastest link: direct Wi-Fi, infrastructure Wi-Fi, Ethernet or Thunderbolt. The daemon's Wi-Fi entitlements fit this, but no source shows which process opens the connections."
+  ],
+  [
+   "A migration may be running on this Mac. Apple says large transfers might need hours to complete and might seem to pause occasionally.",
+   "A migration may be running; Apple says large transfers might need hours and might seem to pause occasionally."
+  ],
+  [
+   "One user sees it running after starting up with a Time Machine drive connected. The drive then may refuse to eject. Another user with a drive attached does not see it.",
+   "One user sees it running after starting up with a Time Machine drive connected, which then may refuse to eject; another user with a drive attached does not."
+  ],
+  [
+   "If a Time Machine drive will not eject and no migration or backup is running, try stopping systemmigrationd in Activity Monitor, then eject the drive. This worked for one user.",
+   "If a Time Machine drive will not eject and no migration or backup is running, try stopping systemmigrationd in Activity Monitor, then eject it. This worked for one user."
+  ],
+  [
+   "Stopping it during a migration may interrupt the transfer. One user saw it return after starting up with the drive connected.",
+   "May interrupt a running migration. One user saw it return after starting up with the drive connected."
+  ],
+  [
+   "If a migration seems to pause, give it time: Apple says large transfers might need hours. Before a transfer, turn off any antivirus, firewall or VPN software on both Macs until you are done.",
+   "If a migration seems to pause, give it time: large transfers might need hours. Before a transfer, turn off any antivirus, firewall or VPN software on both Macs until you are done."
+  ],
+  [
+   "The Macs may have less protection while that software is off. Turn it on again after the transfer.",
+   "The Macs may have less protection until you turn that software on again after the transfer."
+  ],
+  [
+   "Transfers with Migration Assistant or Setup Assistant would probably fail, because Setup Assistant hands migration requests to this daemon.",
+   "Transfers with Migration Assistant or Setup Assistant would probably fail."
+  ],
+  [
+   "Queue of migration requests, protected by System Integrity Protection. The daemon renames a request to In-Flight while it handles it. Described by Microsoft in 2023.",
+   "Queue of migration requests, protected by System Integrity Protection. Microsoft reported in 2023 that the daemon renames a request to In-Flight while handling it."
+  ],
+  [
+   "Declaration that configures Migration Assistant during Setup Assistant on supervised Macs. It can require or exclude paths, exclude accounts, and control migration of privacy settings. Needs macOS 26.4 or later.",
+   "Declaration that configures Migration Assistant during Setup Assistant on supervised Macs: requires or excludes paths, excludes accounts, and controls migration of privacy settings. Needs macOS 26.4 or later."
+  ],
+  [
+   "Explains how migration requests reach the daemon, why its child processes matter, and what defenders can watch for.",
+   "Explains how requests reach the daemon, why its child processes matter, and what defenders can watch for."
+  ],
+  [
+   "Users compare when the daemon returns after a restart and whether macOS 26.5 updates changed the eject problem.",
+   "Users compare when it returns after a restart and whether macOS 26.5 updates changed the eject problem."
+  ],
+  [
+   "One user's step-by-step tests of a Time Machine drive that the daemon kept busy.",
+   "One user's step-by-step tests of a Time Machine drive kept busy by the daemon."
+  ]
+ ]
+}

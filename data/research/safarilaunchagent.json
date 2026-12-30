@@ -1,0 +1,43 @@
+{
+ "slug": "safarilaunchagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Listens for requests to open Safari at a given web address, and launches Safari to that address.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Its job also registers a Mach service with \"push\" in the name, and it holds Apple Push Notification service entitlements. This suggests that some requests may arrive by push, but no Apple text found here confirms that.",
+ "features": [
+  "Safari"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Requests sent to this agent to open Safari at a specific address would probably fail. Which apps and features send such requests is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 20, 2017, and a copy from macOS Mojave exists. A third-party listing shows an older location, inside SafariSupport.bundle under /Library/Apple. On macOS 27.3 the file is in the App cryptex.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://macosbin.com/bin/safarilaunchagent",
+   "title": "What is SafariLaunchAgent on macOS?",
+   "site": "macosbin.com",
+   "date": null,
+   "adds": "Shows an older file location, useful when comparing telemetry from earlier macOS versions.",
+   "quote": "SafariLaunchAgent is the system launch agent that listens for requests to launch Safari to a specified URL.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

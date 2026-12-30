@@ -1,0 +1,29 @@
+{
+ "slug": "mmaintenanced",
+ "pairs": [
+  [
+   "Sets kernel and runtime parameters while the system runs, according to its man page. Its launchd job is named memory-maintenance.",
+   "Sets kernel and runtime parameters while the system runs, according to its man page."
+  ],
+  [
+   "launchd starts it as a root daemon under the job com.apple.memory-maintenance. Its entitlements cover memory information, memory status, kernel experiment factors and Apple's Trial client. It also has entitlements to query the model manager and hold assertions with it. Apple's man page does not say which parameters it changes or when.",
+   "The launchd job com.apple.memory-maintenance runs it as root, with entitlements for memory information, memory status, kernel experiment factors, Apple's Trial client, and querying and holding assertions with the model manager. The man page does not say which parameters it changes or when."
+  ],
+  [
+   "The macOS man page is dated March 29, 2021. The process is older on iOS: a log posted in February 2016 shows it on iOS 9.0.2, where it started a userspace reboot.",
+   "The macOS man page is dated March 29, 2021, but a log posted in February 2016 shows it starting a userspace reboot on iOS 9.0.2."
+  ],
+  [
+   "For defenders: reports that Predator spyware on iOS kills this daemon to hinder memory forensics. It is not about macOS.",
+   "For defenders: reports that Predator spyware kills this daemon to hinder memory forensics, on iOS, not macOS."
+  ],
+  [
+   "Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices to this daemon. It is not about macOS.",
+   "Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices, not macOS, to this daemon."
+  ],
+  [
+   "Raw iOS 9.0.2 log in which the daemon records a high water mark activity and starts a userspace reboot.",
+   "Raw iOS 9.0.2 log of the daemon recording a high water mark activity and starting a userspace reboot."
+  ]
+ ]
+}

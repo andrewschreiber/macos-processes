@@ -1,0 +1,89 @@
+{
+ "slug": "fskitd",
+ "pairs": [
+  [
+   "Manages mounting of file systems that run in user space through Apple's FSKit, and passes requests from the kernel to the programs that serve those volumes.",
+   "Manages mounting of user space file systems through Apple's FSKit, passing kernel requests to the programs that serve those volumes."
+  ],
+  [
+   "The man page says fskitd manages the FSKit mount life cycle and coordinates with other daemons. It translates requests from the kernel's LIFS file system for the user space servers behind each volume. launchd starts it when a volume is requested or an existing one is detected. FSKit modules are app extensions, from Apple or from other developers, and FSKit links them to Disk Arbitration and the mount command.",
+   "The man page says fskitd coordinates with other daemons and translates requests from the kernel's LIFS file system. FSKit modules are app extensions, from Apple or other developers, that FSKit links to Disk Arbitration and the mount command."
+  ],
+  [
+   "The man page is dated December 1, 2021. The Eclectic Light Company says FSKit first appeared as a private framework in macOS 14.0. Apple lists the public FSKit framework as available from macOS 15.4.",
+   "The man page is dated December 1, 2021. The Eclectic Light Company says FSKit first appeared as a private framework in macOS 14.0; Apple lists the public framework from macOS 15.4."
+  ],
+  [
+   "System Settings > General > Login Items & Extensions > File System Extensions turns individual third-party file system extensions on or off. It does not turn off fskitd itself.",
+   "System Settings > General > Login Items & Extensions > File System Extensions turns individual third-party extensions on or off, not fskitd itself."
+  ],
+  [
+   "A volume is requested, or a previously created volume is detected. launchd starts fskitd at that point.",
+   "launchd starts fskitd when a volume is requested or a previously created one is detected."
+  ],
+  [
+   "Probably heavy file activity on a volume served by FSKit, because fskitd translates kernel requests for the user space file system.",
+   "Probably heavy file activity on a volume served by FSKit."
+  ],
+  [
+   "If a third-party file system is reported as not enabled, turn on its entry in System Settings > General > Login Items & Extensions > File System Extensions.",
+   "If a third-party file system is reported as not enabled, turn it on in System Settings > General > Login Items & Extensions > File System Extensions."
+  ],
+  [
+   "This lets that developer's extension serve volumes on your Mac. Turn on only extensions you installed and trust.",
+   "Lets that developer's extension serve volumes on your Mac; turn on only extensions you installed and trust."
+  ],
+  [
+   "If an installed extension is not found, update to macOS 26.5 or later. An Apple engineer says fskitd should stay in sync with the LaunchServices database better from that version.",
+   "If an installed extension is not found, update to macOS 26.5 or later, where an Apple engineer says fskitd should stay in sync with the LaunchServices database better."
+  ],
+  [
+   "It may not be enough. The thread does not confirm that the update solves the problem.",
+   "May not be enough; the thread does not confirm a fix."
+  ],
+  [
+   "The kernel backend relies on a third-party kernel extension. A major macOS upgrade can affect other software.",
+   "The backend relies on a third-party kernel extension; a major macOS upgrade can affect other software."
+  ],
+  [
+   "It may interrupt mounted FSKit volumes and lose unsaved writes. A macFUSE maintainer called it by no means a good solution.",
+   "May interrupt mounted FSKit volumes and lose unsaved writes; a macFUSE maintainer called it by no means a good solution."
+  ],
+  [
+   "FSKit volumes would probably not mount, because fskitd manages their mount life cycle.",
+   "FSKit volumes would probably not mount."
+  ],
+  [
+   "exFAT and FAT drives would probably be affected, because recent macOS versions implement these formats with FSKit.",
+   "exFAT and FAT drives would probably be affected, because recent macOS versions use FSKit for them."
+  ],
+  [
+   "Third-party file systems that use FSKit, such as macFUSE with its FSKit backend, would probably fail to mount.",
+   "Third-party file systems that use FSKit, such as macFUSE with its FSKit backend, would probably not mount."
+  ],
+  [
+   "An Apple engineer confirms work on the sync between fskitd and LaunchServices in macOS 26.5.",
+   "An Apple engineer confirms work on fskitd and LaunchServices sync in macOS 26.5."
+  ],
+  [
+   "Logs and many user reports about an enabled module that fskitd does not list, with the fixes they tried.",
+   "Logs, many user reports and attempted fixes for an enabled module that fskitd does not list."
+  ],
+  [
+   "Shows the log error, and the macFUSE maintainer attributes it to a bug in macOS 15.7.8.",
+   "Shows the log error, which the macFUSE maintainer attributes to a bug in macOS 15.7.8."
+  ],
+  [
+   "Detailed privacy permission logs for a failed fskitd mount, with an Apple engineer's advice on testing Terminal's access.",
+   "Privacy permission logs for a failed fskitd mount, with an Apple engineer's advice on testing Terminal's access."
+  ],
+  [
+   "Long thread with fskitd logs, maintainer comments and a tip for extension switches that do not respond.",
+   "Long thread with fskitd logs, maintainer comments and a tip for unresponsive extension switches."
+  ],
+  [
+   "For developers: explains a bug where, after one failed activation, later mounts of the same URL fail with Resource busy.",
+   "For developers: a bug where, after one failed activation, later mounts of the same URL fail with Resource busy."
+  ]
+ ]
+}

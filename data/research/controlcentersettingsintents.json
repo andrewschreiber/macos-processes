@@ -1,0 +1,24 @@
+{
+ "slug": "controlcentersettingsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably lets the system read and change Control Center and menu bar settings through App Intents, the framework behind Shortcuts and Siri actions.",
+ "summary_basis": "inferred",
+ "role": "This is an Apple app extension in the system ExtensionKit folder, not a standalone app or a launchd job. It links the AppIntents, ControlCenter and MenuBarClient frameworks and runs in the app sandbox. Its entitlements include private access to network extension configuration and write access to some shared preferences. No public Apple page that describes this extension was found, so its exact list of actions is not known.",
+ "features": [
+  "Control Center",
+  "Menu bar"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

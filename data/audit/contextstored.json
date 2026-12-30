@@ -1,0 +1,48 @@
+{
+ "slug": "contextstored",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Trellix Advanced Research Center Discovers A New Privilege Escalation Bug Class on macOS and iOS\" (2023-02-23) is about this process (score 0/2). Explains the 2023 bug class that affected coreduetd and contextstored, and names the macOS version with the fix. Quote: Another issue with similar impact also affects contextstored, a process related to CoreDuet.",
+   "url": "https://cxotoday.com/press-release/trellix-advanced-research-center-discovers-a-new-privilege-escalation-bug-class-on-macos-and-ios/",
+   "verdict": "supported",
+   "why": "The page has the title, date (Feb. 23, 2023) and exact quote. It covers the bug class in coreduetd and contextstored and says the issues were addressed with macOS 13.2 and iOS 16.3. It only mentions contextstored briefly.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes\" (null) is about this process (score 2/2). One user's report of very high contextstored memory use. Seen in search results only; the page could not be opened. Quote: MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes",
+   "url": "https://discussions.apple.com/thread/256179297",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the generic support.apple.com home page, so the thread, its quote and the memory report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"There's a whole load of other macOS and iOS security flaws to worry about\" (2023-02-22) is about this process (score 0/2). Short news summary of the same Trellix research, for readers who want less technical detail. Quote: A similar issue (with similar consequences) impacts another process related to CoreDuetd, called ContextStored.",
+   "url": "https://www.techradar.com/news/theres-a-whole-load-of-other-macos-and-ios-security-flaws-to-worry-about",
+   "verdict": "supported",
+   "why": "The TechRadar article of 22 February 2023 contains the quote and is a short news summary of the Trellix research. It mentions ContextStored in one sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "diskmanagementsubscriber",
+ "pairs": [
+  [
+   "Applies an organization's rules for external and network storage on a managed Mac, and reports whether FileVault is on. It is part of declarative device management.",
+   "Applies an organization's external and network storage rules on a managed Mac, and reports whether FileVault is on."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Published macOS Sequoia logs show it fetching the com.apple.configuration.diskmanagement.settings configuration and applying it in device scope. The same logs show it processing the status item diskmanagement.filevault.enabled. Its entitlements mark it as a remote management subscriber and refer to the managed configuration files storage area.",
+   "It is an XPC service in Apple's private RemoteManagement framework, part of declarative device management. Published macOS Sequoia logs show it applying com.apple.configuration.diskmanagement.settings in device scope and processing the status item diskmanagement.filevault.enabled."
+  ],
+  [
+   "Apple lists the FileVault enabled status item for macOS 14.0 and later, and the disk management settings configuration for macOS 15.0 and later. The process appears by name in macOS Sequoia logs published in August 2025.",
+   "Apple lists the FileVault enabled status item for macOS 14.0 and later, and the disk management settings configuration for 15.0 and later. The process appears in Sequoia logs published in August 2025."
+  ],
+  [
+   "In published Sequoia logs, each pass has a \\\"starting processing\\\" line and a matching \\\"finished processing\\\" line for DiskManagementSubscriber.",
+   "In published Sequoia logs, each pass has matching \"starting processing\" and \"finished processing\" lines for DiskManagementSubscriber."
+  ],
+  [
+   "It processes a disk management settings configuration for the device.",
+   "Processing a disk management settings configuration."
+  ],
+  [
+   "It processes the FileVault enabled status item.",
+   "Processing the FileVault enabled status item."
+  ],
+  [
+   "If USB drives do not mount on a managed Mac, ask the administrator whether ExternalStorage is set to ReadOnly. That value blocks writable drives instead of mounting them read-only. Removing the configuration restored mounting for one admin.",
+   "If USB drives do not mount on a managed Mac, ask the administrator whether ExternalStorage is set to ReadOnly, which blocks writable drives. Removing the configuration restored mounting for one admin."
+  ],
+  [
+   "Removing the configuration lifts the organization's storage restriction.",
+   "Lifts the organization's storage restriction."
+  ],
+  [
+   "It only reads logs. The output can include management details, so check it before you share it.",
+   "Only reads logs, but check the output for management details before sharing."
+  ],
+  [
+   "New or changed external and network storage rules from device management would probably not be applied.",
+   "New or changed storage rules from device management would probably not be applied."
+  ],
+  [
+   "The FileVault enabled status would probably not be updated for the device management service.",
+   "The FileVault status would probably not be updated for device management."
+  ],
+  [
+   "Holds the storage restrictions on a managed Mac, such as ExternalStorage set to ReadOnly. An admin posted this path. That this process writes the file is inferred from its entitlement and logs.",
+   "Holds the storage restrictions on a managed Mac. An admin posted this path; that this process writes the file is inferred from its entitlement and logs."
+  ],
+  [
+   "The declaration type that carries disk management settings. It needs macOS 15 or later and a supervised or local enrollment. Multiple configurations are combined.",
+   "Carries disk management settings. Needs macOS 15 or later and a supervised or local enrollment; multiple configurations are combined."
+  ],
+  [
+   "Allowed, ReadOnly or Disallowed. ReadOnly mounts only media that is inherently read-only. Writable drives do not mount at all.",
+   "Allowed, ReadOnly or Disallowed. ReadOnly mounts only inherently read-only media, not writable drives."
+  ],
+  [
+   "Allowed, ReadOnly or Disallowed. ReadOnly mounts only read-only shares. Read-write shares do not mount.",
+   "Allowed, ReadOnly or Disallowed. ReadOnly mounts only read-only shares, not read-write ones."
+  ],
+  [
+   "Shows real log lines from this process and the command that finds them.",
+   "Shows real log lines from this process and the command to find them."
+  ],
+  [
+   "Several admins find that ReadOnly stops USB drives from mounting. It covers the configuration, not the process by name.",
+   "Several admins find that ReadOnly stops USB drives from mounting. Covers the configuration, not the process by name."
+  ]
+ ]
+}

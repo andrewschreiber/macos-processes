@@ -1,0 +1,13 @@
+{
+ "slug": "sirisetupsettingsintents",
+ "pairs": [
+  [
+   "Probably an Apple extension that makes Siri setup or Siri settings actions available to the system through the App Intents framework.",
+   "Probably an Apple extension that offers Siri setup or settings actions to the system through the App Intents framework."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, not a launchd job. It links Apple's App Intents framework and a SiriSetup framework, which suggests that it offers Siri-related actions to other parts of macOS. Its entitlements include read-only access to some shared preferences. No Apple page or independent article that names it was found, so its exact actions are not known.",
+   "It is a sandboxed extension in the system ExtensionKit folder, not a launchd job, links a SiriSetup framework, and has read-only access to some shared preferences. No Apple page or independent article naming it was found, so its exact actions are not known."
+  ]
+ ]
+}

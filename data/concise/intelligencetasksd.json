@@ -1,0 +1,49 @@
+{
+ "slug": "intelligencetasksd",
+ "pairs": [
+  [
+   "Runs background tasks that manage the data stores and search indexes behind Apple Intelligence.",
+   "Maintains the data stores and search indexes behind Apple Intelligence in the background."
+  ],
+  [
+   "The man page says it first appeared in macOS 15.5.",
+   "First appeared in macOS 15.5, per the man page."
+  ],
+  [
+   "If you use Xcode, check the parent process in the crash report. One developer found that the crashing copies had launchd_sim as parent, so they belonged to the iOS Simulator and not to macOS itself.",
+   "If you use Xcode, check the crash report's parent process. One developer found that the crashing copies had launchd_sim as parent, so they belonged to the iOS Simulator, not macOS."
+  ],
+  [
+   "Background maintenance of Apple Intelligence data stores and indexes. Apple does not say when it runs or how long it takes.",
+   "Background maintenance; Apple does not say when it runs or how long it takes."
+  ],
+  [
+   "For repeated \"quit unexpectedly\" alerts, open the crash report and read the parent process. launchd_sim means the crash is in a simulator. No confirmed fix was found for these crashes.",
+   "For repeated \"quit unexpectedly\" alerts, read the parent process in the crash report: launchd_sim means a simulator crash. No confirmed fix was found."
+  ],
+  [
+   "None. This only reads a report.",
+   "None, only reads a report."
+  ],
+  [
+   "Probably the upkeep of Apple Intelligence data stores and indexes, so features that read them could work from old or missing data. Apple does not document the effect.",
+   "Probably the upkeep of these stores and indexes, so features that read them could use old or missing data. Apple does not document the effect."
+  ],
+  [
+   "Tests whether the simulator's crash loop caused stalled UI tests. The stall continued with the daemon turned off.",
+   "Tests whether the simulator's crash loop stalled UI tests; the stall continued with the daemon off."
+  ],
+  [
+   "Shows how one project keeps simulator daemon crashes from failing its CI runs.",
+   "How one project keeps simulator daemon crashes from failing CI runs."
+  ],
+  [
+   "Records the crashes alongside iOS 27 simulator test timeouts, and warns that they are not a proven cause.",
+   "Records the crashes alongside iOS 27 simulator test timeouts, but warns they are not a proven cause."
+  ],
+  [
+   "Explains why its crash reports can show a redacted volume path, which matters for path-based monitoring.",
+   "Why its crash reports can show a redacted volume path, which matters for path-based monitoring."
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "intelligencecontextd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"intelligenceplatformd High CPU on macOS Tahoe\" (2026-07-11) is about this process (score 1/2). Compares the related intelligence daemons and their roles. Written by the vendor of a Mac health monitor. Quote: It brokers context for intelligence sessions, including UI context according to its Tahoe manifest",
+   "url": "https://coreguard.app/insights/apple-intelligence-daemons-mac/",
+   "verdict": "supported",
+   "why": "The page, dated Jul 11, 2026 and published by CoreGuard, a Mac monitoring app vendor, lists intelligencecontextd in a table of six daemons and contains the quoted sentence. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"intelligencecontextd(8) man page\" (null) is about this process (score 2/2). Online copy of Apple's man page, readable without a Mac. Quote: This is a daemon that retrieves contextual information from various sources.",
+   "url": "https://keith.github.io/xcode-man-pages/intelligencecontextd.8.html",
+   "verdict": "supported",
+   "why": "The page is the online copy of the intelligencecontextd(8) man page. It describes a daemon that retrieves contextual information from various sources, and it points to intelligenceflowd(8). The fetch tool returned a partial quote, which appears to spell the word 'contexual', so the exact spelling was not fully confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

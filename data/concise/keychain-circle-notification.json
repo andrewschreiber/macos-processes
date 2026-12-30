@@ -1,0 +1,49 @@
+{
+ "slug": "keychain-circle-notification",
+ "pairs": [
+  [
+   "Shows iCloud Keychain alerts on a Mac, such as when another device asks for approval or when this Mac needs its keychain sync repaired.",
+   "Shows iCloud Keychain alerts, such as when another device asks for approval or this Mac's keychain sync needs repair."
+  ],
+  [
+   "Apple's man page calls it part of iCloud Keychain syncing. Apple's published source shows that it watches the \"circle\", the group of devices trusted to sync a keychain. It can post an approval request with Approve and Decline buttons, or remind you that this Mac is still waiting for approval. On accounts that use the newer iCloud data protection, it hands repair prompts to Apple's CoreCDP follow-up system instead of posting its own alert. The published source may differ from the version in macOS 27.3.",
+   "Apple's published source, which may differ from the version in macOS 27.3, shows that it watches the \"circle\", the group of devices trusted to sync a keychain. Approval requests have Approve and Decline buttons, and on accounts that use the newer iCloud data protection, repair prompts go to Apple's CoreCDP follow-up system instead."
+  ],
+  [
+   "Apple's published launchd job starts it on keychain sync events in a graphical login session. In that version, the job is disabled when the Secure Object Sync feature flag is off.",
+   "Apple's published launchd job starts it on keychain sync events in a graphical login session, but is disabled when the Secure Object Sync feature flag is off."
+  ],
+  [
+   "launchd starts it when the group of trusted devices changes, or when the keychain sync public key becomes available or unavailable.",
+   "The group of trusted devices changes, or the keychain sync public key becomes available or unavailable."
+  ],
+  [
+   "A scheduled timer check runs when a reminder about a pending approval is due. The default interval is one day.",
+   "A timer check runs when a reminder about a pending approval is due, by default after one day."
+  ],
+  [
+   "Alerts about devices that ask to join iCloud Keychain, and reminders about a pending approval, would probably not appear on this Mac.",
+   "Alerts about devices asking to join iCloud Keychain, and pending approval reminders, would probably not appear on this Mac."
+  ],
+  [
+   "Prompts to repair iCloud Keychain after this Mac loses its trusted status would probably not be started by this process.",
+   "It would probably not start iCloud Keychain repair prompts after this Mac loses its trusted status."
+  ],
+  [
+   "Saved state: last known circle status, application date, and reminder and notification times. Path comes from Apple's published source.",
+   "Saved circle status, application date, and reminder and notification times. Path comes from Apple's published source."
+  ],
+  [
+   "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables iCloud Keychain synchronization. Available since macOS 10.12, default true.",
+   "In the Restrictions payload (com.apple.applicationaccess), false disables iCloud Keychain synchronization. Available since macOS 10.12, default true."
+  ],
+  [
+   "Shows the exact conditions for each alert, reminder and repair prompt.",
+   "Exact conditions for each alert, reminder and repair prompt."
+  ],
+  [
+   "Lists the system events that make launchd start the process.",
+   "System events that make launchd start the process."
+  ]
+ ]
+}

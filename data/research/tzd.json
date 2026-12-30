@@ -1,0 +1,119 @@
+{
+ "slug": "tzd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads and installs updates to the Mac's time zone database, the rules for time zones and daylight saving time, separately from macOS updates.",
+ "summary_basis": "reported",
+ "role": "The Apple Wiki says tzd fetches the com.apple.MobileAsset.TimeZoneUpdate asset, which holds compiled zone files and time zone data for ICU, the system's language and region library. If an update changes the zone you use, a restart is needed before it applies. The wiki also suggests that tzd tells a paired Apple Watch about new data. The job runs as root, is kept alive by launchd, and has entitlements for Apple's private device messaging and for protected time zone storage.",
+ "features": [
+  "Time zone and daylight saving rules",
+  "\"Updated Time Zone Information Available\" message",
+  "Apple Watch time zone data"
+ ],
+ "busy": [
+  {
+   "trigger": "Apple publishes a new time zone data asset, and tzd downloads and installs it.",
+   "basis": "reported",
+   "source_url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate"
+  }
+ ],
+ "normal": "A message that updated time zone information is available and that asks for a restart is expected after a rule change. It is not a sign of a virus, according to MacReports.",
+ "fixes": [
+  {
+   "step": "If the Mac says updated time zone information is available, save your work, connect to the internet and restart to apply the new rules.",
+   "risk": "Unsaved work can be lost in the restart. Clock times in the affected zone may change to follow the new rules.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/updated-time-zone-information-available-fix/"
+  },
+  {
+   "step": "To see which data versions have arrived, list the folder /var/db/timezone/tz in Terminal. Folder names such as 2026b.1.0 show the version.",
+   "risk": "None from listing the folder. Do not edit or delete its contents.",
+   "basis": "reported",
+   "source_url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/4RFRUB3HUBVTLMSD7LEES6TUNP4BLDYY/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Mac would probably miss time zone rule changes sent between macOS updates, so local times could be wrong where the rules changed.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "A paired Apple Watch would probably not be told by this Mac about new time zone data.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/timezone/tz",
+   "note": "Downloaded time zone databases, one folder per version, such as 2026b.1.0. Several versions can be present at once.",
+   "source_url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/4RFRUB3HUBVTLMSD7LEES6TUNP4BLDYY/"
+  },
+  {
+   "path": "/usr/share/zoneinfo",
+   "note": "The system's time zone files. This path can point at a downloaded update.",
+   "source_url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/"
+  }
+ ],
+ "network": "Gets time zone data through MobileAsset, Apple's system for downloading system data. Its entitlements and Mach services also point to Apple's private device messaging service (IDS) for time zone sync, probably with a paired Apple Watch.",
+ "mdm": [],
+ "history": "Mac users on the tz mailing list reported time zone data arriving outside macOS updates by February 2021. No source found says when tzd itself first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate",
+   "title": "com.apple.MobileAsset.TimeZoneUpdate",
+   "site": "The Apple Wiki",
+   "date": null,
+   "adds": "Describes the update asset, its contents, its version numbers and the separate restart notice agent.",
+   "quote": "downloaded and installed by the /usr/libexec/tzd daemon",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/4RFRUB3HUBVTLMSD7LEES6TUNP4BLDYY/",
+   "title": "[tz] Re: New Apple time zone data for Canada?",
+   "site": "IANA tz mailing list",
+   "date": "2026-05-31",
+   "adds": "Compares two downloaded data versions on macOS 26.5 and shows how long one rule change took to arrive.",
+   "quote": "which seems to have received tz 2026b as an update early Wednesday",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/",
+   "title": "[tz] macOS implements Links with file copies?",
+   "site": "IANA tz mailing list",
+   "date": "2021-02-13",
+   "adds": "Discusses how downloaded updates are stored on a Mac and why hard links are missing.",
+   "quote": "Evidently OTA is chugging away there quietly in the background, upgrading tzdata completely transparently.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/updated-time-zone-information-available-fix/",
+   "title": "Updated Time Zone Information Available, Fix",
+   "site": "MacReports",
+   "date": "2022-08-26",
+   "adds": "Explains the restart message in plain words and why time zone rules change.",
+   "quote": "indicates that updated time zone definitions are available",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

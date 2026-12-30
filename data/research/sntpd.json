@@ -1,0 +1,93 @@
+{
+ "slug": "sntpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A very simple network time server. It lets other devices, such as Macs running timed, get the time from this Mac over SNTP.",
+ "summary_basis": "documented",
+ "role": "sntpd is the server side of time sync. The separate timed service handles the Mac's own clock. The man page gives a launchctl command to enable sntpd, which suggests it is off until an administrator turns it on. It answers with header data from a state file, and a newly created state file marks the server as unsynchronized. With the -L option it presents itself as a stratum 1 uncalibrated local clock, for a primary server that does not sync from a higher one.",
+ "features": [
+  "Serving time to other devices on a network"
+ ],
+ "busy": [],
+ "normal": "The Eclectic Light Company reports that macOS does not appear to run or use sntpd routinely. If it is running, check whether someone set up this Mac as a time server.",
+ "fixes": [
+  {
+   "step": "If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin. When the file is missing, sntpd creates one that says the server is unsynchronized. The man page points to sntp(1) for syncing with a higher server.",
+   "risk": "Reading the file changes nothing. Replacing its contents changes what every client of this server is told.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/sntpd.8.html"
+  },
+  {
+   "step": "For a primary server that does not sync from another server, use the -L option. It writes a header for a stratum 1 uncalibrated local clock.",
+   "risk": "It overwrites the existing state. Clients may then follow this Mac's clock even if it is wrong.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/sntpd.8.html"
+  }
+ ],
+ "setting": "The man page gives this command to turn it on: sudo launchctl enable system/com.apple.sntpd. The matching launchctl command to turn it off is: sudo launchctl disable system/com.apple.sntpd. This changes whether the job may load, and does not stop a copy that is already running.",
+ "breaks": [
+  {
+   "what": "Devices that were set to use this Mac as their time server no longer get time from it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/sntpd/state.bin",
+   "note": "SNTP header data that the server uses in its replies. Created from an unsynchronized template if missing.",
+   "source_url": "https://keith.github.io/xcode-man-pages/sntpd.8.html"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.sntpd.plist",
+   "note": "The launchd job that starts it.",
+   "source_url": "https://keith.github.io/xcode-man-pages/sntpd.8.html"
+  }
+ ],
+ "network": "It answers SNTP time requests from clients. The man page does not name a port; the standard port for SNTP is UDP 123.",
+ "mdm": [],
+ "history": "The man page says sntpd first appeared in macOS 11.1. The Eclectic Light Company lists it as an addition in macOS 11.0 Big Sur.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/",
+   "title": "System time, clocks and their syncing in macOS",
+   "site": "The Eclectic Light Company",
+   "date": "2025-05-21",
+   "adds": "Explains how macOS keeps time and where sntp and sntpd fit beside timed.",
+   "quote": "sntpd is a basic SNTP server daemon that can be launched through",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/26/a-brief-history-of-time-synchronisation/",
+   "title": "A brief history of time synchronisation",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-26",
+   "adds": "Traces Mac time sync from older NTP tools to timed, including the Big Sur additions.",
+   "quote": "In 2020, macOS 11.0 Big Sur brought two additions to support basic SNTP",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "title": "SNTPD(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Web copy of Apple's man page, with both options and the file locations.",
+   "quote": "SNTPD(8) System Manager's Manual SNTPD(8)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

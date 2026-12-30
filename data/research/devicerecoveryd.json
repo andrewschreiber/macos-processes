@@ -1,0 +1,29 @@
+{
+ "slug": "devicerecoveryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service behind Recovery Assistant, the macOS recovery tool that looks for startup problems and tries to repair them. Apple does not document the process itself.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers three Mach services: DeviceRecoveryService, DeviceRecoveryEnvironmentService and DeviceRecoveryOverrideService. Its entitlements cover system NVRAM, the Update volume, MobileAsset downloads and submitting diagnostic logs. That fits what Apple says about Recovery Assistant, which needs the internet, tries to fix startup issues and can send diagnostic data to Apple. The link between the two is an inference, because no source found names this process.",
+ "features": [
+  "Recovery Assistant (probable link)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Recovery Assistant's automatic diagnosis and repair of startup problems. No source confirms this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its own connections are not documented. Its entitlements suggest that it can request MobileAsset downloads and submit diagnostic logs. Apple says Recovery Assistant, the probable related feature, needs internet access.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,85 @@
+{
+ "slug": "mobileactivationd",
+ "pairs": [
+  [
+   "Handles device activation on the Mac. It obtains the User Identity Certificate (UCRT) from Apple, which automated device enrollment and Activation Lock rely on.",
+   "Handles device activation and obtains the User Identity Certificate (UCRT) from Apple, which automated device enrollment and Activation Lock rely on."
+  ],
+  [
+   "Published logs show this daemon running a background task called UCRT OOB to get the certificate, and answering a request from mdmclient about enrollment state. One researcher found that teslad, the enrollment configuration daemon, requests the UCRT through this daemon's code. Apple's security guide says the certificate carries policy constraints that are enforced when an Apple silicon Mac validates its LocalPolicy (startup security policy). The Apple guide does not name this daemon.",
+   "Published logs show it answering an mdmclient request about enrollment state, and one researcher found that teslad, the enrollment configuration daemon, requests the UCRT through its code. Apple's security guide, which does not name this daemon, says the certificate carries policy constraints enforced when an Apple silicon Mac validates its LocalPolicy (startup security policy)."
+  ],
+  [
+   "The daemon's UCRT task was already present in macOS Catalina, where a 2020 article describes enrollment failures that were first reported to Apple in October 2019.",
+   "The UCRT task was already present in macOS Catalina, where a 2020 article describes enrollment failures first reported to Apple in October 2019."
+  ],
+  [
+   "In a published log of a working Mac, the line \\\"Performing UCRT OOB.\\\" is followed seconds later by \\\"Successfully performed UCRT OOB.\\\" Repeated \\\"UCRT is unavailable\\\" errors (MobileActivation.ErrorDomain Code=-4) mean that it could not supply the certificate.",
+   "In a published log of a working Mac, \"Performing UCRT OOB.\" is followed seconds later by \"Successfully performed UCRT OOB.\" Repeated \"UCRT is unavailable\" errors (MobileActivation.ErrorDomain Code=-4) mean it could not supply the certificate."
+  ],
+  [
+   "Probably connects to albert.apple.com on TCP port 443. Apple lists that host for device activation on macOS and says it supports proxies, but does not name the process that uses it.",
+   "Probably connects to albert.apple.com on TCP port 443, which Apple lists for macOS device activation, with proxy support, without naming the process."
+  ],
+  [
+   "The UCRT OOB background task runs to get the certificate. The system's activity scheduler decides when, and can hold it back on a hot Mac (seen on macOS Catalina).",
+   "The UCRT OOB background task runs when the system's activity scheduler decides, which can hold it back on a hot Mac (seen on macOS Catalina)."
+  ],
+  [
+   "The UCRT is unavailable. One user counted 1,008 identical errors from this daemon in three hours while DeviceCheck tokens failed in the Codex app.",
+   "The UCRT is unavailable: one user counted 1,008 identical errors in three hours while DeviceCheck tokens failed in the Codex app."
+  ],
+  [
+   "If activation or enrollment fails on a filtered network, check that the Mac can reach albert.apple.com on TCP port 443. Apple lists this host for device activation.",
+   "If activation or enrollment fails on a filtered network, check that the Mac can reach albert.apple.com on TCP port 443."
+  ],
+  [
+   "Low. It needs a firewall or proxy change that your network admin should approve.",
+   "Low, but your network admin should approve any firewall or proxy change."
+  ],
+  [
+   "If a macOS 27 virtual machine fails MDM enrollment with a MobileActivation \"Failed to create reference key\" error, update the VM to macOS 27.3 or later.",
+   "If a macOS 27 VM fails MDM enrollment with a MobileActivation \"Failed to create reference key\" error, update it to macOS 27.3 or later."
+  ],
+  [
+   "A normal system update. Take a snapshot or copy of the VM first.",
+   "Normal system update; snapshot or copy the VM first."
+  ],
+  [
+   "If enrollment fails with \"UCRT is unavailable\" right after a reinstall, let the Mac cool down, then run: sudo profiles renew -type enrollment. This was reported on macOS Catalina.",
+   "If enrollment fails with \"UCRT is unavailable\" right after a reinstall (reported on macOS Catalina), let the Mac cool down, then run: sudo profiles renew -type enrollment"
+  ],
+  [
+   "The command starts enrollment again if the Mac is assigned to an organization. It does not request a UCRT by itself.",
+   "Restarts enrollment if the Mac is assigned to an organization; does not itself request a UCRT."
+  ],
+  [
+   "Apps that depend on Apple's DeviceCheck may not get a token when the UCRT is unavailable. Users linked this to failures in the Codex desktop app, but no root cause was confirmed.",
+   "Apps that depend on Apple's DeviceCheck may not get a token; users linked this to Codex desktop app failures, but no root cause was confirmed."
+  ],
+  [
+   "Probably activation of a newly erased Mac, because this daemon handles activation.",
+   "Probably activation of a newly erased Mac."
+  ],
+  [
+   "Traces with logs how a hot Mac delays the UCRT task and breaks enrollment. Includes a retry script.",
+   "Logs showing how a hot Mac delays the UCRT task and breaks enrollment, with a retry script."
+  ],
+  [
+   "Follows the UCRT request between system processes and explains why it fails in a virtual machine.",
+   "Follows the UCRT request between processes and explains why it fails in a VM."
+  ],
+  [
+   "Compares logs from a failing macOS 27.0 VM and a working macOS 26.6.2 VM. Names MobileActivation, not the daemon.",
+   "Compares logs from a failing macOS 27.0 VM and a working 26.6.2 VM; names MobileActivation, not the daemon."
+  ],
+  [
+   "Confirms with logs that VM enrollment works again in macOS 27.3. Does not name the daemon.",
+   "Logs confirm VM enrollment works again in macOS 27.3; does not name the daemon."
+  ],
+  [
+   "Apple's own explanation of the ucrt and how it ties Activation Lock to startup security.",
+   "Apple's explanation of the ucrt and how it ties Activation Lock to startup security."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "biomesyncd",
+ "pairs": [
+  [
+   "Synchronizes data between devices registered to the same Apple account. The data belongs to Biome, the macOS store of activity records.",
+   "Syncs Biome data, the macOS store of activity records, between devices registered to the same Apple account."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user. Its man page points to biomed as the related daemon, and BiomeAgent is another Biome process seen in Activity Monitor. Its frameworks include BiomeSync, CloudKit and Rapport, and its entitlements cover iCloud, push notifications and Apple's device messaging service. Third-party tools find app usage records from a user's iPhone or iPad in the Mac's Biome folder.",
+   "It runs as a launchd agent for the logged-in user. Its man page points to biomed as the related daemon, and BiomeAgent is another Biome process seen in Activity Monitor."
+  ],
+  [
+   "The man page is dated November 12, 2020. Eclectic Light says Biome seems to have emerged as a separate entity around macOS Catalina and was quite active by Monterey.",
+   "The man page is dated November 12, 2020. Eclectic Light says Biome seems to have become a separate entity around macOS Catalina and was quite active by Monterey."
+  ],
+  [
+   "Late data alone does not show a fault. One export tool's developer says iPhone and iPad events reach the Mac in batches, sometimes hours late, so recent hours can be empty.",
+   "Late data alone does not show a fault: one export tool's developer says iPhone and iPad events arrive in batches, sometimes hours late, so recent hours can be empty."
+  ],
+  [
+   "Runaway CPU use by Biome processes has been reported sporadically. The article that notes it was written in the macOS Monterey period and gives no confirmed cause.",
+   "Runaway CPU use by Biome processes has been reported sporadically, in an article from the macOS Monterey period that gives no confirmed cause."
+  ],
+  [
+   "Probably busier when a batch of records arrives from another device. A developer of an export tool says iPhone and iPad events reach the Mac in batches, sometimes hours late.",
+   "Probably busier when a batch of records arrives from another device."
+  ],
+  [
+   "App usage history is then shared among the devices on your Apple account.",
+   "Shares app usage history among devices on your Apple account."
+  ],
+  [
+   "Probably, Biome records stop syncing between this Mac and your other devices. App usage from an iPhone or iPad could then be missing or out of date in the Mac's Biome folder.",
+   "Probably, Biome records stop syncing between this Mac and your other devices, so iPhone or iPad app usage in the Mac's Biome folder could be missing or outdated."
+  ],
+  [
+   "Device metadata, including identifiers of synced devices.",
+   "Device metadata, including synced device identifiers."
+  ],
+  [
+   "App usage records from other devices, with one folder per device ID.",
+   "App usage records from other devices, one folder per device ID."
+  ],
+  [
+   "The launchd job that defines this agent.",
+   "The launchd job for this agent."
+  ],
+  [
+   "Explains the parts of Biome, its folders and its launchd jobs, and mentions reports of high CPU and large folders.",
+   "Explains Biome's parts, folders and launchd jobs, and mentions reports of high CPU and large folders."
+  ],
+  [
+   "Detailed look at sync.db when iPhone records stop reaching a Mac on macOS 26.6. Does not name biomesyncd.",
+   "Examines sync.db when iPhone records stop reaching a Mac on macOS 26.6. Does not name biomesyncd."
+  ],
+  [
+   "Describes the synced app usage records and how late they can arrive. Does not name biomesyncd.",
+   "Describes synced app usage records and how late they can arrive. Does not name biomesyncd."
+  ]
+ ]
+}

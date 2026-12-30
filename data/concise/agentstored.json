@@ -1,0 +1,41 @@
+{
+ "slug": "agentstored",
+ "pairs": [
+  [
+   "Probably stores and manages your Siri conversation sessions on this Mac. Apple's man page says only that it powers \"agent session\" on this device.",
+   "Probably stores and manages your Siri conversations. Apple's man page says only that it powers \"agent session\" on this device."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its launchd job offers services named agentSessionStore and agentMediaStore, plus one for Siri transcript turns. A forensic researcher found Siri app conversations in a database called AgentSessionStore.sqlite, inside a folder named AgentSessionKit. That researcher does not name the process that writes it, so the link to agentstored is an inference from the matching names.",
+   "This launchd agent runs as the logged-in user and offers services named agentSessionStore and agentMediaStore, plus one for Siri transcript turns. A forensic researcher found Siri app conversations in AgentSessionStore.sqlite, inside a folder named AgentSessionKit, but does not name the process that writes it."
+  ],
+  [
+   "Probably iCloud and Apple's push service. Its entitlements include CloudKit and push notifications, and it has a push Mach service. Apple says Siri conversation history syncs between devices on the same Apple Account, but does not name this process.",
+   "Probably iCloud and Apple's push service, given its CloudKit and push notification entitlements and push Mach service. Apple says Siri conversation history syncs between devices on the same Apple Account, but does not name this process."
+  ],
+  [
+   "One user on macOS 27 reported it at 100% of one core nonstop, even after a reboot, with about 39 GB written to disk. No cause is known.",
+   "One user on macOS 27 reported nonstop 100% use of one core, even after a reboot, with about 39 GB written to disk. No cause is known."
+  ],
+  [
+   "Probably does work when you talk to Siri, since most Siri interactions also get saved to the Siri app's history.",
+   "Probably when you talk to Siri, since most interactions are also saved to the Siri app's history."
+  ],
+  [
+   "Probably the saving and reopening of Siri conversations.",
+   "Probably saving and reopening Siri conversations."
+  ],
+  [
+   "Explains the tables in the Siri conversation database, how attachments are referenced, and how removed entries are marked.",
+   "Explains the conversation database's tables, attachment references, and how removed entries are marked."
+  ],
+  [
+   "Summarizes a MacRumors report of constant CPU use and lists two attempted fixes that did not help.",
+   "Summarizes a MacRumors report of constant CPU use and two attempted fixes that did not help."
+  ],
+  [
+   "Shows how to delete Siri conversations and choose how long they are kept. It does not name agentstored.",
+   "Shows how to delete Siri conversations and choose how long they are kept, without naming agentstored."
+  ]
+ ]
+}

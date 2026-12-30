@@ -1,0 +1,73 @@
+{
+ "slug": "mediasharingd",
+ "pairs": [
+  [
+   "Manages sharing of your media library, the feature behind Media Sharing and Home Sharing. It runs separately for each logged-in user.",
+   "Shares your media library through Media Sharing and Home Sharing, running separately for each logged-in user."
+  ],
+  [
+   "launchd starts it when the user logs in and keeps it alive, so its presence alone does not show that sharing is on. Security benchmarks read and write the Home Sharing state in its preference domain, com.apple.amp.mediasharingd. Apple's man page says it has no configuration options and that users should not run it manually. It is a different process from mediaanalysisd, which analyzes photos, and from sharingd.",
+   "launchd starts it at login and keeps it alive, so its presence alone does not show that sharing is on. Apple's man page says it has no configuration options and that users should not run it manually; it is separate from sharingd and from mediaanalysisd, which analyzes photos."
+  ],
+  [
+   "The man page is dated December 10, 2018. The CIS benchmark says Apple has provided the Media Sharing control since macOS 10.15.",
+   "The man page is dated December 10, 2018. The CIS benchmark dates Apple's Media Sharing control to macOS 10.15."
+  ],
+  [
+   "When Media Sharing is on, the Mac runs a listening service that offers the media library to other devices on the local network. Home Sharing needs all devices on the same Wi-Fi or Ethernet network.",
+   "When Media Sharing is on, a listening service offers the library to other devices on the local network. Home Sharing needs all devices on the same Wi-Fi or Ethernet network."
+  ],
+  [
+   "If you do not share your library, open System Settings > General > Sharing and turn off Media Sharing.",
+   "If you do not share your library, turn off Media Sharing in System Settings > General > Sharing."
+  ],
+  [
+   "Other devices and guests on your network can no longer open this Mac's media library.",
+   "Other devices and guests on your network lose access to this Mac's media library."
+  ],
+  [
+   "If the firewall prompt flashes at startup, turn a Media Sharing option on and off again so the prompt stays open. Choose Allow or Deny to save a rule.",
+   "If the firewall prompt flashes at startup, turn a Media Sharing option on and off again to keep it open, then choose Allow or Deny to save a rule."
+  ],
+  [
+   "Deny can block library sharing from this Mac. Sharing is on for a short time. Some users say the prompt came back.",
+   "Deny can block library sharing from this Mac. Sharing is briefly on. Some users say the prompt came back."
+  ],
+  [
+   "If the firewall rule for mediasharingd reverts after a restart, turn on the option that requires an administrator password for systemwide settings, then set the rule again.",
+   "If the firewall rule reverts after a restart, require an administrator password for systemwide settings, then set the rule again."
+  ],
+  [
+   "You must then enter an administrator password to change systemwide settings. This is one user's workaround.",
+   "Systemwide settings changes then need an administrator password. One user's workaround."
+  ],
+  [
+   "Home Sharing of this Mac's media library to your other devices would probably stop.",
+   "Home Sharing from this Mac to your other devices would probably stop."
+  ],
+  [
+   "Sharing the library with guests on the same network would probably stop.",
+   "Library sharing with guests on the same network would probably stop."
+  ],
+  [
+   "If false, prevents changes to the Media Sharing settings. Requires macOS 15.1 or later.",
+   "If false, blocks changes to Media Sharing settings. Requires macOS 15.1 or later."
+  ],
+  [
+   "Users discuss how to save a firewall choice so the prompt stops, with mixed results.",
+   "Users discuss saving a firewall choice to stop the prompt, with mixed results."
+  ],
+  [
+   "Shows admins how to check and turn off Home Sharing for each user.",
+   "Shows admins how to check and turn off Home Sharing per user."
+  ],
+  [
+   "A user saw the firewall prompt begin after importing MP3 files into Music.",
+   "A user saw the firewall prompt begin after importing MP3s into Music."
+  ],
+  [
+   "Lists the separate preference keys for Home Sharing and guest sharing on Catalina.",
+   "Lists the separate Home Sharing and guest sharing preference keys on Catalina."
+  ]
+ ]
+}

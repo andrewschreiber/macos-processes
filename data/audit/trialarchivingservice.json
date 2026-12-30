@@ -1,0 +1,100 @@
+{
+ "slug": "trialarchivingservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The Trial folder in the user Library was deleted. One user saw triald and a trial archiving process get busy within a day or two, until the folder was rebuilt.",
+   "url": "https://discussions.apple.com/thread/253760894?page=2",
+   "verdict": "unreachable",
+   "why": "The thread URL, with and without the page parameter, returns a 301 redirect to the support.apple.com home page. The post could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Trial folder fills your backups, add ~/Library/Trial to the Time Machine exclusion list. Risk: The folder will not be in your backups. This saves backup space only. It does not reduce CPU use or the folder's size on the Mac.",
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "verdict": "supported",
+   "why": "The article says ~/Library/Trial is not in the standard Time Machine exclusions, is normally backed up, and should be added to all backup exclusion lists. The risk text follows from what an exclusion does.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Trial: Data folder of the whole Trial system, with NamespaceDescriptors, Treatments and a database. One Mac showed 1.47 GB in 148,618 items, but many may be symbolic links.",
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "verdict": "supported",
+   "why": "The article lists NamespaceDescriptors, Treatments and an SQLite database, gives 1.47 GB in 148,618 items on the author's production Mac, and says most may be symbolic links.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Trial/v6/trialdb.db: SQLite database of the Trial system, as seen in 2022. The version folder may differ on current macOS.",
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "verdict": "supported",
+   "why": "The article says there is 'an SQLite database in the folder v6 named trialdb.db'. Two reader comments give the name as triald.db, one of them in v6/Database, so the exact path is not certain, but the claim matches the article.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-27944, XPC, An app may be able to break out of its sandbox., fixed in macOS Ventura 13.3, names-component",
+   "url": "https://support.apple.com/en-us/HT213670",
+   "verdict": "supported",
+   "why": "The macOS Ventura 13.3 page lists CVE-2023-27944 under XPC with the impact 'An app may be able to break out of its sandbox'. It does not name Trial. The finder's write-up at jhftss.github.io ties this ID to TrialArchivingService.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is triald and why is it taking so much disk space?\" (2022-03-31) is about this process (score 1/2). Maps the parts of Trial, including this service, and examines the disk use and log activity. Quote: an XPC service TrialArchivingService.xpc contained in TrialServer.framework",
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article names this service as one part of Trial and covers disk use and log activity.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"triald is all about Machine Learning\" (2022-04-06) is about this process (score 0/2). Explains why Trial seems to be about delivering machine learning models. Does not name this helper. Quote: appears to be Apple's system for deploying new and updated models for use in Siri, Photos image analysis and recognition",
+   "url": "https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/",
+   "verdict": "supported",
+   "why": "The quote is on the page, which is about the Trial system and model delivery. It does not mention this helper, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

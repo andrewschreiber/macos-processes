@@ -1,0 +1,74 @@
+{
+ "slug": "dhcp6d",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Devices that use this Mac's shared connection would probably not get DNS servers or other options over DHCPv6.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c",
+   "verdict": "supported",
+   "why": "The source shows that the server replies to Information-Request messages with configured options such as DNS servers. The claim is worded as an inference (probably). The page does not mention Internet Sharing, but the tldr page links the process to it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/SystemConfiguration/com.apple.dhcp6d.plist: Configuration: enabled interfaces, the options to hand out, and a verbose logging switch.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c",
+   "verdict": "supported",
+   "why": "The source defines this path as the configuration file, with the keys enabled_interfaces, options and verbose.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/db/com.apple.dhcp6d.plist: Stores the DUID, the identifier that the server sends in its replies.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c",
+   "verdict": "supported",
+   "why": "The source reads and writes the DUID in this plist and adds it to replies as the server ID.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DHCPv6Server.c\" (null) is about this process (score 2/2). Apple's own code shows which requests it answers, its configuration keys, and its files. Quote: we only handle stateless requests",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c",
+   "verdict": "supported",
+   "why": "The page is the server's source code. It contains the quoted comment, the message type check, the configuration keys and both file paths.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"dhcp6d\" (2024-12-19) is about this process (score 2/2). Short command reference that says not to start it by hand. Quote: Stateless DHCPv6 server.",
+   "url": "https://tldr.dendron.so/notes/osx.dhcp6d.html",
+   "verdict": "supported",
+   "why": "The page is the dhcp6d command reference, last modified 12/19/2024. It contains the quote and says it should not be invoked manually.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

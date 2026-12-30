@@ -1,0 +1,83 @@
+{
+ "slug": "motiontrackingagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Captures the user's motion through the camera. It is part of Apple's accessibility software and appears to serve the head pointer feature.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Motion Tracking Launch Agent and says it captures motion via camera input. It runs as the logged-in user and offers one Mach service, com.apple.accessibility.MotionTrackingAgent. It links AVFoundation and Vision, Apple's frameworks for camera capture and image analysis. The link to head pointer comes from a user report, not from an Apple statement.",
+ "features": [
+  "Head pointer",
+  "Facial expressions used as switches",
+  "Accessibility > Pointer Control"
+ ],
+ "busy": [
+  {
+   "trigger": "Head pointer is on, so the process probably has to analyze camera video continuously.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not use head pointer, turn it off in System Settings > Accessibility > Pointer Control.",
+   "risk": "You can no longer move the pointer with your head or face. Have another way to control the pointer ready.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlb2d4782b"
+  },
+  {
+   "step": "If tracking continues after head pointer is off, quit MotionTrackingAgent in Activity Monitor. One Catalina user said this stopped it.",
+   "risk": "This is a single report from 2020. Anyone who relies on head pointer could lose pointer control.",
+   "basis": "reported",
+   "source_url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/"
+  },
+  {
+   "step": "If head pointer moves erratically, improve the lighting so the camera can clearly detect your face and head.",
+   "risk": "None known.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlb2d4782b"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Pointer Control > Head pointer",
+ "breaks": [
+  {
+   "what": "Head pointer and its facial expression actions probably stop working. One user reported that the Mac stopped reacting to facial expressions after the process was force quit.",
+   "basis": "reported",
+   "source_url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 13, 2018. A user reported seeing the process in September 2020, in a comment on an article about macOS Catalina.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/",
+   "title": "How to use the Head Pointer tool on Catalina Mac",
+   "site": "Apple Must",
+   "date": "2020-02-07",
+   "adds": "A reader comment describes tracking that stayed active after head pointer was turned off.",
+   "quote": "I found a MotionTrackingAgent process, after I Force Quit that in Activity Monitor,",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://manp.gs/mac/8/MotionTrackingAgent",
+   "title": "MotionTrackingAgent(8)",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Online copy of Apple's man page for the process.",
+   "quote": "Captures user's motion via camera input",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  }
+ ]
+}

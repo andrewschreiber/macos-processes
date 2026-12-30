@@ -1,0 +1,36 @@
+{
+ "slug": "analyticsagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects diagnostics and usage data from the logged-in user's session and passes it to analyticsd, the system analytics daemon.",
+ "summary_basis": "documented",
+ "role": "It is part of Apple's CoreAnalytics framework and runs as a launchd agent for the logged-in user. Its man page says it takes no arguments and that users should not launch it manually. Its entitlements include access to location, Apple account information, Bluetooth and read-only Biome data. An entitlement shows what it is allowed to reach, not what it collects.",
+ "features": [
+  "Mac Analytics",
+  "Analytics & Improvements settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sharing analytics with Apple. Apple does not say that it stops this process, and Console can still show analytics data when sharing is off.",
+ "breaks": [
+  {
+   "what": "Diagnostics and usage data from the user's session would probably not reach analyticsd.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "The man page describes only a local handoff to analyticsd on the same Mac. No direct internet connection by this process is documented in the sources checked.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "When false, the Mac does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. Apple does not say that it stops this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page says it first appeared in macOS 15.1 and iOS 18.1.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

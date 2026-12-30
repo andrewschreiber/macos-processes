@@ -1,0 +1,21 @@
+{
+ "slug": "uninstalld",
+ "pairs": [
+  [
+   "Probably removes installed apps and their related parts, such as app containers and system extensions, when another part of macOS asks for it.",
+   "Probably removes installed apps and related parts, such as containers and system extensions, when another part of macOS asks."
+  ],
+  [
+   "uninstalld is an Apple launchd daemon that runs as root and ships inside the private Uninstall framework. Other processes can reach it through two Mach services, com.apple.uninstall.service and com.apple.uninstalld. Its entitlements cover looking up and deleting app containers, managing system extensions for apps, and private access to privacy-protected data (TCC). Apple has no man page for it, so its exact job is inferred from these facts.",
+   "This Apple launchd daemon runs as root from the private Uninstall framework and offers two Mach services, com.apple.uninstall.service and com.apple.uninstalld. Apple has no man page for it, so its job is inferred from this and its entitlements, which cover looking up and deleting app containers, managing apps' system extensions, and private access to privacy-protected data (TCC)."
+  ],
+  [
+   "A community list of OS X 10.10 Yosemite launchd jobs already shows com.apple.uninstalld at the same path. When it first appeared is not known.",
+   "A community list of OS X 10.10 Yosemite launchd jobs shows com.apple.uninstalld at the same path; its first appearance is not known."
+  ],
+  [
+   "Shows that the job and its path already existed in OS X 10.10. It gives no description of the process.",
+   "Shows the job and its path in OS X 10.10, without describing the process."
+  ]
+ ]
+}

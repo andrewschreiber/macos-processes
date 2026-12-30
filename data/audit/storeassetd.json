@@ -1,0 +1,100 @@
+{
+ "slug": "storeassetd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "App Store app updates. In 2015 one user saw it at 99% CPU after updating apps, and it did not stop when the update window was closed.",
+   "url": "http://macithelp.blogspot.com/2015/10/slow-mac-whats-going-on.html",
+   "verdict": "overstated",
+   "why": "The post confirms 99% CPU, but says it happened while he was updating his Mac applications and that the process did not stop when he quit the software update. It does not mention closing a window.",
+   "fix": "App Store app updates. In 2015 one user saw it at 99% CPU. He said it did not stop when he quit the software update.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If managed Macs keep asking for admin credentials for storeassetd, look for a profile with the Restrictions payload and check \"Require admin password to install or update apps\". Risk: Turning the restriction off lets non-admin users install or update apps. The Jamf thread has no confirmation that this solved the case.",
+   "url": "https://community.jamf.com/t5/jamf-pro/mac-quot-storeassetd-quot-is-requesting-to-install-new-software/td-p/257486",
+   "verdict": "supported",
+   "why": "The Feb 8, 2022 reply suggests checking for profiles with the Restrictions payload and making sure \"Require admin password to install or update apps\" is not enabled. No later reply confirms that it worked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If it stays busy after App Store updates have ended, or the App Store only spins, quit storeassetd in Activity Monitor. Users reported this in 2015 and 2016. Risk: It may interrupt a store download or install in progress. The reports are old and may not apply to current macOS.",
+   "url": "http://macithelp.blogspot.com/2015/10/slow-mac-whats-going-on.html",
+   "verdict": "overstated",
+   "why": "The post (2015) and a comment (December 2016) describe stopping storeassetd in Activity Monitor for high CPU use. The cited page says nothing about an App Store that only spins. That comes from a different page.",
+   "fix": "If it stays busy after you quit App Store updates, select storeassetd in Activity Monitor and quit it. Users reported this in 2015 and 2016.",
+   "risk": "It may interrupt a store download or install in progress. The reports are old and may not apply to current macOS.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.appstore: restrict-store-require-admin-to-install: Restricts app installs to admin users. Deprecated in macOS 10.14. Apple does not name storeassetd here; a Jamf user suggested a similar restriction as the cause of its password prompts.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.appstore.yaml",
+   "verdict": "supported",
+   "why": "Apple's file says the key restricts app installations to admin users only and is deprecated in macOS 10.14. The Jamf reply suggests a similar restriction as the thing to check.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[Mac] \"Storeassetd\" is requesting to install new software\" (2022-02-01) is about this process (score 2/2). Admins describe repeated credential prompts on managed macOS 10.14.6 Macs, with one suggested but unconfirmed cause. Quote: From our research, storeassetd is a Mac App Store related process.",
+   "url": "https://community.jamf.com/t5/jamf-pro/mac-quot-storeassetd-quot-is-requesting-to-install-new-software/td-p/257486",
+   "verdict": "supported",
+   "why": "The quote appears exactly. The thread, dated Feb 1, 2022, is about storeassetd credential prompts on macOS 10.14.6, with one suggested and unconfirmed cause.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mac IT Help: Slow Mac - What's going on?\" (2015-10-23) is about this process (score 1/2). First-hand report of high CPU use after App Store updates, with a similar case in the comments. Quote: this process is associated with the Apple Mac App store.",
+   "url": "http://macithelp.blogspot.com/2015/10/slow-mac-whats-going-on.html",
+   "verdict": "supported",
+   "why": "The quote appears exactly. The post covers storeassetd CPU use and a separate opendirectoryd problem, and a February 2016 comment reports storeassetd using resources on another Mac.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What to Do When the Mac App Store App Just Spins and Spins\" (2016-03-30) is about this process (score 0/2). Post about an App Store that never loads. One commenter says quitting storeassetd fixed it. Quote: was to kill the process \"storeassetd\"",
+   "url": "https://mjtsai.com/blog/2016/03/30/what-to-do-when-the-mac-app-store-app-just-spins-and-spins/",
+   "verdict": "supported",
+   "why": "The post is about an App Store app that only spins. One comment by Adrian B says killing storeassetd was the fix, and the quoted words match.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

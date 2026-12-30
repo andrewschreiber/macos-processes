@@ -1,0 +1,37 @@
+{
+ "slug": "xscertd",
+ "pairs": [
+  [
+   "Signs certificate requests and distributes certificate revocation lists (CRLs) using SCEP, a protocol that devices use to request certificates.",
+   "Signs certificate requests and distributes certificate revocation lists (CRLs) using SCEP, a protocol devices use to request certificates."
+  ],
+  [
+   "launchd controls it as a system daemon, and it runs under the _ces account instead of root. Apple's support material mentions it in connection with macOS Server, where its helper needs access to the private keys of the Open Directory certificate authority. It is the side that issues certificates, not the side that requests them. We found no source that describes what uses it on a current Mac without macOS Server.",
+   "launchd runs it as a system daemon under the _ces account, not root. We found no source that describes what uses it on a current Mac without macOS Server."
+  ],
+  [
+   "Its man page is dated April 6, 2010. Apple's archived troubleshooting article covers it for macOS Server 5.3 and earlier. The daemon is still present in macOS 27.3.",
+   "Its man page is dated April 6, 2010, Apple's archived troubleshooting article covers macOS Server 5.3 and earlier, and macOS 27.3 still includes the daemon."
+  ],
+  [
+   "It uses SCEP to sign certificate requests and distribute revocation lists. Apple lists incoming TCP port 1640 for SCEP access to the certificate authority in macOS Server before 5.3. That page does not name xscertd, so the link to this port is an inference.",
+   "Apple lists incoming TCP port 1640 for SCEP access to the certificate authority in macOS Server before 5.3, but does not name xscertd there, so the link is an inference."
+  ],
+  [
+   "On macOS Server 5.3 or earlier, open Keychain Access and find the private keys of the Open Directory root and intermediate certificate authorities. In Access Control, check that slapconfig, xscertd-helper, xscertadmin and servermgrd are allowed.",
+   "On macOS Server 5.3 or earlier, find the private keys of the Open Directory root and intermediate certificate authorities in Keychain Access, and check that Access Control allows slapconfig, xscertd-helper, xscertadmin and servermgrd."
+  ],
+  [
+   "This changes who can use the private keys of a certificate authority. Add only the tools and paths that Apple lists. The article is archived and does not cover current macOS.",
+   "Changes who can use a certificate authority's private keys. Add only the tools and paths Apple lists; the archived article does not cover current macOS."
+  ],
+  [
+   "Probably, devices could not get certificates from a certificate authority on this Mac over SCEP, or fetch its revocation lists from this daemon.",
+   "Devices probably could not get certificates over SCEP from a certificate authority on this Mac, or fetch revocation lists from this daemon."
+  ],
+  [
+   "Apple's full steps for checking the certificate authority identities and key access that xscertd-helper needs.",
+   "Apple's full steps for checking the certificate authority identities and key access xscertd-helper needs."
+  ]
+ ]
+}

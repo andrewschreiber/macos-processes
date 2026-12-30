@@ -1,0 +1,21 @@
+{
+ "slug": "csnameddatad",
+ "pairs": [
+  [
+   "Probably the background service behind CSNamedData, a store inside Apple's CoreServices that keeps small pieces of data under named keys and hands them to other processes.",
+   "Probably the background service behind CSNamedData, a CoreServices store that shares small pieces of data under named keys between processes."
+  ],
+  [
+   "Apple's man page for the csnameddata command describes a service that provides CSNamedData. The command can get, set, flush and list its keys and values, and show usage statistics. The page does not name this process. The link is inferred from its signing identifier, com.apple.carboncore.csnameddata, and its place as an XPC service inside CarbonCore.",
+   "Apple's man page for the csnameddata command, which can also list keys and values and show usage statistics, does not name this process. The link is inferred from its signing identifier, com.apple.carboncore.csnameddata, and its place as an XPC service inside CarbonCore."
+  ],
+  [
+   "The man page for the related csnameddata command says it first appeared in macOS 11.1. No source found gives a date for the process itself.",
+   "The csnameddata command first appeared in macOS 11.1, according to its man page; no source found dates the process itself."
+  ],
+  [
+   "Copy of Apple's man page for the csnameddata command, which shows, sets and flushes data in the CSNamedData service.",
+   "Copy of Apple's man page for the csnameddata command, which shows, sets and flushes CSNamedData data."
+  ]
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "com.apple.ambientdisplayagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably adapts the display picture to the light in the room, as part of Apple's private AmbientDisplay framework. Apple does not document this process.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed XPC service inside the private AmbientDisplay framework, so other system code starts it, not a launchd job of its own. It links CoreBrightness and DisplayServices, and it has a private entitlement to monitor hardware input events. User reports tie it to the ambient light sensor and to the Ambient light compensation setting. A link to True Tone is plausible, but no source found confirms it.",
+ "features": [
+  "Automatically adjust brightness",
+  "Ambient light compensation"
+ ],
+ "busy": [
+  {
+   "trigger": "High CPU use on macOS Sierra Public Beta 1, with \"Read hardware overrides for display\" errors in Console. The author found no cause.",
+   "basis": "reported",
+   "source_url": "https://sozercan.github.io/2016/07/09/high-cpu-usage-for-com-apple-ambientdisplayagent-on-macos-sierra-pb1/"
+  },
+  {
+   "trigger": "An automatic switch between light and dark mode by the Dynamic Dark Mode app, on a Mac with an external monitor, in a 2019 report.",
+   "basis": "reported",
+   "source_url": "https://github.com/ApolloZhu/Dynamic-Dark-Mode/issues/61"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off Automatically adjust brightness in the Displays settings. A user in an old Apple Community thread about this agent's Console errors reported that this helped.",
+   "risk": "The screen no longer follows the light in the room, so you set the brightness yourself. The option may not be shown for an external display.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7408209"
+  },
+  {
+   "step": "If an external monitor goes dark when MonitorControl changes its brightness, force quit com.apple.AmbientDisplayAgent in Activity Monitor. This helped one user on macOS 13.0.1.",
+   "risk": "It is temporary. The problem came back days later for that user, and the cause was never confirmed.",
+   "basis": "reported",
+   "source_url": "https://github.com/MonitorControl/MonitorControl/issues/1233"
+  }
+ ],
+ "setting": "System Settings > Displays > Automatically adjust brightness (called Ambient light compensation on some displays). No source confirms that turning it off stops the process.",
+ "breaks": [
+  {
+   "what": "Use of the ambient light sensor, according to a user who stopped the agent from running on macOS Sierra Public Beta 1.",
+   "basis": "reported",
+   "source_url": "https://sozercan.github.io/2016/07/09/high-cpu-usage-for-com-apple-ambientdisplayagent-on-macos-sierra-pb1/"
+  },
+  {
+   "what": "Ambient light compensation, which adjusts the picture to the room light, according to a 2017 post.",
+   "basis": "reported",
+   "source_url": "https://infinitediaries.net/ambient-light-compensation-still-not-a-separate-function-still-a-problem/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The process was already present in macOS Sierra Public Beta 1 in July 2016. The sources found do not say when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/MonitorControl/MonitorControl/issues/1233",
+   "title": "External monitor connected to closed M1 MacBook Air (Ventura) goes dark on brightness adjustment. Appears to be conflict with AmbientDisplayAgent.",
+   "site": "GitHub (MonitorControl)",
+   "date": "2022-11-20",
+   "adds": "Detailed report with a Console error and stack trace from the agent. It closed without a confirmed cause.",
+   "quote": "Appears to be conflict with `AmbientDisplayAgent`.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://infinitediaries.net/ambient-light-compensation-still-not-a-separate-function-still-a-problem/",
+   "title": "Ambient Light Compensation in macOS — Still a Problem",
+   "site": "Infinite Diaries",
+   "date": "2017-06-02",
+   "adds": "Describes the visible effect on the picture. Its workaround turns SIP off, and the author does not recommend it.",
+   "quote": "it in fact doesn't alter the colour temperatures, like the popular utility f.lux, but instead adjusts the contrast and/or shadows.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ApolloZhu/Dynamic-Dark-Mode/issues/61",
+   "title": "when auto switch triggered, the AmbientDisplayAgent process use cpu a lot.",
+   "site": "GitHub (Dynamic Dark Mode)",
+   "date": "2019-04-29",
+   "adds": "The app's developer calls the CPU problem a known macOS bug and refers the user to Apple.",
+   "quote": "when auto switch triggered, the AmbientDisplayAgent process use cpu a lot.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "managedpreferencessubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The device management service sends a new or changed app settings declaration. In one published log, the plug-in took about 6 seconds to process it.",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "supported",
+   "why": "The log shows remotemanagementd triggering the plug-in at 19:45:49.414 and the plug-in's applicator finishing at 19:45:55.239, about 5.8 seconds later, after an app settings declaration arrived.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the log says \"Binary identifier has no usable fields\", find the binary rule that has only a Signing State. Add a CD Hash, Team ID or Signing ID, or remove that rule, in the device management service. Risk: Once the profile is accepted, all its rules take effect. A rule that is too broad can block apps people need.",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "supported",
+   "why": "The page gives this exact error, says the cause is a rule with only Signing State, and says to add a CD Hash, Team ID or Signing ID or remove the rule. It says the Mac rejects the whole profile until then, and it warns that rules enforce as soon as they are applied.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If an app settings rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac. Risk: The Mac loses the app restrictions from that assignment.",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "supported",
+   "why": "The page says: \"Roll back. Remove the assignment and sync.\" The stated risk follows directly from removing the assignment.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.app.settings: Allowed.AllowedBinaries: Only binaries that match the listed identifiers can run. System-critical processes always run. Each rule needs a CDHash or TeamID. Requires macOS 27 and supervision.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/appsettings.md",
+   "verdict": "overstated",
+   "why": "The page supports the allow list, the CDHash or TeamID requirement, macOS 27 and supervision. It does not say that system-critical processes always run. That sentence is on Apple's deployment guide page, not on the cited page.",
+   "fix": "com.apple.configuration.app.settings: Allowed.AllowedBinaries: Only binaries that match the listed identifiers can run. Each rule needs a CDHash or TeamID. Requires macOS 27 and supervision.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.app.settings: Allowed.DeniedBinaries: Blocks binaries that match the listed identifiers. Each rule needs a CDHash, TeamID or SigningID. Requires macOS 27 and supervision.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/appsettings.md",
+   "verdict": "supported",
+   "why": "The page says DeniedBinaries rules need a CDHash, TeamID or SigningID, and its examples prevent matching apps from running. Availability is macOS 27.0 and supervised enrollment only.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.configuration.app.settings: Allowed.AlwaysAllowManagedApps: When AllowedBinaries is present, adds managed apps to the effective allow list.",
+   "url": "https://support.apple.com/guide/deployment/depd65c456fa/web",
+   "verdict": "supported",
+   "why": "The page says that, if turned on, the device implicitly includes managed apps in the effective allow list when Allowed binaries is present.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"WDAC for macOS? App Control on macOS 27 with Intune\" (2026-10-01) is about this process (score 1/2). Timed logs of this plug-in applying, replacing and rejecting app rules, with the full Intune setup. Quote: Triggering configuration subscriber plugin: com.apple.remotemanagement.ManagedPreferencesSubscriber",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "supported",
+   "why": "The page contains the quoted log line, is dated October 1, 2026, and shows timed logs of the plug-in installing profiles, handling a rule change and rejecting a bad rule, along with the Intune setup. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

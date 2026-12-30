@@ -1,0 +1,21 @@
+{
+ "slug": "eoshostd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the Mac-side helper for the embedded operating system on Apple's companion chip. Apple does not document it, and no source found explains it.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple daemon that launchd runs as root, and its job registers no Mach services. It links Apple's private EmbeddedOSSupportHost and CrashReporterSupport frameworks, which suggests that it deals with an embedded OS and its crash reports. Its entitlements cover battery power assertions, kernel panics and a restricted network link that appears to lead to an internal coprocessor. What it does with them is not documented.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The daemon is not new in macOS 27. A list of launchd jobs generated on macOS 10.15 Catalina already includes com.apple.eoshostd. The version that introduced it is not confirmed.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

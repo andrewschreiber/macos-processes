@@ -1,0 +1,17 @@
+{
+ "slug": "appsleepd",
+ "pairs": [
+  [
+   "Provides what Apple calls app sleep services. Probably supports App Nap, the feature that slows down apps you are not using.",
+   "Provides what Apple calls app sleep services, probably supporting App Nap, which slows down apps you are not using."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user, and it offers the Mach service com.apple.appsleep to other processes. Apple's manual page says that it has no configuration options and that users should not run it manually. Apple's App Nap guide does not name this process, so the link to App Nap is an inference.",
+   "launchd runs it as an agent for the logged-in user, offering the Mach service com.apple.appsleep. Apple's manual page says it has no configuration options and should not be run manually, and Apple's App Nap guide does not name it, so that link is an inference."
+  ],
+  [
+   "Online copy of Apple's short manual page, as shipped with macOS Mojave.",
+   "Apple's short manual page, as shipped with macOS Mojave."
+  ]
+ ]
+}

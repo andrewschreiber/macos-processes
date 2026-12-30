@@ -1,0 +1,49 @@
+{
+ "slug": "corerepaird",
+ "pairs": [
+  [
+   "Probably the background service behind Repair Assistant and parts checks on a Mac. It appears to handle calibration and pairing of replaced hardware parts.",
+   "Probably the background service behind Repair Assistant and parts checks, apparently handling calibration and pairing of replaced hardware parts."
+  ],
+  [
+   "It is a launchd daemon that runs as root and starts at load, so seeing it on a Mac that was never repaired is expected. It links Apple's private CoreRepairCore framework and offers Mach services for diagnostics, intent and preflight control. Its entitlements cover battery data, the Secure Enclave, NVRAM, boot policy and APFS snapshots. Apple does not document the process by name, so its link to Repair Assistant is inferred from these facts.",
+   "This launchd daemon runs as root and starts at load, so it is expected even on a Mac that was never repaired. It links Apple's private CoreRepairCore framework, offers Mach services for diagnostics, intent and preflight control, and has entitlements for battery data, the Secure Enclave, NVRAM, boot policy and APFS snapshots; Apple does not document it by name, so its link to Repair Assistant is inferred from these facts."
+  ],
+  [
+   "Repair Assistant for Mac requires macOS Tahoe 26 or later and Apple silicon. No source found says when this daemon itself first appeared in macOS.",
+   "Repair Assistant for Mac requires macOS Tahoe 26 or later and Apple silicon. No source found says when this daemon first appeared."
+  ],
+  [
+   "Apple says Repair Assistant needs an internet connection to get calibration information from Apple. This daemon probably takes part in that, but no source names the hosts or confirms its own connections.",
+   "Apple says Repair Assistant needs internet to get calibration information from Apple. This daemon probably takes part, but no source names the hosts or confirms its own connections."
+  ],
+  [
+   "Probably when a repair is being finished: Repair Assistant gets calibration information from Apple and restarts the Mac to complete the work.",
+   "Probably when Repair Assistant is finishing a repair, which includes getting calibration information from Apple and restarting the Mac."
+  ],
+  [
+   "If a replaced part is not calibrated, open System Settings > General > About > Parts & Service and click Restart & Finish Repair. If asked for a software update, install it and try again.",
+   "If a replaced part is not calibrated, click Restart & Finish Repair in System Settings > General > About > Parts & Service. If asked for a software update, install it and try again."
+  ],
+  [
+   "The Mac restarts, so save your work first. If the repair cannot finish, the part may not perform as expected.",
+   "The Mac restarts, so save your work. If the repair cannot finish, the part may not perform as expected."
+  ],
+  [
+   "The Mac restarts, so save your work first.",
+   "The Mac restarts, so save your work."
+  ],
+  [
+   "Probably Repair Assistant could not calibrate a replaced part, and the Parts & Service information could be missing or incomplete.",
+   "Probably Repair Assistant could not calibrate a replaced part, and Parts & Service information could be missing or incomplete."
+  ],
+  [
+   "Lists the qualifying parts for each Mac model and the steps to finish a repair. Does not name the daemon.",
+   "Lists qualifying parts per Mac model and the steps to finish a repair, without naming the daemon."
+  ],
+  [
+   "Explains the part labels Genuine, Used, Unknown and Unverified, and what Apple collects. Does not name the daemon.",
+   "Explains the labels Genuine, Used, Unknown and Unverified, and what Apple collects, without naming the daemon."
+  ]
+ ]
+}

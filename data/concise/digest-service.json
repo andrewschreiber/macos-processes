@@ -1,0 +1,37 @@
+{
+ "slug": "digest-service",
+ "pairs": [
+  [
+   "Checks NTLM logins that other computers or apps make to services on this Mac. It is the server-side helper for digest protocols in the GSS-API suite.",
+   "Server-side helper for digest protocols in the GSS-API suite that checks NTLM logins to services on this Mac."
+  ],
+  [
+   "launchd runs it as root and offers it to other processes as the Mach service org.h5l.ntlm-service. Apple's published source tries several ways to verify a login in turn: a Windows domain controller, Open Directory, the local Kerberos database, then guest access. In that source, the local Kerberos database check refuses NTLMv1 and accepts NTLMv2 only if it is enabled. The source on GitHub may differ from the build in macOS 27.3.",
+   "launchd runs it as root and offers it as the Mach service org.h5l.ntlm-service. Apple's published source, which may differ from the build in macOS 27.3, tries a Windows domain controller, Open Directory, the local Kerberos database (which refuses NTLMv1 and accepts NTLMv2 only if enabled), then guest access."
+  ],
+  [
+   "Apple's published source sets a 60 second idle timeout, so the process can come and go. It tries several login checks in order, so one \\\"od failed\\\" line does not prove that the login failed.",
+   "Apple's published source sets a 60 second idle timeout, so the process can come and go. One \"od failed\" line does not prove that the login failed, because other checks may follow."
+  ],
+  [
+   "On a Mac joined to a Windows domain, Apple's published source can pass the login to a domain controller for checking. Local clients reach the process through a Mach service.",
+   "On a Mac joined to a Windows domain, Apple's published source can pass the login to a domain controller. Local clients use a Mach service."
+  ],
+  [
+   "Windows clients that log in to a Mac server again and again. Users reported a console flooded with digest-request messages between 2014 and 2016.",
+   "Windows clients that repeatedly log in to a Mac server. Users reported a console flooded with digest-request messages between 2014 and 2016."
+  ],
+  [
+   "Services on this Mac that use it to check NTLM logins would probably reject those logins. Kerberos logins use a different path.",
+   "Services on this Mac that use it would probably reject NTLM logins. Kerberos logins use a different path."
+  ],
+  [
+   "Apple's source code. Shows the order of login checks and the meaning of each log message.",
+   "Apple's source code, with the order of login checks and the meaning of each log message."
+  ],
+  [
+   "Log excerpts from a Mac server on OS X 10.9 with Windows clients. No confirmed fix found.",
+   "Logs from an OS X 10.9 server with Windows clients. No confirmed fix found."
+  ]
+ ]
+}

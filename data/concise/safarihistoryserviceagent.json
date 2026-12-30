@@ -1,0 +1,21 @@
+{
+ "slug": "safarihistoryserviceagent",
+ "pairs": [
+  [
+   "Starts Safari's history service so that it can finish clearing browsing history, if a clear was left unfinished.",
+   "Starts Safari's history service to finish clearing browsing history if a clear was left unfinished."
+  ],
+  [
+   "It is a launch agent that runs as the logged-in user. Its man page says it launches the history service only to finish clearing \"if necessary\". It has no configuration options, and Apple says users should not run it manually. It holds one private entitlement, com.apple.private.Safari.History.",
+   "This launch agent runs as the logged-in user, has no configuration options, and holds one private entitlement, com.apple.private.Safari.History. Apple says users should not run it manually."
+  ],
+  [
+   "Probably a history clear in Safari that did not finish and has to be completed.",
+   "Probably an unfinished Safari history clear that has to be completed."
+  ],
+  [
+   "An unfinished clear of Safari history may stay unfinished until something else starts the history service.",
+   "An unfinished history clear may stay unfinished until something else starts the history service."
+  ]
+ ]
+}

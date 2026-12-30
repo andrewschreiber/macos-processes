@@ -1,0 +1,84 @@
+{
+ "slug": "tznotify",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the notification that updated time zone information is available and asks you to restart the Mac to apply it.",
+ "summary_basis": "reported",
+ "role": "The Apple Wiki says tznotify alerts the user when the Mac's current time zone is on the alert list of the time zone version being installed. A separate daemon, tzd, downloads and installs the time zone data. On this Mac, tznotify is a launchd agent that runs as the logged-in user. Its launchd job registers a user notification service for com.apple.TimeZoneUpdates.",
+ "features": [
+  "Updated Time Zone Information Available notification",
+  "Date & Time settings",
+  "Time zone and daylight saving rule updates"
+ ],
+ "busy": [],
+ "normal": "A message that says \\\"Updated Time Zone Information Available\\\" and asks for a restart is expected after time zone rules change. MacReports says it is not caused by a virus and typically stays away after a restart until another update is released.",
+ "fixes": [
+  {
+   "step": "If the time zone message appears, connect the Mac to the internet, then restart it to install the new time zone definitions.",
+   "risk": "A restart closes open apps. Save your work first.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/updated-time-zone-information-available-fix/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The restart prompt for new time zone data would probably not appear. The download and installation are the work of a separate daemon, tzd.",
+   "basis": "inferred",
+   "source_url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/timezone/tz",
+   "note": "Holds the downloaded time zone data, with one folder per version. This is the data the prompt is about, not a private store of tznotify.",
+   "source_url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate",
+   "title": "com.apple.MobileAsset.TimeZoneUpdate",
+   "site": "The Apple Wiki",
+   "date": null,
+   "adds": "Names tznotify and explains the update asset, the alert list and the tzd daemon.",
+   "quote": "agent will show the user a notification asking them to reboot the device",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://macreports.com/updated-time-zone-information-available-fix/",
+   "title": "Updated Time Zone Information Available, Fix",
+   "site": "macReports",
+   "date": "2022-08-26",
+   "adds": "Explains the Mac message, why time zone rules change and how to install the update.",
+   "quote": "Updated Time Zone Information Available. Restart to apply new time zone definitions.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.iphoneincanada.ca/2026/05/27/apple-iphone-time-zone-update-canada/",
+   "title": "Apple Sends Overnight Time Zone Fix to Canadian iPhones. Here's Why",
+   "site": "iPhone in Canada",
+   "date": "2026-05-27",
+   "adds": "A recent case where a rule change in Canada triggered the prompt. Mostly about iPhone.",
+   "quote": "The notification likely also showed up on your Mac, iPad and Apple TV as well.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

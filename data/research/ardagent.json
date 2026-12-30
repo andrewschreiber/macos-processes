@@ -1,0 +1,173 @@
+{
+ "slug": "ardagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the Remote Management service on a Mac, so that an administrator using Apple Remote Desktop can observe, control, manage and report on it.",
+ "summary_basis": "documented",
+ "role": "ARDAgent is the client side of Apple Remote Desktop. It ships with macOS, while the administrator app is a separate App Store product. launchd starts it as an agent for the logged-in user and keeps it alive. Its app bundle also holds kickstart, Apple's command-line tool for configuring Remote Management. Device management services can turn the feature on with Apple's EnableRemoteDesktop command.",
+ "features": [
+  "Remote Management (System Settings > General > Sharing)",
+  "Apple Remote Desktop",
+  "Remote Desktop reports"
+ ],
+ "busy": [
+  {
+   "trigger": "An administrator's Remote Desktop collects report data. The default reporting policy runs daily at 12:00 a.m. Apple says the CPU impact on the client is low and that system data uses the most bandwidth.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/remote-desktop/apd36ca108c/mac"
+  },
+  {
+   "trigger": "Memory use that keeps growing while the process runs. Users have reported this for years, with sizes from several GB to tens of GB. No cause confirmed by Apple was found.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/ard-agent-leaks-memory.2223720/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Restart only the agent: sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -restart -agent",
+   "risk": "Probably interrupts Remote Desktop tasks in progress. Users who restart it for memory growth do so on a schedule, so expect the growth to return.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/kb/HT201710"
+  },
+  {
+   "step": "If nobody manages this Mac with Apple Remote Desktop, turn off Remote Management in System Settings > General > Sharing.",
+   "risk": "Administrators can no longer reach this Mac with Apple Remote Desktop. On a managed Mac, ask IT first. The setting may be locked.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh11851/"
+  },
+  {
+   "step": "To turn it off from the command line, run the same kickstart tool with sudo and the options -deactivate -configure -access -off.",
+   "risk": "Removes access privileges for all users. In macOS 12.1 or later, kickstart cannot turn Screen Sharing back on, so do not run it on a Mac you can only reach remotely.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/kb/HT201710"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Remote Management",
+ "breaks": [
+  {
+   "what": "Apple Remote Desktop administrators probably cannot observe, control or send tasks to this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Remote Desktop reports probably get no new data from this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/Apple/Remote Desktop/RemoteManagement.launchd",
+   "note": "Contains the string \"enabled\" after kickstart turns on remote management. Described by Mandiant in 2019.",
+   "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/leveraging-apple-remote-desktop-for-good-and-evil/"
+  },
+  {
+   "path": "/private/var/db/RemoteManagement/caches/",
+   "note": "Remote Desktop report data on the client: app usage, user logins, system information and a file system index. Described by Mandiant in 2019.",
+   "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/leveraging-apple-remote-desktop-for-good-and-evil/"
+  }
+ ],
+ "network": "Apple lists TCP and UDP port 3283 for Apple Remote Desktop, and port 5900 for Apple Remote Desktop and Screen Sharing. The lists cover the product as a whole, not this process alone.",
+ "mdm": [],
+ "history": "In 2008, a flaw let local users run commands with elevated privileges through ARDAgent. Apple fixed it in Security Update 2008-005. Since macOS 12.1, the kickstart tool can no longer enable Screen Sharing.",
+ "cves": [
+  {
+   "id": "CVE-2026-39874",
+   "component": "Remote Management",
+   "impact": "A malicious app may be able to gain root privileges. Apple names the component only, so it is not confirmed that the flaw was in ARDAgent itself.",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/128067"
+  },
+  {
+   "id": "CVE-2008-2830",
+   "component": "Open Scripting Architecture",
+   "impact": "A local user may execute commands with elevated privileges. Apple says the update addresses the reported ARDAgent issue.",
+   "fixed_in": "Security Update 2008-005 for Mac OS X 10.4.11 and 10.5.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/HT2647"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/kb/HT201710",
+   "title": "Apple Support article HT201710: kickstart commands for Apple Remote Desktop",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's sample commands to activate, configure, restart and deactivate the agent.",
+   "quote": "Disable ARD Agent and remove access privileges for all users",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/remote-desktop/apd8b1c65bd/mac",
+   "title": "Enable remote management for Remote Desktop",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Explains the limits of kickstart in macOS 10.14 and 12.1 or later.",
+   "quote": "Screen Sharing can't be enabled by the kickstart command-line tool.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/leveraging-apple-remote-desktop-for-good-and-evil/",
+   "title": "Leveraging Apple Remote Desktop for Good and Evil",
+   "site": "cloud.google.com",
+   "date": "2019-10-09",
+   "adds": "For defenders: how attackers used Remote Desktop, and the forensic files it leaves on clients and administrator Macs.",
+   "quote": "is included natively as part of macOS",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/ard-agent-leaks-memory.2223720/",
+   "title": "ARD Agent leaks memory",
+   "site": "forums.macrumors.com",
+   "date": null,
+   "adds": "Users describe memory growth on several macOS versions and compare scheduled restarts as a workaround.",
+   "quote": "ARD Agent leaks memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251121235",
+   "title": "ARDAgent using between 30gb-90gb of RAM?",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "A user report of very high memory use by this process.",
+   "quote": "ARDAgent using between 30gb-90gb of RAM?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/enable-remote-desktop-command.md",
+   "title": "Enable Remote Desktop",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "For IT admins: the device management command, its requirements and an example request.",
+   "quote": "Enable Remote Desktop on a device.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

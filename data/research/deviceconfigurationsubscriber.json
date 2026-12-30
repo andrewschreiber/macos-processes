@@ -1,0 +1,30 @@
+{
+ "slug": "deviceconfigurationsubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably applies certain device management configurations on a Mac, as a helper of Apple's declarative device management system. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework, and it holds a private remote management subscriber entitlement. Published macOS Sequoia logs show remotemanagementd loading sibling subscribers, such as SecuritySubscriber and AccountSubscriber, as plugins. Those logs show siblings fetching configurations, applying them and reporting status, but they were not found to name this process. It also links the DeviceConfiguration framework and has an entitlement listing allowed provider IDs, so it probably passes settings to that framework; which settings is not known.",
+ "features": [
+  "Declarative device management",
+  "Device management (MDM)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, the managed configurations that this subscriber handles would not be applied or reported. Which configurations those are is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

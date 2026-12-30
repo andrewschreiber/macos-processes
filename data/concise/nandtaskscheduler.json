@@ -1,0 +1,25 @@
+{
+ "slug": "nandtaskscheduler",
+ "pairs": [
+  [
+   "Periodically refreshes data stored on the Mac's NAND flash storage, so that the data is retained better over time.",
+   "Periodically refreshes data on the Mac's NAND flash storage to improve long-term retention."
+  ],
+  [
+   "It is a launchd daemon that runs as root in the background. Its man page says it takes no arguments and that users should not launch it manually. Its entitlements cover Apple NVMe storage interfaces, the system's background activity scheduler and purgeable APFS extents. Apple's man page does not say how often it runs or how it chooses the data to refresh.",
+   "This launchd daemon runs as root, takes no arguments and should not be launched manually, per its man page, which omits how often it runs or how it chooses data. Its entitlements cover Apple NVMe storage interfaces, the background activity scheduler and purgeable APFS extents."
+  ],
+  [
+   "The man page says it first appeared in macOS 13.0.",
+   "First appeared in macOS 13.0, per its man page."
+  ],
+  [
+   "A periodic background refresh of data on the NAND flash is running. The man page does not say how long it takes or how much data it touches.",
+   "A periodic refresh is running; the man page does not say how long it takes or how much data it touches."
+  ],
+  [
+   "The periodic refresh that this daemon performs would probably not happen, which could weaken long-term data retention on the flash storage.",
+   "The periodic refresh would probably not happen, which could weaken long-term data retention."
+  ]
+ ]
+}

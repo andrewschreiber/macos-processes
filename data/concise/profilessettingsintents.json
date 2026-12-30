@@ -1,0 +1,13 @@
+{
+ "slug": "profilessettingsintents",
+ "pairs": [
+  [
+   "Probably provides App Intents actions for the Device Management (configuration profiles) pane of System Settings, so other parts of macOS can call them.",
+   "Probably provides App Intents actions for the Device Management (configuration profiles) pane of System Settings."
+  ],
+  [
+   "It is an ExtensionKit extension from Apple, stored on the system volume and run in the App Sandbox. It links the AppIntents framework, and its signing identifier is com.apple.Profiles-Settings.intents. No launchd job is known for it, so the system probably starts it on demand. No Apple page that describes it was found.",
+   "This sandboxed Apple ExtensionKit extension on the system volume links AppIntents and has the signing identifier com.apple.Profiles-Settings.intents. No launchd job is known, so the system probably starts it on demand; no Apple page describing it was found."
+  ]
+ ]
+}

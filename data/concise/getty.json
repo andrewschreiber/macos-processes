@@ -1,0 +1,33 @@
+{
+ "slug": "getty",
+ "pairs": [
+  [
+   "Opens a text terminal line, shows a login prompt, reads the user name and hands it to the login program.",
+   "Opens a terminal line, shows a login prompt and passes the user name to the login program."
+  ],
+  [
+   "launchd calls getty to open and initialize a terminal device (tty). It looks up the line's characteristics in /etc/gettytab, or uses built-in defaults if that file is missing. It can clear the screen, print a banner and time out if nobody enters a name. On macOS 27.3 it has its own launchd job, com.apple.getty, which runs as root and is kept alive.",
+   "It uses built-in defaults if /etc/gettytab is missing, and can clear the screen and time out if nobody enters a name. On macOS 27.3 its own launchd job, com.apple.getty, runs as root and is kept alive."
+  ],
+  [
+   "The man page says a getty utility first appeared in Version 3 AT&T UNIX.",
+   "The man page says getty first appeared in Version 3 AT&T UNIX."
+  ],
+  [
+   "Probably the text login prompt on the terminal line that getty serves would not appear.",
+   "The text login prompt on getty's terminal line would probably not appear."
+  ],
+  [
+   "Database of terminal line types. getty reads it to set up the line, banner and prompt.",
+   "Terminal line types, which getty reads to set up the line, banner and prompt."
+  ],
+  [
+   "List of terminal devices. The second field of an entry is the command for that line, usually getty.",
+   "Lists terminal devices; an entry's second field is the line's command, usually getty."
+  ],
+  [
+   "Copy of the macOS manual page for the ttys file, with its fields and on/off flags.",
+   "Copy of the macOS ttys man page, with fields and on/off flags."
+  ]
+ ]
+}

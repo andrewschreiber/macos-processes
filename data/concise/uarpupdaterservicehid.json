@@ -1,0 +1,17 @@
+{
+ "slug": "uarpupdaterservicehid",
+ "pairs": [
+  [
+   "Probably helps macOS update the firmware of accessories that connect as HID (human interface) devices, the class that covers keyboards, mice and trackpads.",
+   "Probably helps macOS update the firmware of HID (human interface) accessories, the class covering keyboards, mice and trackpads."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileAccessoryUpdater framework. It links CoreUARP and IOKit, and its entitlements cover accessory updating, privileged HID access and power logging. It has no launchd job of its own, so another process probably starts it on demand. No Apple page or independent article that explains this exact service was found.",
+   "This XPC service in Apple's private MobileAccessoryUpdater framework links CoreUARP and IOKit, with entitlements for accessory updating, privileged HID access and power logging. It has no launchd job, so another process probably starts it on demand; no Apple page or independent article explaining it was found."
+  ],
+  [
+   "Firmware updates for accessories that this service handles would probably not install. Which accessories those are is not confirmed.",
+   "Firmware updates for accessories it handles would probably not install; which accessories is not confirmed."
+  ]
+ ]
+}

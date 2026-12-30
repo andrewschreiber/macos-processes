@@ -1,0 +1,77 @@
+{
+ "slug": "universalcontrol",
+ "pairs": [
+  [
+   "Runs Universal Control, which lets one keyboard and one mouse or trackpad work across a Mac and nearby Macs or iPads.",
+   "Lets one keyboard and one mouse or trackpad work across a Mac and nearby Macs or iPads."
+  ],
+  [
+   "The process is a per-user agent, started by the launchd job com.apple.ensemble. It manages connections to the other devices and routes pointer and keyboard input to them. According to The Eclectic Light Company, its event types also cover synchronization, dragged items and the clipboard. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "A per-user agent, started by the launchd job com.apple.ensemble. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "Universal Control first appeared as a beta in macOS 12.3. The full release came with macOS 12.4 and iPadOS 15.4.",
+   "First appeared as a beta in macOS 12.3, with the full release in macOS 12.4 and iPadOS 15.4."
+  ],
+  [
+   "It connects to nearby Macs and iPads on the same Apple Account. Apple requires Bluetooth and Wi-Fi to be on. Logs published by The Eclectic Light Company show the input events traveling over AWDL, Apple's direct Wi-Fi link between devices. An iPad can also connect by USB.",
+   "Connects to nearby Macs and iPads on the same Apple Account, with Bluetooth and Wi-Fi required. Logs published by The Eclectic Light Company show input events traveling over AWDL, Apple's direct Wi-Fi link. An iPad can also connect by USB."
+  ],
+  [
+   "Check Apple's requirements on every device: same Apple Account with two-factor authentication, Bluetooth, Wi-Fi and Handoff on, within 10 meters, and no cellular or internet connection sharing.",
+   "Check every device: same Apple Account with two-factor authentication, Bluetooth, Wi-Fi and Handoff on, within 10 meters, and no cellular or internet connection sharing."
+  ],
+  [
+   "Turning off connection sharing cuts off devices that use it.",
+   "Cuts off devices that use connection sharing."
+  ],
+  [
+   "Check whether a VPN, other security software, or a firewall set to block all incoming connections is interfering.",
+   "Check whether a VPN, other security software, or a firewall blocking all incoming connections is interfering."
+  ],
+  [
+   "Pausing a VPN or changing the firewall lowers protection while you test. Restore it afterward. Ask IT first on a managed Mac.",
+   "Pausing a VPN or changing the firewall lowers protection; restore it afterward. Ask IT first on a managed Mac."
+  ],
+  [
+   "Linked devices disconnect, and unsaved work can be lost in the restart.",
+   "Linked devices disconnect; unsaved work can be lost."
+  ],
+  [
+   "If the link is stuck, quit the UniversalControl process. The developer of a repair tool says macOS starts it again.",
+   "If the link is stuck, quit UniversalControl; a repair tool's developer says macOS starts it again."
+  ],
+  [
+   "The current link drops, and a drag between devices may fail. This is not an Apple procedure.",
+   "Drops the link and may break a drag between devices. Not an Apple procedure."
+  ],
+  [
+   "The keyboard, mouse or trackpad of this Mac can no longer be shared with nearby Macs and iPads through Universal Control.",
+   "This Mac's keyboard, mouse or trackpad can no longer be shared with nearby Macs and iPads."
+  ],
+  [
+   "Dragging items between devices linked by Universal Control stops working.",
+   "Dragging items between linked devices stops working."
+  ],
+  [
+   "If false, the system disables Universal Control. Available from macOS 13.0. The default is true.",
+   "False disables Universal Control. Available from macOS 13.0; default true."
+  ],
+  [
+   "Walks through the log entries for a connection and shows how to compare logs from both devices.",
+   "Explains a connection's log entries and how to compare logs from both devices."
+  ],
+  [
+   "Apple's full requirements, setup, disconnect shortcut and troubleshooting steps.",
+   "Apple's full requirements, setup, disconnect shortcut and troubleshooting."
+  ],
+  [
+   "Lists repair steps in stages, from restarting this process to resetting the wireless link. Tested only on macOS 27.",
+   "Staged repair steps, from restarting this process to resetting the wireless link. Tested only on macOS 27."
+  ],
+  [
+   "CIS benchmark view for admins, with a separate com.apple.universalcontrol profile payload.",
+   "CIS benchmark view for admins, with a separate com.apple.universalcontrol payload."
+  ]
+ ]
+}

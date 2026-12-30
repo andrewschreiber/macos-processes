@@ -1,0 +1,98 @@
+{
+ "slug": "doubleagentd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reads, and when needed changes, AppleDouble files for the kernel. These files hold extended attributes on disks that cannot store them natively, such as MS-DOS (FAT) and ExFAT volumes.",
+ "summary_basis": "documented",
+ "role": "The kernel sends requests to this daemon, so the parsing happens in userspace. launchd starts it when the kernel needs an AppleDouble file that contains extended attributes for a base file. It runs as root, takes no arguments, and Apple says users should not launch it manually.",
+ "features": [
+  "External drives and memory cards formatted as ExFAT or MS-DOS (FAT)",
+  "Extended attributes on files"
+ ],
+ "busy": [
+  {
+   "trigger": "The kernel accesses AppleDouble files that contain extended attributes, for example on an ExFAT or MS-DOS volume.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html"
+  },
+  {
+   "trigger": "Probably copying or scanning many files with extended attributes on such a volume, because each one can need a request to the daemon.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "It is normal for launchd to start it on its own when the kernel needs an AppleDouble file with extended attributes. A user does not have to open anything.",
+ "fixes": [
+  {
+   "step": "If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom also says DLP 25.1 has a code correction.",
+   "risk": "Whitelisting may reduce what the DLP agent inspects for this process. Test that real copies to removable media are still detected.",
+   "basis": "reported",
+   "source_url": "https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, extended attributes stored in AppleDouble files on ExFAT and MS-DOS volumes could not be read or changed normally.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.doubleagentd.plist",
+   "note": "The launchd job file, as listed in the man page. The job label on macOS 27.3 is com.apple.filesystems.doubleagentd.",
+   "source_url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-43776",
+   "component": "AppleDouble",
+   "impact": "Processing a maliciously crafted file may lead to unexpected app termination or arbitrary code execution. Apple names the AppleDouble component, not doubleagentd.",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  },
+  {
+   "id": "CVE-2026-84519",
+   "component": "AppleDouble",
+   "impact": "Mounting a disk image with maliciously crafted files may lead to unexpected system termination. Apple names the AppleDouble component, not doubleagentd.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html",
+   "title": "Duplicate incidents being created for removeable storage on MacOS",
+   "site": "Broadcom Knowledge Base",
+   "date": null,
+   "adds": "Explains why Symantec DLP logs duplicate removable media events for this process, with a workaround and a fixed version.",
+   "quote": "multiple detection requests from DoubleAgent.framework",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/doubleagentd.8.html",
+   "title": "DOUBLEAGENTD(8)",
+   "site": "keith.github.io",
+   "date": "2024-09-24",
+   "adds": "Web copy of Apple's man page for the daemon.",
+   "quote": "receives requests from the kernel to parse AppleDouble files",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

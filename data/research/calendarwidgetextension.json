@@ -1,0 +1,70 @@
+{
+ "slug": "calendarwidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the content of Apple's Calendar widgets (Up Next, List and Month) shown on the Mac desktop and in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Calendar.app, built with WidgetKit and SwiftUI. It runs in the app sandbox and has entitlements for calendar and contacts data. Apple says WidgetKit renders widget views in a separate process, so a widget extension is not continually active even when its widget is onscreen. It has no launchd job of its own.",
+ "features": [
+  "Calendar app",
+  "Calendar widgets: Up Next, List and Month",
+  "Desktop widgets",
+  "Notification Center"
+ ],
+ "busy": [
+  {
+   "trigger": "WidgetKit asks a widget extension for a new timeline when the current one ends, at a date the widget set, or when its app requests a reload.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  },
+  {
+   "trigger": "Several Calendar widgets are in use. WidgetKit keeps a separate reload budget for each active widget.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  }
+ ],
+ "normal": "Apple describes widget extensions as not continually active, so the process may come and go. For a widget that is viewed often, Apple says a daily budget typically includes 40 to 70 refreshes, roughly one every 15 to 60 minutes. Reloads while the containing app is in the foreground do not count.",
+ "fixes": [
+  {
+   "step": "If the Calendar widget stops refreshing, quit Calendar, force quit CalendarWidgetExtension in Activity Monitor, then open Calendar again. One user reported that the widget updated about a minute later.",
+   "risk": "The widget may stay blank or stale until the extension runs again. This is one user's workaround, and the macOS version is not known.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255140948"
+  },
+  {
+   "step": "If you do not need the widget, remove it. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click it and choose Remove Widget.",
+   "risk": "You lose the at-a-glance view of events and must add the widget again to get it back.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/108996"
+  }
+ ],
+ "setting": "Remove the Calendar widgets: click the wallpaper, choose Edit Widgets, then click Remove on each one. In Notification Center, Control-click the widget and choose Remove Widget.",
+ "breaks": [
+  {
+   "what": "Calendar widgets on the desktop and in Notification Center would probably stop updating or show old content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255140948",
+   "title": "Calendar widget on Mac won't refresh",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user names this process and describes a workaround for a Calendar widget that stopped refreshing.",
+   "quote": "while on the CPU tab, search for CalendarWidgetExtension and force quit the process",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

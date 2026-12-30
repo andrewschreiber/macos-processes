@@ -1,0 +1,61 @@
+{
+ "slug": "mobilegestalthelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Device property queries that need the helper would probably fail or hang. WebKit developers report failed queries on iOS when a process cannot reach the daemon and the cache is invalid.",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=214965",
+   "verdict": "supported",
+   "why": "The WebKit bug says some MG queries fail in the WebContent process when the MobileGestalt cache is invalid, and it issues a temporary extension to reach the daemon. The rest is worded as an inference (probably). The bug does not mention hangs, but the 2015 newosxbook article says a query can hang when the helper is stopped.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Guess-Talt: Reversing iOS's system property provider\" (2015-05-23) is about this process (score 1/2). Shows how the library, its cache and this helper worked together on iOS 8. Quote: In some cases, MobileGestalt calls out to its helper daemon - /usr/libexec/MobileGestaltHelper",
+   "url": "https://newosxbook.com/articles/guesstalt.html",
+   "verdict": "supported",
+   "why": "The article, dated May 23, 2015, covers iOS 8 and contains the quoted sentence. It describes the library, its cache and the helper, including the helper's launchd property list and entitlements. The helper is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Is there a way to use libMobileGestalt.tbd in an Apple-approved manner?\" (2025-07) is about this process (score 1/2). An Apple engineer explains that the library behind this helper is not an API for developers. Quote: Mobile Gestalt is an implementation detail, not an API.",
+   "url": "https://developer.apple.com/forums/thread/793602",
+   "verdict": "unreachable",
+   "why": "The Apple forum page returned HTTP 429 on three attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"[iOS] Issue a temporary extension to the MobileGestalt daemon when the MobileGestalt cache is invalid\" (2020-07-30) is about this process (score 1/2). Explains what fails on iOS when a sandboxed process cannot reach the MobileGestalt daemon. Quote: When the MobileGestalt cache is invalid, some MG queries will fail in the WebContent process",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=214965",
+   "verdict": "supported",
+   "why": "The bug title, the date 2020-07-30 and the quote match. The bug is about giving the sandboxed WebContent process temporary access to the MobileGestalt daemon when the cache is invalid.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

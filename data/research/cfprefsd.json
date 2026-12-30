@@ -1,0 +1,182 @@
+{
+ "slug": "cfprefsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reads, holds in memory and saves the settings of apps and macOS. Apps reach it through Apple's CFPreferences and NSUserDefaults programming interfaces.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the defaults server. launchd defines two jobs: an agent that runs as the logged-in user and a daemon that runs as root, so more than one copy is expected. It can keep a whole preference file in memory, so the file on disk may be out of date. The man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "App settings and preferences",
+  "System Settings",
+  "The defaults command in Terminal",
+  "Preference files (.plist)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an app or script that reads or writes settings very often, because each request made through the preferences interfaces is served by this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "Copies running as root and as logged-in users are expected. A preference file that differs from what an app shows is also normal, because changes can stay in memory before they are written.",
+ "fixes": [
+  {
+   "step": "If an edited preference file reverts, change the setting in the app or with the defaults command. defaults works through cfprefsd, so it does not compete with the copy in memory.",
+   "risk": "A wrong key or value can make the app misbehave. Note the old value first.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/"
+  },
+  {
+   "step": "To reset an app's settings, quit the app, then run defaults delete with the app's preference domain. Do not just move the file to the Trash.",
+   "risk": "All settings in that domain are lost. Back up the file and write down important settings first.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/05/19/settings-preferences-and-defaults/"
+  },
+  {
+   "step": "If old values survive defaults delete, quit the app and run: killall -u $USER cfprefsd. This makes your user's copy drop its cache, and macOS starts it again.",
+   "risk": "This is a community workaround, not Apple guidance. Apps that are open may still hold old settings and write them back.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/20595"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and macOS components that use CFPreferences or NSUserDefaults lose the service that reads and saves their settings.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The defaults command, which works through cfprefsd, could not read or change settings reliably.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences",
+   "note": "Settings of the user, one property list per app or domain. The ByHost folder inside holds settings for this Mac only.",
+   "source_url": "https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/"
+  },
+  {
+   "path": "/Library/Preferences",
+   "note": "Settings for the whole system.",
+   "source_url": "https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/"
+  },
+  {
+   "path": "~/Library/Containers/<app>/Data/Library/Preferences",
+   "note": "Settings of sandboxed apps, inside each app's container.",
+   "source_url": "https://eclecticlight.co/2025/11/01/explainer-preferences/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated October 2011. The Eclectic Light Company reports that the service runs from OS X 10.9 Mavericks onward, and that trashing or editing preference files became unreliable with that release.",
+ "cves": [
+  {
+   "id": "CVE-2021-30995",
+   "component": "Preferences",
+   "impact": "A malicious application may be able to elevate privileges",
+   "fixed_in": "macOS Monterey 12.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212978"
+  },
+  {
+   "id": "CVE-2021-1815",
+   "component": "Preferences",
+   "impact": "A local user may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Big Sur 11.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212325"
+  },
+  {
+   "id": "CVE-2020-9839",
+   "component": "System Preferences",
+   "impact": "An application may be able to gain elevated privileges",
+   "fixed_in": "macOS Catalina 10.15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT211170"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/05/19/settings-preferences-and-defaults/",
+   "title": "Settings, preferences and defaults",
+   "site": "The Eclectic Light Company",
+   "date": "2026-05-19",
+   "adds": "Recent guide to changing settings safely, with defaults commands and useful reader comments.",
+   "quote": "cfprefsd may opt to keep the whole preference file in memory, and manages it however it sees fit.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/",
+   "title": "How Preferences do and don't work",
+   "site": "The Eclectic Light Company",
+   "date": "2023-07-28",
+   "adds": "Explains step by step why edited or deleted preference files come back.",
+   "quote": "In a few seconds, cfprefsd could overwrite many of its key-value pairs with data from memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/116297",
+   "title": "macOS & NSUserDefaults",
+   "site": "Apple Developer Forums",
+   "date": "2019-05",
+   "adds": "Shows the sandbox log error that mentions cfprefsd, and what cleared it for different developers.",
+   "quote": "accessing preferences outside an application's container requires user-preference-read or file-read-data sandbox access, detaching from cfprefsd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2017/07/06/sticky-preferences-why-trashing-or-editing-them-may-not-change-anything/",
+   "title": "Sticky preferences: why trashing or editing them may not change anything",
+   "site": "The Eclectic Light Company",
+   "date": "2017-07-06",
+   "adds": "Describes how preference handling changed with Mavericks.",
+   "quote": "From 10.9 onwards, OS X and macOS run an extra service, cfprefsd.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/20595",
+   "title": "User Defaults Caching",
+   "site": "Apple Developer Forums",
+   "date": "2015-09",
+   "adds": "Apple staff reply says defaults delete should work, unless preference files were already deleted by hand.",
+   "quote": "killall -u $USER cfprefsd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.elastic.co/guide/en/security/current/screensaver-plist-file-modified-by-unexpected-process.html",
+   "title": "Screensaver Plist File Modified by Unexpected Process",
+   "site": "Elastic Security",
+   "date": null,
+   "adds": "For defenders: a detection rule that excludes cfprefsd by path as an expected writer of preference files.",
+   "quote": "\"/usr/sbin/cfprefsd\"",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

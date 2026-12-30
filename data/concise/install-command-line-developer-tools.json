@@ -1,0 +1,81 @@
+{
+ "slug": "install-command-line-developer-tools",
+ "pairs": [
+  [
+   "Shows the system dialog that offers to download and install Apple's Command Line Tools for Xcode, for example after you run xcode-select --install.",
+   "Shows the dialog that offers to download and install Apple's Command Line Tools for Xcode, for example after xcode-select --install."
+  ],
+  [
+   "Apple says macOS 10.9 and later include wrapper commands in /usr/bin for developer tools, and lists xcode-select --install as an install method there. No source found says when this app first appeared.",
+   "Apple says macOS 10.9 and later include wrapper commands in /usr/bin and support xcode-select --install. No source found says when this app first appeared."
+  ],
+  [
+   "The dialog is expected after xcode-select --install, or when a developer command runs on a Mac without the tools. If it returns after the tools are installed, a program may be calling a missing command. Users report this with python.",
+   "Expected after xcode-select --install, or when a developer command runs without the tools. If it returns after installation, a program may be calling a missing command; users report this with python."
+  ],
+  [
+   "Probably uses Apple's Software Update service to find and download the tools package. This is inferred from its link to the SoftwareUpdate framework.",
+   "Probably uses Apple's Software Update service to find and download the tools, inferred from its link to the SoftwareUpdate framework."
+  ],
+  [
+   "Someone ran xcode-select --install, which requests the tools and opens the dialog.",
+   "Someone ran xcode-select --install."
+  ],
+  [
+   "A developer command such as git was run on a Mac without the tools.",
+   "A developer command such as git ran without the tools."
+  ],
+  [
+   "An app, build script or package calls python, which macOS no longer includes. The prompt can return even when the tools are installed.",
+   "An app, build script or package calls python, which macOS no longer includes, even if the tools are installed."
+  ],
+  [
+   "Probably also active while the tools package downloads and installs after the user clicks Install.",
+   "Probably also active while the tools download and install."
+  ],
+  [
+   "If the message says it failed to locate python, change the script or tool to call python3, or install your own Python.",
+   "If the message says it failed to locate python, make the script or tool call python3, or install your own Python."
+  ],
+  [
+   "The old python command was Python 2. Apple's built-in Python copies are deprecated, so installing your own is usually best.",
+   "The old python was Python 2. Apple's built-in copies are deprecated, so installing your own is usually best."
+  ],
+  [
+   "It runs an install step, as one user's output shows. This is a user-reported fix, not advice from Apple in the thread.",
+   "Runs an install step, per one user's output. User-reported, not advice from Apple in the thread."
+  ],
+  [
+   "If the dialog does not finish the job, download the Command Line Tools package from Apple's More Downloads page and install it.",
+   "If the dialog does not finish the job, install the Command Line Tools package from Apple's More Downloads page."
+  ],
+  [
+   "You need an Apple Account, and must pick a version that suits your macOS. Only one version can be installed at a time.",
+   "Needs an Apple Account and a version that suits your macOS. Only one version can be installed at a time."
+  ],
+  [
+   "Probably the install dialog would not appear after xcode-select --install or a developer command without the tools. Apple's separate package download would remain another way to install them.",
+   "Probably the install dialog would not appear when requested or needed. Apple's separate package download would remain another way to install the tools."
+  ],
+  [
+   "Where the system installs the Command Line Tools package.",
+   "Where the Command Line Tools package is installed."
+  ],
+  [
+   "Marker file that admin scripts create so that softwareupdate lists the Command Line Tools. Its presence can mean a scripted install. Reported by a user, not documented by Apple.",
+   "Marker file that admin scripts create so softwareupdate lists the Command Line Tools; it can mean a scripted install. Reported by a user, not documented by Apple."
+  ],
+  [
+   "Apple's full guide to installing, checking, updating and removing the tools, including how to stop later update offers.",
+   "Apple's full guide to installing, checking, updating and removing the tools, and stopping later update offers."
+  ],
+  [
+   "Apple engineer explains the python cause, and users compare fixes for a prompt that keeps coming back.",
+   "Apple engineer explains the python cause, and users compare fixes for a recurring prompt."
+  ],
+  [
+   "Explains the wrapper commands in /usr/bin and how they map to tools inside Xcode.",
+   "Explains the /usr/bin wrapper commands and how they map to tools inside Xcode."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "keyboardservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages your text replacements, the short typed codes that expand into longer text, and keeps them in sync through iCloud.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and offers a text replacement service to other processes. Its entitlements cover CloudKit, Apple push notifications and account access, which fits iCloud sync. The same job also registers a Data Delivery Services asset service. What that service delivers is not publicly explained.",
+ "features": [
+  "Text Replacements in System Settings > Keyboard",
+  "iCloud sync of text replacements between Mac, iPhone and iPad"
+ ],
+ "busy": [
+  {
+   "trigger": "Text replacements changed on this Mac or another device, which probably starts an iCloud sync.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If text replacements do not sync, check that iCloud Drive is set up and that every device is signed in to the same Apple Account.",
+   "risk": "Turning on iCloud Drive or changing the account also affects other iCloud data on that device.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/guide/mac-help/mchl2a7bd795/27/mac/27"
+  },
+  {
+   "step": "Before other changes, back up your entries: open System Settings > Keyboard > Text Replacements, select all, and drag them to the desktop. Drag the file back into that window to import it.",
+   "risk": "The exported property list file can be opened in TextEdit, so anyone who gets it can read your entries.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/guide/mac-help/mchl2a7bd795/27/mac/27"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Text replacements would probably stop syncing with your other Apple devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps that ask this service for text replacements may not get them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/KeyboardServices/TextReplacements.db",
+   "note": "SQLite database that holds the text replacements, according to a developer forum answer. The answer does not name this process; the link to it is inferred.",
+   "source_url": "https://developer.apple.com/forums/thread/765688"
+  }
+ ],
+ "network": "Its CloudKit and push notification entitlements suggest that it contacts Apple's iCloud servers to sync text replacements and receives push notices about changes. This is inferred from the entitlements, not from observed traffic.",
+ "mdm": [],
+ "history": "In September 2017 Apple told John Gruber of Daring Fireball that text replacement sync was moving to CloudKit for macOS 10.13 High Sierra and iOS 11. In December 2017 he reported that the change had arrived. These reports cover the feature and do not name the process.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/50426",
+   "title": "Keyboardservicesd using memory",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A Sierra user reports memory growth to about 29 GB. Seen only as a search excerpt; the page did not load.",
+   "quote": "Keyboardservicesd using memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/765688",
+   "title": "Text Replacement preferences are not exportabe, is there a PLIST file or similar that stores these values?",
+   "site": "Apple Developer Forums",
+   "date": "2024-10",
+   "adds": "Shows where the text replacement database is and how to read it into a CSV file.",
+   "quote": "~/Library/KeyboardServices/TextReplacements.db",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/2017/09/27/icloud-text-replacements-sync-issue",
+   "title": "macOS High Sierra and iOS 11 May Fix Long-Standing Sync Issues With iCloud Text Replacements [Update: Soon]",
+   "site": "MacRumors",
+   "date": "2017-09-27",
+   "adds": "Background on why text replacement sync was unreliable and on its move to CloudKit. Does not name the process.",
+   "quote": "just confirmed that text replacements sync through CloudKit on iOS 11 and High Sierra",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

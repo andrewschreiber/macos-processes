@@ -1,0 +1,69 @@
+{
+ "slug": "diagnostics_agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects diagnostics and usage data in your user session, logs it, and periodically starts sending it to Apple if you agreed to share analytics.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent, so each logged-in user has a copy. It starts at load and launchd keeps it alive. Apple's man page says automatic reporting is off unless the user opts in, and it points to SubmitDiagInfo as a related tool. It also registers a cache-delete service and links the CacheDelete framework, so it probably helps macOS clear old analytics files when space is low.",
+ "features": [
+  "Share Mac Analytics",
+  "Analytics & Improvements in Privacy & Security settings",
+  "Crash and usage reports sent to Apple"
+ ],
+ "busy": [
+  {
+   "trigger": "Its periodic run, when it collects diagnostics and usage data and starts the log submission process.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html"
+  },
+  {
+   "trigger": "Logging out. A 2014 write-up says it writes its state to the log only periodically, and that logging out forces a write.",
+   "basis": "reported",
+   "source_url": "https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data"
+  }
+ ],
+ "normal": "launchd starts it at load and keeps it alive, so seeing it run all the time is expected, even if you do not share analytics.",
+ "fixes": [
+  {
+   "step": "To stop sending reports to Apple, open System Settings > Privacy & Security > Analytics & Improvements and turn off Share Mac Analytics.",
+   "risk": "Apple no longer gets automatic crash and usage reports from this Mac. The process can still run, because launchd keeps it alive.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh27990"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This controls sharing with Apple, not whether the process runs.",
+ "breaks": [
+  {
+   "what": "Probably the collection of usage data for that user, and the periodic start of log submission to Apple.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html"
+  }
+ ],
+ "files": [],
+ "network": "It periodically starts the process that submits logs to Apple. The man page says nothing is sent unless the user opted in. No source found names the servers.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "When set to false, the device does not automatically send diagnostic reports to Apple. Available on macOS 10.13 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "A 2014 write-up says that before OS X 10.10 the same function was in a UserEventAgent. The man page is dated October 25, 2016 and still refers to System Preferences.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data",
+   "title": "Diagnostics & Usage Data",
+   "site": "GitHub, fix-macosx wiki",
+   "date": "2014-12-30",
+   "adds": "Shows which app usage fields the agent logged in OS X 10.10, with sample log messages. Old, but detailed.",
+   "quote": "The diagnostics_agent is what logs user behavior.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

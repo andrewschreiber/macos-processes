@@ -1,0 +1,142 @@
+{
+ "slug": "amfid",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks the integrity of files running on the system. It is the background daemon of Apple Mobile File Integrity (AMFI), which checks app signatures, entitlements and provisioning profiles.",
+ "summary_basis": "documented",
+ "role": "AMFI has two parts: a kernel extension and this daemon. launchd starts amfid as root when the system loads its jobs, and Apple says it is not meant to be run directly. According to The Eclectic Light Company, amfid calls trustd to evaluate trust in certificates. Its log entries appear early in the launch of a program, before the Gatekeeper assessment.",
+ "features": [
+  "App launch",
+  "Code signing",
+  "Entitlements and provisioning profiles",
+  "System extensions"
+ ],
+ "busy": [
+  {
+   "trigger": "A program is launched and its signature is checked. One log comparison found this step slower in Sequoia 15.4.1 than in Ventura 13.4.1, probably because hashes were recomputed.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/"
+  }
+ ],
+ "normal": "Log entries from AMFI and amfid are common, even when a Mac seems idle, according to The Eclectic Light Company in 2018. Their presence alone does not show a problem.",
+ "fixes": [
+  {
+   "step": "For developers: if amfid logs error -413 \"No matching profile found\", check that the embedded provisioning profile covers the bundle ID of the exact app or extension that fails. One report proposes this for a system extension.",
+   "risk": "The bundle must be signed again with a matching profile from the Apple developer account. The report was closed without a confirmed fix.",
+   "basis": "reported",
+   "source_url": "https://github.com/obsproject/obs-studio/issues/13995"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the launch of programs that need a signature, entitlement or provisioning profile check from this daemon.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.MobileFileIntegrity.plist",
+   "note": "The launchd job that starts amfid as root.",
+   "source_url": "https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.security.coderequirements.plist",
+   "note": "amfid refers to this file. It was not normally present on standalone Macs in 2018.",
+   "source_url": "https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.security.libraryvalidation.plist",
+   "note": "amfid refers to this file. It was not normally present on standalone Macs in 2018.",
+   "source_url": "https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/"
+  }
+ ],
+ "network": "A 2018 log shows trustd, not amfid itself, fetching a certificate revocation list from crl.apple.com on behalf of amfid.",
+ "mdm": [],
+ "history": "AMFI originated in iOS. The Eclectic Light Company says it seems to have moved to macOS in Sierra or before. The amfid man page is dated April 23, 2014.",
+ "cves": [
+  {
+   "id": "CVE-2026-65381",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "A malicious app may be able to break out of its sandbox",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/149035"
+  },
+  {
+   "id": "CVE-2024-40847",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-40848",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "An attacker may be able to read sensitive information",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44168",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44164",
+   "component": "AppleMobileFileIntegrity",
+   "impact": "An app may be able to bypass Privacy preferences",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/",
+   "title": "AMFI: checking file integrity on your Mac",
+   "site": "The Eclectic Light Company",
+   "date": "2018-12-29",
+   "adds": "Explains both parts of AMFI and shows log entries from passed and failed checks.",
+   "quote": "amfid checks the integrity of files running on the system by calling trustd to do its checking.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/",
+   "title": "Last Week on My Mac: Checking code can take longer now",
+   "site": "The Eclectic Light Company",
+   "date": "2025-05-04",
+   "adds": "Compares launch checks step by step in Ventura and Sequoia, with times from the log.",
+   "quote": "First mention of the tool to be run comes from AppleMobileFileIntegrity (AMFI)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/obsproject/obs-studio/issues/13995",
+   "title": "OBS Studio issue 13995: camera extension fails validation",
+   "site": "GitHub",
+   "date": "2026-10-05",
+   "adds": "Shows the log of a system extension rejected on macOS 26.7 and the reporter's unconfirmed diagnosis.",
+   "quote": "AppleMobileFileIntegrityError Code=-413 \"No matching profile found\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "legacyprofilessubscriber",
+ "pairs": [
+  [
+   "Applies configuration profiles that a device management service delivers to a Mac through declarative device management.",
+   "Applies configuration profiles that a device management service delivers through declarative device management."
+  ],
+  [
+   "Apple lists the legacy profile declaration as available on the Mac from macOS 13.0. No source found says when this process itself first appeared.",
+   "Apple lists the legacy profile declaration as available from macOS 13.0. No source found says when this process first appeared."
+  ],
+  [
+   "In published macOS Sequoia logs, it starts, fetches configurations of the legacy type, and finishes in under a second. It does this even when the list of legacy configurations is empty.",
+   "In published macOS Sequoia logs, it starts, fetches legacy configurations, and finishes in under a second, even when the list is empty."
+  ],
+  [
+   "If a declared legacy profile is marked invalid and does not take over the MDM-installed one, have the MDM administrator make them match: same PayloadIdentifier, PayloadUUID, and payloads in the same order.",
+   "If a declared legacy profile is marked invalid and does not take over the MDM-installed one, have the MDM administrator match PayloadIdentifier, PayloadUUID, and payload order."
+  ],
+  [
+   "Once the declaration takes over, MDM commands can no longer install, update, or remove that profile while the declaration is active.",
+   "While the declaration is active, MDM commands can no longer install, update, or remove that profile."
+  ],
+  [
+   "If the installed profile came from an MDM command and its contents must change, send the update by MDM command instead of by declaration. One MDM project fixed the refused update this way.",
+   "If a profile installed by MDM command must change, send the update by MDM command, not by declaration. One MDM project fixed the refused update this way."
+  ],
+  [
+   "The profile stays under MDM command control and does not move to declarative management.",
+   "The profile does not move to declarative management."
+  ],
+  [
+   "On macOS 14.0, if a declared legacy profile does not update, update to macOS 14.1 or later, which should resolve it according to SimpleMDM.",
+   "If a declared legacy profile does not update on macOS 14.0, update to macOS 14.1 or later, which should resolve it according to SimpleMDM."
+  ],
+  [
+   "If you stay on 14.0, the updated profile must be removed and installed again. Its settings may not apply in between.",
+   "On 14.0, the updated profile must be removed and reinstalled, and its settings may not apply in between."
+  ],
+  [
+   "Profiles sent as legacy profile declarations would probably not be installed or updated.",
+   "Profiles sent as legacy declarations would probably not be installed or updated."
+  ],
+  [
+   "A declaration, not a profile key. It makes the device download a profile from a URL on the MDM server and install it.",
+   "A declaration, not a profile key, that makes the device download a profile from an MDM server URL and install it."
+  ],
+  [
+   "Shows the exact refusal message and error code 1205, with the cause and the server-side fix.",
+   "Shows the exact refusal message, error code 1205, the cause, and the server-side fix."
+  ],
+  [
+   "Gives the log command for declarative management and long sample logs that include this process.",
+   "Gives the declarative management log command and long sample logs that include this process."
+  ]
+ ]
+}

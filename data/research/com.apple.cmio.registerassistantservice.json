@@ -1,0 +1,122 @@
+{
+ "slug": "com.apple.cmio.registerassistantservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Launches third-party camera extensions and sits between them and apps. It enforces camera permission and tells the system which app is using which camera.",
+ "summary_basis": "documented",
+ "role": "This is a root daemon inside the Core Media I/O framework. It finds a camera extension by its CMIOExtensionMachServiceName and launches it under the role account _cmiodalassistants. Video from the extension passes through this service, which stops it if the user denied the app camera access. The man page, dated 2020, describes its older job: registering capture plug-ins for the Core Media I/O Device Abstraction Layer.",
+ "features": [
+  "Virtual cameras and other camera extensions",
+  "Camera permission in Privacy & Security",
+  "Continuity Camera (iPhone as a webcam)",
+  "Video apps that use a camera extension"
+ ],
+ "busy": [
+  {
+   "trigger": "An app is using a camera that is provided by a camera extension. The service sits between the extension and the app.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10022/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a camera extension vanishes after an update, run systemextensionsctl list. If old copies show \"terminated waiting to uninstall on reboot\", reboot to finish the removal. One developer reported that this fixed it on macOS 12.3.",
+   "risk": "The reboot closes open apps. This is one report from 2022, and the cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/702066"
+  },
+  {
+   "step": "If a camera stopped appearing after macOS 14.1, ask its maker for a version that uses a modern system extension.",
+   "risk": "Older devices may have no updated software. Apple's Recovery command for legacy plug-ins stops the menu bar camera indicator from showing for those cameras.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gw/108387"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Camera extensions, including virtual cameras, would not launch, because this service starts them.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10022/"
+  },
+  {
+   "what": "Apps would get no video from camera extensions, because this service is the proxy between them.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10022/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 20, 2020. Camera extensions, which this service launches, arrived in macOS 12.3 to replace DAL plug-ins. From macOS 14.1, only cameras that use modern system extensions are supported by default.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2022/10022/",
+   "title": "Create camera extensions with Core Media IO",
+   "site": "Apple Developer (WWDC22)",
+   "date": "2022",
+   "adds": "Apple explains how the service launches extensions, handles consent and attributes camera use to apps.",
+   "quote": "Between your daemon and the app is a proxy service called registerassistantservice. It enforces transparency, consent, and control policy.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/702066",
+   "title": "CoreMediaIO Virtual Camera Extension stopped working in 12.3 RC",
+   "site": "Apple Developer Forums",
+   "date": "2022-03",
+   "adds": "Shows the service's log error when launchd refuses an extension, and the reboot that cleared it.",
+   "quote": "RegisterAssistantService.m:806:-[RegisterAssistantServer launchdJobForExtension:error:] submit returned Error Domain=OSLaunchdErrorDomain Code=125",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Matata-lol/macos-continuity-camera-fix",
+   "title": "macos-continuity-camera-fix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Ties a missing iPhone camera to an undocumented preference in this service's domain. Unofficial, experimental tool that changes system preferences.",
+   "quote": "Domain: com.apple.cmio.registerassistantservice",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=207659",
+   "title": "[macOS] Remove irrelevant global-name rule in WebContent sandbox",
+   "site": "WebKit Bugzilla",
+   "date": "2020-02-12",
+   "adds": "Explains why a WebKit sandbox rule that named this service had no effect in 2020.",
+   "quote": "We have long had a rule to allow access to the global-name \"com.apple.cmio.registerassistantservice\".",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=222465",
+   "title": "Allow access to more cmio services from Web/GPU processes",
+   "site": "WebKit Bugzilla",
+   "date": "2021-02-26",
+   "adds": "WebKit engineers discuss which browser processes need this service for camera capture.",
+   "quote": "(global-name \"com.apple.cmio.registerassistantservice\")",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "slug": "backupd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Time Machine's backup daemon. It creates Time Machine backups and manages the backup history.",
+ "summary_basis": "documented",
+ "role": "backupd runs as root from a launchd daemon job. Automatic backups are started through the macOS background scheduler, and a companion process, backupd-helper, adjusts the schedule to match the user's frequency setting. Its entitlements cover APFS snapshots, the protected Time Machine storage class and SMB Time Machine control. Apple's man page says it has no configuration aside from exclusions and that users should not run it manually.",
+ "features": [
+  "Time Machine",
+  "System Settings > General > Time Machine",
+  "Time Machine local snapshots",
+  "Backups to a network drive or NAS"
+ ],
+ "busy": [
+  {
+   "trigger": "The first backup copies much more data than later ones, which include only changed files.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/104984"
+  },
+  {
+   "trigger": "Antivirus software that scans the backup disk can make backups very slow.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh15140/mac"
+  },
+  {
+   "trigger": "Folders with very large numbers of small files, such as Xcode, slow copying sharply. This was reported on older macOS versions.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/"
+  },
+  {
+   "trigger": "Before a backup, it writes test files to the backup volume to measure disk speed. This was observed on macOS 12.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/"
+  }
+ ],
+ "normal": "Bursts of activity at the chosen backup interval are expected. Apple says Time Machine slows itself when the Mac is busy, hot or low on battery, so a slow backup is not always a fault. A brief run with Time Machine off is also expected: the log then says the scheduled backup was skipped because automatic backups are disabled.",
+ "fixes": [
+  {
+   "step": "Exclude folders with huge numbers of small files, such as developer folders: System Settings > General > Time Machine > Options, then click the Add button.",
+   "risk": "Excluded items are not in your backups, so you cannot restore them from the backup disk.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/"
+  },
+  {
+   "step": "If you use antivirus software, exclude the backup disk from its automatic scans.",
+   "risk": "The antivirus software no longer checks files on the backup disk automatically.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh15140/mac"
+  },
+  {
+   "step": "Choose a longer backup interval in System Settings > General > Time Machine > Options > Backup Frequency.",
+   "risk": "You can lose more recent work if the disk fails between backups.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh14037/mac"
+  },
+  {
+   "step": "If network backups fail with error 80 on macOS 26.4, update macOS. Reports say the 26.5 beta fixed it.",
+   "risk": "The fix is reported by the press. We found no Apple statement that confirms it.",
+   "basis": "reported",
+   "source_url": "https://www.cultofmac.com/news/macos-tahoe-26-4-breaks-time-machine-network-backups"
+  }
+ ],
+ "setting": "System Settings > General > Time Machine > Options > Backup Frequency > Manually. This stops automatic backups. The process can still run briefly.",
+ "breaks": [
+  {
+   "what": "Time Machine backups are not created, and the backup history is not managed.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Hourly local snapshots probably stop too, so recent file versions could not be restored without the backup disk.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.backupd-helper.plist",
+   "note": "Launch job file that holds the default schedule for automatic backups. It is on the sealed system volume and cannot be edited.",
+   "source_url": "https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/"
+  }
+ ],
+ "network": "With a network backup destination, it connects to that server or NAS to store backups. On macOS 27 network backups use SMB only, because AFP support was removed.",
+ "mdm": [
+  {
+   "key": "com.apple.MCX.TimeMachine: AutoBackup",
+   "effect": "If true, performs automatic backups at regular intervals. The default is true.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  },
+  {
+   "key": "com.apple.MCX.TimeMachine: BackupDestURL",
+   "effect": "Sets the URL of the backup destination. This key is required.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  },
+  {
+   "key": "com.apple.MCX.TimeMachine: SkipPaths",
+   "effect": "Lists paths on the startup volume to leave out of backups.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  }
+ ],
+ "history": "Time Machine was released with Mac OS X 10.5 Leopard on October 26, 2007. macOS 11 Big Sur added backups to APFS storage. macOS 14 Sonoma let users schedule backups less often. macOS 27 removed AFP, which ended backups to Time Capsules with Apple's original software.",
+ "cves": [
+  {
+   "id": "CVE-2021-1839",
+   "component": "Time Machine",
+   "impact": "A local attacker may be able to elevate their privileges",
+   "fixed_in": "macOS Catalina, Security Update 2021-002",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103127"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/",
+   "title": "Can you slim macOS down?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-01-21",
+   "adds": "Shows with log entries why backupd still runs when Time Machine is off.",
+   "quote": "still take a little % CPU even when Time Machine is completely disabled",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.qnap.com/t/time-machine-backup-fails-with-authentication-error-80-on-tbs-h574tx/5613",
+   "title": "Time Machine backup fails with Authentication Error 80 on TBS-h574TX",
+   "site": "QNAP Community",
+   "date": "2026-03-20",
+   "adds": "Log analysis of the macOS 26.4 network backup failure, with one user's detailed repair.",
+   "quote": "backupd fails with `NAConnectToServerSync error 80 (EAUTH)`",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/",
+   "title": "How DAS starts up and loads 700 background activities",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-20",
+   "adds": "Explains how the scheduler starts backups and how backupd-helper resets the interval.",
+   "quote": "backupd-auto, which triggers Time Machine backups, is set to do so every 30 minutes.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/02/14/watch-your-background-automatic-time-machine-backups/",
+   "title": "Watch your background: automatic Time Machine backups",
+   "site": "The Eclectic Light Company",
+   "date": "2025-02-14",
+   "adds": "Follows one automatic backup from login to rescheduling in macOS Sequoia.",
+   "quote": "the backup is performed by the `backupd` process run by `backupd-auto`",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/03/01/how-does-time-machine-make-a-backup/",
+   "title": "How does Time Machine make a backup?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-03-01",
+   "adds": "Walks through each phase of a backup to local storage in macOS Ventura 13.2.1.",
+   "quote": "Once `backupd` has been told to make a backup, it announces",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/01/20/why-time-machine-backups-can-be-interminably-slow/",
+   "title": "Why Time Machine backups can be interminably slow",
+   "site": "The Eclectic Light Company",
+   "date": "2022-01-20",
+   "adds": "Measures how disk throttling and efficiency cores limit backup speed on M1 Macs.",
+   "quote": "backupd accounted for around 90% active residency on each of the two E cores during a backup.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/",
+   "title": "Does removing I/O throttling make backups faster?",
+   "site": "The Eclectic Light Company",
+   "date": "2022-02-28",
+   "adds": "Compares backup speeds with throttling on and off, and warns that the change affects all processes.",
+   "quote": "is unable to modify that on background tasks like `backupd` which are already running.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

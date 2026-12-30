@@ -1,0 +1,89 @@
+---
+name: "UARPAssetManagerServiceiCloud"
+summary: "Probably fetches accessory firmware updates from Apple's iCloud servers for the UARPAssetManager framework."
+summary_basis: inferred
+path: "/System/Library/PrivateFrameworks/UARPAssetManager.framework/XPCServices/UARPAssetManagerServiceiCloud.xpc/Contents/MacOS/UARPAssetManagerServiceiCloud"
+kind: XPC service
+launchd_labels: []
+macos_versions: ["27"]
+macos_versions_without: ["13","14","15","26"]
+runs_on: vm-and-bare-metal
+seen_on_mac: ["27"]
+seen_in_vm: ["27"]
+checked_on: "27.3 (26C62)"
+researched: 2026-12-30
+---
+
+# UARPAssetManagerServiceiCloud
+
+Probably fetches accessory firmware updates from Apple's iCloud servers for the UARPAssetManager framework.
+
+| | |
+|---|---|
+| Kind | XPC service |
+| Runs as | \_accessoryupdater |
+| Starts | No launchd job of its own: another program or the system starts it |
+| macOS versions | 27. Not in 13, 14, 15, 26 |
+| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
+| Discuss | [GitHub issues about UARPAssetManagerServiceiCloud](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPAssetManagerServiceiCloud%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPAssetManagerServiceiCloud%3A%20&process=UARPAssetManagerServiceiCloud) |
+
+## What it does
+
+It is an XPC service inside Apple's private UARPAssetManager framework. An Apple patent describes UARP, the Universal Accessory Restore Protocol, as an application protocol for accessory firmware updates. This service links CloudKit and has iCloud and network client entitlements, which suggests that it handles the iCloud side of getting those files. No Apple page or independent write-up that names this process was found.
+
+## Is this the real one?
+
+The genuine one is at this path, signed by Apple as `com.apple.UARPAssetManagerServiceiCloud`:
+
+```sh
+codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UARPAssetManager.framework/XPCServices/UARPAssetManagerServiceiCloud.xpc/Contents/MacOS/UARPAssetManagerServiceiCloud && echo "signed by Apple"
+```
+
+## What it costs
+
+| Measurement | Result |
+|---|---|
+| Memory, idle desktop | 2.5 MB |
+| CPU time, idle desktop | 0 s in 30 minutes, 0.05 s in the first hour after startup |
+| Wakeups, idle desktop | 0 in 30 minutes |
+| Started by launchd | 1 time in the first hour |
+
+From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
+
+## What happens without it
+
+- This Mac would probably not find or download accessory firmware updates delivered through iCloud. (inferred)
+
+## What it can reach
+
+- **Entitlements:** 16, among them Network and iCloud (5). They show what it may do, not what it does.
+- **Network:** Probably connects to Apple's CloudKit servers to find and download accessory firmware, inferred from its CloudKit framework link and its iCloud and network client entitlements. The exact hosts are not known.
+
+<details><summary>All entitlements</summary>
+
+**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemLaunchDaemonAccess`, `com.apple.security.network.client`, `iCloud Services`
+
+**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.ts.asset-access`, `com.apple.springboard.CFUserNotification`, `platform-application`
+
+</details>
+
+## Security history
+
+We found no Apple security entry that names it. There may be one.
+
+## Discussion elsewhere
+
+We found none worth your time.
+
+## Not known yet
+
+- Result of removing it
+- A supported way to turn it off
+- Why it gets busy
+- How to tell normal work from a problem
+- Fixes specific to this process
+- Its files on disk
+
+## Discuss UARPAssetManagerServiceiCloud
+
+Seen it use too much CPU, or know what is missing here? [Open an issue about UARPAssetManagerServiceiCloud](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPAssetManagerServiceiCloud%3A%20&process=UARPAssetManagerServiceiCloud) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPAssetManagerServiceiCloud%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/uarpassetmanagerserviceicloud.md)

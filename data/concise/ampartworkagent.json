@@ -1,0 +1,89 @@
+{
+ "slug": "ampartworkagent",
+ "pairs": [
+  [
+   "Manages the artwork for your media library, such as album covers. It serves the Music app, the TV app, and iPhone, iPad and iPod syncing.",
+   "Manages media library artwork, such as album covers, for Music, TV, and iPhone, iPad and iPod syncing."
+  ],
+  [
+   "It is a per-user agent, so each logged-in user has their own copy. launchd manages it, and other processes reach it through the Mach service com.apple.amp.artworkd. Apple's man page says it has no configuration options and that users should not run it by hand. It runs in the app sandbox.",
+   "This sandboxed per-user agent is managed by launchd and reached through the Mach service com.apple.amp.artworkd. Apple's man page says it has no configuration options and that users should not run it by hand."
+  ],
+  [
+   "Its man page is dated December 6, 2018. The user reports found for this entry start with macOS Catalina in 2020.",
+   "Its man page is dated December 6, 2018; the user reports found start with macOS Catalina in 2020."
+  ],
+  [
+   "One user saw hours of work while the artwork cache refilled, and it then settled. Another saw the same log messages repeat thousands of times while no music played, which was a fault in the library.",
+   "One user saw hours of work while the artwork cache refilled, then it settled. Thousands of repeated log messages while no music played were a library fault for another."
+  ],
+  [
+   "Music > Settings > Advanced > \"Automatically update artwork for imported songs\". This turns off only artwork downloads for imported songs. It does not turn off the agent.",
+   "Music > Settings > Advanced > \"Automatically update artwork for imported songs\". This turns off only those artwork downloads, not the agent."
+  ],
+  [
+   "Its entitlements allow outgoing connections. It probably downloads artwork from Apple's media services. No source found lists the servers that it contacts.",
+   "Its entitlements allow outgoing connections, and it probably downloads artwork from Apple's media services. No source found lists its servers."
+  ],
+  [
+   "The artwork cache is being filled again after a reset or a new library. One user with a Catalina-era Mac saw this take about 8 hours.",
+   "The artwork cache is refilling after a reset or a new library, which took about 8 hours for one user with a Catalina-era Mac."
+  ],
+  [
+   "It gets stuck on some library items. One Catalina user saw thousands of repeated log messages, including \"Failed to find the SourceInfo for UUID\", with high CPU use while nothing played.",
+   "It gets stuck on some library items. One Catalina user saw high CPU use and thousands of log messages, including \"Failed to find the SourceInfo for UUID\", while nothing played."
+  ],
+  [
+   "Heavy disk writes. One forum user reported 130 GB written in a day, with no confirmed cause.",
+   "Heavy disk writes: one forum user reported 130 GB in a day, with no confirmed cause."
+  ],
+  [
+   "Access to external drives. A utility developer says this agent and AMPLibraryAgent seek on external drives and can keep them in use.",
+   "A utility developer says this agent and AMPLibraryAgent seek on external drives and can keep them in use."
+  ],
+  [
+   "In Music, open Settings (Preferences in Catalina) > Advanced and turn off \"Automatically Update Artwork\".",
+   "In Music > Settings (Preferences in Catalina) > Advanced, turn off \"Automatically Update Artwork\"."
+  ],
+  [
+   "Music stops fetching artwork from Apple automatically. One user found that this alone did not stop the high CPU use.",
+   "Music stops fetching artwork automatically. For one user, this alone did not stop the high CPU use."
+  ],
+  [
+   "Export the library from Music as an XML file, hold Option while opening Music to create a new library, then import the XML file. This stopped the loop for one Catalina user.",
+   "Export the Music library as XML, hold Option while opening Music to create a new library, then import the XML file. This stopped the loop for one Catalina user."
+  ],
+  [
+   "The new library may lose details such as original import dates. Back up the old library and the music files first.",
+   "May lose details such as original import dates. Back up the old library and music files first."
+  ],
+  [
+   "Quit Music, then empty the agent's Documents folder in its container so that the artwork cache is built again. The source did this together with a new library.",
+   "Quit Music, then empty the Documents folder in the agent's container to rebuild the artwork cache. The source did this together with a new library."
+  ],
+  [
+   "Covers can be missing for hours, and the agent runs for a while during the rebuild. Back up first. The source also empties the Music folder, which deletes local music.",
+   "Covers can be missing for hours while the agent rebuilds. Back up first: the source also empties the Music folder, which deletes local music."
+  ],
+  [
+   "Artwork in Music and TV would probably be missing or stop updating.",
+   "Music and TV artwork would probably be missing or stop updating."
+  ],
+  [
+   "Artwork would probably not be copied when you sync an iPhone, iPad or iPod.",
+   "Artwork would probably not sync to an iPhone, iPad or iPod."
+  ],
+  [
+   "The artwork cache. One user reports that it filled again after its contents were deleted.",
+   "The artwork cache, which one user reports refilled after its contents were deleted."
+  ],
+  [
+   "Diagnosis of high CPU use in Music and AMPArtworkAgent, with log messages, failed attempts, and the library export and import that worked.",
+   "Diagnosis of high CPU use in Music and AMPArtworkAgent, with log messages, failed attempts, and the library re-import that worked."
+  ],
+  [
+   "Developer's product page describing external drives that stay busy or fail to eject. It lists no risks.",
+   "Developer's product page on external drives that stay busy or fail to eject. It lists no risks."
+  ]
+ ]
+}

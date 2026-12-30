@@ -1,0 +1,54 @@
+{
+ "slug": "aneuserd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper daemon for the Apple Neural Engine. It appears to give other processes access to the engine and to have machine learning models compiled for it.",
+ "summary_basis": "inferred",
+ "role": "An independent guide to the Neural Engine calls it the per-user sibling of aned, the system daemon that brokers access to the engine. On this system, launchd runs it as a daemon under the _neuralengine account, not under the logged-in user's account. Its entitlements allow it to open the Neural Engine driver, use ANECompilerService and the large model compiler service, and reach protected model cache storage. Apple does not provide a man page for it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably when a machine learning model has to be compiled for the Neural Engine. The daemon is entitled to use two Neural Engine compiler services.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ane-guide.readthedocs.io/en/latest/appendices/d-glossary.html",
+   "title": "Appendix D. Glossary",
+   "site": "ane-guide.readthedocs.io",
+   "date": null,
+   "adds": "Short definitions of aneuserd, aned and the other software layers around the Neural Engine.",
+   "quote": "The per-user sibling of aned and the other holder of the IOKit access gate.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://ane-guide.readthedocs.io/en/latest/part-2-reaching/05-software-stack.html",
+   "title": "5. Software stack",
+   "site": "ane-guide.readthedocs.io",
+   "date": null,
+   "adds": "Explains how apps reach the Neural Engine through the system daemon, and how compiled models are cached.",
+   "quote": "Only that daemon and its per-user sibling have the kernel gate that opens the device",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "bluetool",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon that sets up the Mac's Bluetooth chip. It runs built-in setup scripts and handles chip firmware when bluetoothd asks.",
+ "summary_basis": "reported",
+ "role": "BlueTool sits between the Bluetooth software and the Bluetooth hardware. Logs from June 2021 show bluetoothd opening a connection to the com.apple.BlueTool service, and BlueTool then running a built-in boot script. Apple has no man page for it, so this description comes from outside developers and researchers. Its entitlements on macOS 27.3 include Bluetooth control and access to Apple's Bluetooth module driver, which fits that role.",
+ "features": [
+  "Bluetooth",
+  "System Settings > Bluetooth"
+ ],
+ "busy": [
+  {
+   "trigger": "bluetoothd asks it to run its built-in boot script, which includes a check for chip firmware.",
+   "basis": "reported",
+   "source_url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12"
+  },
+  {
+   "trigger": "On a computer with a non-Apple Bluetooth chip, the script fails, bluetoothd quits, launchd restarts it, and the cycle repeats. Reported in 2021.",
+   "basis": "reported",
+   "source_url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Bluetooth can stay off with no address. This was reported on a non-Apple PC running macOS 27.3, where the stock BlueTool exited with an error.",
+   "basis": "reported",
+   "source_url": "https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35"
+  },
+  {
+   "what": "bluetoothd can quit and restart repeatedly when BlueTool's boot script fails. This was reported in 2021 on unsupported Bluetooth chips.",
+   "basis": "reported",
+   "source_url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A researcher described BlueTool on iOS 8.4 in December 2015. By June 2021, developers working on macOS Monterey reported that bluetoothd called it to run a boot script and check firmware.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12",
+   "title": "Add BlueToolFixup by dhinakg, Pull Request #12, acidanthera/BrcmPatchRAM",
+   "site": "GitHub",
+   "date": "2021-06-12",
+   "adds": "Explains with logs how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail.",
+   "quote": "another daemon used for updating firmware",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.lightbulbone.com/posts/2015/12/bluetool/",
+   "title": "Analysis of the iOS Bluetooth Stack: BlueTool",
+   "site": "lightbulbone.com",
+   "date": "2015-12-27",
+   "adds": "Detailed study of the iOS 8.4 version: its commands, service messages and hardware access.",
+   "quote": "primarily responsible for acting as a bridge between the rest of the Bluetooth stack and the hardware",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Scion-Project/hakios-starlte/pull/44",
+   "title": "starlte Bluetooth in iOS: BlueTool and bluetoothd on the kernel's com.apple.uart.bluetooth",
+   "site": "GitHub",
+   "date": "2026-11-03",
+   "adds": "Describes how the iOS 16.5 version selects its scripts and reaches the chip.",
+   "quote": "its scripts are chosen by ProductHash, chip and module maker unless ReleaseType is Vendor/Internal",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35",
+   "title": "fix(tools,docs): support macOS builds for bluetool/absentd and document post-install setup",
+   "site": "GitHub",
+   "date": "2026-12-20",
+   "adds": "Shows the stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese.",
+   "quote": "Address: NULL / State: Off（原版 BlueTool exit 1）",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

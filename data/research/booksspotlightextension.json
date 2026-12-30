@@ -1,0 +1,36 @@
+{
+ "slug": "booksspotlightextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably adds content from the Books app to the Spotlight index, so that it can appear in Mac searches.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension inside Books.app and links Apple's CoreSpotlight framework. It has no launchd job of its own. Apple describes a type of Core Spotlight extension that rebuilds an app's index when the app is not running. This may be one of those, but no source found confirms it.",
+ "features": [
+  "Books",
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "Possibly when Spotlight asks Books to rebuild a missing or outdated index while Books is closed. Apple documents this for reindexing extensions in general, not for this process.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Books content may be missing or out of date in Spotlight results.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. No source found says what it connects to, or whether it does.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "speechmaintenanced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Dictation may stop working. One script author lists this process with corespeechd and DictationIM as parts of Dictation lost when all are disabled. The effect of stopping this process alone is not described.",
+   "url": "https://github.com/cognivore/deshitify-mac-scripts",
+   "verdict": "supported",
+   "why": "The 'What you lose' list for retire-siri has 'macOS Dictation (corespeechd, DictationIM, speechmaintenanced)'. The script disables these agents together, and the page does not describe the effect of stopping this one alone.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"cognivore/deshitify-mac-scripts\" (null) is about this process (score 0/2). Shows what a macOS 27.3 user lost after disabling the Siri and Dictation services as a group. Quote: macOS Dictation (`corespeechd`, `DictationIM`, `speechmaintenanced`).",
+   "url": "https://github.com/cognivore/deshitify-mac-scripts",
+   "verdict": "supported",
+   "why": "The quote is on the page under 'What you lose'. The page says it was tested on macOS 27.3, and the script disables the Siri and Dictation agents as a group. The process is only mentioned there and in the undo code.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macOS Golden Gate Debloater\" (2026-10-10) is about this process (score 0/2). A service-disabling script that deliberately leaves this process alone. Its author ties it to speech synthesis, without evidence. Quote: com.apple.speech.* / speechmaintenanced Classic speech synthesis (VoiceOver, Spoken Content, the say command)",
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "verdict": "overstated",
+   "why": "The script does leave this process alone, and the quote is there. But the same entry continues with 'voice and Dictation asset installers. Accessibility, not AI bloat.' The author therefore ties this group of labels to Dictation assets as well, not only to speech synthesis.",
+   "fix": "A service-disabling script that deliberately leaves this process alone. Its author groups it with speech synthesis and voice and Dictation asset installers.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

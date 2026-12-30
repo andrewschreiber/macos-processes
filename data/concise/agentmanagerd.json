@@ -1,0 +1,17 @@
+{
+ "slug": "agentmanagerd",
+ "pairs": [
+  [
+   "Probably keeps track of Apple Intelligence agents or background AI tasks for the logged-in user, including their registration, item status and summaries. Apple does not document it.",
+   "Probably tracks Apple Intelligence agents or background AI tasks for the logged-in user. Apple does not document it."
+  ],
+  [
+   "It runs as a per-user launchd agent and offers separate services for registration, item status, summaries and insights. Its entitlements let it request model inference, query and add to a generative search index, and read and write Biome, Apple's on-device activity store. It also links Apple's background task and Apple Intelligence reporting frameworks. Which visible feature uses it is not known.",
+   "This per-user launchd agent has separate services for registration, item status, summaries and insights, and links Apple's background task and Apple Intelligence reporting frameworks. Its entitlements let it request model inference, query and add to a generative search index, and read and write Biome, Apple's on-device activity store; which visible feature uses it is not known."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. Which servers it contacts, and why, is not known.",
+   "Its entitlements allow outgoing connections; which servers it contacts, and why, is not known."
+  ]
+ ]
+}

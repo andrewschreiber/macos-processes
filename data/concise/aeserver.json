@@ -1,0 +1,73 @@
+{
+ "slug": "aeserver",
+ "pairs": [
+  [
+   "Receives Apple events sent from other computers, so that scripts on another Mac can control apps on this one. It serves the Remote Application Scripting setting.",
+   "Receives Apple events from other computers, so their scripts can control apps on this Mac. It serves Remote Application Scripting."
+  ],
+  [
+   "AEServer is a system-wide daemon that acts when Remote Apple Events is enabled. Apple's current Mac User Guide calls that setting Remote Application Scripting. Its launchd job, com.apple.AEServer, runs as the _eppc user rather than as root. The man page lists aeutil and appleeventsd as related tools.",
+   "Its system-wide launchd job, com.apple.AEServer, runs as the _eppc user rather than as root. The man page lists aeutil and appleeventsd as related tools."
+  ],
+  [
+   "Its man page is dated January 2017. The Sharing setting was called Remote Apple Events in Apple's guides for macOS 10.13 and 13. Newer guides call it Remote Application Scripting.",
+   "Its man page is dated January 2017. Apple's guides for macOS 10.13 and 13 called the setting Remote Apple Events; newer ones say Remote Application Scripting."
+  ],
+  [
+   "Remote events are expected only if someone turned on Remote Application Scripting. Unit 42 suggests checking the unified log for subsystem com.apple.appleevents, category eppc, together with network activity on port 3031.",
+   "Remote events are expected only if someone turned on the setting. Unit 42 suggests checking the unified log for subsystem com.apple.appleevents, category eppc, together with network activity on port 3031."
+  ],
+  [
+   "Accepts incoming connections from other computers that send Apple events. Unit 42 and Cisco Talos report that this traffic uses the eppc protocol on TCP port 3031. Unit 42 says it needs the name and password of a valid user on the Mac.",
+   "Accepts incoming connections from other computers, over the eppc protocol on TCP port 3031 according to Unit 42 and Cisco Talos. Unit 42 says a valid user's name and password are needed."
+  ],
+  [
+   "Another computer sends Apple events to apps on this Mac.",
+   "Another computer sends Apple events to this Mac."
+  ],
+  [
+   "Scripts on other computers can no longer control apps on this Mac.",
+   "Other computers' scripts can no longer control apps here."
+  ],
+  [
+   "If remote scripting is needed, open its Info button in Sharing and set \"Allow access for\" to \"Only these users\".",
+   "If it is needed, click its Info button in Sharing and set \"Allow access for\" to \"Only these users\"."
+  ],
+  [
+   "Users who are not on the list can no longer send Apple events to this Mac.",
+   "Unlisted users can no longer send Apple events here."
+  ],
+  [
+   "Remote scripting stops. The systemsetup command fails unless it or its parent process has Full Disk Access.",
+   "Remote scripting stops. systemsetup fails unless it or its parent process has Full Disk Access."
+  ],
+  [
+   "This Mac probably cannot receive Apple events from other computers, so scripts on them may not control its apps.",
+   "Scripts on other computers probably cannot send Apple events to this Mac, so they may not control its apps."
+  ],
+  [
+   "If false, users cannot change the Remote Apple Events sharing setting in System Settings. Needs macOS 14 or later. It locks the setting and is not described as turning the feature off.",
+   "If false, users cannot change the Remote Apple Events setting (macOS 14 or later). It is not described as turning the feature off."
+  ],
+  [
+   "Gives the audit command and expected result for checking that the AEServer job is disabled on macOS 26.",
+   "Gives the audit command and expected result for checking that the job is disabled on macOS 26."
+  ],
+  [
+   "Explains how attackers misuse Remote Application Scripting, which process trees to watch, and how to harden a fleet.",
+   "Explains how attackers misuse the feature, which process trees to watch, and how to harden a fleet."
+  ],
+  [
+   "Names the unified log subsystem and category that show remote Apple event activity.",
+   "Names the unified log subsystem and category for remote Apple events."
+  ],
+  [
+   "Ties CVE-2022-22630 to the AEServer process and gives the disclosure timeline.",
+   "Ties CVE-2022-22630 to AEServer and gives the disclosure timeline."
+  ],
+  [
+   "An Apple engineer suggests why queued replies fail over eppc, and advises waiting for the reply instead.",
+   "An Apple engineer suggests why queued replies fail over eppc and advises waiting for the reply."
+  ]
+ ]
+}

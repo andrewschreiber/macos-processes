@@ -1,0 +1,87 @@
+{
+ "slug": "trustdfilehelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "trustd's files are missing, or have the wrong owner or permissions, so the trust code asks the helper to repair them.",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileLocations.m",
+   "verdict": "supported",
+   "why": "needToFixFilePermissions() flags missing files, wrong owner or wrong mode, and FixTrustdFilePermissions() then calls the helper's fixFiles over XPC.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Wrong ownership or permissions on trustd's files would probably stay unrepaired, so trustd might not read or update its revocation data or migrate older trust settings.",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileHelper/trustdFileHelper.m",
+   "verdict": "supported",
+   "why": "The source changes the owner of the valid.sqlite3 files to the trustd account and makes trust settings plists readable for migration. The consequence is worded as an inference (probably, might).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Security/Trust Settings: The helper makes the .plist files here readable so trustd can migrate their contents.",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileHelper/trustdFileHelper.m",
+   "verdict": "supported",
+   "why": "fixTrustSettingsPermissions walks /Library/Security/Trust Settings and sets each .plist to mode 0644 so trustd can migrate the contents.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/protected/trustd: trustd's protected data folder, as named in Apple's source comments. It holds the valid.sqlite3 revocation database. The location on a given macOS version may differ.",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileLocations.m",
+   "verdict": "supported",
+   "why": "The source comments name /var/protected/trustd, and valid.sqlite3 is checked in the revocation info directory under the protected trustd directory.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"trustdFileHelper.m\" (null) is about this process (score 2/2). Apple's source for the helper, with every file it repairs or deletes. Quote: TrustdFileHelper",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileHelper/trustdFileHelper.m",
+   "verdict": "supported",
+   "why": "The page is the helper's own source, implements TrustdFileHelper, and contains the repair and deletion routines.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"trustdFileLocations.m\" (null) is about this process (score 1/2). Shows the exact file checks that decide whether the helper is called. Quote: TrustdFileHelperXPCServiceName",
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileLocations.m",
+   "verdict": "supported",
+   "why": "The page contains needToFixFilePermissions(), which decides whether the helper is called, and uses TrustdFileHelperXPCServiceName on macOS.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

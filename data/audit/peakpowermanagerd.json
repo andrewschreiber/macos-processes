@@ -1,0 +1,22 @@
+{
+ "slug": "peakpowermanagerd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"peakpowermanagerd\" (null) is about this process (score 2/2). A mobile forensics reference that lists the same path and root user on iOS. It does not explain the process. Quote: full_path = \"/usr/libexec/peakpowermanagerd\"",
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/peakpowermanagerd/",
+   "verdict": "supported",
+   "why": "The page is a dedicated iOS entry for peakpowermanagerd. It holds the exact quoted full_path line and runs_as = \"root\", and gives no explanation of the process.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

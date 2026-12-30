@@ -1,0 +1,48 @@
+{
+ "slug": "managementtestsubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Shows the log entries of this process next to the other management subscribers, and how to read them. Quote: com.apple.remotemanagement.ManagementTestSubscriber",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The post, dated August 19, 2025, shows ManagementTestSubscriber log entries and the quoted identifier in a plugin list, next to other subscribers such as SecuritySubscriber and DiskManagementSubscriber. It explains how to filter these logs with log show.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"ManagementTest\" (null) is about this process (score 1/2). Apple's page on the test configuration, with allowed enrollment types and an example. Quote: The declaration to configure a declarative device management test.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/managementtest",
+   "verdict": "supported",
+   "why": "The cited page renders with JavaScript, so its content was read from Apple's JSON data for the same page. The abstract matches the quote, and the page has an enrollment availability table and a configuration example. It covers the feature, and the description does not say that it names the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"ps axuww on GitHub Actions macOS (M1) runner\" (2023-10-03) is about this process (score 0/2). Process list from a hosted build Mac, with one copy under _rmd and one under the user. Quote: RemoteManagement.framework/XPCServices/ManagementTestSubscriber.xpc/Contents/MacOS/ManagementTestSubscriber",
+   "url": "https://gist.github.com/whywaita/041cde1127542b9dbb8b3c00f1d1c195",
+   "verdict": "supported",
+   "why": "The gist, created October 3, 2023, has two lines with this process path, one under user _rmd (PID 788) and one under user runner (PID 2163). The process is only listed, not discussed.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

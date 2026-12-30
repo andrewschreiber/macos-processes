@@ -1,0 +1,41 @@
+{
+ "slug": "dfrhud",
+ "pairs": [
+  [
+   "Accessibility helper for the MacBook Pro Touch Bar. Users tie it to Touch Bar zoom, which shows an enlarged copy of the Touch Bar on the main screen.",
+   "Accessibility helper that users tie to Touch Bar zoom, which shows an enlarged MacBook Pro Touch Bar on the main screen."
+  ],
+  [
+   "DFRHUD is an app inside Apple's private UniversalAccess framework. launchd runs it as an agent for the logged-in user, under the job com.apple.accessibility.dfrhud. It holds a private entitlement for the Touch Bar display stream, which fits a tool that shows the Touch Bar's content on screen. Apple documents Touch Bar zoom, but no Apple page found names this process.",
+   "An app inside Apple's private UniversalAccess framework, it runs as a launchd agent for the logged-in user (com.apple.accessibility.dfrhud) and holds a private entitlement for the Touch Bar display stream. Apple documents Touch Bar zoom, but no Apple page found names this process."
+  ],
+  [
+   "One user saw DFRHUD and TouchBarServer use a lot of CPU about 10 minutes after the Mac went idle with an external monitor connected.",
+   "One user saw high CPU use by DFRHUD and TouchBarServer about 10 minutes after the Mac went idle with an external monitor connected."
+  ],
+  [
+   "Several users saw very high memory use, for example 4.5 GB in one report. The cause is not known.",
+   "Several users saw very high memory use, 4.5 GB in one report; the cause is not known."
+  ],
+  [
+   "Turn off Touch Bar zoom in System Settings > Accessibility > Zoom. A user with high idle CPU reported that the Mac was cooling down afterward. Another user still saw 6 GB of memory in use after turning off Accessibility options.",
+   "Turn off Touch Bar zoom in System Settings > Accessibility > Zoom. One user with high idle CPU reported the Mac cooling down afterward; another still saw 6 GB of memory in use after turning off Accessibility options."
+  ],
+  [
+   "You lose the enlarged on-screen view of the Touch Bar, which people with low vision may need.",
+   "Loses the enlarged Touch Bar view, which people with low vision may need."
+  ],
+  [
+   "Touch Bar zoom would probably not show its enlarged view on the main screen.",
+   "Touch Bar zoom would probably not show its enlarged view."
+  ],
+  [
+   "Describes high CPU at idle with an external monitor, and the result of turning off Touch Bar zoom.",
+   "High idle CPU with an external monitor, and the result of turning off Touch Bar zoom."
+  ],
+  [
+   "Reports high memory use on a 2020 MacBook Pro.",
+   "High memory use on a 2020 MacBook Pro."
+  ]
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "controlstrip",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "ControlStrip provides the default system controls on the Touch Bar, the touch strip above the keyboard on some MacBook Pro models.",
+ "summary_basis": "documented",
+ "role": "It is an app in CoreServices that launchd runs as an agent for the logged-in user. Users can choose which buttons the Control Strip holds, expand it, or hide it in Touch Bar Settings. It links Apple frameworks for audio, display brightness and Siri, which fits the kind of controls it shows. TouchBarServer is a separate process, and Touch Bar repair guides often restart both.",
+ "features": [
+  "Touch Bar",
+  "Control Strip",
+  "System Settings > Keyboard > Touch Bar Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the Control Strip is frozen or blank, run \"killall ControlStrip\" in Terminal. The published fix also restarts the Touch Bar server first with \"sudo pkill TouchBarServer\".",
+   "risk": "The author tested this only on macOS Catalina. The Touch Bar controls go away until the processes start again.",
+   "basis": "reported",
+   "source_url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/"
+  },
+  {
+   "step": "If buttons are missing or wrong, open System Settings > Keyboard > Touch Bar Settings, click Customize Control Strip, and drag the buttons you want onto the strip.",
+   "risk": "This changes your current button layout.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl5a63b060"
+  }
+ ],
+ "setting": "System Settings > Keyboard > Touch Bar Settings > turn off Show Control Strip. This hides the strip. Apple does not say that it stops the process.",
+ "breaks": [
+  {
+   "what": "The default system controls on the Touch Bar would probably be missing or stop responding.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.controlstrip.plist",
+   "note": "Holds the button layout. Admins report two lists in it, FullCustomized and MiniCustomized.",
+   "source_url": "https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page that ships with macOS 27.3 is dated June 1, 2017.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224",
+   "title": "Adding screen lock shortcut to touchbar",
+   "site": "Jamf Nation",
+   "date": "2019-08-22",
+   "adds": "Admins share a script that sets the Control Strip buttons, after a simpler command removed the other buttons.",
+   "quote": "defaults write com.apple.controlstrip MiniCustomized -array-add com.apple.system.screen-lock",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/",
+   "title": "Mac: How to fix and restart the Touch Bar",
+   "site": "9to5Mac",
+   "date": "2020-01-20",
+   "adds": "Walks through restarting the Touch Bar processes from Terminal. Tested only on Catalina.",
+   "quote": "this process has only been tested on macOS Catalina",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/miquels/macbook-fix-touchbar",
+   "title": "macbook-fix-touchbar",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes Touch Bar hangs that end in a watchdog reboot, and a script that restarts both processes when idle.",
+   "quote": "the `ControlStrip` process for good measure",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

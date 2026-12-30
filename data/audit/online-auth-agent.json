@@ -1,0 +1,87 @@
+{
+ "slug": "online-auth-agent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the first launch of an app signed with a development or ad hoc profile. Apple documents an online check at that moment for iOS, iPadOS and tvOS apps, but does not name this process.",
+   "url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/",
+   "verdict": "overstated",
+   "why": "The page describes the first-launch PPQ check, but only for Developer Program memberships created after June 6, 2021. The claim leaves out that limit.",
+   "fix": "Probably the first launch of an app signed with a development or ad hoc profile. Apple documents this check for iOS, iPadOS and tvOS apps from teams created after June 6, 2021, without naming this process.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow connections to https://ppq.apple.com. Risk: Opens one more outbound Apple host in the firewall. It does not help if Apple's server rejects the profile.",
+   "url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/",
+   "verdict": "supported",
+   "why": "The page says to allow connections to https://ppq.apple.com behind a firewall, and that the app may not launch if the device cannot connect. The risk is a fair consequence.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "For short offline work on iOS, iPadOS or tvOS apps, create an offline provisioning profile in Certificates, Identifiers & Profiles. Apple offers it to teams created after June 6, 2021. Risk: The profile is valid for only 7 days, so you must create a new one and sign the app again after that.",
+   "url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/",
+   "verdict": "supported",
+   "why": "The page offers an offline provisioning profile valid for 7 days in Certificates, Identifiers & Profiles, for members of teams created after June 6, 2021.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the online check of provisioning profiles. Apple says a development or ad hoc signed iOS, iPadOS or tvOS app may not launch if this check cannot connect. The effect on Mac apps is not known.",
+   "url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/",
+   "verdict": "overstated",
+   "why": "The page says the app may not launch if the device cannot connect, but only in a section about teams created after June 6, 2021. The claim leaves out that limit.",
+   "fix": "Probably the online check of provisioning profiles. For teams created after June 6, 2021, Apple says a development or ad hoc signed iOS, iPadOS or tvOS app may not launch without it. Mac effect unknown.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"0xe8008024 / 0xe8008018: not certificate revocation, and enforced locally on the device\" (2026-09-04) is about this process (score 1/2). iPhone logs show the server's reply and the rejected profile. Users discuss where the device keeps the rejection. Quote: That leads to the other new daemon on newer versions, online-auth-agent which seems to now speak to ppq.",
+   "url": "https://github.com/nab138/iloader/issues/653",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The thread shows the server reply and the permanently rejected profile, and discusses mis.db and local caching. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"perf(wda): expose compact foreground state and stage timings\" (2026-11-20) is about this process (score 0/2). A test runner was denied launch on a device while this process had no network route. The author calls it a likely cause. Quote: the online-authentication agent reported `unsatisfied (No network route)`",
+   "url": "https://github.com/vincentkoc/handkite-wda/pull/6",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The PR reports a launch security denial and calls the failed online validation a likely cause. The process is only mentioned.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

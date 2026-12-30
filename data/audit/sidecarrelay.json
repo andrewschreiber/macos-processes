@@ -1,0 +1,100 @@
+{
+ "slug": "sidecarrelay",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If Sidecar fails to connect, check Apple's requirements: same Apple Account with two-factor authentication on both devices. Wireless use also needs Wi-Fi, Bluetooth and Handoff on, within 30 feet (10 meters). Risk: Turning Handoff on also enables its other uses between your devices.",
+   "url": "https://support.apple.com/102597",
+   "verdict": "supported",
+   "why": "Apple's page requires the same Apple Account with two-factor authentication, and for wireless use Bluetooth, Wi-Fi and Handoff on, within 10 meters (30 feet).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Turn off internet sharing on the Mac and cellular sharing on the iPad before you use Sidecar wirelessly. Risk: Other devices that use the shared connection go offline.",
+   "url": "https://support.apple.com/102597",
+   "verdict": "supported",
+   "why": "The page says the iPad must not be sharing its cellular connection and the Mac must not be sharing its internet connection for wireless use. The risk follows directly from that step.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "For repeated \"The device timed out\" errors (-201) over USB, one user force-ended the iPad's SidecarRelay from the Mac with Xcode's devicectl, then reconnected. The linked thread has the steps. Risk: It force-ends a system process on the iPad and needs Xcode and Developer Mode. The author calls it a recovery workaround, not a permanent fix.",
+   "url": "https://developer.apple.com/forums/thread/850713",
+   "verdict": "supported",
+   "why": "The post describes -201 timeouts over USB, force-terminating the iPad's SidecarRelay with devicectl --kill, and reconnecting. It requires Xcode and Developer Mode and calls this a recovery workaround, not a confirmed permanent fix.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 3,
+   "basis": "reported",
+   "claim": "If the Mac firewall blocks all incoming connections, check whether that setting is what stops Sidecar. One admin allowed com.apple.sidecar-relay and com.apple.sidecar-display-agent. Risk: Allowing them opens the Mac to more incoming connections. The admin said it stopped working after a few days.",
+   "url": "https://community.jamf.com/general-discussions-2/allow-sidecar-through-block-all-incoming-connections-35359",
+   "verdict": "supported",
+   "why": "The poster allowed both bundle IDs with block all incoming connections on. It worked at first, then stopped after a few days.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Recurring Sidecar timeout (-201) on macOS/iPadOS 26.6.2; terminating iPad SidecarRelay restores connectivity\" (2026) is about this process (score 2/2). Exact commands, test results and limits of a workaround that restored Sidecar three times. Quote: Recurring Sidecar timeout (-201) on macOS/iPadOS 26.6.2; terminating iPad SidecarRelay restores connectivity",
+   "url": "https://developer.apple.com/forums/thread/850713",
+   "verdict": "supported",
+   "why": "The title matches and SidecarRelay is the main subject. The post gives commands, test results and limits, and reports recovery on October 5, 6 and 12, 2026.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Allow Sidecar through block all incoming connections\" (2025-04-20) is about this process (score 1/2). An admin's attempt to allow Sidecar through a strict firewall, with no confirmed fix. Quote: com.apple.sidecar-relay and com.apple.sidecar-display-agent",
+   "url": "https://community.jamf.com/general-discussions-2/allow-sidecar-through-block-all-incoming-connections-35359",
+   "verdict": "supported",
+   "why": "The title, the date of April 20, 2025 and both bundle IDs match. The only reply gives general suggestions and no confirmed fix.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Sidecar not working with iMacPro1,1 on machines without iGPU\" (2019-11-30) is about this process (score 1/2). Shows SidecarRelay errors in the unified log during a failed session on unsupported hardware. Quote: SidecarRelay: (CoreUtils) [com.apple.rapport:RPStreamSession] ### nw_listener no endpoint",
+   "url": "https://github.com/acidanthera/bugtracker/issues/589",
+   "verdict": "supported",
+   "why": "The title, date and quoted log line match. The log was captured during a failed Sidecar attempt on a non-Apple PC with an Intel i7-9700F and RX 460.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

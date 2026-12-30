@@ -1,0 +1,100 @@
+{
+ "slug": "logind",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Setting or changing automatic login would probably fail, because logind writes the password file for it.",
+   "url": "https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/",
+   "verdict": "supported",
+   "why": "The page's file trace and its numbered steps show logind updating /etc/kcpassword when automatic login is set. The claim says 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Creating login sessions and switching between users would probably fail, because logind offers the calls for both.",
+   "url": "https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/",
+   "verdict": "supported",
+   "why": "The page lists SMCreateSessionWithOptions and SMSwitchToSession in logind's listener interface. The claim says 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/etc/kcpassword: Obfuscated password for automatic login. File tracing on macOS 12.3 showed logind writing it when automatic login was set. Treat it as sensitive.",
+   "url": "https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/",
+   "verdict": "overstated",
+   "why": "The page shows with fs_usage that logind writes /etc/kcpassword, and says the password is XORed with a known value. It does not give the macOS version of the traced system. 12.3 appears only in the name of the extracted shared cache folder.",
+   "fix": "Obfuscated password for automatic login. File tracing by OffSec showed logind writing it when automatic login was set. Treat it as sensitive.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "Automatic login user name (Login Window payload): Configures automatic login on supervised Macs with macOS 14 or later. It controls that feature, not the logind process.",
+   "url": "https://support.apple.com/en-al/guide/deployment/dep2a822b29/web",
+   "verdict": "supported",
+   "why": "Apple's page says the setting configures auto-login behavior on supervised Macs with macOS 14 or later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "Automatic login password (Login Window payload): Optional password for automatic login. Without it, automatic login is set up the next time the named user logs in. Requires macOS 14 or later.",
+   "url": "https://support.apple.com/en-al/guide/deployment/dep2a822b29/web",
+   "verdict": "supported",
+   "why": "Apple's page calls the password optional, says auto login is otherwise set up the next time the user logs in, and requires macOS 14 or later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "Fast User Switching (Login Window payload): Allows fast user switching to be turned on. It controls that feature, not the logind process.",
+   "url": "https://support.apple.com/en-al/guide/deployment/dep2a822b29/web",
+   "verdict": "supported",
+   "why": "Apple's page says 'Allows Fast User Switching to be turned on.'",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"logind (macOS Collections)\" (null) is about this process (score 2/2). Shows defenders how one forensics product collects three days of logind events from the unified log. Quote: This collector gathers structured data about logind.",
+   "url": "https://kb.binalyze.com/air/features/acquisition/supported-evidence/macos-collections-detail/logind",
+   "verdict": "supported",
+   "why": "The page is about collecting logind events. It contains the quote and says the collector uses the log command to extract the last 3 days of logind events.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

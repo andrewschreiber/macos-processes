@@ -1,0 +1,35 @@
+{
+ "slug": "knowledge-agent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/Knowledge/knowledgeC.db: User activity database, described for macOS 10.13. Its link to this process is inferred from the CoreDuet entitlements; the source does not name a process.",
+   "url": "https://mac4n6.com/blog/tag/usage",
+   "verdict": "supported",
+   "why": "The page places the user-context knowledgeC.db in ~/Library/Application Support/Knowledge/ and says its data is specific to macOS 10.13 and iOS 11. It names no process, and the claim says so and marks the link as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"System report: services are taking up all the memory\" (2023-06-19) is about this process (score 1/2). One user's system report on macOS 13.4 with repeated high CPU events for this process. It gives no cause or fix. Quote: 2023-06-19 11:50:28 knowledge-agent High CPU Use (7 times)",
+   "url": "https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d",
+   "verdict": "supported",
+   "why": "The gist is an EtreCheckPro report from 2023-06-19 on macOS 13.4. It holds the quoted line '2023-06-19 11:50:28 knowledge-agent High CPU Use (7 times)' and names /usr/libexec/knowledge-agent. The author's description also names knowledge-agent as the current memory problem. No cause or fix is given.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

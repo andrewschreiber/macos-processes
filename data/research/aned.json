@@ -1,0 +1,173 @@
+{
+ "slug": "aned",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "System daemon that gives apps access to the Apple Neural Engine. It has machine learning models compiled for the chip, then signs and caches the results.",
+ "summary_basis": "reported",
+ "role": "Third-party researchers describe aned as the broker between apps and the Neural Engine: a client without the right entitlement sends its request to this daemon. Compilation runs in a separate sandboxed service, ANECompilerService, and aned holds an entitlement to use it. launchd runs aned as root and publishes the com.apple.appleneuralengine Mach service. A related per-user daemon is called aneuserd.",
+ "features": [
+  "Apple Neural Engine",
+  "Apps that run Core ML models",
+  "Apps that run Core AI models"
+ ],
+ "busy": [
+  {
+   "trigger": "An app loads a model for the first time. The model is compiled for this Mac's Neural Engine. In one developer report, almost all of that CPU time was in ANECompilerService, not aned.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/850058"
+  },
+  {
+   "trigger": "Very large local models. On one M5 Max running macOS 27.0.1, the aned cache grew by about 20 GB per model chunk and filled the internal disk.",
+   "basis": "reported",
+   "source_url": "https://github.com/Anemll/anemll-forge/issues/14"
+  },
+  {
+   "trigger": "Low free disk space. A developer says macOS can then reclaim compiled programs, so model loads fail and the app compiles them again.",
+   "basis": "reported",
+   "source_url": "https://github.com/Anemll/anemll-forge/issues/12"
+  }
+ ],
+ "normal": "A slow first load followed by fast loads fits normal compile and cache behavior. Compiling the same model again on every load suggests a problem. In one report, low free disk space was the cause.",
+ "fixes": [
+  {
+   "step": "If large local models fail to load or recompile each time, free disk space before you compile them. The Anemll developer suggests 30 GB or more. One user saw the errors stop with 44 GB free.",
+   "risk": "Low, if you remove only files you know. Very large models can need far more space than this.",
+   "basis": "reported",
+   "source_url": "https://github.com/Anemll/anemll-forge/issues/12"
+  },
+  {
+   "step": "Do not delete only the aned cache to gain space. Quit or remove the app or model that fills it instead.",
+   "risk": "Deleting only the aned cache can leave Core AI records that point to missing programs, and those models then fail to load. Space may not come back at once after the app quits.",
+   "basis": "reported",
+   "source_url": "https://github.com/Anemll/anemll-forge/issues/12"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps would probably lose access to the Neural Engine, because their requests go through this daemon. Models might fail to load, or run on the CPU or GPU if the app allows it.",
+   "basis": "inferred",
+   "source_url": "https://ane-guide.readthedocs.io/en/latest/appendices/d-glossary.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Caches/com.apple.aned",
+   "note": "Compiled Neural Engine programs (model.hwx files), in a folder for each macOS build. A user reported about 20 GB per chunk for one very large model.",
+   "source_url": "https://github.com/Anemll/anemll-forge/issues/14"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-84633",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to break out of its sandbox. Apple names the component, not aned.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  },
+  {
+   "id": "CVE-2026-86877",
+   "component": "Apple Neural Engine",
+   "impact": "A malicious app may be able to delete files for which it does not have privileges. Apple names the component, not aned.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  },
+  {
+   "id": "CVE-2026-84634",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to cause unexpected system termination or write kernel memory. Apple names the component, not aned.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  },
+  {
+   "id": "CVE-2026-65408",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to cause unexpected system termination. Apple names the component, not aned.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  },
+  {
+   "id": "CVE-2026-84595",
+   "component": "Apple Neural Engine",
+   "impact": "An app may be able to cause unexpected system termination. Apple names the component, not aned.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149035"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Anemll/anemll-forge/issues/12",
+   "title": "release-0.2 bundle: every chunk nilErrors on first load on M6 -> purge/recompile per chunk (~35 min/start), and the retry churn exhausts the disk",
+   "site": "GitHub (Anemll/anemll-forge)",
+   "date": "2026-10-11",
+   "adds": "Explains how low disk space breaks compiled models, with logs, tests and cleanup advice from the developer.",
+   "quote": "the compiled ANE programs it points to live in the system ANE cache (`/Library/Caches/com.apple.aned`).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Anemll/anemll-forge/issues/14",
+   "title": "M5 Max: compiled ANE cache ~20 GB per chunk (~340 GB total); topological-sort retry on every chunk; quick-test jetsam-killed at 36 GB",
+   "site": "GitHub (Anemll/anemll-forge)",
+   "date": "2026-10-13",
+   "adds": "Measures how the aned cache fills the internal disk with a very large model.",
+   "quote": "found the second wall, and it is the aned cache.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://ane-guide.readthedocs.io/en/latest/part-2-reaching/05-software-stack.html",
+   "title": "5. Software stack",
+   "site": "ane-guide.readthedocs.io",
+   "date": null,
+   "adds": "Shows where aned sits between apps, the compiler service and the kernel driver.",
+   "quote": "System daemon (`aned`, NSXPC `com.apple.aned`)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/853157",
+   "title": "CoreML Model Cache Issues",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "An Apple engineer explains when cached models become invalid. The poster links the loss to aned.",
+   "quote": "appears to reference compiled Neural Engine programs held by the system (`aned`), not by the app.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://arxiv.org/html/2606.17090",
+   "title": "ANEForge: Python for direct computation on the Apple Neural Engine",
+   "site": "arXiv",
+   "date": "2026-10-15",
+   "adds": "Research paper, tested on macOS 26, that describes how work reaches the Neural Engine.",
+   "quote": "Both entries converge on aned, which compiles, signs, and caches every program, and reach one engine.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

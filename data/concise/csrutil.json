@@ -1,0 +1,57 @@
+{
+ "slug": "csrutil",
+ "pairs": [
+  [
+   "Command-line tool that shows and changes System Integrity Protection (SIP) settings. A launchd job named com.apple.csrutil.report also runs it as root.",
+   "Shows and changes System Integrity Protection (SIP) settings. A launchd job, com.apple.csrutil.report, also runs it as root."
+  ],
+  [
+   "SIP's file system protections arrived with OS X El Capitan in 2015. Apple's guide from that era says the SIP configuration is stored in NVRAM. On Apple silicon, the LocalPolicy now holds those policy bits.",
+   "SIP's file system protections arrived with OS X El Capitan in 2015. Apple's guide from that era says NVRAM stores the SIP configuration; on Apple silicon, the LocalPolicy now does."
+  ],
+  [
+   "A csrutil status call can be routine: Elastic says managed apps and system health utilities run it. Elastic also says malware uses this check, so look at which app started it.",
+   "Elastic says managed apps and system health utilities run csrutil status, but so does malware, so look at which app started it."
+  ],
+  [
+   "If csrutil status does not show SIP as enabled, start up in Recovery, open Terminal, run csrutil enable, then restart.",
+   "If csrutil status does not show SIP as enabled, run csrutil enable in Terminal in Recovery, then restart."
+  ],
+  [
+   "Apple's archived guide says the setting applies to all macOS installations on the machine.",
+   "Applies to all macOS installations on the machine, per Apple's archived guide."
+  ],
+  [
+   "Turning off any SIP feature on Apple silicon is likely to require Reduced Security in Startup Security Utility.",
+   "Turning off any SIP feature on Apple silicon likely requires Reduced Security in Startup Security Utility."
+  ],
+  [
+   "If you develop an app, do not depend on csrutil status to detect SIP. An Apple engineer advises against it and knows of no supported way.",
+   "If you develop an app, do not depend on csrutil status to detect SIP; an Apple engineer advises against it."
+  ],
+  [
+   "Without this check, the app has no supported way to learn the SIP state.",
+   "The engineer knows of no supported way to detect SIP."
+  ],
+  [
+   "Compliance checks that read csrutil status, such as the macOS 26 STIG check, probably cannot confirm SIP is on.",
+   "Compliance checks that read csrutil status, such as the macOS 26 STIG check, probably cannot confirm SIP."
+  ],
+  [
+   "Lists the csrutil options, what each SIP feature covers, and which combinations bring up a warning.",
+   "Lists csrutil options, what each SIP feature covers, and which combinations bring up a warning."
+  ],
+  [
+   "Apple explains each SIP field that csrutil can change on Apple silicon.",
+   "Apple explains each SIP field csrutil can change on Apple silicon."
+  ],
+  [
+   "An Apple engineer says apps have no supported way to detect SIP and advises against csrutil status.",
+   "An Apple engineer's advice on detecting SIP from apps."
+  ],
+  [
+   "A detection rule for apps that run csrutil status, with false positives to rule out.",
+   "A detection rule for apps that run csrutil status, with false positives."
+  ]
+ ]
+}

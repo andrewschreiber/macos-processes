@@ -1,0 +1,41 @@
+{
+ "slug": "tzlinkd",
+ "pairs": [
+  [
+   "Changes the Mac's system time zone. It checks a requested time zone and points the system time zone link at the matching file.",
+   "Changes the Mac's system time zone by checking the requested zone and pointing the system link at the matching file."
+  ],
+  [
+   "Apple's libutil source has a function named tzlink that sends a time zone name, such as America/Los_Angeles, to the com.apple.tzlink service. Apple's header says a root daemon behind this call does the validation and the file system work. The caller needs an entitlement, and the time zone file must exist with the correct owner and permissions. After a successful change, a SignificantTimeChangeNotification is posted.",
+   "In Apple's libutil source, the function tzlink sends a time zone name, such as America/Los_Angeles, to the com.apple.tzlink service, handled by a root daemon. The caller needs an entitlement, the zone file must exist with the correct owner and permissions, and a successful change posts a SignificantTimeChangeNotification."
+  ],
+  [
+   "Apple's tzlink header has a 2013 copyright, and its comment says the call always returns ENOTSUP on OS X. The published tzlink.c now includes macOS in the supported code path.",
+   "Apple's tzlink header, copyright 2013, says the call always returns ENOTSUP on OS X, but the published tzlink.c now includes macOS in the supported code path."
+  ],
+  [
+   "An entitled system client asks to change the time zone. The daemon then validates the time zone file and rewrites the link.",
+   "An entitled system client asks to change the time zone."
+  ],
+  [
+   "Time zone changes made through Apple's tzlink call. The call returns the error EIO when it cannot communicate with the daemon.",
+   "Time zone changes made through Apple's tzlink call, which returns EIO when it cannot communicate with the daemon."
+  ],
+  [
+   "The time zone directory, as listed in the tzset man page.",
+   "The time zone directory, per the tzset man page."
+  ],
+  [
+   "Apple's description of the tzlink call, the root daemon behind it, the file checks and the main error codes.",
+   "Apple's description of the tzlink call, root daemon, file checks and main error codes."
+  ],
+  [
+   "Shows how a client sends the time zone name to the privileged Mach service and reads the reply.",
+   "Shows how a client sends the zone name to the privileged Mach service and reads the reply."
+  ],
+  [
+   "Developer notes on how tzlinkd, timed and notifyd interact. Tested on iOS 27, not on macOS.",
+   "Developer notes on how tzlinkd, timed and notifyd interact, tested on iOS 27, not macOS."
+  ]
+ ]
+}

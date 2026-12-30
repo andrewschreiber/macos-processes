@@ -1,0 +1,77 @@
+{
+ "slug": "airportd",
+ "pairs": [
+  [
+   "Manages the Mac's Wi-Fi interfaces. It handles network scans and answers Wi-Fi requests from apps and other parts of macOS.",
+   "Manages the Mac's Wi-Fi interfaces, runs network scans and answers Wi-Fi requests from apps and macOS."
+  ],
+  [
+   "Apple's manual page calls it the airport daemon and says not to run it directly. launchd keeps it running as root. Its launchd job registers the CoreWLAN and CoreWiFi services, so apps that use those frameworks reach Wi-Fi through it. Published logs show it receiving scan and transmit rate requests, and recording which process sent each one.",
+   "Apple's manual page says not to run it directly; launchd keeps it running as root and registers its CoreWLAN and CoreWiFi services. Published logs show it receiving scan and transmit rate requests and recording which process sent each one."
+  ],
+  [
+   "The airportd manual page that ships with macOS 27.3 still carries the date July 5, 2006.",
+   "The manual page in macOS 27.3 is still dated July 5, 2006."
+  ],
+  [
+   "The Stats menu bar app on macOS 27. Users logged about 13,700 to 17,000 rejected connections per second in airportd. Reports continued in December 2026 with Stats 3.1.5.",
+   "The Stats menu bar app on macOS 27. Users logged about 13,700 to 17,000 rejected connections per second, with reports continuing in December 2026 on Stats 3.1.5."
+  ],
+  [
+   "Repeated network configuration changes. One user on macOS 15.7.7 traced airportd CPU spikes to a DNS option in wg-quick, a WireGuard tool.",
+   "Repeated network configuration changes. One user on macOS 15.7.7 traced CPU spikes to a DNS option in wg-quick, a WireGuard tool."
+  ],
+  [
+   "If Stats is running on macOS 27, quit it and see whether airportd calms down. Users report that quitting and reopening Stats ends the loop.",
+   "If Stats is running on macOS 27, quit it and see whether airportd calms down. Users report that reopening it ends the loop."
+  ],
+  [
+   "You lose the Stats readings while it is closed. The loop can come back after you reopen it.",
+   "No Stats readings while it is closed. The loop can return after reopening."
+  ],
+  [
+   "Running containers stop. Direct access to container IP addresses, and container domains that need it, stop working. Localhost port forwarding still works.",
+   "Stops running containers and breaks direct access to container IP addresses and container domains that need it. Localhost port forwarding still works."
+  ],
+  [
+   "Look in the system log for airportd lines that say \"SCAN request received from pid\". They name the process that asked for the scan.",
+   "Search the system log for airportd lines with \"SCAN request received from pid\", which name the process that asked for the scan."
+  ],
+  [
+   "Reading the log changes nothing. The log can contain private details, so check it before you share it.",
+   "Changes nothing. The log can contain private details, so check it before sharing."
+  ],
+  [
+   "Probably Wi-Fi scanning, joining and network changes, because airportd manages the wireless interfaces.",
+   "Probably Wi-Fi scanning, joining and network changes."
+  ],
+  [
+   "Probably Wi-Fi details in apps that use CoreWLAN, because airportd registers the CoreWLAN service.",
+   "Probably Wi-Fi details in apps that use CoreWLAN."
+  ],
+  [
+   "By its name, requires an administrator to switch Wi-Fi networks. Apple's page lists the key in an example without describing it.",
+   "By its name, requires an administrator to switch Wi-Fi networks. Apple's page only lists the key in an example."
+  ],
+  [
+   "By its name, requires an administrator to turn Wi-Fi on or off. Apple's page lists the key in an example without describing it.",
+   "By its name, requires an administrator to turn Wi-Fi on or off. Apple's page only lists the key in an example."
+  ],
+  [
+   "Process samples that show where airportd spends its time, plus a workaround and its cost.",
+   "Process samples showing where airportd spends its time, plus a workaround and its cost."
+  ],
+  [
+   "Shows how one command makes airportd run a full live scan, with timings per band.",
+   "How one command triggers a full live scan, with timings per band."
+  ],
+  [
+   "The reporter first blamed Stats, then traced the spikes to a wg-quick DNS option.",
+   "The reporter first blamed Stats, then a wg-quick DNS option."
+  ],
+  [
+   "A user reporting enterprise Wi-Fi disconnections shows logs of airportd connecting to wifianalyticsd, which launchd then starts. No fix.",
+   "A user with enterprise Wi-Fi disconnections shows logs of airportd connecting to wifianalyticsd, which launchd then starts. No fix."
+  ]
+ ]
+}

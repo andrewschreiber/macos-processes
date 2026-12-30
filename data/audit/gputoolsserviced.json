@@ -1,0 +1,87 @@
+{
+ "slug": "gputoolsserviced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably a GPU capture in progress, started from Xcode or with gpucapture.",
+   "url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html",
+   "verdict": "supported",
+   "why": "The page says gpucapture creates GPU trace files for processes that can connect to gputoolsserviced. It also mentions Xcode. The claim is worded as an inference with 'Probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably GPU trace capture with gpucapture, because the target process must be able to connect to this agent.",
+   "url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html",
+   "verdict": "supported",
+   "why": "The page says gpucapture works with processes that can connect to the GPU Tools agent/daemon gputoolsserviced. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-132542, GPUTools, An app may be able to cause a denial-of-service, fixed in macOS Golden Gate 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.3 page lists CVE-2026-132542 under GPUTools with the impact 'An app may be able to cause a denial-of-service'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2026-132543, GPUTools, Unpacking a maliciously crafted archive may lead to unexpected app termination or arbitrary code execution, fixed in macOS Golden Gate 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.3 page lists CVE-2026-132543 under GPUTools with the same malicious archive impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 2,
+   "basis": null,
+   "claim": "CVE-2026-132544, GPUTools, Unpacking a maliciously crafted archive may lead to unexpected app termination or arbitrary code execution, fixed in macOS Golden Gate 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.3 page lists CVE-2026-132544 under GPUTools with the same malicious archive impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"gpucapture(1) General Commands Manual\" (null) is about this process (score 1/2). Copy of the Xcode man page. Shows how a process connects to the agent and which environment variables enable capture. Quote: will attempt to connect to gputoolsserviced if a MTLDevice is ever created within the process",
+   "url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page names gputoolsserviced twice, explains how a target process connects to it, and gives the environment variables that enable capture. The main subject is gpucapture.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

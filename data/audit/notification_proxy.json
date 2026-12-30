@@ -1,0 +1,35 @@
+{
+ "slug": "notification_proxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"libimobiledevice: notification_proxy.h File Reference\" (null) is about this process (score 1/2). Shows the client calls for the service of the same name on iOS devices. It does not cover the Mac daemon. Quote: Service identifier passed to lockdownd_start_service() to start the notification proxy service.",
+   "url": "https://libimobiledevice.org/docs/libimobiledevice/latest/notification__proxy_8h.html",
+   "verdict": "overstated",
+   "why": "The quote is exact and the page documents client calls for com.apple.mobile.notification_proxy. However, the page never mentions iOS devices or Macs, so 'on iOS devices' is not stated there.",
+   "fix": "Shows libimobiledevice client calls to start a notification proxy service and to observe and post notifications. Does not mention Macs.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"RemoteXPC notes from pymobiledevice3\" (null) is about this process (score 0/2). Lists trusted and insecure notification proxy services in RemoteXPC handshakes from iOS 17 and 18 betas, not from a Mac. Quote: com.apple.mobile.notification_proxy.remote",
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "verdict": "overstated",
+   "why": "The quoted identifier is on the page and the handshakes come from an iPhone15,3, not a Mac. But the trusted service appears only in the iOS 18 beta handshake. The iOS 17 beta handshake lists only the insecure one.",
+   "fix": "iPhone RemoteXPC handshakes: the iOS 17 beta lists only the insecure notification proxy, the iOS 18 beta also the regular one.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

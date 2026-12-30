@@ -1,0 +1,47 @@
+{
+ "slug": "signpost_reporter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Periodically gathers timing data about operations that software marks with Apple's os_signpost interface, and reports it to Apple as telemetry.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that launchd runs as root. Its launchd job lists no Mach services. Its man page says it should not be invoked directly. It holds a private logging entitlement and links Apple's SignpostCollection, SignpostSupport and CoreAnalytics frameworks.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Reading and processing signpost events from the system log. A 2019 CPU usage report shows this work, but it comes from an iPhone with iOS 12.3.1, not a Mac.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/VenkateshPS/301aae7bbf330c435b6e3d9ceeb0253d"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably only the periodic signpost telemetry to Apple stops. No source found describes other effects.",
+   "basis": "inferred",
+   "source_url": "https://manp.gs/mac/8/signpost_reporter"
+  }
+ ],
+ "files": [],
+ "network": "The man page says it reports telemetry to Apple. It does not name servers, or say whether this process connects itself or hands the data to another service.",
+ "mdm": [],
+ "history": "Its man page is dated April 10, 2017. No source found states which macOS version first included it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/VenkateshPS/301aae7bbf330c435b6e3d9ceeb0253d",
+   "title": "signpost_reporter CPU usage report (iPhone OS 12.3.1)",
+   "site": "gist.github.com",
+   "date": "2019-06-28",
+   "adds": "Stack samples show it reading log events and processing signposts. The device is an iPhone, not a Mac.",
+   "quote": "Path: /usr/libexec/signpost_reporter",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "slug": "siriactionsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background daemon for the Shortcuts app. It coordinates running shortcuts and syncing them, and handles other Shortcuts-related tasks.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as an agent for the logged-in user, not as root. Its job registers Mach services for Shortcuts, push messages and Shortcuts notifications. Its entitlements cover iCloud, HomeKit, Siri, App Intents, Focus modes and Apple's on-device models. These show what it may access, not what it does on every Mac.",
+ "features": [
+  "Shortcuts app",
+  "Shortcuts automations",
+  "iCloud Sync for Shortcuts"
+ ],
+ "busy": [
+  {
+   "trigger": "A shortcut that runs very often. One user traced constant activity to a third-party launcher that ran a simple shortcut every 15 seconds.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/what-is-siriactiond-and-why-is-it-using-so-many-resources.2424622"
+  },
+  {
+   "trigger": "The minutes after startup on a macOS 27.0 beta. One tester logged about 4,820 lines from it in 30 seconds, then could not reproduce it on a later boot. Its own CPU use stayed low.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/blob/main/feedback/shortcuts.md"
+  },
+  {
+   "trigger": "A temporary folder that keeps filling. One user reported millions of unwanted items in the daemon's folder under ~/Library/Shortcuts/Temporary.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255458298"
+  }
+ ],
+ "normal": "It can run even if you do not use Siri. The Eclectic Light Company saw it run during startup on macOS Tahoe with Siri Requests turned off.",
+ "fixes": [
+  {
+   "step": "Look for a launcher or other third-party app that runs a shortcut on a short timer, and turn that automation off in the app. This solved the problem for one user.",
+   "risk": "Whatever that app did with the shortcut stops updating.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/what-is-siriactiond-and-why-is-it-using-so-many-resources.2424622"
+  },
+  {
+   "step": "In Shortcuts, click Automation and filter by Turned On. Open a shortcut you do not want to run by itself and remove its automation trigger.",
+   "risk": "The shortcut no longer runs automatically. You must set the trigger up again to get it back.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac"
+  },
+  {
+   "step": "If siriactionsd is listed under Full Disk Access, leave it off unless a shortcut fails without it. This limits file access and is not a fix for CPU use.",
+   "risk": "Shortcuts that need files in protected locations may fail.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/2026/10/12/why-full-disk-access-matters-and-what-apple-should-fix/"
+  }
+ ],
+ "setting": "Shortcuts > Settings > General > iCloud Sync controls syncing only. No supported switch for the whole daemon was found.",
+ "breaks": [
+  {
+   "what": "Running and syncing shortcuts would probably fail, because the man page gives this daemon the job of coordinating both.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Control Center control extensions for display, screenshot and window controls crashed at every login in one modified system image that had this daemon disabled.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/4020"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Shortcuts/Temporary/com.apple.siriactionsd",
+   "note": "Temporary items. One user reported that it filled with millions of items, and that clearing the Temporary folder did not stop it.",
+   "source_url": "https://discussions.apple.com/thread/255458298"
+  }
+ ],
+ "network": "Shortcuts sync between your devices through iCloud. The daemon has CloudKit and Apple push notification entitlements, which fit that job. Shortcuts themselves may contact other servers, depending on their actions.",
+ "mdm": [],
+ "history": "Its man page is dated September 8, 2021.",
+ "cves": [
+  {
+   "id": "CVE-2026-132488",
+   "component": "Shortcuts",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132450",
+   "component": "Shortcuts",
+   "impact": "A shortcut may be able to use sensitive data with certain actions without prompting the user",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132317",
+   "component": "Shortcuts",
+   "impact": "An app may be able to capture a user's screen",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-112559",
+   "component": "Shortcuts",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS 27.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  },
+  {
+   "id": "CVE-2026-112455",
+   "component": "Shortcuts",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS 27.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jizhi0v0/macos27-beta-issues/blob/main/feedback/shortcuts.md",
+   "title": "macos27-beta-issues: feedback/shortcuts.md",
+   "site": "github.com",
+   "date": "2026-06-26",
+   "adds": "Log counts, build number and a failed retest for heavy logging after startup on a macOS 27 beta.",
+   "quote": "system App Intents registration path re-enumerating every app's actions",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/what-is-siriactiond-and-why-is-it-using-so-many-resources.2424622",
+   "title": "what is siriactiond and why is it using so many resources",
+   "site": "forums.macrumors.com",
+   "date": null,
+   "adds": "A user traces constant activity to a launcher that ran a shortcut every 15 seconds.",
+   "quote": "what is siriactiond and why is it using so many resources",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255458298",
+   "title": "How to prevent \"com.apple.siriactionsd\" folder storing millions of spurious items?",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "A report of the daemon's temporary folder filling up again after it was cleared.",
+   "quote": "How to prevent \"com.apple.siriactionsd\" folder storing millions of spurious items?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "http://w.lapcatsoftware.com/articles/2026/7/12.html",
+   "title": "macOS Files & Folders System Settings Confusing UI",
+   "site": "lapcatsoftware.com",
+   "date": "2026-07-27",
+   "adds": "Screenshots show Files & Folders listing Full Disk Access for siriactionsd while the Full Disk Access pane shows it off.",
+   "quote": "a daemon associated with the Shortcuts app",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/01/16/can-you-disable-spotlight-and-siri-in-macos-tahoe/",
+   "title": "Can you disable Spotlight and Siri in macOS Tahoe?",
+   "site": "eclecticlight.co",
+   "date": "2026-01-16",
+   "adds": "Explains what turning off Siri does and does not stop on macOS Tahoe.",
+   "quote": "During startup, siriactionsd runs, and siriknowledged and some other of its services remain listed in Activity Monitor.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

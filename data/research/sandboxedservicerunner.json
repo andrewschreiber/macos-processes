@@ -1,0 +1,21 @@
+{
+ "slug": "sandboxedservicerunner",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper that AppKit, the Mac app interface framework, uses to run some service work in a separate process. No source found says which work.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service stored inside Apple's AppKit framework, not a separate app. It has no launchd job file of its own and no man page. The binary carries no entitlements and links only CoreFoundation and Foundation. No Apple page found in this research explains which app or feature starts it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

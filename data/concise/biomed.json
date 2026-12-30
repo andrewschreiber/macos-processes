@@ -1,0 +1,41 @@
+{
+ "slug": "biomed",
+ "pairs": [
+  [
+   "Runs the system-wide part of Biome, Apple's internal framework for recording device and app activity. It passes events to other system processes in real time.",
+   "Runs the system-wide part of Biome, Apple's internal framework for recording device and app activity, passing events to system processes in real time."
+  ],
+  [
+   "Apple's man page calls it the \"Biome operation graph execution daemon\" and says it accepts downstream subscriptions for real time event processing. It runs as a system daemon under the _biome account. The man page points to two related processes, BiomeAgent and biomesyncd. Its launchd services cover system Biome access and compute publishing, and its entitlements include access to protected Biome, Siri and Intelligence Platform storage.",
+   "Apple's man page calls it the \"Biome operation graph execution daemon\" and points to two related processes, BiomeAgent and biomesyncd. It runs under the _biome account, with launchd services for system Biome access and compute publishing, and entitlements that include access to protected Biome, Siri and Intelligence Platform storage."
+  ],
+  [
+   "The biomed man page is dated December 23, 2020. Eclectic Light says Biome as a whole seems to have become a separate subsystem around macOS Catalina.",
+   "The man page is dated December 23, 2020. Eclectic Light says Biome seems to have become a separate subsystem around macOS Catalina."
+  ],
+  [
+   "Probably, system processes that subscribe to system-level Biome events through its Mach services stop receiving them. No source that we found lists the visible effects.",
+   "Probably, system processes that subscribe to system-level Biome events through its Mach services stop receiving them. We found no source that lists visible effects."
+  ],
+  [
+   "Biome data. A forensic source lists this folder for iOS, with event streams stored as binary SEGB files. Its use by biomed on macOS is inferred from the daemon's system role and Biome storage entitlement.",
+   "Biome data. A forensic source lists this folder for iOS, with event streams in binary SEGB files; biomed's use of it on macOS is inferred from its system role and Biome storage entitlement."
+  ],
+  [
+   "Explains the Biome subsystem, its user-level processes and its stream folders. It does not name biomed.",
+   "Explains Biome, its user-level processes and its stream folders, without naming biomed."
+  ],
+  [
+   "Covers Biome storage locations, the SEGB file format and record retention for investigators. It does not name biomed.",
+   "Covers Biome storage locations, the SEGB format and record retention for investigators, without naming biomed."
+  ],
+  [
+   "Short forensic tool request that lists macOS Biome folders and two related launch agents. It does not name biomed.",
+   "Forensic tool request listing macOS Biome folders and two related launch agents, without naming biomed."
+  ],
+  [
+   "Online copy of Apple's man page for this daemon.",
+   "Apple's man page for this daemon, online."
+  ]
+ ]
+}

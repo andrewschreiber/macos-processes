@@ -1,0 +1,41 @@
+{
+ "slug": "fderecoveryagent",
+ "pairs": [
+  [
+   "Sends encrypted FileVault recovery key information to Apple when you chose to store the key with Apple and the first attempt to send it failed.",
+   "Sends encrypted FileVault recovery key information to Apple if you chose to store the key there and the first attempt failed."
+  ],
+  [
+   "Apple's man page calls it the Full Disk Encryption Key Recovery Transmission Agent. It is a fallback: it is meant to run only if the information could not be sent when the option was first selected. Its launchd job runs as root and is set to start at load. The man page is dated January 2011 and still describes CoreStorage, so it may not match current macOS in every detail.",
+   "Apple's man page calls it the Full Disk Encryption Key Recovery Transmission Agent; its launchd job runs as root and is set to start at load. The man page still describes CoreStorage, so it may not match current macOS in every detail."
+  ],
+  [
+   "System Settings > Privacy & Security > FileVault. When you turn FileVault on, \"Create a recovery key and do not use my iCloud account\" is the choice that leaves the key with you. If you lose both that key and your login password, your files are lost.",
+   "System Settings > Privacy & Security > FileVault. When turning FileVault on, \"Create a recovery key and do not use my iCloud account\" leaves the key with you; lose both it and your login password, and your files are lost."
+  ],
+  [
+   "Connects to Apple to send encrypted recovery key information, according to its man page. The man page does not name the servers.",
+   "Connects to Apple, according to its man page, which does not name the servers."
+  ],
+  [
+   "Recovery key information could not be sent to Apple when the option to store the key with Apple was first selected, so it has to be sent later.",
+   "Recovery key information could not be sent to Apple when that option was first selected."
+  ],
+  [
+   "If the first attempt to send the recovery key information to Apple failed, the retry would probably not happen, and Apple might not hold what it needs to help you unlock the disk.",
+   "If the first attempt to send the information failed, the retry would probably not happen, and Apple might not hold what it needs to help you unlock the disk."
+  ],
+  [
+   "The launchd job that starts it. This is the only file its man page lists.",
+   "The launchd job that starts it, and the only file its man page lists."
+  ],
+  [
+   "Encrypts the FileVault personal recovery key with the organization's certificate so the MDM server can collect it. Apple's page does not name this process or say how the payload affects it.",
+   "Encrypts the FileVault personal recovery key with the organization's certificate so the MDM server can collect it. Apple's page does not mention this process or how the payload affects it."
+  ],
+  [
+   "Admin script for reissuing recovery keys that unloads and reloads this job, with log output from macOS 10.13.",
+   "Admin script for reissuing recovery keys that unloads and reloads this job, with macOS 10.13 log output."
+  ]
+ ]
+}

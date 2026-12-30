@@ -1,0 +1,93 @@
+{
+ "slug": "fpassetmanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches and stores signed asset bundles, including certificate information, for FairPlay, Apple's copy protection system for media and apps.",
+ "summary_basis": "inferred",
+ "role": "It runs as _fpsd, and its storage is under /private/var/db/fpsd, a folder that a third-party glossary links to FairPlay credentials. Strings in a macOS 27.0 beta build show that it keeps a current and a staging bundle, checks signatures before it reads an asset, and answers asset requests over XPC. The same strings name background tasks that retrieve certificate information at boot and periodically. Apple has no man page for it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Retrieval of certificate information at boot. The binary names a background task for this.",
+   "basis": "reported",
+   "source_url": "https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  },
+  {
+   "trigger": "A periodic refresh of its asset bundles. The system can end this task when its time expires.",
+   "basis": "reported",
+   "source_url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  },
+  {
+   "trigger": "A first download when no bundle is installed yet.",
+   "basis": "reported",
+   "source_url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/private/var/db/fpsd/dvp/fpassetmanager/fps/cert_info/",
+   "note": "Folder for certificate information. Seen in strings of a macOS 27.0 beta build.",
+   "source_url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  },
+  {
+   "path": "/private/var/db/fpsd/dvp/fpassetmanager/fps/cert_info/current_bundle.dat",
+   "note": "By its name, the asset bundle in use. Its metadata is in bundle_metadata.plist.",
+   "source_url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  },
+  {
+   "path": "/private/var/db/fpsd/dvp/fpassetmanager/fps/cert_info/staging_bundle.dat",
+   "note": "By its name, a bundle not yet in use. Its metadata is in staging_metadata.plist.",
+   "source_url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md"
+  }
+ ],
+ "network": "A macOS 27.0 beta build contains HTTPS addresses for certificate information on silverbullet-external.itunes.apple.com and silverbullet-itms7.itunes.apple.com. The build has separate production and internal addresses. We have not confirmed which host a released Mac contacts.",
+ "mdm": [],
+ "history": "Between macOS 27.0 beta builds 26A5378n and 26A5388g its version went from 1.5 to 2.0. The new version handles several asset bundles, where the old one had a single index.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md",
+   "title": "fpassetmanagerd.md, macOS 27.0 26A5378n vs 26A5388g",
+   "site": "GitHub (blacktop/ipsw-diffs)",
+   "date": null,
+   "adds": "Shows the log messages, file paths, server addresses and XPC methods that changed between two beta builds.",
+   "quote": "com.apple.fpassetmanagerd.retrievecertinfoperiodic",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/iOS/27_0_24A5380h_vs_27_0_24A5390f/SANDBOX/Protobox-Autobox/fpassetmanagerd.md",
+   "title": "fpassetmanagerd.md sandbox profile, iOS 27.0 24A5380h vs 24A5390f",
+   "site": "GitHub (blacktop/ipsw-diffs)",
+   "date": null,
+   "adds": "Shows sandbox rule changes for the iOS version of the daemon. It does not cover the macOS profile.",
+   "quote": "fpassetmanagerd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/extratone/44d3919bff9b755cb364decf1595d049",
+   "title": "Apple Internals",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Glossary that ties the /var/db/fpsd folder to FairPlay. It gives context and does not name this daemon.",
+   "quote": "stored in /var/db/fpsd",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

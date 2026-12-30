@@ -1,0 +1,220 @@
+{
+ "slug": "tccd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "tccd is the privacy permission daemon of macOS. It checks whether an app may use protected data or services, such as the camera, microphone, screen or personal files.",
+ "summary_basis": "reported",
+ "role": "tccd implements Transparency, Consent and Control (TCC). One instance runs as root for system-wide permissions, and another runs as the logged-in user for per-user permissions. When an app asks for protected access, tccd looks for a recorded decision and for rules set by device management. It works out which app is responsible for the request, so a command run in Terminal is usually judged by Terminal's permissions.",
+ "features": [
+  "Privacy & Security in System Settings",
+  "App permission prompts",
+  "Full Disk Access",
+  "Camera, microphone and screen recording access",
+  "Accessibility access"
+ ],
+ "busy": [
+  {
+   "trigger": "Pages is open. One user on macOS 26.2 saw tccd, fileproviderd and Pages all busy together, and quitting Pages stopped it. The cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256139451"
+  },
+  {
+   "trigger": "An app or helper asks for protected access again and again, and each request needs a check.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If tccd is busy while Pages is open, save your work and quit Pages. Then see whether tccd settles.",
+   "risk": "Unsaved changes can be lost. This is a workaround, and the load may return when the document is opened again.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256139451"
+  },
+  {
+   "step": "Read the log entries of the subsystem com.apple.TCC around the time of the problem. They show which app asks and how TCC answers.",
+   "risk": "Reading the log changes nothing. There can be thousands of entries.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/"
+  },
+  {
+   "step": "If one app has a wrong or stuck permission, reset only that app in Terminal: tccutil reset All followed by its bundle ID.",
+   "risk": "The app loses its recorded permissions and must ask for them again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md"
+  },
+  {
+   "step": "If one kind of permission is wrong for many apps, reset that service, for example: tccutil reset Calendar.",
+   "risk": "Every app loses its recorded choice for that service. With sudo, the reset applies to all user accounts.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps probably could not get an answer to requests for the camera, microphone, screen or protected files, and permission prompts would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/com.apple.TCC/TCC.db",
+   "note": "System-wide permission database. It holds Full Disk Access decisions, which apply to all users.",
+   "source_url": "https://www.huntress.com/blog/macos-tcc-privacy-controls"
+  },
+  {
+   "path": "/private/var/containers/Data/ProtectedSystem/[GUID]/Data/Library/Application Support/com.apple.TCC/TCC.db",
+   "note": "Per-user permission database since macOS 27.0, in a directory protected by SIP.",
+   "source_url": "https://www.huntress.com/blog/macos-tcc-privacy-controls"
+  },
+  {
+   "path": "~/Library/Application Support/com.apple.TCC/TCC.db",
+   "note": "Per-user permission database before macOS 27.0.",
+   "source_url": "https://eclecticlight.co/2023/02/09/should-you-reset-its-database-or-delete-it-the-woes-of-tcc/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.TCC.configuration-profile-policy: Services > SystemPolicyAllFiles",
+   "effect": "Sets whether a named app has access to all protected files, including system administration files.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.TCC.configuration-profile-policy.yaml"
+  },
+  {
+   "key": "com.apple.TCC.configuration-profile-policy: Services > ScreenCapture",
+   "effect": "Can deny a named app the right to capture the screen. A profile cannot grant it.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.TCC.configuration-profile-policy.yaml"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Privacy > PermissionDefaults",
+   "effect": "Declarative setting from macOS 27.0. Sets per-app permission defaults, such as Accessibility, Camera and Microphone. Apple names the Privacy key as the replacement for the deprecated Accessibility profile key.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/app.settings.yaml"
+  }
+ ],
+ "history": "Microsoft dates TCC to OS X Mountain Lion in 2012. Its current form came with macOS 10.14 Mojave in 2018. macOS 15.4 added Endpoint Security events for permission changes. Huntress reports that macOS 27.0 moved the per-user database to a protected directory, and that 27.3 split up the Device Control and Data Access category and added consent screens for Full Disk Access.",
+ "cves": [
+  {
+   "id": "CVE-2025-43412",
+   "component": "TCC",
+   "impact": "An app may be able to break out of its sandbox.",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125634"
+  },
+  {
+   "id": "CVE-2025-31195",
+   "component": "TCC",
+   "impact": "An app may be able to break out of its sandbox.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2024-54558",
+   "component": "TCC",
+   "impact": "An app may be able to trick a user into granting access to photos from the user's photo library.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44133",
+   "component": "TCC",
+   "impact": "On MDM managed devices, an app may be able to bypass certain Privacy preferences.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1548.006",
+   "relation": "targeted",
+   "sentence": "When an application requests to access data or a service protected by TCC, the TCC daemon (`tccd`) checks the TCC database, located at `/Library/Application Support/com.apple.TCC/TCC.db` (and `~/` equivalent), and an overwrites file (if connected to an MDM) for existing permissions.",
+   "url": "https://attack.mitre.org/techniques/T1548/006/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://www.huntress.com/blog/macos-tcc-privacy-controls",
+   "title": "macOS 27.3 Adds More Granular Controls to Apple's TCC Permissions",
+   "site": "Huntress",
+   "date": "2026-12-17",
+   "adds": "Explains the permission changes in macOS 27.0 and 27.3, and what they mean for managed Macs.",
+   "quote": "managed by dedicated instances of `tccd`, the framework daemon",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://objective-see.org/blog/blog_0x7F.html",
+   "title": "TCCing is Believing",
+   "site": "Objective-See",
+   "date": "2025-03-27",
+   "adds": "Shows how defenders can watch permission changes through Endpoint Security, and where the events have gaps.",
+   "quote": "the process (such as `tccd`) that actually submits the ES event to the ES subsystem",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/",
+   "title": "Watching Mojave's privacy protection at work",
+   "site": "The Eclectic Light Company",
+   "date": "2018-10-10",
+   "adds": "Walks through log entries at startup and during access requests, with a filter to find them.",
+   "quote": "its service is starting as `com.apple.tccd.system` with the root user ID",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/",
+   "title": "New macOS vulnerability, \"powerdir,\" could lead to unauthorized user data access",
+   "site": "Microsoft Security Blog",
+   "date": "2022-01-10",
+   "adds": "Gives background on the two instances and their databases, and on a flaw Apple fixed in December 2021.",
+   "quote": "Indeed, there are at least two instances of tccd: one run by the user and the other by root.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/02/09/should-you-reset-its-database-or-delete-it-the-woes-of-tcc/",
+   "title": "Should you reset its database or delete it? The woes of TCC",
+   "site": "The Eclectic Light Company",
+   "date": "2023-02-09",
+   "adds": "Compares tccutil resets with deleting the database, and explains why deletion is a last resort.",
+   "quote": "The snag with a full reset is that it relies on the TCC databases to delete current settings.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256028581",
+   "title": "tccd process uses 100+% of cpu",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User discussion of high CPU use by tccd.",
+   "quote": "tccd process uses 100+% of cpu",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

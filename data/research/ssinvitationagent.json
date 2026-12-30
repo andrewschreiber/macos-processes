@@ -1,0 +1,83 @@
+{
+ "slug": "ssinvitationagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tells the logged-in user that someone has asked to view the screen. It is Apple's Screen Sharing Invitation Agent.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user, inside Apple's ScreensharingAgent bundle. Its launchd job offers two services, one for invitations to share a screen and one for invitations to view a screen. Its entitlements cover notifications, contacts, the microphone, and Apple's identity and push messaging services. Apple's man page says not to run it directly.",
+ "features": [
+  "Screen sharing in Messages",
+  "Screen Sharing app"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Respondus LockDown Browser says you must close SSInvitationAgent, quit LockDown Browser. Sign out of Messages and quit it, along with other messaging apps. In Activity Monitor, quit SSInvitationAgent and SSMenuAgent, then reopen LockDown Browser.",
+   "risk": "You get no messages on this Mac until you sign in again. Quitting the agents may end a screen sharing session or lose a waiting invitation. You may have to quit them more than once.",
+   "basis": "reported",
+   "source_url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598"
+  },
+  {
+   "step": "If one person sends unwanted screen sharing invitations, hold the pointer over Decline in the invitation, click the menu button, then click Block User.",
+   "risk": "That person can no longer send you these invitations. Check who it is before you block.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/guide/messages/icht11883/26.0/mac/27"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, notices about incoming requests to view or share the screen, such as those sent from Messages, would not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably uses Apple's identity and push messaging services to exchange invitations. This is inferred from its entitlements, which also allow incoming and outgoing network connections. No source found lists its hosts or ports.",
+ "mdm": [],
+ "history": "Its man page is dated November 10, 2016. A copy of that page from macOS Mojave has the same date and description.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598",
+   "title": "You must close SSInvitationAgent in a Mac",
+   "site": "University of Central Arkansas",
+   "date": "2026-04-23",
+   "adds": "Explains why LockDown Browser names this process and gives the full steps to get past the prompt.",
+   "quote": "The \"SSInvitationAgent\" is actually a component of other applications such as Apple Messages",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://tdx.msu.edu/TDClient/32/Portal/KB/PrintArticle?ID=1635",
+   "title": "Respondus - Error \"SSInvitationAgent Error\" on Mac",
+   "site": "Michigan State University",
+   "date": "2026-10-27",
+   "adds": "Step-by-step help for the same LockDown Browser error, with a recent revision date.",
+   "quote": "Locate the SSInvitationAgent and SSMenuAgent processes.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://services.gvsu.edu/TDClient/60/Portal/KB/ArticleDet?ID=24928",
+   "title": "Respondus Mac \"SSInvitationAgent\" Error",
+   "site": "Grand Valley State University",
+   "date": null,
+   "adds": "Says when the error appears: while LockDown Browser starts up.",
+   "quote": "The \"SSInvitationAgent\" error typically appears during the start up or launch phase",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

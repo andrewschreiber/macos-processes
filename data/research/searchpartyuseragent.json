@@ -1,0 +1,138 @@
+{
+ "slug": "searchpartyuseragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user half of Apple's Find My network on the Mac. It handles Find My server communication and item work for the logged-in user, alongside the system daemon searchpartyd.",
+ "summary_basis": "inferred",
+ "role": "Researchers who reverse-engineered offline finding in 2021 reported that searchpartyd runs as root and is the main daemon. On macOS, some of its work, such as server communication, is moved to searchpartyuseragent to support several users on one Mac. The launchd job registers services for beacon management, pairing, location fetching and item sharing. Apple's man page only calls it the searchparty user agent and says users should not run it manually.",
+ "features": [
+  "Find My app",
+  "Find My Mac",
+  "Find My network (offline finding)",
+  "AirTag and other Find My items",
+  "Item sharing in Find My"
+ ],
+ "busy": [
+  {
+   "trigger": "A one-time post-install task after a macOS update can cause a short burst of activity.",
+   "basis": "reported",
+   "source_url": "https://www.netmute.com/blog/what-is-searchpartyd-mac"
+  },
+  {
+   "trigger": "Periodic publishing of estimated locations for the owner's nearby accessories, seen in the log as a task named OwnDevicePublish.",
+   "basis": "reported",
+   "source_url": "https://www.netmute.com/blog/what-is-searchpartyd-mac"
+  },
+  {
+   "trigger": "One user on Ventura, Sonoma and Sequoia saw CPU use near 100 percent with repeated \"Unable to create token NSXPCConnection\" errors in Console. The cause was not found.",
+   "basis": "reported",
+   "source_url": "https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/"
+  },
+  {
+   "trigger": "One user on macOS 13.0.1 reported memory use that kept growing to more than 4 GB.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255926084"
+  }
+ ],
+ "normal": "One article based on a macOS 26.6 test Mac says a short burst after an update is expected, but constant high CPU for days is not normal.",
+ "fixes": [
+  {
+   "step": "In Console, filter for searchpartyuseragent and look for a repeating error, such as \"Unable to create token NSXPCConnection\". This separates an error loop from ordinary Find My work.",
+   "risk": "None to data. It only helps with diagnosis and does not stop the load.",
+   "basis": "inferred",
+   "source_url": "https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/"
+  },
+  {
+   "step": "Sign out of the Apple Account, then restart the Mac. One user reported that this stopped the high CPU use, while turning off Find My alone did not.",
+   "risk": "iCloud features stop on this Mac while signed out, including Find My. That user did not keep this as a solution because they needed iCloud.",
+   "basis": "reported",
+   "source_url": "https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > See All > Find My Mac > Turn Off. This also removes Activation Lock. The process may still run for other Find My work.",
+ "breaks": [
+  {
+   "what": "Find My server communication for the logged-in user, which researchers found is moved from searchpartyd to this process on macOS.",
+   "basis": "inferred",
+   "source_url": "https://ar5iv.labs.arxiv.org/html/2103.02282"
+  },
+  {
+   "what": "Pairing, sharing and locating Find My items from this Mac, judging by the services that its launchd job registers.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.icloud.searchpartyuseragent.plist",
+   "note": "The launchd job that starts the agent in each user's login session.",
+   "source_url": "https://www.netmute.com/blog/what-is-searchpartyd-mac"
+  },
+  {
+   "path": "~/Library/com.apple.icloud.searchpartyd/",
+   "note": "Find My data shared with searchpartyd. It includes an OwnedBeacons folder with encrypted records of the user's items. The path was reported in 2024 and may differ in newer versions.",
+   "source_url": "https://gist.github.com/YeapGuy/f473de53c2a4e8978bc63217359ca1e4"
+  }
+ ],
+ "network": "Researchers in 2021 documented HTTPS requests to gateway.icloud.com for submitting and fetching Find My location reports. They found that server communication on macOS is handled partly by this process. Its entitlements also cover Apple push notifications, CloudKit and Apple's identity messaging service (IDS).",
+ "mdm": [
+  {
+   "key": "allowFindMyDevice",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system disables Find My Device in the Find My app. macOS 10.15 and later. Apple does not say that it stops this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "A 2021 research paper already describes this process on macOS. It says the split from searchpartyd supports several users on one Mac, which iOS does not need.",
+ "cves": [
+  {
+   "id": "CVE-2020-9986",
+   "component": "Find My",
+   "impact": "A malicious application may be able to read sensitive location information.",
+   "fixed_in": "macOS Catalina 10.15.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103037"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ar5iv.labs.arxiv.org/html/2103.02282",
+   "title": "Who Can Find My Devices? Security and Privacy of Apple's Crowd-Sourced Bluetooth Location Tracking System",
+   "site": "arXiv (ar5iv)",
+   "date": "2021",
+   "adds": "Peer-level technical account of offline finding, its keys, its servers and the split between the two daemons.",
+   "quote": "to the searchpartyuseragent daemon to support the multi-user architecture that is not available on iOS.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.netmute.com/blog/what-is-searchpartyd-mac",
+   "title": "searchpartyd on Mac: What It Is and Why It Goes Online",
+   "site": "NetMute",
+   "date": "2026-12-06",
+   "adds": "Log observations from a macOS 26.6 Mac. The publisher sells a Mac firewall, so weigh its blocking advice accordingly.",
+   "quote": "It has a companion, searchpartyuseragent, at /usr/libexec/searchpartyuseragent.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/",
+   "title": "Stop searchpartyuseragent from draining your Mac's CPU",
+   "site": "semicolons.org",
+   "date": "2024-11-17",
+   "adds": "One user's long CPU investigation. Its workaround turns off SIP, which the author warns weakens security.",
+   "quote": "I disabled the “Find My” feature in iCloud and as you guessed, it did not help.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

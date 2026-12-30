@@ -1,0 +1,65 @@
+{
+ "slug": "sidecardisplayagent",
+ "pairs": [
+  [
+   "Provides the virtual display that Sidecar uses when an iPad works as a second screen for the Mac.",
+   "Provides the virtual display that Sidecar uses when an iPad is a second screen for the Mac."
+  ],
+  [
+   "Apple's man page calls it the Sidecar Virtual Display Service. It runs as a launchd agent for the logged-in user. Logs posted by users show it reporting Sidecar session errors, while the system process avconferenced logs the video encoding. It also links Apple's Universal Control framework, but no source found explains what it does there.",
+   "Apple's man page calls this launchd agent, run for the logged-in user, the Sidecar Virtual Display Service. It also links Apple's Universal Control framework, but no source found explains why."
+  ],
+  [
+   "The man page is dated October 1, 2018. Sidecar requires macOS Catalina 10.15 or later, and a user's log shows this process on macOS 10.15.1 in November 2019.",
+   "The man page is dated October 1, 2018. Sidecar requires macOS Catalina 10.15 or later, and a user's log shows this process on 10.15.1 in November 2019."
+  ],
+  [
+   "Its presence does not mean that an iPad is connected. On macOS 27.2, a user and an app developer found that it stays running after Sidecar has been used once. They also report that launchd starts it again within seconds if it is ended. Check the display list to see if Sidecar is active.",
+   "Its presence does not mean that an iPad is connected; check the display list for that. On macOS 27.2, a user and an app developer found that it keeps running after Sidecar has been used once, and report that launchd restarts it within seconds if ended."
+  ],
+  [
+   "Sidecar connects the Mac to the user's iPad, by USB or wirelessly within 10 meters (30 feet). Apple requires Bluetooth, Wi-Fi and Handoff for wireless use. No source found lists the ports or hosts that this process itself uses.",
+   "Sidecar connects to the iPad by USB or wirelessly within 10 meters (30 feet), which requires Bluetooth, Wi-Fi and Handoff. No source found lists the ports or hosts this process uses."
+  ],
+  [
+   "An active Sidecar session. One user's logs show the agent setting a 60 frames per second stream when the iPad connects.",
+   "An active Sidecar session. One user's logs show the agent setting a 60 frames per second stream on connection."
+  ],
+  [
+   "Toggling the Sidecar sidebar or Touch Bar. A developer reports that the agent then sets a new layout mode, and that sidebar toggles recreate the virtual display.",
+   "Toggling the Sidecar sidebar or Touch Bar. A developer reports that this sets a new layout mode, and that sidebar toggles recreate the virtual display."
+  ],
+  [
+   "If the Mac firewall blocks all incoming connections and Sidecar fails, add com.apple.sidecar-display-agent and com.apple.sidecar-relay to the firewall allow list.",
+   "If Sidecar fails while the Mac firewall blocks all incoming connections, allow com.apple.sidecar-display-agent and com.apple.sidecar-relay in the firewall."
+  ],
+  [
+   "It opens the firewall to these two services. The admin who reported it said Sidecar worked, then stopped again after a few days.",
+   "Opens the firewall to both services. The admin who reported it said Sidecar stopped again after a few days."
+  ],
+  [
+   "Probably Sidecar: the iPad could not extend or mirror the Mac desktop, because this agent provides the virtual display.",
+   "Probably Sidecar: the iPad could not extend or mirror the Mac desktop."
+  ],
+  [
+   "Shows that the agent stays running after Sidecar ends, and why apps should check the display list. In Chinese.",
+   "Shows that the agent outlasts Sidecar sessions, and why apps should check the display list. In Chinese."
+  ],
+  [
+   "Measurements of Sidecar frame rates on macOS 27.2.1, and why the stream is limited.",
+   "Measures Sidecar frame rates on macOS 27.2.1 and explains the stream's limit."
+  ],
+  [
+   "Explains blur and letterboxing in Sidecar on macOS 26 Hackintosh systems, step by step.",
+   "Explains Sidecar blur and letterboxing on macOS 26 Hackintosh systems, step by step."
+  ],
+  [
+   "An admin's attempt to allow Sidecar through a strict Mac firewall. The later failure is not solved.",
+   "An admin's attempt to allow Sidecar through a strict firewall; the later failure is unsolved."
+  ],
+  [
+   "Logs from the agent, SidecarRelay and avconferenced during a failed session on a Hackintosh.",
+   "Agent, SidecarRelay and avconferenced logs from a failed Hackintosh session."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "perfpowertelemetryclientregistrationservice",
+ "pairs": [
+  [
+   "Probably registers apps and system components as clients of Apple's performance and power telemetry. Apple has not published a description of it.",
+   "Probably registers apps and system components as clients of Apple's performance and power telemetry; Apple has published no description."
+  ],
+  [
+   "It is an XPC service inside Apple's private PowerLog framework, and it links the private PerfPowerServicesMetadata framework. It has an entitlement for system group containers, which are storage areas that system processes can share. No launchd job was found for it. XPC services inside a framework normally start when another process connects to them, so that is probably how this one starts.",
+   "This XPC service in Apple's private PowerLog framework links the private PerfPowerServicesMetadata framework and has an entitlement for system group containers, storage that system processes can share. No launchd job was found, so it probably starts when another process connects to it, as XPC services inside a framework normally do."
+  ],
+  [
+   "It existed by September 2023: a log from a macOS 13.6 user on the Obsidian forum names the service. It is present in macOS 27.3.",
+   "A macOS 13.6 user's log on the Obsidian forum names it in September 2023, and it is present in macOS 27.3."
+  ],
+  [
+   "A user reports the service missing after upgrading to macOS 15 and iOS 18. We saw no answer.",
+   "A user reports it missing after upgrading to macOS 15 and iOS 18; we saw no answer."
+  ],
+  [
+   "App launch log that lists the service among others. It does not show the service causing the crash.",
+   "App launch log that lists the service but does not show it causing the crash."
+  ]
+ ]
+}

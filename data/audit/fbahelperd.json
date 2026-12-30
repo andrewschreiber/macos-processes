@@ -1,0 +1,22 @@
+{
+ "slug": "fbahelperd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2019-8565, Feedback Assistant, A malicious application may be able to gain root privileges, fixed in macOS Mojave 10.14.4, names-component",
+   "url": "https://support.apple.com/HT209600",
+   "verdict": "supported",
+   "why": "Apple's page for macOS Mojave 10.14.4 lists CVE-2019-8565 under Feedback Assistant, available for macOS Mojave 10.14.3, with the impact 'A malicious application may be able to gain root privileges'. ID, component, impact and version match. The entry names the Feedback Assistant component, not fbahelperd itself.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

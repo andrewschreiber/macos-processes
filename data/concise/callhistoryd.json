@@ -1,0 +1,29 @@
+{
+ "slug": "callhistoryd",
+ "pairs": [
+  [
+   "Probably manages the call history on your Mac, the list of recent phone and FaceTime calls, and gives other Apple software access to it.",
+   "Probably manages the Mac's list of recent phone and FaceTime calls and gives other Apple software access to it."
+  ],
+  [
+   "It is a launchd agent inside Apple's private CallHistory framework and runs as the logged-in user. It offers two Mach services, com.apple.callhistoryd.service and com.apple.conversation.history, which other processes can connect to. Its entitlements cover reading and writing call history, access to contacts, and call history sync. Apple has no man page for it, so its exact duties are inferred from these facts.",
+   "This launchd agent in Apple's private CallHistory framework runs as the logged-in user and offers two Mach services, com.apple.callhistoryd.service and com.apple.conversation.history. Its exact duties are inferred, as Apple has no man page for it, but its entitlements cover reading and writing call history, contacts access, and call history sync."
+  ],
+  [
+   "No switch for the process itself is known. iCloud sync of call history is controlled in System Settings > [your name] > iCloud > See All, under Phone & FaceTime or FaceTime. The label varies by version. With sync off, calls are stored only on the device.",
+   "No switch for the process itself is known. Call history sync is in System Settings > [your name] > iCloud > See All, under Phone & FaceTime or FaceTime, depending on version. With sync off, calls are stored only on the device."
+  ],
+  [
+   "Apple says call history syncs through iCloud when Phone & FaceTime is set up for it. No source found shows whether this process makes those connections itself or leaves them to another process.",
+   "Apple says call history syncs through iCloud when Phone & FaceTime is set up for it. No source found shows whether this process makes those connections itself."
+  ],
+  [
+   "Probably the recent calls lists in Phone and FaceTime, which may fail to load or update.",
+   "Probably the recent calls lists in Phone and FaceTime, which may not load or update."
+  ],
+  [
+   "Call history database (SQLite), with -wal and -shm files beside it. It holds call times, durations, direction and participants. The source does not name the process that writes it.",
+   "SQLite database of call times, durations, direction and participants, with -wal and -shm files beside it. The source does not name the process that writes it."
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "slug": "applevirtualplatformsystemservice",
+ "pairs": [
+  [
+   "It is an XPC service inside Apple's private AppleVirtualPlatform framework. It has no launchd job of its own and no man page. The link to virtual machines is inferred from the framework name and from a similarly named Apple daemon, AppleVirtualPlatformHIDBridge, whose man page says it manages virtual input devices in a macOS guest. It is not known whether this service also runs on a physical Mac.",
+   "This XPC service in Apple's private AppleVirtualPlatform framework has no launchd job of its own and no man page, and it is not known whether it also runs on a physical Mac. The virtual machine link is inferred from the framework name and a similarly named Apple daemon, AppleVirtualPlatformHIDBridge, whose man page says it manages virtual input devices in a macOS guest."
+  ]
+ ]
+}

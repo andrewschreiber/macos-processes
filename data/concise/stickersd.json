@@ -1,0 +1,53 @@
+{
+ "slug": "stickersd",
+ "pairs": [
+  [
+   "Manages the stickers you create and the ones you used recently. It serves apps that use Apple's Stickers API and does background maintenance.",
+   "Manages your created and recently used stickers, serves apps that use Apple's Stickers API, and does background maintenance."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, not as root. Its Mach services cover the sticker API, recent stickers, push messages and Spotlight. One service is named StarmojiIndexerService, and the entitlements allow Apple's on-device model catalog and model inference. Apple's man page does not explain those two parts.",
+   "This launchd agent runs as the logged-in user, not root, with Mach services for the sticker API, recent stickers, push messages and Spotlight. Apple's man page does not explain its StarmojiIndexerService or its entitlements for Apple's on-device model catalog and model inference."
+  ],
+  [
+   "Probably Apple's iCloud and push notification servers, to sync stickers between devices. This is inferred from its CloudKit and push entitlements and its push service. The author of StickerHack also reports that stickers sync across devices on the same account.",
+   "Probably Apple's iCloud and push servers, to sync stickers between devices, inferred from its CloudKit and push entitlements and push service. StickerHack's author also reports syncing across devices on the same account."
+  ],
+  [
+   "Background maintenance tasks. The man page mentions them but does not say what they are or when they run.",
+   "Background maintenance tasks, which the man page mentions without saying what they are or when they run."
+  ],
+  [
+   "Probably iCloud sync of stickers, because the process has CloudKit entitlements and a push service.",
+   "Probably iCloud sync of stickers, given its CloudKit entitlements and push service."
+  ],
+  [
+   "Probably search indexing of stickers, because it offers a Spotlight service and an indexer service.",
+   "Probably search indexing of stickers, given its Spotlight and indexer services."
+  ],
+  [
+   "If many stickers imported at once with the third-party tool StickerHack show up blank, set STICKERHACK_NO_RESTART=1 and import again. Then quit and reopen Messages, or restart stickersd.",
+   "If many stickers imported at once with the third-party tool StickerHack show up blank, set STICKERHACK_NO_RESTART=1, import again, then reopen Messages or restart stickersd."
+  ],
+  [
+   "Low. Messages closes for a moment. This is the tool author's advice, not Apple's.",
+   "Low; Messages closes briefly. Advice from the tool's author, not Apple."
+  ],
+  [
+   "Probably saved and recently used stickers in Messages and in other apps that use the Stickers API.",
+   "Probably saved and recent stickers in Messages and other apps that use the Stickers API."
+  ],
+  [
+   "Sticker database, as found by one user on macOS 15.1.1.",
+   "Sticker database, found by one user on macOS 15.1.1."
+  ],
+  [
+   "Sticker database path that the StickerHack tool expects. Its author tested on macOS 15.7.6. Why the two paths differ is not known.",
+   "Sticker database path StickerHack expects, tested by its author on macOS 15.7.6. Why the paths differ is not known."
+  ],
+  [
+   "One user on macOS 15.1.1 reports a different database location and missing columns. The cause is unclear.",
+   "One user on macOS 15.1.1 reports a different database location and missing columns; cause unclear."
+  ]
+ ]
+}

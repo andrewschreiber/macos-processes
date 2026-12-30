@@ -1,0 +1,61 @@
+{
+ "slug": "ntalkd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If you need the talk command to reach users on this Mac, enable the daemon as root: launchctl load -w /System/Library/LaunchDaemons/ntalk.plist Risk: This turns on a network service that runs as root and is off by default. It stays enabled until you disable it again.",
+   "url": "https://keith.github.io/xcode-man-pages/talkd.8.html",
+   "verdict": "overstated",
+   "why": "The page gives this exact command and says to execute it as root, and says talkd is disabled by default. It does not say the daemon itself runs as root, nor that it stays enabled until disabled again.",
+   "fix": "If you need the talk command to reach users on this Mac, enable the daemon as root: launchctl load -w /System/Library/LaunchDaemons/ntalk.plist",
+   "risk": "This turns on a communication service that is off by default. It lets callers post announcements on the terminals of logged-in users.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/ntalk.plist: The launchd property list that manages the daemon. By default it has the Disabled key set to true.",
+   "url": "https://keith.github.io/xcode-man-pages/talkd.8.html",
+   "verdict": "supported",
+   "why": "The page says talkd is managed by launchd as specified in ntalk.plist, that the Disabled key is true by default, and it gives the full path in the enable command.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Talk and Ntalk\" (null) is about this process (score 2/2). Explains the talk protocol step by step, including its ports and how the two clients connect. Quote: The daemon listens for UDP packets on port 518.",
+   "url": "https://cs.columbia.edu/~hgs/internet/talk.html",
+   "verdict": "supported",
+   "why": "The page is titled Talk and Ntalk, contains the exact quote, and describes the message types, the UDP port and the TCP connection between the clients.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"TALKD(8) System Manager's Manual\" (2008-08-21) is about this process (score 2/2). Web copy of Apple's manual page, with the default state and the command that enables the daemon. Quote: By default the property list contains the Disabled key set to true, so talkd is never invoked.",
+   "url": "https://keith.github.io/xcode-man-pages/talkd.8.html",
+   "verdict": "supported",
+   "why": "The page is the talkd(8) manual dated August 21, 2008. It contains the exact quote, the default state and the enable command.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

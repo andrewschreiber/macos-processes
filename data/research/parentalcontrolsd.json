@@ -1,0 +1,124 @@
+{
+ "slug": "parentalcontrolsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background helper for Parental Controls. It manages and tracks user accounts that have restrictions on them.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as a root daemon under the job com.apple.familycontrols. Apple's man page says it is only for use by Parental Controls and should not be started by hand. Apple says Screen Time replaces the Parental Controls feature of earlier macOS versions, but this daemon still ships in macOS 27.3. It holds a private entitlement for Safari history.",
+ "features": [
+  "Parental Controls (older macOS versions)",
+  "Parental Controls configuration profiles on managed Macs",
+  "Restricted user accounts"
+ ],
+ "busy": [
+  {
+   "trigger": "Managed Macs with a bundled Security & Privacy or Safari configuration profile. Admins reported high CPU use on macOS 10.12 and 10.13.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html"
+  },
+  {
+   "trigger": "A managed com.apple.applicationaccess.new preference that contains familyControlsEnabled, even when set to false. One admin saw the high CPU use stop when it was not enforced (2016).",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854"
+  },
+  {
+   "trigger": "Memory use that grows over time. Admins reported from about 6 GB to 39.5 GB on macOS versions up to 10.12.6.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html"
+  },
+  {
+   "trigger": "A guest account on older macOS versions, where Parental Controls was on by default for guests.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "On a managed Mac, replace a bundled Security & Privacy or Safari profile with smaller profiles that set only what you need. One admin reported this approach for macOS 10.12 and 10.13.",
+   "risk": "Settings that the old profile enforced lapse until the new profiles arrive. Another admin still saw the problem after excluding a Mac from these profiles.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html"
+  },
+  {
+   "step": "In Jamf Pro, turn off plug-in collection in Computer Inventory Collection. One admin reported much lower CPU use in 2017.",
+   "risk": "Plug-in data no longer appears in the Jamf inventory. The process kept running.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html"
+  },
+  {
+   "step": "On older macOS versions with a Parental Controls pane, open Users & Groups, select the guest account and clear \"Enable parental controls\".",
+   "risk": "Guest users are no longer restricted.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the restrictions and tracking that Parental Controls applies to restricted users, because the man page gives this process that job.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/Apple/ParentalControls",
+   "note": "Folder that the process monitors, according to a 2018 article. Not confirmed for current macOS versions.",
+   "source_url": "https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.familycontrols.timelimits.v2",
+   "effect": "Payload that sets Parental Controls time limits, with allowances and curfews for weekdays and weekends. Apple's page does not name this daemon.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/parentalcontrolstimelimits.md"
+  },
+  {
+   "key": "com.apple.familycontrols.contentfilter",
+   "effect": "Payload that sets the Parental Controls web content filter, with allow and deny lists. Apple's page does not name this daemon.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/parentalcontrolscontentfilter.md"
+  }
+ ],
+ "history": "Apple says Screen Time, available in macOS 10.15 or later, replaces the Parental Controls feature of earlier macOS versions. The daemon's man page is dated October 28, 2016.",
+ "cves": [
+  {
+   "id": "CVE-2025-24259",
+   "component": "Parental Controls",
+   "impact": "An app may be able to retrieve Safari bookmarks without an entitlement check",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-om/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854",
+   "title": "parentalcontrolsd CPU/RAM Usage",
+   "site": "Jamf Nation",
+   "date": "2016-04-22",
+   "adds": "Long admin thread, 2016 to 2019, comparing profiles, macOS versions and workarounds for high CPU and memory use.",
+   "quote": "it is always the parentalcontrolsd process.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac",
+   "title": "What Is parentalcontrolsd, and Why Is It Running On My Mac?",
+   "site": "How-To Geek",
+   "date": "2018-02-07",
+   "adds": "Plain explanation for older macOS versions, including the guest account case.",
+   "quote": "parentalcontrolsd is used by Parental Controls to manage and track restricted users.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

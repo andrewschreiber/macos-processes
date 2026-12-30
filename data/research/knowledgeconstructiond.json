@@ -1,0 +1,124 @@
+{
+ "slug": "knowledgeconstructiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Analyzes content on your Mac to help build a private knowledge graph, a database of facts about the device and its user.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it does some of the heavy processing for intelligenceplatformd, its partner process. Other parts of the system can query the finished graph through intelligenceplatformd. It runs as an agent for the logged-in user. Its entitlements cover data such as contacts, calendar suggestions, photos, visited locations, HomeKit, Wallet and the Medical ID.",
+ "features": [
+  "Siri Suggestions",
+  "Contacts",
+  "Photos",
+  "Calendar",
+  "Family Sharing"
+ ],
+ "busy": [
+  {
+   "trigger": "It does heavy processing of on-device content to generate the knowledge graph.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "MacRumors users reported 100% CPU use, including on Macs with Siri turned off. The cause was not established.",
+   "basis": "reported",
+   "source_url": "https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb"
+  },
+  {
+   "trigger": "One user with a 2017 iMac on Ventura reported about 120 GB of memory use. The thread spells the process knowledgeconstructd.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/process-name-knowledgeconstructd-is-taking-too-much-memory.2383770/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off \"Learn from this application\" for apps such as Messages, Mail, Photos and Contacts. Look in System Settings > Apple Intelligence & Siri > About Siri, Dictation & Privacy.",
+   "risk": "Siri learns less from those apps. This may reduce the input, but it is not shown to stop the process or erase existing data.",
+   "basis": "reported",
+   "source_url": "https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb"
+  },
+  {
+   "step": "Turn off Siri. One user with very high memory use said this reduced the memory drain.",
+   "risk": "You lose Siri. Other users still saw high CPU use with Siri off, so it may not help.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/process-name-knowledgeconstructd-is-taking-too-much-memory.2383770/"
+  },
+  {
+   "step": "Quit the process in Activity Monitor for temporary relief. It is reported to return on its next scheduled run.",
+   "risk": "The current analysis is interrupted, and the high use may come back.",
+   "basis": "reported",
+   "source_url": "https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the knowledge graph stops being updated, so system features that query it would work from old or missing data. No source lists which features these are.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/IntelligencePlatform",
+   "note": "Working folder shared with intelligenceplatformd. Researchers counted 51 unencrypted SQLite databases on macOS 26.6.2. Reading it requires Full Disk Access.",
+   "source_url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"
+  },
+  {
+   "path": "~/Library/IntelligencePlatform/graph.db",
+   "note": "The main store of the knowledge graph. It also has a table for expired facts.",
+   "source_url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"
+  },
+  {
+   "path": "~/Library/IntelligencePlatform/entityTagging.db",
+   "note": "Scores for which contacts are likely to be family.",
+   "source_url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Researchers say it has shipped on every Mac since macOS 13 Ventura (2022). The man page is dated June 6, 2022. A published analysis of its data in October 2026 brought it wider attention.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+   "title": "Anatomy of Apple's Personal Knowledge Graph",
+   "site": "Eighth Rank",
+   "date": "2026-10-28",
+   "adds": "Original research on the databases, data sources and family scoring behind the graph.",
+   "quote": "Every Mac since macOS 13 ships a pair of daemons whose only purpose in life is to build a graph about who you are.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb",
+   "title": "Turning Off Apple Intelligence Won't Stop Your Mac Guessing Who's Family",
+   "site": "DEV Community",
+   "date": "2026-11-09",
+   "adds": "Compares the ways people try to stop or limit the process, with the limits of each.",
+   "quote": "MacRumors users reported `knowledgeconstructiond` hitting 100% CPU on Siri-disabled Macs",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.hitechedge.com/mac-knowledge-graph-no-off-switch/",
+   "title": "Mac Knowledge Graph Has No Off Switch",
+   "site": "HiTechEdge",
+   "date": "2026-11-08",
+   "adds": "Explains which privacy settings limit exposure of the graph and what Apple does not document.",
+   "quote": "there is still no user-facing off switch",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

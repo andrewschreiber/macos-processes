@@ -1,0 +1,85 @@
+{
+ "slug": "trustevaluationagent",
+ "pairs": [
+  [
+   "Checks whether certificates are trusted, on behalf of other processes. Apple's own OpenSSL and LibreSSL builds, used by tools such as the system curl, turn to it.",
+   "Checks for other processes whether certificates are trusted, including for Apple's OpenSSL and LibreSSL builds, used by the system curl."
+  ],
+  [
+   "Apple's man page says it provides services for evaluating trust in certificates for all processes on the system. It runs as an agent for the logged-in user and as a daemon under the account _trustevaluationagent. Published tests show the system curl first checks the root certificates in /etc/ssl/cert.pem. If that fails, it asks this service to check the certificate against the macOS trust store. It is a separate process from trustd.",
+   "It runs as an agent for the logged-in user and as a daemon under the account _trustevaluationagent, separate from trustd. Published tests show the system curl asks it to check a certificate against the macOS trust store only after /etc/ssl/cert.pem fails."
+  ],
+  [
+   "The Trust Evaluation Agent was already part of Apple's modified OpenSSL in November 2011, when curl's author described it. In reports from late 2026, curl built with Apple's LibreSSL still uses it.",
+   "Curl's author described it as part of Apple's modified OpenSSL in November 2011, and reports from late 2026 show curl built with Apple's LibreSSL still using it."
+  ],
+  [
+   "A Homebrew change notes that trust evaluation can fetch certificates, so Homebrew allows the service only when network access is permitted. No source found lists the servers contacted.",
+   "A Homebrew change notes that trust evaluation can fetch certificates, so Homebrew allows it only when network access is permitted. No source found lists the servers contacted."
+  ],
+  [
+   "A command-line tool that uses Apple's LibreSSL meets a certificate whose root is not in /etc/ssl/cert.pem, so it asks this service.",
+   "A command-line tool using Apple's LibreSSL meets a certificate whose root is not in /etc/ssl/cert.pem."
+  ],
+  [
+   "A trust evaluation may fetch certificates over the network.",
+   "A trust evaluation may fetch certificates."
+  ],
+  [
+   "If curl fails with \"unable to get local issuer certificate\" only inside a sandbox, look in the sandbox log for a denied mach-lookup of com.apple.TrustEvaluationAgent. Developers fixed this by allowing that service in their sandbox profile.",
+   "If curl fails with \"unable to get local issuer certificate\" only inside a sandbox, check the sandbox log for a denied mach-lookup of com.apple.TrustEvaluationAgent. Developers fixed this by allowing it in their sandbox profile."
+  ],
+  [
+   "This lets sandboxed tools reach one more system service. The cited page does not discuss the security effect.",
+   "Sandboxed tools can reach one more system service; the cited page does not discuss the security effect."
+  ],
+  [
+   "To keep the service blocked in a sandbox, give the sandboxed tools a read-only export of Apple's system root certificates.",
+   "To keep the service blocked, give sandboxed tools a read-only export of Apple's system root certificates."
+  ],
+  [
+   "Certificate authorities that you added only to a keychain are probably not covered. The export also has to be kept current.",
+   "Probably omits certificate authorities you added only to a keychain, and the export must be kept current."
+  ],
+  [
+   "To make Apple's curl skip the fallback to this service, set OPENSSL_X509_TEA_DISABLE=1 for that one command.",
+   "To make Apple's curl skip this service, set OPENSSL_X509_TEA_DISABLE=1 for that one command."
+  ],
+  [
+   "When a sandbox blocks the service, the system curl fails with error 60 on sites whose root is not in /etc/ssl/cert.pem.",
+   "If a sandbox blocks it, the system curl fails with error 60 on sites whose root is not in /etc/ssl/cert.pem."
+  ],
+  [
+   "When a sandbox blocks the service, Git clones fail from servers whose certificate authority is trusted only in the keychain.",
+   "If a sandbox blocks it, Git clones fail from servers whose certificate authority is trusted only in the keychain."
+  ],
+  [
+   "Shows the denied lookup, the curl error and before and after tests on macOS 27.2.",
+   "Denied lookup, curl error, and before and after tests on macOS 27.2."
+  ],
+  [
+   "Explains why Homebrew's sandbox broke Git clones with keychain-only CAs, and the merged fix.",
+   "Why Homebrew's sandbox broke Git clones with keychain-only CAs, and the merged fix."
+  ],
+  [
+   "Gives the privacy argument against allowing the service in a sandbox, and another fix.",
+   "The privacy argument against allowing the service in a sandbox, and another fix."
+  ],
+  [
+   "Explains how the fallback can overrule an app's own certificate checks, including certificate pinning.",
+   "How the fallback can overrule an app's own certificate checks, including pinning."
+  ],
+  [
+   "Quotes Apple's reply that the fallback to the system trust store is intentional.",
+   "Apple's reply that the fallback is intentional."
+  ],
+  [
+   "Shows the exact sandbox log line to search for.",
+   "The exact sandbox log line to search for."
+  ],
+  [
+   "Early description by curl's author, with the environment variable that skips the fallback.",
+   "Early description by curl's author, with the variable that skips the fallback."
+  ]
+ ]
+}

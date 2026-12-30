@@ -1,0 +1,65 @@
+{
+ "slug": "com.apple.webkit.networking",
+ "pairs": [
+  [
+   "Loads web content over the network for Safari and other apps that use WebKit, and manages WebKit's disk cache and website storage.",
+   "Loads web content for Safari and other WebKit apps, and manages WebKit's disk cache and website storage."
+  ],
+  [
+   "WebKit splits its work across several processes. Pages run in WebContent processes, and several of those can share one browsing session that lives in a shared network process. That process also manages the storage behind web features such as Web Storage and IndexedDB. It ships as an XPC service inside WebKit.framework, so its own name does not show which app it is working for.",
+   "Several WebContent processes, which run the pages, can share one network process, which also manages Web Storage and IndexedDB. It is an XPC service inside WebKit.framework, so its name does not show which app it is working for."
+  ],
+  [
+   "WebKit added support for running its networking process as an XPC service in January 2013. In September 2020, WebKit moved ownership of the network process from the web process pool to the website data store.",
+   "WebKit added support for running it as an XPC service in January 2013, and moved its ownership from the web process pool to the website data store in September 2020."
+  ],
+  [
+   "It connects to the servers that web pages and web views ask for, so the destinations depend on the app and the sites in use. An Apple engineer said in 2018 that no public API links this process to the app responsible for it.",
+   "It connects to the servers that pages and web views request, so destinations depend on the app and sites in use. An Apple engineer said in 2018 that no public API links it to the responsible app."
+  ],
+  [
+   "Web pages are probably loading, or WebKit may be using its disk cache and website storage.",
+   "Web pages are probably loading, or WebKit may be using its cache and storage."
+  ],
+  [
+   "In Safari 14, a ServiceWorkers cache folder that was not writable caused nearly 100% CPU use and a repeating database error in the log. WebKit fixed this bug in January 2021.",
+   "In Safari 14, an unwritable ServiceWorkers cache folder caused nearly 100% CPU use and a repeating database error in the log, a bug WebKit fixed in January 2021."
+  ],
+  [
+   "If CPU use stays high, look in Console for a repeating error from this process, such as \"Failed to open Service Worker registration database\". That error pointed to a folder that was not writable in a 2021 bug.",
+   "If CPU use stays high, look in Console for a repeating error from this process, such as \"Failed to open Service Worker registration database\", which pointed to an unwritable folder in a 2021 bug."
+  ],
+  [
+   "Reading the log changes nothing. The known bug was fixed in 2021, so a similar error today may have another cause.",
+   "Changes nothing. The known bug was fixed in 2021, so a similar error today may have another cause."
+  ],
+  [
+   "One user stopped a continuing high CPU loop by force quitting this process in Activity Monitor.",
+   "One user stopped a high CPU loop by force quitting this process in Activity Monitor."
+  ],
+  [
+   "Web pages in Safari and other WebKit apps probably cannot load, because this process handles all of WebKit's network access.",
+   "Web pages in Safari and other WebKit apps probably cannot load, because it handles all of WebKit's network access."
+  ],
+  [
+   "Loads that are waiting on the process are expected to fail if it crashes.",
+   "Loads waiting on the process are expected to fail if it crashes."
+  ],
+  [
+   "WebKit tries to launch the process again after a crash, including a crash at startup.",
+   "WebKit tries to relaunch the process after a crash, even one at startup."
+  ],
+  [
+   "Explains page crashes in Safari 26.5.2 where the network process rejected a message and had the page's process terminated.",
+   "Explains Safari 26.5.2 page crashes where the network process rejected a message and had the page's process terminated."
+  ],
+  [
+   "An Apple engineer explains why tools cannot easily link this process to the app behind it.",
+   "An Apple engineer explains why tools cannot easily link this process to its app."
+  ],
+  [
+   "The WebKit project's own description of how its processes divide the work.",
+   "The WebKit project's own description of its process architecture."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "safarilinkextension",
+ "pairs": [
+  [
+   "Probably a Safari helper that lets the system run Safari actions built with App Intents, Apple's framework for Shortcuts, Siri and Spotlight actions. Apple does not document it.",
+   "Probably runs Safari actions built with App Intents, Apple's framework for Shortcuts, Siri and Spotlight actions; Apple does not document it."
+  ],
+  [
+   "It is an app extension inside Safari.app, and it links Apple's AppIntents framework and the private SafariSwift framework. It runs in the app sandbox. Its entitlements cover Safari's protected storage and the Safari bookmarks sync agent, so its actions may involve bookmarks or other Safari data. Which actions it provides is not known.",
+   "This sandboxed app extension inside Safari.app links Apple's AppIntents framework and the private SafariSwift framework. Its entitlements cover Safari's protected storage and the Safari bookmarks sync agent, so its actions, which are not known, may involve bookmarks or other Safari data."
+  ],
+  [
+   "Its sandbox entitlements allow outgoing network connections. Which servers it contacts, if any, is not known.",
+   "Its entitlements allow outgoing connections, but which servers it contacts, if any, is not known."
+  ]
+ ]
+}

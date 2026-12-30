@@ -1,0 +1,48 @@
+{
+ "slug": "findmynotificationsservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably a Find My push notification arriving. macOS launches this type of extension on demand and gives it a limited time to finish.",
+   "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension.md",
+   "verdict": "supported",
+   "why": "The page says a notification service extension is launched on demand when a notification of the right type is delivered, and that its main method has a limited amount of time. The link to Find My is worded as an inference (Probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Find My alerts may appear with their original, unprocessed content. Apple says the system does this when a notification service extension does not finish in time.",
+   "url": "https://developer.apple.com/documentation/usernotifications/unnotificationserviceextension.md",
+   "verdict": "supported",
+   "why": "The page says that if the content is not updated before time expires, the system displays the original content. Applying this to Find My alerts is worded as an inference (may).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Alerts that the extension would have held back may be shown, because its entitlement covers silencing notifications after it receives them.",
+   "url": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.filtering.md",
+   "verdict": "supported",
+   "why": "The page says the entitlement lets a notification service extension silence push notifications after it receives them. The effect on Find My alerts is worded as an inference (may).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

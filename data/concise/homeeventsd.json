@@ -1,0 +1,17 @@
+{
+ "slug": "homeeventsd",
+ "pairs": [
+  [
+   "Probably handles event data for Apple Home (HomeKit) in the background and syncs it through iCloud. Apple does not document it.",
+   "Probably handles Apple Home (HomeKit) event data and syncs it through iCloud. Apple does not document it."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and is kept alive, so its presence alone is expected. It ships inside Apple's private HomeKitEvents framework and offers the Mach service com.apple.homekitevents.xpc to other processes. It links CloudKit and Core Data and has an entitlement for protected HomeKit storage, which suggests a local event store with iCloud sync. No source found says which Home features use it.",
+   "This launchd agent runs as the logged-in user, is kept alive, ships in Apple's private HomeKitEvents framework, and offers the Mach service com.apple.homekitevents.xpc. It links Core Data and has an entitlement for protected HomeKit storage, which suggests a local event store, but no source found says which Home features use it."
+  ],
+  [
+   "Probably connects to Apple's iCloud servers through CloudKit. This is inferred from its CloudKit entitlements and linked framework. The exact data and hosts are not known.",
+   "Probably connects to Apple's iCloud servers, inferred from its CloudKit entitlements and linked framework; the exact data and hosts are not known."
+  ]
+ ]
+}

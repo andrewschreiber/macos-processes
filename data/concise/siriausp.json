@@ -1,0 +1,29 @@
+{
+ "slug": "siriausp",
+ "pairs": [
+  [
+   "Probably the text-to-speech extension that produces Siri voices when macOS or an app speaks text aloud.",
+   "Probably the text-to-speech extension that produces Siri voices when macOS or an app speaks text."
+  ],
+  [
+   "It is a sandboxed app extension stored with the iOS support files in macOS. Its signing identifier is in Apple's texttospeech group, and it links AudioToolbox and TextToSpeechBundleSupport. Its entitlements mention a system voice provider, Siri text-to-speech assets and voice banking services. No launchd job was found for it, so it probably starts on demand when something needs a voice.",
+   "This sandboxed extension, stored with the iOS support files, has a signing identifier in Apple's texttospeech group, links AudioToolbox and TextToSpeechBundleSupport, and has entitlements mentioning a system voice provider, Siri text-to-speech assets and voice banking services. No launchd job was found, so it probably starts on demand."
+  ],
+  [
+   "One Apple Community user on macOS 14 said the speech function was slow and SiriAUSP used a lot of memory. We saw this only in a search result; the thread did not open.",
+   "One Apple Community user on macOS 14 reported slow speech and high SiriAUSP memory use, seen only in a search result; the thread did not open."
+  ],
+  [
+   "Probably when text is being spoken with a voice that it provides.",
+   "Probably when text is spoken with one of its voices."
+  ],
+  [
+   "Speech that uses the voices it provides would probably fail or fall back to another voice.",
+   "Speech using its voices would probably fail or fall back to another voice."
+  ],
+  [
+   "Measures a memory leak in the related MauiAUSP extension on macOS 27.0.1. It does not name SiriAUSP.",
+   "Measures a memory leak in the related MauiAUSP extension on macOS 27.0.1, without naming SiriAUSP."
+  ]
+ ]
+}

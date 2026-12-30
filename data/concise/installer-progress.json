@@ -1,0 +1,37 @@
+{
+ "slug": "installer-progress",
+ "pairs": [
+  [
+   "Shows the full-screen progress display while macOS installs or updates, and also takes part in progress reporting during startup.",
+   "Shows the full-screen progress display during macOS installs and updates, and takes part in progress reporting during startup."
+  ],
+  [
+   "Posted logs show it creating a window that fills the display and tracking named phases, each with a percentage. Phases seen include Boot 1, Language Chooser and OS Installer. In a 2018 system log, loginwindow called it and registered the phases loginwindow Boot and IOKit Boot. On macOS 27.3 it is a launchd daemon that runs as root and starts at load.",
+   "Posted logs show it tracking named phases by percentage, including Boot 1, Language Chooser and OS Installer; in a 2018 system log, loginwindow registered the phases loginwindow Boot and IOKit Boot. On macOS 27.3 it is a launchd daemon that runs as root and starts at load."
+  ],
+  [
+   "It is at least as old as 2018: it appears in a log of a macOS 10.13.3 update from April of that year. When it first appeared is not known.",
+   "It dates from 2018 or earlier: it appears in an April 2018 log of a macOS 10.13.3 update."
+  ],
+  [
+   "Messages such as \"Unable to get phases\" or \"phaseName = (null)\" are not proof of a fault. In a 2018 log, the process logged them and then showed its progress screen.",
+   "Messages such as \"Unable to get phases\" or \"phaseName = (null)\" are not proof of a fault: in a 2018 log, the progress screen still appeared after them."
+  ],
+  [
+   "Probably the progress screen during macOS installs and updates would be missing. No source describes the effect.",
+   "Probably no progress screen during macOS installs and updates; no source describes the effect."
+  ],
+  [
+   "Full install log of a macOS 11.3 beta that shows the process moving through its phases.",
+   "Full macOS 11.3 beta install log showing the process moving through its phases."
+  ],
+  [
+   "Startup log that shows loginwindow calling the process and registering boot phases with it.",
+   "Startup log showing loginwindow calling the process and registering boot phases."
+  ],
+  [
+   "Log of a failed update. The crash report in it names macOS Installer, not this process.",
+   "Log of a failed update; its crash report names macOS Installer, not this process."
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "slug": "oahd-root-helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Root helper for Rosetta, the Apple service that lets Intel apps run on Macs with Apple silicon. It works alongside the main Rosetta daemon, oahd.",
+ "summary_basis": "reported",
+ "role": "launchd runs it as root under the job com.apple.oahd-root-helper. Howard Oakley of The Eclectic Light Company describes Rosetta's service as a launch daemon plus a root helper, which together provide oahd. No source found says which privileged tasks this helper does. It is a different program from oahd-helper, which creates the translated code files.",
+ "features": [
+  "Rosetta",
+  "Intel apps on Macs with Apple silicon"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Hexnode's Rosetta install script looks for this job in the launchctl list. If the job is not loaded, that check does not find Rosetta.",
+   "basis": "reported",
+   "source_url": "https://www.hexnode.com/mobile-device-management/help/script-to-install-rosetta-2-on-mac-devices-with-apple-silicon/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/oah",
+   "note": "Rosetta's cache of translated code, shared by the whole service. It is protected and owned by the _oahd account. No source says that this helper itself writes there.",
+   "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A January 2021 article on Rosetta already describes a root helper for oahd. Apple says Rosetta stays available through macOS 27. From macOS 28 it will support only certain older games.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/12/10/explainer-rosetta-2/",
+   "title": "Explainer: Rosetta 2",
+   "site": "The Eclectic Light Company",
+   "date": "2022-12-10",
+   "adds": "Shows the log messages for cached and new translations, and where Rosetta's parts are stored.",
+   "quote": "It consists of a Launch Daemon, run by com.apple.oahd.plist, and its root helper, which provide the oahd service",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/",
+   "title": "Rosetta 2 artifacts in macOS intrusions",
+   "site": "Google Cloud Threat Intelligence",
+   "date": "2025-03-03",
+   "adds": "Explains how defenders can use Rosetta cache files and FSEvents to find past Intel program runs.",
+   "quote": "The /var/db/oah directory and its children are protected and owned by the OAH Daemon user account _oahd.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/security/secebb113be1/web",
+   "title": "Apple Platform Security: Rosetta 2 on a Mac with Apple silicon",
+   "site": "Apple Support",
+   "date": "2021-02-18",
+   "adds": "Apple's account of how translated code is signed, stored and kept away from other processes.",
+   "quote": "Translated artifacts are stored in a Data Vault which isn't runtime-accessible by any entity except the Rosetta service.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/01/22/running-intel-code-on-your-m1-mac-rosetta-2-and-oah/",
+   "title": "Running Intel code on your M1 Mac: Rosetta 2 and OAH",
+   "site": "The Eclectic Light Company",
+   "date": "2021-01-22",
+   "adds": "Early look at the service. Reader comments cover the size and protection of the cache.",
+   "quote": "It consists of a Launch Daemon, run by com.apple.oahd.plist, and its root helper, which provide the oahd service.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.hexnode.com/mobile-device-management/help/script-to-install-rosetta-2-on-mac-devices-with-apple-silicon/",
+   "title": "Script to install Rosetta 2 on Mac devices with Apple silicon",
+   "site": "Hexnode",
+   "date": null,
+   "adds": "Admin script that uses this launchd job as a sign that Rosetta is installed.",
+   "quote": "checkRosettaStatus=$(/bin/launchctl list | /usr/bin/grep \"com.apple.oahd-root-helper\")",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

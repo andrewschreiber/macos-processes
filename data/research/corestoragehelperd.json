@@ -1,0 +1,35 @@
+{
+ "slug": "corestoragehelperd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a root helper that connects CoreStorage, Apple's older volume manager, with the FileVault startup login data handled by the EFILogin framework. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "launchd runs it as a root daemon, keeps it alive, and gives it one Mach service, com.apple.corestorage.corestoragehelperd. Its only entitlement is com.apple.private.efilogin-helper, which suggests that it talks to the separate efilogin-helper process. It links the EFILogin, OpenDirectory and Security frameworks, so its work probably involves user accounts and credentials. No source found confirms the exact task.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A third-party list of OS X 10.10 Yosemite launchd jobs already shows this daemon with the same label and path. It is still present in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "http://cirrusj.github.io/Yosemite-Stop-Launch/",
+   "title": "OSX 10.10",
+   "site": "cirrusj.github.io",
+   "date": null,
+   "adds": "Shows that the job existed in OS X 10.10 with the same path. It gives no description.",
+   "quote": "com.apple.corestorage.corestoragehelperd | /usr/libexec/corestoragehelperd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

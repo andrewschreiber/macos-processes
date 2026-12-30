@@ -1,0 +1,113 @@
+{
+ "slug": "rpcbind",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If rpcbind crashed or restarted, restart the RPC servers that depend on it so that they register again. Risk: Clients lose access to those services while they restart.",
+   "url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html",
+   "verdict": "overstated",
+   "why": "The page says only that if rpcbind crashes, all servers must be restarted. It does not mention a plain restart of rpcbind.",
+   "fix": "If rpcbind crashed, restart all the RPC servers on this Mac so that they register again.",
+   "risk": "Clients lose access to those services while they restart.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If you did not mean to share files over NFS, check /etc/exports and run: sudo nfsd status. To turn the NFS server off, run: sudo nfsd disable. Risk: Other computers can no longer mount NFS shares from this Mac. Other RPC services can still use rpcbind.",
+   "url": "https://keith.github.io/xcode-man-pages/nfsd.8.html",
+   "verdict": "supported",
+   "why": "The page says /etc/exports must exist for an NFS server, that status shows whether nfsd is enabled and running, and that disable disables the service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "documented",
+   "claim": "RPC calls to services on this Mac. The man page says rpcbind must be running on the server for them to work.",
+   "url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html",
+   "verdict": "supported",
+   "why": "The page says: It must be running on the server in order to make RPC calls.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "documented",
+   "claim": "RPC servers that had already registered. If rpcbind crashes, all of them must be restarted.",
+   "url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html",
+   "verdict": "supported",
+   "why": "The page says: If rpcbind crashes, all servers must be restarted.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 2,
+   "basis": "inferred",
+   "claim": "Probably mounts of this Mac's NFS shares, because the NFS mount service listens on a port that clients look up through the port mapper.",
+   "url": "https://keith.github.io/xcode-man-pages/nfsd.8.html",
+   "verdict": "supported",
+   "why": "The page says the mountd thread listens for MOUNT requests at an available port registered with portmap(8). The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.rpcbind.plist: launchd job file. The man page says options such as -h and -v belong here.",
+   "url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html",
+   "verdict": "supported",
+   "why": "The page lists this path as the launchd.plist file for rpcbind and says options should be added here. It documents -h and -v.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/usr/share/sandbox/rpcbind.sb: Sandbox profile for rpcbind.",
+   "url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html",
+   "verdict": "supported",
+   "why": "The page lists this path as the sandbox(7) file for rpcbind.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"nfsd(8) System Manager's Manual\" (null) is about this process (score 0/2). Shows how the macOS NFS server registers with the port mapper, and how to enable, disable or re-register it. Quote: This option can be used to re-register the NFS services if the portmap server is restarted.",
+   "url": "https://keith.github.io/xcode-man-pages/nfsd.8.html",
+   "verdict": "supported",
+   "why": "The quote is on the page, under the -r option, and the description is fair. The page names portmap(8), not rpcbind.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

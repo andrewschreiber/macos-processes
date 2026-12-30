@@ -1,0 +1,93 @@
+{
+ "slug": "tccd",
+ "pairs": [
+  [
+   "tccd is the privacy permission daemon of macOS. It checks whether an app may use protected data or services, such as the camera, microphone, screen or personal files.",
+   "tccd checks whether an app may use protected data or services, such as the camera, microphone, screen or personal files."
+  ],
+  [
+   "tccd implements Transparency, Consent and Control (TCC). One instance runs as root for system-wide permissions, and another runs as the logged-in user for per-user permissions. When an app asks for protected access, tccd looks for a recorded decision and for rules set by device management. It works out which app is responsible for the request, so a command run in Terminal is usually judged by Terminal's permissions.",
+   "tccd implements Transparency, Consent and Control (TCC), with one instance running as root for system-wide permissions and another as the logged-in user for per-user permissions. It checks recorded decisions and device management rules for the app responsible for the request, so a command run in Terminal is usually judged by Terminal's permissions."
+  ],
+  [
+   "Pages is open. One user on macOS 26.2 saw tccd, fileproviderd and Pages all busy together, and quitting Pages stopped it. The cause is not confirmed.",
+   "One user on macOS 26.2 saw tccd, fileproviderd and Pages all busy until Pages was quit. The cause is not confirmed."
+  ],
+  [
+   "An app or helper asks for protected access again and again, and each request needs a check.",
+   "An app or helper repeatedly asks for protected access, and each request needs a check."
+  ],
+  [
+   "If tccd is busy while Pages is open, save your work and quit Pages. Then see whether tccd settles.",
+   "If tccd is busy while Pages is open, save your work, quit Pages and see whether tccd settles."
+  ],
+  [
+   "Unsaved changes can be lost. This is a workaround, and the load may return when the document is opened again.",
+   "Unsaved changes can be lost. The load may return when the document is reopened."
+  ],
+  [
+   "Read the log entries of the subsystem com.apple.TCC around the time of the problem. They show which app asks and how TCC answers.",
+   "Read the log entries of the subsystem com.apple.TCC around the time of the problem to see which app asks and how TCC answers."
+  ],
+  [
+   "Reading the log changes nothing. There can be thousands of entries.",
+   "Changes nothing, but there can be thousands of entries."
+  ],
+  [
+   "The app loses its recorded permissions and must ask for them again.",
+   "The app must ask for its permissions again."
+  ],
+  [
+   "If one kind of permission is wrong for many apps, reset that service, for example: tccutil reset Calendar.",
+   "If one permission is wrong for many apps, reset that service, for example: tccutil reset Calendar."
+  ],
+  [
+   "Every app loses its recorded choice for that service. With sudo, the reset applies to all user accounts.",
+   "Every app loses its choice for that service, for all user accounts if run with sudo."
+  ],
+  [
+   "Apps probably could not get an answer to requests for the camera, microphone, screen or protected files, and permission prompts would probably not appear.",
+   "Requests for the camera, microphone, screen or protected files would probably go unanswered, and permission prompts would probably not appear."
+  ],
+  [
+   "Per-user permission database since macOS 27.0, in a directory protected by SIP.",
+   "Per-user database since macOS 27.0, in a SIP-protected directory."
+  ],
+  [
+   "Per-user permission database, as described in 2023.",
+   "Per-user database, as described in 2023."
+  ],
+  [
+   "Sets whether a named app has access to all protected files, including system administration files.",
+   "Sets whether a named app can access all protected files, including system administration files."
+  ],
+  [
+   "Can deny a named app the right to capture the screen. A profile cannot grant it.",
+   "Can deny a named app screen capture, but cannot grant it."
+  ],
+  [
+   "Declarative setting from macOS 27.0. Sets per-app permission defaults, such as Accessibility, Camera and Microphone.",
+   "Declarative setting from macOS 27.0 for per-app permission defaults, such as Accessibility, Camera and Microphone."
+  ],
+  [
+   "Explains the permission changes in macOS 27.0 and 27.3, and what they mean for managed Macs.",
+   "Explains the permission changes in macOS 27.0 and 27.3 and their meaning for managed Macs."
+  ],
+  [
+   "Shows how defenders can watch permission changes through Endpoint Security, and where the events have gaps.",
+   "Shows how defenders can watch permission changes through Endpoint Security, and where events have gaps."
+  ],
+  [
+   "Walks through log entries at startup and during access requests, with a filter to find them.",
+   "Explains log entries at startup and during access requests, with a filter to find them."
+  ],
+  [
+   "Gives background on the two instances and their databases, and on a flaw Apple fixed in December 2021.",
+   "Covers the two instances, their databases and a flaw Apple fixed in December 2021."
+  ],
+  [
+   "User discussion of high CPU use by tccd.",
+   "User discussion of high CPU use."
+  ]
+ ]
+}

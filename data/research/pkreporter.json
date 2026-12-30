@@ -1,0 +1,35 @@
+{
+ "slug": "pkreporter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Takes a weekly inventory of the plug-ins (app extensions) known to macOS and reports their state.",
+ "summary_basis": "documented",
+ "role": "pkreporter is a small command-line tool that launchd runs as an agent for the logged-in user. It uses Apple's PlugInKit framework, and its man page points to pluginkit(8) as related. Its entitlements include a private one for PlugInKit management. The man page does not say where the report goes or what it contains.",
+ "features": [
+  "App extensions"
+ ],
+ "busy": [
+  {
+   "trigger": "Its scheduled run, once per week, when it inventories plug-in state.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "The man page describes a run once per week, so a short appearance now and then fits its design. The Apple binary is at /usr/libexec/pkreporter with signing identifier com.apple.pkreporter.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The weekly plug-in inventory and report would not be made. No source describes any effect that a user would see.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says pkreporter was first introduced in OS X 10.10. The page is dated June 22, 2014.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,96 @@
+{
+ "slug": "distnoted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the distributed notification server. It passes short broadcast messages from one running app or process to others that registered for them.",
+ "summary_basis": "documented",
+ "role": "Apps reach this service through the DistributedNotificationCenter API. A posted notification goes to a system-wide server, which sends it to every task that registered for it. On macOS 27.3, launchd keeps two kinds of instance alive: an agent that runs as the logged-in user and a daemon that runs as _distnote. These are messages between programs on one Mac, and the man page lists no configuration options.",
+ "features": [
+  "Messages between running apps (DistributedNotificationCenter)"
+ ],
+ "busy": [
+  {
+   "trigger": "An app posts many distributed notifications. Apple calls each post an expensive operation and says the server's queue can fill up.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/foundation/distributednotificationcenter.md"
+  },
+  {
+   "trigger": "An app has suspended delivery and asked the server to hold its notifications. The server then queues them until its queue is full.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/foundation/distributednotificationcenter/suspensionbehavior.md"
+  },
+  {
+   "trigger": "A faulty client app. Emacs 24.3 users on OS X 10.9 saw high distnoted use that dropped within seconds of quitting Emacs.",
+   "basis": "reported",
+   "source_url": "https://lists.gnu.org/archive/html/bug-gnu-emacs/2014-01/msg00351.html"
+  },
+  {
+   "trigger": "Steam in 2014. Several users on OS X 10.9 saw distnoted memory grow while Steam ran, in one case to over 4 GB.",
+   "basis": "reported",
+   "source_url": "https://steamcommunity.com/discussions/forum/2/35221031754365464/"
+  }
+ ],
+ "normal": "More than one distnoted process is expected, because launchd runs a system daemon and a per-user agent. In the old Emacs and Steam reports, the sign of a problem was growth that stopped when one app quit.",
+ "fixes": [
+  {
+   "step": "Quit open apps one at a time and watch distnoted in Activity Monitor. If its use drops after one app quits, that app is the likely trigger.",
+   "risk": "Unsaved work in the apps you quit can be lost.",
+   "basis": "reported",
+   "source_url": "https://steamcommunity.com/discussions/forum/2/35221031754365464/"
+  },
+  {
+   "step": "Update the app that triggers it, or report the problem to its developer. The Emacs case was fixed in Emacs, not in macOS.",
+   "risk": "A new app version can change other behavior.",
+   "basis": "reported",
+   "source_url": "https://gnu.emacs.bug.narkive.com/B6FdEbAB/bug-15946-24-3-mac-os-x-mavericks-distnoted-process"
+  },
+  {
+   "step": "Quit the distnoted process that is growing in Activity Monitor. In 2014, a user saw it restart at once with normal memory use.",
+   "risk": "Many apps rely on it, so messages can be lost and apps may misbehave. Growth can return while the triggering app runs.",
+   "basis": "reported",
+   "source_url": "https://steamcommunity.com/discussions/forum/2/35221031754365464/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and system parts that use distributed notifications would probably stop receiving them from other processes.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/foundation/distributednotificationcenter.md"
+  }
+ ],
+ "files": [],
+ "network": "Apple documents this kind of notification as working only between tasks on a single computer.",
+ "mdm": [],
+ "history": "The man page is dated July 1, 2005. Developers reported that since macOS 10.15 Catalina, observing all distributed notifications without giving a name is a privileged operation.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gnu.emacs.bug.narkive.com/B6FdEbAB/bug-15946-24-3-mac-os-x-mavericks-distnoted-process",
+   "title": "bug#15946: 24.3; Mac OS X, Mavericks, distnoted process",
+   "site": "Narkive (GNU Emacs bug list)",
+   "date": "2013-11-21",
+   "adds": "Full bug thread that traces distnoted growth to one app, with test builds and users confirming the fix.",
+   "quote": "the purpose of distnoted is to serve as a daemon to facilitate interapplication communication",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://steamcommunity.com/discussions/forum/2/35221031754365464/",
+   "title": "Steam causing memory leak on OS X Mavericks",
+   "site": "Steam Community",
+   "date": "2014-08-18",
+   "adds": "Several users link distnoted memory growth to Steam, with system call traces and workarounds.",
+   "quote": "I've also observed the behavior of distnoted growing in memory usage, only while steam is running.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

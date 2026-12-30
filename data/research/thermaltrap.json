@@ -1,0 +1,42 @@
+{
+ "slug": "thermaltrap",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows a warning to the user when the Mac's temperature exceeds usable limits.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a system application for presenting thermal warnings. It has no options, and Apple says users should not run it manually. launchd keeps it running as an agent for the logged-in user, so its presence alone does not mean the Mac is hot. Its entitlements cover system notifications and access to systemstats analysis.",
+ "features": [
+  "High temperature warnings"
+ ],
+ "busy": [],
+ "normal": "The launchd job is set to keep the process alive, so seeing it in Activity Monitor at any time is expected.",
+ "fixes": [
+  {
+   "step": "If a temperature warning appears on a Mac laptop, move it to a stable surface with good ventilation, where the air is between 50 and 95 degrees F (10 and 35 degrees C).",
+   "risk": "None known. This addresses the heat, not the process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102336"
+  },
+  {
+   "step": "If a Mac laptop gets warm without demanding work, open Activity Monitor and check CPU activity to find the app that is causing the load.",
+   "risk": "Looking is harmless. Quitting an app you find there can lose unsaved work.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102336"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The user would probably not see the thermal warnings that this app presents.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated November 10, 2016. The app is older than that: a MacRumors forum reply reports it in a fresh install of OS X 10.10.5.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

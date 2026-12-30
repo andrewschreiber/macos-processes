@@ -1,0 +1,87 @@
+{
+ "slug": "com.apple.notes.widgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the content of the Apple Notes widgets, which show a note or a folder on the Mac desktop or in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside the built-in Notes app, and it links Apple's WidgetKit framework and private Notes frameworks. Apple documents two Notes widgets for Mac: the Folder widget shows a folder, and the Note widget shows a note. In Apple's widget design, a separate process draws the widget, and the extension supplies its content when the system asks. No launchd job was found for it.",
+ "features": [
+  "Notes app",
+  "Notes widgets on the desktop",
+  "Notes widgets in Notification Center"
+ ],
+ "busy": [
+  {
+   "trigger": "A widget reload. The system reloads widgets through the day within a budget, typically 40 to 70 refreshes a day for a widget that is viewed often.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  },
+  {
+   "trigger": "Several Notes widgets in use. Each widget that the user adds has its own reload budget.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  },
+  {
+   "trigger": "Probably edits to notes, because an app can ask the system to reload its widgets when its data changes.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  }
+ ],
+ "normal": "Apple says a widget extension is not continually active, even when its widget is on screen. Short, repeated activity fits that design. Constant activity over a long time does not.",
+ "fixes": [
+  {
+   "step": "Remove the Notes widget from the desktop: click the wallpaper, choose Edit Widgets, then click the Remove button on the widget. You can add it again later.",
+   "risk": "You lose the quick view of that note or folder, and must choose it again if you add the widget back.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  },
+  {
+   "step": "Remove the Notes widget from Notification Center: open Notification Center, Control-click the widget, then choose Remove Widget.",
+   "risk": "The note or folder no longer shows in Notification Center.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  }
+ ],
+ "setting": "No switch for Notes widgets alone was found. System Settings > Desktop & Dock > Widgets > Show Widgets hides all widgets on the desktop. To stop using a Notes widget, remove it.",
+ "breaks": [
+  {
+   "what": "Notes widgets on the desktop and in Notification Center would probably stop updating or show no content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Not documented. Its entitlements allow outgoing connections and it links CloudKit, so it can probably reach iCloud for Notes data.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/notes/apdc28344070/mac",
+   "title": "Notes User Guide for Mac: Notes widgets",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's own page on the Folder and Note widgets. It does not name the process.",
+   "quote": "You can use Notes widgets to access a note or folder quickly from Notification Center or your Mac desktop.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  },
+  {
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date",
+   "title": "Keeping a widget up to date",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Explains when the system wakes any widget extension and how it limits reloads. It does not name this process.",
+   "quote": "As a result, your widget extension is not continually active, even if the widget is onscreen.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

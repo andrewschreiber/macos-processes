@@ -1,0 +1,66 @@
+{
+ "slug": "securitysubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles certificates and identities that an organization sends to a Mac through declarative device management, and reports the managed certificates back.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework, and one of several \"subscribers\" there. Published macOS Sequoia logs show it processing two configuration types, com.apple.configuration.security.certificate and com.apple.configuration.security.identity, in device scope and in user scope. The same logs show it publishing the security.certificate.list status item, which Apple describes as the list of the device's managed certificates. Its entitlements include access to the system keychain.",
+ "features": [
+  "Declarative device management",
+  "Managed certificates and identities"
+ ],
+ "busy": [
+  {
+   "trigger": "Device management processes certificate or identity configurations, or collects the managed certificate list for a status report.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "normal": "It can start even when there is no certificate to install. In a published macOS Sequoia log it started, found no certificate or identity configurations in device scope, and finished processing.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Certificates and identities sent as declarative configurations would probably not be installed or updated.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The management server would probably not get an updated list of managed certificates.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.security.certificate",
+   "effect": "Declarative configuration, not a classic profile payload. Installs a certificate from a referenced credential asset. Available from macOS 14.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/securitycertificate.md"
+  },
+  {
+   "key": "com.apple.configuration.security.identity",
+   "effect": "Declarative configuration, not a classic profile payload. Installs a certificate identity from a referenced credential asset. Available from macOS 14.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/securityidentity.md"
+  }
+ ],
+ "history": "Apple lists the certificate and identity configurations that it processes as available from macOS 14. The process itself appears in logs from macOS Sequoia published in August 2025.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Long real log excerpt that shows this process and the other subscribers at work.",
+   "quote": "Publisher SecuritySubscriber.SecurityStatus starting processing status keys",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

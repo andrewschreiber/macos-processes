@@ -1,0 +1,33 @@
+{
+ "slug": "com.apple.gpusw.paravirtualizedgraphicsgputask",
+ "pairs": [
+  [
+   "Parallels says Apple introduced the ParavirtualizedGraphics framework with macOS Big Sur 11.0. No source found says when this helper process was added.",
+   "Parallels says Apple introduced the framework with macOS Big Sur 11.0; no source found dates this helper."
+  ],
+  [
+   "Probably graphics or Metal compute work inside a running macOS virtual machine.",
+   "Probably graphics or Metal compute work in a running macOS virtual machine."
+  ],
+  [
+   "Probably accelerated graphics inside macOS virtual machines that use this framework.",
+   "Probably accelerated graphics in macOS virtual machines that use this framework."
+  ],
+  [
+   "Apple's description of the parent framework and how a virtual machine app uses it.",
+   "Apple's description of the framework and its use by a virtual machine app."
+  ],
+  [
+   "Tests of GPU features and speed in a macOS 26 guest. Does not name this process.",
+   "Tests GPU features and speed in a macOS 26 guest; does not name this process."
+  ],
+  [
+   "Source comments explain how a virtual machine app drives the framework, and what a task means there.",
+   "Source comments explain how a virtual machine app drives the framework and what a task means there."
+  ],
+  [
+   "States the host and guest macOS versions the framework needs in Parallels on Intel Macs.",
+   "Host and guest macOS versions the framework needs in Parallels on Intel Macs."
+  ]
+ ]
+}

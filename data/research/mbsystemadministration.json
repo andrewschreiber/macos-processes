@@ -1,0 +1,86 @@
+{
+ "slug": "mbsystemadministration",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A helper for Setup Assistant, the app that guides you through setting up a Mac. It configures system-level settings on the app's behalf.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and sits inside the Setup Assistant app bundle. Apple's man page says it is not meant to be invoked directly. Microsoft researchers reported in 2023 that it also passes requests from Migration Assistant to Setup Assistant, and refuses callers that lack a required entitlement. They described it as running as the hidden user _mbsetupuser, while the macOS 27.3 launchd job runs as root.",
+ "features": [
+  "Setup Assistant",
+  "Migration Assistant"
+ ],
+ "busy": [
+  {
+   "trigger": "Setting up a Mac with Setup Assistant, when system-level settings are applied. Its man page gives this as its job.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man_page/mojave/8/mbsystemadministration/"
+  },
+  {
+   "trigger": "Starting a transfer with Migration Assistant, which sends its requests to Setup Assistant through this process.",
+   "basis": "reported",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Setup Assistant would probably be unable to apply system-level settings.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man_page/mojave/8/mbsystemadministration/"
+  },
+  {
+   "what": "Migration Assistant would probably be unable to hand its transfer to Setup Assistant, because this process relays the requests.",
+   "basis": "inferred",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in OS X 10.11.1, where a blog post shows its log messages. Its man page is dated November 10, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection",
+   "title": "New macOS vulnerability, Migraine, could bypass System Integrity Protection",
+   "site": "Microsoft Security Blog",
+   "date": "2023-05-30",
+   "adds": "Explains how this process links Migration Assistant and Setup Assistant, in research on a flaw Apple has since fixed.",
+   "quote": "The MBSystemAdministration utility proxies requests from Migration Assistant to Setup Assistant.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/minhnhan-tran/macOS27-HacktinMac/issues/20",
+   "title": "Setup Assistant fails on first boot after a fresh install from the m27 installer Recovery (macpro71)",
+   "site": "GitHub",
+   "date": "2026-12-06",
+   "adds": "Traces a setup hang on an unofficial macOS 27 build to a stuck NTFS mount that blocked this process.",
+   "quote": "mbsystemadministration is no longer blocked on the disk-image attach.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://glvnst.tumblr.com/post/131705224306/os-x-v10111-frozen-login-andor-blank-screen",
+   "title": "OS X v10.11.1 - Frozen Login and/or Blank Screen After Login",
+   "site": "galvanist",
+   "date": "2015",
+   "adds": "Old login freeze with log lines from this process. The author's workaround disables a system daemon and is unverified.",
+   "quote": "mbsystemadministration[272]: open on (null)/Library/Preferences/com.apple.HIToolbox.plist: File exists",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

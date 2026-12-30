@@ -1,0 +1,21 @@
+{
+ "slug": "batterysettingsintentsextension",
+ "pairs": [
+  [
+   "Probably provides the Battery settings actions and controls that other parts of macOS, such as Shortcuts, can use, including changes to the power mode.",
+   "Probably provides Battery settings actions and controls, including power mode changes, to other parts of macOS, such as Shortcuts."
+  ],
+  [
+   "It is a sandboxed Apple app extension in the system ExtensionKit folder. It links AppIntents, Apple's framework for offering app actions to the system, and WidgetKit. It also links LowPowerMode and PowerUI, and its entitlements cover battery data and updating the power mode preference. No Apple page found describes this process, so its exact list of actions is not confirmed.",
+   "This sandboxed Apple app extension in the system ExtensionKit folder links AppIntents (Apple's framework for offering app actions to the system), WidgetKit, LowPowerMode and PowerUI, with entitlements for battery data and updating the power mode preference. No Apple page found describes it, so its exact list of actions is not confirmed."
+  ],
+  [
+   "Battery actions or controls offered outside System Settings, such as a power mode switch, would probably stop responding.",
+   "Battery actions or controls outside System Settings, such as a power mode switch, would probably stop responding."
+  ],
+  [
+   "Detailed report on High Power Mode in macOS 26.5.1. Lists this extension among the files that contain the string HighPowerMode.",
+   "Detailed report on High Power Mode in macOS 26.5.1; lists this extension among files containing the string HighPowerMode."
+  ]
+ ]
+}

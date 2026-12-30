@@ -1,0 +1,17 @@
+{
+ "slug": "shortcutliveactivitywidgetextension",
+ "pairs": [
+  [
+   "Probably draws the Live Activity that the Shortcuts app shows for a shortcut. It is a widget extension inside Shortcuts.",
+   "Widget extension inside Shortcuts that probably draws the Live Activity the app shows for a shortcut."
+  ],
+  [
+   "The extension ships inside Shortcuts.app and runs in the app sandbox. It links ActivityKit, WidgetKit and SwiftUI, the Apple frameworks for Live Activities and widgets. Its entitlements include private Live Activity session rights and access to a Shortcuts service, com.apple.siri.VoiceShortcuts.xpc. No launchd job is known for it, and no public description by Apple was found.",
+   "Sandboxed, it links ActivityKit, WidgetKit and SwiftUI, and its entitlements include private Live Activity session rights and access to the Shortcuts service com.apple.siri.VoiceShortcuts.xpc. No launchd job is known for it, and no public description by Apple was found."
+  ],
+  [
+   "Live Activities from the Shortcuts app would probably not be drawn.",
+   "Shortcuts Live Activities would probably not be drawn."
+  ]
+ ]
+}

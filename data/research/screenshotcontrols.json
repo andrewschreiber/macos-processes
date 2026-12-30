@@ -1,0 +1,45 @@
+{
+ "slug": "screenshotcontrols",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the Screenshot buttons that you can add to Control Center or the menu bar. It is an extension inside Apple's Screenshot app.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension stored inside Screenshot.app, not a launchd job. It links WidgetKit, SwiftUI and AppIntents, which fits an extension that provides controls. It is sandboxed and holds a private Apple entitlement for screen capture. No Apple page or article that names this process was found.",
+ "features": [
+  "Screenshot app",
+  "Control Center",
+  "Menu bar controls"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Screenshot, Custom Capture and Custom Recording buttons in Control Center or the menu bar would probably stop working.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A MacMost tutorial from October 2025 shows Screenshot controls in Control Center on macOS Tahoe. It does not name this process, and no source found says when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://macmost.com/10-tips-to-customize-control-center-on-your-mac.html",
+   "title": "10 Tips To Customize Control Center On Your Mac",
+   "site": "MacMost",
+   "date": "2025-10-15",
+   "adds": "Shows how to add Screenshot buttons and set their capture area, destination, timer and pointer. Does not name the process.",
+   "quote": "Here you can have a simple button that starts a screenshot, but you can also do Custom Capture and Custom Recording.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

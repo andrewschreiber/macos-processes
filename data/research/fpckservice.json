@@ -1,0 +1,133 @@
+{
+ "slug": "fpckservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs FPCK, the consistency check for File Provider, the system behind iCloud Drive and other cloud folders. It compares files on disk with File Provider's records and can repair mismatches.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private FileProviderDaemon framework, next to the fileproviderd daemon. A log examined by The Eclectic Light Company showed fileproviderd launching FPCK during a check. The fileproviderctl tool has check and repair commands, and its help text describes both as \"run FPCK\". The Eclectic Light Company compares FPCK to fsck, the disk checking tool.",
+ "features": [
+  "iCloud Drive",
+  "Third-party cloud storage that uses File Provider",
+  "Cloud locations in Finder",
+  "fileproviderctl check and repair commands"
+ ],
+ "busy": [
+  {
+   "trigger": "A scheduled job named com.apple.FileProvider.maintenance.fpck-repair lists fileproviderd and FPCKService. One guide found it set to run at most once a day and only on external power (macOS 27.0.1).",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/fileproviderd-mac"
+  },
+  {
+   "trigger": "Someone, or an app, runs fileproviderctl check or fileproviderctl repair.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/"
+  },
+  {
+   "trigger": "Probably a very large number of files in cloud folders, because a check goes through them. Published checks covered from 17,470 to 159,988 files.",
+   "basis": "inferred",
+   "source_url": "https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/"
+  }
+ ],
+ "normal": "A few failed files in a check do not prove a sync fault. The Eclectic Light Company saw 23 of 17,470 files fail on an iCloud Drive with no apparent problems, and 19 still failed after a repair.",
+ "fixes": [
+  {
+   "step": "Run \"fileproviderctl check -v -o [outputFilePath]\" in Terminal to get a report of files with broken invariants.",
+   "risk": "The report is hard to interpret. Checks can end with FPCKDomain error 65, and healthy setups can show failures.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/"
+  },
+  {
+   "step": "If the check shows failures and sync is misbehaving, run \"fileproviderctl repair -v -o [outputFilePath]\". Then run the check again.",
+   "risk": "It changes File Provider's state, so back up first. In published tests it fixed only some files, or the failures came back.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/"
+  },
+  {
+   "step": "If fileproviderd trouble returns after a repair, one user fixed it by turning iCloud Drive off and on, then signing out of iCloud and back in.",
+   "risk": "Everything syncs again, with high CPU use meanwhile. The user ended up with duplicated contacts and calendars. Confirm that files are uploaded first.",
+   "basis": "reported",
+   "source_url": "https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the File Provider consistency check and repair, both scheduled and started by hand. Mismatches between disk and File Provider records could then stay unnoticed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The check and repair commands that run FPCK were already in fileproviderctl in macOS 14.3.1. macOS 14.4 added an option to run the check in an XPC service or in the daemon, with the daemon as default.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/",
+   "title": "iCloud Drive, File Provider and FPCK",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-04",
+   "adds": "Tests check and repair on a working iCloud Drive and reads the log while FPCK runs.",
+   "quote": "there already is a File Provider Consistency Check service, FPCK, intended to be analogous to fsck",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.ribbonmac.com/guides/fileproviderd-mac",
+   "title": "What Is fileproviderd on Mac? The Cloud Storage Daemon",
+   "site": "Ribbon",
+   "date": "2026-11-15",
+   "adds": "Shows the scheduled job that names FPCKService, with its interval and power condition.",
+   "quote": "fpck is the consistency check tool, and the scheduled job earlier in this page names its service half, FPCKService.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/momenbasel/PureMac/issues/142",
+   "title": "[Bug] Cleanup appears to corrupt iCloud Drive File Provider metadata and causes severe Finder copy delays",
+   "site": "GitHub",
+   "date": "2026-07-27",
+   "adds": "FPCK results before and after a repair, in a bug where a cleanup app damaged File Provider state.",
+   "quote": "FPCK failed completing: Error Domain=FPCKDomain Code=65",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/",
+   "title": "Fixing fileproviderd on macOS Tahoe",
+   "site": "FlohGro",
+   "date": "2026-02-11",
+   "adds": "One user's full path from failed checks to a working fix, with the side effects.",
+   "quote": "disk <-> FSSnapshot failed on 174/159988 files.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://ivahorn.dev/fileproviderctl-changes-macos-14.4/",
+   "title": "fileproviderctl Changes in macOS 14.4",
+   "site": "ivahorn.dev",
+   "date": "2024-03-11",
+   "adds": "Compares the fileproviderctl help text before and after macOS 14.4, including the FPCK options.",
+   "quote": "launch in XPC Service vs daemon (default)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

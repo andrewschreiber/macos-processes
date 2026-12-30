@@ -1,0 +1,22 @@
+{
+ "slug": "selectperson_ios",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS 26\" (null) is about this process (score 0/2). Lists this extension beside the other PeopleViewService extensions in macOS 26. It gives no explanation. Quote: com.apple.PeopleViewService.SelectPerson-iOS(1.0)",
+   "url": "https://gist.github.com/zaxbux/c38043dd8750fbddeff3ec8e2bb230ae",
+   "verdict": "overstated",
+   "why": "The quoted line is on the page, in Dock.md under the extensions section. But the page shows only one other PeopleViewService extension, PeopleWidget-macOS, and it is elsewhere in the list, not beside this one. The page gives no explanation of either.",
+   "fix": "Lists this extension's identifier and version among macOS 26 extensions, along with PeopleWidget-macOS from the same app. It gives no explanation.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

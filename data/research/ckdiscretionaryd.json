@@ -1,0 +1,50 @@
+{
+ "slug": "ckdiscretionaryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages scheduling for legacy discretionary CloudKit operations, meaning iCloud database work from apps that the system can run at a time it chooses.",
+ "summary_basis": "documented",
+ "role": "The man page calls it the CloudKit Discretionary Daemon and says it has no configuration options and should not be run by hand. Apple's CKOperation documentation says discretionary operations are scheduled for an optimal time according to battery level and other factors. It runs as a launchd agent for the logged-in user. Its entitlements allow it to use the system's activity scheduler, which fits that job.",
+ "features": [
+  "iCloud",
+  "Apps that store or sync data with CloudKit"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when apps have queued discretionary CloudKit operations and the system decides it is a good time to run them.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/cloudkit/ckoperation.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, low-priority CloudKit work from apps that still use the legacy scheduling would be delayed or not run.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated January 22, 2019. The copy in macOS 27.3 still has that date and describes the scheduling it manages as legacy.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/ckdiscretionaryd/",
+   "title": "ckdiscretionaryd",
+   "site": "Shindan Knowledge Base",
+   "date": null,
+   "adds": "Shows that the same daemon exists on iOS, at the same path, where it runs as the mobile user.",
+   "quote": "ckdiscretionaryd is the system daemon that tells manages legacy discretionary CKOperation scheduling.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

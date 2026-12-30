@@ -1,0 +1,109 @@
+{
+ "slug": "facetimemessagestored",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Stores carrier voicemails, Live Voicemails and FaceTime video messages for the logged-in user, including the copies that the Phone app shows on a Mac.",
+ "summary_basis": "documented",
+ "role": "It runs as a per-user launchd agent and keeps messages in a local database, with the audio and video files beside it. Apple's ftmstool man page describes a tool that creates, reads, edits and deletes the messages this process stores. Its launchd job and entitlements include Apple push, identity services messaging and CloudKit access. Developers who examined live Macs report that it copies voicemails from the iPhone to the Mac on macOS 26 and later.",
+ "features": [
+  "Phone app",
+  "Voicemail",
+  "Live Voicemail",
+  "FaceTime video messages"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Voicemails and FaceTime video messages would probably stop arriving or updating on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.FaceTime/com.apple.facetimemessagestored/Data Store/FaceTimeMessageStore-local.sqlitedb",
+   "note": "Core Data SQLite database of messages, reported on macOS 26 and later. Recent records may be only in the write-ahead log beside it.",
+   "source_url": "https://github.com/mattt/iMCP/issues/252"
+  },
+  {
+   "path": "Assets folder beside the database",
+   "note": "Message audio and video files, named by record ID. Reported types are .amr, .m4a and .MOV. On macOS 27, carrier voicemails were seen as audio-only .MOV files.",
+   "source_url": "https://github.com/mattt/iMCP/pull/253"
+  }
+ ],
+ "network": "Its launchd services and entitlements point to Apple push notifications, Apple identity services messaging and iCloud (CloudKit). These probably deliver and sync messages. No source found lists the servers it contacts.",
+ "mdm": [],
+ "history": "The man page for its companion tool, ftmstool, says the tool first appeared in iOS 17.0, watchOS 10.0 and macOS 16.0. Developers report the voicemail store on Macs from macOS 26, with its Phone app.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/mattt/iMCP/issues/252",
+   "title": "Feature request: Visual Voicemail service (list, transcripts, and audio for carrier and FaceTime voicemails)",
+   "site": "GitHub",
+   "date": "2026-09-28",
+   "adds": "Describes the database, its message table and the media file layout, checked on a live Mac.",
+   "quote": "On macOS 26+, the facetimemessagestored daemon mirrors carrier and FaceTime voicemails into a CoreData store at",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/mattt/iMCP/pull/253",
+   "title": "Add Visual Voicemail service",
+   "site": "GitHub",
+   "date": "2026-09-28",
+   "adds": "Reports tests on macOS 27.2, including the changed carrier voicemail format and missing transcripts.",
+   "quote": "The facetimemessagestored daemon mirrors voicemails into a Core Data SQLite store inside the FaceTime group container",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://manp.gs/mac/1/ftmstool",
+   "title": "FTMSTOOL(8)",
+   "site": "manp.gs",
+   "date": "2024-12-31",
+   "adds": "Copy of Apple's man page for the companion command-line tool. It names the message types stored.",
+   "quote": "ftmstool is program that can be used to create, read, edit, and delete messages stored by facetimemessagestored.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/arraypress/swift-call-log",
+   "title": "arraypress/swift-call-log",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows how the voicemail store sits next to call history, and that reading it needs Full Disk Access.",
+   "quote": "Group Containers/group.com.apple.FaceTime/com.apple.facetimemessagestored/Data Store/FaceTimeMessageStore-local.sqlitedb",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/abrignoni/iLEAPP/pull/2652",
+   "title": "Add FaceTime Messages",
+   "site": "GitHub",
+   "date": "2026-11-01",
+   "adds": "Forensic parser for the same database on iOS, with tests on how records match media files.",
+   "quote": "Adds FaceTime Messages, read from FaceTimeMessageStore-local.sqlitedb, which nothing parsed before.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

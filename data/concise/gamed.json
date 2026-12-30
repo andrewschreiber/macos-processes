@@ -1,0 +1,65 @@
+{
+ "slug": "gamed",
+ "pairs": [
+  [
+   "Runs Game Center in the background: sign-in, player profile, friends, achievements, leaderboards, invitations and multiplayer matchmaking for games that use Apple's GameKit.",
+   "Runs Game Center sign-in, profiles, friends, achievements, leaderboards, invitations and multiplayer matchmaking for games that use Apple's GameKit."
+  ],
+  [
+   "gamed is a launchd agent that runs as the logged-in user. It offers its service to other processes under the name com.apple.gamed. It also has Mach services for Apple push notifications and for Game Center notifications, so it can be started on demand when no game is open. Its entitlements cover iCloud, Apple Account and contacts access.",
+   "This launchd agent runs as the logged-in user and offers the service com.apple.gamed, plus Mach services for Apple push and Game Center notifications. Its entitlements cover iCloud, Apple Account and contacts access."
+  ],
+  [
+   "Users were already asking about gamed in OS X Mavericks, when it was part of GameKit.framework. On macOS 27.3 it is at /usr/libexec/gamed.",
+   "Users already asked about it in OS X Mavericks, when it was part of GameKit.framework. On macOS 27.3 it is at /usr/libexec/gamed."
+  ],
+  [
+   "It is launched on demand, so it can run when no game is open. One network monitoring site notes that no normal traffic range has been published for it.",
+   "It launches on demand, even when no game is open. One network monitoring site notes that no normal traffic range has been published."
+  ],
+  [
+   "Reported to connect to Apple's Game Center and GameKit servers, Apple Account authentication and the Apple Push Notification service. Some of the traffic may appear under apsd or nsurlsessiond. The source says Apple has not published a complete host list.",
+   "Reported to connect to Apple's Game Center and GameKit servers, Apple Account authentication and the Apple Push Notification service. Some traffic may appear under apsd or nsurlsessiond. The source says Apple has not published a complete host list."
+  ],
+  [
+   "Signing in to Game Center or verifying the account.",
+   "Signing in or verifying the account."
+  ],
+  [
+   "Handling challenges and invitations, finding matches and joining multiplayer sessions.",
+   "Handling challenges and invitations, matchmaking and joining multiplayer sessions."
+  ],
+  [
+   "You are signed out of Game Center until you sign in again. Apple's page does not say which features stop working.",
+   "Signs you out until you sign in again. Apple's page does not say which features stop working."
+  ],
+  [
+   "If you want to stay signed in but do not want nearby invitations, turn off Nearby Players in System Settings > Game Center.",
+   "To stay signed in without nearby invitations, turn off Nearby Players in System Settings > Game Center."
+  ],
+  [
+   "Nearby players in the same game can no longer invite you over Wi-Fi or Bluetooth. No source shows that this lowers the load of gamed.",
+   "Nearby players in the same game cannot invite you over Wi-Fi or Bluetooth. No source shows that this lowers the load."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system disables Game Center. macOS 10.13 and later.",
+   "In com.apple.applicationaccess, false disables Game Center. macOS 10.13 and later."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system prohibits multiplayer gaming. macOS 10.13 and later.",
+   "In com.apple.applicationaccess, false prohibits multiplayer gaming. macOS 10.13 and later."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system prohibits adding friends to Game Center. macOS 10.13 and later.",
+   "In com.apple.applicationaccess, false prohibits adding Game Center friends. macOS 10.13 and later."
+  ],
+  [
+   "Lists the reasons for its network traffic and how to measure it. Published by the maker of a network monitor.",
+   "A network monitor maker's list of reasons for the traffic and how to measure it."
+  ],
+  [
+   "Background on the 2021 gamed flaw and its disclosure. It covers iOS, not macOS.",
+   "Background on the 2021 gamed flaw and its disclosure, covering iOS, not macOS."
+  ]
+ ]
+}

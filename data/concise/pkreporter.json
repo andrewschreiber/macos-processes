@@ -1,0 +1,25 @@
+{
+ "slug": "pkreporter",
+ "pairs": [
+  [
+   "pkreporter is a small command-line tool that launchd runs as an agent for the logged-in user. It uses Apple's PlugInKit framework, and its man page points to pluginkit(8) as related. Its entitlements include a private one for PlugInKit management. The man page does not say where the report goes or what it contains.",
+   "A command-line tool that launchd runs as an agent for the logged-in user, it uses Apple's PlugInKit framework, has a private entitlement for PlugInKit management, and is related to pluginkit(8). Its man page does not say where the report goes or what it contains."
+  ],
+  [
+   "The man page says pkreporter was first introduced in OS X 10.10. The page is dated June 22, 2014.",
+   "The man page, dated June 22, 2014, says pkreporter first appeared in OS X 10.10."
+  ],
+  [
+   "The man page describes a run once per week, so a short appearance now and then fits its design. The Apple binary is at /usr/libexec/pkreporter with signing identifier com.apple.pkreporter.",
+   "A short weekly appearance fits its design. The Apple binary is /usr/libexec/pkreporter, with signing identifier com.apple.pkreporter."
+  ],
+  [
+   "Its scheduled run, once per week, when it inventories plug-in state.",
+   "Its scheduled weekly run."
+  ],
+  [
+   "The weekly plug-in inventory and report would not be made. No source describes any effect that a user would see.",
+   "The weekly inventory and report would not be made; no source describes any effect a user would see."
+  ]
+ ]
+}

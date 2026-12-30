@@ -1,0 +1,65 @@
+{
+ "slug": "systemstatusd",
+ "pairs": [
+  [
+   "Tracks which apps are using the microphone, recording the screen or using location, and passes that status on so macOS can show its privacy indicators in the menu bar.",
+   "Tracks which apps use the microphone, screen recording or location, so macOS can show its privacy indicators in the menu bar."
+  ],
+  [
+   "It is a root daemon in the private SystemStatusServer framework, and Apple has no man page for it. One admin's log excerpt shows coreaudiod reporting a recording client, then systemstatusd updating its media data with the app that is recording. Its Mach services include one for publishers and one for activity attribution. A developer's report says it publishes an update when a screen capture stream starts or stops, and Control Center then works out which app to show.",
+   "This root daemon in the private SystemStatusServer framework has no Apple man page; its Mach services include one for publishers and one for activity attribution. One admin's log excerpt shows coreaudiod reporting a recording client, then systemstatusd updating its media data with the recording app."
+  ],
+  [
+   "A Mac admin's 2022 post says the SystemStatusServer framework, which runs this daemon, was new in macOS Monterey (12).",
+   "A Mac admin's 2022 post says the SystemStatusServer framework was new in macOS Monterey (12)."
+  ],
+  [
+   "An app that starts and stops a new screen capture stream for every screenshot. Each start and stop is a status change that the daemon publishes.",
+   "An app that starts and stops a new screen capture stream for every screenshot, since the daemon publishes each change."
+  ],
+  [
+   "Short-lived screen capture helpers whose app name it cannot resolve. One user linked repeated name lookup failures in the log to sustained high CPU with Codex Desktop's Chronicle feature.",
+   "Short-lived screen capture helpers whose app name it cannot resolve. One user linked repeated lookup failures in the log to sustained high CPU with Codex Desktop's Chronicle feature."
+  ],
+  [
+   "If screenpipe is running, set its disableScreenshots option to true. One user's tests showed the combined CPU use of the macOS daemons, including this one, fall sharply.",
+   "If screenpipe is running, set its disableScreenshots option to true. In one user's tests, the combined CPU use of the macOS daemons, including this one, fell sharply."
+  ],
+  [
+   "screenpipe no longer saves images. Its text capture stays on.",
+   "screenpipe stops saving images but still captures text."
+  ],
+  [
+   "If Recording Indicator Utility was used to hide the dot, turn the indicator back on in that app. Users in the thread saw CPU use in locationd, coreaudiod and replayd return to normal.",
+   "If Recording Indicator Utility hides the dot, turn the indicator back on there. Users in the thread saw CPU use in locationd, coreaudiod and replayd return to normal."
+  ],
+  [
+   "The recording indicator shows again. Two users also restarted, so save open work first.",
+   "The recording indicator returns. Two users also restarted, so save open work first."
+  ],
+  [
+   "The dot that shows an audio recording no longer appears, so a user gets no menu bar warning that the microphone is in use.",
+   "The audio recording dot no longer appears, so nothing in the menu bar warns that the microphone is in use."
+  ],
+  [
+   "locationd, coreaudiod and replayd may use a lot of CPU. Users of a utility that hides the indicator reported this after updating to macOS 15.4.",
+   "locationd, coreaudiod and replayd may use a lot of CPU, as users of an indicator-hiding utility reported after updating to macOS 15.4."
+  ],
+  [
+   "The launchd job that starts the daemon. A developer found that System Integrity Protection blocks deleting it.",
+   "The daemon's launchd job. A developer found that System Integrity Protection blocks deleting it."
+  ],
+  [
+   "Log lines, CPU and power readings that tie high CPU to short-lived capture helpers.",
+   "Logs, CPU and power readings tying high CPU to short-lived capture helpers."
+  ],
+  [
+   "Traces the chain from capture streams to Control Center and opendirectoryd, with tests of several settings.",
+   "Traces capture streams to Control Center and opendirectoryd, and tests several settings."
+  ],
+  [
+   "Shows side effects of hiding the indicator, and the developer's command to load the daemon again.",
+   "Side effects of hiding the indicator, and the developer's command to reload the daemon."
+  ]
+ ]
+}

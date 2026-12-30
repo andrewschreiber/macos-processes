@@ -1,0 +1,70 @@
+{
+ "slug": "ssmenuagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the Screen Sharing menu bar item, which tells the user that someone is viewing or controlling this Mac remotely.",
+ "summary_basis": "reported",
+ "role": "It runs as the logged-in user, started by the launchd agent com.apple.screensharing.menuextra. It is stored in the same RemoteManagement folder as Apple's remote management tools. Mac admins connect it with the notice that appears during Apple Remote Desktop and Screen Sharing sessions. Its entitlements also cover contacts, notification alerts and screen sharing invitations, so it probably has a part in invitations too.",
+ "features": [
+  "Screen Sharing",
+  "Remote Management",
+  "Apple Remote Desktop",
+  "Menu bar"
+ ],
+ "busy": [
+  {
+   "trigger": "A management tool blocks or kills the process. Admins on macOS 12 saw it relaunch again and again, with the menu bar icon reappearing.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679"
+  }
+ ],
+ "normal": "On macOS 12, an admin reported that the Screen Sharing icon appears in the menu bar during a remote session and stays until sharing stops. If you see it and do not expect a session, check who has access in Sharing settings.",
+ "fixes": [
+  {
+   "step": "If the menu bar icon keeps reappearing or Remote Desktop is unreliable, check whether a management rule, such as Jamf Restricted Software, blocks SSMenuAgent. Remove that rule.",
+   "risk": "The user will see the screen sharing notice again. Some admins needed a restart to get remote access working after a block.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679"
+  },
+  {
+   "step": "If nobody should view this Mac remotely, open System Settings > General > Sharing. Turn off Screen Sharing, and Remote Management if it is on.",
+   "risk": "Other people and admins can no longer connect to this Mac's screen with these services. On a work Mac, ask IT first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac"
+  }
+ ],
+ "setting": "System Settings > General > Sharing: turn off Screen Sharing and Remote Management. This turns off remote viewing itself. No source found describes a supported switch for only the notice.",
+ "breaks": [
+  {
+   "what": "Apple Remote Desktop access can become unreliable or stop working. Several admins saw this after they blocked the process.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679"
+  },
+  {
+   "what": "The user probably loses the menu bar sign that someone is viewing or controlling the screen.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections and use of Apple's private identity and messaging services (IDS). No source found says which servers it contacts or when.",
+ "mdm": [],
+ "history": "Admins discussed the process by name in January 2022, on macOS 12. One admin reported that macOS 12.3 dropped the pop-up about remote control and kept only the menu bar icon.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679",
+   "title": "macOS Monterey - \"Your screen is being observed\" lockscreen has evolved to a menu bar notification",
+   "site": "Jamf Nation Community",
+   "date": "2021-10-20",
+   "adds": "Several admins describe the notice, their attempts to block SSMenuAgent, and the remote access problems that followed.",
+   "quote": "block the process called SSMenuAgent.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

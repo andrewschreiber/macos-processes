@@ -1,0 +1,89 @@
+{
+ "slug": "locate.updatedb",
+ "pairs": [
+  [
+   "Builds the file name database that the locate command searches in Terminal. When its launchd job is enabled, it typically runs once a week.",
+   "Builds the file name database that the locate command searches, typically once a week when its launchd job is enabled."
+  ],
+  [
+   "It is a shell script in Apple's published source. It walks the file system with find and writes the result to /var/db/locate.database. When root starts it, it runs itself again as the unprivileged user nobody, so files that nobody cannot read are left out. The database holds file names and paths, and it is separate from the Spotlight index.",
+   "This shell script walks the file system with find and writes file names and paths to /var/db/locate.database. When root starts it, it reruns itself as the unprivileged user nobody, so files that nobody cannot read are left out."
+  ],
+  [
+   "One developer reports that Apple shipped the update as a launchd job, disabled by default, in Mac OS X 10.6. Earlier versions ran it from the weekly periodic script.",
+   "One developer reports that Mac OS X 10.6 made the update a launchd job, disabled by default; earlier versions used the weekly periodic script."
+  ],
+  [
+   "During a rebuild, find, sort and tr processes owned by the user nobody are expected. One writer's first build took a couple of minutes for over a million files. Another user's update on an old system took hours.",
+   "During a rebuild, expect find, sort and tr processes owned by nobody. One writer's first build took a couple of minutes for over a million files; another user's update on an old system took hours."
+  ],
+  [
+   "The weekly rebuild. Apple's published job file schedules it for Saturday at 3:15 AM.",
+   "The weekly rebuild, set for Saturday at 3:15 AM in Apple's published job file."
+  ],
+  [
+   "The database file is missing. Apple's published job file has a keep-alive condition tied to the absence of /var/db/locate.database, so an enabled job builds it again.",
+   "The database file is missing. In Apple's published job file, a keep-alive condition makes an enabled job rebuild /var/db/locate.database when it is absent."
+  ],
+  [
+   "A scan of a very large number of files. One user saw an update take close to five hours on an SSD, on an old version of Mac OS X.",
+   "A scan of very many files. One user saw an update take close to five hours on an SSD, on an old Mac OS X version."
+  ],
+  [
+   "If you do not use locate, turn its job off with: sudo launchctl disable system/com.apple.locate. This stops future launches, not a rebuild that is already running.",
+   "If you do not use locate, turn its job off with: sudo launchctl disable system/com.apple.locate. This does not stop a rebuild already running."
+  ],
+  [
+   "The database is no longer refreshed, so locate gives old results or none. This command was not confirmed on macOS 27.",
+   "locate gives old results or none. Command not confirmed on macOS 27."
+  ],
+  [
+   "If the scan covers folders you do not need, set PRUNEPATHS in /etc/locate.rc to exclude them. Keep the default excluded paths in the new value.",
+   "To exclude folders you do not need, set PRUNEPATHS in /etc/locate.rc, keeping the default excluded paths in the new value."
+  ],
+  [
+   "locate no longer finds files in the excluded folders. A wrong SEARCHPATHS or FILESYSTEMS value can produce an empty database.",
+   "locate no longer finds files in excluded folders. A wrong SEARCHPATHS or FILESYSTEMS value can produce an empty database."
+  ],
+  [
+   "If locate results are out of date, start a rebuild by hand: sudo /usr/libexec/locate.updatedb",
+   "If locate results are out of date, rebuild by hand: sudo /usr/libexec/locate.updatedb"
+  ],
+  [
+   "It scans the disk again. The writer's first build took a couple of minutes for over a million files.",
+   "Scans the disk again."
+  ],
+  [
+   "The locate command finds nothing if the database was never built, and misses newer files if it is old.",
+   "locate finds nothing if the database was never built, and misses newer files if it is old."
+  ],
+  [
+   "Spotlight does not depend on it, because it keeps its own index.",
+   "Spotlight does not depend on it and keeps its own index."
+  ],
+  [
+   "The default database. Apple's published script installs it as readable by all users.",
+   "The default database, which Apple's published script makes readable by all users."
+  ],
+  [
+   "Configuration file: which paths and file systems are included or excluded.",
+   "Configures which paths and file systems are included or excluded."
+  ],
+  [
+   "The launchd job that runs it. It is marked disabled in Apple's published source.",
+   "The launchd job, marked disabled in Apple's published source."
+  ],
+  [
+   "Shows how to enable the job, force a refresh, and why Home folders are mostly missing from results.",
+   "Shows how to enable the job, force a refresh, and why Home folders are mostly missing."
+  ],
+  [
+   "The script itself, with the switch to user nobody and the default excluded paths.",
+   "The script itself, including the default excluded paths."
+  ],
+  [
+   "Traces an hours-long find process to the locate update on old Mac OS X versions.",
+   "Traces an hours-long find process to the update on old Mac OS X versions."
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "installcoordinationd",
+ "pairs": [
+  [
+   "Probably coordinates app installs and updates, such as those from the App Store. It tracks each install's progress and starts the install when the download is ready.",
+   "Probably coordinates app installs and updates, such as App Store ones, tracking progress and starting the install once downloaded."
+  ],
+  [
+   "An App Store app update is downloading or installing. A Mac log shows the daemon tracking progress and then starting the install.",
+   "An App Store app update is downloading or installing, as seen in a Mac log."
+  ],
+  [
+   "If an App Store install fails with \"Coordinated install exists with different intent\", install pending macOS updates and try again. One affected user said software updates and time solved it.",
+   "If an App Store install fails with \"Coordinated install exists with different intent\", install pending macOS updates and retry. One affected user said updates and time solved it."
+  ],
+  [
+   "It may not help. The report is from one user and gives no confirmed cause.",
+   "May not help; one user's report, no confirmed cause."
+  ],
+  [
+   "If App Store installs still fail, remove TestFlight fully and reinstall it. One user in the same thread said this resolved the problem.",
+   "If App Store installs still fail, fully remove and reinstall TestFlight, which one user in the same thread said resolved the problem."
+  ],
+  [
+   "Install the affected app with mas, a command line tool for the App Store. Two users in the same thread said it helped.",
+   "Install the affected app with mas, an App Store command line tool, which two users in the same thread said helped."
+  ],
+  [
+   "mas is third-party software. This works around the failed install and does not fix the cause.",
+   "Third-party software; a workaround that does not fix the cause."
+  ],
+  [
+   "App Store installs and updates would probably fail or stall, because the daemon handles the install step for them.",
+   "App Store installs and updates would probably fail or stall."
+  ],
+  [
+   "Installs of managed apps may also fail. The daemon holds an entitlement for managed app installs.",
+   "Managed app installs may also fail, as the daemon holds an entitlement for them."
+  ],
+  [
+   "Raw Mac log of the daemon handling an App Store update, step by step.",
+   "Raw, step-by-step Mac log of an App Store update."
+  ],
+  [
+   "Users on macOS 26 compare workarounds for a coordinated install error. The daemon itself is not named.",
+   "macOS 26 users compare workarounds for a coordinated install error; the daemon is not named."
+  ]
+ ]
+}

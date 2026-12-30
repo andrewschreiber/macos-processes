@@ -1,0 +1,121 @@
+{
+ "slug": "systemmigrationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background daemon that carries out Mac migrations. It serves requests from Setup Assistant when you move accounts, apps, files and settings to a Mac.",
+ "summary_basis": "reported",
+ "role": "It runs as root and offers several Mach services. Microsoft researchers found that Migration Assistant does not call it directly: requests pass through Setup Assistant. The daemon only accepts callers with a private Apple entitlement. It holds com.apple.rootless.install.heritable, which lets its child processes write to locations protected by System Integrity Protection, so unexpected child processes deserve attention.",
+ "features": [
+  "Migration Assistant",
+  "Setup Assistant",
+  "Time Machine"
+ ],
+ "busy": [
+  {
+   "trigger": "A migration to or from this Mac is running. Apple says large transfers might need hours to complete and may pause now and then.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/102613"
+  },
+  {
+   "trigger": "Some users see it running after startup with a Time Machine drive connected, with no migration in progress. The drive then may refuse to eject.",
+   "basis": "reported",
+   "source_url": "https://www.mac-forums.com/threads/ejecting-external-drive.380385/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Time Machine drive will not eject and no migration or backup is running, find systemmigrationd in Activity Monitor, choose Quit (not Force Quit), then eject the drive.",
+   "risk": "Quitting it during a migration could interrupt the transfer. An administrator password may be needed. One user saw it return after starting up with the drive connected.",
+   "basis": "reported",
+   "source_url": "https://www.mac-forums.com/threads/ejecting-external-drive.380385/"
+  },
+  {
+   "step": "If a migration seems stuck, let it continue for several hours first. Before a new attempt, turn off VPN, firewall and antivirus software on both Macs, as Apple advises.",
+   "risk": "The Macs have less protection while that software is off. Turn it on again after the transfer.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102613"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Transfers with Migration Assistant or Setup Assistant would probably fail, because Setup Assistant hands migration requests to this daemon.",
+   "basis": "inferred",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/SystemMigration/Queue",
+   "note": "Queue of migration requests, protected by System Integrity Protection. The daemon renames a request to In-Flight while it handles it. Described by Microsoft in 2023.",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/"
+  }
+ ],
+ "network": "Apple says Migration Assistant picks the fastest link to the other Mac: direct Wi-Fi, infrastructure Wi-Fi, Ethernet or Thunderbolt. The daemon's Wi-Fi entitlements fit this, but no source shows which process opens the connections.",
+ "mdm": [
+  {
+   "key": "com.apple.systemmigration: CustomBehavior",
+   "effect": "Sets custom source and target paths for a system migration. Apple's example maps folders from a Windows computer. Available since macOS 10.12.4.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemmigration.md"
+  },
+  {
+   "key": "com.apple.configuration.migration-assistant.settings",
+   "effect": "Declaration that configures Migration Assistant during Setup Assistant on supervised Macs. It can require or exclude paths, exclude accounts, and control migration of privacy settings. Needs macOS 26.4 or later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/migrationassistantsettings.md"
+  }
+ ],
+ "history": "In May 2023 Microsoft described a System Integrity Protection bypass, named Migraine, that worked through this daemon's child processes. Apple had fixed it on May 18, 2023.",
+ "cves": [
+  {
+   "id": "CVE-2023-32369",
+   "component": "libxpc",
+   "impact": "An app may be able to modify protected parts of the file system.",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/",
+   "title": "New macOS vulnerability, Migraine, could bypass System Integrity Protection",
+   "site": "Microsoft Security Blog",
+   "date": "2023-05-30",
+   "adds": "Explains how migration requests reach the daemon, why its child processes matter, and what defenders can watch for.",
+   "quote": "We discovered its parent process is systemmigrationd, which is a daemon designed to handle migration scenarios",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/ejecting-external-drive.380385/",
+   "title": "Ejecting external drive",
+   "site": "Mac-Forums",
+   "date": "2026-06-27",
+   "adds": "Users compare when the daemon returns after a restart and whether macOS 26.5 updates changed the eject problem.",
+   "quote": "I stopped the systemmigrationd daemon, and was then able to eject the TM external drive.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/why-do-i-have-to-force-eject-my-time-machine-backup.380328/",
+   "title": "Why do I have to \"Force Eject\" my Time Machine backup?",
+   "site": "Mac-Forums",
+   "date": "2026-05-22",
+   "adds": "One user's step-by-step tests of a Time Machine drive that the daemon kept busy.",
+   "quote": "I kept getting a message saying systemmigrationd had prevented unmounting the TM backup",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

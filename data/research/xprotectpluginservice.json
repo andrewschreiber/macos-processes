@@ -1,0 +1,125 @@
+{
+ "slug": "xprotectpluginservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the periodic malware scans of XProtect Remediator, the part of macOS that looks for known malware and removes it. It starts the scanner modules one after another.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside XProtect.app. The macOS background scheduler (DAS-CTS) decides when a scan is due, and this service then works through the separate scanner modules. Two copies are responsible for the periodic scans, so seeing more than one is expected. It checks code signatures between itself and the modules.",
+ "features": [
+  "XProtect",
+  "XProtect Remediator malware scans"
+ ],
+ "busy": [
+  {
+   "trigger": "A scheduled scan is running. Reported intervals are 6 hours for fast scans, 24 hours for standard scans and 7 days for slow scans.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/"
+  },
+  {
+   "trigger": "The Mac is awake but doing little other than background tasks, which is when scans are most likely to run.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/08/30/macos-now-scans-for-malware-whenever-it-gets-a-chance/"
+  },
+  {
+   "trigger": "Scanner modules that use large sets of Yara detection rules. In January 2025 a full set of scans was reported to take over half an hour on some Macs.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/01/03/why-xprotect-remediator-scans-now-take-longer/"
+  }
+ ],
+ "normal": "Activity that comes in bursts while the Mac is idle and on mains power fits a scheduled scan. In the log, BadPluginServiceSignature with status_code 31 is normal just after an XProtect Remediator update. PluginCanceled with status_code 30 means a timer cut the scan short.",
+ "fixes": [
+  {
+   "step": "If the log shows BadPluginServiceSignature status_code 31 after an XProtect Remediator update, take no action. The old service was still running with new modules. macOS restarts it and the next scans run normally.",
+   "risk": "The scans that failed give no result until the next set runs.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/08/12/why-macos-anti-malware-scans-can-behave-oddly/"
+  },
+  {
+   "step": "If no scans appear in the last 24 hours, connect the Mac to mains power and leave it awake and unused for about an hour. Standard and slow scans do not run on battery.",
+   "risk": "None known. The scans use CPU and disk while they run.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The periodic XProtect Remediator scans would not run, so known malware already on the Mac could go unnoticed by them.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2023/08/12/why-macos-anti-malware-scans-can-behave-oddly/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "XProtect Remediator, which this service runs, arrived with macOS 12.3 in March 2022. It replaced Apple's older Malware Removal Tool (MRT) in summer 2022. Version 151, in March 2025, changed scan behavior, and a timer now cuts long scans short.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/08/12/why-macos-anti-malware-scans-can-behave-oddly/",
+   "title": "Why macOS anti-malware scans can behave oddly",
+   "site": "The Eclectic Light Company",
+   "date": "2023-08-12",
+   "adds": "Walks through the log to show why scans fail after an update and how the service recovers.",
+   "quote": "it's the two XProtectPluginService processes that are responsible for arranging XPR's periodic anti-malware scans",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/02/06/how-a-security-update-threw-errors-in-xprotect-remediator/",
+   "title": "How a security update threw errors in XProtect Remediator",
+   "site": "The Eclectic Light Company",
+   "date": "2023-02-06",
+   "adds": "Explains the signature mismatch between the old running service and newly installed scanner modules.",
+   "quote": "XProtectPluginService is one of over 300 background services scheduled and dispatched by DAS-CTS.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/08/30/macos-now-scans-for-malware-whenever-it-gets-a-chance/",
+   "title": "macOS now scans for malware whenever it gets a chance",
+   "site": "The Eclectic Light Company",
+   "date": "2022-08-30",
+   "adds": "Early account of the scans, with how often individual modules ran and for how long.",
+   "quote": "These are orchestrated by XProtectPluginService, an XPC service which is scheduled and dispatched using the DAS-CTS system",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/",
+   "title": "Watch your background: Scheduling XProtect Remediator scans",
+   "site": "The Eclectic Light Company",
+   "date": "2025-02-05",
+   "adds": "Details the scan schedule and what defers a scan, such as battery power, heat or other heavy tasks.",
+   "quote": "These are run through LaunchAgents and LaunchDaemons property lists in its Resources folder.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/",
+   "title": "XProtect Remediator has changed its behaviour",
+   "site": "The Eclectic Light Company",
+   "date": "2025-03-11",
+   "adds": "Shows why scans in version 151 can end early with status_code 30 and differ between Macs.",
+   "quote": "com.apple.XProtect.PluginService.agent.fast.scan",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

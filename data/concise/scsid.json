@@ -1,0 +1,25 @@
+{
+ "slug": "scsid",
+ "pairs": [
+  [
+   "The SCSI subsystem daemon. It handles the Mac's SCSI subsystem preferences and runs when those preferences change.",
+   "The daemon that handles the Mac's SCSI subsystem preferences and runs when they change."
+  ],
+  [
+   "launchd starts it as root at load, and it offers the Mach service com.apple.iokit.scsid. Apple's man page says it should only be started at boot and that users should not invoke it. Starting it by hand at any other time does nothing. The man page points to fibreconfig(8), the command line tool that configures Fibre Channel controllers and targets.",
+   "launchd starts it as root at load, and it offers the Mach service com.apple.iokit.scsid. Apple's man page says users should not invoke it, that starting it by hand after boot does nothing, and points to fibreconfig(8), which configures Fibre Channel controllers and targets."
+  ],
+  [
+   "The man page is dated January 4, 2005, and that date is unchanged in macOS 27.3.",
+   "The man page is still dated January 4, 2005 in macOS 27.3."
+  ],
+  [
+   "Apple's man page says it starts at boot and launches again as needed when the host's SCSI subsystem preferences change. The documented program path is /usr/libexec/scsid.",
+   "Apple's man page says it starts at boot and relaunches as needed when SCSI subsystem preferences change. The documented path is /usr/libexec/scsid."
+  ],
+  [
+   "Probably, changes to the host's SCSI subsystem preferences would not be handled. No source describes the exact effect.",
+   "Changes to SCSI subsystem preferences would probably not be handled, but no source describes the exact effect."
+  ]
+ ]
+}

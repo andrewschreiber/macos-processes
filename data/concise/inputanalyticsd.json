@@ -1,0 +1,29 @@
+{
+ "slug": "inputanalyticsd",
+ "pairs": [
+  [
+   "Collects diagnostics and usage data about user input, such as how input features are used. It does this locally, for users who have opted in.",
+   "Locally collects diagnostics and usage data about user input, such as how input features are used, for opted-in users."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. The man page points to analyticsd, the general analytics daemon, as related. Apple does not say there which input events or features it covers, or whether typed text is excluded.",
+   "This launchd agent runs as the logged-in user; its man page lists no configuration options, says not to run it manually, and points to analyticsd, the general analytics daemon, as related. Apple does not say there which input events or features it covers, or whether typed text is excluded."
+  ],
+  [
+   "The man page is dated November 8, 2023. No source found says which macOS version first included the process.",
+   "The man page is dated November 8, 2023. No source found says which macOS version introduced the process."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This is the general Mac analytics switch. The man page says the process depends on an opt-in, but does not name the switch.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This is the general switch; the man page mentions an opt-in but does not name it."
+  ],
+  [
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. Apple's text does not name this process or say that local collection stops.",
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. Apple's text does not mention this process or say local collection stops."
+  ],
+  [
+   "Web copy of Apple's man page, for readers without a Mac at hand.",
+   "Web copy of Apple's man page."
+  ]
+ ]
+}

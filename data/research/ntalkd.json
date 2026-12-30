@@ -1,0 +1,75 @@
+{
+ "slug": "ntalkd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Server for the old Unix talk command. It tells a logged-in user that someone wants to start a terminal chat. Apple's manual says it is off by default.",
+ "summary_basis": "documented",
+ "role": "The daemon keeps a table of chat invitations. A caller's talk client first asks it whether an invitation is already waiting. If not, the client asks it to post an announcement on the terminals where the other person is logged in. When that person answers, the daemon hands over the address, and the two talk clients then connect to each other directly.",
+ "features": [
+  "talk command in Terminal"
+ ],
+ "busy": [],
+ "normal": "Apple's manual says the job is disabled by default and the daemon is never invoked. If it runs, check whether someone enabled the job on this Mac.",
+ "fixes": [
+  {
+   "step": "If you need the talk command to reach users on this Mac, enable the daemon as root: launchctl load -w /System/Library/LaunchDaemons/ntalk.plist",
+   "risk": "This turns on a network service that runs as root and is off by default. It stays enabled until you disable it again.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/talkd.8.html"
+  },
+  {
+   "step": "If the job was enabled and you do not need it, return it to its default disabled state as root: launchctl unload -w /System/Library/LaunchDaemons/ntalk.plist",
+   "risk": "Other people can no longer start talk sessions with users on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "setting": "Off by default through the Disabled key in ntalk.plist. The manual documents only the command that turns it on.",
+ "breaks": [
+  {
+   "what": "The talk command cannot announce a chat request to users on this Mac or look up waiting invitations.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/ntalk.plist",
+   "note": "The launchd property list that manages the daemon. By default it has the Disabled key set to true.",
+   "source_url": "https://keith.github.io/xcode-man-pages/talkd.8.html"
+  }
+ ],
+ "network": "When enabled, it answers requests from talk clients. A Columbia University page on the talk protocol gives UDP port 518 for the daemon. The chat itself uses a separate TCP connection between the two clients.",
+ "mdm": [],
+ "history": "Apple's manual says talkd appeared in 4.3BSD. The manual page is dated August 21, 2008.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cs.columbia.edu/~hgs/internet/talk.html",
+   "title": "Talk and Ntalk",
+   "site": "cs.columbia.edu",
+   "date": null,
+   "adds": "Explains the talk protocol step by step, including its ports and how the two clients connect.",
+   "quote": "The daemon listens for UDP packets on port 518.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/talkd.8.html",
+   "title": "TALKD(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2008-08-21",
+   "adds": "Web copy of Apple's manual page, with the default state and the command that enables the daemon.",
+   "quote": "By default the property list contains the Disabled key set to true, so talkd is never invoked.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

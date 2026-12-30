@@ -1,0 +1,9 @@
+{
+ "slug": "messagesactionextension",
+ "pairs": [
+  [
+   "Probably runs actions that Messages offers to other parts of macOS, such as Shortcuts, through Apple's App Intents framework.",
+   "Probably runs actions that Messages offers to other parts of macOS, such as Shortcuts, through App Intents."
+  ]
+ ]
+}

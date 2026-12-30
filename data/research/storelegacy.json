@@ -1,0 +1,63 @@
+{
+ "slug": "storelegacy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles at least part of Mac App Store receipt renewal. Its log messages appear when macOS tries and fails to renew the receipt of an installed app.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent inside Apple's private CommerceKit framework, and it offers the Mach service com.apple.storeagent-xpc. A developer traced failed receipt renewals to log entries tagged StoreLegacy. An App Store app can exit with status 173 to say its receipt is invalid, and macOS then tries to get a valid receipt and relaunch the app. Apple has no man page for this process, and its full set of duties is not known.",
+ "features": [
+  "Mac App Store",
+  "Mac App Store app receipts"
+ ],
+ "busy": [
+  {
+   "trigger": "A Mac App Store app finds its receipt invalid and exits with status 173, so macOS tries to renew the receipt.",
+   "basis": "reported",
+   "source_url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Renewal of an invalid Mac App Store receipt would probably fail. A developer reports that when renewal fails, macOS can say the app is damaged and must be downloaded again.",
+   "basis": "inferred",
+   "source_url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The first release that included it is not known. A developer post from December 2021 already quotes its log messages.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html",
+   "title": "Mac App Store Receipt Validation",
+   "site": "ohanaware.com",
+   "date": "2021-12-18",
+   "adds": "A developer connects the damaged app message to a failed receipt renewal and shows the log entry.",
+   "quote": "StoreLegacy: Failed to perform in-line receipt renewal for application at path /Applications/Notched Up.app",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/765345",
+   "title": "[macOS] Failed to perform in-line receipt renewal for application at path <path>",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Apple Developer Forums thread about the same receipt renewal error.",
+   "quote": "Failed to perform in-line receipt renewal for application at path",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

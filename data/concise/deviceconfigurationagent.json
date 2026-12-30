@@ -1,0 +1,21 @@
+{
+ "slug": "deviceconfigurationagent",
+ "pairs": [
+  [
+   "Saves the effective configurations that system components define for the logged-in user, and notifies interested processes when those configurations change.",
+   "Saves configurations that system components define for the logged-in user, and notifies interested processes when they change."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its Mach services have separate names for consumers, providers, a publisher and diagnostics. The man page says the configurations follow specifications written by user components. It does not say which apps or settings use them.",
+   "This launchd agent has separately named Mach services for consumers, providers, a publisher and diagnostics. The man page says configurations follow specifications written by user components, but not which apps or settings use them."
+  ],
+  [
+   "Processes that rely on it would probably not get saved configurations or change notices. Which features this affects is not known.",
+   "Dependent processes would probably not get saved configurations or change notices; which features this affects is not known."
+  ],
+  [
+   "Covers iPhone and iPad firmware, not macOS. Discusses a possible, unverified link between this agent and profile installation.",
+   "Covers iPhone and iPad firmware, not macOS; discusses a possible, unverified link to profile installation."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "handwritingd",
+ "pairs": [
+  [
+   "Probably a background service that recognizes handwriting for other Apple software. Apple does not appear to document it.",
+   "Probably recognizes handwriting for other Apple software; Apple does not appear to document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers three Mach services, with names ending in remoterecognition, pksettings and pkanalytics. It links Apple's CoreHandwriting, LanguageModeling, Lexicon and TextInput frameworks. Its entitlements cover the Neural Engine, the model catalog, text replacements, and personalization data about contacts, events and named entities. This suggests that it recognizes handwriting on the device with help from personal vocabulary, but no source found confirms that or says which apps use it.",
+   "This launchd daemon runs as root, offers three Mach services with names ending in remoterecognition, pksettings and pkanalytics, and links Apple's CoreHandwriting, LanguageModeling, Lexicon and TextInput frameworks. Its entitlements cover the Neural Engine, the model catalog, text replacements, and personalization data about contacts, events and named entities, which suggests on-device recognition helped by personal vocabulary, but no source found confirms that or says which apps use it."
+  ]
+ ]
+}

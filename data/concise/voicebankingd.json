@@ -1,0 +1,37 @@
+{
+ "slug": "voicebankingd",
+ "pairs": [
+  [
+   "Probably the background service for Personal Voice, the accessibility feature that makes a synthetic copy of your voice. It appears to manage stored voices, training requests and iCloud sharing.",
+   "Probably the background service for Personal Voice, Apple's synthetic copy of your voice. It appears to manage stored voices, training requests and iCloud sharing."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private TextToSpeechVoiceBankingSupport framework. Its Mach services include a voice banking store and a notification delegate. Its entitlements cover Personal Voice, iCloud, push notifications, privacy permissions and the Siri text-to-speech training agent. This suggests that it coordinates the work and that a separate agent may do the training, but no Apple page found describes the process by name.",
+   "This per-user launchd agent in Apple's private TextToSpeechVoiceBankingSupport framework has Mach services including a voice banking store and a notification delegate. Its entitlements also cover privacy permissions and the Siri text-to-speech training agent, which suggests that a separate agent may do the training, but no Apple page found describes the process by name."
+  ],
+  [
+   "A new Personal Voice is being prepared. Apple says the voice is tuned overnight on the device while it is charging, locked and on Wi-Fi. This process probably coordinates that work.",
+   "A new Personal Voice is being prepared, which this process probably coordinates. Apple says tuning runs overnight on the device while it is charging, locked and on Wi-Fi."
+  ],
+  [
+   "Personal Voices may be syncing between your devices because Share across devices is on.",
+   "Personal Voices may be syncing because Share across devices is on."
+  ],
+  [
+   "If a new Personal Voice does not finish preparing, leave the device charging, locked and connected to Wi-Fi overnight. Apple's research page describes training under these conditions.",
+   "If a new Personal Voice does not finish preparing, leave the device charging, locked and on Wi-Fi overnight, the training conditions on Apple's research page."
+  ],
+  [
+   "No data risk known. Apple describes the conditions for the feature in general, not as a fix for this process.",
+   "No data risk known; Apple does not present this as a fix for this process."
+  ],
+  [
+   "Apple explains the speech models, the on-device training and when that training runs. It does not name the process.",
+   "Apple explains the speech models and on-device training, including when it runs, without naming the process."
+  ],
+  [
+   "A user asks what this process is. Seen only as a search result, which showed no answer.",
+   "A user asks what this process is; seen only as a search result, with no answer shown."
+  ]
+ ]
+}

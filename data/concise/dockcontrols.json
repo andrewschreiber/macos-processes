@@ -1,0 +1,13 @@
+{
+ "slug": "dockcontrols",
+ "pairs": [
+  [
+   "Probably supplies the Dock's own controls to Control Center and the menu bar. It is an Apple app extension inside Dock.app, and no public description was found.",
+   "Apple app extension inside Dock.app that probably supplies the Dock's controls to Control Center and the menu bar."
+  ],
+  [
+   "The process is a sandboxed extension stored in the PlugIns folder of Dock.app, separate from the main Dock process. It links WidgetKit, SwiftUI and AppIntents, the frameworks that apps use to offer controls. Its sandbox has an exception to look up named system services, so it probably passes requests to another process. Which controls it offers is not confirmed.",
+   "This sandboxed extension in Dock.app's PlugIns folder links WidgetKit, SwiftUI and AppIntents, the frameworks apps use to offer controls, but which controls it offers is not confirmed. A sandbox exception lets it look up named system services, so it probably passes requests to another process."
+  ]
+ ]
+}

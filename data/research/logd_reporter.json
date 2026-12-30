@@ -1,0 +1,37 @@
+{
+ "slug": "logd_reporter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A system daemon that periodically observes the behavior of logd, the daemon behind the macOS unified logging system.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root under the job com.apple.logd_reporter, and the job offers no Mach services. Apple's man page says it is only for system use and should not be invoked directly. It links Apple's private CoreAnalytics and DiagnosticRequest frameworks and holds a diagnostic pipeline entitlement. So it probably reports what it observes about logd to Apple's analytics and diagnostics systems, but the man page does not say this.",
+ "features": [
+  "Unified logging (Console app and the log command)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/logd_reporter.8.html",
+   "title": "logd_reporter(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2022-12-19",
+   "adds": "Web copy of Apple's short man page, useful for citing or sharing.",
+   "quote": "periodically observes the behavior of logd(8)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

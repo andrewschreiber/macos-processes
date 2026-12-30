@@ -1,0 +1,37 @@
+{
+ "slug": "wallpaperexportd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Wallpaper flicker\" (2024-07-31) is about this process (score 1/2). Raw system log that shows the daemon receiving and finishing a metadata request during a wallpaper flicker. Quote: wallpaperexportd Attempting to read metadata for exported wallpaper at <private>",
+   "url": "https://pastebin.com/F9WX6idN",
+   "verdict": "supported",
+   "why": "The paste is titled Wallpaper flicker, dated Jul 31, 2024. It holds the quoted line and shows wallpaperexportd receiving a readMetadata message, reading the metadata successfully and ending the request. The daemon is one of several processes in the log.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What is \"wallpaperexportd\" process on my …\" (null) is about this process (score 2/2). A Sonoma 14.5 iMac user asks about it. Search excerpt says Apple support called it legitimate; page not opened. Quote: What is \"wallpaperexportd\" process on my …",
+   "url": "https://discussions.apple.com/thread/255684361",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a sort parameter added. The thread content could not be opened, so the title, the Sonoma 14.5 iMac detail and the Apple support remark are unconfirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [
+  "Role: 'No source found says ... what uses them' is contradicted by the cited pastebin log. It shows WallpaperAgent (PID 12304) connecting to com.apple.wallpaper.export, and wallpaperexportd then handling a readMetadata message from client 12304. The 'another process' in the role is therefore WallpaperAgent."
+ ],
+ "summary_fix": null,
+ "role_fix": "It is a launchd daemon that runs as root and offers the Mach service com.apple.wallpaper.export. A user's 2024 log shows WallpaperAgent connecting to this service, and the daemon then reading metadata for an exported wallpaper. Its private entitlements refer to CacheDelete and to storagekitd status changes, so it probably also deals with cache cleanup and storage events. No source found says where the exported files go."
+}

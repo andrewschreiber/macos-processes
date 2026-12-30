@@ -1,0 +1,42 @@
+{
+ "slug": "historicalaudiod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps a short buffer of recent microphone audio for system features that need sound from just before they start. Apple says only that it serves Core Audio.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers two Mach services under com.apple.audio.isolated. Its entitlements include recording past audio data, suppressing the microphone indicator, and hosting a conclave, which is part of Apple's Secure Exclaves design. Apple's man page does not say which features use it.",
+ "features": [],
+ "busy": [],
+ "normal": "One user on macOS 27.0 with a MacBook Pro (Mac17,2) reported that it keeps an audio input stream open all the time. It also reported an empty bundle ID, so microphone monitors may list it as an unnamed recorder.",
+ "fixes": [
+  {
+   "step": "If Hey Siri stops working while the Sapphire app runs, update Sapphire. Its developer says the latest update fixes an error that counted historicalaudiod as an app using the microphone.",
+   "risk": "Low. It changes only the third-party app, not the daemon. It does not help if you do not use Sapphire.",
+   "basis": "reported",
+   "source_url": "https://github.com/cshariq/Sapphire/issues/176"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 15.4.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/cshariq/Sapphire/issues/176",
+   "title": "Mic usage detector counts `historicalaudiod` and opens the mic, which blocks \"Hey Siri\" · Issue #176",
+   "site": "GitHub",
+   "date": "2026-09-26",
+   "adds": "Logs show how a third-party microphone monitor misread this daemon and blocked Hey Siri. The developer later fixed the app.",
+   "quote": "PID 585 is /usr/libexec/historicalaudiod, a macOS daemon that keeps an input stream open all the time.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

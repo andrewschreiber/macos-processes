@@ -1,0 +1,81 @@
+{
+ "slug": "passd",
+ "pairs": [
+  [
+   "Apple's background service for Apple Pay and Wallet on the Mac. It manages payment and pass operations for Safari, apps and System Settings.",
+   "Apple's background service that manages Apple Pay and Wallet passes for Safari, apps and System Settings."
+  ],
+  [
+   "passd runs as a launchd agent for the logged-in user, and its man page says users cannot use it directly. Its Mach services cover the pass library, in-app payment, payment continuity, a cloud store and push messages. Its entitlements include access to the NFC and Secure Element services and to iCloud. A 2025 Mac log on the Apple Developer Forums shows it accepting a connection from the payment sheet during a Safari purchase.",
+   "It runs as a launchd agent for the logged-in user, and its man page says users cannot use it directly. Its Mach services cover the pass library, in-app payment, payment continuity, a cloud store and push messages, and its entitlements include NFC and Secure Element access."
+  ],
+  [
+   "No single switch for passd was found. For iCloud cards: System Settings > your name > iCloud > See All > Wallet. To stop payments from the Mac through an iPhone: on the iPhone, Wallet & Apple Pay settings, turn off Allow Payments on Mac.",
+   "No single switch was found. For iCloud cards: System Settings > your name > iCloud > See All > Wallet. To stop Mac payments through an iPhone, turn off Allow Payments on Mac in the iPhone's Wallet & Apple Pay settings."
+  ],
+  [
+   "A 2025 Mac log shows passd using a configuration address on smp-device-content.apple.com, with a check of supported payment regions. Its entitlements also cover iCloud (CloudKit) and Apple push notifications. No full list of its hosts was found.",
+   "A 2025 Mac log shows a configuration address on smp-device-content.apple.com and a check of supported payment regions. Entitlements also cover iCloud (CloudKit) and Apple push notifications. No full host list was found."
+  ],
+  [
+   "iCloud account changes. The same log shows repeated account change notices and a failed cloud store setup with the message \"Wallet dataclass disabled\".",
+   "iCloud account changes. The same log shows repeated change notices and a failed cloud store setup with \"Wallet dataclass disabled\"."
+  ],
+  [
+   "If Apple Pay is off because security settings were modified, install macOS updates. Then open System Settings > General > Software Update, click the info button next to Automatic Updates, and turn on system data and security updates.",
+   "If Apple Pay is off because security settings were modified, install macOS updates. Then, in System Settings > General > Software Update, click the info button next to Automatic Updates and turn on system data and security updates."
+  ],
+  [
+   "Needs a restart. If the option is already on, Apple says to turn it off, turn it on again, and restart.",
+   "Needs a restart. If the option is already on, Apple says to turn it off and on again, then restart."
+  ],
+  [
+   "Check for a changed security state: run csrutil status, csrutil authenticated-root status and DevToolsSecurity -status. An Apple engineer says Apple Pay cannot work with a broken system volume seal, and that Developer Mode disables it.",
+   "Run csrutil status, csrutil authenticated-root status and DevToolsSecurity -status. An Apple engineer says Apple Pay cannot work with a broken system volume seal, and that Developer Mode disables it."
+  ],
+  [
+   "These commands only read the state. Turning Developer Mode off can affect debugging tools.",
+   "The commands are read-only. Turning Developer Mode off can affect debugging tools."
+  ],
+  [
+   "Read its messages if Apple Pay is disabled: log show --predicate 'subsystem == \"com.apple.passd\"' --last 1h --info --debug",
+   "If Apple Pay is disabled, read the log: log show --predicate 'subsystem == \"com.apple.passd\"' --last 1h --info --debug"
+  ],
+  [
+   "Changes nothing. The output can hold account or payment details, so review it before you share it.",
+   "Changes nothing. Output can hold account or payment details, so review it before sharing."
+  ],
+  [
+   "Apple Pay and Wallet operations on the Mac, which the man page says this daemon manages.",
+   "Apple Pay and Wallet operations on the Mac, according to the man page."
+  ],
+  [
+   "Probably also payments that start on the Mac and finish on an iPhone or Apple Watch, because passd offers the payment-continuity service.",
+   "Probably also payments that start on the Mac and finish on an iPhone or Apple Watch, through its payment-continuity service."
+  ],
+  [
+   "PassKit database. Researchers report that it holds Apple Pay transaction records synced from the iPhone.",
+   "PassKit database. Researchers report that it holds Apple Pay transactions synced from the iPhone."
+  ],
+  [
+   "Pass bundles, each with its own pass.json file.",
+   "Pass bundles, each with a pass.json file."
+  ],
+  [
+   "Skips the Apple Pay pane in Setup Assistant on macOS 10.12.4 and later. The key is described only as skipping setup.",
+   "Skips the Apple Pay pane in Setup Assistant on macOS 10.12.4 and later. It is described only as skipping setup."
+  ],
+  [
+   "An Apple engineer lists the security checks and the passd log command for a disabled Apple Pay.",
+   "An Apple engineer lists security checks and the log command for a disabled Apple Pay."
+  ],
+  [
+   "Researchers report that Wallet data on a Mac can be read without access checks. Apple identified no security vulnerability.",
+   "Researchers report that Wallet data on a Mac can be read without access checks. Apple identified no vulnerability."
+  ],
+  [
+   "Raw log that shows what passd does before, during and after a failed payment.",
+   "Raw log of passd before, during and after a failed payment."
+  ]
+ ]
+}

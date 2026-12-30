@@ -1,0 +1,36 @@
+{
+ "slug": "podcastcontentservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background helper for the Podcasts app that handles podcast content. One user reports that it downloads episodes and ads. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private PodcastServices framework. It links the PodcastsFoundation, iTunesLibrary, CoreData and AVFoundation frameworks, and it has an entitlement for Apple's media library service. A MacRumors user on macOS Sonoma reported that it starts when Podcasts opens and keeps running after the app quits. Apple has no man page for it, so its exact duties are not confirmed.",
+ "features": [
+  "Podcasts app"
+ ],
+ "busy": [
+  {
+   "trigger": "Podcast downloads. A MacRumors user believed this process does the downloading for the Podcasts app, in a thread about ads downloaded while the app was not in use.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/podcast-app-downloading-ads-in-the-background.2444872/"
+  }
+ ],
+ "normal": "One user on macOS Sonoma saw it start with the Podcasts app and stay running after the app quit. By that report, its presence with Podcasts closed is not unusual in itself.",
+ "fixes": [
+  {
+   "step": "If it seems busy with downloads, open Podcasts > Settings > General and turn off automatic downloads in the Automatically Download menu. That this reduces the work of this process is an inference.",
+   "risk": "New episodes of followed shows no longer download by themselves, so they are not ready for offline listening.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/podcasts/change-settings-pod4130f48/mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

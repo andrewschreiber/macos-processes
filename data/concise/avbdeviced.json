@@ -1,0 +1,37 @@
+{
+ "slug": "avbdeviced",
+ "pairs": [
+  [
+   "Manages the persistent AVB (Audio Video Bridging) entities that the Mac advertises, which let it exchange audio and video with AVB devices over Ethernet.",
+   "Manages the persistent AVB (Audio Video Bridging) entities the Mac advertises to exchange audio and video with AVB devices over Ethernet."
+  ],
+  [
+   "Its man page says it manages persistent AVB entities, is launched automatically, and should not be launched by hand. On macOS 27.3 it is a launchd daemon that runs as root and is kept alive, so seeing it does not show that AVB hardware is in use. Its Mach services cover AVB audio configuration, the audio driver, acquire mode and daemon configuration. An older man page, for OS X 10.8, describes it as discovering, configuring and controlling Ethernet AVB devices.",
+   "On macOS 27.3 it is a launchd daemon that runs as root and is kept alive, so seeing it does not show that AVB hardware is in use; its man page says not to launch it by hand. Its Mach services cover AVB audio configuration, the audio driver, acquire mode and daemon configuration."
+  ],
+  [
+   "Introduced with OS X 10.7, according to its 2012 man page. That version listed options to turn AVB on or off per interface. The man page dated 2014, still shipped in macOS 27.3, lists no options.",
+   "Introduced with OS X 10.7, according to its 2012 man page, which listed options to turn AVB on or off per interface. The 2014 man page, still shipped in macOS 27.3, lists none."
+  ],
+  [
+   "It manages AVB entities that the Mac advertises to other AVB devices. AVB devices connect over the local Ethernet network. No source found describes it contacting internet servers.",
+   "It advertises AVB entities to devices on the local Ethernet network. No source found describes it contacting internet servers."
+  ],
+  [
+   "The Mac would probably stop advertising its configured AVB entities, and AVB audio devices could become unavailable.",
+   "The Mac would probably stop advertising its AVB entities, and AVB audio devices could become unavailable."
+  ],
+  [
+   "Configured entities, according to the man page.",
+   "Configured entities, per the man page."
+  ],
+  [
+   "Allocated entity IDs, according to the man page.",
+   "Allocated entity IDs, per the man page."
+  ],
+  [
+   "Man page from OS X 10.8, with options to list AVB-capable interfaces and enable or disable AVB on each one.",
+   "OS X 10.8 man page, with options to list AVB-capable interfaces and enable or disable AVB on each."
+  ]
+ ]
+}

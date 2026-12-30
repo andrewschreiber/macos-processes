@@ -1,0 +1,188 @@
+{
+ "slug": "bluetoothd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Bluetooth daemon of macOS. It manages Bluetooth connections to keyboards, mice, headphones and nearby devices, and serves apps that use Bluetooth.",
+ "summary_basis": "reported",
+ "role": "launchd starts it as root at load and keeps it alive. Security researchers describe it as the daemon that manages Bluetooth logic on macOS. Apps that use CoreBluetooth reach it over XPC, so an app's scan or connection can appear in the log under bluetoothd. A 2020 paper on older macOS versions calls its role more administrative, because much of the stack then sat in the IOBluetooth framework.",
+ "features": [
+  "Bluetooth settings and the Control Center Bluetooth menu",
+  "Bluetooth keyboards, mice and trackpads",
+  "AirPods and other Bluetooth audio",
+  "Handoff, Continuity and Instant Hotspot",
+  "Apps that scan for or connect to Bluetooth devices"
+ ],
+ "busy": [
+  {
+   "trigger": "A specific paired device. On macOS Monterey, one user saw CPU use fall from 216% to 0% right after removing two paired devices.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253487034"
+  },
+  {
+   "trigger": "A forged MagicPairing message from a nearby attacker. Researchers put bluetoothd on macOS Catalina 10.15 into a long loop at 100% CPU, which also blocked other Bluetooth traffic. The paper is from 2020.",
+   "basis": "reported",
+   "source_url": "https://ar5iv.arxiv.org/html/2005.07255"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If CPU use stays high, remove paired devices in System Settings > Bluetooth one at a time, and watch bluetoothd in Activity Monitor after each one.",
+   "risk": "Each removed device must be paired again. Keep a wired or built-in keyboard and pointer at hand.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253487034"
+  },
+  {
+   "step": "If a Bluetooth mouse lags or drops while an HDMI display or USB drive is connected, test without them. An Apple engineer suggested radio interference as a possible cause, but called it a guess.",
+   "risk": "You lose the display or drive during the test. Eject the drive first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/848173"
+  }
+ ],
+ "setting": "System Settings > Bluetooth, then turn Bluetooth off. This turns off the feature; it is not documented to stop the process. A desktop Mac may refuse if its only mouse, keyboard or trackpad uses Bluetooth.",
+ "breaks": [
+  {
+   "what": "Handoff, Continuity and Instant Hotspot may not work between the Mac and other devices. Apple says this about Bluetooth being off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/turn-bluetooth-on-or-off-blth1008/mac"
+  },
+  {
+   "what": "Bluetooth keyboards, mice, trackpads and headphones would probably lose their connection.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps that use CoreBluetooth would probably be unable to scan or connect, because they reach Bluetooth through this daemon.",
+   "basis": "inferred",
+   "source_url": "https://ar5iv.arxiv.org/html/2005.07255"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.Bluetooth.plist",
+   "note": "Forensic documentation lists paired devices, addresses, names and last connection times here. Not confirmed for macOS 27.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/devices-bluetooth/"
+  },
+  {
+   "path": "~/Library/Preferences/ByHost/com.apple.Bluetooth.*.plist",
+   "note": "Per-user Bluetooth preferences, keyed by hardware UUID. Not confirmed for macOS 27.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/devices-bluetooth/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowBluetoothModification (com.apple.applicationaccess)",
+   "effect": "If false, the system prevents changes to Bluetooth settings. macOS 13.0 and later. It does not stop the process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowBluetoothSharingModification (com.apple.applicationaccess)",
+   "effect": "If false, the system prevents changes to the Bluetooth sharing setting. macOS 14.0 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-113970",
+   "component": "Bluetooth",
+   "impact": "An attacker in Bluetooth range may be able to corrupt process memory. Apple names the component, not bluetoothd.",
+   "fixed_in": "macOS Golden Gate 27.2.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149718"
+  },
+  {
+   "id": "CVE-2026-132464",
+   "component": "Bluetooth",
+   "impact": "An app may be able to gain root privileges. Apple names the component, not bluetoothd.",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-113884",
+   "component": "Bluetooth",
+   "impact": "An attacker in physical proximity may be able to read unauthorized files. Apple names the component, not bluetoothd.",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132448",
+   "component": "Bluetooth",
+   "impact": "An app may gain unauthorized access to Bluetooth. Apple names the component, not bluetoothd.",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/848173",
+   "title": "macOS 26.7: opening Control Center Sound causes BLE HID mouse lag, HID service loss, and result 307",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Shows bluetoothd log lines for a failing mouse, with a reply from an Apple engineer.",
+   "quote": "On macOS 26.7, bluetoothd repeatedly recorded the following sequence for the MX Anywhere 3 Mac",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/845215",
+   "title": "AirPods audio repeatedly cuts out under CPU and memory pressure on M5 Max MacBook Pro",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Gives the bluetoothd log event seen during AirPods dropouts on macOS 26.5. No confirmed cause.",
+   "quote": "Unified logs recorded repeated AudioSkywalkReadLoop overwait events in bluetoothd, commonly 50–69 ms and previously up to 795 ms.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253487034",
+   "title": "bluetoothd high cpu usage",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long Monterey-era thread on high CPU use, with a user who fixed it by removing paired devices.",
+   "quote": "Upon removing both, the CPU usage immediately dropped from 216% to 0%",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://ar5iv.arxiv.org/html/2005.07255",
+   "title": "MagicPairing: Apple's Take on Securing Bluetooth Peripherals",
+   "site": "arXiv",
+   "date": "2020",
+   "adds": "Research paper on how the daemon handles AirPods pairing, and the flaws found in it.",
+   "quote": "The macOS bluetoothd manages all Bluetooth logic and connects to other daemons such as bluetoothaudiod for music streaming.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://ar5iv.arxiv.org/html/2005.14606",
+   "title": "DEMO: Attaching InternalBlue to the Proprietary macOS IOBluetooth Framework",
+   "site": "arXiv",
+   "date": "2020",
+   "adds": "Explains how CoreBluetooth, bluetoothd and IOBluetooth fit together on Mojave and Catalina.",
+   "quote": "CoreBluetooth only accesses these functions indirectly via bluetoothd, which in turn accesses IOBluetooth.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

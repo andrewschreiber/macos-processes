@@ -1,0 +1,25 @@
+{
+ "slug": "airplayuiagent",
+ "pairs": [
+  [
+   "Probably shows the AirPlay prompts and windows on a Mac and helps set up screen sharing over AirPlay for the logged-in user.",
+   "Probably shows AirPlay prompts and windows and helps set up AirPlay screen sharing for the logged-in user."
+  ],
+  [
+   "It is an Apple background app that launchd starts for each logged-in user and keeps running. It offers services to other processes, including one named for AirPlay and one named for a CoreMedia virtual display. Its entitlements include private ScreenCaptureKit ones whose names point to capture without the usual prompt or screen indicator, which would fit screen mirroring. It is sandboxed, with listed exceptions. Apple has no man page for it.",
+   "It offers services to other processes, including one named for AirPlay and one for a CoreMedia virtual display. It is sandboxed, with listed exceptions, and its entitlements include private ScreenCaptureKit ones whose names point to capture without the usual prompt or screen indicator, which would fit screen mirroring; Apple has no man page for it."
+  ],
+  [
+   "System Settings > General > AirDrop & Continuity > AirPlay Receiver. This only stops other devices from streaming to this Mac. No source found says that it stops this process or turns off AirPlay from the Mac.",
+   "System Settings > General > AirDrop & Continuity > AirPlay Receiver only stops other devices from streaming to this Mac. No source found says it stops this process or turns off AirPlay from the Mac."
+  ],
+  [
+   "AirPlay prompts and screen mirroring from this Mac would probably fail or not appear.",
+   "AirPlay prompts and screen mirroring from this Mac would probably fail."
+  ],
+  [
+   "If false, the system disables incoming AirPlay requests. Available from macOS 12.3, not allowed with User Enrollment. Apple's text does not name this process.",
+   "If false, disables incoming AirPlay requests. From macOS 12.3, not allowed with User Enrollment. Apple's text does not name this process."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "fontworker",
+ "pairs": [
+  [
+   "Registers fonts with macOS and checks them for errors, so that the system and apps can use them.",
+   "Registers and validates fonts so that macOS and apps can use them."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user. It offers two Mach services, com.apple.FontWorker and com.apple.FontWorker.ATS. Its man page points to fontd as the related process. The man page says it has no configuration options and that users should not run it manually.",
+   "launchd runs it as an agent for the logged-in user, with the Mach services com.apple.FontWorker and com.apple.FontWorker.ATS. Its man page names fontd as related, lists no configuration options, and says users should not run it manually."
+  ],
+  [
+   "The man page says fontworker first appeared in Mac OS X 10.6. The page is dated December 6, 2008.",
+   "First appeared in Mac OS X 10.6, according to its man page, dated December 6, 2008."
+  ],
+  [
+   "Probably when fonts are installed or validated. Font Book checks each font as you install it, and the man page gives fontworker the job of font validation.",
+   "Probably when fonts are installed or validated; Font Book checks each font as you install it."
+  ],
+  [
+   "In Font Book, select all fonts and choose the validate command in the File menu. Look for fonts with warnings or errors. This was suggested for high CPU use, but nobody in the thread confirmed that it helped.",
+   "In Font Book, select all fonts, choose the validate command in the File menu, and look for warnings or errors. This was suggested for high CPU use, but nobody in the thread confirmed that it helped."
+  ],
+  [
+   "Validation only checks fonts. If you then click Remove Checked, the selected fonts are deleted, and documents that use them can look different. Keep a copy of the font files first.",
+   "Validation only checks fonts, but Remove Checked deletes the selected ones, which can change how documents look. Copy the font files first."
+  ],
+  [
+   "Font registration and validation would probably fail or stall, so newly added fonts might not become available.",
+   "Font registration and validation would probably fail or stall, so new fonts might not become available."
+  ],
+  [
+   "An old report of high CPU use that continued after a kill and a reboot. No cause was confirmed.",
+   "An old report of high CPU use that survived a kill and a reboot, with no confirmed cause."
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "parentalcontrolsd",
+ "pairs": [
+  [
+   "Background helper for Parental Controls. It manages and tracks user accounts that have restrictions on them.",
+   "Background helper for Parental Controls that manages and tracks restricted user accounts."
+  ],
+  [
+   "launchd runs it as a root daemon under the job com.apple.familycontrols. Apple's man page says it is only for use by Parental Controls and should not be started by hand. Apple says Screen Time replaces the Parental Controls feature of earlier macOS versions, but this daemon still ships in macOS 27.3. It holds a private entitlement for Safari history.",
+   "launchd runs it as root under the job com.apple.familycontrols; Apple's man page says it should not be started by hand. It still ships in macOS 27.3 and holds a private entitlement for Safari history."
+  ],
+  [
+   "Apple says Screen Time, available in macOS 10.15 or later, replaces the Parental Controls feature of earlier macOS versions. The daemon's man page is dated October 28, 2016.",
+   "Apple says Screen Time, in macOS 10.15 or later, replaces Parental Controls. The daemon's man page is dated October 28, 2016."
+  ],
+  [
+   "Managed Macs with a Security & Privacy or Safari configuration profile. Two admins reported this in 2017, one of them on macOS 10.13.",
+   "Managed Macs with a Security & Privacy or Safari configuration profile, reported by two admins in 2017, one on macOS 10.13."
+  ],
+  [
+   "A managed com.apple.applicationaccess.new preference that contains familyControlsEnabled, even when set to false. One admin saw the high CPU use stop when it was not enforced (2016).",
+   "A managed com.apple.applicationaccess.new preference containing familyControlsEnabled, even set to false. One admin saw the high CPU use stop when it was not enforced (2016)."
+  ],
+  [
+   "Memory use that grows over time. Admins reported from about 6 GB to 39.5 GB on macOS versions up to 10.12.6.",
+   "Memory use that grows over time: admins reported about 6 GB to 39.5 GB on macOS versions up to 10.12.6."
+  ],
+  [
+   "On a managed Mac, replace a bundled Security & Privacy profile with smaller profiles that set only what you need. One admin reported in 2017 that this helped. He set Safari preferences by script instead.",
+   "On a managed Mac, replace a bundled Security & Privacy profile with smaller ones that set only what you need. One admin, who set Safari preferences by script instead, reported in 2017 that this helped."
+  ],
+  [
+   "Settings that the old profile enforced may lapse until the new profiles arrive. Another admin still saw the problem after excluding a Mac from these profiles.",
+   "Settings from the old profile may lapse until the new ones arrive. Another admin still saw the problem after excluding a Mac from these profiles."
+  ],
+  [
+   "On older macOS versions with a Parental Controls pane, open Users & Groups, select the guest account and clear \"Enable parental controls\".",
+   "On older macOS versions with a Parental Controls pane, select the guest account in Users & Groups and clear \"Enable parental controls\"."
+  ],
+  [
+   "Guest users are no longer restricted.",
+   "Guests are no longer restricted."
+  ],
+  [
+   "Probably the restrictions and tracking that Parental Controls applies to restricted users, because the man page gives this process that job.",
+   "Probably the restrictions and tracking for restricted users, which the man page assigns to this process."
+  ],
+  [
+   "Folder that the process monitors, according to a 2018 article. Not confirmed for current macOS versions.",
+   "Folder the process monitors, according to a 2018 article; not confirmed for current macOS versions."
+  ],
+  [
+   "Payload that sets Parental Controls time limits, such as daily allowances. Apple's page does not name this daemon.",
+   "Sets Parental Controls time limits, such as daily allowances. Apple's page does not name this daemon."
+  ],
+  [
+   "Payload that sets the Parental Controls web content filter, with allow and deny lists. Apple's page does not name this daemon.",
+   "Sets the Parental Controls web content filter, with allow and deny lists. Apple's page does not name this daemon."
+  ],
+  [
+   "Long admin thread, 2016 to 2019, comparing profiles, macOS versions and workarounds for high CPU and memory use.",
+   "Long admin thread, 2016 to 2019, on profiles, macOS versions and workarounds for high CPU and memory use."
+  ],
+  [
+   "Plain explanation for older macOS versions, including the guest account case.",
+   "Plain explanation for older macOS versions, including guest accounts."
+  ]
+ ]
+}

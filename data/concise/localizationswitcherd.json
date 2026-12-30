@@ -1,0 +1,17 @@
+{
+ "slug": "localizationswitcherd",
+ "pairs": [
+  [
+   "Probably helps macOS apply or suggest language choices for apps. Apple does not document it, and no source found explains its exact job.",
+   "Probably helps macOS apply or suggest app language choices. Apple does not document it, and no source found explains its exact job."
+  ],
+  [
+   "It is a launch agent inside Apple's private IntlPreferences framework and runs as the logged-in user. Its entitlements let it launch and terminate apps, look up app containers, and access preferences storage. It also has read-only access to Intelligence Platform views and private access to the follow-up system, so it may use on-device data and post suggestions. That last point is inferred from the entitlements, not confirmed by a source.",
+   "This launch agent in Apple's private IntlPreferences framework runs as the logged-in user, with entitlements to launch and terminate apps, look up app containers, and access preferences storage. Read-only access to Intelligence Platform views and private access to the follow-up system suggest it may use on-device data and post suggestions, an inference no source confirms."
+  ],
+  [
+   "Lists the same process at the same path on iOS, running as the mobile user. It does not explain its purpose.",
+   "Lists it at the same path on iOS, running as the mobile user, without explaining its purpose."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "dprivacyd",
+ "pairs": [
+  [
+   "Runs Apple's differential privacy system. It stores usage statistics with added random noise and prepares reports for Apple when analytics sharing is on.",
+   "Runs Apple's differential privacy system, adding random noise to usage statistics and preparing reports for Apple when analytics sharing is on."
+  ],
+  [
+   "Researchers identify dprivacyd as the daemon behind Apple's DifferentialPrivacy framework. It keeps privatized records in a local database and tracks a privacy budget that limits how much is contributed. Scheduled tasks select records, write report files and delete old data. On this system it has both a root daemon job and a per-user agent job.",
+   "Researchers identify it as the daemon behind the DifferentialPrivacy framework, with a privacy budget that limits how much is contributed. On this system it has both a root daemon job and a per-user agent job."
+  ],
+  [
+   "Researchers documented the daemon in macOS 10.12. A 2026 audit found that some older privacy mechanisms present in macOS 14.2 were gone from 15.6.",
+   "Researchers documented it in macOS 10.12. A 2026 audit found some older privacy mechanisms in macOS 14.2 were gone from 15.6."
+  ],
+  [
+   "Its reports go to Apple. Apple says records are sent over TLS once per day, without device identifiers. Sources do not say whether dprivacyd or another process makes the connection.",
+   "Apple says records are sent to it over TLS once per day, without device identifiers. Sources do not say whether dprivacyd or another process connects."
+  ],
+  [
+   "Periodic report generation. A 2017 study of macOS 10.12 found this task ran every 18 hours. Current timing may differ.",
+   "Periodic report generation, every 18 hours in a 2017 study of macOS 10.12. Current timing may differ."
+  ],
+  [
+   "Periodic database and report cleanup. The same macOS 10.12 study found tasks that ran every 12 and 24 hours.",
+   "Periodic database and report cleanup, every 12 and 24 hours in the same macOS 10.12 study."
+  ],
+  [
+   "Probably only the collection and reporting of differentially private statistics to Apple would stop. No source describes other effects.",
+   "Probably only differentially private statistics collection and reporting to Apple would stop. No source describes other effects."
+  ],
+  [
+   "Main data folder. A 2026 audit of macOS 14.2 and 15.6 found an SQLite database here named DifferentialPrivacyClassC.db.",
+   "Main data folder. A 2026 audit of macOS 14.2 and 15.6 found an SQLite database here, DifferentialPrivacyClassC.db."
+  ],
+  [
+   "Generated report files that hold privatized data.",
+   "Generated reports with privatized data."
+  ],
+  [
+   "Reports are moved here by a later maintenance task.",
+   "A later maintenance task moves reports here."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false stops the Mac from automatically submitting diagnostic reports to Apple. Apple's text does not name dprivacyd.",
+   "In the com.apple.applicationaccess payload, false stops automatic submission of diagnostic reports to Apple. Apple's text does not name dprivacyd."
+  ],
+  [
+   "Tests the privacy guarantees on macOS 14.2 and 15.6, and includes Apple's response.",
+   "Tests privacy guarantees on macOS 14.2 and 15.6, with Apple's response."
+  ],
+  [
+   "Reverse engineers the daemon, its database, privacy budget and scheduled tasks.",
+   "Reverse engineers the daemon, database, privacy budget and scheduled tasks."
+  ],
+  [
+   "Apple's own account of the system, including where to see the records in Console. It covers the system, not the process name.",
+   "Apple's account of the system, including where to see records in Console. It does not cover the process name."
+  ]
+ ]
+}

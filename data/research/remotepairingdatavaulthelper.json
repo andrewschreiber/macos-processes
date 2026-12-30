@@ -1,0 +1,41 @@
+{
+ "slug": "remotepairingdatavaulthelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably reads or writes protected pairing records for Apple's RemotePairing framework, which is used when a Mac pairs with an iPhone or iPad for development.",
+ "summary_basis": "inferred",
+ "role": "The helper sits inside Apple's private RemotePairing framework, and its signing identifier places it in the CoreDevice family. Its only entitlement is com.apple.private.security.storage.Lockdown, which suggests access to a protected Lockdown storage area. It has no launchd job of its own, so another process probably starts it on demand. No Apple document found describes it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Pairing with an iPhone or iPad for development might fail, or saved pairings might not be found.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A MacRumors user reported the file on macOS Ventura 13.4. In March 2024 a commenter on the Santa project wrote that this binary had signing issues in previous Sonoma versions.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/google/santa/issues/1309",
+   "title": "Apple Signed Binary Blocked: RemotePairingDataVaultHelper",
+   "site": "GitHub (google/santa)",
+   "date": "2024-03-14",
+   "adds": "Shows Santa blocking the helper, with codesign output. Notes earlier Sonoma signing issues. Closed without a cause.",
+   "quote": "this binary in particular has had signing issues in previous Sonoma versions",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "intelligencetasksd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs background tasks that manage the data stores and search indexes behind Apple Intelligence.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as an agent for the logged-in user. Apple's man page says it takes no arguments and that users should not launch it manually. Its two Mach services are named for maintenance and for running tasks. Its entitlements cover private Biome, Core Spotlight and Intelligence Platform interfaces, but Apple does not list the individual tasks.",
+ "features": [
+  "Apple Intelligence"
+ ],
+ "busy": [
+  {
+   "trigger": "Background maintenance of Apple Intelligence data stores and indexes. Apple does not say when it runs or how long it takes.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/intelligencetasksd"
+  },
+  {
+   "trigger": "Repeated crashes and relaunches of the copy inside an iOS 27 simulator. Developers report many crash reports in a short time.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/842558"
+  }
+ ],
+ "normal": "If you use Xcode, check the parent process in the crash report. One developer found that the crashing copies had launchd_sim as parent, so they belonged to the iOS Simulator and not to macOS itself.",
+ "fixes": [
+  {
+   "step": "For repeated \"quit unexpectedly\" alerts, open the crash report and read the parent process. launchd_sim means the crash is in a simulator. No confirmed fix was found for these crashes.",
+   "risk": "None. This only reads a report.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/842558"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the upkeep of Apple Intelligence data stores and indexes, so features that read them could work from old or missing data. Apple does not document the effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 15.5.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/842558",
+   "title": "macOS 27 Beta: Multiple system services repeatedly crashing — unable to use Mac normally",
+   "site": "Apple Developer Forums",
+   "date": "2026-08",
+   "adds": "Crash reports from two users. The reply gives the crash stack, ties it to the simulator, and lists steps that failed.",
+   "quote": "Initially, I started getting repeated \"intelligencetasksd quit unexpectedly\" notifications.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/DrakeAnglin/tilt/pull/366",
+   "title": "App tests: one simulator, start the app once, per-test limit, keep a failed dry run (#365)",
+   "site": "GitHub",
+   "date": "2026-12-01",
+   "adds": "Tests whether the simulator's crash loop caused stalled UI tests. The stall continued with the daemon turned off.",
+   "quote": "crash-looped 17 times",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/wwelder/herdrup/pull/47",
+   "title": "CI: named iOS simulator daemon crashes and host resource reports are listed, not red",
+   "site": "GitHub",
+   "date": "2026-12-16",
+   "adds": "Shows how one project keeps simulator daemon crashes from failing its CI runs.",
+   "quote": "CI: named iOS simulator daemon crashes and host resource reports are listed, not red",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/dotnet/macios/issues/26221",
+   "title": "[CI] iOS 27 monotouch-test stalls in NSUrlSession redirect tests with simulator daemon crash loops",
+   "site": "GitHub",
+   "date": "2026-07-21",
+   "adds": "Records the crashes alongside iOS 27 simulator test timeouts, and warns that they are not a proven cause.",
+   "quote": "The same runs collect repeated `intelligencetasksd` crash reports and a `SpringBoard` crash report.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/platypeeps/system/pull/723",
+   "title": "fix: daemon crash reports, captured CLAUDE.md edit",
+   "site": "GitHub",
+   "date": "2026-11-23",
+   "adds": "Explains why its crash reports can show a redacted volume path, which matters for path-based monitoring.",
+   "quote": "crash daily and bury a real crash in the finding",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

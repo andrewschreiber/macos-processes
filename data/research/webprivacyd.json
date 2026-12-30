@@ -1,0 +1,62 @@
+{
+ "slug": "webprivacyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Updates, in the background, the lists that macOS uses for web tracking protection. It is an Apple launch agent and runs as the logged-in user.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says that it periodically updates list data for web tracking protections. It has no configuration options, and Apple says that users should not run it by hand. The program is inside Apple's private WebPrivacy framework. WebKit, the engine behind Safari, also uses WebPrivacy list data, as WebKit bug reports show.",
+ "features": [
+  "Safari tracking protection"
+ ],
+ "busy": [
+  {
+   "trigger": "A periodic background update of the web tracking protection lists.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/webprivacyd"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The tracking protection lists probably stop updating, so newer trackers may be missed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It probably downloads its list updates from Apple. The third-party site Bytetally reports the default address wps.apple.com/v1/getRemoteList, for lists of tracking domains and subnets. No Apple page that confirms this address was found.",
+ "mdm": [],
+ "history": "The man page is dated 14 November 2022. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=260569",
+   "title": "Bug 260569 - [iOS 17+, Sonoma] REGRESSION (267051@main): Safari no longer responds to WebPrivacy list changes",
+   "site": "WebKit Bugzilla",
+   "date": "2023-08-22",
+   "adds": "Shows that Safari is meant to react to WebPrivacy list changes, and records a fixed bug that broke this.",
+   "quote": "Safari no longer responds to WebPrivacy list changes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=324589",
+   "title": "Bug 324589 - Block requests with a WebPrivacy provided content rule list instead of a network process check",
+   "site": "WebKit Bugzilla",
+   "date": "2026-09-18",
+   "adds": "Records a 2026 change in how WebKit uses WebPrivacy data to block requests. It does not name the daemon.",
+   "quote": "Block requests with a WebPrivacy provided content rule list instead of a network process check",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

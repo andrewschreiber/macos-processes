@@ -1,0 +1,160 @@
+{
+ "slug": "fseventsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Records file and folder changes on each volume and notifies apps that asked to watch them. It is the daemon behind Apple's File System Events (FSEvents) service.",
+ "summary_basis": "documented",
+ "role": "The kernel passes raw file events to user space through a special device. The daemon filters that stream, merges repeated changes in the same folder, and sends notifications to registered apps. It also keeps a history on disk, so an app can learn what changed while it was not running. launchd starts it as root at load and keeps it alive.",
+ "features": [
+  "Time Machine",
+  "Spotlight",
+  "Developer tools that watch folders for changes"
+ ],
+ "busy": [
+  {
+   "trigger": "Very large software builds. Developers report memory growth and slow change notifications with massive Bazel build trees on macOS 26.7.1. The cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/849819"
+  },
+  {
+   "trigger": "Builds that create many symbolic links. A developer saw significant CPU use during a Bazel build and suspected the links.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/785955"
+  },
+  {
+   "trigger": "Probably any job that changes a great many files in a short time, because each change produces events to filter and record.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "The real process runs from the FSEvents framework inside /System/Library and as root. Elastic found malware that used the hidden file name /Users/Shared/.fseventsd. A program running from there is not Apple's daemon.",
+ "fixes": [
+  {
+   "step": "If its memory has grown very large, run: sudo killall fseventsd. launchd starts it again. One user reported a drop from 93 GB to about 9 MB.",
+   "risk": "This does not fix the cause, and the growth can return. Apps that watch files may miss changes, and Time Machine may need a slower scan.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/849819"
+  },
+  {
+   "step": "For very large build trees, try keeping the tree on its own APFS volume. This was suggested in the developer thread.",
+   "risk": "It may not help. A later poster said that it did not stop the memory growth. Build paths also change.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/849819"
+  }
+ ],
+ "setting": "No system-wide switch found. Apple's archived guide turns off event storage for one volume with an empty file named no_log in the .fseventsd folder at its top level. A developer reports that this no longer works on macOS 15.5 with APFS.",
+ "breaks": [
+  {
+   "what": "Apps that registered for file system events stop receiving change notifications.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html"
+  },
+  {
+   "what": "Time Machine falls back to a slower deep event scan when the event database is missing or incomplete.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2017/09/12/watching-macos-file-systems-fsevents-and-volume-journals"
+  },
+  {
+   "what": "Spotlight may miss changes to files, because it watches these events to update its index.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2017/09/12/watching-macos-file-systems-fsevents-and-volume-journals"
+  }
+ ],
+ "files": [
+  {
+   "path": "/.fseventsd",
+   "note": "Event history as gzip-compressed files, at the top level of each volume. Only root can read it. Apple warns that the format may change at any time.",
+   "source_url": "https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/FileSystemEventSecurity/FileSystemEventSecurity.html"
+  },
+  {
+   "path": "/Volumes/MyDisk/.fseventsd/no_log",
+   "note": "Example path from Apple's guide. This empty file asks the system not to store events for that volume.",
+   "source_url": "https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/FileSystemEventSecurity/FileSystemEventSecurity.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's guide says the File System Events API is available in OS X 10.5 and later.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/849819",
+   "title": "fseventsd cleanup cursor exhaustion and notification stalls on macOS 26.7.1",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Detailed analysis of memory growth and slow notifications, with reports from several users. The cause is still a hypothesis.",
+   "quote": "fseventsd cleanup cursor exhaustion and notification stalls on macOS 26.7.1",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2017/09/12/watching-macos-file-systems-fsevents-and-volume-journals",
+   "title": "Watching macOS file systems: FSEvents and volume journals",
+   "site": "The Eclectic Light Company",
+   "date": "2017-09-12",
+   "adds": "Explains how Time Machine and Spotlight use the event database, and why deep scans happen.",
+   "quote": "fseventsd is also the name of the process responsible for maintaining the database, which runs as root.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.crowdstrike.com/en-us/blog/using-os-x-fsevents-discover-deleted-malicious-artifact/",
+   "title": "Using OS X FSEvents to Discover Deleted Malicious Artifacts",
+   "site": "CrowdStrike",
+   "date": null,
+   "adds": "Shows defenders what the event logs hold, how long they last, and what they lack.",
+   "quote": "FSevents are logged by the file system events daemon (fseventsd) process.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/davidfirst/713e33812617bcbd0b01e3d1b592fbd7",
+   "title": "macOS FSEventStream limits",
+   "site": "GitHub Gist",
+   "date": "2026-03-13",
+   "adds": "Tests the limits on watching clients: 512 per process and 1024 for the system, with the log messages.",
+   "quote": "too many clients in system (limit 1024)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/785955",
+   "title": "Constructing a filesystem sandbox, how to disable file events",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A developer reports CPU use during builds and says the no_log file fails on macOS 15.5.",
+   "quote": "Constructing a filesystem sandbox, how to disable file events",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.elastic.co/security-labs/threat-command/sinking-macos-pirate-ships",
+   "title": "Sinking macOS Pirate Ships",
+   "site": "Elastic Security Labs",
+   "date": null,
+   "adds": "Analysis of malware in a pirated app that used a similar hidden file name.",
+   "quote": ".fseventsd was the second payload dropped by the malicious dylib at (/Users/Shared/.fseventsd).",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

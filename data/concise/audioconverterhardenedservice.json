@@ -1,0 +1,21 @@
+{
+ "slug": "audioconverterhardenedservice",
+ "pairs": [
+  [
+   "Probably converts audio between formats for other programs, in a separate process with extra security restrictions. Apple does not describe this process publicly.",
+   "Probably converts audio between formats for other programs, in a separate, restricted process. Apple does not describe it publicly."
+  ],
+  [
+   "It is an XPC service inside Apple's AudioToolbox framework. That framework includes the audio converter interface, which encodes, decodes and resamples audio. Its entitlements include one for hardened processes and one for script restrictions, which suggests that it is meant to isolate audio conversion from the calling program. No public source was found that says which programs use it or when it is chosen.",
+   "This XPC service in Apple's AudioToolbox framework has entitlements for hardened processes and script restrictions, which suggests that it is meant to isolate conversion from the calling program. No public source was found that says which programs use it or when it is chosen."
+  ],
+  [
+   "Probably a program that is encoding, decoding or resampling audio through AudioToolbox.",
+   "Probably a program encoding, decoding or resampling audio through AudioToolbox."
+  ],
+  [
+   "Audio conversion would probably fail or be interrupted in programs that rely on this service.",
+   "Audio conversion would probably fail or be interrupted in programs that rely on it."
+  ]
+ ]
+}

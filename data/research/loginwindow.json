@@ -1,0 +1,201 @@
+{
+ "slug": "loginwindow",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the login window, coordinates user authentication, and sets up the user session. It then stays running to manage Force Quit, logout, restart, and shutdown.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as the final part of system initialization. After a user is authenticated, it sets up the user environment and starts the Desktop, Dock, Finder, and login items. During logout it asks apps to quit, and it cancels the logout if a foreground app does not respond within 45 seconds. It also handles fast user switching and keeps the list of apps to reopen at the next login.",
+ "features": [
+  "Login window and lock screen",
+  "Force Quit window",
+  "Log Out, Restart, and Shut Down",
+  "Fast user switching",
+  "Reopen windows when logging back in"
+ ],
+ "busy": [
+  {
+   "trigger": "A login: it sets up the user environment, starts the desktop apps, and loads login items.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/"
+  },
+  {
+   "trigger": "A logout, restart, or shutdown: it has to quit every foreground and background user process.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html"
+  }
+ ],
+ "normal": "Howard Oakley of The Eclectic Light Company says it should not use significant CPU or memory more than a few seconds after login. When a reader reported growing memory use, he suggested third-party software as a likely cause.",
+ "fixes": [
+  {
+   "step": "If unwanted apps return at each login, deselect \"Reopen windows when logging back in\" in the dialog that appears when you log out, restart, or shut down.",
+   "risk": "Your open apps and windows do not come back at the next login.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-bn/102318"
+  },
+  {
+   "step": "If a logout or restart stops because an app does not respond, quit that app in the Force Quit window, then try again.",
+   "risk": "Unsaved changes in that app can be lost.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Force quitting a user's loginwindow logs that user out at once. Their apps close without saving, so data can be lost (reported in 2015).",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/?p=53606"
+  },
+  {
+   "what": "The login window, the Force Quit window, and the normal logout, restart, and shutdown steps depend on it.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.loginwindow.plist",
+   "note": "System-wide preferences. Login and logout hooks are set here, so unexpected LoginHook or LogoutHook keys deserve a check.",
+   "source_url": "https://attack.mitre.org/techniques/T1037/002/"
+  },
+  {
+   "path": "~/Library/Preferences/ByHost/com.apple.loginwindow.[UUID].plist",
+   "note": "List of apps to reopen at the next login.",
+   "source_url": "https://attack.mitre.org/techniques/T1547/007/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.loginwindow: SHOWFULLNAME",
+   "effect": "If true, shows a name and password dialog. If false, shows a list of users.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.loginwindow.yaml"
+  },
+  {
+   "key": "com.apple.loginwindow: DisableConsoleAccess",
+   "effect": "If true, the system ignores the special user name >console, which gives a command line interface.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.loginwindow.yaml"
+  },
+  {
+   "key": "com.apple.loginwindow: DisableScreenLockImmediate",
+   "effect": "If true, disables the immediate Screen Lock functions.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.loginwindow.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-114017",
+   "component": "LoginWindow",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-43766",
+   "component": "LoginWindow",
+   "impact": "An attacker with physical access to a locked device may be able to view sensitive user information",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/128067"
+  },
+  {
+   "id": "CVE-2023-42935",
+   "component": "LoginWindow",
+   "impact": "A local attacker may be able to view the previous logged in user's desktop from the fast user switching screen",
+   "fixed_in": "macOS Sonoma 14.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/109051"
+  },
+  {
+   "id": "CVE-2023-42861",
+   "component": "Login Window",
+   "impact": "An attacker with knowledge of a standard user's credentials can unlock another standard user's locked screen on the same Mac",
+   "fixed_in": "macOS Sonoma 14.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/109051"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1037.002",
+   "relation": "abused",
+   "sentence": "The plist file is located in the /Library/Preferences/com.apple.loginwindow.plist file and can be modified using the defaults command-line utility.",
+   "url": "https://attack.mitre.org/techniques/T1037/002/"
+  },
+  {
+   "id": "T1547.007",
+   "relation": "abused",
+   "sentence": "Adversaries can establish Persistence by adding a malicious application path to the com.apple.loginwindow.[UUID].plist file to execute payloads when a user logs in.",
+   "url": "https://attack.mitre.org/techniques/T1547/007/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/",
+   "title": "loginwindow does more than log you in",
+   "site": "The Eclectic Light Company",
+   "date": "2023-03-18",
+   "adds": "Follows the process from startup to shutdown. The author answers reader questions about high resource use in the comments.",
+   "quote": "Its most obvious task is to prepare, display, handle and destroy the user login window.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html",
+   "title": "The Life Cycle of a Daemon",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple's older but detailed account of login, session setup, and how user processes are ended at logout.",
+   "quote": "The loginwindow program coordinates the visual portion of the login process",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/03/22/fast-user-switching-how-it-works-and-when-to-use-it/",
+   "title": "Fast user switching: how it works and when to use it",
+   "site": "The Eclectic Light Company",
+   "date": "2023-03-22",
+   "adds": "Explains how sessions are switched and what several open sessions cost in resources.",
+   "quote": "This is initially handled by opendirectoryd to determine the new user, then handed over to loginwindow to manage.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2017/08/12/logging-in-and-out-in-sierras-log",
+   "title": "Logging in and out in Sierra's log",
+   "site": "The Eclectic Light Company",
+   "date": "2017-08-12",
+   "adds": "Shows the log messages that mark each stage of logout and login. Based on macOS Sierra.",
+   "quote": "loginwindow loginwindow Login Window Application Started",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/dep2a822b29/web",
+   "title": "Login Window device management payload settings",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "For admins: lists the login window options that device management can set, including access lists and scripts.",
+   "quote": "Allows users to use >console at the login window.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

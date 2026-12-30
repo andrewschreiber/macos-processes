@@ -1,0 +1,129 @@
+{
+ "slug": "helpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the help content of macOS and installed apps. It registers each app's Help book and keeps the indexes that the help viewer uses.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that helpd is an agent that manages software documentation, and that users should not run it manually. Howard Oakley of The Eclectic Light Company describes it as an on-demand service that runs as the user. File system events activate it when an app is added to a watched Applications folder, and it then checks the app for a Help book. When a user opens a Help book, helpd supplies the stored data to the viewer app.",
+ "features": [
+  "Help menu in apps",
+  "Help books of installed apps",
+  "Tips app, which took over from Help Viewer in macOS Ventura"
+ ],
+ "busy": [
+  {
+   "trigger": "An app is added to /Applications or /Applications/Utilities, and helpd checks it for a Help book to register.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/"
+  },
+  {
+   "trigger": "Help content is opened, and helpd refreshes and updates its databases.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/04/30/high-sierras-new-improved-help-system-diagrammed/"
+  },
+  {
+   "trigger": "Some Big Sur users reported long periods of high CPU use that began again when they opened the Help menu of any app.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/helpd-process-problem.2276211/page-2"
+  }
+ ],
+ "normal": "It runs on demand, and most of its work happens in the background. One 2023 test found that it can take about ten seconds to deal with a Help book.",
+ "fixes": [
+  {
+   "step": "If a new or updated app shows a help error, leave that app's Help menu alone for ten minutes, then try again.",
+   "risk": "No data risk. It only helps when the app is in a folder that helpd watches, such as /Applications.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/"
+  },
+  {
+   "step": "Run hiutil -P in Terminal as the affected user. It ends Help Viewer and helpd if they are running, then purges the help caches.",
+   "risk": "Open help windows close, and the help indexes must be built again. The man page used here dates from 2019, so check man hiutil on your Mac first.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/hiutil.1.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Help books of new or updated apps would probably not be registered, so their help could fail to open.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/"
+  },
+  {
+   "what": "Help content opened from an app's Help menu would probably be missing or out of date, because the viewer relies on data from helpd.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2018/04/30/high-sierras-new-improved-help-system-diagrammed/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.helpd",
+   "note": "Help cache with indexes, databases and property lists. On macOS 13.3.1 it held Cache.db, HelpCache.plist, HSTS.plist and an index.spotlightV3 folder.",
+   "source_url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/"
+  },
+  {
+   "path": "~/Library/Caches/com.apple.helpd/Generated",
+   "note": "Help indexes, in folders named by Help book and app version.",
+   "source_url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/"
+  }
+ ],
+ "network": "Its cache folder on macOS 13.3.1 held a record of the last connection to help.apple.com. Many Help books use online content, which helpd is reported to refresh. No source found gives a full list of servers.",
+ "mdm": [],
+ "history": "The help system was revised internally between macOS 10.13 and 10.13.4, and the contents of the helpd cache changed. In Ventura, Apple revised help again and renamed HelpViewer to Tips.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/",
+   "title": "How help works and how it doesn't",
+   "site": "The Eclectic Light Company",
+   "date": "2023-05-11",
+   "adds": "Follows a Help book from app install to display, and explains why help fails for new or updated apps.",
+   "quote": "Delays in helpd recognising new or updated Help books, causing HelpViewer to return spurious failures",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/01/18/a-brief-history-of-help/",
+   "title": "A brief history of help",
+   "site": "The Eclectic Light Company",
+   "date": "2025-01-18",
+   "adds": "Puts helpd in the longer story of Mac help, up to the Tips app in Sequoia.",
+   "quote": "The helpd service was activated by File System Events when such an event occurred",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2018/04/17/how-high-sierra-has-changed-help/",
+   "title": "How High Sierra has changed Help",
+   "site": "The Eclectic Light Company",
+   "date": "2018-04-17",
+   "adds": "Compares helpd in Sierra and High Sierra, with log entries and cache contents.",
+   "quote": "helpd is at version 1.2.3, from 1.1.10 in Sierra",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2020/12/03/does-big-sur-need-a-bit-more-help/",
+   "title": "Does Big Sur need a bit more Help?",
+   "site": "The Eclectic Light Company",
+   "date": "2020-12-03",
+   "adds": "Covers help problems in Big Sur and the lack of a way to force helpd to update.",
+   "quote": "helpd doesn't offer any way to force that to be updated or changed.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

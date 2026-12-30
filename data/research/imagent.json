@@ -1,0 +1,98 @@
+{
+ "slug": "imagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent for Messages. It receives incoming iMessages, hands them to other processes for safe parsing and storage, and sends delivery receipts.",
+ "summary_basis": "reported",
+ "role": "Google Project Zero traced an incoming iMessage, mostly on a Mac with macOS 11.1. The message goes from apsd to identityservicesd for decryption, then to imagent. imagent passes most of the parsing to the sandboxed BlastDoor service. IMTransferAgent downloads attachments, and IMDPersistenceAgent writes the message to the database.",
+ "features": [
+  "Messages",
+  "iMessage",
+  "Messages in iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Messages in iCloud sync. A High Sierra era user saw imagent at very high CPU until the option was turned off. The load came back after a restart.",
+   "basis": "reported",
+   "source_url": "https://forums.developer.apple.com/forums/thread/81076"
+  },
+  {
+   "trigger": "Messages stuck on \"Syncing with iCloud\" after an upgrade to macOS 26. One user saw high imagent CPU use at the same time.",
+   "basis": "reported",
+   "source_url": "https://discussions-cn-prz.apple.com/thread/256150161"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the load comes with a stuck iCloud sync, open Messages > Settings > iMessage and deselect Enable Messages in iCloud. In one old report this helped only until the next restart.",
+   "risk": "Messages sent, received or deleted on this Mac no longer sync with your other devices through iCloud.",
+   "basis": "reported",
+   "source_url": "https://forums.developer.apple.com/forums/thread/81076"
+  },
+  {
+   "step": "If you do not use Messages on this Mac, open Messages > Settings > iMessage and click Sign Out. Apple documents this as the way to stop messages on a Mac, not as a CPU fix.",
+   "risk": "This Mac stops receiving messages for that account.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/personal-safety/ipsdccb7919d/web"
+  }
+ ],
+ "setting": "Messages > Settings > iMessage > Sign Out turns off iMessage on this Mac. No source says that it stops the imagent process itself.",
+ "breaks": [
+  {
+   "what": "Incoming iMessages would probably not arrive on this Mac, because imagent receives them before they are parsed and stored.",
+   "basis": "inferred",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  },
+  {
+   "what": "Senders would probably get no delivery receipt from this Mac, because imagent sends it.",
+   "basis": "inferred",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Messages/chat.db",
+   "note": "The Messages database. IMDPersistenceAgent, not imagent, writes incoming messages to the database.",
+   "source_url": "https://jachimo.github.io/research/imessage-chatdb-reference"
+  },
+  {
+   "path": "~/Library/Messages/Attachments/",
+   "note": "Message attachments. IMTransferAgent downloads iCloud attachments when imagent asks for them.",
+   "source_url": "https://jachimo.github.io/research/imessage-chatdb-reference"
+  }
+ ],
+ "network": "Apple lists TCP ports 80, 443 and 5223 for iMessage. The list covers the service, not this process alone. Incoming messages reach imagent through apsd and identityservicesd.",
+ "mdm": [],
+ "history": "Project Zero reported in January 2021, for iOS 14 and macOS 11, that message parsing had moved from imagent to the new BlastDoor service. launchd also began to delay restarts of imagent after repeated crashes.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "title": "A Look at iMessage in iOS 14",
+   "site": "Google Project Zero",
+   "date": "2021-01-28",
+   "adds": "Detailed walk through the message pipeline, the BlastDoor sandbox and restart throttling, mostly studied on macOS 11.1.",
+   "quote": "the BlastDoor and imagent services are now subject to a newly introduced exponential throttling mechanism",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2021/02/01/imessages-blastdoor-sandbox",
+   "title": "iMessage's BlastDoor Sandbox",
+   "site": "Michael Tsai",
+   "date": "2021-02-01",
+   "adds": "Short summary with a reader comment that lists the older iMessage sandbox profiles, including the one for imagent.",
+   "quote": "/System/Library/Sandbox/Profiles/com.apple.imagent.sb",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

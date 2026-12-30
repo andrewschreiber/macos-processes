@@ -1,0 +1,77 @@
+{
+ "slug": "newsyslog",
+ "pairs": [
+  [
+   "Rotates log files so they do not grow without limit. It archives a log when it reaches a set size or age, and deletes the oldest archives.",
+   "Archives log files when they reach a set size or age, and deletes the oldest archives."
+  ],
+  [
+   "launchd runs it as root for a short pass, so it is not a program that stays open. Each pass checks the logs listed in its configuration files against limits for size, elapsed time or a set hour. A log that is due becomes logfile.0, older copies move up one number, and an empty log takes its place. It can compress the archives and signal the program that writes the log, which is syslogd by default.",
+   "launchd runs it as root for a short pass that checks each configured log against limits for size, elapsed time or a set hour. A due log becomes logfile.0, older copies move up one number, an empty log replaces it, and newsyslog can compress archives and signal the program that writes the log, syslogd by default."
+  ],
+  [
+   "The manual says newsyslog originated from NetBSD and first appeared in FreeBSD 2.2. It credits Theodore Ts'o of MIT Project Athena, with a 1987 MIT copyright.",
+   "The manual says it originated from NetBSD, first appeared in FreeBSD 2.2, and credits Theodore Ts'o of MIT Project Athena, with a 1987 MIT copyright."
+  ],
+  [
+   "A brief appearance about once an hour, running as root from /usr/sbin/newsyslog, matches Apple's published job. The manual calls the program quite fast and says hourly runs have no ill effects.",
+   "A brief run about once an hour, as root from /usr/sbin/newsyslog, matches Apple's published job. The manual calls it quite fast and says hourly runs have no ill effects."
+  ],
+  [
+   "The scheduled pass. Apple's published launchd job starts it at 30 minutes past each hour, with low-priority disk access.",
+   "Apple's published launchd job starts it at 30 minutes past each hour, with low-priority disk access."
+  ],
+  [
+   "Probably a very large log that is due for rotation and has compression turned on, because the whole file must be read and compressed.",
+   "Probably a very large log due for rotation with compression on, because the whole file must be read and compressed."
+  ],
+  [
+   "To see why a log is or is not rotated, run: sudo newsyslog -nv. It prints each log and the reason, and changes nothing.",
+   "To see why each log is or is not rotated, without changing anything, run: sudo newsyslog -nv."
+  ],
+  [
+   "Low. The -n option only prints what would be done.",
+   "Low; -n only prints what would be done."
+  ],
+  [
+   "If a service cannot write to its log after rotation, add the service's owner and group to that log's line in /etc/newsyslog.d.",
+   "If a service cannot write to its log after rotation, add its owner and group to that log's line in /etc/newsyslog.d."
+  ],
+  [
+   "A wrong owner can block the service from writing to its log.",
+   "A wrong owner can block the service's log writes."
+  ],
+  [
+   "Logs with other file extensions are no longer rotated by that rule.",
+   "That rule no longer rotates logs with other extensions."
+  ],
+  [
+   "Logs that depend on its rules, including custom rules in /etc/newsyslog.d, would keep growing and would not be archived.",
+   "Logs that depend on its rules, including custom ones in /etc/newsyslog.d, would keep growing without being archived."
+  ],
+  [
+   "Main configuration file. It lists logs with their mode, number of archives, size, time and flags.",
+   "Main configuration file, listing logs with their mode, number of archives, size, time and flags."
+  ],
+  [
+   "Folder for extra rules. Files that end in .conf are read along with the main file.",
+   "Extra rules; files ending in .conf are read along with the main file."
+  ],
+  [
+   "Holds the logs named in Apple's published default configuration, such as wtmp and ftp.log.",
+   "Holds logs named in Apple's published default configuration, such as wtmp and ftp.log."
+  ],
+  [
+   "A Mac admin explains one rule file for a whole log folder, including the wildcard pitfall.",
+   "A Mac admin explains one rule file for a whole log folder and the wildcard pitfall."
+  ],
+  [
+   "Daily and weekly rule examples, with a reason to skip compression while an app is still writing.",
+   "Daily and weekly rules, with a reason to skip compression while an app is still writing."
+  ],
+  [
+   "A one-line rule with its fields explained. Comments ask about Rails failing to write after rotation.",
+   "Explains a one-line rule's fields; comments ask about Rails failing to write after rotation."
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "kdc",
+ "pairs": [
+  [
+   "Runs the Mac's built-in Kerberos server. It issues the tickets that let other devices sign in to this Mac's shared services, such as File Sharing and Screen Sharing.",
+   "Runs the Mac's built-in Kerberos server, issuing tickets that let other devices sign in to its shared services."
+  ],
+  [
+   "KDC stands for Key Distribution Center, the part of Kerberos that checks identity and hands out tickets. On a Mac it serves the Local KDC (LKDC), a realm that belongs to that one Mac and is separate from any company Kerberos or Active Directory realm. The program is Apple's build of the open source Heimdal KDC. In Apple's published source, its launchd job is kept alive when the AFP file server, SMB or screen sharing job is enabled.",
+   "The Key Distribution Center serves the Local KDC (LKDC), a realm unique to this Mac and separate from any company Kerberos or Active Directory realm. It is Apple's build of the open source Heimdal KDC, and in Apple's published source its launchd job is kept alive when the AFP file server, SMB or screen sharing job is enabled."
+  ],
+  [
+   "Apple's lkdc(5) manual page says the Local KDC was created to support authentication in Back to My Mac, a MobileMe feature. An Apple Training Series book says the feature was new in Mac OS X 10.5.",
+   "Apple's lkdc(5) manual page says the Local KDC was created for authentication in Back to My Mac, a MobileMe feature. An Apple Training Series book says it was new in Mac OS X 10.5."
+  ],
+  [
+   "A listener on port 88 fits this process. Apple's published sandbox profile for kdc allows inbound TCP and UDP on port 88, and Apple lists TCP 88 for Kerberos, including Screen Sharing authentication.",
+   "A listener on port 88 fits this process: Apple lists TCP 88 for Kerberos, including Screen Sharing authentication."
+  ],
+  [
+   "No switch of its own. The services tied to it are in System Settings > General > Sharing: File Sharing and Screen Sharing.",
+   "No switch of its own; it is tied to File Sharing and Screen Sharing in System Settings > General > Sharing."
+  ],
+  [
+   "Another device signs in to a shared service on this Mac and requests Kerberos tickets.",
+   "Another device requests Kerberos tickets to sign in to a shared service on this Mac."
+  ],
+  [
+   "If you do not share anything from this Mac, turn off File Sharing and Screen Sharing in System Settings > General > Sharing. Apple's published launchd job suggests kdc may then stop. Check whether port 88 is still open.",
+   "If you share nothing from this Mac, turn off File Sharing and Screen Sharing in System Settings > General > Sharing. Apple's published launchd job suggests kdc may then stop; check whether port 88 is still open."
+  ],
+  [
+   "Other devices can no longer open this Mac's shared folders or control its screen. On a remote Mac you can lose your only way in.",
+   "Other devices lose access to shared folders and screen control; on a remote Mac, possibly your only way in."
+  ],
+  [
+   "Kerberos sign-in with a local account to this Mac's SMB shares, which validates against the Local KDC.",
+   "Kerberos sign-in to this Mac's SMB shares with a local account."
+  ],
+  [
+   "Probably Kerberos sign-in for Screen Sharing on this Mac.",
+   "Probably Kerberos sign-in for Screen Sharing."
+  ],
+  [
+   "KDC data folder that Apple's published sandbox profile lets kdc read.",
+   "KDC data folder; the published sandbox profile lets kdc read it."
+  ],
+  [
+   "Log file that the published sandbox profile lets kdc write.",
+   "Log file; the published sandbox profile lets kdc write it."
+  ],
+  [
+   "Default config file named in the kdc man page. It may not exist.",
+   "Default config file per the kdc man page; it may not exist."
+  ],
+  [
+   "Apple's own explanation of the Local KDC, Bonjour realm lookup and sign-in when the KDC cannot be reached directly.",
+   "Apple's explanation of the Local KDC, Bonjour realm lookup and sign-in when the KDC is not directly reachable."
+  ],
+  [
+   "Shows how a Linux client can use the Mac's Local KDC for SMB sign-in.",
+   "How a Linux client can use the Mac's Local KDC for SMB sign-in."
+  ],
+  [
+   "Security research on macOS Kerberos, with background that helps defenders tell the Local KDC from a domain realm.",
+   "Security research on macOS Kerberos that helps defenders tell the Local KDC from a domain realm."
+  ]
+ ]
+}

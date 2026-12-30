@@ -1,0 +1,29 @@
+{
+ "slug": "displaycontrols",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the display-related controls that Control Center shows, such as brightness. No Apple documentation or outside write-up of it was found.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension stored inside ControlCenter.app, not a standalone app, and no launchd job is known for it. It links WidgetKit, SwiftUI and AppIntents, along with Apple's private CoreBrightness, SkyLight and ControlCenter frameworks. It runs in the app sandbox with listed exceptions and holds a private SkyLight display control entitlement. This suggests that it both draws controls and changes display state, but which controls it provides is not confirmed.",
+ "features": [
+  "Control Center"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Display-related controls in Control Center would probably fail to load, update or respond.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

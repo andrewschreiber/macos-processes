@@ -1,0 +1,74 @@
+{
+ "slug": "com.apple.mobileinstallationhelperservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "App installs into an iOS Simulator can fail. A developer's log paired a failed ownership transfer with \"Couldn't communicate with a helper application\".",
+   "url": "https://developer.apple.com/forums/thread/123550",
+   "verdict": "supported",
+   "why": "The thread reports that apps could not be installed in the iOS 13 simulator. The log pairs 'Failed to transfer ownership of path' with 'Couldn't communicate with a helper application' and names MobileInstallationHelperService.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start this service.",
+   "url": "https://github.com/x86sim/x86sim/issues/279",
+   "verdict": "supported",
+   "why": "The issue says every x86sim install fails for all apps and devices on the iOS 27.2 runtime (24B8117). launchd reports 'No such file or directory' when bootstrapping the framework path, so the service lookup fails.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable\" (2026-12-11) is about this process (score 2/2). Logs and a cause for failed installs in an unofficial simulator project. It is not about macOS itself. Quote: `com.apple.MobileInstallationHelperService` is a `ServiceType = System` XPC service embedded in `MobileInstallation.framework/XPCServices/`.",
+   "url": "https://github.com/x86sim/x86sim/issues/279",
+   "verdict": "supported",
+   "why": "The title, the date and the quoted sentence match the issue. It gives logs, a root cause and a workaround for an iOS Simulator runtime on Linux, not for macOS itself. This service is the main subject.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MobileInstallationHelperService.h\" (null) is about this process (score 2/2). Lists the service's method names as extracted from tvOS 13. Quote: createSafeHarborWithIdentifier:containerType:andMigrateDataFrom:completion:",
+   "url": "https://github.com/lechium/tvOS130Headers/blob/master/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/MobileInstallationHelperService.h",
+   "verdict": "supported",
+   "why": "The page is a class dump of MobileInstallationHelperService from version 13.0 (Build 17J586). It lists the quoted method among the others.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Error installing into simulator: _takeOwnershipOfInstallableContainingSymlink\" (null) is about this process (score 1/2). Simulator install error log from macOS 10.14.6 with Xcode 11, and the steps that did not help. Quote: The connection to service on pid 0 named com.apple.MobileInstallationHelperService was invalidated.",
+   "url": "https://developer.apple.com/forums/thread/123550",
+   "verdict": "supported",
+   "why": "The post has the quoted log line, macOS 10.14.6, Xcode 11 and a list of steps that did not help. The service appears as the underlying error, but the thread is about the simulator install failure.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

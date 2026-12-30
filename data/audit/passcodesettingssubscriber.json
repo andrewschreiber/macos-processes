@@ -1,0 +1,100 @@
+{
+ "slug": "passcodesettingssubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The remote management system processes passcode configurations. Published logs show a separate pass for device scope and for user scope.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The logs show PasscodeSettingsApplicator processing com.apple.configuration.passcode.settings in device scope (09:44:41) and separately in user scope (09:51:33). Both fetches returned an empty list.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "To see what it did, run in Terminal: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for lines that name PasscodeSettingsSubscriber. Risk: It only reads the log and changes nothing. Some values appear as <private>.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page gives this exact command, and its output has lines from PasscodeSettingsSubscriber, with values such as User and Home directory shown as <private>.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If the password rules are wrong or cannot be met, the administrator should review the passcode declaration in the device management service, above all any custom regular expression. Risk: Changing the declaration changes the password rules on every Mac that receives it. Apple warns that regular expression mistakes can make a policy impossible to satisfy.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/passcodesettings.md",
+   "verdict": "supported",
+   "why": "Apple describes this as the passcode policy declaration, and warns that regular expression mistakes can lead to unsatisfiable passcode policies and advises simpler settings when possible.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.passcode.settings: MinimumLength: Sets the minimum number of characters in the password, from 0 to 16. This declaration type needs macOS 13 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml",
+   "verdict": "supported",
+   "why": "The YAML gives the minimum number of characters, range 0 to 16, and macOS introduced 13.0.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.passcode.settings: MaximumInactivityInMinutes: Sets the longest idle time before the device locks. On macOS it is translated into screen saver settings.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml",
+   "verdict": "supported",
+   "why": "The YAML describes the maximum idle period before the system locks the device, and says macOS translates it to screen saver settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.configuration.passcode.settings: ChangeAtNextAuth: Forces a password reset at the user's next authentication. In system scope it applies to all users. Needs macOS 13.1 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml",
+   "verdict": "supported",
+   "why": "The YAML says it forces a password reset at the next authentication, applies to all users in system scope, and was introduced in macOS 13.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Shows full log output with this process at work, and the commands to collect the same logs. Quote: Applicator PasscodeSettingsSubscriber.PasscodeSettingsApplicator in device scope starting processing",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The quote is in the log output, and the page gives the log commands. The process is one of many subscribers shown, so score 1 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

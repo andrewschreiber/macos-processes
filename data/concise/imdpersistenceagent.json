@@ -1,0 +1,49 @@
+{
+ "slug": "imdpersistenceagent",
+ "pairs": [
+  [
+   "Handles access to the Messages database on the Mac. Messages and its helper processes rely on it to read and store conversations.",
+   "Handles access to the Messages database, which Messages and its helper processes use to read and store conversations."
+  ],
+  [
+   "It is an XPC service inside Apple's private IMDPersistence framework. A developer who took the framework apart describes a split: Messages shows the interface, imagent handles work such as unread counts, and this process talks to the database. Its entitlements cover protected Messages storage, Contacts, Spotlight, notifications and Screen Time. That suggests it also shares message data with those features, but no source found confirms the details.",
+   "This XPC service in Apple's private IMDPersistence framework has entitlements for protected Messages storage, Contacts, Spotlight, notifications and Screen Time. That suggests it also shares message data with those features, but no source found confirms the details."
+  ],
+  [
+   "Messages > Settings > iMessage > Enable Messages in iCloud. This turns off sync, which is linked to heavy load. It does not turn off the process.",
+   "Messages > Settings > iMessage > Enable Messages in iCloud. This turns off sync, which is linked to heavy load, but not the process."
+  ],
+  [
+   "Messages in iCloud is syncing a large history. One user saw this process, imagent and cloudd busy together after upgrading to Sonoma, and said the sync took more than a week.",
+   "Messages in iCloud is syncing a large history. After upgrading to Sonoma, one user saw this process, imagent and cloudd busy together for a sync of more than a week."
+  ],
+  [
+   "Messages in iCloud is on and the Mac has many messages. A bug report on macOS 15.6.1 says the process then writes to chat.db often.",
+   "Messages in iCloud is on and the Mac has many messages. A macOS 15.6.1 bug report says the process then writes to chat.db often."
+  ],
+  [
+   "The load can last for days. One user said the sync took more than a week, and another could not get sync to work.",
+   "The load can last for days; one user reported more than a week, and another could not get sync to work."
+  ],
+  [
+   "Turn off Messages in iCloud in the settings of the Messages app. A Sonoma user said this stopped the load.",
+   "Turn off Messages in iCloud in the Messages settings, which a Sonoma user said stopped the load."
+  ],
+  [
+   "You lose the syncing of iMessages across your devices.",
+   "iMessages stop syncing across your devices."
+  ],
+  [
+   "Messages would probably be unable to load or save conversations, because this process handles its database access.",
+   "Messages would probably be unable to load or save conversations."
+  ],
+  [
+   "The SQLite database of Messages chats that this process talks to directly.",
+   "The SQLite database of Messages chats."
+  ],
+  [
+   "Useful to developers who watch chat.db for changes while iCloud sync is on.",
+   "For developers who watch chat.db for changes while iCloud sync is on."
+  ]
+ ]
+}

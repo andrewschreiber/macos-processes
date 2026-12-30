@@ -1,0 +1,45 @@
+{
+ "slug": "ipconfigurationhelper",
+ "pairs": [
+  [
+   "Downloads and parses network configuration data for configd, the macOS network configuration daemon. It runs without root rights and starts only when asked.",
+   "Downloads and parses network configuration data for configd, the macOS network configuration daemon, on demand and without root rights."
+  ],
+  [
+   "The IPConfiguration agent inside configd runs as root and hands this work to the helper, which does not run as a privileged user. Apple's published source shows one job: fetching extra details about a network's provisioning domain (PvD) as JSON over HTTPS, as described in RFC 8801. The helper checks the reply and passes the result back over XPC. The source accepts only clients that hold a private Apple entitlement.",
+   "Apple's published source shows one job: fetching and checking details about a network's provisioning domain (PvD) as JSON, per RFC 8801, for configd's root IPConfiguration agent. Results return over XPC, and only clients holding a private Apple entitlement are accepted."
+  ],
+  [
+   "It first appeared in macOS 15.0, according to its man page.",
+   "First appeared in macOS 15.0, according to its man page."
+  ],
+  [
+   "It is an on-demand XPC service, so it is normal for it to appear only at times. Apple's source switches it to the unprivileged user nobody at launch. The man page says users should not launch it manually.",
+   "This XPC service normally appears only at times. Apple's source switches it to the unprivileged user nobody at launch, and the man page says users should not launch it manually."
+  ],
+  [
+   "In Apple's published source, it sends an HTTPS GET to https://<PvD ID>/.well-known/pvd, bound to the network interface that configd names. The PvD ID is a domain name supplied by the network, so the host varies. The session is ephemeral and stores no HTTP cache or cookies.",
+   "In Apple's published source, it sends an HTTPS GET to https://<PvD ID>/.well-known/pvd, bound to the interface configd names. The network supplies the PvD ID, a domain name, so the host varies. The ephemeral session stores no HTTP cache or cookies."
+  ],
+  [
+   "The IPConfiguration agent in configd asks it to download or parse configuration data from the network.",
+   "The IPConfiguration agent asks it to download or parse network configuration data."
+  ],
+  [
+   "Probably joining a network whose IPv6 router advertises a provisioning domain with extra information to fetch.",
+   "Probably joining a network whose IPv6 router advertises a provisioning domain with extra information."
+  ],
+  [
+   "Probably macOS would not get the additional provisioning domain information that some IPv6 networks offer.",
+   "Probably macOS would not get the extra provisioning domain information some IPv6 networks offer."
+  ],
+  [
+   "Apple's own source code, with the request, the validation rules and the privilege drop.",
+   "Apple's source code, with the request, validation rules and privilege drop."
+  ],
+  [
+   "The standard behind the HTTPS request. It explains when a host may fetch the data and what the JSON contains.",
+   "The standard behind the request: when a host may fetch the data and what the JSON contains."
+  ]
+ ]
+}

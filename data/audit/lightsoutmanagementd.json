@@ -1,0 +1,113 @@
+{
+ "slug": "lightsoutmanagementd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with IPv6 working between them. Risk: Checking is harmless. Changing network settings on a remote Mac can cut off your access to it.",
+   "url": "https://support.apple.com/guide/deployment/dep580cf25bc/web",
+   "verdict": "supported",
+   "why": "The page requires supported models on the same local subnet, using Ethernet, with communication over IPv6.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Check that both Macs are enrolled in the same management service, have the LOM payload, and each trust the other's CA certificate. Risk: Replacing the profile or its certificates interrupts LOM until both sides match again.",
+   "url": "https://support.apple.com/guide/deployment/dep580cf25bc/web",
+   "verdict": "supported",
+   "why": "The page requires enrollment in the same device management service, the LOM payload, and CA trust for the Device on the Controller and for the Controller on the Device.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Check that DeviceDNSName in the command matches the CommonName of the device certificate, and that the IPv6 addresses come from the LOM setup response. Risk: A corrected Reset or PowerOFF command acts on the target Mac, so unsaved work there can be lost.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md",
+   "verdict": "supported",
+   "why": "The page says DeviceDNSName is the CommonName in the identity issued on the client certificate, and that LOMSetupRequestResponse returns the primary and secondary IPv6 address lists.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.lom: DeviceCertificateUUID: Points to the certificate that this Mac uses as a LOM Device, the Mac that receives power commands.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/lightsoutmanagementlom.md",
+   "verdict": "supported",
+   "why": "The cited page ties this key to the device role. Apple's JSON data for the same page says the key indicates the device can receive PowerON, PowerOFF and Reset requests from a LOM controller.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.lom: ControllerCertificateUUID: Points to the certificate that this Mac uses as a LOM Controller, the Mac that relays power commands.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/lightsoutmanagementlom.md",
+   "verdict": "supported",
+   "why": "The cited page ties this key to the controller role. Apple's JSON data for the same page says it configures the Mac to accept the LOM command from MDM and send it to the target device.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.lom: ControllerCACertificateUUIDs: Lists the CA certificates that a Device uses to trust its Controller.",
+   "url": "https://support.apple.com/en-au/guide/deployment/dep5e14207f2/web",
+   "verdict": "supported",
+   "why": "The page lists ControllerCACertificateUUIDs under the Device role, where it references the Controller CA certificate payload.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS 12.6 LightsOutManagement; address already in use\" (2022-10) is about this process (score 2/2). Logs from failed LOM commands on macOS 12.6 and 15, with port and watchdog details. No Apple reply or fix. Quote: when I send a LOM device request command with any command (Reset, PowerON, PowerOFF), then it doesn't reset/restart/start the target Mac.",
+   "url": "https://developer.apple.com/forums/thread/717819",
+   "verdict": "supported",
+   "why": "The thread covers failed LOM commands on macOS 12.6 (2022) and 15.7.x (2026 reply), with port 55555, lightsoutmanagementd log lines and watchdog state. The quote is present. No Apple reply or fix appears.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"LOM Device Request\" (null) is about this process (score 1/2). Apple's reference for the power command, with a sample request, a sample response and the required access right. Quote: Send requests to a device using lights-out management (LOM).",
+   "url": "https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md",
+   "verdict": "supported",
+   "why": "The page is Apple's reference for the LOM device request and has a sample request, a sample response and the DeviceLockAndRemovePasscode access right. The quote is present. It covers the feature and does not name the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

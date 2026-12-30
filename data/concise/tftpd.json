@@ -1,0 +1,73 @@
+{
+ "slug": "tftpd",
+ "pairs": [
+  [
+   "Built-in TFTP server. It lets other devices on the network fetch files from this Mac, or write them where allowed, without a password. It is off by default.",
+   "Built-in TFTP server, off by default, that lets network devices fetch or, where allowed, write files without a password."
+  ],
+  [
+   "The service is disabled at startup by default. If it is loaded or running, someone or some software turned it on. To check, run: launchctl print system/com.apple.tftpd",
+   "If it is loaded or running, someone or some software turned it on. To check, run: launchctl print system/com.apple.tftpd"
+  ],
+  [
+   "It answers TFTP requests from other hosts on the port of the tftp service, which is UDP 69. It needs no account or password, so any host that can reach the port can ask for files.",
+   "It answers TFTP requests on UDP 69 from any host that can reach the port."
+  ],
+  [
+   "Network clients are reading or writing files over TFTP while the service is turned on.",
+   "Network clients are reading or writing files over TFTP."
+  ],
+  [
+   "If you do not need TFTP, stop the service and keep it off: sudo launchctl bootout system/com.apple.tftpd, then sudo launchctl disable system/com.apple.tftpd. The security guide says a restart may be needed.",
+   "If you do not need TFTP, run sudo launchctl bootout system/com.apple.tftpd, then sudo launchctl disable system/com.apple.tftpd. The security guide says a restart may be needed."
+  ],
+  [
+   "Devices that fetch files from this Mac over TFTP can no longer do so.",
+   "Devices can no longer fetch files from this Mac over TFTP."
+  ],
+  [
+   "If a client cannot read a file, check that the file is in the served directory and is publicly readable. tftpd refuses other files.",
+   "If a client cannot read a file, check that it is in the served directory and publicly readable; tftpd refuses other files."
+  ],
+  [
+   "Anyone who can reach the Mac over the network can then read that file without a password.",
+   "Anyone who can reach the Mac over the network can read that file without a password."
+  ],
+  [
+   "If a client cannot upload, check that the target file already exists and is publicly writable. Without -w or -W, tftpd does not create new files.",
+   "If a client cannot upload, check that the target file exists and is publicly writable. Without -w or -W, tftpd does not create new files."
+  ],
+  [
+   "Any host that can reach the service can overwrite a publicly writable file.",
+   "Any host that can reach the service can overwrite the file."
+  ],
+  [
+   "Other devices cannot download files from this Mac, or upload files to it, over TFTP.",
+   "Other devices cannot download files from this Mac or upload to it over TFTP."
+  ],
+  [
+   "The directory that the built-in service serves files from, according to several setup guides.",
+   "The directory the service serves, according to several setup guides."
+  ],
+  [
+   "Security baseline rule for macOS 26, with a full check script and the commands to turn the service off.",
+   "Security baseline rule for macOS 26, with a check script and commands to turn the service off."
+  ],
+  [
+   "Walks through turning the service on, testing it with a local file and stopping it, on OS X 10.11.5.",
+   "Covers starting, testing with a local file and stopping the service on OS X 10.11.5."
+  ],
+  [
+   "Short commands to start and stop the TFTP server, next to the other file servers of that era.",
+   "Short commands to start and stop this and other file servers of that era."
+  ],
+  [
+   "Older guide that separates turning the service on once from turning it on at every boot.",
+   "Older guide that separates turning it on once from turning it on at every boot."
+  ],
+  [
+   "Web copy of the man page, with every option, the supported RFCs and the file size limits.",
+   "Web copy of the man page, with all options, supported RFCs and file size limits."
+  ]
+ ]
+}

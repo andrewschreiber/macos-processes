@@ -1,0 +1,29 @@
+{
+ "slug": "iouserbluetoothserialdriver",
+ "pairs": [
+  [
+   "Probably Apple's driver that presents Bluetooth serial connections as serial ports, such as Bluetooth-Incoming-Port, so apps can open them like a serial cable.",
+   "Probably Apple's driver that presents Bluetooth serial connections as serial ports, such as Bluetooth-Incoming-Port, for apps to open."
+  ],
+  [
+   "It is a DriverKit driver extension, so it runs as its own process outside the kernel. Its entitlements cover DriverKit and the serial driver family. A macOS 13 log posted on GitHub shows it attached to IOBluetoothDevice and creating pseudo serial ports, one with a name that begins \"Bluetooth-Incomi\". Apple's older Bluetooth guide says the serial port profile lets apps treat a Bluetooth link as a serial cable through standard ttys.",
+   "It is a DriverKit extension, so it runs outside the kernel, with entitlements for DriverKit and the serial driver family. A macOS 13 log posted on GitHub shows it attached to IOBluetoothDevice and creating pseudo serial ports, one with a name that begins \"Bluetooth-Incomi\"."
+  ],
+  [
+   "It was already present in macOS 13 Ventura, as shown by a log posted in October 2022. No source found says when it first appeared.",
+   "A log posted in October 2022 shows it in macOS 13 Ventura; no source found says when it first appeared."
+  ],
+  [
+   "In a macOS 13 log it started with Bluetooth, reported \"has crashed 0 time(s)\" and created its ports. Those lines show a normal start, not a fault.",
+   "In a macOS 13 log, it started with Bluetooth, reported \"has crashed 0 time(s)\" and created its ports, which is a normal start, not a fault."
+  ],
+  [
+   "Apps that reach a Bluetooth device through a serial port would probably lose that port. Apps that use Apple's RFCOMM API directly may not depend on it.",
+   "Apps that reach a Bluetooth device through a serial port would probably lose it; those using Apple's RFCOMM API directly may not depend on it."
+  ],
+  [
+   "Has a kernel log of the driver starting and creating ports. The issue itself concerns third-party Intel Bluetooth firmware.",
+   "Kernel log of the driver starting and creating ports, in an issue about third-party Intel Bluetooth firmware."
+  ]
+ ]
+}

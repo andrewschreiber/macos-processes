@@ -1,0 +1,81 @@
+{
+ "slug": "managedeventsd",
+ "pairs": [
+  [
+   "Watches disk mounts and program launches, and allows or blocks them according to restriction policies set by an organization's device management.",
+   "Allows or blocks disk mounts and program launches according to an organization's device management policies."
+  ],
+  [
+   "It is a root daemon that launchd keeps alive, and it uses Apple's Endpoint Security API. On macOS 27, one admin's logs show it blocking denied launches and quitting running programs that break a new policy. In the same tests, a separate process, LaunchPolicyAlertAgent, showed the user the alert. Apple documents this app control for supervised Macs only.",
+   "This root daemon is kept alive by launchd and uses Apple's Endpoint Security API. In one admin's macOS 27 tests, a separate process, LaunchPolicyAlertAgent, showed the user the alert."
+  ],
+  [
+   "Its man page is dated January 11, 2024. A security researcher reported that it appeared substantially rewritten in a macOS 27.0 beta, with enforcement of launch restrictions.",
+   "Its man page is dated January 11, 2024. A security researcher reported that it appeared substantially rewritten in a macOS 27.0 beta, with launch restriction enforcement."
+  ],
+  [
+   "On a Mac with a launch policy, log lines such as \\\"Policy changed\\\", \\\"Beginning process sweep\\\" and \\\"DENIED exec\\\" are the policy at work. One admin found that \\\"Policy changed\\\" alone does not prove that new rules arrived.",
+   "With a launch policy, log lines such as \\\"Policy changed\\\", \\\"Beginning process sweep\\\" and \\\"DENIED exec\\\" are expected. One admin found that \\\"Policy changed\\\" alone does not prove that new rules arrived."
+  ],
+  [
+   "A new or changed launch policy arrives. It clears its cache and checks all running processes against the rules.",
+   "A new or changed launch policy makes it clear its cache and check all running processes."
+  ],
+  [
+   "Many programs start in a short time while a launch policy is active, such as during software builds. Each launch probably needs a decision.",
+   "Many programs start quickly under a launch policy, such as during software builds, and each probably needs a decision."
+  ],
+  [
+   "If an app will not open or quits by itself, search the log for the subsystem com.apple.devicemanagementclient.managedeventsd, category LaunchPolicy. \"DENIED exec\" lines give the full path of the blocked program.",
+   "If an app will not open or quits by itself, search the log for subsystem com.apple.devicemanagementclient.managedeventsd, category LaunchPolicy. \"DENIED exec\" lines give the blocked program's full path."
+  ],
+  [
+   "None. This only reads the log.",
+   "None, only reads the log."
+  ],
+  [
+   "Admins: correct the rule for the blocked program in the app settings configuration, then sync the Mac.",
+   "Admins: correct the program's rule in the app settings configuration, then sync the Mac."
+  ],
+  [
+   "Admins: to roll back, remove the configuration's assignment in the management service and sync the Mac.",
+   "Admins: to roll back, unassign the configuration in the management service and sync the Mac."
+  ],
+  [
+   "The Mac no longer enforces the app restrictions in that configuration.",
+   "Ends that configuration's app restrictions."
+  ],
+  [
+   "The organization's rules on which programs may run would probably not be enforced.",
+   "Rules on which programs may run would probably not be enforced."
+  ],
+  [
+   "Managed limits on mounting disks would probably not be enforced.",
+   "Managed disk mount limits would probably not be enforced."
+  ],
+  [
+   "The launchd job, listed in the man page.",
+   "The launchd job, per the man page."
+  ],
+  [
+   "Reported to hold launch_restrictions.plist, the launch policy it reads. From one researcher's post about a macOS 27.0 beta.",
+   "Reported to hold launch_restrictions.plist, the launch policy it reads, in one researcher's post about a macOS 27.0 beta."
+  ],
+  [
+   "Blocks the listed programs and quits them if they are running. Supervised Macs with macOS 27. Apple says an Endpoint Security client enforces it but does not name this daemon.",
+   "Blocks or quits the listed programs on supervised Macs with macOS 27. Apple says an Endpoint Security client enforces it but does not name this daemon."
+  ],
+  [
+   "Lets only the listed programs and essential system programs run. Others are blocked or quit. AlwaysAllowManagedApps can add managed apps to the list.",
+   "Blocks or quits all but the listed programs and essential system programs. AlwaysAllowManagedApps can add managed apps to the list."
+  ],
+  [
+   "Tests of allow and deny rules on a test Mac, with this daemon's log lines and the mistakes to avoid.",
+   "Allow and deny rule tests on a test Mac, with this daemon's log lines and mistakes to avoid."
+  ],
+  [
+   "Apple's account of the decision process, the built-in core policy and the paths that are always allowed.",
+   "Apple's account of the decision process, built-in core policy and always-allowed paths."
+  ]
+ ]
+}

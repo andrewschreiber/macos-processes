@@ -1,0 +1,13 @@
+{
+ "slug": "classroomdeviceexpert",
+ "pairs": [
+  [
+   "Probably a background extension that offers actions for Apple's Classroom feature to the system through App Intents. No public source describes it.",
+   "Probably a background extension that offers Apple Classroom actions to the system through App Intents; no public source describes it."
+  ],
+  [
+   "It is a sandboxed ExtensionKit extension that ships inside macOS. It links the AppIntents and ClassroomKit frameworks, and it holds the com.apple.studentd-access entitlement. That suggests it talks to studentd, the macOS background process for the Classroom student experience. It has no launchd job of its own, so another part of the system probably starts it on demand.",
+   "This sandboxed ExtensionKit extension ships inside macOS, links AppIntents and ClassroomKit, and holds the com.apple.studentd-access entitlement, which suggests it talks to studentd, the background process for the Classroom student experience. It has no launchd job, so another part of the system probably starts it on demand."
+  ]
+ ]
+}

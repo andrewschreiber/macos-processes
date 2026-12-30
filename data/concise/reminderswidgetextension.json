@@ -1,0 +1,41 @@
+{
+ "slug": "reminderswidgetextension",
+ "pairs": [
+  [
+   "Probably supplies the content of the Reminders widgets that you place on the Mac desktop or in Notification Center.",
+   "Probably supplies the content of Reminders widgets on the Mac desktop or in Notification Center."
+  ],
+  [
+   "It is an app extension inside Reminders.app, and it links Apple's WidgetKit and SwiftUI frameworks. Its private entitlement com.apple.private.remindd suggests that it gets reminder data through remindd, the Reminders background service. Apple says that WidgetKit draws widgets in a separate process, so a widget extension is not continually active even when its widget is on screen. It runs in the app sandbox and has no launchd job of its own in the data for this entry.",
+   "This sandboxed app extension inside Reminders.app links WidgetKit and SwiftUI, and has no launchd job of its own in the data for this entry. Its private entitlement com.apple.private.remindd suggests that it gets reminder data through remindd, the Reminders background service, while Apple says WidgetKit draws widgets in a separate process."
+  ],
+  [
+   "Apple says widget extensions are not continually active. A frequently viewed widget typically gets 40 to 70 budgeted refreshes a day, so short, occasional activity fits the design. This is general WidgetKit guidance, not specific to Reminders.",
+   "Apple says widget extensions are not continually active, even with the widget on screen. A frequently viewed widget typically gets 40 to 70 budgeted refreshes a day, so short, occasional activity fits this general WidgetKit guidance."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, iCloud services and Apple push notifications. No source found says which servers it contacts itself.",
+   "Its entitlements allow outgoing connections, iCloud services and Apple push notifications; no source found says which servers it contacts itself."
+  ],
+  [
+   "A widget reload. Apple says that reloading widgets uses system resources, and that each active widget has its own daily reload budget.",
+   "A widget reload, which Apple says uses system resources and has a daily budget for each active widget."
+  ],
+  [
+   "If the process stays busy, Control-click each Reminders widget in Notification Center and choose Remove Widget. For desktop widgets, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "If the process stays busy, Control-click each Reminders widget in Notification Center and choose Remove Widget. On the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose the at-a-glance list and must add and set up the widget again later. That this calms the process is reasoning, not a confirmed fix.",
+   "You must add and set up the widget again later; that this calms the process is reasoning, not a confirmed fix."
+  ],
+  [
+   "Reminders widgets would probably stop updating, and checking off items in them may not work.",
+   "Reminders widgets would probably stop updating, and checking off items may not work."
+  ],
+  [
+   "Apple's guide to what the Reminders widgets do and how to use several lists. It does not name the process.",
+   "Apple's guide to the Reminders widgets and using several lists; it does not name the process."
+  ]
+ ]
+}

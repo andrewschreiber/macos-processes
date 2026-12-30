@@ -1,0 +1,113 @@
+{
+ "slug": "systemstats",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects and summarizes statistics about system power usage. It is both a command-line tool and a background daemon.",
+ "summary_basis": "documented",
+ "role": "Two launchd daemons use it, and both run as root. The analysis job starts at load and is kept alive, and there is a separate daily job. Apple's man page covers only the command, not the daemons. A forensic tool's documentation says the data under /var/db/systemstats can include process execution activity and resource usage.",
+ "features": [
+  "Activity Monitor Energy tab",
+  "Battery menu energy usage"
+ ],
+ "busy": [
+  {
+   "trigger": "Some users saw its memory use keep growing on macOS 12.3 and later. One user still saw it on 13.1. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253874549"
+  },
+  {
+   "trigger": "A 2014 article says that viewing energy usage in the battery menu starts it on MacBooks. It also describes cases of constant high CPU use with no clear reason.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2014/02/27/systemstats-cpu-use-slow-mac-os-x/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Quit the systemstats process in Activity Monitor, or run: sudo killall systemstats",
+   "risk": "launchd starts the analysis job again. Relief can be short: one user on macOS 13.1 said it lasted only a few minutes. Statistics being collected at that moment may be lost.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2014/02/27/systemstats-cpu-use-slow-mac-os-x/"
+  },
+  {
+   "step": "Run systemstats --list-files to see how many database files it keeps. Some users with runaway memory use then removed old files from /private/var/db/systemstats.",
+   "risk": "Removing files deletes recorded usage history, which may matter in an investigation. One user got only about 24 hours of normal behavior. Back up first.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253874549"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New power and usage statistics would probably not be recorded, so the systemstats command would have less to report.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/systemstats",
+   "note": "Binary .stats files that contain Protobuf data. Sample file names include a UUID and a category such as coalitions.",
+   "source_url": "https://puffycid.github.io/artemis-api/docs/Artifacts/macOS Artifacts/systemstats"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 5, 2012. Users reported high CPU use by this process on OS X 10.9 in 2014.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://puffycid.github.io/artemis-api/docs/Artifacts/macOS Artifacts/systemstats",
+   "title": "System Stats | Artemis",
+   "site": "puffycid.github.io",
+   "date": "2026-12-21",
+   "adds": "Shows sample records parsed from the stats files, and explains the limits of parsing them.",
+   "quote": "Stats files are stored in binary format that contains Protobuf data at /var/db/systemstats.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253874549",
+   "title": "systemstats memory leak since Monterey 12.3",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "Several users compare memory growth across Macs and macOS versions, and report how long workarounds lasted.",
+   "quote": "from time to time starts to consume more and more memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2014/02/27/systemstats-cpu-use-slow-mac-os-x/",
+   "title": "Resolving systemstats CPU Usage Issues Causing Sluggishness in OS X",
+   "site": "osxdaily.com",
+   "date": "2014-02-27",
+   "adds": "Covers the old high CPU problem. Comments describe different triggers and results. It advises against unloading the daemons.",
+   "quote": "Simply killing the systemstats process works to resolve the CPU usage and slowness problem",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://embeddedintelligence.wordpress.com/mac-os-x-energy-impact/",
+   "title": "Digging into macOS Activity Monitor's Energy Panel",
+   "site": "embeddedintelligence.wordpress.com",
+   "date": null,
+   "adds": "Explains the Energy tab in Activity Monitor and where systemstats fits behind it.",
+   "quote": "and systemstats for process accounting and attribution.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

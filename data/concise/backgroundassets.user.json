@@ -1,0 +1,57 @@
+{
+ "slug": "backgroundassets.user",
+ "pairs": [
+  [
+   "Probably the per-user service behind Apple's Background Assets framework, which downloads and updates extra content for apps and games in the background.",
+   "Probably the per-user service behind Apple's Background Assets framework, which downloads and updates extra app and game content."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers two Mach services, com.apple.backgroundassets.user and com.apple.backgroundassets.system. It links Apple's ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor frameworks. Its entitlements let it launch app extensions, which fits Apple's description of the system running an app's downloader extension while the app is closed. Apple has no man page for it, and no Apple documentation that we read names it. Developers name it in posts on Apple's developer forums.",
+   "This launchd agent offers the Mach services com.apple.backgroundassets.user and com.apple.backgroundassets.system, links ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor, and has entitlements to launch app extensions, which fits Apple's description of the system running a closed app's downloader extension. It has no man page, and no Apple documentation that we read names it, but developers do on Apple's developer forums."
+  ],
+  [
+   "Apple lists the Background Assets framework as available from macOS 13. No source that we found says when this process first appeared.",
+   "Apple lists the framework as available from macOS 13; we found no source for when this process first appeared."
+  ],
+  [
+   "App Store app > App Store > Settings > Automatically download in-app content. This limits background content downloads but does not turn off Background Assets entirely.",
+   "App Store app > App Store > Settings > Automatically download in-app content. This limits background downloads but does not turn off Background Assets entirely."
+  ],
+  [
+   "Not documented for this process. Background Assets content comes from Apple's servers for Apple-hosted packs, or from servers that the app's developer chooses.",
+   "Not documented for this process. Background Assets content comes from Apple's servers for Apple-hosted packs, or from servers the developer chooses."
+  ],
+  [
+   "An app that uses Background Assets was just installed or updated. The system then fetches its content before the first launch. That this process does the work is inferred.",
+   "An app that uses Background Assets was just installed or updated, and the system fetches its content before first launch. This process's part is inferred."
+  ],
+  [
+   "The system runs its periodic background check for new content while the app is closed. That this process does the work is inferred.",
+   "The system periodically checks for new content while the app is closed. This process's part is inferred."
+  ],
+  [
+   "An app requests a large asset pack on demand. One developer describes a pack of about 6.2 GB, on iOS 27.",
+   "An app requests a large asset pack on demand; one developer describes about 6.2 GB, on iOS 27."
+  ],
+  [
+   "If content downloads are unwanted, open the App Store app, choose App Store > Settings, and turn off \"Automatically download in-app content\". This may reduce the background downloads.",
+   "To reduce unwanted downloads, open the App Store app, choose App Store > Settings, and turn off \"Automatically download in-app content\". This may help."
+  ],
+  [
+   "Apps and games may have to download extra content after you open them, so some features may not be ready right away.",
+   "Apps and games may have to download extra content after opening, delaying some features."
+  ],
+  [
+   "Apps and games that use Background Assets would probably not get their extra content, or updates to it, in the background.",
+   "Apps and games that use Background Assets would probably not get extra content or updates to it in the background."
+  ],
+  [
+   "Developer report with log details from this process. It is about iOS 27. We read only the forum listing's excerpt.",
+   "Developer report on iOS 27 with log details from this process. We read only the forum listing's excerpt."
+  ],
+  [
+   "Mac case; search results say it includes this process's log entries. We could not open the thread to check.",
+   "Mac case; search results say it includes this process's log entries, but we could not open the thread."
+  ]
+ ]
+}

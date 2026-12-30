@@ -1,0 +1,61 @@
+{
+ "slug": "vncprivilegeproxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If nobody needs to view or control this Mac remotely, turn off Screen Sharing in System Settings > General > Sharing. Risk: Other computers on the network can no longer connect to this Mac's screen. On a Mac without a display, you may lose your only way in.",
+   "url": "https://support.apple.com/guide/mac-help/mh11848",
+   "verdict": "overstated",
+   "why": "The page supports the step, the settings path, and that other computers on the network can't connect when Screen Sharing is off. It says nothing about a Mac without a display or losing the only way in, yet the claim is marked documented.",
+   "fix": "If nobody needs to view or control this Mac remotely, turn off Screen Sharing in System Settings > General > Sharing.",
+   "risk": "Other computers on the network can no longer connect to this Mac's screen.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-65400, Screen Sharing, An attacker on the network may be able to authenticate to Screen Sharing without valid credentials. Apple names the component, not this process., fixed in macOS Tahoe 26.6.1, names-component",
+   "url": "https://support.apple.com/en-us/148170",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26.6.1 page lists CVE-2026-65400 under Screen Sharing with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2026-43779, Screen Sharing Server, An app may be able to intercept network connections intended for another process. Apple names the component, not this process., fixed in macOS Tahoe 26.6, names-component",
+   "url": "https://support.apple.com/en-us/128067",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26.6 page lists CVE-2026-43779 under Screen Sharing Server with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 2,
+   "basis": null,
+   "claim": "CVE-2026-43777, Screen Sharing Server, A remote attacker may be able to cause a denial of service. Apple names the component, not this process., fixed in macOS Tahoe 26.6, names-component",
+   "url": "https://support.apple.com/en-us/128067",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26.6 page lists CVE-2026-43777 under Screen Sharing Server with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

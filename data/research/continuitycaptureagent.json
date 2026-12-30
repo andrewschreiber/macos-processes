@@ -1,0 +1,152 @@
+{
+ "slug": "continuitycaptureagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finds your iPhone and offers it to Mac apps as a camera, for the Continuity Camera feature.",
+ "summary_basis": "reported",
+ "role": "It is a launchd agent that runs as the logged-in user. Logs posted by a user on macOS 27 show it detecting a nearby iPhone, then deciding whether to publish it as a camera. Its frameworks include CoreMediaIO, Apple's camera device layer, and Rapport. Its launchd job also registers a service for Continuity Camera notifications.",
+ "features": [
+  "Continuity Camera",
+  "iPhone as a webcam",
+  "FaceTime",
+  "Photo Booth"
+ ],
+ "busy": [
+  {
+   "trigger": "An app such as Photo Booth uses the camera. One user on a macOS 13.1 beta, on a Mac with an unsupported GPU, said the agent kept running after Photo Booth closed.",
+   "basis": "reported",
+   "source_url": "https://github.com/acidanthera/RestrictEvents/pull/11"
+  },
+  {
+   "trigger": "Continuity Camera is turned on. One author saw a sudden rise in CPU use that dropped after turning the feature off.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/macos/continuitycaptureagent-consuma-multe-resurse-cpu.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the iPhone camera shows a black screen or does not connect, open System Settings > Network > Firewall > Options. Set ContinuityCaptureAgent to Allow incoming connections.",
+   "risk": "The firewall then lets other devices on the network reach this process.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256081839"
+  },
+  {
+   "step": "If wireless use fails, stop AirPlay and Sidecar on the Mac, or connect the iPhone by USB and trust the Mac.",
+   "risk": "Ends any current AirPlay or Sidecar session. Trusting a computer gives it access to data on the iPhone.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102546"
+  },
+  {
+   "step": "If the agent stays busy and you do not use the feature, turn off Continuity Camera on the iPhone in Settings > General > AirPlay & Continuity.",
+   "risk": "The Mac no longer recognizes the iPhone as a camera or microphone, even when it is plugged in.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/macos/continuitycaptureagent-consuma-multe-resurse-cpu.html"
+  },
+  {
+   "step": "On a Mac mini where the iPhone is missing from camera lists, try connecting a USB webcam. One macOS 27 user saw the iPhone appear only then.",
+   "risk": "It is a workaround from one user. The iPhone disappeared again when the webcam was unplugged.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/850263"
+  }
+ ],
+ "setting": "On the iPhone: Settings > General > AirPlay & Continuity (AirPlay & Handoff on some versions) > Continuity Camera off.",
+ "breaks": [
+  {
+   "what": "Using an iPhone as a camera or microphone in Mac apps probably stops working.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Desk View from the iPhone probably stops working, because it needs the iPhone set up as a webcam.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl77879b8a/mac"
+  }
+ ],
+ "files": [],
+ "network": "Probably connects directly to your nearby iPhone to receive video and audio. Its entitlements cover network client and server use, multicast and Wi-Fi access. A user reports that blocking its incoming connections in the firewall broke Continuity Camera.",
+ "mdm": [],
+ "history": "Apple lists macOS Ventura 13 as the minimum for using an iPhone as a webcam. A GitHub report from December 2022 already names this process on a macOS 13.1 beta.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/850263",
+   "title": "Continuity Camera disappears when USB webcam is disconnected on Mac mini M4 (macOS 27)",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "Shows the agent's log lines and which launchctl commands were tried. No replies yet.",
+   "quote": "The iPhone is discovered by the Continuity Capture agent, but the logs show: skip headless device publishing in non magic, non wired state",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/quantumaks/macos-continuity-camera-fix",
+   "title": "macos-continuity-camera-fix",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Logs for a Mac with the feature disabled on the host side. Its unofficial tools use private Apple APIs.",
+   "quote": "skipping because Continuity Camera is disabled on the host side",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256081839",
+   "title": "iPhone 14 Continuity Camera shows a black screen on MacBook Pro",
+   "site": "Apple Community",
+   "date": "2025",
+   "adds": "A user traces a black screen to the firewall entry for this process.",
+   "quote": "Changed this to 'Allow incoming connections' and Continuity Camera now works.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/acidanthera/RestrictEvents/pull/11",
+   "title": "Add ContinuityCaptureAgent to media blocklist",
+   "site": "GitHub",
+   "date": "2022-12-06",
+   "adds": "Developers debate whether the agent wastes CPU on Macs with unsupported GPUs. The change was not merged.",
+   "quote": "ContinuityCaptureAgent keeps running as a service and causes unneeded CPU load.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/102546",
+   "title": "Continuity Camera: Use iPhone as a webcam for Mac",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's full requirements and steps for the feature. It does not name the process.",
+   "quote": "Continuity Camera works wired or wirelessly.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://ihowto.tips/en/macos/continuitycaptureagent-consuma-multe-resurse-cpu.html",
+   "title": "ContinuityCaptureAgent consumes a lot of CPU resources?",
+   "site": "iHowTo.Tips",
+   "date": "2025-02-24",
+   "adds": "One author's account of a CPU spike, without logs or measurements.",
+   "quote": "The ContinuityCaptureAgent process is not normally a large consumer of CPU or memory resources",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

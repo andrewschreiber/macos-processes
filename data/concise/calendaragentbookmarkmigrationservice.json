@@ -1,0 +1,21 @@
+{
+ "slug": "calendaragentbookmarkmigrationservice",
+ "pairs": [
+  [
+   "Moves saved file bookmarks from an older Calendar background agent to its replacement. It is used at a user's first login after an update from an older macOS.",
+   "Moves saved file bookmarks from an older Calendar background agent to its replacement at first login after a macOS update."
+  ],
+  [
+   "It is a per-user launchd agent that offers one Mach service under its own name. It sits inside Apple's private CalendarMigration framework and runs in the app sandbox with access to calendar data. Its code signing identifier is com.apple.CalendarAgent, so security tools may show that identifier instead of the file name. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This per-user launchd agent in Apple's private CalendarMigration framework offers one Mach service under its own name and runs in the app sandbox with access to calendar data. Its code signing identifier is com.apple.CalendarAgent, which security tools may show instead of the file name, and Apple's man page says it has no configuration options and should not be run manually."
+  ],
+  [
+   "A user's first login after updating from an older macOS build, when it migrates saved file bookmarks.",
+   "A user's first login after updating from an older macOS build."
+  ],
+  [
+   "File bookmarks saved by the older agent would probably not carry over to its replacement after a macOS update.",
+   "Bookmarks saved by the older agent would probably not carry over after a macOS update."
+  ]
+ ]
+}

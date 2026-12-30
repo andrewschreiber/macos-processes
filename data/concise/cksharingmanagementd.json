@@ -1,0 +1,21 @@
+{
+ "slug": "cksharingmanagementd",
+ "pairs": [
+  [
+   "Apple's background daemon behind the CloudKit Sharing Participant Management feature. CloudKit sharing lets people share an app's iCloud data with other iCloud users.",
+   "Apple's daemon for CloudKit Sharing Participant Management; CloudKit sharing lets people share an app's iCloud data with other iCloud users."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, not as root. Its man page says it takes no arguments and that users should not launch it manually. Its launchd job registers a Mach service whose name ends in \"idswake\", and its entitlements cover CloudKit sharing and Apple's private IDS messaging. This suggests that a message from Apple's servers can wake it, but Apple does not describe this.",
+   "It is a launchd agent run as the logged-in user, not root; its man page says it takes no arguments and users should not launch it manually. Its Mach service name ending in \"idswake\" and its entitlements suggest that a message from Apple's servers can wake it, but Apple does not describe this."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, CloudKit access and Apple's private IDS messaging. It probably talks to Apple's iCloud and messaging servers. No source lists the exact hosts.",
+   "Its entitlements allow outgoing connections, CloudKit access and Apple's private IDS messaging. It probably talks to Apple's iCloud and messaging servers, but no source lists the exact hosts."
+  ],
+  [
+   "Probably the management of participants in CloudKit shares. Apple does not say which apps or actions depend on it.",
+   "Probably managing participants in CloudKit shares; Apple does not say which apps or actions depend on it."
+  ]
+ ]
+}

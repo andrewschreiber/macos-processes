@@ -1,0 +1,21 @@
+{
+ "slug": "installerauthagent",
+ "pairs": [
+  [
+   "Collects credentials for a macOS installation. It is a built-in Apple agent that runs as the logged-in user.",
+   "Built-in Apple agent that collects credentials for a macOS installation, running as the logged-in user."
+  ],
+  [
+   "Apple's man page describes it only as a system agent that collects credentials for installation. launchd manages it as a per-user agent, and other processes can reach it through the Mach service com.apple.installerauthagent. The program is inside Apple's private IASUtilities framework. The man page says it has no configuration options and that users should not run it manually.",
+   "launchd manages it, and other processes can reach it through the Mach service com.apple.installerauthagent. It sits inside Apple's private IASUtilities framework, and its man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "Its man page is dated May 5, 2017. A copy of the man page is also published in a macOS Mojave collection. No source found says which release added it.",
+   "Its man page is dated May 5, 2017, and also appears in a macOS Mojave collection. No source found says which release added it."
+  ],
+  [
+   "A macOS installation that needs a user's credentials probably cannot collect them through this agent.",
+   "A macOS installation that needs a user's credentials probably cannot collect them this way."
+  ]
+ ]
+}

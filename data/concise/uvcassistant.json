@@ -1,0 +1,65 @@
+{
+ "slug": "uvcassistant",
+ "pairs": [
+  [
+   "Apple's built-in camera extension for USB webcams and capture cards that follow the USB Video Class (UVC) standard. It delivers their video to Mac apps.",
+   "Apple's camera extension that delivers video from USB Video Class (UVC) webcams and capture cards to Mac apps."
+  ],
+  [
+   "It is a system extension inside the CoreMediaIO framework. Its launchd job runs it as a daemon under the _cmiodalassistants account. Apple says each camera extension has its own daemon, and a proxy service named registerassistantservice sits between that daemon and apps to enforce camera permission. A vendor can ship its own camera extension that replaces Apple's UVC extension for a specific product and vendor ID.",
+   "This system extension inside the CoreMediaIO framework is run by launchd as a daemon under the _cmiodalassistants account. Apple says each camera extension has its own daemon, and a proxy service named registerassistantservice sits between it and apps to enforce camera permission."
+  ],
+  [
+   "User reports name it from macOS 12 Monterey, in late 2021. One OBS user described it then as a new process.",
+   "User reports name it from macOS 12 Monterey, in late 2021, when one OBS user called it a new process."
+  ],
+  [
+   "CPU use while a USB camera or capture card is streaming fits its job. In one developer's test on macOS 27.3.1, the load depended strongly on the video format: uncompressed 4K cost several times more than MJPEG.",
+   "CPU use is normal while a USB camera or capture card is streaming. In one developer's test on macOS 27.3.1, uncompressed 4K cost several times more than MJPEG."
+  ],
+  [
+   "An app shows or records video from a USB capture card. OBS users report high CPU use with the Elgato HD60 S+, Cam Link 4K and a GC553G2 card.",
+   "An app shows or records USB capture card video. OBS users report high CPU use with the Elgato HD60 S+, Cam Link 4K and a GC553G2 card."
+  ],
+  [
+   "A camera or card streams uncompressed high-resolution video, such as 4K NV12 or YUY2. One developer measured much more CPU use than with MJPEG, and more again with two cards.",
+   "A device streams uncompressed high-resolution video, such as 4K NV12 or YUY2. One developer measured much more CPU use than with MJPEG, and more again with two cards."
+  ],
+  [
+   "In the app that uses the capture card, remove the capture source or close the app when you do not need it. An OBS user saw the load end after removing the source.",
+   "Remove the capture source or close the app when you do not need it. An OBS user saw the load end after removing the source."
+  ],
+  [
+   "The app loses that video input until you add it again.",
+   "No video input until you add it again."
+  ],
+  [
+   "If the app and device offer a choice of format, try MJPEG instead of uncompressed 4K. It will probably use less CPU.",
+   "If the app and device allow it, choose MJPEG instead of uncompressed 4K, which will probably use less CPU."
+  ],
+  [
+   "MJPEG is compressed, so image quality can drop.",
+   "Image quality can drop."
+  ],
+  [
+   "USB cameras and capture cards that rely on Apple's UVC extension would probably give no video to apps.",
+   "USB cameras and capture cards that rely on it would probably give no video to apps."
+  ],
+  [
+   "Measurements by format and USB controller, a comparison with Linux, and a suspected cause. No reply from Apple when read.",
+   "Measurements by format and USB controller, a Linux comparison, and a suspected cause. No reply from Apple when read."
+  ],
+  [
+   "Explains why software that needs direct USB access to a camera can fail, with the vendor's reply.",
+   "Why software that needs direct USB access to a camera can fail, with the vendor's reply."
+  ],
+  [
+   "UVCAssistant logs for a rejected DIY webcam, and the firmware change that restored detection.",
+   "Logs for a rejected DIY webcam, and the firmware change that restored detection."
+  ],
+  [
+   "Shows UVCAssistant stream setup logs for a webcam passed through to a macOS virtual machine.",
+   "Stream setup logs for a webcam passed through to a macOS virtual machine."
+  ]
+ ]
+}

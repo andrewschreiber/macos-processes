@@ -1,0 +1,95 @@
+{
+ "slug": "setstoreupdateservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reported to be an XPC service in Apple's private CascadeSets framework. It receives items that apps donate for Spotlight and Siri suggestions.",
+ "summary_basis": "reported",
+ "role": "A September 2026 analysis on macOS 27.0 describes it as part of Biome, Apple's on-device store of behavioral data. In that analysis, apps reached it when they donated App Intents entities to Spotlight. It has no launchd job of its own and sits inside the CascadeSets framework bundle. Apple does not appear to document it publicly.",
+ "features": [
+  "Spotlight",
+  "Siri suggestions",
+  "App Intents"
+ ],
+ "busy": [
+  {
+   "trigger": "An app donates items to Spotlight very often. On macOS 27.0, Ghostty donated again on every tab title change, and AI coding agents with animated titles caused a constant stream.",
+   "basis": "reported",
+   "source_url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop"
+  },
+  {
+   "trigger": "Donations from third-party apps are refused. On one macOS 27.0 Mac, the service logged 39,252 error lines in two hours, and sixteen copies ran at once.",
+   "basis": "reported",
+   "source_url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop"
+  }
+ ],
+ "normal": "Many copies do not prove heavy load. One macOS 27.0 user counted sixteen copies of a few megabytes each and found that Biome was not the main cause of the slowdown. Log lines with \\\"Refusing connection from\\\" name the app whose donation was refused.",
+ "fixes": [
+  {
+   "step": "Search the system log for \"Refusing connection from\" with /usr/bin/log show. The matching lines name the app that keeps donating.",
+   "risk": "This only reads the log. It finds the app but does not stop the refusals.",
+   "basis": "reported",
+   "source_url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop"
+  },
+  {
+   "step": "If you run AI coding agents in Ghostty, stop them from animating the tab title. For Codex, set terminal_title to [\"project\"]. For Claude Code, set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1.",
+   "risk": "Tab titles show less about what the agent is doing. The author says the Claude Code variable is not in its public docs and applies only to new sessions. Donations fell but did not stop.",
+   "basis": "reported",
+   "source_url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop"
+  },
+  {
+   "step": "Set a fixed title with Ghostty's title option. In one test this cut donations from 209 to 9 per minute.",
+   "risk": "Every tab shows the same title, so tabs are harder to tell apart.",
+   "basis": "reported",
+   "source_url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "An entitlement database lists the same executable name in iOS 18. Users reported many copies running on Macs in September 2026, and one of them was on macOS 27.0.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop",
+   "title": "Ghostty, agent spinners, and the Spotlight loop on macOS 27",
+   "site": "ark.marianposaceanu.com",
+   "date": "2026-09-19",
+   "adds": "Traces the refused donations with logs and counts, and compares several workarounds.",
+   "quote": "an XPC service inside Apple's private CascadeSets framework",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://talk.tidbits.com/t/what-is-setstoreupdateservice-and-why-do-i-have-dozens-running/34244",
+   "title": "What is setstoreupdateservice and why do I have dozens running?",
+   "site": "TidBITS Talk",
+   "date": "2026-09-26",
+   "adds": "A second user sees dozens of copies. Quitting Alfred and PopClip did not solve it.",
+   "quote": "Activity Monitor shows literally dozens of “setstoreupdateservice” processes.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://newosxbook.com/ent.php?exec=SetStoreUpdateService&osVer=iOS18",
+   "title": "J's Entitlement DataBase",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Lists the iOS 18 entitlement values, including the Biome and Cascade services it may look up.",
+   "quote": "com.apple.SetStoreUpdateService",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

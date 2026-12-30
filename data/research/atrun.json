@@ -1,0 +1,128 @@
+{
+ "slug": "atrun",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs commands that users queued with the at and batch command line tools, once their start time has passed. It is turned off by default in macOS.",
+ "summary_basis": "documented",
+ "role": "launchd starts atrun periodically as root when its job is enabled. Each time, it starts every at job that is due. It also starts at most one batch job, if the system load is below a limit. Before it starts a job, it checks the owner's account and refuses if that account is locked or expired.",
+ "features": [
+  "at command",
+  "batch command",
+  "atq and atrm commands"
+ ],
+ "busy": [
+  {
+   "trigger": "Queued at jobs reach their start time. atrun starts all the due jobs in the lowercase queues in one pass.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/atrun.8.html"
+  },
+  {
+   "trigger": "A batch job is waiting and the load average is below the limit. The default limit is 1.5 times the number of active CPUs.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/at.1.html"
+  }
+ ],
+ "normal": "By default atrun is never invoked. If it runs, its launchd job was enabled on this Mac by an administrator, a script or other software. When enabled, repeated launches are expected: a 2018 copy of its launchd job shows a 30 second interval. To review what is waiting, run atq as root, which lists the pending jobs of all users.",
+ "fixes": [
+  {
+   "step": "If at jobs never run, enable the job: sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.atrun.plist",
+   "risk": "Due jobs that are already in the queue will start. Users who are allowed to use at can then schedule commands.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/atrun.8.html"
+  },
+  {
+   "step": "If jobs start but cannot reach protected files, add /usr/libexec/atrun to Full Disk Access in the privacy settings. Reports of this step date from 2021.",
+   "risk": "Queued commands may gain access to private data such as mail, messages and backups.",
+   "basis": "reported",
+   "source_url": "https://theevilbit.github.io/beyond/beyond_0014"
+  },
+  {
+   "step": "If an unexpected job runs, list the queue with sudo atq, read a job with at -c and its number, then delete it with atrm and its number.",
+   "risk": "A deleted job does not run and must be scheduled again. Keep a copy first if you are investigating an incident.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/at.1.html"
+  },
+  {
+   "step": "To limit who can schedule jobs, list the permitted user names in /usr/lib/cron/at.allow.",
+   "risk": "When this file exists, users who are not listed in it cannot use at.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/at.1.html"
+  }
+ ],
+ "setting": "Off by default. If it was enabled, the reverse of the command in Apple's man page is: sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.atrun.plist",
+ "breaks": [
+  {
+   "what": "Jobs queued with at and batch do not run. This is the default state of macOS.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/at.1.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/usr/lib/cron/jobs",
+   "note": "Directory with the queued job files. A 2021 article gives the location as /private/var/at/jobs.",
+   "source_url": "https://keith.github.io/xcode-man-pages/atrun.8.html"
+  },
+  {
+   "path": "/usr/lib/cron/spool",
+   "note": "Directory with the output spool files.",
+   "source_url": "https://keith.github.io/xcode-man-pages/atrun.8.html"
+  },
+  {
+   "path": "/etc/pam.d/atrun",
+   "note": "PAM configuration that atrun uses for the account check.",
+   "source_url": "https://keith.github.io/xcode-man-pages/atrun.8.html"
+  },
+  {
+   "path": "/usr/lib/cron/at.allow and /usr/lib/cron/at.deny",
+   "note": "Lists that decide which users may use at.",
+   "source_url": "https://keith.github.io/xcode-man-pages/at.1.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://theevilbit.github.io/beyond/beyond_0014",
+   "title": "Beyond the good ol' LaunchAgents - 14 - atrun",
+   "site": "theevilbit.github.io",
+   "date": "2021-04-27",
+   "adds": "For defenders: explains the job file names and shows how to inspect queued jobs on Big Sur.",
+   "quote": "is still available on Big Sur, although disabled by default.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://isc.sans.edu/diary/24274",
+   "title": "Beyond good ol' LaunchAgent - part 1",
+   "site": "SANS Internet Storm Center",
+   "date": "2018-11-04",
+   "adds": "Prints the launchd job, with its interval and Disabled key, and compares at with cron and periodic.",
+   "quote": "it is disabled by default",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://qiita.com/shge/items/6c43947a77abd9d2d1b2",
+   "title": "Qiita article on using the at command on a Mac (in Japanese)",
+   "site": "Qiita",
+   "date": "2021-02-17",
+   "adds": "Setup steps with Full Disk Access. The author says a restart disables atrun again.",
+   "quote": "`at` はデフォルトで無効になっており、有効にするためには `atrun` を起動し、フルディスクアクセスを許可する必要があります。",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

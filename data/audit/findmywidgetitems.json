@@ -1,0 +1,35 @@
+{
+ "slug": "findmywidgetitems",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If the Items widget misbehaves, Control-click it, choose Remove Widget, then add it again with Edit Widgets. Apple documents these controls, but no source confirms that this fixes a fault in this process. Risk: You lose the widget's position and must choose its item again.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "supported",
+   "why": "The Apple page documents Control-clicking a widget and choosing Remove Widget, and adding widgets with Edit Widgets. The claim says plainly that no source confirms this as a fix for this process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Find My User Guide for Mac: Find My widgets\" (null) is about this process (score 1/2). Apple's page on the Find My widgets, with a picture of the Items widget. It does not name the process. Quote: Location sharing and finding people and items aren't available in all countries or regions.",
+   "url": "https://support.apple.com/en-ph/guide/findmy-mac/fmmb6deaa8be/4.0/mac/15.0",
+   "verdict": "supported",
+   "why": "The page is Apple's guide to the Find My widgets on Mac. Its image alt text describes the Items widget showing the location of a key, and the quoted availability sentence is present. The description correctly says that the process is not named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "screentimesettingsdeviceactivitymonitorextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the Screen Time helper that macOS starts when a Screen Time schedule begins or ends, or when a usage limit is reached.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Apple's private ScreenTimeSettingsFoundation framework, and it links the DeviceActivity framework. Apple describes Device Activity monitor extensions as code the system calls at the start and end of a scheduled time window, or when usage reaches a threshold. This extension has private entitlements for applying managed settings, for usage tracking and for notifications. That suggests it applies Screen Time restrictions and may post alerts, but no Apple page found describes this process by name.",
+ "features": [
+  "Screen Time in System Settings"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably runs when a Screen Time schedule starts or ends, or when app or website use reaches a set limit.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2021/10123/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Screen Time > App & Website Activity turns off Screen Time. For a child in Family Sharing, choose the child, then open Manage Screen Time to find it. This also ends usage tracking, downtime and app limits.",
+ "breaks": [
+  {
+   "what": "Screen Time schedules and usage limits might not take effect, or might not lift, at the right time.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

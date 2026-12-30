@@ -1,0 +1,80 @@
+{
+ "slug": "modelmanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages machine learning models for Apple Intelligence. It takes requests to run a model and routes them to on-device models or to Apple's Private Cloud Compute servers.",
+ "summary_basis": "documented",
+ "role": "Apple describes it as part of the orchestration layer for Apple Intelligence on the device. It decides how to prewarm and run requests, based on user activity and device context. It uses extensions to serve requests for on-device and server-based models. It also gives related requests a shared session ID, and Apple says the mapping to the IDs that Private Cloud Compute sees is not shared with Apple.",
+ "features": [
+  "Apple Intelligence",
+  "Writing Tools",
+  "Genmoji",
+  "Apps that use the Foundation Models framework"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or system feature sends a request to an Apple Intelligence model.",
+   "basis": "documented",
+   "source_url": "https://security.apple.com/documentation/private-cloud-compute/requestflow"
+  },
+  {
+   "trigger": "It prewarms on-device models, or connections to server-based models, so they are ready for requests.",
+   "basis": "documented",
+   "source_url": "https://security.apple.com/documentation/private-cloud-compute/requestflow"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On-device Apple Intelligence features, such as Writing Tools, summaries, notification prioritization and Genmoji.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0"
+  },
+  {
+   "what": "Third-party apps that use the Foundation Models framework. They are said to get an unavailable result.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0"
+  },
+  {
+   "what": "Probably also Apple Intelligence requests to Private Cloud Compute, because this daemon routes them to the extension that handles them.",
+   "basis": "inferred",
+   "source_url": "https://security.apple.com/documentation/private-cloud-compute/requestflow"
+  }
+ ],
+ "files": [],
+ "network": "For server-based models, it routes the request to the PrivateMLClientInferenceProviderService extension. That extension passes it to a separate daemon, privatecloudcomputed, which handles authentication for Private Cloud Compute.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "title": "Anonymous Request Routing",
+   "site": "Apple Security Research",
+   "date": null,
+   "adds": "Apple's own account of how a request travels from the device to Private Cloud Compute.",
+   "quote": "When the user triggers an inference request, modelmanagerd routes appropriate requests to the PCC extension.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/emiluzelac/on-device-apple-foundation-model",
+   "title": "on-device-apple-foundation-model",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Unofficial guide to using the on-device model from the command line on macOS 27.",
+   "quote": "The model itself runs in a system service, `modelmanagerd`, which every app on the Mac shares.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

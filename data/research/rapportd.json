@@ -1,0 +1,151 @@
+{
+ "slug": "rapportd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Lets your Apple devices find and talk to each other nearby. Apple's man page says it enables Phone Call Handoff and other communication features between Apple devices.",
+ "summary_basis": "documented",
+ "role": "launchd defines two jobs with this name: an agent that runs as the logged-in user and a daemon that runs as root. The agent offers the CompanionLink, PairingManager and RemoteDisplay services. The root job offers a service for Auto Unlock and one for push-based service discovery. The pyatv project, which studied the protocol from outside Apple, says rapportd implements the Companion protocol and likely relays messages between devices and local processes.",
+ "features": [
+  "Handoff",
+  "Phone call handoff",
+  "Universal Clipboard",
+  "Universal Control",
+  "Sidecar"
+ ],
+ "busy": [
+  {
+   "trigger": "Steady high CPU use is usually a device discovery loop, according to a firewall vendor's guide. The guide shows no logs for this.",
+   "basis": "reported",
+   "source_url": "https://www.netmute.com/blog/what-is-rapportd-mac"
+  }
+ ],
+ "normal": "Reports describe it as close to idle most of the time. A listening TCP port on all interfaces, with a number that changes, is expected. So is a connection to another Apple device on the same network. Apple's copy is at /usr/libexec/rapportd. IBM Trusteer software has used the same process name under /Library/Rapport/.",
+ "fixes": [
+  {
+   "step": "If load or traffic stays high, turn off Allow Handoff in System Settings > General > AirDrop & Continuity and see if it stops. If nothing changes, turn it back on.",
+   "risk": "Handoff stops. Apple says Sidecar, Universal Control and Universal Clipboard also need this setting.",
+   "basis": "reported",
+   "source_url": "https://mole.fit/blog/what-is-rapportd-mac"
+  },
+  {
+   "step": "If the firewall asks about rapportd and you use Handoff, Universal Clipboard, Universal Control or Sidecar, allow incoming connections for /usr/libexec/rapportd.",
+   "risk": "Other devices on the local network can reach its port. Install current macOS updates, because Apple fixed local network flaws in rapportd in late 2026.",
+   "basis": "reported",
+   "source_url": "https://portisapp.com/blog/apple-processes-listening-on-mac/"
+  }
+ ],
+ "setting": "System Settings > General > AirDrop & Continuity (AirDrop & Handoff on some versions) > Allow Handoff between this Mac and your iCloud devices. This turns off Handoff, not the process itself.",
+ "breaks": [
+  {
+   "what": "Phone Call Handoff and other communication features between Apple devices, which the man page says this daemon enables.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Handoff, Universal Clipboard, Instant Hotspot and unlocking with Apple Watch are reported to fail when its incoming connections are denied.",
+   "basis": "reported",
+   "source_url": "https://www.netmute.com/blog/what-is-rapportd-mac"
+  }
+ ],
+ "files": [],
+ "network": "It listens on a TCP port on all interfaces. The number is not fixed; one test found 55322, another 49152. It advertises the Mac by its Computer Name over Bonjour as _companion-link._tcp, so nearby Apple devices can find it. UDP 3722 is also reported at times. Its entitlements also allow Apple push connections.",
+ "mdm": [
+  {
+   "key": "allowActivityContinuation",
+   "effect": "If false, the system disables activity continuation (Handoff). macOS 10.15 or later. Apple has deprecated its use on unsupervised devices and with Managed Apple Accounts.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/restrictions.json"
+  },
+  {
+   "key": "allowUniversalControl",
+   "effect": "If false, the system disables Universal Control. macOS 13 or later.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/restrictions.json"
+  }
+ ],
+ "history": "A 2017 article says Apple introduced it in macOS 10.12 and that it appeared to become active only in 10.13, when users began to see firewall prompts about it.",
+ "cves": [
+  {
+   "id": "CVE-2026-132447",
+   "component": "rapportd",
+   "impact": "An attacker on the local network may be able to cause unexpected system termination or corrupt process memory",
+   "fixed_in": "macOS Golden Gate 27.3 (also macOS Tahoe 26.7.4 and macOS Sequoia 15.8.4)",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-113969",
+   "component": "rapportd",
+   "impact": "An attacker on the same network may be able to bypass the rate limit on AirPlay pairing code attempts",
+   "fixed_in": "macOS Golden Gate 27.2.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/149718"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.picklog.cc/blog/what-is-rapportd-mac",
+   "title": "What Is rapportd on Mac? 22 Devices Could See My Mac's Name",
+   "site": "picklog.cc",
+   "date": "2026-10-20",
+   "adds": "Measurements on macOS 26.4.1: ports, Bonjour records, both launchd jobs, and why the -V option gets killed.",
+   "quote": "The device name, though, is not rotated or encrypted.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://pyatv.dev/documentation/protocols/",
+   "title": "Protocols",
+   "site": "pyatv.dev",
+   "date": null,
+   "adds": "Outside research on the Companion protocol: discovery records, message types and sessions. It marks what is speculation.",
+   "quote": "the `rapportd` process (implementing the Companion protocol)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://portisapp.com/blog/apple-processes-listening-on-mac/",
+   "title": "What Is rapportd? The Apple Processes Listening on Your Mac",
+   "site": "portisapp.com",
+   "date": "2026-11-12",
+   "adds": "Compares rapportd with other Apple listeners on macOS 27.2 and gives commands to check them.",
+   "quote": "What Is rapportd? The Apple Processes Listening on Your Mac",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://mole.fit/blog/what-is-rapportd-mac",
+   "title": "What Is rapportd on Mac and Why Does It Want Network Access",
+   "site": "mole.fit",
+   "date": "2026-11-09",
+   "adds": "Commands to list its ports, watch its traffic and check its signature.",
+   "quote": "listened on several TCP ports, one of them 49152",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://applehelpwriter.com/2017/12/08/what-is-rapportd/",
+   "title": "what is rapportd?",
+   "site": "applehelpwriter.com",
+   "date": "2017-12-08",
+   "adds": "Early history, and how to tell Apple's rapportd from the IBM Trusteer process of the same name.",
+   "quote": "an Apple daemon introduced in 10.12",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

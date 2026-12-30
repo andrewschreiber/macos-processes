@@ -1,0 +1,13 @@
+{
+ "slug": "acchwcomponentauthservice",
+ "pairs": [
+  [
+   "Probably checks that Apple hardware parts and accessories are authentic. It is a helper service inside Apple's private CoreAccessories framework.",
+   "Helper in Apple's private CoreAccessories framework that probably checks that Apple hardware parts and accessories are authentic."
+  ],
+  [
+   "It is an XPC service, and no launchd job for it was found. Its entitlements allow access to Apple's authentication coprocessor driver (AppleAuthCP), attestation and device activation data. Search results for iOS material link the same service name to battery authentication, but those pages could not be opened. No source found confirms which parts it checks on a Mac.",
+   "This XPC service, for which no launchd job was found, has entitlements for Apple's authentication coprocessor driver (AppleAuthCP), attestation and device activation data. Search results for iOS material link the name to battery authentication, but those pages could not be opened, and no source found confirms which parts it checks on a Mac."
+  ]
+ ]
+}

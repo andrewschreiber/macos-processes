@@ -1,0 +1,65 @@
+{
+ "slug": "uarpupdaterserviceusbpd",
+ "pairs": [
+  [
+   "Probably handles firmware updates for accessories connected over USB Power Delivery, the USB-C charging standard, as a helper of Apple's accessory updater.",
+   "Probably handles firmware updates for accessories connected over USB Power Delivery, as a helper of Apple's accessory updater."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileAccessoryUpdater framework, and no launchd job for it is known. An Apple patent describes UARP as the Universal Accessory Restore Protocol, a system that watches for new accessory firmware and transfers it. The service links CoreUARP and holds USB-C and IOKit entitlements, which fits work with USB-C hardware. No Apple page that describes this process was found.",
+   "This XPC service in Apple's private MobileAccessoryUpdater framework has no known launchd job, links CoreUARP and holds USB-C and IOKit entitlements. An Apple patent describes UARP as the Universal Accessory Restore Protocol, which watches for and transfers new accessory firmware; no Apple page describing this process was found."
+  ],
+  [
+   "Users reported a memory leak in this process on macOS 14.4.1 in April 2024. One user reported that it was gone in macOS 14.5.",
+   "Users reported a memory leak on macOS 14.4.1 in April 2024; one reported it gone in macOS 14.5."
+  ],
+  [
+   "One user reported that after updating to macOS 14.5 it stayed at about 4.3 MB after five hours. On 14.4.1, users described steady growth past 2 GB, which was treated as a memory leak.",
+   "One user reported about 4.3 MB after five hours on macOS 14.5. On 14.4.1, users described steady growth past 2 GB, treated as a memory leak."
+  ],
+  [
+   "On macOS 14.4.1, users reported that its memory grew over hours or days to several GB. One user with a 2019 Intel MacBook Pro saw it only when charging through one particular USB-C port.",
+   "On macOS 14.4.1, users reported memory growth to several GB over hours or days. One user with a 2019 Intel MacBook Pro saw it only when charging through one particular USB-C port."
+  ],
+  [
+   "Rapid, repeated power source notifications. One bug report shows about 4.8 percent CPU and 840 XPC log events in 10 seconds, on an unofficial macOS 27.3 port to a tablet, not on a Mac.",
+   "Rapid, repeated power source notifications: one bug report shows about 4.8 percent CPU and 840 XPC log events in 10 seconds, on an unofficial macOS 27.3 port to a tablet."
+  ],
+  [
+   "This rests on one user's report. No Apple statement about a fix was found.",
+   "Rests on one user's report; no Apple statement about a fix was found."
+  ],
+  [
+   "On a Mac with several USB-C ports, connect the charger to a different port and watch the process memory in Activity Monitor.",
+   "On a Mac with several USB-C ports, try charging from a different port and watch the process memory in Activity Monitor."
+  ],
+  [
+   "The Mac runs on battery while you move the cable. This avoids the trigger that one user found and does not repair the cause.",
+   "Runs on battery while you move the cable; avoids the trigger one user found, not the cause."
+  ],
+  [
+   "Firmware updates for accessories that are updated over USB Power Delivery would probably not be installed.",
+   "Accessory firmware updates over USB Power Delivery would probably not be installed."
+  ],
+  [
+   "Users compare memory growth, charger ports and the result of updating to macOS 14.5.",
+   "Users compare memory growth, charger ports and results of updating to macOS 14.5."
+  ],
+  [
+   "Public copy of a bug report to Apple, with a feedback number that others can cite.",
+   "Public copy of a bug report to Apple, with a citable feedback number."
+  ],
+  [
+   "Users of a third-party USB device maker's products ask about the same memory growth.",
+   "Users of a third-party USB device maker's products ask about the memory growth."
+  ],
+  [
+   "Logs show how repeated power notifications wake this service. The hardware is a tablet, not a Mac.",
+   "Logs show how repeated power notifications wake this service on a tablet, not a Mac."
+  ],
+  [
+   "Apple's own description of the UARP accessory update system. It gives background and does not name this process.",
+   "Apple's own description of the UARP accessory update system, as background; it does not name this process."
+  ]
+ ]
+}

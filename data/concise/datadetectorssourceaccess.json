@@ -1,0 +1,25 @@
+{
+ "slug": "datadetectorssourceaccess",
+ "pairs": [
+  [
+   "It is a helper daemon for the Data Detectors framework, not an app. launchd runs it as the dedicated user _datadetectors, and clients reach it through the Mach service com.apple.DataDetectorsSourceAccess. Its one entitlement names a protected storage class for Data Detectors. Apple's man page says the tool should not be run directly.",
+   "launchd runs this helper daemon as the dedicated user _datadetectors, and clients reach it through the Mach service com.apple.DataDetectorsSourceAccess. Its one entitlement names a protected storage class for Data Detectors, and Apple's man page says not to run it directly."
+  ],
+  [
+   "Its man page is dated June 16, 2016. An online copy of the page was generated from Mac OS X 10.12.3, so the tool existed by then.",
+   "Its man page is dated June 16, 2016, and an online copy was generated from Mac OS X 10.12.3, so it existed by then."
+  ],
+  [
+   "In some apps: Edit > Substitutions > Data Detectors. This turns detection on or off in that app. Apple does not say that it stops this daemon.",
+   "In some apps, Edit > Substitutions > Data Detectors turns detection on or off in that app. Apple does not say that it stops this daemon."
+  ],
+  [
+   "Apps that use Data Detectors would probably lose access to the dynamic sources that this daemon manages. No source says which detections would fail.",
+   "Apps that use Data Detectors would probably lose access to its dynamic sources. No source says which detections would fail."
+  ],
+  [
+   "Online copy of Apple's man page, from Mac OS X 10.12.3.",
+   "Apple's man page, from Mac OS X 10.12.3."
+  ]
+ ]
+}

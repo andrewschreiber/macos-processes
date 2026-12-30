@@ -1,0 +1,37 @@
+{
+ "slug": "teslad",
+ "pairs": [
+  [
+   "Probably fetches a Mac's Automated Device Enrollment settings from Apple, which tell a Mac owned by an organization which management service to use.",
+   "Probably fetches Automated Device Enrollment settings from Apple, which tell an organization's Mac which management service to use."
+  ],
+  [
+   "It runs as a root launchd daemon, and its signing identifier is com.apple.devicemanagementclient.cloudconfigd. It links Apple's device enrollment, MDM client, device identity and push libraries. One of its Mach services has a name that points to push messages about device enrollment. A search excerpt of an Apple Developer Forums thread shows teslad on an iPad logging a cloud configuration error during enrollment, which fits this role. No Apple description of the Mac daemon was found.",
+   "It runs as a root launchd daemon with the signing identifier com.apple.devicemanagementclient.cloudconfigd and links Apple's device enrollment, MDM client, device identity and push libraries. No Apple description of the Mac daemon was found."
+  ],
+  [
+   "Probably contacts Apple's device enrollment servers and receives Apple push messages. Apple lists iprofiles.apple.com, TCP port 443, as the host for enrollment profiles, but does not name teslad. The exact hosts it uses are not confirmed.",
+   "Probably contacts Apple's device enrollment servers and receives Apple push messages. Apple lists iprofiles.apple.com, TCP port 443, for enrollment profiles but does not name teslad, and the exact hosts are not confirmed."
+  ],
+  [
+   "Probably active when a Mac checks for its enrollment settings, for example during setup.",
+   "Probably when a Mac checks for enrollment settings, for example during setup."
+  ],
+  [
+   "Probably woken by an Apple push message about device enrollment. launchd registers a push Mach service for it.",
+   "Probably an Apple push message about device enrollment, as launchd registers a push Mach service for it."
+  ],
+  [
+   "If automated enrollment fails, check that the network allows iprofiles.apple.com on TCP port 443. Apple lists this host for enrollment profiles. Its link to teslad is inferred.",
+   "If automated enrollment fails, check that the network allows iprofiles.apple.com on TCP port 443. The host's link to teslad is inferred."
+  ],
+  [
+   "Low. Changing firewall or proxy rules affects other devices on the same network.",
+   "Low, but firewall or proxy changes affect other devices on the network."
+  ],
+  [
+   "Automated Device Enrollment would probably fail to get its settings, so a Mac owned by an organization might not enroll in management during setup.",
+   "Automated Device Enrollment would probably get no settings, so an organization's Mac might not enroll in management during setup."
+  ]
+ ]
+}

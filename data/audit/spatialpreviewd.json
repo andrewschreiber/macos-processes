@@ -1,0 +1,113 @@
+{
+ "slug": "spatialpreviewd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a Mac app sends a large 3D scene to Apple Vision Pro. Apple says large data can take time to sync, but does not name this process.",
+   "url": "https://developer.apple.com/videos/play/wwdc2026/282/",
+   "verdict": "overstated",
+   "why": "The page only suggests a loading bar 'while large data is synchronized' to Vision Pro. It never says that large data takes time or is slow to sync. It does not name the process.",
+   "fix": "Probably when a Mac app sends a large 3D scene to Apple Vision Pro. Apple suggests a loading bar while large data syncs, but does not name this process.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Spatial Preview keeps loading or does nothing, disconnect any VPN on the Mac and try again. One developer reported that this solved it. Risk: Traffic is not protected by the VPN while it is off. A work VPN may be required by policy.",
+   "url": "https://developer.apple.com/forums/thread/831263?answerId=893898022",
+   "verdict": "supported",
+   "why": "The developer saw the sample do nothing and Preview keep loading, then wrote that disabling NordVPN made Spatial Preview work. The claim attributes this to one developer.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Put the Mac and Apple Vision Pro on the same Wi-Fi network, or connect them by USB. Apple lists this as a requirement. Risk: Changing networks interrupts other connections on the Mac.",
+   "url": "https://support.apple.com/en-gb/guide/apple-vision-pro/tan5c19af203",
+   "verdict": "supported",
+   "why": "The page says: 'Your Mac and Apple Vision Pro must be on the same Wi-Fi network or connected via USB.'",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Save the document in Preview before you share it. Unsaved documents cannot sync. Risk: Saving can overwrite the earlier version of the file.",
+   "url": "https://support.apple.com/en-gb/guide/apple-vision-pro/tan5c19af203",
+   "verdict": "supported",
+   "why": "The page says the document must be saved in Preview on the Mac and that unsaved documents can't be synced.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SpatialPreviewSample project from Spatial Preview framework is unable to stream to Vision Pro\" (2026-06) is about this process (score 1/2). Shows a failed Spatial Preview connection, replies from Apple engineers, and the VPN that caused it. Quote: I'm able to use the Spatial Preview feature properly now by disabling the vpn.",
+   "url": "https://developer.apple.com/forums/thread/831263?answerId=893898022",
+   "verdict": "supported",
+   "why": "The thread title, June 2026 date and quote match. It shows the failed connection, replies from Apple engineers, and the developer naming the VPN as the culprit. It covers the feature, not the process by name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Discover the Spatial Preview framework\" (2026) is about this process (score 1/2). Apple explains device selection, live sessions, scene optimization and SharePlay for the feature. Quote: You can check out the Spatial Preview Framework in Action with the Preview app for Mac OS.",
+   "url": "https://developer.apple.com/videos/play/wwdc2026/282/",
+   "verdict": "supported",
+   "why": "The quote is in the transcript. The session covers the device picker, live USD sessions, automatic optimization and SharePlay. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"View content from your Mac on Apple Vision Pro\" (null) is about this process (score 1/2). User steps for starting, changing and ending a session in Preview. Quote: If you turn off both options while a session is active, the session ends automatically.",
+   "url": "https://support.apple.com/en-in/guide/preview/878c98c007b1/mac",
+   "verdict": "supported",
+   "why": "The title and quote match. The page gives steps to start a session, change the sync options and stop the session. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Mac spatial preview feature: Supported with Blender?\" (2026-06) is about this process (score 1/2). Covers support in 3D apps, and a report of heavy scenes arriving as a placeholder cube. Quote: There is actually a new framework for doing exactly what you describe called \"Spatial Preview\". It is integrated in macOS27 in Preview.",
+   "url": "https://developer.apple.com/forums/thread/833230",
+   "verdict": "supported",
+   "why": "The title, June 2026 date and quote match. The thread discusses Blender and other 3D apps, and an October 2026 reply reports heavy scenes arriving as a placeholder cube. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

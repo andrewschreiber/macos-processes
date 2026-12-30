@@ -1,0 +1,95 @@
+{
+ "slug": "rcd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Routes media key presses, such as Play and Pause, and remote controller commands to the right app.",
+ "summary_basis": "documented",
+ "role": "rcd is the remote control daemon. Its launchd job is an agent that runs as the logged-in user, and its man page says it launches when media key or remote commands arrive. The makers of Music Decoy report that it sends Play to an app that is already playing audio, and opens Apple's Music app if there is none. It also has an entitlement to invoke Siri, but Apple does not explain that use in the man page.",
+ "features": [
+  "Media keys on the keyboard",
+  "Remote controller playback commands",
+  "Music app opening when you press Play"
+ ],
+ "busy": [
+  {
+   "trigger": "A media transport key or a remote controller command is received. The man page says rcd is launched for these.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Play keeps opening Music, a decoy app such as Music Decoy can prevent it. It uses Music's bundle identifier, so the system thinks Music is already running.",
+   "risk": "It is third-party software that must stay running. Its page names no macOS versions, so test it on yours.",
+   "basis": "reported",
+   "source_url": "https://lowtechguys.com/musicdecoy"
+  },
+  {
+   "step": "If the top-row keys do not control media, open System Settings > Keyboard > Keyboard Shortcuts > Function Keys. Check whether F1, F2, etc. are set to act as standard function keys.",
+   "risk": "Turning the option off means you must hold Fn or Globe to use the keys as standard function keys.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102439"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Media keys stop working entirely, not only the opening of Music. This is reported for unloading the com.apple.rcd agent.",
+   "basis": "reported",
+   "source_url": "https://github.com/nift4/AntiMusic"
+  },
+  {
+   "what": "The keyboard can no longer control media playback.",
+   "basis": "reported",
+   "source_url": "https://lowtechguys.com/musicdecoy"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 2009. A commenter on a GitHub gist reports that rcd used AppleScript to launch iTunes up to macOS 10.12 Sierra, and that Apple rewrote it in 10.13 High Sierra.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://lowtechguys.com/musicdecoy",
+   "title": "Music Decoy",
+   "site": "lowtechguys.com",
+   "date": null,
+   "adds": "Explains how rcd picks an app for Play, and compares ways to stop Music from opening.",
+   "quote": "There is a daemon called rcd (short for Remote Control Daemon) that is responsible for handling media keys.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/nift4/AntiMusic",
+   "title": "AntiMusic",
+   "site": "github.com",
+   "date": null,
+   "adds": "Open source alternative, tested on macOS 14.1, with a note on what unloading rcd breaks.",
+   "quote": "However, this disables media keys entirely (not just launching an app from media keys).",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/mislav/4030afba9577443d4ad6",
+   "title": "Patch installer for OS X rcd daemon",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "Read the comments for history. The patch modifies a system file and reportedly stopped working in High Sierra.",
+   "quote": "the rcd daemon, up to Sierra (10.12), used AppleScript to launch iTunes.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

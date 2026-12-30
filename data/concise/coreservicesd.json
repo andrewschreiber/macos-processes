@@ -1,0 +1,25 @@
+{
+ "slug": "coreservicesd",
+ "pairs": [
+  [
+   "Provides various services for Apple's CoreServices frameworks, which apps and macOS itself use. Apple's manual page says it must not be terminated.",
+   "Provides various services for Apple's CoreServices frameworks, used by apps and macOS. Apple's manual page says it must not be terminated."
+  ],
+  [
+   "launchd runs it as a root daemon, and it offers the Mach service com.apple.CoreServices.coreservicesd. Apple's manual page does not list the individual services it provides. A comment in Apple's kernel source names it with fseventsd, mds and revisiond as a system service that watches file system events. It is a different process from launchservicesd, corespotlightd and CoreServicesUIAgent.",
+   "launchd runs it as a root daemon offering the Mach service com.apple.CoreServices.coreservicesd; Apple's manual page does not list its individual services. A comment in Apple's kernel source names it with fseventsd, mds and revisiond as watching file system events, and it is separate from launchservicesd, corespotlightd and CoreServicesUIAgent."
+  ],
+  [
+   "Apple's manual page says it must not be terminated, but does not list what fails. Software that relies on the CoreServices frameworks would probably be affected.",
+   "Apple does not list what fails, but software that relies on the CoreServices frameworks would probably be affected."
+  ],
+  [
+   "Malicious package that hides its payload under this process name in the user's Library folder, not the system path.",
+   "Malicious package that hides its payload under this name in the user's Library folder, not the system path."
+  ],
+  [
+   "Apple's kernel code that names this daemon among the system services watching file system events.",
+   "Apple's kernel code naming this daemon among those watching file system events."
+  ]
+ ]
+}

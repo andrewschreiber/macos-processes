@@ -1,0 +1,131 @@
+{
+ "slug": "smd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Does the work behind Apple's ServiceManagement framework, which apps use to register login items, launch agents, launch daemons and helper tools.",
+ "summary_basis": "documented",
+ "role": "The daemon runs as root and answers requests on the Mach service com.apple.xpc.smd. Logs posted by developers show it handling SMAppService registrations, submitting the jobs, and checking with Background Task Management whether an item is allowed to run. The older SMJobBless call, which installs a privileged helper tool, also goes through smd, according to security researchers.",
+ "features": [
+  "Login Items in System Settings",
+  "Apps that install a background helper",
+  "SMAppService and SMJobBless",
+  "Managed login items from device management"
+ ],
+ "busy": [
+  {
+   "trigger": "An app registers a login item, launch agent or launch daemon. The smd log shows the request, the job submission and the Background Task Management lookups.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/765267"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a helper does not start, open System Settings > General > Login Items and check whether its item is turned on.",
+   "risk": "Turning an item on lets that app's helper run in the background.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-sa/guide/deployment/depdca572563/web"
+  },
+  {
+   "step": "Run sfltool dumpbtm in Terminal to print the current status of login and background items, including loaded service management payloads.",
+   "risk": "It only prints status. The output lists installed background software, so review it before sharing.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-sa/guide/deployment/depdca572563/web"
+  },
+  {
+   "step": "To see why a registration fails, run log stream with debug and info output, filtered to the processes smd and backgroundtaskmanagementd, then repeat the action. An Apple engineer recommends this.",
+   "risk": "It only reads logs. They can contain app names and paths.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/707482"
+  },
+  {
+   "step": "If the login item records are stale, run sfltool resetbtm in Terminal, then restart the Mac as Apple recommends.",
+   "risk": "It resets login and background item data for all apps, not only the broken one. Earlier choices may have to be made again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-sa/guide/deployment/depdca572563/web"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps would probably be unable to register or remove login items, launch agents and launch daemons through the ServiceManagement framework.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.servicemanagement: Rules",
+   "effect": "Does not control smd itself. Automatically enables and allows login and background items that match a rule. Needs macOS 13 or later and user-approved MDM.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/servicemanagementmanagedloginitems.md"
+  }
+ ],
+ "history": "The man page is dated March 10, 2014. macOS 13 added SMAppService, which replaces SMLoginItemSetEnabled and the installation of property lists in the LaunchAgents and LaunchDaemons folders.",
+ "cves": [
+  {
+   "id": "CVE-2023-32405",
+   "component": "libxpc",
+   "impact": "An app may be able to gain root privileges. Apple's entry does not name smd. The researcher who found the flaw describes it in the smd service.",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/707482",
+   "title": "SMAppService: How to recover from broken LaunchDaemon registration in Login Items",
+   "site": "Apple Developer Forums",
+   "date": "2022-06",
+   "adds": "An Apple engineer gives the full log command for smd and explains why login item entries persist.",
+   "quote": "process in { '<my process>', 'smd', 'backgroundtaskmanagementd'}",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/765267",
+   "title": "SMAppService fails to register agent with MDM",
+   "site": "Apple Developer Forums",
+   "date": "2024-10",
+   "adds": "Detailed smd log of a registration that fails when the app is installed through MDM. No confirmed cause.",
+   "quote": "smd: [com.apple.xpc.smd:SMAppService] Unable to submit job: <private> error: Error Domain=OSLaunchdErrorDomain Code=112",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/774603",
+   "title": "My system daemons are not getting launched in MacOS 15x post reboot",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "Shows the smd log line for a launch daemon that is blocked after a reboot on macOS 15.",
+   "quote": "smd: [com.apple.xpc.smd:all] Legacy job is not allowed to launch: <private> status: 2",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://infocondb.org/con/objective-by-the-sea/objective-by-the-sea-version-60/dont-talk-all-at-once-elevating-privileges-on-macos-by-audit-token-spoofing",
+   "title": "Don't Talk All at Once! Elevating Privileges on macOS by Audit Token Spoofing",
+   "site": "InfoconDB",
+   "date": "2023-10",
+   "adds": "Abstract of the conference talk that ties CVE-2023-32405 to smd.",
+   "quote": "how it could lead to privilege escalation in the smd service on macOS (CVE-2023-32405)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

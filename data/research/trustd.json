@@ -1,0 +1,162 @@
+{
+ "slug": "trustd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks whether certificates can be trusted, for all processes on the Mac. Apps and system services rely on it for secure connections and code signature checks.",
+ "summary_basis": "documented",
+ "role": "trustd runs in two forms: a system daemon under the _trustd account and an agent for the logged-in user. Seeing more than one copy is expected. Other parts of macOS call it. For example, Howard Oakley describes amfid, which checks the integrity of files, calling trustd to do its checking. Reports from 2020 also show it checking the status of Developer ID certificates when apps launch, which is separate from the notarization check made by syspolicyd.",
+ "features": [
+  "Opening apps signed with a Developer ID",
+  "HTTPS and other TLS connections",
+  "Certificate trust settings in Keychain Access",
+  "Code signature checks"
+ ],
+ "busy": [
+  {
+   "trigger": "It processes certificate revocation data. In 2021 a developer saw CPU use jump right after nsurlsessiond connected to valid.apple.com. He suspected bad data from Apple, which was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://lapcatsoftware.com/articles/trustd.html"
+  },
+  {
+   "trigger": "An app with a broken code signature is open. Two users of the Codex desktop app reported high CPU in trustd and syspolicyd in June 2026.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/28583"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If syspolicyd is busy at the same time, note which app is open. Check that app with codesign --verify, then quit it and see if trustd settles.",
+   "risk": "Low. The check only reads the app. Save your work before you quit it. The report behind this step found no lasting fix.",
+   "basis": "inferred",
+   "source_url": "https://github.com/openai/codex/issues/28583"
+  },
+  {
+   "step": "For CPU use that stays high, one developer started in macOS Recovery and renamed the valid.sqlite3 files on the main volume. macOS created them again after the restart.",
+   "risk": "This changes protected system data, so have a backup. It was reported on macOS 11.3.1 and 10.14.6, not on current versions. In Recovery it is easy to pick the wrong volume.",
+   "basis": "reported",
+   "source_url": "https://lapcatsoftware.com/articles/trustd.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Processes that ask macOS to evaluate a certificate would get no answer, so secure connections and signature checks can fail or stall.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "App launches can hang when its online checks stall. This happened in November 2020, when ocsp.apple.com was reachable but very slow.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/protected/trustd/",
+   "note": "Holds the valid.sqlite3 database of certificate information. Reported on macOS 11 Big Sur.",
+   "source_url": "https://lapcatsoftware.com/articles/trustd.html"
+  },
+  {
+   "path": "/Library/Keychains/crls/",
+   "note": "Older location of valid.sqlite3, reported on macOS 10.14 and 10.15.",
+   "source_url": "https://lapcatsoftware.com/articles/trustd.html"
+  }
+ ],
+ "network": "Apple lists ocsp.apple.com, ocsp2.apple.com, crl.apple.com, certs.apple.com and valid.apple.com, plus DigiCert hosts, for certificate validation. Reports show trustd itself contacting ocsp.apple.com and crl.apple.com. nsurlsessiond was seen making the connection to valid.apple.com.",
+ "mdm": [
+  {
+   "key": "com.apple.security.certificatetransparency: DisabledForDomains",
+   "effect": "Turns off Certificate Transparency enforcement for the listed domains. It does not turn off trustd or other certificate checks.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/certificatetransparency.json"
+  },
+  {
+   "key": "com.apple.security.certificatetransparency: DisabledForCerts",
+   "effect": "Turns off Certificate Transparency enforcement for certificates that match the listed public key hashes.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/certificatetransparency.json"
+  }
+ ],
+ "history": "In November 2020 a slow Apple OCSP server made many Mac apps hang at launch, and reports traced the stall to trustd. The valid.sqlite3 database was reported in /Library/Keychains/crls on macOS 10.14 and 10.15, and in /private/var/protected/trustd on macOS 11.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://lapcatsoftware.com/articles/trustd.html",
+   "title": "Mac trustd high CPU",
+   "site": "lapcatsoftware.com",
+   "date": "2021-05-11",
+   "adds": "A developer traces a CPU spike step by step and lists the macOS versions he tested.",
+   "quote": "trustd CPU jumped from 0% to 100%.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/28583",
+   "title": "macOS Codex Desktop repeatedly invalidates code signature and triggers syspolicyd/trustd high CPU",
+   "site": "github.com",
+   "date": "2026-06-16",
+   "adds": "Shows codesign and spctl results beside the CPU load, with a second user confirming the symptoms.",
+   "quote": "syspolicyd and trustd using very high CPU whenever Codex Desktop is open.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch",
+   "title": "Apple Server Outage Makes Mac Apps Hang on Launch",
+   "site": "mjtsai.com",
+   "date": "2020-11-13",
+   "adds": "Collects expert comments on the 2020 outage, including what trustd does and does not send to Apple.",
+   "quote": "It’s trustd connecting to ocsp.apple.com.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd",
+   "title": "High CPU Use From trustd",
+   "site": "mjtsai.com",
+   "date": "2021-08-24",
+   "adds": "Reader comments add file locations by macOS version and one case where the database was not the cause.",
+   "quote": "The valid.sqlite3 database lives in /Library/Keychains/crls/",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/",
+   "title": "AMFI: checking file integrity on your Mac",
+   "site": "eclecticlight.co",
+   "date": "2018-12-29",
+   "adds": "Explains how amfid and trustd work together when macOS checks code.",
+   "quote": "amfid checks the integrity of files running on the system by calling trustd to do its checking.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://daringfireball.net/linked/2020/11/14/macos-trustd-bug",
+   "title": "macOS trustd bug",
+   "site": "daringfireball.net",
+   "date": "2020-11-14",
+   "adds": "Short correction of a common mix-up between Developer ID checks and notarization.",
+   "quote": "trustd checks the status of Developer ID certificates",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

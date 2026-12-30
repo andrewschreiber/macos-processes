@@ -1,0 +1,53 @@
+{
+ "slug": "askpermissiond",
+ "pairs": [
+  [
+   "It is a launchd agent inside Apple's private AskPermission framework. It runs as the logged-in user and starts at load. Its entitlements cover Apple accounts, Family Sharing data, Apple media services, push notifications and AskTo message bubbles, which fits purchase approvals. No Apple page found describes the process by name.",
+   "It is a launchd agent in Apple's private AskPermission framework that runs as the logged-in user and starts at load. Its entitlements cover Apple accounts, Family Sharing data, media services, push notifications and AskTo message bubbles, but no Apple page found describes it by name."
+  ],
+  [
+   "Probably Apple's push notification, account and media services, judging by its entitlements and its push Mach service. One user listed it in 2023 among macOS services that tried to access the internet. No list of its hosts was found.",
+   "Probably Apple's push notification, account and media services, judging by its entitlements and push Mach service. One user listed it in 2023 among macOS services that tried to access the internet. No host list was found."
+  ],
+  [
+   "Probably a purchase or download request from a child in the family group, or a parent's reply to one.",
+   "Probably a child's purchase or download request, or a parent's reply."
+  ],
+  [
+   "If Ask to Buy requests do not arrive, confirm that the child is signed in with their own Child Account and that this account is in your Family Sharing group.",
+   "If Ask to Buy requests do not arrive, confirm that the child is signed in with their own Child Account and that it is in your Family Sharing group."
+  ],
+  [
+   "Checking changes nothing. Signing in to a different Apple Account can change which purchases and synced data the device shows.",
+   "Checking changes nothing. Signing in to a different Apple Account can change which purchases and synced data appear."
+  ],
+  [
+   "Make sure the family organizer or a parent/guardian is in the child's contacts list, and that the child's contact card has the correct name and account address.",
+   "Make sure the child's contacts include the family organizer or a parent/guardian, and that the child's contact card has the correct name and account address."
+  ],
+  [
+   "Low. It only edits contact cards.",
+   "Low; only edits contact cards."
+  ],
+  [
+   "If Focus is on for the parent's device, check that time-sensitive notifications can come through. Turn Focus off as a test.",
+   "If the parent's device has Focus on, check that it allows time-sensitive notifications, or turn Focus off as a test."
+  ],
+  [
+   "Other notifications that Focus was holding back can appear.",
+   "Other notifications held back by Focus can appear."
+  ],
+  [
+   "If a notification was missed, look for the request in Messages. If it was dismissed or not approved within 24 hours, have the child ask again.",
+   "Look for a missed request in Messages. If it was dismissed or not approved within 24 hours, have the child ask again."
+  ],
+  [
+   "None to the Mac. Approving a request lets the purchase or download go ahead.",
+   "None to the Mac. Approval lets the purchase or download proceed."
+  ],
+  [
+   "Ask to Buy requests and approval notifications would probably stop working on this Mac.",
+   "Ask to Buy requests and approval notifications would probably stop on this Mac."
+  ]
+ ]
+}

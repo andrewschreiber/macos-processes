@@ -1,0 +1,21 @@
+{
+ "slug": "spinandd",
+ "pairs": [
+  [
+   "Stores and maintains data on a dedicated SPI NAND flash memory chip.",
+   "Stores and maintains data on a SPI NAND flash chip."
+  ],
+  [
+   "launchd runs it as a system daemon under its own account, _spinandd, not as root or the logged-in user. Its man page says it takes no arguments and that users should not launch it manually. Its entitlements let it talk to a SPI NAND driver and write to NVRAM. Apple does not say what data it stores or which Macs have the chip.",
+   "launchd runs it as a system daemon under its own account, _spinandd, and its man page says it takes no arguments and users should not launch it manually. Its entitlements let it talk to a SPI NAND driver and write to NVRAM, but Apple does not say what data it stores or which Macs have the chip."
+  ],
+  [
+   "The man page says it first appeared in macOS 14.0.",
+   "First appeared in macOS 14.0, per its man page."
+  ],
+  [
+   "Probably runs some work as scheduled background activity. It links the BackgroundSystemTasks framework and has an activity scheduler entitlement. What that work is remains unknown.",
+   "Probably runs some scheduled background work, as it links BackgroundSystemTasks and has an activity scheduler entitlement; what that work is remains unknown."
+  ]
+ ]
+}

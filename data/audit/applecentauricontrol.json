@@ -1,0 +1,48 @@
+{
+ "slug": "applecentauricontrol",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably Wi-Fi, Bluetooth and Thread on Macs with the N1 chip, because macOS starts and manages the chip through its control function.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page says the control function is how macOS starts the chip and looks after it, and that the other two functions carry Wi-Fi, and Bluetooth and Thread. It does not say what fails without the driver, but the claim is marked as an inference with 'Probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Meet N1: Apple's wireless chip\" (2026-10-21) is about this process (score 1/2). Explains the N1 chip's three functions and drivers, with a boot log from an M6 Mac mini on macOS 27.0.1. Quote: One function carries Wi-Fi, one carries both Bluetooth and Thread, and the third is for controlling the chip itself.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page is dated 2026-10-21, contains the quote, lists AppleCentauriControl.dext, explains the three functions and their drivers, and describes a logged boot on an M6 Mac mini with macOS 27.0.1. The driver is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Kernel panics on M5 devices with network extension\" (2026-05) is about this process (score 0/2). Panic logs that name the driver. The thread is about a network extension bug, and Apple did not blame this driver. Quote: Centauri wireless silicon (AppleCentauriAlpha, AppleCentauriBeta, AppleCentauriControl), which are not present on the Air.",
+   "url": "https://developer.apple.com/forums/thread/821372",
+   "verdict": "unreachable",
+   "why": "The forum returned only a browser verification page twice, then HTTP 429. The thread text, quote and date could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

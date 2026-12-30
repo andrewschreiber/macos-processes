@@ -1,0 +1,45 @@
+{
+ "slug": "dynamic_pager",
+ "pairs": [
+  [
+   "Sets up swap files for virtual memory. It tells the kernel what base name to use for swap files and clears old ones at boot.",
+   "Tells the kernel what base name to use for virtual memory swap files and clears old ones at boot."
+  ],
+  [
+   "Apple's published source sets or reads the kernel setting vm.swapfileprefix, deletes leftover files whose names start with \"swap\", prepares the swap directory, and exits. It does not move memory pages itself, and its source comments say the kernel can keep creating swap files even if this setup fails. The launchd job in macOS 27.3 runs as root and is marked as kept alive, while the published source describes a job that runs once at boot. The shipped version may differ from the published source.",
+   "Apple's published source sets or reads the kernel setting vm.swapfileprefix, deletes leftover files whose names start with \"swap\", and does not move memory pages itself. The launchd job in macOS 27.3 runs as root and is marked as kept alive, unlike the run-once job in the published source, so the shipped version may differ."
+  ],
+  [
+   "An older version created swap files itself and handed them to the kernel, and could stay running to add or remove files as memory demand changed. The current published source no longer does this. A 2025 Hacker News comment says the kernel now creates the files.",
+   "An older version created swap files itself and could stay running to add or remove them as memory demand changed. The current published source does not; a 2025 Hacker News comment says the kernel now creates them."
+  ],
+  [
+   "In Apple's published source it runs once at boot and then exits. By that design, not seeing it in a process list does not by itself mean that swap is broken.",
+   "In Apple's published source it runs once at boot and exits, so its absence from a process list does not by itself mean that swap is broken."
+  ],
+  [
+   "Old swap files may not be cleared at boot, and a custom swap file base name would not be set.",
+   "Old swap files may not be cleared at boot, and a custom base name would not be set."
+  ],
+  [
+   "Default base name and location of swap files, according to the man page.",
+   "Default swap file location and base name, per the man page."
+  ],
+  [
+   "The launchd job, which the man page calls the configuration file.",
+   "The launchd job, called the configuration file in the man page."
+  ],
+  [
+   "Apple's own code shows each step the program takes and why it never exits with a failure status.",
+   "Apple's code shows each step and why it never exits with a failure status."
+  ],
+  [
+   "Comments compare the old and current versions and explain how swap file creation moved into the kernel.",
+   "Comments compare old and current versions and explain how swap file creation moved into the kernel."
+  ],
+  [
+   "Book chapter on Mac OS X memory, with a part on the original dynamic_pager design. Current macOS works differently.",
+   "Book chapter on Mac OS X memory, partly on the original dynamic_pager design; current macOS works differently."
+  ]
+ ]
+}

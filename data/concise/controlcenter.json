@@ -1,0 +1,89 @@
+{
+ "slug": "controlcenter",
+ "pairs": [
+  [
+   "Runs Control Center and its controls in the macOS menu bar, such as Wi-Fi, Bluetooth, sound and display settings. It also listens for incoming AirPlay when AirPlay Receiver is on.",
+   "Runs Control Center and its menu bar controls, such as Wi-Fi, Bluetooth, sound and display, and listens for incoming AirPlay."
+  ],
+  [
+   "It is a per-user launchd agent that is kept alive, so launchd starts it again if it exits. Its launchd job registers services for status items, system banners and Control Center modules. Developers report that on macOS 26 it also owns the windows of all menu bar status items, including those of other apps. Its entitlements cover Bluetooth, AirPlay, AirDrop, Focus and audio output.",
+   "It is a per-user launchd agent that launchd restarts if it exits, and its job registers services for status items, system banners and Control Center modules. Its entitlements cover Bluetooth, AirPlay, AirDrop, Focus and audio output."
+  ],
+  [
+   "Listening on TCP ports 5000 and 7000 is expected while AirPlay Receiver is on. Apple lists both ports for AirPlay, and a developer reports that the listening stops when the receiver is turned off.",
+   "Listening on TCP ports 5000 and 7000 is expected while AirPlay Receiver is on; a developer reports that it stops when the receiver is turned off."
+  ],
+  [
+   "No switch for Control Center as a whole was found. For its AirPlay listener: System Settings > General > AirDrop & Continuity > AirPlay Receiver.",
+   "No switch for Control Center as a whole was found. AirPlay listener: System Settings > General > AirDrop & Continuity > AirPlay Receiver."
+  ],
+  [
+   "Listens on TCP ports 5000 and 7000 for incoming AirPlay when AirPlay Receiver is on. Apple lists both ports for AirPlay.",
+   "Listens on TCP ports 5000 and 7000, both listed by Apple for AirPlay, when AirPlay Receiver is on."
+  ],
+  [
+   "The menu bar clock shows seconds or flashes the time separators. Two users measured about 2 to 3 percent CPU, which fell to almost nothing with these options off (2023 and 2025 reports).",
+   "The menu bar clock shows seconds or flashes the time separators. Two users measured about 2 to 3 percent CPU, and almost nothing with these options off (2023 and 2025)."
+  ],
+  [
+   "If it uses CPU all the time, open the menu bar clock options and turn off seconds and flashing time separators. One user had to change another clock option before this took effect.",
+   "If it uses CPU all the time, turn off seconds and flashing time separators in the menu bar clock options. One user had to change another clock option before this took effect."
+  ],
+  [
+   "The clock no longer shows seconds or blinks. The reports are from 2023 and 2025, so the result may differ on newer versions.",
+   "No seconds or blinking in the clock. Reports are from 2023 and 2025, so newer versions may differ."
+  ],
+  [
+   "If it holds port 5000 or 7000 that your own server needs, turn off AirPlay Receiver in System Settings > General > AirDrop & Continuity, or move your server to another port.",
+   "If your own server needs port 5000 or 7000, turn off AirPlay Receiver in System Settings > General > AirDrop & Continuity, or move the server to another port."
+  ],
+  [
+   "With the receiver off, other Apple devices cannot stream to this Mac with AirPlay.",
+   "Other Apple devices cannot stream to this Mac with AirPlay."
+  ],
+  [
+   "Control Center and the system controls that it provides in the menu bar.",
+   "Control Center and its menu bar controls."
+  ],
+  [
+   "On macOS 26, probably the menu bar icons of other apps too, because developers report that Control Center owns their windows.",
+   "On macOS 26, probably other apps' menu bar icons too, because developers report that Control Center owns their windows."
+  ],
+  [
+   "Probably receiving AirPlay streams from other devices, because this process holds the AirPlay ports.",
+   "Probably receiving AirPlay streams, because this process holds the AirPlay ports."
+  ],
+  [
+   "If false, the system disables incoming AirPlay requests. Available since macOS 12.3. It does not control the rest of Control Center.",
+   "If false, disables incoming AirPlay requests, but not the rest of Control Center. Available since macOS 12.3."
+  ],
+  [
+   "Collects developer measurements that trace constant CPU use to the menu bar clock options.",
+   "Developer measurements that trace constant CPU use to the menu bar clock options."
+  ],
+  [
+   "The original discussion of ports 5000 and 7000 and the AirPlay Receiver switch.",
+   "The original discussion of ports 5000 and 7000 and AirPlay Receiver."
+  ],
+  [
+   "Logs and a test app show how Control Center can hide a third-party menu bar icon.",
+   "Logs and a test app show how Control Center can hide a third-party icon."
+  ],
+  [
+   "Describes a menu bar icon placed off-screen after the update to macOS 26.5.",
+   "A menu bar icon placed off-screen after the update to macOS 26.5."
+  ],
+  [
+   "Several users report the same missing icon and list the steps that did not help.",
+   "Several users report the same missing icon and list steps that did not help."
+  ],
+  [
+   "Shows the port conflict as a developer meets it: a 403 error from a local server.",
+   "The port conflict as a developer meets it: a 403 error from a local server."
+  ],
+  [
+   "Background on the 2021 memory reports for Control Center.",
+   "Background on the 2021 memory reports."
+  ]
+ ]
+}

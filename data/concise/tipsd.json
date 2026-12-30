@@ -1,0 +1,57 @@
+{
+ "slug": "tipsd",
+ "pairs": [
+  [
+   "Background agent for Apple's Tips app. It reportedly downloads tips content and works out which tips to show or notify you about.",
+   "Background agent for Apple's Tips app that reportedly downloads tips and chooses which to show or notify you about."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user, under the job com.apple.tipsd. It links Apple's private TipsCore and TipsDaemon frameworks. It also offers a second service, com.apple.tipsd.assistant, and holds entitlements for Apple's on-device model services. Apple does not publish a man page for it, so the purpose of the assistant service is not confirmed.",
+   "launchd runs it per logged-in user as com.apple.tipsd, linking the private TipsCore and TipsDaemon frameworks. It holds entitlements for Apple's on-device model services and offers a second service, com.apple.tipsd.assistant, whose purpose is not confirmed because Apple publishes no man page."
+  ],
+  [
+   "Downloading Tips content. One third-party inspection says its launchd configuration labels the main update task as a network download.",
+   "Downloading Tips content. One third-party inspection says its launchd configuration labels the main update task a network download."
+  ],
+  [
+   "To stop Tips notifications, open System Settings > Notifications > Application Notifications, click Tips, and turn off Allow notifications.",
+   "To stop Tips notifications, turn off Allow notifications in System Settings > Notifications > Application Notifications > Tips."
+  ],
+  [
+   "You no longer get tips as notifications. A MacRumors user reported that tipsd kept running after this change.",
+   "No more tips notifications. A MacRumors user reported that tipsd kept running afterward."
+  ],
+  [
+   "One user's macOS Tahoe guide stops the agent with launchctl bootout gui/$UID/com.apple.tipsd, then launchctl disable gui/$UID/com.apple.tipsd. To undo it, run launchctl enable with the same target.",
+   "One user's macOS Tahoe guide runs launchctl bootout gui/$UID/com.apple.tipsd, then launchctl disable gui/$UID/com.apple.tipsd. To undo it, run launchctl enable with the same target."
+  ],
+  [
+   "Apple does not document this for tipsd. The guide says it stops tips fetching and notifications. Other effects are not known. We found no confirmation on macOS 27.",
+   "Not documented by Apple for tipsd. The guide says it stops tips fetching and notifications; other effects are unknown. We found no confirmation on macOS 27."
+  ],
+  [
+   "The Tips app and Tips notifications would probably stop getting new content.",
+   "The Tips app and its notifications would probably stop getting new content."
+  ],
+  [
+   "Allows or blocks notifications for the named app. Admins report the Tips bundle ID is com.apple.tips. Apple does not say that this stops tipsd.",
+   "Allows or blocks notifications for the named app; admins report the Tips bundle ID is com.apple.tips. Apple does not say this stops tipsd."
+  ],
+  [
+   "Users discuss why tipsd runs with notifications off, and how they tried to stop it.",
+   "Users discuss why tipsd runs with notifications off and how they tried to stop it."
+  ],
+  [
+   "Covers Tips showing hours of Screen Time use, with a user workaround that ends both processes.",
+   "Tips showing hours of Screen Time use, with a user workaround that ends both processes."
+  ],
+  [
+   "A firewall user lists tipsd among blocked services and reports no critical breakage at the time.",
+   "A firewall user blocks tipsd among other services and reports no critical breakage at the time."
+  ],
+  [
+   "Admins confirm the bundle ID that worked for silencing Tips notifications. It does not name tipsd.",
+   "Admins confirm the bundle ID that silenced Tips notifications; tipsd is not named."
+  ]
+ ]
+}

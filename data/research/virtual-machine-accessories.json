@@ -1,0 +1,129 @@
+{
+ "slug": "virtual-machine-accessories",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the Virtual Machine Accessories item in the menu bar, where you choose whether a USB device goes to a virtual machine app or stays with your Mac.",
+ "summary_basis": "inferred",
+ "role": "It is an app inside Apple's AccessoryAccess framework, and launchd runs it as an agent for the logged-in user. Apple says the framework's menu extra appears when a matching USB device is connected and an app has registered interest in it. People can attach or release a device there at any time. The link between this process and that menu is inferred from its name, its user interface entitlement and its job name.",
+ "features": [
+  "Virtual Machine Accessories item in the menu bar",
+  "USB passthrough to macOS and Linux virtual machines",
+  "Virtual machine apps that support Accessory Access, such as UTM"
+ ],
+ "busy": [
+  {
+   "trigger": "A USB device that matches an app's request is connected, and the accessory menu appears.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2026/224/"
+  }
+ ],
+ "normal": "The menu is expected when a virtual machine app has asked for USB devices and a matching one is connected. A USB drive attached to a virtual machine is unmounted on the host, and it mounts again after release.",
+ "fixes": [
+  {
+   "step": "If a USB drive vanished from the Mac, eject it inside the virtual machine. Then open the Virtual Machine Accessories menu and choose Use with this Mac.",
+   "risk": "The virtual machine loses the device. Releasing a drive without ejecting it first in the guest could lose unsaved data.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2026/224/"
+  },
+  {
+   "step": "If a device does not reach the virtual machine, open the menu and choose the Use with row for that app. Tools started from a shell can appear as the terminal app.",
+   "risk": "The Mac gives up the device while the virtual machine uses it. A USB drive is unmounted on the host.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/tart/pull/1419"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the menu for attaching USB devices to virtual machine apps, or releasing them to the Mac, would be missing. One developer reports that no API can assign a device, so a person must choose.",
+   "basis": "inferred",
+   "source_url": "https://github.com/openai/tart/pull/1419"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple lists the AccessoryAccess framework as available from macOS 27.0. The macOS 27 release notes list two fixed issues: it did not work inside App Sandbox, and it was not supported within a macOS virtual machine.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2026/224/",
+   "title": "Expand the capabilities of your Virtualization app - WWDC26",
+   "site": "Apple Developer",
+   "date": "2026",
+   "adds": "Apple demonstrates the accessory menu with a USB drive and explains when it appears.",
+   "quote": "When a matching device is connected to the Mac, the Accessory Access menu extra appears.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/tart/pull/1419",
+   "title": "Pass USB devices through to VMs on macOS 27 (Pull Request #1419)",
+   "site": "GitHub",
+   "date": "2026-11-07",
+   "adds": "Tested on macOS 27.2. Covers menu rows, remembered assignments, signing requirements and untested cases.",
+   "quote": "adds a Virtual Machine Accessories item to the menu bar, with one \"Use with\" row per app",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://scaleninja.com/docs/macvisor/usb/",
+   "title": "USB devices - MacVisor Docs",
+   "site": "MacVisor Docs",
+   "date": "2026-12-14",
+   "adds": "User-level steps for a stuck attach, including Macs reached only over SSH.",
+   "quote": "macOS's Virtual Machine Accessories menu in the menu bar shows each device as",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/lima-vm/lima/pull/5790",
+   "title": "vz: add USB passthrough of host devices (Pull Request #5790)",
+   "site": "GitHub",
+   "date": "2026-11-11",
+   "adds": "Shows the menu step for a command-line tool, where the terminal app is the one to select.",
+   "quote": "In the \"Virtual Machine Accessories\" menu bar item, choose \"Use with\" for the device and select the terminal app.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/utmapp/UTM/pull/7877",
+   "title": "apple: add USB passthrough on macOS 27 (Pull Request #7877)",
+   "site": "GitHub",
+   "date": "2026-09-17",
+   "adds": "Explains how UTM uses the menu's assignments and what happens on suspend and resume.",
+   "quote": "AccessoryAccess.framework reports devices the user assigned to UTM in the system",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/documentation/accessoryaccess.md",
+   "title": "Accessory Access",
+   "site": "Apple Developer Documentation",
+   "date": "2026",
+   "adds": "Apple's reference for the framework that contains this app.",
+   "quote": "The AccessoryAccess framework provides access to connected USB devices",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

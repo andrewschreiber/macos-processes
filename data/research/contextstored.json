@@ -1,0 +1,67 @@
+{
+ "slug": "contextstored",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps track of the current state of the Mac, such as user activity and location, for CoreDuet, a private Apple framework that other system services use.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers the Mach service com.apple.coreduetd.context. Security firm Trellix describes it as a process related to CoreDuet. Its entitlements cover the time of the last user input, screen layout, locations of interest, battery data, network information and nearby devices. They also cover protected CoreDuet knowledge storage and Biome data. Apple has no man page for it, and entitlements show what it may access, not what it does at a given moment.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "System services that ask for device context through com.apple.coreduetd.context would probably get no answer. Which visible features depend on it is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "In February 2023, Trellix reported a privilege escalation issue that affected contextstored, similar to one it found in coreduetd. Trellix said macOS 13.2 fixed these issues. The announcement does not tie a specific CVE to contextstored.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cxotoday.com/press-release/trellix-advanced-research-center-discovers-a-new-privilege-escalation-bug-class-on-macos-and-ios/",
+   "title": "Trellix Advanced Research Center Discovers A New Privilege Escalation Bug Class on macOS and iOS",
+   "site": "cxotoday.com",
+   "date": "2023-02-23",
+   "adds": "Explains the 2023 bug class that affected coreduetd and contextstored, and names the macOS version with the fix.",
+   "quote": "Another issue with similar impact also affects contextstored, a process related to CoreDuet.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256179297",
+   "title": "MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "One user's report of very high contextstored memory use. Seen in search results only; the page could not be opened.",
+   "quote": "MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.techradar.com/news/theres-a-whole-load-of-other-macos-and-ios-security-flaws-to-worry-about",
+   "title": "There's a whole load of other macOS and iOS security flaws to worry about",
+   "site": "techradar.com",
+   "date": "2023-02-22",
+   "adds": "Short news summary of the same Trellix research, for readers who want less technical detail.",
+   "quote": "A similar issue (with similar consequences) impacts another process related to CoreDuetd, called ContextStored.",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

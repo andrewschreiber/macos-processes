@@ -1,0 +1,33 @@
+{
+ "slug": "icloudwebd",
+ "pairs": [
+  [
+   "The background daemon behind iCloud Web features. Probably helps your Mac answer search requests from iCloud.com for iCloud Drive and Photos.",
+   "Backs iCloud Web features and probably helps your Mac answer iCloud.com searches of iCloud Drive and Photos."
+  ],
+  [
+   "Apple's man page says only that it backs iCloud Web features and has no configuration options. It runs as a launchd agent for the logged-in user. Its entitlements cover Spotlight search, Photos, file providers, push notifications and Apple's IDS device messaging. That fits Search on iCloud.com, where a trusted device answers searches from its local index, but Apple's pages do not name this process.",
+   "Apple's man page lists no configuration options for this per-user launchd agent. Its entitlements for Spotlight, Photos and file providers fit Search on iCloud.com, where a trusted device answers from its local index, but Apple's pages do not name this process."
+  ],
+  [
+   "The man page is dated August 1, 2025. No source found says which macOS version first included the process.",
+   "The man page is dated August 1, 2025; no source found gives the first macOS version with this process."
+  ],
+  [
+   "System Settings > your name > iCloud > Data Access on iCloud.com: Allow Search and Allow Data Access (macOS 26.4 or later). Apple does not say whether turning these off stops this process.",
+   "System Settings > your name > iCloud > Data Access on iCloud.com: Allow Search and Allow Data Access (macOS 26.4 or later). Apple does not say whether turning these off stops it."
+  ],
+  [
+   "Its entitlements allow outgoing connections, Apple push connections and IDS messaging. Apple says Search on iCloud.com sends its messages over IDS with end-to-end encryption. That this process carries them is an inference.",
+   "Its entitlements allow outgoing connections, Apple push and IDS, Apple's device messaging. Apple says Search on iCloud.com uses IDS with end-to-end encryption; that this process carries those messages is an inference."
+  ],
+  [
+   "Probably when someone signed in to your account searches iCloud Drive or iCloud Photos on iCloud.com and this Mac supplies the results.",
+   "Probably when someone signed in to your account searches iCloud Drive or Photos on iCloud.com and this Mac supplies the results."
+  ],
+  [
+   "Probably this Mac could no longer provide search results for iCloud Drive and iCloud Photos on iCloud.com.",
+   "Probably this Mac could no longer supply iCloud Drive and Photos search results on iCloud.com."
+  ]
+ ]
+}

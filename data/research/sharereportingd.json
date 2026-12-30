@@ -1,0 +1,21 @@
+{
+ "slug": "sharereportingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background agent that handles reports about shared iCloud content. Apple does not document it, and its exact job is not known.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and offers one Mach service, com.apple.sharereportingd. Its entitlements and frameworks show that it can use iCloud through CloudKit and can schedule background work. It also links CoreAnalytics, Apple's analytics framework. None of this shows what it reports, to whom, or which app calls it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Probably Apple's iCloud servers through CloudKit, judging by its iCloud entitlements and the CloudKit framework. What it sends or receives is not known.",
+ "mdm": [],
+ "history": "A GitHub pull request for a third-party tool (OleksandrKrupko/mac-os-debloat, number 30) lists its launchd job as new in macOS 27.0, with no job file in macOS 26.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

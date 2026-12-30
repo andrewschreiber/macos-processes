@@ -1,0 +1,49 @@
+{
+ "slug": "diagnostics-reporter",
+ "pairs": [
+  [
+   "It should start only when a panic or crash log is waiting, and prompt at most twice a day. Starting and exiting every 10 seconds is a fault that one user traced to a broken link.",
+   "It should start only when a panic or crash log is waiting, and prompt at most twice a day. Restarting every 10 seconds is a fault that one user traced to a broken link."
+  ],
+  [
+   "A panic log is present in /var/db/PanicReporter, or an ALE crash log is present in /var/db/DiagnosticsReporter.",
+   "A panic log is in /var/db/PanicReporter, or an ALE crash log is in /var/db/DiagnosticsReporter."
+  ],
+  [
+   "A broken symbolic link stays in /var/db/DiagnosticsReporter. The folder is never empty, so launchd starts the app again about every 10 seconds.",
+   "A broken symbolic link in /var/db/DiagnosticsReporter keeps the folder from being empty, so launchd restarts the app about every 10 seconds."
+  ],
+  [
+   "If it starts every 10 seconds, list /var/db/DiagnosticsReporter in Terminal. Check whether current.ale.crash is a symbolic link to a report that no longer exists. One user deleted that broken link and the restarts stopped.",
+   "If it starts every 10 seconds, check in Terminal whether current.ale.crash in /var/db/DiagnosticsReporter is a symbolic link to a missing report. One user deleted that broken link and the restarts stopped."
+  ],
+  [
+   "Deleting needs administrator rights. If the link still points to a real report, removing it can lose the pending prompt for that crash. Confirm that the target is missing first.",
+   "Needs administrator rights. Confirm that the target is missing first; removing a working link can lose the pending prompt for that crash."
+  ],
+  [
+   "The prompt to send feedback and diagnostic logs after a panic or serious crash would probably not appear.",
+   "The feedback prompt after a panic or serious crash would probably not appear."
+  ],
+  [
+   "Panic logs. A log here makes the app start.",
+   "Panic logs; one here starts the app."
+  ],
+  [
+   "ALE crash logs. A log here makes the app start.",
+   "ALE crash logs; one here starts the app."
+  ],
+  [
+   "Seen by one user in 2023 as a symbolic link to a WindowServer report in /Library/Logs/DiagnosticReports.",
+   "One user in 2023 saw it as a symbolic link to a WindowServer report in /Library/Logs/DiagnosticReports."
+  ],
+  [
+   "Traces a 10-second restart loop to a broken link, with commands, log errors and the launchd job contents.",
+   "Traces the 10-second restart loop, with commands, log errors and the launchd job contents."
+  ],
+  [
+   "Copy of Apple's manual page, with the launch conditions and the limit of two prompts a day.",
+   "Copy of Apple's manual page, with launch conditions and the prompt limit."
+  ]
+ ]
+}

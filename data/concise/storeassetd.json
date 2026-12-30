@@ -1,0 +1,49 @@
+{
+ "slug": "storeassetd",
+ "pairs": [
+  [
+   "Probably a background helper for the Mac App Store that handles store apps and purchased content for the logged-in user. Apple does not describe it publicly.",
+   "Probably a background Mac App Store helper that handles store apps and purchased content. Apple does not describe it publicly."
+  ],
+  [
+   "It is a launchd agent inside Apple's private CommerceKit framework and runs as the logged-in user. Its entitlements let it send install requests to storeinstalld and storeinstallagent, and refer to App Store receipts and managed app installs. It also links BookKit and has a BookKit entitlement, which suggests a part in book content. We found no Apple page that explains how it divides work with other App Store processes.",
+   "This launchd agent in Apple's private CommerceKit framework runs as the logged-in user, with entitlements to send install requests to storeinstalld and storeinstallagent and refer to App Store receipts and managed app installs. It also links BookKit and has a BookKit entitlement, which suggests a part in book content."
+  ],
+  [
+   "App Store app updates. In 2015 one user saw it at 99% CPU. He said it did not stop when he quit the software update.",
+   "App Store app updates. In 2015 one user saw it at 99% CPU, even after he quit the software update."
+  ],
+  [
+   "If managed Macs keep asking for admin credentials for storeassetd, look for a profile with the Restrictions payload and check \"Require admin password to install or update apps\".",
+   "If managed Macs keep asking for admin credentials for storeassetd, check \"Require admin password to install or update apps\" in any profile with the Restrictions payload."
+  ],
+  [
+   "Turning the restriction off lets non-admin users install or update apps. The Jamf thread has no confirmation that this solved the case.",
+   "Turning it off lets non-admin users install or update apps. The Jamf thread does not confirm that this solved the case."
+  ],
+  [
+   "If it stays busy after you quit App Store updates, select storeassetd in Activity Monitor and quit it. Users reported this in 2015 and 2016.",
+   "If it stays busy after you quit App Store updates, quit storeassetd in Activity Monitor, as users reported in 2015 and 2016."
+  ],
+  [
+   "It may interrupt a store download or install in progress. The reports are old and may not apply to current macOS.",
+   "May interrupt a store download or install. The reports are old and may not apply to current macOS."
+  ],
+  [
+   "Probably some App Store installs, updates or managed app installs, because it holds entitlements to request them. We found no test that confirms this.",
+   "Probably some App Store installs, updates or managed app installs, judging by its entitlements. We found no test that confirms this."
+  ],
+  [
+   "Restricts app installs to admin users. Deprecated in macOS 10.14. Apple does not name storeassetd here; a Jamf user suggested a similar restriction as the cause of its password prompts.",
+   "Restricts app installs to admin users. Deprecated in macOS 10.14. Apple does not name storeassetd here; a Jamf user suggested a similar restriction caused its password prompts."
+  ],
+  [
+   "Admins describe repeated credential prompts on managed macOS 10.14.6 Macs, with one suggested but unconfirmed cause.",
+   "Admins report repeated credential prompts on managed macOS 10.14.6 Macs, with one unconfirmed cause."
+  ],
+  [
+   "Post about an App Store that never loads. One commenter says quitting storeassetd fixed it.",
+   "App Store never loads; one commenter says quitting storeassetd fixed it."
+  ]
+ ]
+}

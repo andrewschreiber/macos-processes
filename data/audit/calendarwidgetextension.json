@@ -1,0 +1,74 @@
+{
+ "slug": "calendarwidgetextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "WidgetKit asks a widget extension for a new timeline when the current one ends, at a date the widget set, or when its app requests a reload.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page describes the atEnd policy (new timeline after the last entry), the after(_:) policy (a date the provider sets), and app-requested reloads through WidgetCenter.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Several Calendar widgets are in use. WidgetKit keeps a separate reload budget for each active widget.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says \"WidgetKit maintains different budgets for each active widget the user adds to their device\" and that each of two instances has its own budget. It does not name Calendar, but the rule covers all widgets.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Calendar widget stops refreshing, quit Calendar, force quit CalendarWidgetExtension in Activity Monitor, then open Calendar again. One user reported that the widget updated about a minute later. Risk: The widget may stay blank or stale until the extension runs again. This is one user's workaround, and the macOS version is not known.",
+   "url": "https://discussions.apple.com/thread/255140948",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the general support.apple.com home page, also with a query string added. The home page has nothing about this process, so the workaround and the one-minute result could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If you do not need the widget, remove it. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click it and choose Remove Widget. Risk: You lose the at-a-glance view of events and must add the widget again to get it back.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "supported",
+   "why": "The page gives both procedures: click the wallpaper, choose Edit Widgets, click the Remove button; and in Notification Center, Control-click the widget and choose Remove Widget.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Calendar widget on Mac won't refresh\" (null) is about this process (score 2/2). A user names this process and describes a workaround for a Calendar widget that stopped refreshing. Quote: while on the CPU tab, search for CalendarWidgetExtension and force quit the process",
+   "url": "https://discussions.apple.com/thread/255140948",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the general support.apple.com home page. The thread text, title and quote could not be seen or verified.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

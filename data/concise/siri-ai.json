@@ -1,0 +1,57 @@
+{
+ "slug": "siri-ai",
+ "pairs": [
+  [
+   "Runs the Siri app, where Siri AI conversations live. Users report that the same process also draws the Spotlight search window in macOS 27.",
+   "Runs the Siri app, home of Siri AI conversations. Users report it also draws the Spotlight search window in macOS 27."
+  ],
+  [
+   "The process belongs to Siri AI.app, which launchd starts at login and keeps alive for each user. One developer's analysis describes the app as a small interface shell. It found that planning and model work happen in other processes, such as intelligenceflowd and privatecloudcomputed. Users report that Activity Monitor can show the same executable as either \"Siri\" or \"Siri AI\".",
+   "One developer's analysis describes the app, Siri AI.app, as a small interface shell, with planning and model work in other processes such as intelligenceflowd and privatecloudcomputed. Users report that Activity Monitor can show the same executable as either \"Siri\" or \"Siri AI\"."
+  ],
+  [
+   "Seeing it with Siri turned off is not a fault by itself. The launchd job starts at load and is kept alive, and several users report it still running after they turned Siri off.",
+   "Seeing it with Siri turned off is not a fault by itself: launchd starts it at login for each user and keeps it alive, and several users report it still running."
+  ],
+  [
+   "The Siri process comes back. The developer who reported this confirmed that the process ran again, but had not yet tested Command-Space by hand.",
+   "The Siri process comes back. The developer who reported this confirmed that, but had not yet tested Command-Space by hand."
+  ],
+  [
+   "To limit stored Siri conversations, open System Settings > Siri, click Keep Conversations and choose 30 days or 1 year.",
+   "To limit stored conversations, open System Settings > Siri, click Keep Conversations and choose 30 days or 1 year."
+  ],
+  [
+   "Older conversations are permanently deleted.",
+   "Permanently deletes older conversations."
+  ],
+  [
+   "The Spotlight window no longer opens with Command-Space. A developer saw this after a tool disabled and removed the com.apple.campo job.",
+   "Command-Space no longer opens the Spotlight window, as a developer saw after a tool disabled and removed the com.apple.campo job."
+  ],
+  [
+   "The Siri app and its conversation window would probably not be available, because this is the app's own executable.",
+   "The Siri app and its conversation window would probably be unavailable."
+  ],
+  [
+   "If false, disables the Siri AI specific features of Siri. Declarative configuration, macOS 27.0 or later, supervised Macs only. Apple does not say whether this process stops.",
+   "If false, disables Siri AI specific features. Declarative configuration, macOS 27.0 or later, supervised Macs only. Apple does not say whether this process stops."
+  ],
+  [
+   "Several users compare what the process does with Siri off, and what happens when it is killed or disabled.",
+   "Several users compare its behavior with Siri off, and when killed or disabled."
+  ],
+  [
+   "In Vietnamese. Explains how disabling com.apple.campo broke Command-Space, and how a tool was changed to avoid it.",
+   "In Vietnamese. How disabling com.apple.campo broke Command-Space, and how a tool was changed to avoid it."
+  ],
+  [
+   "In French. Bundle analysis and log traces that show the related services and the Private Cloud Compute path.",
+   "In French. Bundle analysis and log traces showing related services and the Private Cloud Compute path."
+  ],
+  [
+   "Apple's guide to conversations, attachments, retention and sync in the app this process runs.",
+   "Apple's guide to conversations, attachments, retention and sync in the app."
+  ]
+ ]
+}

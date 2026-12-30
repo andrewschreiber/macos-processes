@@ -1,0 +1,25 @@
+{
+ "slug": "migrationsubscriber",
+ "pairs": [
+  [
+   "Probably applies an organization's managed Migration Assistant settings on a Mac, by passing device management declarations to the system migration service.",
+   "Probably applies an organization's managed Migration Assistant settings by passing device management declarations to the system migration service."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements mark it as a remote management subscriber and as a client of the system migration daemon. Apple documents a declaration that configures Migration Assistant during Setup Assistant, and this process probably handles it. No source found names the process, so that link is a deduction.",
+   "It is an XPC service in Apple's private RemoteManagement framework, with entitlements marking it as a remote management subscriber and a client of the system migration daemon. No source found names the process, so its link to Apple's documented Migration Assistant declaration is a deduction."
+  ],
+  [
+   "Probably the organization's Migration Assistant settings, such as required and excluded folders, would not be applied during setup of a new Mac.",
+   "Probably the organization's Migration Assistant settings, such as required and excluded folders, would not apply during setup of a new Mac."
+  ],
+  [
+   "Declaration that configures Migration Assistant when it runs during Setup Assistant. Needs macOS 26.4 or later and supervision. Its link to this process is inferred.",
+   "Configures Migration Assistant during Setup Assistant. Needs macOS 26.4 or later and supervision. Its link to this process is inferred."
+  ],
+  [
+   "Shows an example declaration and the status items a Mac reports. Does not name this process.",
+   "Shows an example declaration and reported status items, but does not name this process."
+  ]
+ ]
+}

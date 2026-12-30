@@ -1,0 +1,65 @@
+{
+ "slug": "platformssouiagent",
+ "pairs": [
+  [
+   "Shows the dialogs and collects the credentials for Platform SSO, which lets people sign in to a Mac with their organization's account.",
+   "Shows dialogs and collects credentials for Platform SSO, which signs people in to a Mac with their organization's account."
+  ],
+  [
+   "Its man page describes two modes. Normal mode serves a logged-in user's session, and login mode covers FileVault unlock, macOS installation and migration. Login mode turns on by itself based on the boot mode, or with the -l flag. Apple says the command should not be run directly.",
+   "Its man page describes a normal mode for a logged-in user's session and a login mode for FileVault unlock, macOS installation and migration, set by the boot mode or the -l flag. Apple says not to run the command directly."
+  ],
+  [
+   "Platform SSO requires macOS 13 or later. Apple says that on macOS 27.2 it uses its own login experience at FileVault unlock, the Lock Screen and the login window when web-based authentication or Touch ID is configured. No source found says when this agent first appeared.",
+   "Platform SSO requires macOS 13 or later. Apple says macOS 27.2 uses its own login experience at FileVault unlock, the Lock Screen and the login window when web-based authentication or Touch ID is configured. No source found says when this agent first appeared."
+  ],
+  [
+   "On a Mac with Platform SSO, one user's logs show it starting at each screen lock and being the frontmost app there. That is a single report from macOS 27.0.1, not a statement by Apple.",
+   "On a Mac with Platform SSO, one user's logs from macOS 27.0.1 show it starting at each screen lock as the frontmost app; Apple has not stated this."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. Apple says Platform SSO must reach the organization's identity provider, for some features even before FileVault unlock. Which connections this agent makes itself is not documented.",
+   "It has the entitlement for outgoing connections, but which ones it makes is not documented. Apple says Platform SSO must reach the organization's identity provider, for some features even before FileVault unlock."
+  ],
+  [
+   "Locking the screen on a Mac with Platform SSO. One user's logs on macOS 27.0.1 show a new PlatformSSOUIAgent process at every lock.",
+   "Locking the screen on a Mac with Platform SSO: one user's logs on macOS 27.0.1 show a new process at every lock."
+  ],
+  [
+   "Web-based sign-in. macOS shows a web view at FileVault unlock, the Lock Screen and the login window, and can use the camera to scan a QR code. This agent probably handles part of that, given its camera, network and WebKit entitlements.",
+   "Web-based sign-in: macOS shows a web view at FileVault unlock, the Lock Screen and the login window, and can scan a QR code with the camera. This agent probably handles part of that, given its camera, network and WebKit entitlements."
+  ],
+  [
+   "Open System Settings > Users & Groups and select the user to check the Platform SSO registration status. If necessary, repair the registration and force a refresh of the authentication token there.",
+   "In System Settings > Users & Groups, select the user to check the Platform SSO registration status. If necessary, repair the registration and force a refresh of the authentication token there."
+  ],
+  [
+   "Apple's guide names no risk for this step.",
+   "Apple's guide names none."
+  ],
+  [
+   "If Platform SSO devices unexpectedly ask to register again on macOS 26, update to macOS 26.6 or later. Apple lists this problem as resolved in 26.6.",
+   "If Platform SSO devices unexpectedly ask to register again on macOS 26, update to macOS 26.6 or later, where Apple lists this as resolved."
+  ],
+  [
+   "This is a macOS update, so test it with your identity provider's extension before a wide rollout.",
+   "macOS update; test with your identity provider's extension before a wide rollout."
+  ],
+  [
+   "Platform SSO prompts may not appear. An admin on macOS 27.0 reported no password-change window after a forced password expiry, and a locked-out user. This agent showed zero runs in that session. The cause is not confirmed.",
+   "Platform SSO prompts may not appear. An admin on macOS 27.0 reported no password-change window after a forced password expiry, a locked-out user, and zero runs of this agent in that session; the cause is not confirmed."
+  ],
+  [
+   "The dictionary that configures Platform SSO on macOS 14 and later. It requires the payload's Type to be set to Redirect.",
+   "Configures Platform SSO on macOS 14 and later; the payload's Type must be Redirect."
+  ],
+  [
+   "Detailed lockout report with Microsoft Entra ID, including what the admin ruled out. It had no replies when checked.",
+   "Detailed lockout report with Microsoft Entra ID, including what the admin ruled out; no replies when checked."
+  ],
+  [
+   "Apple's full guide to the feature: sign-in methods, registration, network needs and version requirements. It does not name the agent.",
+   "Apple's full guide to sign-in methods, registration, network needs and version requirements; it does not name the agent."
+  ]
+ ]
+}

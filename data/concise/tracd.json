@@ -1,0 +1,17 @@
+{
+ "slug": "tracd",
+ "pairs": [
+  [
+   "tracd is a launchd daemon that runs as root and is kept alive. It offers a Mach service named com.apple.TrustedAccessory.XPC, and its entitlements give it access to protected input (HID) devices. A third-party glossary lists it with TrustedAccessory.framework under connections to a Secure Enclave outside the main chip. Linux developers traced a macOS \"trusted-accessory daemon\" while studying the Magic Keyboard with Touch ID, but they did not name tracd, so the match is an inference.",
+   "This launchd daemon runs as root, is kept alive, offers the Mach service com.apple.TrustedAccessory.XPC, and has entitlements for protected input (HID) devices. Linux developers studying the Magic Keyboard with Touch ID traced a macOS \"trusted-accessory daemon\" but did not name tracd, so the match is an inference."
+  ],
+  [
+   "A glossary copy posted in October 2022 already lists the com.apple.tracd launchd service, so it is not new in macOS 27. No source found says when it first appeared.",
+   "A glossary copy posted in October 2022 already lists com.apple.tracd, so it is not new in macOS 27; no source found says when it first appeared."
+  ],
+  [
+   "Describes how macOS 27 talks to the keyboard when it connects and pairs. It does not name tracd.",
+   "Describes how macOS 27 connects and pairs with the keyboard, without naming tracd."
+  ]
+ ]
+}

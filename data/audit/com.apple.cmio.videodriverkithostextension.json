@@ -1,0 +1,74 @@
+{
+ "slug": "com.apple.cmio.videodriverkithostextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when an app streams video from or to a device that uses a VideoDriverKit driver, because Apple says the host controls the driver's input and output.",
+   "url": "https://developer.apple.com/documentation/videodriverkit/iouservideodriver.md",
+   "verdict": "supported",
+   "why": "The page says the host is in control of IO and tells the driver's devices when to start and stop the hardware. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably video devices that depend on a VideoDriverKit driver would not be available to apps.",
+   "url": "https://developer.apple.com/documentation/videodriverkit.md",
+   "verdict": "supported",
+   "why": "The page says VideoDriverKit handles the user client communication between CoreMedia and the driver extension for capture and playback devices. The loss of those devices is a reasonable inference and is worded with 'Probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"IOUserVideoDriver\" (null) is about this process (score 1/2). Explains how a video driver and its host share control of input, output, timing and configuration changes. Quote: The host is in control of IO.",
+   "url": "https://developer.apple.com/documentation/videodriverkit/iouservideodriver.md",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but the description says driver and host share control of input and output. The page says the host is in control of IO, while the driver supplies timestamps and requests configuration changes.",
+   "fix": "Explains how the host controls a video driver's input and output, uses its timestamps, and coordinates configuration changes.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"VideoDriverKit\" (null) is about this process (score 1/2). Apple's overview of the driver framework, with the full list of its classes. Quote: Develop drivers for video capture and playback devices.",
+   "url": "https://developer.apple.com/documentation/videodriverkit.md",
+   "verdict": "overstated",
+   "why": "The quote is on the page and it is the framework overview. The class list is not full: IOUserVideoCustomProperty, shown on the IOUserVideoDriver page, is missing from it.",
+   "fix": "Apple's overview of the framework for video capture and playback drivers, with its main classes.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"[Design] camera-extension: native CoreMediaIO front camera and anti-banding\" (2026-12-14) is about this process (score 0/2). In Chinese. Describes the launchd event that registers this daemon on demand, seen on macOS 27.3. Quote: 系统内置的 UVCAssistant.systemextension 与 com.apple.cmio.videodriverkithostextension 均以系统级 LaunchDaemon 形态运行",
+   "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/issues/264",
+   "verdict": "supported",
+   "why": "The issue, opened Dec 14, 2026, contains the quote. It says the daemon is registered on demand through a LaunchEvents key and gives macOS 27.3 as the reference system. The process is mentioned in only one sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

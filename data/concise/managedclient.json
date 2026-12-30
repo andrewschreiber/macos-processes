@@ -1,0 +1,69 @@
+{
+ "slug": "managedclient",
+ "pairs": [
+  [
+   "Applies managed preferences and configuration profiles on a Mac. These are the settings that an organization, or an installed profile, puts in place.",
+   "Applies managed preferences and configuration profiles, the settings that an organization or an installed profile puts in place."
+  ],
+  [
+   "Apple's man page calls it the managed preferences and configuration profiles daemon and says not to run it by hand. It has four launchd jobs, all running as root: a main job, a startup job that starts at load, an enroll job and a mechanism job. A 2018 Black Hat talk says it also fetches the activation profile during automated device enrollment. A separate process, mdmclient, handles MDM commands.",
+   "Apple's man page says not to run it by hand. It has four launchd jobs, all running as root: main, startup (starts at load), enroll and mechanism."
+  ],
+  [
+   "During automated enrollment, it sends a request to the MDM server URL given in the enrollment profile, according to a 2018 Black Hat talk. Its entitlements also suggest that it uses Apple Push Notification service.",
+   "During automated enrollment, it contacts the MDM server URL in the enrollment profile, according to a 2018 Black Hat talk. Its entitlements suggest that it also uses Apple Push Notification service."
+  ],
+  [
+   "Memory leak set off by VMware Workspace ONE Intelligent Hub 22.03 on managed Macs. Users saw memory grow by hundreds of MB per hour, up to about 20 GB.",
+   "Memory leak set off by VMware Workspace ONE Intelligent Hub 22.03 on managed Macs, growing by hundreds of MB per hour, up to about 20 GB."
+  ],
+  [
+   "Very high memory use while the Dropbox app was running, which ended after quitting Dropbox. The original poster doubted that Dropbox was the cause.",
+   "Very high memory use that ended after quitting Dropbox, though the original poster doubted that Dropbox was the cause."
+  ],
+  [
+   "High CPU after a restart, or when closing a laptop that was sharing its internet connection over Wi-Fi. This is an old forum report with no confirmed cause.",
+   "High CPU after a restart, or when closing a laptop sharing its internet connection over Wi-Fi (old forum report, no confirmed cause)."
+  ],
+  [
+   "If the Mac uses Workspace ONE Intelligent Hub 22.03, update the Hub to 22.05 or later. Users said this ended the ManagedClient memory growth.",
+   "Update Workspace ONE Intelligent Hub 22.03 to 22.05 or later, which users said ended the memory growth."
+  ],
+  [
+   "On a work Mac, the IT team should do the update. Quitting ManagedClient instead helped only for a short time, because it came back and grew again.",
+   "On a work Mac, the IT team should do the update. Quitting ManagedClient helped only briefly, because it came back and grew again."
+  ],
+  [
+   "To find the cause of profile problems, turn on debug logging: sudo log config --subsystem com.apple.ManagedClient --mode=\"level:debug,persist:debug\"",
+   "To diagnose profile problems, turn on debug logging: sudo log config --subsystem com.apple.ManagedClient --mode=\"level:debug,persist:debug\""
+  ],
+  [
+   "Debug logs are kept on disk until you reset it: sudo log config --subsystem com.apple.ManagedClient --reset",
+   "Debug logs stay on disk until reset: sudo log config --subsystem com.apple.ManagedClient --reset"
+  ],
+  [
+   "Managed preferences and configuration profile functions would probably stop working, because this daemon handles them.",
+   "Managed preferences and configuration profiles would probably stop working."
+  ],
+  [
+   "Automated device enrollment would probably fail when the Mac tries to fetch its activation profile.",
+   "Automated device enrollment would probably fail when fetching the activation profile."
+  ],
+  [
+   "Log file listed in older documentation for managed preferences (MCX). It may not exist on current macOS.",
+   "Managed preferences (MCX) log from older documentation; may not exist on current macOS."
+  ],
+  [
+   "Payload type that configures managed preferences for app preference domains, as forced or set-once values. It supplies settings and does not turn the process off.",
+   "Sets managed preferences for app preference domains, as forced or set-once values. It does not turn the process off."
+  ],
+  [
+   "Admins trace the memory growth to a Workspace ONE Hub version and report which update ended it.",
+   "Admins trace the memory growth to a Hub version and report which update ended it."
+  ],
+  [
+   "Shows how to read MDM activity in the com.apple.ManagedClient log subsystem, which mdmclient also writes to.",
+   "Shows how to read MDM activity in the com.apple.ManagedClient log subsystem, which mdmclient also uses."
+  ]
+ ]
+}

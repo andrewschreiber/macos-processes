@@ -1,0 +1,23 @@
+{
+ "slug": "softwareupdatesettingsextensionintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably makes Software Update settings or actions available to system features such as Shortcuts, Spotlight and Siri through Apple's App Intents framework.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension in the system's ExtensionKit folder. It links Apple's AppIntents and ExtensionFoundation frameworks. A private entitlement concerns App Intents attribution, which probably lets its actions be credited to another bundle. No public source was found that describes this process or lists the actions it offers.",
+ "features": [
+  "Software Update in System Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "usbnotificationagent",
+ "pairs": [
+  [
+   "Detects problems with connected accessories and shows a notification about them to the active user.",
+   "Notifies the active user about problems with connected accessories."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, not as root. Its man page says that notifications can be suppressed and that the suppressed ones can be reset through its preferences domain. The man page does not list which accessory issues it detects or the text of its notifications.",
+   "This launchd agent runs as the logged-in user, not as root. Its man page does not list which accessory issues it detects or the text of its notifications."
+  ],
+  [
+   "If an accessory notification no longer appears because it was suppressed, use defaults to modify the com.apple.usbnotificationagent domain. Run \"defaults read com.apple.usbnotificationagent\" first to see what is stored.",
+   "If a suppressed accessory notification no longer appears, run \"defaults read com.apple.usbnotificationagent\" to see what is stored, then use defaults to modify that domain."
+  ],
+  [
+   "Its notifications about accessory issues would probably not appear.",
+   "Accessory issue notifications would probably not appear."
+  ],
+  [
+   "The launchd job that defines the agent.",
+   "The agent's launchd job."
+  ],
+  [
+   "The sandbox profile for the agent.",
+   "The agent's sandbox profile."
+  ]
+ ]
+}

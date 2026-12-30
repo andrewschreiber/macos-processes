@@ -1,0 +1,96 @@
+{
+ "slug": "privatemlclientinferenceproviderservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles Apple Intelligence requests that need Apple's server-based models. It receives them first, then passes them to the privatecloudcomputed daemon, which deals with Private Cloud Compute.",
+ "summary_basis": "documented",
+ "role": "Apple's Private Cloud Compute security guide describes the request path. The modelmanagerd daemon orchestrates model use and routes inference requests for server-based models to this extension. The extension then hands them to privatecloudcomputed, which handles authentication and fetches attestations. It is an ExtensionKit extension with no launchd job of its own.",
+ "features": [
+  "Apple Intelligence",
+  "Private Cloud Compute",
+  "Apple Intelligence Report"
+ ],
+ "busy": [
+  {
+   "trigger": "An Apple Intelligence request is sent to a server-based model instead of an on-device model.",
+   "basis": "documented",
+   "source_url": "https://security.apple.com/documentation/private-cloud-compute/requestflow"
+  }
+ ],
+ "normal": "To see whether the Mac really sent requests to Private Cloud Compute, open the Apple Intelligence Report in System Settings > Privacy & Security. It covers the last 15 minutes by default, or the last 7 days. It can be empty if nothing was sent since you changed the duration.",
+ "fixes": [
+  {
+   "step": "If cloud requests fail on a managed network, allow the Private Cloud Compute hosts that Apple lists: apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com, on port 443, TCP and UDP.",
+   "risk": "This opens outbound traffic to these relay hosts. Check it against your network policy first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/101555"
+  },
+  {
+   "step": "To see what was sent, open System Settings > Privacy & Security > Apple Intelligence Report, choose a duration, then click Export Activity.",
+   "risk": "The exported file is a record of your requests and may hold private content. Store it with care.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlfc0d4779"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple Intelligence requests that need server-based models would probably fail, because this extension is the first step in that path.",
+   "basis": "inferred",
+   "source_url": "https://security.apple.com/documentation/private-cloud-compute/requestflow"
+  }
+ ],
+ "files": [],
+ "network": "Apple's guide says this extension passes requests to privatecloudcomputed. Whether the extension opens connections itself is not known. For Private Cloud Compute, Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP.",
+ "mdm": [
+  {
+   "key": "AllowWritingTools (Intelligence Settings declaration)",
+   "effect": "If false, disables Writing Tools. Apple points to this declaration for limiting features that may use Private Cloud Compute. It is not documented to stop this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/intelligence.settings.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "title": "Anonymous Request Routing",
+   "site": "Apple Security Research",
+   "date": null,
+   "adds": "Apple's own description of the full request path, including authentication, one-time tokens and rate limits.",
+   "quote": "requests to the server-based models in Private Cloud Compute are handled first by the PrivateMLClientInferenceProviderService extension",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://arxiv.org/html/2605.24239v1",
+   "title": "Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence",
+   "site": "arXiv",
+   "date": "2026",
+   "adds": "Independent study of the Private Cloud Compute client on macOS 15.5, covering the daemons next to this extension.",
+   "quote": "Only if the local models cannot handle a request type is it forwarded to privatecloudcomputed.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/831693",
+   "title": "Apple Intelligence Management",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Apple confirms admins cannot limit Macs to on-device features only, and lists the available controls.",
+   "quote": "you can manage or turn off individual features that may access Private Cloud Compute or external intelligence integrations",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

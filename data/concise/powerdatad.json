@@ -1,0 +1,21 @@
+{
+ "slug": "powerdatad",
+ "pairs": [
+  [
+   "Probably handles power and energy data for macOS and passes some of it to Apple's logging frameworks. Apple does not document it.",
+   "Probably handles power and energy data and passes some of it to Apple's logging frameworks. Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.powerdatad to other processes. It links Apple's PowerLog, CoreAnalytics and IOKit frameworks, which suggests that it reads hardware data and records power events or statistics. Its entitlements include com.apple.griddata.allow, a location identity and outgoing network access. No public source found explains what it uses them for.",
+   "This root launchd daemon offers the Mach service com.apple.powerdatad and links PowerLog, CoreAnalytics and IOKit, which suggests that it reads hardware data and records power events or statistics. Its entitlements include com.apple.griddata.allow and a location identity, but no public source found explains their use."
+  ],
+  [
+   "It has the entitlement for outgoing network connections (com.apple.security.network.client). The servers it contacts, if any, are not known.",
+   "Its com.apple.security.network.client entitlement allows outgoing connections. The servers it contacts, if any, are not known."
+  ],
+  [
+   "For defenders: an osquery rule for unexpected root processes on macOS that lists this path among its known programs.",
+   "An osquery rule for defenders that flags unexpected root processes and lists this path as known."
+  ]
+ ]
+}

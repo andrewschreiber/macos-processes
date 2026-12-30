@@ -1,0 +1,35 @@
+{
+ "slug": "mapssyncd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Optimizing your VM\" (null) is about this process (score 0/2). For VM image builders: lists this agent among services to disable. The scripts require SIP off and warn against unmodified use. Quote: com.apple.Maps.mapssyncd",
+   "url": "https://docs.veertu.com/anka/anka-virtualization-cli/getting-started/creating-vms/optimizing-your-vm/",
+   "verdict": "supported",
+   "why": "Both scripts on the page (macOS 11-15 and macOS 27) list 'com.apple.Maps.mapssyncd' in the user-level TODISABLE array. The script headers say SIP must be disabled and warn not to use the script as it is. The page only names the process in a list.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mendoza: iOS 27 simulator services\" (2026-08-25) is about this process (score 0/2). Memory audit of an idle iOS 27 simulator, not macOS. Lists the job as registered but not running. Quote: com.apple.Maps.mapssyncd | Maps background sync",
+   "url": "https://github.com/Subito-it/Mendoza/blob/master/docs/ios27-simulator-services.md",
+   "verdict": "supported",
+   "why": "The page is a memory audit of an idle iOS 27 simulator dated 2026-08-25. The table 'Registered But Not Running (on-demand)' has the row 'com.apple.Maps.mapssyncd | Maps background sync'. The process is only mentioned, in that row and in one note.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

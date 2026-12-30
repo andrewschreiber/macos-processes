@@ -1,0 +1,44 @@
+{
+ "slug": "loginitemregisterd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Registers the login items that are contained inside an app with LaunchServices, the macOS database of apps.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Login Item Registration Daemon. launchd runs it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.xpc.loginitemregisterd. A developer reported that calls to SMLoginItemSetEnabled led to a crash in this process, which ties it to that older login item API. Apple tells developers to use SMAppService instead on macOS 13 and later.",
+ "features": [
+  "Login items built into apps",
+  "Apps that open a helper at login"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Login items inside an app may not get registered with LaunchServices, so the app's helper may not open at login.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated 25 July 2014. A copy with the same date is in the OS X 10.11 SDK.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/106334",
+   "title": "loginitemregisterd crash",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A developer's crash report for this process, seen on each call to SMLoginItemSetEnabled.",
+   "quote": "loginitemregisterd crash",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

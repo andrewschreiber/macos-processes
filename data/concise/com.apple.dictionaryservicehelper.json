@@ -1,0 +1,17 @@
+{
+ "slug": "com.apple.dictionaryservicehelper",
+ "pairs": [
+  [
+   "Probably a small helper that does background work for Dictionary Services, the macOS framework that apps use to look up word definitions. Apple does not document its exact job.",
+   "Probably a background helper for Dictionary Services, the macOS framework apps use to look up definitions. Apple does not document its job."
+  ],
+  [
+   "It is an XPC service stored inside Apple's DictionaryServices framework, which is part of CoreServices. Apple's guide says that framework finds definitions in active dictionaries and can show a Dictionary window with search results. The guide does not mention this helper. The helper links the SystemConfiguration framework and has no entitlements, but neither fact shows what it does.",
+   "This XPC service sits inside the DictionaryServices framework, part of CoreServices; Apple's guide says the framework searches active dictionaries and can show results in a Dictionary window, but does not mention the helper. It links the SystemConfiguration framework and has no entitlements, but neither fact shows what it does."
+  ],
+  [
+   "It is not new. A user's diagnostic report from November 2016 shows it at the same path on macOS 10.12.1. When it first appeared is not known.",
+   "A user's diagnostic report from November 2016 shows it at the same path on macOS 10.12.1; when it first appeared is not known."
+  ]
+ ]
+}

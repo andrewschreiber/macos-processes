@@ -1,0 +1,65 @@
+{
+ "slug": "adprivacyd",
+ "pairs": [
+  [
+   "Manages privacy for Apple's own advertising on the Mac and handles opting out of targeted ads.",
+   "Manages privacy for Apple's own advertising and handles opting out of targeted ads."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user. Its Mach service names cover opt-out, attribution, an ID manager and push messages. Its entitlements include access to Apple Account data, CloudKit and the push service. The setting it relates to covers ads that Apple shows in its own apps, not ads on websites.",
+   "launchd runs it as an agent for the logged-in user, with Mach services for opt-out, attribution, an ID manager and push messages. Its entitlements include Apple Account data, and the related setting covers ads in Apple's own apps, not on websites."
+  ],
+  [
+   "The man page is dated July 2, 2018. A Jamf Community post from October 2018 already includes the process in a script for the Limit Ad Tracking setting.",
+   "The man page is dated July 2, 2018, and an October 2018 Jamf Community post includes the process in a Limit Ad Tracking script."
+  ],
+  [
+   "System Settings > Privacy & Security > Apple Advertising > Personalized Ads. This turns off ad targeting. It is not documented to stop the process.",
+   "System Settings > Privacy & Security > Apple Advertising > Personalized Ads turns off ad targeting. It is not documented to stop the process."
+  ],
+  [
+   "Its entitlements allow Apple push notifications and CloudKit. A published listing of the com.apple.AdLib preferences has a segment address at partiality.itunes.apple.com. It is probably used by this process, but no source confirms that.",
+   "Its entitlements allow Apple push notifications and CloudKit. A published listing of the com.apple.AdLib preferences has a segment address at partiality.itunes.apple.com, probably used by this process, but no source confirms that."
+  ],
+  [
+   "Probably periodic updates of ad segment data. A published listing of the com.apple.AdLib preferences has adprivacyd segment interval keys and a segment address at Apple.",
+   "Probably periodic updates of ad segment data, as a published com.apple.AdLib preferences listing has adprivacyd segment interval keys."
+  ],
+  [
+   "To stop ad targeting, turn off Personalized Ads in System Settings > Privacy & Security > Apple Advertising. The option appears only after Apple News or Stocks has asked for permission.",
+   "Turn off Personalized Ads in System Settings > Privacy & Security > Apple Advertising. The option appears only after Apple News or Stocks has asked for permission."
+  ],
+  [
+   "On managed Macs, set allowApplePersonalizedAdvertising to false in a Restrictions profile to limit Apple personalized advertising.",
+   "On managed Macs, set allowApplePersonalizedAdvertising to false in a Restrictions profile."
+  ],
+  [
+   "The restriction applies wherever the profile is installed. Apple lists it for macOS 12 and later, and not for User Enrollment.",
+   "Applies wherever the profile is installed."
+  ],
+  [
+   "Probably the handling of the opt-out from targeted ads, because the man page gives that job to this daemon.",
+   "Probably the opt-out from targeted ads, which the man page assigns to this daemon."
+  ],
+  [
+   "Preferences for Apple's ad settings, including the personalized ads choice. An admin suspects that adprivacyd rewrites these values from memory.",
+   "Apple ad preferences, including the personalized ads choice. An admin suspects that adprivacyd rewrites these values from memory."
+  ],
+  [
+   "If false, the system limits Apple personalized advertising. Restrictions payload (com.apple.applicationaccess), macOS 12.0 and later, not allowed with User Enrollment.",
+   "False limits Apple personalized advertising. Restrictions payload (com.apple.applicationaccess), macOS 12.0 and later, not allowed with User Enrollment."
+  ],
+  [
+   "Admins compare scripts and profiles for the ad setting, and report that scripted values do not always stick.",
+   "Admins compare scripts and profiles for the ad setting and report that scripted values do not always stick."
+  ],
+  [
+   "Shows the permission error on the cache folder. Only one reply describes the process, and it is a guess.",
+   "Shows the cache folder permission error. The only reply describing the process is a guess."
+  ],
+  [
+   "One user blocked network access for many Apple services, including this one, and describes the overall result.",
+   "One user blocked network access for many Apple services, including this one, and describes the result."
+  ]
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "slug": "gamepolicyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Game Mode on the Mac. It watches for running games and adjusts system resources so the game gets priority over background work.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root, and its man page says users should not launch it manually. A companion process, GamePolicyAgent, assists it and manages the user interface parts. A 2023 log analysis on macOS Sonoma found that it works with RunningBoard, which marks some services as critical to Game Mode and holds back other background services. Log excerpts from 2026 show it labeling an app as a game from the category or the LSSupportsGameMode key in the app's Info.plist.",
+ "features": [
+  "Game Mode",
+  "Game Overlay",
+  "Full-screen games"
+ ],
+ "busy": [
+  {
+   "trigger": "A game enters full screen, which turns Game Mode on. Quitting the game turns it off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/105118"
+  },
+  {
+   "trigger": "An app that declares itself a game in its Info.plist comes to the front, even if it is only a tool. This was logged on macOS 27.2.",
+   "basis": "reported",
+   "source_url": "https://github.com/seedds/nxnative/issues/4227"
+  }
+ ],
+ "normal": "Log lines such as \\\"Game mode enabled.\\\" when a game goes full screen are normal. Game Mode should end when the game leaves full screen or quits. One report also shows a \\\"paused\\\" status while the game was not frontmost.",
+ "fixes": [
+  {
+   "step": "If other apps slow down or their audio crackles during a game, turn Game Mode off for that game. On macOS 26 or later, press Command-Esc in the full-screen game, click Settings in Game Overlay, then choose Game Mode.",
+   "risk": "The game loses its CPU and GPU priority and the lower Bluetooth latency. Game Mode stays off for that game until you turn it on again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/105118"
+  },
+  {
+   "step": "If you build an app that is wrongly treated as a game, use a non-game LSApplicationCategoryType and set LSSupportsGameMode to false in its Info.plist.",
+   "risk": "The app no longer gets Game Mode. The reporter notes that a Mac may remember the earlier game label, so Game Mode may need to be turned off once for the app.",
+   "basis": "reported",
+   "source_url": "https://github.com/seedds/nxnative/issues/4227"
+  }
+ ],
+ "setting": "Per game only, while it is in full screen. macOS 26 or later: Command-Esc, then Settings in Game Overlay, then Game Mode. macOS 14 and 15: Game menu in the menu bar, then Turn Game Mode Off.",
+ "breaks": [
+  {
+   "what": "Game Mode would probably not turn on, so games would not get its CPU and GPU priority or its lower Bluetooth latency for controllers and AirPods.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says gamepolicyd first appeared in macOS 14.0. Game Mode on the Mac requires Apple silicon and macOS Sonoma 14 or later.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/10/17/what-does-game-mode-do/",
+   "title": "What does Game Mode do?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-10-17",
+   "adds": "Follows Game Mode through the log and measures CPU core and GPU use with it on and off.",
+   "quote": "Game Mode is controlled by gamepolicyd.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/seedds/nxnative/issues/4227",
+   "title": "gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost",
+   "site": "GitHub",
+   "date": "2026-12-19",
+   "adds": "Traces crackling audio in Chrome to an app wrongly labeled as a game, with logs and the developer's fix.",
+   "quote": "Game Mode lowers the priority of background apps, including Chrome's audio renderer",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/105118",
+   "title": "Use Game Mode",
+   "site": "Apple Support",
+   "date": "2026-09-14",
+   "adds": "Apple's requirements and its steps to turn Game Mode on or off in each macOS version.",
+   "quote": "the highest priority access to your CPU and GPU",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/BeauBender/quake2/issues/1181",
+   "title": "TASK: Game Mode on from the macOS bundle at full screen, shown on an unlocked screen",
+   "site": "GitHub",
+   "date": "2026-12-11",
+   "adds": "Logs show Game Mode paused behind a locked screen and on once the screen was unlocked.",
+   "quote": "Game mode status is now paused.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/rocavence/Gamely-app/blob/main/README.en.md",
+   "title": "Gamely-app README",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains how a developer detects Game Mode changes from the unified log.",
+   "quote": "macOS has no public Game Mode API.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

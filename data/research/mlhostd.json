@@ -1,0 +1,85 @@
+{
+ "slug": "mlhostd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a host that runs Apple's own machine learning background jobs as separate worker extensions, on a schedule or after a push message. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user. Its worker-host entitlement and its use of ExtensionFoundation suggest that it starts separate worker extensions. A comparison of iOS 17 builds lists workers named CloudWorker, SampleWorker and TelemetryWorker under com.apple.mlhost. One third-party script says that mlhostd loads the Apple Intelligence language model, but it shows no evidence and we could not confirm it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably a daily background job. A settings capture on a macOS 15 beta shows a scheduler timestamp named com.apple.mlhostd.daily for the logged-in user.",
+   "basis": "inferred",
+   "source_url": "https://derrick.blog/2024/09/30/capturing-macos-settings-changes/"
+  },
+  {
+   "trigger": "Probably an incoming Apple push message. Its launchd job registers the push service name com.apple.aps.mlhostd.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Probably Apple's push service and iCloud. It links ApplePushService, PushKit and CloudKit, and has push connection entitlements. No source that we opened shows what it sends or receives.",
+ "mdm": [],
+ "history": "It is not new in macOS 27. A settings capture from September 2024, made on a macOS 15 beta, already shows its daily job, and a comparison of iOS 17.5.1 with iOS 17.6 beta 1 lists the program.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derrick.blog/2024/09/30/capturing-macos-settings-changes/",
+   "title": "Capturing MacOS Settings Changes",
+   "site": "derrick.blog",
+   "date": "2024-09-30",
+   "adds": "Shows the daily scheduler timestamps for mlhostd and its telemetry job in real settings output.",
+   "quote": "\"501:com.apple.mlhostd.daily\" = \"2024-09-28 08:35:02 +0000\";",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/blacktop/b92e79a5f9e2c8d8626c722f09e4cb45",
+   "title": "iOS 17.5.1 vs. iOS 17.6 beta 1",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "Build comparison that lists the iOS version of mlhostd and the related com.apple.mlhost workers.",
+   "quote": "/usr/libexec/mlhostd",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/Subito-it/Mendoza/blob/master/docs/ios27-simulator-services.md",
+   "title": "Mendoza: iOS 27 simulator services",
+   "site": "github.com",
+   "date": "2026-08-25",
+   "adds": "Audit of an idle iOS 27 simulator, where mlhostd was registered but not running.",
+   "quote": "com.apple.mlhostd | ML model host",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "title": "macOS Golden Gate Debloater",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "Source of the unconfirmed claim that mlhostd runs the Apple Intelligence model. The script disables many system services.",
+   "quote": "The ML host: the process that actually loads and runs the on-device Foundation Model",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

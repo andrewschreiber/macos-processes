@@ -1,0 +1,45 @@
+{
+ "slug": "cvmcompiler-opengl-2",
+ "pairs": [
+  [
+   "Core Virtual Machine Compiler, a short-lived helper inside Apple's OpenGL framework. It carries out tasks that CVMServer gives it.",
+   "Core Virtual Machine Compiler, a short-lived helper in Apple's OpenGL framework that carries out tasks from CVMServer."
+  ],
+  [
+   "Apple's man page calls it a transient system daemon controlled by CVMServer, with no configuration options. It also says that users should not run it manually. On macOS 27.3, launchd defines two on-demand style services for it, com.apple.cvmsCompAgent_x86_64 and com.apple.cvmsCompAgent_x86_64_1, and both run as the logged-in user. The man page does not say what the tasks are.",
+   "Apple's man page lists no configuration options, says users should not run it manually, and does not say what the tasks are. On macOS 27.3, launchd defines two on-demand style services for it, com.apple.cvmsCompAgent_x86_64 and com.apple.cvmsCompAgent_x86_64_1, both run as the logged-in user."
+  ],
+  [
+   "The man page says that CVMCompiler first appeared in Mac OS X 10.6. In 2021, Trend Micro reported that it had the same flaw as CVMServer (CVE-2021-30724) and that Apple had fixed both.",
+   "It first appeared in Mac OS X 10.6, per the man page. In 2021, Trend Micro reported that it shared a flaw with CVMServer (CVE-2021-30724) and that Apple had fixed both."
+  ],
+  [
+   "An app uses an OpenGL operation that falls back to software rendering, according to a SideFX staff member in 2016.",
+   "An app's OpenGL operation falls back to software rendering, according to a SideFX staff member in 2016."
+  ],
+  [
+   "A Firefox Nightly user on OS X 10.7.1 saw it at 70 to 80% CPU while the browser froze. The bug was closed without a known cause.",
+   "A Firefox Nightly user on OS X 10.7.1 saw 70 to 80% CPU while the browser froze; the bug was closed without a known cause."
+  ],
+  [
+   "For app developers: run the OpenGL app under Apple's OpenGL profiler with a break on software fallback. This finds the operation that triggers the fallback.",
+   "For app developers: run the app under Apple's OpenGL profiler with a break on software fallback to find the operation that triggers it."
+  ],
+  [
+   "It only diagnoses the problem. The advice dates from 2016, and the profiler may not work on current macOS.",
+   "Diagnosis only; 2016 advice, and the profiler may not work on current macOS."
+  ],
+  [
+   "Probably OpenGL work that CVMServer hands to this helper would fail or stall.",
+   "OpenGL work that CVMServer hands to it would probably fail or stall."
+  ],
+  [
+   "A SideFX staff member links the process to OpenGL software fallback and suggests a way to trace it.",
+   "A SideFX staff member links it to OpenGL software fallback and suggests how to trace it."
+  ],
+  [
+   "Explains how CVMServer works and the flaw that it shared with CVMCompiler, fixed in 2021.",
+   "Explains how CVMServer works and the shared flaw, fixed in 2021."
+  ]
+ ]
+}

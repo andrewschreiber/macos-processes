@@ -1,0 +1,110 @@
+{
+ "slug": "netauthsysagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Mounts network shares, such as file server folders you open in Finder. When it needs a sign-in or a share choice, it calls NetAuthAgent to show the dialog.",
+ "summary_basis": "documented",
+ "role": "It runs from two launchd jobs: a per-user agent (com.apple.netauth.user.auth) and a system daemon that runs as root (com.apple.netauth.sys.auth). So one copy running as root and another as the logged-in user fits its design. It lives inside the NetAuthAgent app bundle but is a separate program from NetAuthAgent, which only shows the dialogs. An Apple engineer says the smbfs kernel extension does the actual SMB networking.",
+ "features": [
+  "Finder: Go > Connect to Server",
+  "Network file shares (SMB)",
+  "Sign-in dialogs for file servers"
+ ],
+ "busy": [],
+ "normal": "A mount request that never runs is a reported sign that the process is stuck. Users also report Finder hanging when they connect to a share or when a share disappears.",
+ "fixes": [
+  {
+   "step": "If a mount request hangs, run \"killall NetAuthSysAgent\" in Terminal, then connect to the share again. A university Mac admin guide gives this as the only solution for a stuck process.",
+   "risk": "Probably interrupts any mount or sign-in in progress. Save files that are open from a share first.",
+   "basis": "reported",
+   "source_url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/"
+  },
+  {
+   "step": "If the command above does not clear the hang, run it with sudo, or stop NetAuthSysAgent in Activity Monitor. A macOS Catalina user reported that both worked for Finder hangs on Samba shares.",
+   "risk": "With sudo it also stops the copy that runs as root, so it can interrupt mounts beyond your own session.",
+   "basis": "reported",
+   "source_url": "https://www.empegbbs.com/ubbthreads.php/topics/372856/Re:_Shell_command_to_stop_NetA"
+  },
+  {
+   "step": "To stop the Connect prompt when macOS reconnects to a server, run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES",
+   "risk": "Less secure. Apple recommends the default behavior. To restore it, run: sudo defaults delete /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/HT207112"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New network share mounts probably fail or wait, because this process does the mounting.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Sign-in and share selection dialogs for file servers probably do not appear, because NetAuthAgent shows them on behalf of this process.",
+   "basis": "inferred",
+   "source_url": "https://manp.gs/mac/8/NetAuthAgent"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.NetworkAuthorization.plist",
+   "note": "Holds the AllowUnknownServers setting for the prompt shown before reconnecting to a server. It may not exist until the setting is written. Apple's article does not name the process that reads it.",
+   "source_url": "https://support.apple.com/HT207112"
+  }
+ ],
+ "network": "Probably contacts the file servers you connect to, for sign-in and mounting. An Apple engineer says the smbfs kernel extension does the actual SMB networking.",
+ "mdm": [],
+ "history": "It is at least as old as Mac OS X 10.5: Apple's 2010 security notes describe a flaw in NetAuthSysAgent on version 10.5.8. The current man page is dated April 20, 2017.",
+ "cves": [
+  {
+   "id": "CVE-2010-1375",
+   "component": "Network Authorization",
+   "impact": "A local user may obtain system privileges. Apple's entry says NetAuthSysAgent did not require authorization for certain operations.",
+   "fixed_in": "Security Update 2010-004 for Mac OS X 10.5.8 (10.6 not affected)",
+   "match": "names-process",
+   "apple_url": "http://support.apple.com/kb/HT4188"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/",
+   "title": "Troubleshooting (Network Share Mounter)",
+   "site": "FAU Mac admin documentation",
+   "date": null,
+   "adds": "Admin guide to shares that will not mount, with the symptom of a stuck process and the command they use.",
+   "quote": "for many versions of macOS, there has been an issue where the NetAuthSysAgent sometimes gets stuck.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.empegbbs.com/ubbthreads.php/topics/372856/Re:_Shell_command_to_stop_NetA",
+   "title": "Shell command to stop NetAuthSysAgent on Mac OS Catalina",
+   "site": "empegbbs.com",
+   "date": "2020",
+   "adds": "Describes Finder hangs with Samba shares in detail and compares commands that stop the process.",
+   "quote": "If I run Activity Monitor and stop the process \"NetAuthSysAgent\" then bam, problem solved.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/724560",
+   "title": "SMB traffic not received for App Proxy on macOS",
+   "site": "Apple Developer Forums",
+   "date": "2023",
+   "adds": "An Apple engineer explains why per-app VPN proxies probably do not see SMB traffic.",
+   "quote": "Observed that NetAuthSysAgent is responsible for originating the traffic.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

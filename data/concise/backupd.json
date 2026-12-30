@@ -1,0 +1,93 @@
+{
+ "slug": "backupd",
+ "pairs": [
+  [
+   "Time Machine's backup daemon. It creates Time Machine backups and manages the backup history.",
+   "Time Machine's backup daemon, which creates backups and manages the backup history."
+  ],
+  [
+   "backupd runs as root from a launchd daemon job. Automatic backups are started through the macOS background scheduler, and a companion process, backupd-helper, adjusts the schedule to match the user's frequency setting. Its entitlements cover APFS snapshots, the protected Time Machine storage class and SMB Time Machine control. Apple's man page says it has no configuration aside from exclusions and that users should not run it manually.",
+   "It runs as root from a launchd daemon job, with entitlements for APFS snapshots, the protected Time Machine storage class and SMB Time Machine control. Apple's man page says it has no configuration aside from exclusions and that users should not run it manually."
+  ],
+  [
+   "Time Machine was released with Mac OS X 10.5 Leopard on October 26, 2007. macOS 11 Big Sur added backups to APFS storage. macOS 14 Sonoma let users schedule backups less often. macOS 27 removed AFP, which ended backups to Time Capsules with Apple's original software.",
+   "Time Machine arrived with Mac OS X 10.5 Leopard on October 26, 2007. macOS 11 Big Sur added backups to APFS storage, and macOS 14 Sonoma less frequent schedules. macOS 27 removed AFP, ending backups to Time Capsules with Apple's original software."
+  ],
+  [
+   "Bursts of activity at the chosen backup interval are expected. Apple says Time Machine slows itself when the Mac is busy, hot or low on battery, so a slow backup is not always a fault. A brief run with Time Machine off is also expected: the log then says the scheduled backup was skipped because automatic backups are disabled.",
+   "Expect bursts of activity at the chosen backup interval. Apple says Time Machine slows itself when the Mac is busy, hot or low on battery, so a slow backup is not always a fault. With Time Machine off, it still runs briefly and logs that the scheduled backup was skipped because automatic backups are disabled."
+  ],
+  [
+   "With a network backup destination, it connects to that server or NAS to store backups. On macOS 27 network backups use SMB only, because AFP support was removed.",
+   "It connects to the server or NAS chosen as a network backup destination. On macOS 27 it uses SMB only, because AFP support was removed."
+  ],
+  [
+   "Antivirus software that scans the backup disk can make backups very slow.",
+   "Antivirus scans of the backup disk can make backups very slow."
+  ],
+  [
+   "Folders with very large numbers of small files, such as Xcode, slow copying sharply. This was reported on older macOS versions.",
+   "Folders with very many small files, such as Xcode, slow copying sharply, as reported on older macOS versions."
+  ],
+  [
+   "Before a backup, it writes test files to the backup volume to measure disk speed. This was observed on macOS 12.",
+   "Before a backup, it writes test files to the backup volume to measure disk speed, as observed on macOS 12."
+  ],
+  [
+   "Exclude Xcode and other folders with very large numbers of small files from Time Machine backups.",
+   "Exclude Xcode and other folders with very many small files from backups."
+  ],
+  [
+   "Excluded items are not in your backups, so you cannot restore them from the backup disk.",
+   "Excluded items cannot be restored from the backup disk."
+  ],
+  [
+   "If you use antivirus software, exclude the backup disk from its automatic scans.",
+   "Exclude the backup disk from your antivirus software's automatic scans."
+  ],
+  [
+   "The antivirus software no longer checks files on the backup disk automatically.",
+   "Files on the backup disk are no longer scanned automatically."
+  ],
+  [
+   "Choose a longer backup interval in System Settings > General > Time Machine > Options > Backup Frequency.",
+   "Choose a longer interval in System Settings > General > Time Machine > Options > Backup Frequency."
+  ],
+  [
+   "You can lose more recent work if the disk fails between backups.",
+   "More recent work can be lost if the disk fails."
+  ],
+  [
+   "The fix is reported by the press. We found no Apple statement that confirms it.",
+   "Fix reported by the press; we found no Apple confirmation."
+  ],
+  [
+   "Time Machine backups are not created, and the backup history is not managed.",
+   "Backups are not created, and the backup history is not managed."
+  ],
+  [
+   "Launch job file for backupd-helper. It is on the Signed System Volume and cannot be edited.",
+   "Launch job for backupd-helper, on the Signed System Volume, so it cannot be edited."
+  ],
+  [
+   "If true, performs automatic backups at regular intervals. The default is true.",
+   "If true (the default), backs up automatically at regular intervals."
+  ],
+  [
+   "Sets the URL of the backup destination. This key is required.",
+   "Required. Sets the backup destination URL."
+  ],
+  [
+   "Lists paths on the startup volume to leave out of backups.",
+   "Lists startup volume paths to exclude from backups."
+  ],
+  [
+   "Shows with log entries why backupd still runs when Time Machine is off.",
+   "Log entries showing why backupd still runs when Time Machine is off."
+  ],
+  [
+   "Walks through each phase of a backup to local storage in macOS Ventura 13.2.1.",
+   "Each phase of a backup to local storage in macOS Ventura 13.2.1."
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "system-information",
+ "pairs": [
+  [
+   "The System Information app. It shows a report on the Mac's hardware, network connections and installed software, including apps and kernel extensions.",
+   "Shows a report on the Mac's hardware, network connections and installed software, including apps and kernel extensions."
+  ],
+  [
+   "It opens when you click System Report in System Settings > General > About, or when you hold Option and choose Apple menu > System Information. The report can be shown in a longer or shorter form, printed, saved, or sent to Apple. Reviewers of Mac OS X 10.7 noted that the About This Mac window was also part of this app. The related command line tool is system_profiler, which is a separate process.",
+   "It opens from System Settings > General > About > System Report, or by holding Option and choosing Apple menu > System Information. The report can be shortened, printed or saved, and the related command line tool, system_profiler, is a separate process."
+  ],
+  [
+   "Apple System Profiler arrived with System 7.6 in 1997. Its name was later shortened to System Profiler. Mac OS X 10.7 replaced it with the redesigned System Information in 2011.",
+   "Apple System Profiler arrived with System 7.6 in 1997 and was later renamed System Profiler. The redesigned System Information replaced it in Mac OS X 10.7 in 2011."
+  ],
+  [
+   "One user on macOS Sequoia 15.6 reports that the spinning wheel in the Frameworks section goes away after 10 to 20 seconds, but comes back each time the section is opened.",
+   "One user on macOS Sequoia 15.6 reports a spinning wheel for 10 to 20 seconds each time the Frameworks section is opened."
+  ],
+  [
+   "Opening the Frameworks section of the report. One user on macOS Sequoia 15.6 saw a spinning wheel for 10 to 20 seconds every time.",
+   "Opening the Frameworks section, according to one user on macOS Sequoia 15.6."
+  ],
+  [
+   "The System Report view of hardware, network and software details is not available while the app is not running.",
+   "The System Report view is not available while the app is not running."
+  ],
+  [
+   "Apple's own steps for opening, shortening, printing, saving and sending the system report.",
+   "Apple's steps for opening, shortening, printing, saving and sending the report."
+  ],
+  [
+   "A user report of the app stalling on macOS Sequoia 15.6.",
+   "A user report of stalling on macOS Sequoia 15.6."
+  ],
+  [
+   "Where to look when data is not in System Information, including system_profiler and its localized output.",
+   "Where to find data missing from System Information, including system_profiler and its localized output."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "idsblastdoorservice",
+ "pairs": [
+  [
+   "Probably the isolated helper that checks untrusted data arriving through Apple Identity Services (IDS), so that a malicious message has less chance to attack the Mac.",
+   "Probably the isolated helper that checks untrusted data arriving through Apple Identity Services (IDS), making attacks by malicious messages harder."
+  ],
+  [
+   "Apple documents a protection called BlastDoor for Messages and IDS. It isolates, parses, transcodes and validates untrusted data, mainly to resist attacks that need no user action. Apple's page does not name this process, but its name, its path and the BlastDoor framework it loads point to the IDS part. It is an XPC service inside a private framework, and its entitlements include an embedded sandbox profile, a hardened heap and limits on image types.",
+   "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data, mainly to resist attacks that need no user action; it does not name this process, but the name, path and loaded BlastDoor framework point to the IDS part. It is an XPC service inside a private framework, with entitlements that include an embedded sandbox profile, a hardened heap and limits on image types."
+  ],
+  [
+   "Apple lists BlastDoor for Messages and IDS as present in macOS 11 and later. No source found says when this separate process first appeared.",
+   "Apple lists BlastDoor for Messages and IDS in macOS 11 and later; no source found says when this separate process first appeared."
+  ],
+  [
+   "Apple's own short description of the protection, including how it separates known and unknown senders in Messages.",
+   "Apple's short description, including how BlastDoor separates known and unknown senders in Messages."
+  ],
+  [
+   "Reverse engineering of the related Messages BlastDoor service and its sandbox. It does not name the IDS service.",
+   "Reverse engineering of the related Messages BlastDoor service and its sandbox; does not name the IDS service."
+  ]
+ ]
+}

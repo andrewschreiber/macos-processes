@@ -1,0 +1,145 @@
+{
+ "slug": "colorsync.useragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Per-user background agent for ColorSync, the macOS color management system. One bug report shows apps asking it for the list of installed color profiles.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it provides services for the ColorSync framework, has no options and should not be run manually. launchd runs it as the logged-in user, and it offers the Mach service com.apple.colorsync.useragent. A spindump described in a BetterDisplay bug report shows apps waiting for it to return the installed profile list. User reports often name it together with colorsyncd and colorsync.displayservices.",
+ "features": [
+  "Display color profiles",
+  "ColorSync Utility",
+  "Virtual display apps such as BetterDisplay"
+ ],
+ "busy": [
+  {
+   "trigger": "Turning on a second virtual display in BetterDisplay. One user on macOS 26.3.1 saw very high CPU use in this agent and colorsyncd. The developer could not reproduce it.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  },
+  {
+   "trigger": "Software that creates virtual displays with a new identity on every launch. macOS saves a new profile each time, and the ColorSync processes reread the growing set.",
+   "basis": "reported",
+   "source_url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod"
+  },
+  {
+   "trigger": "An HDMI monitor that is switched off but still plugged in. One project found that this made ColorSync rewrite display profiles in a loop, in a folder this agent watches.",
+   "basis": "reported",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you develop software that creates virtual displays, give each display a fixed serial number instead of the process ID. macOS then does not see a new monitor on every launch.",
+   "risk": "Profiles that were already written stay on disk. The author says they are owned by root and must be deleted by hand.",
+   "basis": "reported",
+   "source_url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod"
+  },
+  {
+   "step": "For a profile rewrite loop, one project deleted the ColorSync display registry, /Library/Caches/ColorSync/com.apple.colorsync.devices. It says a reboot and deleting profiles had not stopped the loop.",
+   "risk": "This is one project's finding, not Apple advice. Custom profile assignments for displays may be lost, so note them and back up the file first.",
+   "basis": "reported",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362"
+  },
+  {
+   "step": "One user stopped a hang with virtual displays by disabling both colorsyncd and this agent with launchctl disable. The user called it a temporary fix.",
+   "risk": "Not supported by Apple. The user suspected that apps that rely on ColorSync might have issues. New virtual displays then used a default system profile.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that ask for the list of installed color profiles can freeze when the agent does not answer. A spindump showed BetterDisplay, Activity Monitor and CleanShot X waiting on it.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/issues/6044"
+  },
+  {
+   "what": "With this agent and colorsyncd both disabled, new virtual displays used a default system profile instead of getting their own.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/ColorSync/Profiles",
+   "note": "ColorSync profiles installed for the current user.",
+   "source_url": "https://developer.apple.com/documentation/colorsync/color-profiles.md"
+  },
+  {
+   "path": "/Library/ColorSync/Profiles",
+   "note": "ColorSync profiles installed for everyone on the Mac.",
+   "source_url": "https://developer.apple.com/documentation/colorsync/color-profiles.md"
+  },
+  {
+   "path": "/Library/ColorSync/Profiles/Displays",
+   "note": "Display profiles. One user saw files here rewritten every minute during the problem.",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  },
+  {
+   "path": "/Library/Caches/ColorSync/com.apple.colorsync.devices",
+   "note": "Registry of displays known to ColorSync, according to one project. Shared ColorSync data, not specific to this agent.",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 17, 2017.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/5357",
+   "title": "ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent",
+   "site": "GitHub",
+   "date": "2026-04-27",
+   "adds": "Full setup details, reproduction steps, developer replies and reports from other users.",
+   "quote": "BetterDisplay freezes / hangs and colorsyncd and colorsync.useragent show extremely high CPU usage.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/waydabber/BetterDisplay/issues/6044",
+   "title": "App menu can freeze while waiting for ColorSync profile updates",
+   "site": "GitHub",
+   "date": "2026-11-11",
+   "adds": "Spindump analysis of apps blocked while they wait for this agent on macOS 26.7.1.",
+   "quote": "835 samples are waiting for `colorsync.useragent` to return the installed profile list.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/clintcan/macrdp/pull/362",
+   "title": "docs: a switched-off monitor can trap ColorSync in a loop that slows sessions",
+   "site": "GitHub",
+   "date": "2026-12-08",
+   "adds": "Explains how the ColorSync processes can keep triggering each other, and how to spot it.",
+   "quote": "colorsync.useragent watches the folder colorsync.displayservices rewrites",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod",
+   "title": "The Mac got slower, and quitting the app didn't fix it",
+   "site": "DEV Community",
+   "date": "2026-09-01",
+   "adds": "A developer traces ColorSync CPU load to changing virtual display identities, with measurements and a code fix.",
+   "quote": "Three ColorSync daemons were burning about 115% CPU between them",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

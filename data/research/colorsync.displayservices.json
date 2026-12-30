@@ -1,0 +1,132 @@
+{
+ "slug": "colorsync.displayservices",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides ColorSync display services to WindowServer, which draws the screen, and to loginwindow, which handles login.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root. The man page says it serves the SkyLight framework (WindowServer) and loginwindow, has no configuration options, and should not be run manually. A user's log from the login window shows it updating display profiles. Stack samples in another report show it reading the ColorSync device registry while WindowServer waits to restore color preferences.",
+ "features": [
+  "Display color profiles",
+  "ColorSync",
+  "Login window"
+ ],
+ "busy": [
+  {
+   "trigger": "Many leftover display registrations. One Mac on macOS 27.3.1 had 389 registered monitors, 388 of them virtual displays from UI tests. This process and colorsyncd together used 60 to 80% of a core.",
+   "basis": "reported",
+   "source_url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112"
+  },
+  {
+   "trigger": "Software that creates virtual displays with a new serial number each time. ColorSync keeps a registration for every serial it sees, so the list grows.",
+   "basis": "reported",
+   "source_url": "https://github.com/trycua/cua/issues/9513"
+  },
+  {
+   "trigger": "Repeated creation of virtual displays in a test pipeline. The process logged 3282 lines in one minute while re-creating device profiles. The author says the link is inferred, not proven.",
+   "basis": "reported",
+   "source_url": "https://github.com/jdrly/swtor-on-mac/issues/56"
+  }
+ ],
+ "normal": "It may not be running at all. A user on macOS 27.0 found the program present but not running, and thought it starts on demand. In one test, its activity settled soon after virtual display use. Activity that continues for hours matches the reports of leftover display registrations.",
+ "fixes": [
+  {
+   "step": "If you use virtual display or UI test tools, have them reuse the same display serial number instead of a new one each time. This stops new registrations from piling up.",
+   "risk": "It does not remove registrations that already exist.",
+   "basis": "inferred",
+   "source_url": "https://github.com/trycua/cua/issues/9513"
+  },
+  {
+   "step": "For developers: remove stale virtual displays with ColorSyncUnregisterDevice, run as root. One user removed 136 stale entries, and ColorSync replies became faster and the retries stopped.",
+   "risk": "Removing the entry of a real display could lose its color profile assignment. Without root, the call returns true but removes nothing, according to one report.",
+   "basis": "reported",
+   "source_url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "WindowServer and loginwindow would probably lose the display color services they request, so display profiles might not be applied or updated correctly.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/ColorSync/Profiles/Displays",
+   "note": "ColorSync saves display profiles here. One report says a profile stays after its monitor is unplugged. The report does not say which ColorSync process writes the files.",
+   "source_url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112",
+   "title": "UI test monitors pile up in macOS and slow the Mac down",
+   "site": "GitHub",
+   "date": "2026-12-26",
+   "adds": "Measured case of high CPU, with the cause in the test tool and how the stale monitors can be removed.",
+   "quote": "At the top of Activity Monitor were two macOS processes, `colorsync.displayservices` and `colorsyncd`.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/trycua/cua/issues/9513",
+   "title": "Repeated `agent_display` calls can slow down ColorSync on macOS",
+   "site": "GitHub",
+   "date": "2026-12-12",
+   "adds": "Stack samples and timings before and after stale registrations were removed. A second user confirms that registrations persist.",
+   "quote": "`colorsync.displayservices` reading the device registry.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jdrly/swtor-on-mac/issues/56",
+   "title": "Test pipeline: One leased virtual display per phase, with orphan drain and ColorSync settling",
+   "site": "GitHub",
+   "date": "2026-10-25",
+   "adds": "Shows heavy logging and CPU use after virtual display churn, and a pipeline that waits for ColorSync to settle.",
+   "quote": "In the single minute 03:00–03:01, `colorsync.displayservices` logged 3282 lines, repeatedly re-creating device profiles,",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ParthJadhav/SpaceO/issues/36",
+   "title": "macOS 27: host health always unknown (ColorSync services not running) and display safety latches permanently",
+   "site": "GitHub",
+   "date": "2026-10-03",
+   "adds": "Shows that monitoring tools should not assume this process is always running.",
+   "quote": "both `colorsync.displayservices` and `colorsyncd` running",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/nullmoth/nvidia-macos-driver/issues/413",
+   "title": "Uncalibrated colors at login window; gamma LUT only applied after login",
+   "site": "GitHub",
+   "date": "2026-10-27",
+   "adds": "Log of the process at the login window. The color fault was in a third-party graphics driver.",
+   "quote": "13:16:15.027 colorsync.displayservices: updating display profiles for user = 0 group = 80",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "cameracaptured",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs Apple's camera capture pipeline in the background, between camera hardware and the apps that use it. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs under the role account _cmiodalassistants, not as root or the logged-in user. It links Apple's CMCapture and CoreMedia frameworks. Its entitlements cover camera hardware access, privacy permission (TCC) checks and publishing system status, which fits a service that handles camera sessions for other processes. A daemon with the same name also exists on iOS and iPadOS, where public crash reports mention it.",
+ "features": [
+  "Camera"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an app that is using the camera, because the daemon appears to handle capture sessions.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On a virtualized iPadOS 26.6.2 guest, while the daemon crash-looped, the first process to touch the AVCapture defaults blocked waiting for it. This is not confirmed on macOS.",
+   "basis": "reported",
+   "source_url": "https://github.com/Lakr233/vphone-cli/pull/565"
+  },
+  {
+   "what": "Camera capture in apps would probably fail or be interrupted.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Lakr233/vphone-cli/pull/565",
+   "title": "Skip cameracaptured's GPU prewarm on the paravirtual Metal driver",
+   "site": "GitHub",
+   "date": "2026-10-04",
+   "adds": "Traces a boot-time crash loop in virtualized iPadOS to the paravirtual Metal driver. Useful background for VM builders; not about macOS.",
+   "quote": "Stops cameracaptured crash-looping at every boot on iPadOS 26.x guests",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/843969",
+   "title": "iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A developer's iPhone report: when the daemon crashes, the app gets a media services reset error. Includes a workaround.",
+   "quote": "iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

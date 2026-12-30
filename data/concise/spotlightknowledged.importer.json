@@ -1,0 +1,21 @@
+{
+ "slug": "spotlightknowledged.importer",
+ "pairs": [
+  [
+   "Probably brings content into the knowledge index that Spotlight uses for search. It is a separate helper in the spotlightknowledged family, and Apple does not describe it publicly.",
+   "Probably brings content into the knowledge index that Spotlight uses for search. Apple does not describe it publicly."
+  ],
+  [
+   "In the comments, a user reports high CPU from the sibling updater, and Howard Oakley explains the updater's role.",
+   "In the comments, a user reports high CPU from the sibling updater, whose role Howard Oakley explains."
+  ],
+  [
+   "Tests turning Spotlight off with mdutil and finds the parent spotlightknowledged process still listed. It does not name the importer.",
+   "Finds the parent spotlightknowledged still listed after turning Spotlight off with mdutil. Does not name the importer."
+  ],
+  [
+   "Covers the parent process and its daily tasks. Lists the importer's launchd file but does not explain it.",
+   "Covers the parent process and its daily tasks, but only lists the importer's launchd file."
+  ]
+ ]
+}

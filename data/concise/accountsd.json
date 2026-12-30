@@ -1,0 +1,65 @@
+{
+ "slug": "accountsd",
+ "pairs": [
+  [
+   "Probably manages the system database of accounts on your Mac, such as iCloud, mail and calendar accounts, and gives apps controlled access to them.",
+   "Probably manages your Mac's system database of accounts, such as iCloud, mail and calendar, and controls apps' access to it."
+  ],
+  [
+   "Apple lists the Accounts framework as available since macOS 10.8 and now marks it as deprecated for new apps. The sources do not say when the accountsd process itself first appeared.",
+   "Apple lists the Accounts framework as available since macOS 10.8 and now deprecated for new apps. The sources do not say when accountsd first appeared."
+  ],
+  [
+   "On macOS Catalina 10.15.7 (2020), many users reported very high CPU use. The article found no confirmed cause and said Apple had not acknowledged the issue.",
+   "On macOS Catalina 10.15.7 (2020), many users reported very high CPU use. The article found no confirmed cause and no acknowledgment from Apple."
+  ],
+  [
+   "In the Catalina case, the problem seemed to occur only with iCloud Drive, Mail, Calendar or Internet Accounts in use.",
+   "On Catalina, it seemed to occur only with iCloud Drive, Mail, Calendar or Internet Accounts in use."
+  ],
+  [
+   "In System Settings > Internet Accounts, select an account and turn off its features one at a time to find the one that triggers the load.",
+   "In System Settings > Internet Accounts, turn off an account's features one at a time to find the one causing the load."
+  ],
+  [
+   "Turning off a feature can remove its data from your apps. Apple says the data may be restored if you turn the feature on again.",
+   "Can remove the feature's data from your apps. Apple says turning it on again may restore the data."
+  ],
+  [
+   "Sign out of your Apple Account, restart, then sign in again. This helped some users on Catalina, but it did not work for everyone.",
+   "Sign out of your Apple Account, restart, then sign in again. This helped some Catalina users, but not everyone."
+  ],
+  [
+   "The guide names no specific risk for this step. iCloud syncing will probably pause while you are signed out.",
+   "The guide names none. iCloud syncing will probably pause while signed out."
+  ],
+  [
+   "A 2020 workaround that helped some users: rename Accounts4.sqlite in ~/Library/Accounts, restart, then move the file back to its original name.",
+   "Rename Accounts4.sqlite in ~/Library/Accounts, restart, then restore its original name. This 2020 workaround helped some users."
+  ],
+  [
+   "This is not an Apple procedure. The article urges caution because renaming the file affects your ability to log in to iCloud.",
+   "Not an Apple procedure. The article urges caution because it affects your ability to log in to iCloud."
+  ],
+  [
+   "Probably apps and system services that look up accounts, such as Mail, Calendar, Contacts and iCloud, could not read or update them.",
+   "Probably apps and services such as Mail, Calendar, Contacts and iCloud could not read or update accounts."
+  ],
+  [
+   "If false, users cannot modify accounts such as Apple Accounts and internet accounts for Mail, Contacts and Calendar. macOS 14 or later. It restricts account changes and does not stop the process.",
+   "On macOS 14 or later, false prevents users from modifying accounts such as Apple Accounts and internet accounts for Mail, Contacts and Calendar. It does not stop the process."
+  ],
+  [
+   "Log lines and weeks of user follow-ups on which workarounds lasted. Some workarounds replace system databases.",
+   "Log lines and weeks of user follow-ups on which workarounds lasted. Some replace system databases."
+  ],
+  [
+   "Short overview of the 2020 issue and the workarounds users tried, with cautions.",
+   "Overview of the 2020 issue and attempted workarounds, with cautions."
+  ],
+  [
+   "Shows admins how to query the accounts database, and notes a related change in macOS 27.",
+   "How admins can query the accounts database, plus a related change in macOS 27."
+  ]
+ ]
+}

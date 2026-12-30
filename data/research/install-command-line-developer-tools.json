@@ -1,0 +1,149 @@
+{
+ "slug": "install-command-line-developer-tools",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the system dialog that offers to download and install Apple's Command Line Tools for Xcode, for example after you run xcode-select --install.",
+ "summary_basis": "reported",
+ "role": "Apple documents that the dialog appears after xcode-select --install. On a fresh macOS install, it also appears when a developer command such as git is run without the tools. The user clicks Install and accepts a license agreement. An admin's script on Apple's developer forum identifies this process as the owner of that license window. Its launchd job is an agent that runs as the logged-in user.",
+ "features": [
+  "Command Line Tools for Xcode",
+  "xcode-select --install in Terminal",
+  "Developer commands such as git when the tools are missing",
+  "Xcode"
+ ],
+ "busy": [
+  {
+   "trigger": "Someone ran xcode-select --install, which requests the tools and opens the dialog.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md"
+  },
+  {
+   "trigger": "A developer command such as git was run on a Mac without the tools.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md"
+  },
+  {
+   "trigger": "An app, build script or package calls python, which macOS no longer includes. The prompt can return even when the tools are installed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/704099"
+  },
+  {
+   "trigger": "Probably also active while the tools package downloads and installs after the user clicks Install.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "The dialog is expected after xcode-select --install, or when a developer command runs on a Mac without the tools. If it returns after the tools are installed, a program may be calling a missing command. Users report this with python.",
+ "fixes": [
+  {
+   "step": "If the message says it failed to locate python, change the script or tool to call python3, or install your own Python.",
+   "risk": "Old scripts written for Python 2 may fail under Python 3.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/704099"
+  },
+  {
+   "step": "If full Xcode is installed and the prompt keeps returning, run xcodebuild -runFirstLaunch in Terminal. Several users in the thread say this worked.",
+   "risk": "It installs Xcode's additional components. It needs full Xcode, not only the Command Line Tools.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/704099"
+  },
+  {
+   "step": "If the dialog does not finish the job, download the Command Line Tools package from Apple's More Downloads page and install it.",
+   "risk": "You need an Apple Account, and must pick a version that suits your macOS. Only one version can be installed at a time.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the install dialog would not appear after xcode-select --install or a developer command without the tools. Apple's separate package download would remain another way to install them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Developer/CommandLineTools",
+   "note": "Where the system installs the Command Line Tools package.",
+   "source_url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md"
+  },
+  {
+   "path": "/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress",
+   "note": "Marker file that admin scripts create so that softwareupdate lists the Command Line Tools. Its presence can mean a scripted install. Reported by a user, not documented by Apple.",
+   "source_url": "https://developer.apple.com/forums/thread/698954"
+  }
+ ],
+ "network": "Probably uses Apple's Software Update service to find and download the tools package. This is inferred from its link to the SoftwareUpdate framework.",
+ "mdm": [],
+ "history": "Apple says macOS 10.9 and later include wrapper commands in /usr/bin for developer tools, and lists xcode-select --install as an install method there. No source found says when this app first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md",
+   "title": "Installing the command-line tools",
+   "site": "Apple Developer Documentation",
+   "date": "2026",
+   "adds": "Apple's full guide to installing, checking, updating and removing the tools, including how to stop later update offers.",
+   "quote": "In the system dialog that appears, click Install and then agree to the Command Line Tools License Agreement.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/704099",
+   "title": "prompt keeps popping up asking me to install the command line developer tools",
+   "site": "Apple Developer Forums",
+   "date": "2022-04",
+   "adds": "Apple engineer explains the python cause, and users compare fixes for a prompt that keeps coming back.",
+   "quote": "xcode-select: Failed to locate 'python', requesting installation of command line developer tools.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/698954",
+   "title": "Automate the Install of Xcode Command Line Tools",
+   "site": "Apple Developer Forums",
+   "date": "2022-01",
+   "adds": "For image builders: why scripting the dialog fails on first run, and a softwareupdate script that avoids it.",
+   "quote": "tell process \"Install Command Line Developer Tools\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/library/archive/technotes/tn2339/_index.html",
+   "title": "Technical Note TN2339: Building from the Command Line with Xcode FAQ",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Explains the wrapper commands in /usr/bin and how they map to tools inside Xcode.",
+   "quote": "You can install the Command Line Tools package by running the xcode-select --install command.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://ss64.com/mac/xcode-select.html",
+   "title": "XCODE-SELECT Command: Manage the Xcode and BSD tools in macOS",
+   "site": "SS64",
+   "date": null,
+   "adds": "Reference for xcode-select options, including how to switch or reset the active developer directory.",
+   "quote": "Open a user interface dialog to request automatic installation of the command line developer tools.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

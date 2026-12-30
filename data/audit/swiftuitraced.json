@@ -1,0 +1,74 @@
+{
+ "slug": "swiftuitraced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a SwiftUI trace comes out empty, stop the recording in Instruments before you quit the app being profiled. An Apple engineer describes a known issue where quitting first loses the data. Risk: No known risk. Another developer in the same thread still got empty traces when stopping this way.",
+   "url": "https://developer.apple.com/forums/thread/812557",
+   "verdict": "supported",
+   "why": "An Apple Developer Tools Engineer says exiting the app yourself triggers a known issue where data is not transferred in time, and points to letting the recording stop gracefully. A later poster still got empty traces when always stopping gracefully.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the SwiftUI instrument keeps failing, remove it from the trace and add the older View Body and View Properties instruments with Add Instrument. Risk: You lose the data that only the newer SwiftUI instrument records.",
+   "url": "https://developer.apple.com/forums/thread/806128",
+   "verdict": "overstated",
+   "why": "The accepted answer gives this workaround only for profiling iOS versions earlier than 26, because the new instrument requires iOS 26 or later. It worked for a user on iOS 18.7.1. It is not offered for a SwiftUI instrument that keeps failing in general. The stated risk is not on the page.",
+   "fix": "If the SwiftUI instrument fails on iOS earlier than 26, remove it from the trace and add the legacy View Body and View Properties instruments with Add Instrument.",
+   "risk": "No known risk. The newer SwiftUI instrument requires iOS 26 or later.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "SwiftUI recordings in Instruments can come out empty. One developer saw this on iPadOS 26.5.2 and the iOS 27 beta when logs showed the daemon never launched.",
+   "url": "https://developer.apple.com/forums/thread/812557",
+   "verdict": "supported",
+   "why": "The July 2026 post reports empty traces on iPadOS 26.5.2 and the iOS 27.0 public beta, and says device logs show swiftuitraced never launches.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SwiftUI Instruments Template doesn't work\" (2026) is about this process (score 1/2). Log lines and crash message for empty SwiftUI traces when the daemon does not launch, plus an Apple engineer's reply. Quote: The device logs show a likely culprit for why the trace is empty: swiftuitraced never launches",
+   "url": "https://developer.apple.com/forums/thread/812557",
+   "verdict": "supported",
+   "why": "The title and quote match. The page has the launchd lookup failure, the DTServiceHub fatal error naming swiftuitraced, and an Apple engineer's reply. The daemon is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Instruments Crash using swiftui instrument\" (2025) is about this process (score 0/2). Crash in Instruments 26.2 on a queue named after the same tracing support component. It does not name the daemon. Quote: Crashed Thread: 11 Dispatch queue: com.apple.swiftuitracingsupport.reading",
+   "url": "https://developer.apple.com/forums/thread/810574",
+   "verdict": "supported",
+   "why": "The title and quoted crash line match. The report is for Instruments 26.2, and the page does not contain the name swiftuitraced, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

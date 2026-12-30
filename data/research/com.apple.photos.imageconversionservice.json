@@ -1,0 +1,117 @@
+{
+ "slug": "com.apple.photos.imageconversionservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably converts photos between image formats in the background for the Photos app, for example making JPEG versions of HEIC pictures.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MediaConversionService framework, and no launchd job was found for it. It runs in the app sandbox, with entitlements that cover Photos libraries. It links Apple's image frameworks, such as ImageIO, CoreImage and CMPhoto. A user on Apple's forum says it makes previews for the Media Browser in a more compatible format.",
+ "features": [
+  "Photos",
+  "Media Browser"
+ ],
+ "busy": [
+  {
+   "trigger": "Many photos were recently imported from an iPhone. A user on macOS Ventura 13.3.1 saw high CPU use after this.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255655724"
+  },
+  {
+   "trigger": "A photo was edited in Photos. One user says the service starts after a single edit and can run for hours after Photos quits.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/problem-with-apple-image-conversion-service.2213197/"
+  },
+  {
+   "trigger": "RAW images are in use. One user reports very high memory use that pushes the Mac into swap.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/photos-app-makes-raw-files-blurry-after-editing.2238766"
+  },
+  {
+   "trigger": "macOS was upgraded. One user saw constant high CPU use afterward, together with photolibraryd and photoanalysisd.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251528132"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Quit Photos. If memory use stays very high, force quit this process in Activity Monitor. One user does this when RAW images trigger the problem.",
+   "risk": "A conversion in progress is probably lost. The work may start again later, so this may not last.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/photos-app-makes-raw-files-blurry-after-editing.2238766"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Photos would probably be unable to make converted copies of images, such as JPEG versions of HEIC pictures.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "$TMPDIR/com.apple.photos.ImageConversionService",
+   "note": "Temporary working folder. A user saw files appear here and vanish a second later, over and over. A forum reply advises looking only and deleting nothing.",
+   "source_url": "https://discussions.apple.com/thread/255655724"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255655724",
+   "title": "Is it normal for ImageConversionService to be creating and deleting files by itself?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A Ventura 13.3.1 user describes high CPU use and constant changes in the temporary folder after an iPhone import.",
+   "quote": "Is it normal for ImageConversionService to be creating and deleting files by itself?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253493141",
+   "title": "ImageConversionService does what?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users discuss its purpose, including JPEG versions of HEIC files made for the Media Browser.",
+   "quote": "ImageConversionService does what?",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/problem-with-apple-image-conversion-service.2213197/",
+   "title": "Problem with Apple Image Conversion Service",
+   "site": "MacRumors Forums",
+   "date": "2019",
+   "adds": "Users compare heavy CPU use on a new MacBook Pro, including one case with iCloud Photos off.",
+   "quote": "Problem with Apple Image Conversion Service",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251528132",
+   "title": "Photolibraryd,photoanalysisd, and com.apple.photos.ImageConversionService constantly using high CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Shows the service busy at the same time as two other Photos processes after an upgrade.",
+   "quote": "Photolibraryd,photoanalysisd, and com.apple.photos.ImageConversionService constantly using high CPU",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "sirittstrainingagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a new Personal Voice is being processed after recording. Apple says this tuning happens on the device, overnight, while it is charging, locked and connected to Wi-Fi. Apple does not name this process.",
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "verdict": "supported",
+   "why": "The page says the voice is tuned overnight on the device while it is charging, locked and connected to Wi-Fi. It names no system process. The link to this process is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you recently recorded a Personal Voice, leave the Mac charging, locked and on Wi-Fi overnight so that processing can finish. Apple sends a notification when the voice is ready. Risk: No data risk. The link between this process and Personal Voice is inferred.",
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "verdict": "overstated",
+   "why": "The page supports overnight tuning while charging, locked and on Wi-Fi, and says the person can use the voice by the next day. It does not mention a notification. That statement is on support.apple.com 104993, not on the cited page.",
+   "fix": "If you recently recorded a Personal Voice, leave the Mac charging, locked and on Wi-Fi overnight so that processing can finish. Apple says the voice can be used by the next day.",
+   "risk": "No data risk. The link between this process and Personal Voice is inferred.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "If you no longer want the Personal Voice, delete it in System Settings > Accessibility > Personal Voice. This may end related training work. Risk: A deleted Personal Voice cannot be recovered. With Share across devices on, it is deleted from all devices signed in to the same Apple Account.",
+   "url": "https://support.apple.com/en-eg/104993",
+   "verdict": "overstated",
+   "why": "The page supports the delete path on the Mac and says a deleted Personal Voice can't be recovered. I found no statement on it that deletion with Share across devices on removes the voice from all devices on the same Apple Account.",
+   "fix": "If you no longer want the Personal Voice, delete it in System Settings > Accessibility > Personal Voice. This may end related training work.",
+   "risk": "A deleted Personal Voice cannot be recovered. The delete button also removes the recordings.",
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "appleh16camerad",
+ "pairs": [
+  [
+   "Probably runs the built-in camera on some newer Apple silicon Macs. Linux developers found camera tuning data for M4 and M5 MacBook Air models inside it.",
+   "Probably runs the built-in camera on some newer Apple silicon Macs; Linux developers found M4 and M5 MacBook Air tuning data inside."
+  ],
+  [
+   "It is a launchd daemon that runs as the _cmiodalassistants user, not as root. Its entitlements cover camera hardware access, loading of setfiles (sensor tuning data) for the image signal processor, and publishing system status. It links Apple's CoreMediaIO and CMCaptureCore frameworks. Linux developers report that it carries tuning files for front camera sensors that the related daemon appleh13camerad does not have.",
+   "This launchd daemon runs as _cmiodalassistants, not root, links CoreMediaIO and CMCaptureCore, and has entitlements for camera hardware access, loading image signal processor setfiles (sensor tuning data), and publishing system status. Linux developers report that it carries front camera tuning files that the related daemon appleh13camerad lacks."
+  ],
+  [
+   "System Settings > Screen Time > Content & Privacy > App Restrictions > Camera. This restricts camera use. No source says that it stops the daemon.",
+   "System Settings > Screen Time > Content & Privacy > App Restrictions > Camera restricts camera use. No source says that it stops the daemon."
+  ],
+  [
+   "Probably when an app uses the built-in camera on a Mac whose camera this daemon serves.",
+   "Probably when an app uses a built-in camera that this daemon serves."
+  ],
+  [
+   "If the built-in camera is missing in apps, open System Settings > Screen Time > Content & Privacy > App Restrictions and check that Camera is selected.",
+   "If apps do not show the built-in camera, check that Camera is selected in System Settings > Screen Time > Content & Privacy > App Restrictions."
+  ],
+  [
+   "This lifts a limit that a parent or administrator may have set on purpose.",
+   "Lifts a limit that a parent or administrator may have set on purpose."
+  ],
+  [
+   "If only one app has no picture, open System Settings > Privacy & Security > Camera and turn that app on. You may need to quit and reopen the app.",
+   "If only one app has no picture, turn it on in System Settings > Privacy & Security > Camera. You may need to reopen the app."
+  ],
+  [
+   "The app can then use the camera until you turn access off again.",
+   "The app keeps camera access until you turn it off."
+  ],
+  [
+   "Probably the built-in camera, in every app that uses it, on Macs whose camera this daemon serves.",
+   "Probably the built-in camera in every app, on Macs whose camera this daemon serves."
+  ],
+  [
+   "Set to false, it disables the camera. Apple does not name this daemon in connection with the key.",
+   "False disables the camera. Apple does not name this daemon for the key."
+  ],
+  [
+   "Locates the M4 MacBook Air sensor tuning inside the daemon and compares its contents with appleh13camerad.",
+   "Locates the M4 MacBook Air sensor tuning in the daemon and compares it with appleh13camerad."
+  ],
+  [
+   "Lists which M4 chips and camera sensors depend on tuning data stored in this daemon.",
+   "Lists the M4 chips and camera sensors that depend on this daemon's tuning data."
+  ],
+  [
+   "Shows a Linux installer missing the camera tuning on a 15-inch M4 Air because this daemon was not collected.",
+   "Shows a Linux installer missing camera tuning on a 15-inch M4 Air because it did not collect this daemon."
+  ],
+  [
+   "Measures how the M5 MacBook Air tunings from the macOS camera daemon change image brightness at the corners.",
+   "Measures how M5 MacBook Air tunings from the macOS camera daemon change corner brightness."
+  ]
+ ]
+}

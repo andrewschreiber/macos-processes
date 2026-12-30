@@ -1,0 +1,190 @@
+{
+ "slug": "audiocomponentregistrar",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the system's list of installed audio components, such as Audio Unit plug-ins, and gives that list to apps that ask for it.",
+ "summary_basis": "reported",
+ "role": "Developers report that it watches the system and user Audio Unit folders and adds valid plug-ins to an internal database. Apps reach it through system audio calls, so an app without plug-ins of its own can still wait on it. macOS runs it both as an agent for the logged-in user and as a daemon for root. Reports say that it starts on demand and exits on its own.",
+ "features": [
+  "Audio Unit plug-ins",
+  "Logic Pro",
+  "Other apps that host Audio Units",
+  "Apps that record or play audio"
+ ],
+ "busy": [
+  {
+   "trigger": "It scans for audio components each time it comes back after exiting. One developer measured 1.1 to 2.8 seconds per scan.",
+   "basis": "reported",
+   "source_url": "https://github.com/pe-menezes/never-type/pull/35"
+  },
+  {
+   "trigger": "A new plug-in appears in one of the Audio Unit Components folders.",
+   "basis": "reported",
+   "source_url": "https://moonbase.sh/articles/debugging-your-audio-unit-plugin-with-auval-aka-auvaltool/"
+  },
+  {
+   "trigger": "A cold start that includes a scan for x86-64 audio components. One Mac with macOS 27.3.1 took about 5 to 6 seconds.",
+   "basis": "reported",
+   "source_url": "https://github.com/evill33t/MacWin3/issues/1"
+  }
+ ],
+ "normal": "Short scans of a few seconds, with the process leaving and coming back during the day, match what developers measured. In one report on macOS 27.0.1, a scan took almost 4 minutes and blocked an app's microphone start. There, the log showed a long gap between \\\"Scanning for bundles\\\" and \\\"Finished scanning\\\".",
+ "fixes": [
+  {
+   "step": "If a newly installed Audio Unit does not appear, log out and log back in, then open the audio app again.",
+   "risk": "Logging out closes your open apps, so save your work first.",
+   "basis": "reported",
+   "source_url": "https://moonbase.sh/articles/debugging-your-audio-unit-plugin-with-auval-aka-auvaltool/"
+  },
+  {
+   "step": "Quit audio apps, then run: killall -9 AudioComponentRegistrar. This makes it start again and register plug-ins again.",
+   "risk": "Apps that ask for the component list may wait for a new scan. It does not always help: one user on macOS 10.15.6 still needed a restart of the Mac.",
+   "basis": "reported",
+   "source_url": "https://forum.juce.com/t/installing-new-audio-units-requires-restart-in-high-sierra/26753?page=3"
+  },
+  {
+   "step": "In an installer script, check with pgrep that the process exists before you call killall, and end the script with exit 0.",
+   "risk": "Without the check, killall returns an error when the process is not running, and the installation can fail.",
+   "basis": "reported",
+   "source_url": "https://forum.juce.com/t/packages-post-script-audiocomponentregistrar/54127"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Newly installed Audio Unit plug-ins would probably not appear in audio apps.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps can stall when they open the microphone if it does not answer. One report describes a synchronous call with no timeout.",
+   "basis": "reported",
+   "source_url": "https://github.com/Akurganow/slovo/issues/319"
+  },
+  {
+   "what": "The first sound of an app can be lost while the app waits for it to start.",
+   "basis": "reported",
+   "source_url": "https://github.com/evill33t/MacWin3/issues/1"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Audio/Plug-Ins/Components/",
+   "note": "Audio Unit plug-ins for all users. It reads this folder; the plug-ins are not its own data.",
+   "source_url": "https://moonbase.sh/articles/debugging-your-audio-unit-plugin-with-auval-aka-auvaltool/"
+  },
+  {
+   "path": "~/Library/Audio/Plug-Ins/Components/",
+   "note": "Audio Unit plug-ins for one user. It reads this folder too.",
+   "source_url": "https://moonbase.sh/articles/debugging-your-audio-unit-plugin-with-auval-aka-auvaltool/"
+  },
+  {
+   "path": "~/Library/Caches/com.apple.audio.AudioComponentRegistrar",
+   "note": "Cache location named by one developer in a forum post. Not confirmed for current macOS.",
+   "source_url": "https://developer.apple.com/forums/thread/817552"
+  },
+  {
+   "path": "/Library/Caches/com.apple.audio.AudioComponentRegistrar",
+   "note": "System-wide cache location named in the same post. Not confirmed for current macOS.",
+   "source_url": "https://developer.apple.com/forums/thread/817552"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A developer who tested several versions reported in 2020 that macOS 10.12 and earlier have no process with this name. Users reported that new Audio Units needed a restart or new login to appear from macOS 10.13.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Akurganow/slovo/issues/319",
+   "title": "The recording glyph stays on while macOS blocks the start of the microphone",
+   "site": "github.com",
+   "date": "2026-12-22",
+   "adds": "Log times and a stack sample show a scan of almost 4 minutes that waited on the file events service.",
+   "quote": "The first AVAudioEngine.inputNode of a process asks a macOS service, AudioComponentRegistrar,",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/evill33t/MacWin3/issues/1",
+   "title": "First sound is lost when macOS takes more than 2 seconds to open the audio output",
+   "site": "github.com",
+   "date": "2026-12-29",
+   "adds": "Timed logs of two cold starts, a reproduction, and a proposed longer timeout for the app.",
+   "quote": "macOS starts `AudioComponentRegistrar` on demand, and on my Mac a cold start took about 5 to 6 seconds each time.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.juce.com/t/installing-new-audio-units-requires-restart-in-high-sierra/26753?page=3",
+   "title": "Installing new Audio Units requires restart in High Sierra",
+   "site": "forum.juce.com",
+   "date": "2020-03-20",
+   "adds": "Plug-in developers compare results of the killall command, including a case where only a restart helped.",
+   "quote": "10.12 or below has no AudioComponentRegistrar process.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forum.juce.com/t/packages-post-script-audiocomponentregistrar/54127",
+   "title": "Packages / post script & AudioComponentRegistrar",
+   "site": "forum.juce.com",
+   "date": "2022-12-14",
+   "adds": "Explains why an installer script that kills the process can fail, with a safer form of the command.",
+   "quote": "When calling it manually from terminal I sometimes notice that there was no such process at the time",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://moonbase.sh/articles/debugging-your-audio-unit-plugin-with-auval-aka-auvaltool/",
+   "title": "Debugging your Audio Unit plugin with auval (aka auvaltool)",
+   "site": "moonbase.sh",
+   "date": "2025-06-13",
+   "adds": "Shows how to check with auval whether a plug-in is registered and valid.",
+   "quote": "A service called `AudioComponentRegistrar` is in charge of registering plugins.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/pe-menezes/never-type/pull/35",
+   "title": "Ask macOS for the audio components at launch",
+   "site": "github.com",
+   "date": "2026-12-22",
+   "adds": "For app developers: requests the component list at launch so that the user does not wait later.",
+   "quote": "each time it came back it spent 1.1 to 2.8 s on a scan",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=231694",
+   "title": "[macOS][GPUP] Remove access in sandbox to com.apple.audio.AudioComponentRegistrar",
+   "site": "bugs.webkit.org",
+   "date": "2021-10-13",
+   "adds": "WebKit developers work on removing sandbox access to this service from the browser's GPU process.",
+   "quote": "[macOS][GPUP] Remove access in sandbox to com.apple.audio.AudioComponentRegistrar",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

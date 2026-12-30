@@ -1,0 +1,37 @@
+{
+ "slug": "fontmover",
+ "pairs": [
+  [
+   "Helper that moves font files on behalf of the macOS font server, fontd. A security researcher's analysis says it copies fonts into the shared folder /Library/Fonts.",
+   "Moves font files for the font server, fontd; a security researcher's analysis says it copies them into /Library/Fonts."
+  ],
+  [
+   "It is a launchd daemon that runs as root and answers on the Mach service com.apple.fontmover. Its man page says users should not run it manually. It holds a private privacy (TCC) entitlement. A researcher who analyzed the macOS 12 era version reported that this entitlement gave it Full Disk Access.",
+   "This launchd daemon runs as root, answers on the Mach service com.apple.fontmover, and per its man page should not be run manually. It holds a private privacy (TCC) entitlement, which a researcher who analyzed the macOS 12 era version reported gave it Full Disk Access."
+  ],
+  [
+   "The man page says fontmover first appeared in Mac OS X 10.6.",
+   "First appeared in Mac OS X 10.6, per the man page."
+  ],
+  [
+   "Probably runs when fonts are installed for all users of the Mac.",
+   "Probably runs when fonts are installed for all users."
+  ],
+  [
+   "If installs for all users fail, open Font Book > Settings > Installation and set Default install location to Current User. Then install the font again.",
+   "If installs for all users fail, set Default install location to Current User in Font Book > Settings > Installation, then reinstall the font."
+  ],
+  [
+   "The font is then available only to your account, in ~/Library/Fonts. Apple documents the setting; its use as a way around this failure is inferred.",
+   "The font is available only to your account, in ~/Library/Fonts. Apple documents the setting; its use as a workaround here is inferred."
+  ],
+  [
+   "This gives a root helper wide access to user data. The post suggests removing the access after the install. We found no report that current macOS needs it.",
+   "Gives a root helper wide access to user data; the post suggests removing it after the install. We found no report that current macOS needs it."
+  ],
+  [
+   "Shared folder for fonts that Font Book installs for All Users. Installing there requires an administrator password.",
+   "Shared folder for fonts Font Book installs for All Users; installing there requires an administrator password."
+  ]
+ ]
+}

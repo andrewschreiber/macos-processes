@@ -1,0 +1,25 @@
+{
+ "slug": "remindersspotlightindexextension",
+ "pairs": [
+  [
+   "Probably adds your reminders to the Spotlight index, and rebuilds that index when the system asks, so that searches can find them.",
+   "Probably adds your reminders to the Spotlight index, and rebuilds it when the system asks."
+  ],
+  [
+   "It is an app extension inside Reminders.app, not a launchd job. It runs in the app sandbox, links Core Spotlight and ReminderKit, and holds private entitlements for Core Spotlight and for remindd. Apple's developer guide says the system can use an app's reindexing extension to regenerate its search index when the app is not running. No source found names this process, so its match to that extension type is an inference.",
+   "This sandboxed app extension inside Reminders.app, not a launchd job, links Core Spotlight and ReminderKit and holds private entitlements for Core Spotlight and remindd. No source found names it; its match to the reindexing extension type in Apple's developer guide, which can run when the app is not running, is an inference."
+  ],
+  [
+   "Probably when the system asks for the Reminders index to be regenerated. Apple says this can happen to an app's index when it is missing or needs updated data.",
+   "Probably when the system asks to regenerate the Reminders index, which Apple says can happen when an app's index is missing or needs updated data."
+  ],
+  [
+   "Reminders may be missing from Spotlight results until the category is on again and the index is rebuilt.",
+   "Reminders may be missing from Spotlight until the category is on and reindexed."
+  ],
+  [
+   "Reminders could be missing or out of date in search results, because their index may not be regenerated while the Reminders app is closed.",
+   "Reminders could be missing or outdated in search, because their index may not be regenerated while Reminders is closed."
+  ]
+ ]
+}

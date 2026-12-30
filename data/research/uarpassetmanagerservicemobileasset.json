@@ -1,0 +1,29 @@
+{
+ "slug": "uarpassetmanagerservicemobileasset",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps macOS find and download firmware files for Apple accessories, such as AirPods, through Apple's MobileAsset download system.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private UARPAssetManager framework. It links the MobileAsset and SoftwareUpdate frameworks, and its entitlements cover access to certain asset types and outgoing network connections. The Apple Wiki, a community site, lists asset types named com.apple.MobileAsset.UARP plus a model number, and says the one for A3454 holds AirPods Max 2 firmware. No source found describes this exact process, so its link to those assets is an inference.",
+ "features": [
+  "Firmware updates for Apple accessories (probable)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the lookup or download of firmware updates for some Apple accessories. No source found confirms this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its com.apple.security.network.client entitlement allows outgoing connections. No source found confirms which servers it contacts. It probably connects for accessory firmware assets.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

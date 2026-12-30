@@ -1,0 +1,37 @@
+{
+ "slug": "sirittstrainingagent",
+ "pairs": [
+  [
+   "Probably trains custom text-to-speech voices on the Mac, such as the voice a user records for Personal Voice.",
+   "Probably trains custom text-to-speech voices on the Mac, such as a Personal Voice."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private SiriTTSTraining framework. Its entitlements include a voice banking service and a training permission of its own, which is why a link to Personal Voice is likely. It also links Apple's DuetActivityScheduler framework, which suggests that it runs work as scheduled background activity. No Apple page found names this process.",
+   "This per-user launchd agent in Apple's private SiriTTSTraining framework has entitlements for a voice banking service and its own training permission, so a link to Personal Voice is likely. It links Apple's DuetActivityScheduler framework, which suggests scheduled background work; no Apple page found names it."
+  ],
+  [
+   "Probably when a new Personal Voice is being processed after recording. Apple says this tuning happens on the device, overnight, while it is charging, locked and connected to Wi-Fi. Apple does not name this process.",
+   "Probably when a newly recorded Personal Voice is being processed, which Apple says happens on the device, overnight, while it is charging, locked and on Wi-Fi."
+  ],
+  [
+   "If you recently recorded a Personal Voice, leave the Mac charging, locked and on Wi-Fi overnight so that processing can finish. Apple says the voice can be used by the next day.",
+   "If you recently recorded a Personal Voice, leave the Mac charging, locked and on Wi-Fi overnight; Apple says the voice can be used by the next day."
+  ],
+  [
+   "No data risk. The link between this process and Personal Voice is inferred.",
+   "No data risk; the Personal Voice link is inferred."
+  ],
+  [
+   "If you no longer want the Personal Voice, delete it in System Settings > Accessibility > Personal Voice. This may end related training work.",
+   "Delete an unwanted Personal Voice in System Settings > Accessibility > Personal Voice, which may end related training work."
+  ],
+  [
+   "A deleted Personal Voice cannot be recovered. The delete button also removes the recordings.",
+   "Permanently deletes the Personal Voice and its recordings."
+  ],
+  [
+   "Creating a new Personal Voice would probably not finish.",
+   "A new Personal Voice would probably not finish."
+  ]
+ ]
+}

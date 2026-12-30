@@ -1,0 +1,35 @@
+{
+ "slug": "asktod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably a child's requests to a parent for an exception, and the parent's answers, would not be handled on this Mac.",
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "verdict": "supported",
+   "why": "The page says a parental-controlled user can ask a parent for exceptions and names com.apple.asktod as the launchd service. The claim is worded as an inference with 'Probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Internals glossary (internals.tsv)\" (null) is about this process (score 1/2). One-line glossary entry that ties the launchd service to the Ask To feature and AskTo.framework. Quote: parental-controlled user can ask parent for exceptions; launchd service: com.apple.asktod; AskTo.framework",
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "verdict": "supported",
+   "why": "The glossary has the quoted line verbatim under 'Ask To'. The description fairly calls it a one-line entry. The process is one of many subjects in the glossary.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

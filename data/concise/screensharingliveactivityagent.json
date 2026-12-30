@@ -1,0 +1,33 @@
+{
+ "slug": "screensharingliveactivityagent",
+ "pairs": [
+  [
+   "Shows the logged-in user one or more Live Activities when the screen is being observed through a screen sharing feature.",
+   "Shows the logged-in user one or more Live Activities when the screen is being observed through screen sharing."
+  ],
+  [
+   "It is an indicator for the person at the Mac. Its man page does not describe it as the service that carries the screen sharing session. launchd defines it as a per-user agent with the label com.apple.screensharing.liveactivityextra, and it sits in the RemoteManagement folder of CoreServices. It runs in the app sandbox and uses the ActivityKit framework. Apple's man page says the command should not be run directly.",
+   "Its man page does not describe it as the service that carries the session, and says not to run the command directly. It is a sandboxed per-user launchd agent, com.apple.screensharing.liveactivityextra, in the RemoteManagement folder of CoreServices, and uses the ActivityKit framework."
+  ],
+  [
+   "The man page in macOS 27.3 is dated October 28, 2025. No source was found that says which macOS release first included the process.",
+   "The macOS 27.3 man page is dated October 28, 2025; no source was found for the first macOS release that included it."
+  ],
+  [
+   "Apple's man page ties it to the screen being observed by one or more screen sharing features. The page does not say whether it also runs when nobody is observing, so its presence alone does not prove an active session.",
+   "The man page does not say whether it also runs when nobody is observing, so its presence alone does not prove an active session."
+  ],
+  [
+   "System Settings > General > Sharing > Screen Sharing. Turning this off stops other computers from connecting through Screen Sharing. It is not a switch for the indicator alone, and no such switch was found.",
+   "System Settings > General > Sharing > Screen Sharing. Turning this off stops other computers from connecting through Screen Sharing; no switch for the indicator alone was found."
+  ],
+  [
+   "Its sandbox entitlements allow both outgoing and incoming network connections. No source was found that says what it connects to.",
+   "Its sandbox entitlements allow outgoing and incoming connections, but no source was found that says what it connects to."
+  ],
+  [
+   "Probably the Live Activity that tells the user the screen is being observed would not appear. The effect on the sharing session itself is not known.",
+   "The Live Activity showing that the screen is being observed would probably not appear. The effect on the session itself is not known."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "managedappsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gives managed apps the configuration and secrets that an administrator provisioned for them, such as passwords, certificates and identities.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it the managed apps daemon. It runs in two forms: a daemon as root and an agent as the logged-in user. Its job matches Apple's ManagedApp framework, which lets apps read settings and credentials sent by a device management service. The link to that framework is inferred from the man page wording and the process's own frameworks, because the Apple web pages checked do not name managedappsd.",
+ "features": [
+  "Apps managed by a work or school",
+  "Device management (MDM)",
+  "Declarative app management",
+  "ManagedApp framework"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Watch its log while you open the affected managed app: log stream --predicate 'senderImagePath contains \"managedappsd\"'",
+   "risk": "Changes nothing on the Mac. Log output can include details about managed apps, so review it before you share it.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "step": "If a managed app ignores its settings, look in the device's log for a configuration decoding error. Compare the property list on the management server with the app developer's specification.",
+   "risk": "Reading the log changes nothing. A corrected configuration affects every device that receives it, so test it on one Mac first.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/managedapp/managedappconfigurationprovider.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Managed apps that ask for administrator-provisioned settings would probably not receive them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Managed apps that rely on provisioned passwords, certificates or identities would probably fail to sign in or authenticate with them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections. No source found says which servers it contacts.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.app.managed: AppConfig",
+   "effect": "Supplies configuration data and credentials, such as certificates, to a managed app. Available for macOS 27 and later. This is a declarative configuration, not a classic profile payload.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/appmanaged.md"
+  },
+  {
+   "key": "com.apple.configuration.app.managed: ExtensionConfigs",
+   "effect": "Supplies separate configuration data and credentials to each extension of a managed app. Available for macOS 27 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/appmanaged.md"
+  }
+ ],
+ "history": "Apple opened the ManagedApp framework to Mac apps with macOS 27. It was available earlier on iOS 18.4, iPadOS 18.4 and visionOS 2.4. The managedappsd man page is dated December 3, 2025. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

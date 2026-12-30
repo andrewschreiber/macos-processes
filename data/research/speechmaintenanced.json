@@ -1,0 +1,57 @@
+{
+ "slug": "speechmaintenanced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably does background upkeep for Apple's on-device speech recognition, which Siri and Dictation use. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. It ships inside Apple's private CoreEmbeddedSpeechRecognition framework and links Apple's Speech and SpeechEngine frameworks. Its entitlements cover assistant settings, downloadable system assets, the model catalog and scheduled background activity. No public source found explains its exact tasks.",
+ "features": [
+  "Siri",
+  "Dictation"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Dictation may stop working. One script author lists this process with corespeechd and DictationIM as parts of Dictation lost when all are disabled. The effect of stopping this process alone is not described.",
+   "basis": "reported",
+   "source_url": "https://github.com/cognivore/deshitify-mac-scripts"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/cognivore/deshitify-mac-scripts",
+   "title": "cognivore/deshitify-mac-scripts",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows what a macOS 27.3 user lost after disabling the Siri and Dictation services as a group.",
+   "quote": "macOS Dictation (`corespeechd`, `DictationIM`, `speechmaintenanced`).",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "title": "macOS Golden Gate Debloater",
+   "site": "GitHub Gist",
+   "date": "2026-10-10",
+   "adds": "A service-disabling script that deliberately leaves this process alone. Its author ties it to speech synthesis, without evidence.",
+   "quote": "com.apple.speech.* / speechmaintenanced Classic speech synthesis (VoiceOver, Spoken Content, the say command)",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

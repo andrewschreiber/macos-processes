@@ -1,0 +1,156 @@
+{
+ "slug": "rpc.statd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks whether computers that share NFS file locks with this Mac have restarted, and tells them when this Mac restarts after a crash.",
+ "summary_basis": "documented",
+ "role": "rpc.statd is the status monitor that works beside rpc.lockd, the NFS file locking daemon. It has two launchd services. The statd service runs whenever rpc.lockd runs, and the statd.notify service (com.apple.statd.notify) runs when the Mac must tell other hosts that it restarted. It exchanges these notices with the rpc.statd daemons on the other hosts.",
+ "features": [
+  "NFS network shares mounted on the Mac",
+  "NFS file sharing from the Mac (nfsd)",
+  "File locking on NFS shares (rpc.lockd)"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac restarted after a crash while it was monitoring other hosts. The statd.notify service then contacts each of those hosts.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  },
+  {
+   "trigger": "A monitored host is gone for good. The daemon cannot tell this apart from a temporary failure, so statd.notify may keep trying to reach it.",
+   "basis": "inferred",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  },
+  {
+   "trigger": "The log level was raised with nfs.statd.verbose or -d. Level three or more writes increasing amounts of debug messages.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  }
+ ],
+ "normal": "It is expected to run whenever rpc.lockd runs. rpc.lockd runs when the Mac serves NFS, or when a program has asked for a file lock on a mounted NFS share. It exits a short time after it is no longer needed.",
+ "fixes": [
+  {
+   "step": "If a mount fails with \"can't mount with remote locks when server is not running rpc.statd\", start the statd service on the NFS server. The message is about the server, not the Mac.",
+   "risk": "It changes the server and opens another RPC service on it. You need admin access there.",
+   "basis": "reported",
+   "source_url": "https://qiita.com/ajsai/items/57bf7ef422430f5d499c"
+  },
+  {
+   "step": "If the server cannot run statd, mount the NFSv2 or NFSv3 share with the locallocks option. The Mac then handles locks itself.",
+   "risk": "The server and other clients do not know about these locks. Two computers that write to the same file can damage it.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/mount_nfs"
+  },
+  {
+   "step": "Run rpc.statd -l to list the monitored hosts. For a host that no longer exists, run rpc.statd -N hostname to stop the attempts to notify it.",
+   "risk": "If that host still exists, it will not be told that this Mac restarted, so it may keep old locks.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  },
+  {
+   "step": "If a firewall sits between the Mac and other NFS hosts, set a fixed port with nfs.statd.port in /etc/nfs.conf. By default it uses any available port.",
+   "risk": "A port that another service already uses may stop statd from working. The firewall must allow the chosen port.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "rpc.lockd depends on the statd service, so monitored file locking on NFS shares would be affected.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html"
+  },
+  {
+   "what": "Other hosts are not told that this Mac restarted, so locks from before the crash may stay in place on them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "If this Mac is the NFS server, a Mac client that mounts with remote locks, the default, should fail with \"RPC prog. not avail\".",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/mount_nfs"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/statd.status",
+   "note": "Lasting record of the monitored hosts. View it with rpc.statd -l.",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  },
+  {
+   "path": "/etc/nfs.conf",
+   "note": "NFS configuration file. The nfs.statd options set the port, the transport and the log level.",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  },
+  {
+   "path": "/var/run/statd.pid",
+   "note": "Process ID of the current statd daemon.",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  },
+  {
+   "path": "/var/run/statd.notify.pid",
+   "note": "Process ID of the current statd.notify daemon.",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.statd.html"
+  }
+ ],
+ "network": "It exchanges RPC status messages with the NFS servers and clients that it monitors, including restart notices (SM_NOTIFY). It accepts UDP and TCP on any available port by default, and uses UDP to contact other hosts unless nfs.statd.send_using_tcp is set.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://qiita.com/ajsai/items/57bf7ef422430f5d499c",
+   "title": "NFS mount from macOS Big Sur fails when the server is not running rpc.statd (Japanese)",
+   "site": "Qiita",
+   "date": "2021-01-03",
+   "adds": "Shows the full error on Big Sur 11.1 and the commands that start statd on a Raspbian server.",
+   "quote": "mount_nfs: can't mount with remote locks when server (192.168.10.1) is not running rpc.statd: RPC prog. not avail",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://manp.gs/mac/8/mount_nfs",
+   "title": "mount_nfs(8) macOS man page",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Explains the lock options, the missing statd error, and how to check a server with rpcinfo.",
+   "quote": "rpc.statd status can be verified using rpcinfo (see above).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://leancrew.com/all-this/man/man5/nfs.conf.html",
+   "title": "nfs.conf(5) macOS man page",
+   "site": "leancrew.com",
+   "date": null,
+   "adds": "Lists every nfs.statd option with its default value.",
+   "quote": "This option can be used to specify a port that the STATUS service (statd) should be available on.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html",
+   "title": "rpc.lockd(8) macOS man page",
+   "site": "leancrew.com",
+   "date": null,
+   "adds": "Describes the lock daemon that starts statd, and when it runs and exits.",
+   "quote": "rpc.lockd will also make sure that the statd service (on which it depends) is running.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

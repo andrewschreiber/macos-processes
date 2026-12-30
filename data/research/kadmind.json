@@ -1,0 +1,117 @@
+{
+ "slug": "kadmind",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Kerberos administration server. It listens for requests to change the Kerberos database, such as adding accounts or changing keys, and carries them out if permissions allow.",
+ "summary_basis": "documented",
+ "role": "It is part of Heimdal, the Kerberos implementation included in macOS. The man page says it should run only on the master server of a Kerberos realm, not on slaves. Rights to add, delete, modify or list principals come from an access control file. A separate daemon, kpasswdd, handles the Kerberos password changing protocol.",
+ "features": [
+  "Kerberos server administration",
+  "kadmin command"
+ ],
+ "busy": [
+  {
+   "trigger": "Incoming administration requests. As a daemon it forks a process for each new connection.",
+   "basis": "documented",
+   "source_url": "https://man.netbsd.org/kadmind.8"
+  }
+ ],
+ "normal": "In Apple's published source, launchd keeps this job running only while the file /Library/Preferences/edu.mit.Kerberos.kadmind.launchd exists. Under that rule, a Mac without the file would not normally have kadmind running. This was not checked on macOS 27.3.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Remote changes to the Kerberos database on this Mac, such as adding or modifying principals with kadmin, would fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/heimdal/kadmind.acl",
+   "note": "Access control file named in the man page. It lists which principals may do which operations.",
+   "source_url": "https://man.netbsd.org/kadmind.8"
+  },
+  {
+   "path": "/Library/Preferences/edu.mit.Kerberos.kadmind.launchd",
+   "note": "In Apple's published launchd job, the job is kept alive while this file exists.",
+   "source_url": "https://github.com/apple-oss-distributions/Heimdal/blob/main/packages/mac/com.apple.Kerberos.kadmind.plist"
+  },
+  {
+   "path": "/private/var/db/krb5kdc",
+   "note": "Kerberos database folder. Apple's published sandbox profile lets kadmind write here.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kadmind.sb"
+  }
+ ],
+ "network": "Listens on port 749 by default for Kerberos administration requests. The --ports option can add others. Apple's published sandbox profile allows inbound traffic on port 749 and also allows outbound TCP and UDP.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2021-30697",
+   "component": "Heimdal",
+   "impact": "A local user may be able to leak sensitive user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212529"
+  },
+  {
+   "id": "CVE-2021-30710",
+   "component": "Heimdal",
+   "impact": "A malicious application may cause a denial of service or potentially disclose memory contents",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212529"
+  },
+  {
+   "id": "CVE-2021-30683",
+   "component": "Heimdal",
+   "impact": "A malicious application could execute arbitrary code leading to compromise of user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212529"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/Heimdal/blob/main/packages/mac/com.apple.Kerberos.kadmind.plist",
+   "title": "com.apple.Kerberos.kadmind.plist",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Apple's launchd job, showing the file condition that keeps kadmind running.",
+   "quote": "/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kadmind",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kadmind.sb",
+   "title": "kadmind.sb",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Apple's sandbox profile: the files, services and ports kadmind may use. Useful for comparing with telemetry.",
+   "quote": "(local tcp \"*:749\")",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kadmin/kadmind.c",
+   "title": "kadmind.c",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Source code of the server, including how it picks its port and enters its sandbox.",
+   "quote": "ret = sandbox_init(\"kadmind\", SANDBOX_NAMED, &errorstring);",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

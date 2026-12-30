@@ -1,0 +1,177 @@
+{
+ "slug": "logd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the storage side of the Mac's unified log. It collects log entries from other processes, compresses them, and keeps them in memory or writes them to disk.",
+ "summary_basis": "documented",
+ "role": "Processes that use os_log share pages of memory with logd, which reads those pages and combines the entries. Logging policy decides whether an entry stays in a ring buffer or goes to persistent storage. The log command asks logd for access to both. launchd starts logd as root at load and keeps it alive.",
+ "features": [
+  "Console app",
+  "log command in Terminal",
+  "Unified log"
+ ],
+ "busy": [
+  {
+   "trigger": "Another process writes a very large number of log entries. Users in an older Apple Community thread saw logd CPU use drop after they quit Chrome.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7679225?page=3"
+  },
+  {
+   "trigger": "Routine maintenance: it rotates log files, removes old entries, and records statistics about them.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  }
+ ],
+ "normal": "A diagnostics folder of roughly 1 to 2 GB is ordinary. Eclectic Light reports that logd trims the Persist folder to about 520 to 530 MB, by size and not by age. A log that reaches back less than a day can therefore be normal on a busy Mac.",
+ "fixes": [
+  {
+   "step": "Find the process that floods the log. The logdata.statistics files in /private/var/db/diagnostics list the top 20 processes by entry count for each rotated Persist file.",
+   "risk": "Reading the files changes nothing. A high count shows who writes the most, not that the process is faulty.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  },
+  {
+   "step": "Review third-party software that writes heavily to the log, especially items under Login Items & Extensions and leftovers such as old printer software.",
+   "risk": "Removing an item also removes its function. Expect gradual improvement only.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/01/get-more-from-your-macs-log-by-extending-its-duration/"
+  },
+  {
+   "step": "Limit what one noisy subsystem writes, with the log config command or a property list in /Library/Preferences/Logging.",
+   "risk": "The hidden entries may be the evidence of a real fault. The change does not affect entries that are already written.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/04/30/control-what-gets-written-to-the-log/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The log command gets the memory buffer and the stored log through logd, so log show on the live system would lose its source.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "New log entries would not be saved to disk, which leaves gaps for troubleshooting and security investigations.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/diagnostics/Persist",
+   "note": "Main log store in tracev3 files of up to about 10.5 MB each, around 50 files in total.",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  },
+  {
+   "path": "/private/var/db/diagnostics/Special",
+   "note": "Fault and error entries, which are kept longer than those in Persist.",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  },
+  {
+   "path": "/private/var/db/uuidtext",
+   "note": "Message content that log entries refer to. It can exceed 1 GB.",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  },
+  {
+   "path": "/private/var/db/diagnostics/logdata.statistics.0.jsonl",
+   "note": "Newest statistics from log maintenance, including which processes wrote the most entries.",
+   "source_url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.system.logging: System > Enable-Private-Data",
+   "effect": "Set to true, it enables private data logging for the entire system.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemlogging.md"
+  },
+  {
+   "key": "com.apple.system.logging: Subsystems",
+   "effect": "Sets the logging level for each named subsystem.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemlogging.md"
+  }
+ ],
+ "history": "The unified log that logd maintains replaced most text logs in macOS 10.12 Sierra in 2016. Eclectic Light measured typical coverage of about 20 days in 2017 and about 19 hours on macOS 27.2.1, with the same storage limit.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/12/11/the-active-log-is-getting-briefer/",
+   "title": "The active log is getting briefer",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-11",
+   "adds": "Compares log coverage and write rates from 2017 to macOS 27, with measurements.",
+   "quote": "logd continues purging those to maintain a total of 522 MB in 50 files",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/02/23/how-does-macos-keep-its-log/",
+   "title": "How does macOS keep its log?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-02-23",
+   "adds": "Explains logd_helper, coprocessor logs, and temporary storage on the Preboot volume before login.",
+   "quote": "logd starts writing log entries to temporary storage in the Preboot volume",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/",
+   "title": "Inside the Unified Log 3: Log storage and attrition",
+   "site": "The Eclectic Light Company",
+   "date": "2025-09-29",
+   "adds": "Shows how entries are removed in stages and how to read the statistics files.",
+   "quote": "logd maintains them according to the total size of that folder, with a target of 520-530 MB.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2017/10/10/inside-the-macos-log-logd-and-the-files-that-it-manages/",
+   "title": "Inside the macOS log: logd and the files that it manages",
+   "site": "The Eclectic Light Company",
+   "date": "2017-10-10",
+   "adds": "An early close look at logd's files and purge records. Its retention figures are out of date.",
+   "quote": "logd itself doesn't appear to make any entries in the unified log",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/09/23/inside-the-unified-log-1-goals-and-architecture/",
+   "title": "Inside the Unified Log 1: Goals and architecture",
+   "site": "The Eclectic Light Company",
+   "date": "2025-09-23",
+   "adds": "Gives the wider design of the unified log and where logd fits in.",
+   "quote": "The logd service maintains tracev3 files and their ancillaries, weeding them to remove time-expired entries.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/814022",
+   "title": "Any (developer) option to override log quarantine?",
+   "site": "Apple Developer Forums",
+   "date": "2026-01",
+   "adds": "An Apple engineer explains why entries from a process that logs too much get dropped. Does not name logd.",
+   "quote": "If it finds that a process logged too much, it quarantines that process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

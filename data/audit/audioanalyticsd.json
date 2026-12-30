@@ -1,0 +1,113 @@
+{
+ "slug": "audioanalyticsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One MacBook Air user reported it near 99% CPU after upgrading to macOS Sonoma 14.4. Quitting apps did not stop it. No cause was confirmed.",
+   "url": "https://discussions.apple.com/thread/255532304",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to support.apple.com, on two attempts. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For high CPU use, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. A forum reply suggested this as a guess, and nobody is known to have confirmed it. Risk: Your Mac stops sharing analytics with Apple, including crash and usage information that is not about audio.",
+   "url": "https://discussions.apple.com/thread/255532304",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to support.apple.com, on two attempts. The suggested step could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "App developers: if a sandboxed app logs that com.apple.audioanalyticsd is missing from its mach-lookup exceptions, do not count on adding the exception. One project reports that it fails App Store Connect validation with error 90285. Risk: The message stays in the log. One developer says it does not significantly hinder playback, but worries about App Store review.",
+   "url": "https://github.com/jessiegibson/deep-state/pull/30",
+   "verdict": "overstated",
+   "why": "The pull request supports the step: the exception was removed because it fails App Store Connect validation with error 90285. It says nothing about playback or about the message staying in the log. The developer remark in the risk comes from the note.com article, not from this page.",
+   "fix": "App developers: if a sandboxed app logs that com.apple.audioanalyticsd is missing from its mach-lookup exceptions, do not count on adding the exception. One project reports that it fails App Store Connect validation with error 90285.",
+   "risk": "Without the exception, the message may stay in the log.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowDiagnosticSubmission (com.apple.applicationaccess): If false, the device does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. Apple's entry does not name audioanalyticsd.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The entry says that if false, the system prevents the device from automatically submitting diagnostic reports to Apple. It gives macOS 10.13 as introduced. No mention of audioanalyticsd was found in the entry.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"MGL Weekly Report #118 - Audio Playback Issues in Sandboxed macOS Apps\" (2026-05-10) is about this process (score 1/2). A developer traces the sandbox error to specific audio API calls and lists the workarounds that failed. Quote: setting an exception for this audioanalyticsd does not necessarily solve the problem.",
+   "url": "https://note.com/acerola_software/n/n0a1d0cc6e473?hl=en",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The article links the error to AudioComponentInstanceNew, AVAudioUnitComponentManager and AudioQueueStart, and describes two migrations that did not solve it. It also covers the audio APIs, so a score of 1 is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MacBook after macOS Sonoma update, \"audio…\" (null) is about this process (score 2/2). The one user report found of high CPU use by this process, on Sonoma 14.4. Quote: MacBook after macOS Sonoma update, \"audio…",
+   "url": "https://discussions.apple.com/thread/255532304",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to support.apple.com, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Correct audioanalyticsd entitlement guidance in status and runbook\" (2026-08-04) is about this process (score 2/2). A project removed the sandbox exception for this service after an App Store Connect validation error. Quote: fails App Store Connect validation with error 90285",
+   "url": "https://github.com/jessiegibson/deep-state/pull/30",
+   "verdict": "overstated",
+   "why": "The title and quote match, but the page date is wrong. The pull request was opened and merged on 2026-12-24. 2026-08-04 is the date the exception was removed earlier. This pull request only corrects two documents and changes no code or entitlements.",
+   "fix": "A December 2026 documentation fix. It records that the project removed the sandbox exception after App Store Connect error 90285.",
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"com.apple.audioanalyticsd - inframac\" (null) is about this process (score 2/2). Service catalog entry for server admins, with a note on SIP limits when turning services off. Quote: Collects the audio usage data, for the accounts that share analytics.",
+   "url": "https://inframac.run/services/com.apple.audioanalyticsd",
+   "verdict": "supported",
+   "why": "The page is a catalog entry for this service. It holds the quoted sentence, a server role setting and a note that launchd refuses to stop most macOS services while SIP is on.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

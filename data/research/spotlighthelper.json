@@ -1,0 +1,29 @@
+{
+ "slug": "spotlighthelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a root helper that collects Spotlight diagnostic information for Apple's built-in diagnostic extension for Spotlight.",
+ "summary_basis": "inferred",
+ "role": "SpotlightHelper sits inside osx-spotlight.appex, a plug-in of Apple's private DiagnosticExtensions framework. launchd defines it as a daemon that runs as root and offers one Mach service, com.apple.diagnosticextensions.osx.spotlight.helper. It links the SpotlightDiagnostics framework, so it probably does the parts of Spotlight diagnostics that need root access. No public Apple documentation of it was found.",
+ "features": [
+  "Spotlight"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Spotlight information that needs root access would probably be missing from the diagnostics that this extension collects.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

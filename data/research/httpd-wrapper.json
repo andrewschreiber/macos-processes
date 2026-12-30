@@ -1,0 +1,146 @@
+{
+ "slug": "httpd-wrapper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts the Apache web server built into macOS. It loads environment variables from a settings file, then replaces itself with httpd.",
+ "summary_basis": "documented",
+ "role": "The launchd job org.apache.httpd runs this wrapper instead of running httpd directly. The variables it loads can be used in Apache's parameterized config files. It also gathers minimal metrics on Apache use. In Apple's published source it is a Ruby script, and if the script hits an error it logs it and still starts httpd.",
+ "features": [
+  "Built-in Apache web server",
+  "apachectl",
+  "Local websites served from this Mac"
+ ],
+ "busy": [
+  {
+   "trigger": "Each launch can run httpd several extra times to list modules, read the document root and check the config syntax. Apple's published source limits this metrics step to about once an hour.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb"
+  },
+  {
+   "trigger": "An Apache config syntax error can stop httpd from starting, and launchd then tries again and again because the job is kept alive.",
+   "basis": "reported",
+   "source_url": "https://www.simplified.guide/apache/macos-start-on-boot"
+  }
+ ],
+ "normal": "Apple's published launchd job is disabled by default, so a running wrapper suggests that someone or some software turned Apache on. The wrapper should show only briefly, because it replaces itself with httpd. If it keeps coming back, httpd is probably failing to start.",
+ "fixes": [
+  {
+   "step": "Run: sudo apachectl configtest. Correct any config error it reports until it prints Syntax OK.",
+   "risk": "The test changes nothing. Editing the config can change or break the sites Apache serves, so keep a copy first.",
+   "basis": "reported",
+   "source_url": "https://www.simplified.guide/apache/macos-start-on-boot"
+  },
+  {
+   "step": "Read /var/log/apache2/httpd-wrapper.log for errors from the wrapper itself.",
+   "risk": "None, this only reads a file. The file may not exist if the wrapper never hit an error.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.8"
+  },
+  {
+   "step": "Run: sudo launchctl print system/org.apache.httpd. It shows whether the job is loaded and which program it runs.",
+   "risk": "None, this only reads the job state.",
+   "basis": "reported",
+   "source_url": "https://www.simplified.guide/apache/macos-start-on-boot"
+  },
+  {
+   "step": "If you do not use the built-in Apache, run: sudo launchctl disable system/org.apache.httpd. A copy that is already running may stay until the job is stopped or the Mac restarts.",
+   "risk": "Sites and tools that rely on the built-in Apache stop being served.",
+   "basis": "reported",
+   "source_url": "https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_14_Sonoma_v2r4.audit:6e6d79e44af675e133aa588801092d7f"
+  }
+ ],
+ "setting": "sudo launchctl disable system/org.apache.httpd",
+ "breaks": [
+  {
+   "what": "The built-in Apache does not start through its launchd job, so sites it serves are unavailable.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Variables and -D options defined in /etc/apache2/env.plist are not passed to Apache if httpd is started without the wrapper.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/apache2/env.plist",
+   "note": "Defines the environment variables passed to Apache.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.8"
+  },
+  {
+   "path": "/var/log/apache2/httpd-wrapper.log",
+   "note": "Errors from the wrapper.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.8"
+  },
+  {
+   "path": "/var/db/.httpd-wrapper",
+   "note": "Marks when metrics were last gathered, according to Apple's published source.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/org.apache.httpd.plist",
+   "note": "The launchd job that runs the wrapper.",
+   "source_url": "https://blog.kobalab.net/entry/2024/01/26/221737"
+  }
+ ],
+ "network": "Apple's published source makes no direct connection. It writes usage metrics to the system log, and its comments say they go to Apple only if the option to send usage data is on. Web traffic is handled by httpd.",
+ "mdm": [],
+ "history": "The copyright notice in Apple's published source runs from 2012 to 2021. The man page is dated September 20, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb",
+   "title": "httpd-wrapper.rb",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Full source: every metric collected, the hourly limit, and what happens on an error. May differ from your macOS version.",
+   "quote": "This script also gathers minimal usage data on the Apache web server.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.simplified.guide/apache/macos-start-on-boot",
+   "title": "How to start Apache automatically on macOS boot",
+   "site": "simplified.guide",
+   "date": null,
+   "adds": "Walks through enabling the job, testing the config, and reading the launchd state.",
+   "quote": "program = /usr/sbin/httpd-wrapper",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/apache/main/org.apache.httpd.plist",
+   "title": "org.apache.httpd.plist",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "The launchd job as Apple publishes it, with its disabled default, arguments and environment variables.",
+   "quote": "/usr/sbin/httpd-wrapper",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_14_Sonoma_v2r4.audit:6e6d79e44af675e133aa588801092d7f",
+   "title": "APPL-14-002008 - The macOS system must disable the built-in web server",
+   "site": "Tenable",
+   "date": null,
+   "adds": "For admins: the DISA STIG rule that requires this launchd job to be disabled on macOS 14.",
+   "quote": "/bin/launchctl disable system/org.apache.httpd",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

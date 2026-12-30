@@ -1,0 +1,23 @@
+{
+ "slug": "contextservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a Siri helper that analyzes text for Apple's private ContextKit framework, picking out things like language, dates and topics. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside the private ContextKit framework, and its signing identifier is com.apple.siri.context.service. It has no launchd job of its own, so it probably starts when another process asks ContextKit for work. It links the NaturalLanguage and DataDetectorsCore frameworks, which suggests that it analyzes text. Its entitlements mention Apple's downloadable assets and proactive event tracking, but no public source found explains how it uses them.",
+ "features": [
+  "Siri"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

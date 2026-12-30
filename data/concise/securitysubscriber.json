@@ -1,0 +1,41 @@
+{
+ "slug": "securitysubscriber",
+ "pairs": [
+  [
+   "Handles certificates and identities that an organization sends to a Mac through declarative device management, and reports the managed certificates back.",
+   "Handles certificates and identities that an organization sends through declarative device management, and reports the managed certificates back."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework, and one of several \"subscribers\" there. Published macOS Sequoia logs show it processing two configuration types, com.apple.configuration.security.certificate and com.apple.configuration.security.identity, in device scope and in user scope. The same logs show it publishing the security.certificate.list status item, which Apple describes as the list of the device's managed certificates. Its entitlements include access to the system keychain.",
+   "This XPC service is one of several \"subscribers\" in Apple's private RemoteManagement framework, and its entitlements include access to the system keychain. Published macOS Sequoia logs show it processing com.apple.configuration.security.certificate and com.apple.configuration.security.identity in device and user scope, and publishing the security.certificate.list status item."
+  ],
+  [
+   "Apple lists the certificate and identity configurations that it processes as available from macOS 14. The process itself appears in logs from macOS Sequoia published in August 2025.",
+   "Apple lists the configurations it processes as available from macOS 14; the process itself appears in macOS Sequoia logs published in August 2025."
+  ],
+  [
+   "It can start even when there is no certificate to install. In a published macOS Sequoia log it started, found no certificate or identity configurations in device scope, and finished processing.",
+   "It can start with no certificate to install: in a published macOS Sequoia log it found no certificate or identity configurations in device scope and finished processing."
+  ],
+  [
+   "Device management processes certificate or identity configurations, or collects the managed certificate list for a status report.",
+   "Device management processes certificate or identity configurations, or collects the certificate list for a status report."
+  ],
+  [
+   "The management server would probably not get an updated list of managed certificates.",
+   "The management server would probably not get an updated managed certificate list."
+  ],
+  [
+   "Declarative configuration, not a classic profile payload. Installs a certificate from a referenced credential asset. Available from macOS 14.",
+   "Declarative configuration, not a classic profile payload, that installs a certificate from a referenced credential asset, from macOS 14."
+  ],
+  [
+   "Declarative configuration, not a classic profile payload. Installs a certificate identity from a referenced credential asset. Available from macOS 14.",
+   "Declarative configuration, not a classic profile payload, that installs a certificate identity from a referenced credential asset, from macOS 14."
+  ],
+  [
+   "Long real log excerpt that shows this process and the other subscribers at work.",
+   "Long real log excerpt showing this process and other subscribers at work."
+  ]
+ ]
+}

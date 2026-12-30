@@ -1,0 +1,61 @@
+{
+ "slug": "ocspd",
+ "pairs": [
+  [
+   "Fetches and caches certificate revocation lists (CRLs) and OCSP responses, which macOS uses to check whether a certificate has been revoked.",
+   "Fetches and caches certificate revocation lists (CRLs) and OCSP responses, which macOS uses to check for revoked certificates."
+  ],
+  [
+   "Security.framework asks ocspd for revocation data while it verifies a certificate. ocspd first looks in its cache for a valid entry. If there is none, it downloads the data, saves it, and returns it. It runs as root from the launchd job com.apple.ocspd, and its man page says it is not meant to be run directly.",
+   "Security.framework asks ocspd for this data while it verifies a certificate. ocspd runs as root from the launchd job com.apple.ocspd, and its man page says it is not meant to be run directly."
+  ],
+  [
+   "First introduced in Mac OS X 10.4 (Tiger), according to its man page. Security Update 2006-007 made ocspd use the system proxy settings, according to CERT/CC.",
+   "Introduced in Mac OS X 10.4 (Tiger), according to its man page. Security Update 2006-007 made it use the system proxy settings, according to CERT/CC."
+  ],
+  [
+   "Per the man page, a download is expected when the cache has no valid entry. Later requests should use the cache until that entry expires.",
+   "Per the man page, it downloads when the cache has no valid entry, and later requests should use the cache until that entry expires."
+  ],
+  [
+   "Downloads CRLs and OCSP responses when the cache has no valid copy. Apple lists hosts for certificate validation, including ocsp.apple.com and crl.apple.com on TCP port 80, but does not say which process contacts them.",
+   "Downloads CRLs and OCSP responses. Apple lists certificate validation hosts, including ocsp.apple.com and crl.apple.com on TCP port 80, but does not say which process contacts them."
+  ],
+  [
+   "Security.framework needs a CRL or OCSP response that is not in the cache, or whose cached copy is no longer valid. ocspd then downloads it.",
+   "Security.framework needs a CRL or OCSP response that is not cached or no longer valid, so ocspd downloads it."
+  ],
+  [
+   "Repeated CRL downloads used a lot of bandwidth on OS X Mavericks in 2013. The author suggested a very short CRL lifespan or an app that asks for a refresh.",
+   "Repeated CRL downloads used a lot of bandwidth on OS X Mavericks in 2013; the author suggested a very short CRL lifespan or an app requesting refreshes."
+  ],
+  [
+   "A 2014 mailing list post says one analysis found ocspd downloading full CRLs again without checking whether they had changed.",
+   "A 2014 mailing list post says one analysis found ocspd downloading full CRLs again without checking for changes."
+  ],
+  [
+   "For repeated CRL downloads on OS X Mavericks, one user set CRL to Off and OCSP to Best Attempt in the Certificates tab of Keychain Access preferences. This is not confirmed for current macOS.",
+   "For repeated CRL downloads on OS X Mavericks, one user set CRL to Off and OCSP to Best Attempt in Keychain Access preferences, Certificates tab. Not confirmed for current macOS."
+  ],
+  [
+   "Turns off CRL checks, so a revoked certificate that is listed only in a CRL may be accepted. The author calls it a workaround, not a fix.",
+   "Turns off CRL checks, so a revoked certificate listed only in a CRL may be accepted. The author calls it a workaround, not a fix."
+  ],
+  [
+   "Software that relies on ocspd through Security.framework would probably not get new or cached CRLs and OCSP responses, so revoked certificates could go unnoticed or checks could fail.",
+   "Software that relies on ocspd through Security.framework would probably get no new or cached revocation data, so revoked certificates could go unnoticed or checks could fail."
+  ],
+  [
+   "CRL cache, as listed in the man page dated 2005.",
+   "CRL cache, per the man page dated 2005."
+  ],
+  [
+   "OCSP response cache, as listed in the man page dated 2005.",
+   "OCSP response cache, per the man page dated 2005."
+  ],
+  [
+   "Covers CVE-2006-4409, an old revocation checking flaw that Apple fixed in ocspd.",
+   "Covers CVE-2006-4409, an old revocation checking flaw Apple fixed in ocspd."
+  ]
+ ]
+}

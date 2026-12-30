@@ -1,0 +1,25 @@
+{
+ "slug": "com.apple.notes.intentsextension",
+ "pairs": [
+  [
+   "Probably lets Siri and Shortcuts work with Apple Notes, for example to create or find notes, without the main Notes window.",
+   "Probably lets Siri and Shortcuts work with Apple Notes, for example to create or find notes, without its main window."
+  ],
+  [
+   "It is an app extension stored inside Notes.app, and it links Apple's Intents framework. Apple's developer documentation says an Intents extension provides information to SiriKit. Its entitlements cover Notes storage, iCloud containers and Spotlight internals, so it can probably read and change notes itself. No launchd job is known for it, so the system probably starts it on request.",
+   "This app extension inside Notes.app links Apple's Intents framework, and its entitlements cover Notes storage, iCloud containers and Spotlight internals, so it can probably read and change notes itself. No launchd job is known for it, so the system probably starts it on request."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, iCloud (CloudKit) access and push notifications. It probably uses them for iCloud notes. No source describes its actual traffic.",
+   "Its entitlements allow outgoing connections, iCloud (CloudKit) and push notifications, probably for iCloud notes. No source describes its actual traffic."
+  ],
+  [
+   "Probably runs when Siri or a shortcut asks for a Notes action.",
+   "Probably a Notes action requested by Siri or a shortcut."
+  ],
+  [
+   "Siri requests and shortcuts that use this extension to reach Notes would probably fail.",
+   "Siri requests and shortcuts that reach Notes through it would probably fail."
+  ]
+ ]
+}

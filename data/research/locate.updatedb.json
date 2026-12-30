@@ -1,0 +1,138 @@
+{
+ "slug": "locate.updatedb",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Builds the file name database that the locate command searches in Terminal. When its launchd job is enabled, it typically runs once a week.",
+ "summary_basis": "documented",
+ "role": "It is a shell script in Apple's published source. It walks the file system with find and writes the result to /var/db/locate.database. When root starts it, it runs itself again as the unprivileged user nobody, so files that nobody cannot read are left out. The database holds file names and paths, and it is separate from the Spotlight index.",
+ "features": [
+  "locate command in Terminal"
+ ],
+ "busy": [
+  {
+   "trigger": "The weekly rebuild. Apple's published job file schedules it for Saturday at 3:15 AM.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/com.apple.locate.plist"
+  },
+  {
+   "trigger": "The database file is missing. Apple's published job file has a keep-alive condition tied to the absence of /var/db/locate.database, so an enabled job builds it again.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/com.apple.locate.plist"
+  },
+  {
+   "trigger": "A scan of a very large number of files. One user saw an update take close to five hours on an SSD, on an old version of Mac OS X.",
+   "basis": "reported",
+   "source_url": "https://tenfourfox.blogspot.com/2016/10/a-saturday-mystery-or-locatedb.html"
+  }
+ ],
+ "normal": "During a rebuild, find, sort and tr processes owned by the user nobody are expected. One writer's first build took a couple of minutes for over a million files. Another user's update on an old system took hours.",
+ "fixes": [
+  {
+   "step": "If you do not use locate, turn its job off with: sudo launchctl disable system/com.apple.locate. This stops future launches, not a rebuild that is already running.",
+   "risk": "The database is no longer refreshed, so locate gives old results or none. This command was not confirmed on macOS 27.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If the scan covers folders you do not need, set PRUNEPATHS in /etc/locate.rc to exclude them. Keep the default excluded paths in the new value.",
+   "risk": "locate no longer finds files in the excluded folders. A wrong SEARCHPATHS or FILESYSTEMS value can produce an empty database.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/locate.rc"
+  },
+  {
+   "step": "If locate results are out of date, start a rebuild by hand: sudo /usr/libexec/locate.updatedb",
+   "risk": "It scans the disk again, which can take from minutes to hours.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/03/24/find-files-fast-with-locate/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The locate command finds nothing if the database was never built, and misses newer files if it is old.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Spotlight does not depend on it, because it keeps its own index.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/locate.database",
+   "note": "The default database. Apple's published script installs it as readable by all users. One writer measured 36 MB for over a million files.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/updatedb.sh"
+  },
+  {
+   "path": "/etc/locate.rc",
+   "note": "Configuration file: which paths and file systems are included or excluded.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/locate.rc"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.locate.plist",
+   "note": "The launchd job that runs it. It is marked disabled in Apple's published source.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/com.apple.locate.plist"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "One developer reports that Apple shipped the update as a launchd job, disabled by default, in Mac OS X 10.6. Earlier versions ran it from the weekly periodic script.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2018/03/24/find-files-fast-with-locate/",
+   "title": "Find files fast with locate",
+   "site": "The Eclectic Light Company",
+   "date": "2018-03-24",
+   "adds": "Shows how to enable the job, force a refresh, and why Home folders are mostly missing from results.",
+   "quote": "excellent coverage outside users' Home folders, but very little inside them",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/updatedb.sh",
+   "title": "updatedb.sh, source of locate.updatedb",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "The script itself, with the switch to user nobody and the default excluded paths.",
+   "quote": "install -m 0444 -o nobody -g wheel \"$FCODES\" /var/db/locate.database",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://tenfourfox.blogspot.com/2016/10/a-saturday-mystery-or-locatedb.html",
+   "title": "A Saturday mystery, or, locatedb considered harmful",
+   "site": "TenFourFox Development",
+   "date": "2016-10-08",
+   "adds": "Traces an hours-long find process to the locate update on old Mac OS X versions.",
+   "quote": "is now close to five hours -- on an SSD!",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/find-sort-tr-using-up-35-of-cpu.50459/post-306927",
+   "title": "Find, sort, tr using up 35% of CPU",
+   "site": "Mac-Forums",
+   "date": "2007-01-15",
+   "adds": "An early report of the find, sort and tr processes that a rebuild starts.",
+   "quote": "I found a process called \"find\", owned by user \"nobody\" was the culprit.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

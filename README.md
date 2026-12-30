@@ -1,0 +1,1157 @@
+# macOS processes
+
+What is `mds_stores`? Why is `trustd` busy? What happens without `triald`?
+
+One markdown file for each background process of macOS 27.3: what it does, how to check that it is the real one, what it
+costs, what happened when we removed it, and the best discussions of it elsewhere.
+Read it here or at [usesour.com/docs/macos](https://usesour.com/docs/macos/).
+
+**For agents:** open `processes/<name>.md` in lower case, for example `processes/mds_stores.md`. `index.json` lists every process
+with its path and a one-line summary. `llms.txt` is the same list as text.
+
+## What you can trust
+
+- Paths, signing identifiers, launchd jobs and entitlements were read by a script from a Mac with macOS 27.3 (26C62).
+- Costs and removal results are our own measurements in virtual machines. [METHOD.md](METHOD.md) says how, and what they do not prove.
+- The descriptions were researched and written by an AI model (Claude Opus), one process at a time, from web sources.
+  Each claim says **documented** (Apple says so), **reported** (somebody says so) or **inferred** (reasoning from the file itself).
+  A second AI reading opened the cited sources again, corrected what said more than its source, and removed what a source contradicts.
+  Where the second reading could not open a source, the page says *not rechecked*.
+  A script checked the links and that each CVE is on the Apple page it cites. No person has read every page.
+- Apple closed its support forum in November 2026. Links to its threads go to copies in the Wayback Machine, which we could not recheck.
+- A field that nobody could fill says *Not known yet*. Corrections are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+This project is not made or approved by Apple. The text is under [CC BY 4.0](LICENSE), the scripts in `tools/` under MIT.
+
+## Related work
+
+- [Bytetally](https://bytetally.app/en/process/): pages on about 145 processes, with a focus on network use.
+- [mac-os-debloat](https://github.com/OleksandrKrupko/mac-os-debloat): 307 launchd services with what breaks without each, and tests in VMs.
+- [ipsw-diffs](https://github.com/blacktop/ipsw-diffs): what changed between Apple system builds.
+- [entdb-data](https://github.com/ChiChou/entdb-data) and [Jonathan Levin's database](https://newosxbook.com/ent.php): entitlements by system version.
+- [The Eclectic Light Company](https://eclecticlight.co/): the best explanations of single processes, and our most cited blog.
+
+## Discuss a process
+
+Is one of them busy on your Mac, or do you know what a page does not? [Open an issue](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml)
+with the name of the process, your macOS version and what you saw. Each page links to its own issues. One observation is enough.
+
+## Processes
+
+<!-- list -->
+
+- [ABAssistantService](processes/abassistantservice.md): Probably a background contacts data helper used by Apple's older AddressBook framework. Apple does not document what it does.
+- [AccessibilitySettingsSearchExtension](processes/accessibilitysettingssearchextension.md): Probably supplies Accessibility settings to search. No source found describes it.
+- [AccessibilitySettingsWidgetExtension](processes/accessibilitysettingswidgetextension.md): Probably supplies widgets or controls that show and change Accessibility settings outside System Settings; Apple does not document it.
+- [AccessibilityUIServer](processes/accessibilityuiserver.md): Probably shows interface elements for macOS accessibility features and runs some background work. An Apple engineer ties its microphone use to Vocal Shortcuts.
+- [AccessibilityVisualsAgent](processes/accessibilityvisualsagent.md): Manages accessibility visuals for the logged-in user, per its Apple man page, which does not say which visuals or settings.
+- [accessoryaccessd](processes/accessoryaccessd.md): Manages exclusive access to USB accessories for the AccessoryAccess framework, which lets apps such as virtual machine hosts claim them.
+- [accessoryd](processes/accessoryd.md): Probably manages connections to hardware accessories, checks their authentication, and passes accessory information to other parts of macOS.
+- [accessorysensormgrd](processes/accessorysensormgrd.md): Schedules sensors in AirPods and other audio accessories, and processes their data with Exclave for what Apple calls intelligent features.
+- [accessoryupdaterd](processes/accessoryupdaterd.md): Checks for and installs firmware updates on supported Apple accessories, such as AirPods and Magic keyboards, mice and trackpads.
+- [ACCHWComponentAuthService](processes/acchwcomponentauthservice.md): Helper in Apple's private CoreAccessories framework that probably checks that Apple hardware parts and accessories are authentic.
+- [accountsd](processes/accountsd.md): Probably manages your Mac's system database of accounts, such as iCloud, mail and calendar, and controls apps' access to it.
+- [AccountSubscriber](processes/accountsubscriber.md): Probably manages the Mail, Calendar, Contacts and Exchange accounts that an organization assigns through declarative device management.
+- [AccountsUISettingsAppIntents](processes/accountsuisettingsappintents.md): Probably offers account settings to the system as App Intents, the actions that Shortcuts, Spotlight and Siri can use.
+- [AddressBookManager](processes/addressbookmanager.md): Probably a background helper for the Contacts database, part of Apple's older AddressBook framework, launched when the contacts service asks.
+- [AddressBookSourceSync](processes/addressbooksourcesync.md): Syncs Contacts with iCloud, CardDAV and Exchange servers in the background, as the logged-in user.
+- [adid](processes/adid.md): Probably the background service for Apple's private CoreADI framework, which outside researchers link to device provisioning and Apple Account one-time codes.
+- [adprivacyd](processes/adprivacyd.md): Manages privacy for Apple's own advertising and handles opting out of targeted ads.
+- [AEServer](processes/aeserver.md): Receives Apple events from other computers, so their scripts can control apps on this Mac. It serves Remote Application Scripting.
+- [agentmanagerd](processes/agentmanagerd.md): Probably tracks Apple Intelligence agents or background AI tasks for the logged-in user. Apple does not document it.
+- [agentstored](processes/agentstored.md): Probably stores and manages your Siri conversations. Apple's man page says only that it powers "agent session" on this device.
+- [AirDropHandoffIntentsExtension](processes/airdrophandoffintentsextension.md): Probably lets macOS read and change AirDrop, Handoff and AirPlay Receiver settings through App Intents, used by Shortcuts and Control Center.
+- [AirDropUI](processes/airdropui.md): Probably draws the AirDrop screens, such as transfer prompts, progress and notifications.
+- [AirPlay Receiver](processes/airplay-receiver.md): Probably runs AirPlay Receiver, which lets an iPhone, iPad or another Mac stream video and audio to this Mac.
+- [AirPlayReceiverWidgetExtension](processes/airplayreceiverwidgetextension.md): Probably draws the widget or Live Activity for Apple's AirPlay Receiver app, which shows content streamed to this Mac.
+- [AirPlayUIAgent](processes/airplayuiagent.md): Probably shows AirPlay prompts and windows and helps set up AirPlay screen sharing for the logged-in user.
+- [AirPlayXPCHelper](processes/airplayxpchelper.md): Finds AirPlay devices and runs the Mac's connections to them, such as screen mirroring or audio to an Apple TV or speaker.
+- [airportd](processes/airportd.md): Manages the Mac's Wi-Fi interfaces, runs network scans and answers Wi-Fi requests from apps and macOS.
+- [akd](processes/akd.md): The AuthKit daemon handles Apple Account (Apple ID) authentication for iCloud, Sign in with Apple and other Apple services.
+- [alwaysonexclavesd](processes/alwaysonexclavesd.md): Provides hosts for AlwaysOnExclaves, per its man page. Exclaves are runtimes Apple keeps separate from the rest of the system.
+- [amfid](processes/amfid.md): Background daemon of Apple Mobile File Integrity (AMFI), which checks app signatures, entitlements and provisioning profiles.
+- [AMPArtworkAgent](processes/ampartworkagent.md): Manages media library artwork, such as album covers, for Music, TV, and iPhone, iPad and iPod syncing.
+- [AMPDeviceDiscoveryAgent](processes/ampdevicediscoveryagent.md): Discovers iPhones, iPads and iPods attached to the Mac, so that Finder can show and sync them.
+- [AMPDevicesAgent](processes/ampdevicesagent.md): Syncs iPhones, iPads and iPods with the Mac and backs them up through Finder.
+- [AMPLibraryAgent](processes/amplibraryagent.md): Manages the user's media library for the Music and TV apps, in the background as the logged-in user.
+- [AMPSystemPlayerAgent](processes/ampsystemplayeragent.md): Per-user agent that manages the MediaPlayer system player, which Apple describes as how other apps play music by controlling Music.
+- [amsaccountsd](processes/amsaccountsd.md): Probably looks after the signed-in user's Apple media account, used for the App Store and other media services, and syncs its state.
+- [amsengagementd](processes/amsengagementd.md): Probably handles messages, badges and shared account data for Apple media services like the App Store and Apple Music; undocumented by Apple.
+- [amsondevicestoraged](processes/amsondevicestoraged.md): Probably manages encrypted on-device databases for Apple's media services software. Apple does not document it.
+- [analyticsagent](processes/analyticsagent.md): Collects diagnostics and usage data from the logged-in user's session and passes it to analyticsd, the system analytics daemon.
+- [analyticsd](processes/analyticsd.md): Collects Mac diagnostics and usage data for users who have opted in to sharing analytics with Apple.
+- [ANECompilerService](processes/anecompilerservice.md): Compiles machine learning models for the Apple Neural Engine when an app loads one that has no cached compiled copy.
+- [aned](processes/aned.md): System daemon that gives apps access to the Apple Neural Engine and has models compiled, signed and cached for it.
+- [ANEStorageMaintainer](processes/anestoragemaintainer.md): Probably maintains the Apple Neural Engine's stored files, such as the cache of compiled machine learning models.
+- [aneuserd](processes/aneuserd.md): Probably a helper daemon that gives other processes access to the Apple Neural Engine and has machine learning models compiled for it.
+- [AOSHeartbeat](processes/aosheartbeat.md): Probably a small helper that periodically checks in for the logged-in user's Apple Account or iCloud account. Apple does not document it.
+- [AOSPushRelay](processes/aospushrelay.md): Probably relays Apple push notifications for Apple Account or iCloud features to other parts of macOS; Apple does not document it.
+- [apfsd](processes/apfsd.md): Manages APFS volumes: encryption and decryption, automatic file defragmentation and other housekeeping.
+- [APFSUserAgent](processes/apfsuseragent.md): Asks for the password when a new APFS container holds an encrypted volume, and warns about unsupported features and failed integrity checks.
+- [appinstalld](processes/appinstalld.md): Installs apps packaged as IPA files, the format used for iPhone and iPad apps.
+- [AppIntentsLiveEntityService](processes/appintentsliveentityservice.md): Probably a helper for Apple's App Intents system that gets current data items, called entities, from apps for macOS.
+- [appleaccountd](processes/appleaccountd.md): Probably handles Apple Account features, including account recovery contacts, Legacy Contacts and account notifications. Apple does not document it.
+- [AppleAccountIntents\_macOS](processes/appleaccountintents_macos.md): Probably an Apple extension that offers the system actions for the signed-in Apple Account through App Intents.
+- [appleaccounttransparencyd](processes/appleaccounttransparencyd.md): Stores Apple Account transparency events for the signed-in user and provides them to approved system software.
+- [AppleCentauriAlpha](processes/applecentaurialpha.md): Wi-Fi driver for Macs with Apple's N1 wireless chip, running outside the kernel and presenting the chip as network interfaces.
+- [AppleCentauriBeta](processes/applecentauribeta.md): Driver through which bluetoothd, the Bluetooth service, reaches the Bluetooth and Thread part of N1, Apple's wireless chip in recent Macs.
+- [AppleCentauriControl](processes/applecentauricontrol.md): Driver for the control function of Apple's N1 wireless chip (Centauri), through which macOS starts and manages the chip.
+- [AppleCredentialManagerDaemon](processes/applecredentialmanagerdaemon.md): Probably the root helper for Apple's credential manager, passing it managed settings and state for modes restricting accessories on locked devices.
+- [appledepthd](processes/appledepthd.md): Manages depth estimation resources on demand, for example by downloading additional ones.
+- [AppleDeviceQueryService](processes/appledevicequeryservice.md): Probably gives other Apple system software hardware details, such as identifiers of parts inside the Mac. Apple does not document it.
+- [appleeventsd](processes/appleeventsd.md): Coordinates most Apple Events, the messages that apps and scripts use to control or query other apps.
+- [appleh13camerad](processes/appleh13camerad.md): Runs the built-in camera on Apple silicon Macs: powers it on and off, processes the image, and passes video to apps.
+- [appleh16camerad](processes/appleh16camerad.md): Probably runs the built-in camera on some newer Apple silicon Macs; Linux developers found M4 and M5 MacBook Air tuning data inside.
+- [appleidsetupd](processes/appleidsetupd.md): Probably helps set up, repair and migrate Apple Account sign-in, including exchanges with nearby Apple devices; Apple does not describe it publicly.
+- [AppleIntelligenceReportingProcessingService](processes/appleintelligencereportingprocessingservice.md): Probably turns local records of Apple Intelligence and Siri activity into reporting data. Apple does not document it.
+- [applekeystored](processes/applekeystored.md): Helper daemon that manages keybags, which hold the wrapped keys protecting encrypted files and keychain items.
+- [AppleQEMUGuestAgent](processes/appleqemuguestagent.md): Apple's guest agent for macOS virtual machines. It handles commands and events in QMP, the QEMU virtualization software's message format.
+- [AppleSpell](processes/applespell.md): Checks spelling and supports autocorrection for apps that use the system spell checker.
+- [applessdstatistics](processes/applessdstatistics.md): A background daemon included with macOS that gathers statistics about the Mac's internal storage device.
+- [AppleVirtualPlatformHIDBridge](processes/applevirtualplatformhidbridge.md): Creates and manages virtual input devices, on the host's behalf, inside macOS virtual machines made with Apple's Virtualization framework.
+- [AppleVirtualPlatformSystemService](processes/applevirtualplatformsystemservice.md): Probably a helper for macOS running as a virtual machine on Apple's Virtualization framework. No public source describes its exact job.
+- [AppleVNCServer](processes/applevncserver.md): Listens for VNC connections; its man page ties it to screen sharing requests that others send to your Apple Account.
+- [appplaceholdersyncd](processes/appplaceholdersyncd.md): Syncs basic app information between your devices so your Mac can show icons of apps installed on the others.
+- [AppPredictionIntentsHelperService](processes/apppredictionintentshelperservice.md): Probably helps Apple's app prediction system build intents, such as for a calendar event, and look up app link text.
+- [appsleepd](processes/appsleepd.md): Provides what Apple calls app sleep services, probably supporting App Nap, which slows down apps you are not using.
+- [AppSSOAgent](processes/appssoagent.md): Runs single sign-on extensions for the logged-in user and registers Platform SSO, which links a Mac account to a work or school identity provider.
+- [AppSSODaemon](processes/appssodaemon.md): Daemon for Platform SSO, which ties Mac login to an organization's identity provider; Microsoft says it updates the device configuration.
+- [appstoreagent](processes/appstoreagent.md): Supports the App Store. Reports tie it to app downloads, installs and updates, plus Apple Arcade background tasks.
+- [appstorecomponentsd](processes/appstorecomponentsd.md): Probably the helper for Apple's private AppStoreComponents framework, which appears to supply App Store content and purchase functions to other software.
+- [appstored](processes/appstored.md): The App Store support daemon. It does much of the work when Mac App Store apps are downloaded, installed, and updated.
+- [apsd](processes/apsd.md): Keeps the Mac connected to the Apple Push Notification service (APNs) for apps, Apple services and device management.
+- [AquaAppearanceHelper](processes/aquaappearancehelper.md): Built-in macOS process that probably helps apply the light or dark appearance, known mainly for a false screen recording notice in macOS Sequoia.
+- [ARDAgent](processes/ardagent.md): Runs Remote Management, so an administrator using Apple Remote Desktop can observe, control, manage and report on the Mac.
+- [arkitd](processes/arkitd.md): Probably the Mac's ARKit background service, which appears to supply tracking data to apps showing immersive content on Apple Vision Pro.
+- [ASConfigurationSubscriber](processes/asconfigurationsubscriber.md): Probably applies settings from an organization's device management service to Apple's sign-in framework, AuthenticationServices. We found no public description.
+- [askpermissiond](processes/askpermissiond.md): Probably handles family approval requests, such as Ask to Buy, where a child asks a parent to approve an App Store purchase or download.
+- [AskPermissionUI](processes/askpermissionui.md): Probably shows the Ask to Buy windows, where a child asks a parent to approve an App Store purchase or download.
+- [asktod](processes/asktod.md): Background agent for Apple's Ask To feature, which lets a user under parental controls ask a parent for an exception.
+- [aslmanager](processes/aslmanager.md): Archives or deletes Apple System Log (ASL) files written by syslogd past their age or size limits; can compress rotated logs.
+- [ASPCarryLog](processes/aspcarrylog.md): Collects patterns of read and write commands sent to built-in flash storage (NAND) on selected Macs that share analytics with Apple.
+- [asr](processes/asr.md): Apple Software Restore copies disk images onto volumes, clones APFS volumes and containers, and can multicast disk images.
+- [assessmentagent](processes/assessmentagent.md): Coordinates Assessment Mode, the locked-down state that testing apps use on a Mac during an exam.
+- [AssetCache](processes/assetcache.md): Runs Content Caching, which keeps local copies of Apple-distributed software and content for faster downloads by other devices on the network.
+- [AssetCacheAgent](processes/assetcacheagent.md): Shows notifications from macOS content caching, which keeps local copies of Apple downloads for devices on your network.
+- [AssetCacheLocatorService](processes/assetcachelocatorservice.md): Finds Macs on the local network that run Content Caching, so this Mac can get Apple software and iCloud content locally.
+- [AssetCacheManagerService](processes/assetcachemanagerservice.md): Manages Content Caching, which lets a Mac keep local copies of Apple software and iCloud content for other devices.
+- [AssetCacheSubscriber](processes/assetcachesubscriber.md): Probably lets a device management service configure a Mac's content cache declaratively and receive its status.
+- [AssetCacheTetheratorService](processes/assetcachetetheratorservice.md): Supports sharing the Mac's internet connection with devices connected by USB. It is part of Content Caching.
+- [assetsubscriptiond](processes/assetsubscriptiond.md): Starts downloads of files macOS needs for its current configuration. Service name and entitlements link it to Siri and generative AI model files.
+- [assistant\_cdmd](processes/assistant_cdmd.md): Handles natural language understanding for Siri and other internal Apple teams, working out what a request means.
+- [assistant\_service](processes/assistant_service.md): Probably a per-user Siri helper that runs parts of requests, such as app actions and smart home commands.
+- [assistantd](processes/assistantd.md): The background daemon that enables Siri features for the logged-in user.
+- [Assistive Control](processes/assistive-control.md): Probably runs the on-screen panels for Switch Control and the Accessibility Keyboard, for controlling a Mac with switches, a pointer or dwelling.
+- [atrun](processes/atrun.md): Runs commands queued with at and batch once their start time has passed. Off by default in macOS.
+- [attentionawarenessd](processes/attentionawarenessd.md): Coordinates and schedules attention awareness requests from other software. Apple's man page says no more than that.
+- [AUCrashHandlerService](processes/aucrashhandlerservice.md): Probably an AudioToolbox helper that deals with crash reports for Audio Unit plug-ins. Apple does not document it.
+- [audioaccessoryd](processes/audioaccessoryd.md): Handles AirPods and other audio accessories for the logged-in user, including automatic switching between a Mac and an iPhone.
+- [audioanalyticsd](processes/audioanalyticsd.md): Collects and analyzes audio usage data for diagnostics and usage reporting, for users who opted in to reporting.
+- [AudioComponentRegistrar](processes/audiocomponentregistrar.md): Keeps the system's list of installed audio components, such as Audio Unit plug-ins, for apps that ask.
+- [AudioConverterHardenedService](processes/audioconverterhardenedservice.md): Probably converts audio between formats for other programs, in a separate, restricted process. Apple does not describe it publicly.
+- [AudioConverterService](processes/audioconverterservice.md): Probably converts or decodes audio, in a separate process, for apps that use Apple's AudioToolbox framework.
+- [audiomxd](processes/audiomxd.md): Manages which device gets the audio route, between this Mac and nearby Apple devices such as iPhones and iPads.
+- [AudiovisualThumbnailExtension](processes/audiovisualthumbnailextension.md): Built-in Quick Look extension that probably makes the video and audio thumbnails shown in Finder and other apps.
+- [auditd](processes/auditd.md): Manages log files of the old security audit system (OpenBSM), deprecated in macOS 11 and disabled since macOS 14.
+- [AuthBrokerAgent](processes/authbrokeragent.md): Manages user names and passwords for HTTP and HTTPS proxies, so apps using Apple's networking code can sign in.
+- [authd](processes/authd.md): Decides whether an app or service may perform a protected action, by checking requests against the macOS authorization database.
+- [AuthenticationServicesAgent](processes/authenticationservicesagent.md): Retrieves credentials, such as passwords and passkeys, when an app or browser requests sign-in through Apple's AuthenticationServices API.
+- [AuthKitUIMacService](processes/authkituimacservice.md): Probably shows Apple Account sign-in and verification windows for background processes that have no interface.
+- [authorizationhost](processes/authorizationhost.md): Performs the privileged tasks macOS Authorization Services needs when checking whether a login, unlock or administrator request is allowed.
+- [AuthorizationPromptService](processes/authorizationpromptservice.md): Probably shows the prompts asking whether an app may use protected data or features, for the privacy system (TCC).
+- [authtrampoline](processes/authtrampoline.md): Starts programs as root for an app or script after authorization, reportedly including AppleScript commands run "with administrator privileges".
+- [AutoFillPanelService](processes/autofillpanelservice.md): Probably shows the system AutoFill panel, which offers saved passwords, contact details and payment cards in app text fields.
+- [autofsd](processes/autofsd.md): Keeps automounted network folders up to date by running automount at startup and when the network configuration changes.
+- [automationmode-writer](processes/automationmode-writer.md): Turns macOS UI automation mode on or off for authorized, entitled clients.
+- [AutomationModeUI](processes/automationmodeui.md): Shows an on-screen watermark while UI automation is enabled and lets the user turn automation off.
+- [automountd](processes/automountd.md): Mounts and unmounts network file systems on demand for autofs, following automounter maps such as those in /etc/auto\_master.
+- [avatarsd](processes/avatarsd.md): Probably stores the user's Memoji and syncs them through iCloud for apps such as Messages.
+- [avbdeviced](processes/avbdeviced.md): Manages the persistent AVB (Audio Video Bridging) entities the Mac advertises to exchange audio and video with AVB devices over Ethernet.
+- [avconferenced](processes/avconferenced.md): Handles camera, audio and video streams for FaceTime calls, and probably other AVConference features such as Sidecar and iPhone Mirroring.
+- [axassetsd](processes/axassetsd.md): Probably manages text-to-speech voices and other assets for macOS accessibility features, and tells apps which voices are available.
+- [AXVisualSupportAgent](processes/axvisualsupportagent.md): Accessibility agent that reportedly owns the macOS 27.3 menu bar icon for apps controlling other apps.
+- [backgroundassets.user](processes/backgroundassets.user.md): Probably the per-user service behind Apple's Background Assets framework, which downloads and updates extra app and game content.
+- [BackgroundTaskManagementAgent](processes/backgroundtaskmanagementagent.md): Notifies each logged-in user, through a per-user copy, when software adds login items or other background tasks.
+- [backgroundtaskmanagementd](processes/backgroundtaskmanagementd.md): Tracks login items and background tasks, and applies the policy that decides whether each may run.
+- [backupd](processes/backupd.md): Time Machine's backup daemon, which creates backups and manages the backup history.
+- [backupd-helper](processes/backupd-helper.md): Schedules Time Machine backups and starts them when appropriate.
+- [BatteriesAvocadoWidgetExtension](processes/batteriesavocadowidgetextension.md): Probably supplies Apple's Batteries widget, which shows Mac and connected Bluetooth device battery levels on the desktop or in Notification Center.
+- [BatterySettingsIntentsExtension](processes/batterysettingsintentsextension.md): Probably provides Battery settings actions and controls, including power mode changes, to other parts of macOS, such as Shortcuts.
+- [betaenrollmentagent](processes/betaenrollmentagent.md): Sets and reads whether the Mac is enrolled in Apple's prerelease macOS updates, and in which beta program.
+- [betaenrollmentd](processes/betaenrollmentd.md): Background daemon of Apple's Seeding framework that reads and sets whether this Mac is enrolled in an Apple beta software program.
+- [BiomeAgent](processes/biomeagent.md): Passes real-time events from Biome, which records app and user activity in streams, to subscribing parts of macOS.
+- [biomed](processes/biomed.md): Runs the system-wide part of Biome, Apple's internal framework for recording device and app activity, passing events to system processes in real time.
+- [biomesyncd](processes/biomesyncd.md): Syncs Biome data, the macOS store of activity records, between devices registered to the same Apple account.
+- [biometrickitd](processes/biometrickitd.md): Supports biometric operations, which on a Mac means Touch ID fingerprint matching.
+- [BiometricsAndPasswordSettingsAppIntentsExtension](processes/biometricsandpasswordsettingsappintentsextension.md): Probably offers Touch ID & Password settings actions to App Intents features such as Shortcuts, Siri and Spotlight.
+- [bird](processes/bird.md): bird syncs iCloud Drive documents between the Mac and iCloud, including the Desktop and Documents folders if you sync them.
+- [BlueTool](processes/bluetool.md): Sets up the Mac's Bluetooth chip, running built-in setup scripts and handling chip firmware when bluetoothd asks.
+- [bluetoothaudiod](processes/bluetoothaudiod.md): Probably helps Bluetooth headsets and speakers work with calls, Siri and media playback. Apple publishes no description of it.
+- [bluetoothd](processes/bluetoothd.md): The macOS daemon that manages Bluetooth connections to keyboards, mice, headphones and nearby devices, and serves apps that use Bluetooth.
+- [BluetoothSettingsAppIntentsWidgetExtension](processes/bluetoothsettingsappintentswidgetextension.md): Probably supplies a Bluetooth control or widget, with its actions, to system surfaces such as Control Center.
+- [BluetoothSetupAssistant](processes/bluetoothsetupassistant.md): Shows the window that helps you pair Bluetooth accessories, such as a keyboard or mouse, with your Mac.
+- [BluetoothUIServer](processes/bluetoothuiserver.md): Shows Bluetooth dialogs, such as the "Connection Request" window that asks you to accept or reject a device.
+- [bluetoothuserd](processes/bluetoothuserd.md): Handles Bluetooth features of the logged-in user that the main daemon, bluetoothd, cannot handle because it runs as root.
+- [bookassetd](processes/bookassetd.md): Probably the background agent that downloads Apple Books purchases and manages the book files.
+- [bookdatastored](processes/bookdatastored.md): Probably the background agent that stores Apple Books data, such as reading history and collections, and syncs it through iCloud.
+- [BooksSpotlightExtension](processes/booksspotlightextension.md): Probably adds Books content to the Spotlight index so it can appear in Mac searches.
+- [bootinstalld](processes/bootinstalld.md): Installs system-provided packages while the Mac starts up, working with system\_installd and softwareupdated.
+- [bootpd](processes/bootpd.md): Apple's built-in DHCP and BOOTP server, which gives IP addresses to Internet Sharing devices and shared-network virtual machines.
+- [bosUpdateProxy](processes/bosupdateproxy.md): Probably passes software updates from macOS to bridgeOS, the separate system that runs on Apple T-series chips such as the T2.
+- [BTLEServer](processes/btleserver.md): Handles Bluetooth Low Energy (LE) features, per its man page; developers report it passes LE keyboard, mouse and remote input to macOS.
+- [BTLEServerAgent](processes/btleserveragent.md): Handles Bluetooth Low Energy features for the logged-in user, including AirPods audio for Siri and dictation.
+- [businessservicesd](processes/businessservicesd.md): Probably fetches and stores details about businesses, such as those you chat with through Messages for Business. Undocumented by Apple.
+- [calaccessd](processes/calaccessd.md): Coordinates calendar data access for the system and apps, and posts calendar notifications.
+- [CalculatorWidget](processes/calculatorwidget.md): Probably the widget extension of Apple's Calculator app, likely supplying a widget or control shown outside the app.
+- [CalendarAgentBookmarkMigrationService](processes/calendaragentbookmarkmigrationservice.md): Moves saved file bookmarks from an older Calendar background agent to its replacement at first login after a macOS update.
+- [CalendarIntentsExtension](processes/calendarintentsextension.md): Probably runs Calendar's App Intents, the actions and event data it offers to Siri, Shortcuts and other system features.
+- [CalendarWidgetExtension](processes/calendarwidgetextension.md): Probably supplies the content of Apple's Calendar widgets (Up Next, List and Month) on the desktop and in Notification Center.
+- [callhistoryd](processes/callhistoryd.md): Probably manages the Mac's list of recent phone and FaceTime calls and gives other Apple software access to it.
+- [CallHistoryPluginHelper](processes/callhistorypluginhelper.md): Probably a background helper for call history, with entitlements for protected call history storage, call history sync and contacts.
+- [CallHistorySyncHelper](processes/callhistorysynchelper.md): Probably syncs this Mac's call history with your other Apple devices through iCloud.
+- [callintelligenced](processes/callintelligenced.md): Apple's call intelligence server, which runs call intelligence features that its man page does not name.
+- [callservicesd](processes/callservicesd.md): Tracks call state on the Mac. FaceTime, relayed iPhone calls, and apps that use CallKit probably depend on it.
+- [callverificationd](processes/callverificationd.md): Probably handles Apple's call verification messages for the logged-in user, working with the Mac's phone call and Apple Account services.
+- [cameracaptured](processes/cameracaptured.md): Probably runs Apple's camera capture pipeline between camera hardware and the apps using it. Apple does not document it.
+- [cameraispd](processes/cameraispd.md): Probably runs the built-in camera on Apple silicon Macs, apparently linking its image signal processor (ISP) to the macOS camera system.
+- [cameraispdarwinsimd](processes/cameraispdarwinsimd.md): Probably part of the Mac's camera system, working with the image signal processor. Apple does not publicly describe it; its exact job is unknown.
+- [CampoRemoteService](processes/camporemoteservice.md): Draws parts of the Siri AI interface inside other apps, such as the Ask Siri field in a context menu. The Writing Tools hover prompt also connects to it.
+- [captiveagent](processes/captiveagent.md): Checks whether a network has a captive portal, the web login page of hotels, cafes and airports, and can log in or out.
+- [CategoriesService](processes/categoriesservice.md): Probably looks up an app's category through Apple's media services for other parts of macOS.
+- [cdpd](processes/cdpd.md): Reportedly handles iCloud Data Protection, which syncs the root keys of end-to-end encrypted iCloud data only between your own devices.
+- [CDsAndDvDsSettingsIntents](processes/cdsanddvdssettingsintents.md): Probably offers the CDs & DVDs settings as App Intents actions for system features such as Siri, Spotlight or Shortcuts.
+- [centaurid](processes/centaurid.md): Starts and manages Apple's N1 chip, which handles Wi-Fi, Bluetooth and Thread, and sends it firmware during startup.
+- [CFNetworkAgent](processes/cfnetworkagent.md): Runs proxy auto-configuration (PAC) scripts for apps using Apple's networking code. Apple's man page calls it the network compatibility daemon.
+- [cfprefsd](processes/cfprefsd.md): Reads, caches and saves settings of apps and macOS, which reach it through Apple's CFPreferences and NSUserDefaults programming interfaces.
+- [CGPDFService](processes/cgpdfservice.md): Core Graphics helper that handles PDF work for other processes, such as extracting PDF text for Spotlight's indexing workers.
+- [chronod](processes/chronod.md): Refreshes widgets on the desktop and in Notification Center on a schedule.
+- [ciphermld](processes/ciphermld.md): Runs Private Information Retrieval (PIR) and Private Encrypted Compute (PEC) lookups, which query a server without revealing the question to it.
+- [ckdiscretionaryd](processes/ckdiscretionaryd.md): Schedules legacy discretionary CloudKit operations: iCloud database work from apps that the system can run when it chooses.
+- [cksharingmanagementd](processes/cksharingmanagementd.md): Apple's daemon for CloudKit Sharing Participant Management; CloudKit sharing lets people share an app's iCloud data with other iCloud users.
+- [ClassKitAppIntents](processes/classkitappintents.md): Probably an app extension offering App Intents actions for ClassKit, Apple's framework for assigning school activities and reporting student progress to teachers.
+- [ClassroomDeviceExpert](processes/classroomdeviceexpert.md): Probably a background extension that offers Apple Classroom actions to the system through App Intents; no public source describes it.
+- [ClockAngel](processes/clockangel.md): Probably shows Clock app alarms and timers as system banners and Live Activities for the logged-in user.
+- [clocksyncd](processes/clocksyncd.md): Manages the Mac's clock and timing sources and connects apps to them, for features such as Precision Time Protocol (PTP) and USB SSAM.
+- [cloudd](processes/cloudd.md): Moves CloudKit data between the Mac and iCloud for Apple apps, iCloud Drive and third-party apps that sync through CloudKit.
+- [CloudKeychainProxy](processes/cloudkeychainproxy.md): Helps sync iCloud Keychain by passing sync data between the Mac's security code and iCloud key-value storage.
+- [cloudphotod](processes/cloudphotod.md): Handles all iCloud Photos activity on the Mac, including keeping the photo library in sync with iCloud.
+- [CloudSettingsSyncAgent](processes/cloudsettingssyncagent.md): Probably syncs some system settings between a user's Apple devices through iCloud; which ones is not known.
+- [cloudtelemetryd](processes/cloudtelemetryd.md): Apple's Cloud Telemetry Daemon, which handles system-wide telemetry events in the background.
+- [CMFSyncAgent](processes/cmfsyncagent.md): Keeps the blocked phone numbers and email addresses that Phone, FaceTime and Messages share, and appears to sync them through iCloud.
+- [colorsync.displayservices](processes/colorsync.displayservices.md): Provides ColorSync display services to WindowServer, which draws the screen, and loginwindow, which handles login.
+- [colorsync.useragent](processes/colorsync.useragent.md): Per-user background agent for ColorSync, the macOS color management system, reported to give apps the installed color profile list.
+- [colorsyncd](processes/colorsyncd.md): Background daemon for ColorSync, the macOS framework that manages color profiles for displays and other devices.
+- [com.apple.accessibility.mediaaccessibilityd](processes/com.apple.accessibility.mediaaccessibilityd.md): Handles access to media accessibility preferences, such as caption style, for apps and web pages, per a 2017 WebKit bug report.
+- [com.apple.AmbientDisplayAgent](processes/com.apple.ambientdisplayagent.md): Probably adapts the display picture to the light in the room; Apple does not document it.
+- [com.apple.appkit.xpc.openAndSavePanelService](processes/com.apple.appkit.xpc.openandsavepanelservice.md): Draws Open and Save dialogs in a separate process and gives sandboxed apps access to the files or folders you choose.
+- [com.apple.AppleUserHIDDrivers](processes/com.apple.appleuserhiddrivers.md): Apple's driver extension for standard input devices such as USB mice and keyboards, passing their reports to macOS as input events.
+- [com.apple.AppStoreDaemon.StorePrivilegedODRService](processes/com.apple.appstoredaemon.storeprivilegedodrservice.md): Undocumented by Apple; probably an App Store helper for On-Demand Resources, extra app content that Apple hosts separately from the app.
+- [com.apple.audio.DriverHelper](processes/com.apple.audio.driverhelper.md): Probably a Core Audio helper that checks audio driver plug-ins and reports which system services they need through the sandbox.
+- [com.apple.audio.SandboxHelper](processes/com.apple.audio.sandboxhelper.md): Probably handles sandboxed apps, such as GarageBand, loading Audio Units not marked sandbox safe, and remembers the user's approval.
+- [com.apple.BKAgentService](processes/com.apple.bkagentservice.md): Background helper for Apple Books. Its container holds the Books library, and Books shows its errors when a book fails to open.
+- [com.apple.CloudDocs.iCloudDriveFileProvider](processes/com.apple.clouddocs.iclouddrivefileprovider.md): Apple's File Provider extension for iCloud Drive, connecting it to the macOS system that shows, downloads and uploads cloud files in Finder.
+- [com.apple.CloudPhotosConfiguration](processes/com.apple.cloudphotosconfiguration.md): Probably a helper that reports and changes iCloud Photos setup, such as its status and which library is the system photo library.
+- [com.apple.CMExtensionBroker](processes/com.apple.cmextensionbroker.md): Probably helps Core Media find or connect to extensions running outside the app using them. No public source describes it.
+- [com.apple.cmio.registerassistantservice](processes/com.apple.cmio.registerassistantservice.md): Launches third-party camera extensions, relays their video to apps, enforces camera permission and reports which app uses which camera.
+- [com.apple.cmio.videodriverkithostextension](processes/com.apple.cmio.videodriverkithostextension.md): Probably the host connecting video capture and playback drivers built with Apple's VideoDriverKit to the Mac's camera and video system.
+- [com.apple.CodeSigningHelper](processes/com.apple.codesigninghelper.md): Security framework helper that returns a process's code location and, on request, its Info.plist, for code signing checks.
+- [com.apple.ColorSyncXPCAgent](processes/com.apple.colorsyncxpcagent.md): Probably a helper of ColorSync, Apple's color management system, that appears to do some color work; its exact task is undocumented.
+- [com.apple.DictionaryServiceHelper](processes/com.apple.dictionaryservicehelper.md): Probably a background helper for Dictionary Services, the macOS framework apps use to look up definitions. Apple does not document its job.
+- [com.apple.dock.external.extra.arm64](processes/com.apple.dock.external.extra.arm64.md): Loads Dock tile plug-ins from third-party apps, which customize an app's Dock icon and menu even when it is closed.
+- [com.apple.dock.extra](processes/com.apple.dock.extra.md): Dock helper that loads Dock tile plug-ins from Apple's apps, which can change an app's icon, badge or menu while closed.
+- [com.apple.DriverKit-IOUserDockChannelSerial](processes/com.apple.driverkit-iouserdockchannelserial.md): Probably an Apple driver outside the kernel that offers a serial connection over DockChannel, an Apple silicon hardware message queue.
+- [com.apple.DriverKit.AppleUserECM](processes/com.apple.driverkit.appleuserecm.md): Apple's generic driver for USB Ethernet adapters and hubs, including Realtek models. It runs outside the kernel.
+- [com.apple.FaceTime.FTConversationService](processes/com.apple.facetime.ftconversationservice.md): Probably a FaceTime helper that manages stored conversation data for the system's calling framework. Undocumented by Apple.
+- [com.apple.fskit.exfat](processes/com.apple.fskit.exfat.md): Apple's exFAT file system module, which reads and writes exFAT disks from user space instead of a kernel extension.
+- [com.apple.fskit.msdos](processes/com.apple.fskit.msdos.md): Apple's FSKit extension that lets macOS read and write FAT-formatted drives and disk images from user space, not the kernel.
+- [com.apple.geod](processes/com.apple.geod.md): Fetches and caches Apple Maps data, such as map tiles, for Maps and other apps that show Apple maps.
+- [com.apple.gpusw.ParavirtualizedGraphicsGPUTask](processes/com.apple.gpusw.paravirtualizedgraphicsgputask.md): Probably does GPU work on the host Mac for a macOS virtual machine, as a helper of Apple's ParavirtualizedGraphics framework.
+- [com.apple.hiservices-xpcservice](processes/com.apple.hiservices-xpcservice.md): Helper of Apple's HIServices framework that handles small app requests, such as reading preferences, revealing files in Finder and Caps Lock state.
+- [com.apple.ifdreader](processes/com.apple.ifdreader.md): Loads the driver bundle for a connected USB smart card reader, so macOS can use the reader and its card.
+- [com.apple.MobileAsset.DownloadService.Builtin](processes/com.apple.mobileasset.downloadservice.builtin.md): Probably downloads for mobileassetd, which fetches macOS system assets such as Apple Intelligence models, Siri voices and software update parts.
+- [com.apple.MobileInstallationHelperService](processes/com.apple.mobileinstallationhelperservice.md): Probably helps Apple's app installer stage iPhone and iPad style app bundles and set their ownership before installation.
+- [com.apple.MobileSoftwareUpdate.CleanupPreparePathService](processes/com.apple.mobilesoftwareupdate.cleanuppreparepathservice.md): Probably cleans up and prepares the update volume for macOS updates. One tester saw it run at each boot.
+- [com.apple.Notes.IntentsExtension](processes/com.apple.notes.intentsextension.md): Probably lets Siri and Shortcuts work with Apple Notes, for example to create or find notes, without its main window.
+- [com.apple.Notes.SpotlightIndexExtension](processes/com.apple.notes.spotlightindexextension.md): Probably the Notes extension that rebuilds the Spotlight index of your notes when the system asks.
+- [com.apple.Notes.WidgetExtension](processes/com.apple.notes.widgetextension.md): Probably supplies the content of Apple Notes widgets, which show a note or folder on the desktop or in Notification Center.
+- [com.apple.photos.ImageConversionService](processes/com.apple.photos.imageconversionservice.md): Probably converts images between formats in the background for Photos, for example HEIC pictures to JPEG.
+- [com.apple.podcasts.SpotlightIndexExtension](processes/com.apple.podcasts.spotlightindexextension.md): Probably the part of Apple Podcasts that adds shows and episodes to the Spotlight index.
+- [com.apple.quicklook.ThumbnailsAgent](processes/com.apple.quicklook.thumbnailsagent.md): Creates and caches the thumbnails that Finder and other apps show in place of generic file icons.
+- [com.apple.Safari.History](processes/com.apple.safari.history.md): Probably manages the logged-in user's Safari history and syncs it with other Apple devices through iCloud.
+- [com.apple.Safari.SafeBrowsing.Service](processes/com.apple.safari.safebrowsing.service.md): Updates the databases behind Safari's fraudulent website warnings, which Safari and other apps use to check for suspected phishing and malware sites.
+- [com.apple.SafariPlatformSupport.Helper](processes/com.apple.safariplatformsupport.helper.md): Helps macOS offer AutoFill in apps, such as one-time codes and passwords, starting on demand when a text field is used.
+- [com.apple.sbd](processes/com.apple.sbd.md): iCloud Secure Backup daemon that reportedly helps back up iCloud Keychain and other iCloud keys, encrypted, for recovery after device loss.
+- [com.apple.speech.speechsynthesisd](processes/com.apple.speech.speechsynthesisd.md): Turns text into speech for apps and macOS features, loading the voices that speak it.
+- [com.apple.StreamingUnzipService.privileged](processes/com.apple.streamingunzipservice.privileged.md): Unpacks macOS update downloads as they arrive, writing them into a protected folder that ordinary apps cannot change.
+- [com.apple.tonelibraryd](processes/com.apple.tonelibraryd.md): Probably manages ringtone and alert tone choices for apps such as FaceTime. Apple does not document it.
+- [com.apple.Virtualization.AppleVirtualPlatformIdentity](processes/com.apple.virtualization.applevirtualplatformidentity-applevirtualplatform.md): Probably gives each macOS virtual machine a device identity, based on the host's Secure Enclave, for iCloud and boot attestation.
+- [com.apple.Virtualization.AppleVirtualPlatformIdentity](processes/com.apple.virtualization.applevirtualplatformidentity-applevirtualplatformidentityservice.md): Probably gives macOS VMs their own device identity. One host log shows it requesting a client certificate during a VM app's DeviceCheck.
+- [com.apple.Virtualization.VirtualMachine](processes/com.apple.virtualization.virtualmachine.md): Runs a virtual machine for an app that uses Apple's Virtualization framework, doing much of the host's work for the guest.
+- [com.apple.WebKit.GPU](processes/com.apple.webkit.gpu.md): Draws web graphics and plays web media for Safari and other WebKit apps, separately from the web page processes.
+- [com.apple.WebKit.Networking](processes/com.apple.webkit.networking.md): Loads web content for Safari and other WebKit apps, and manages WebKit's disk cache and website storage.
+- [com.apple.WebKit.WebContent](processes/com.apple.webkit.webcontent.md): Loads web pages and runs their code for Safari and apps using WebKit. Safari typically uses one per tab.
+- [CommCenter](processes/commcenter.md): Part of Apple's CoreTelephony framework, it lets the Mac make and receive phone calls.
+- [commerce](processes/commerce.md): Background agent in Apple's private CommerceKit framework that handles purchases and store accounts for the App Store, music and books.
+- [communicationtrustd](processes/communicationtrustd.md): Probably keeps the blocked contacts list and tells apps such as Phone and FaceTime whether a caller or sender is blocked.
+- [companiond](processes/companiond.md): Apple's Companion Services daemon lets the Mac interact with companion devices; its man page does not say which devices or features.
+- [configd](processes/configd.md): Tracks the Mac's desired and actual network state, notifies apps of changes, and hosts agents for IP addresses, DNS, routes and proxies.
+- [configureLocalKDC](processes/configurelocalkdc.md): Creates the Mac's Local KDC, a small built-in Kerberos server, and the service principals local sharing services use for sign-in.
+- [ContactsCoreSpotlightExtension](processes/contactscorespotlightextension.md): Probably adds your contacts to the Core Spotlight index, and rebuilds those entries on system request, so Spotlight finds people.
+- [contactsd](processes/contactsd.md): Manages the Mac's contacts database, serves it to apps through Apple's Contacts API and does background maintenance.
+- [contactsdonationagent](processes/contactsdonationagent.md): Tracks recently used email addresses, phone numbers and locations so Maps, Messages and other apps can suggest them again.
+- [containermanagerd](processes/containermanagerd.md): Creates, removes and manages containers, the private data folders of sandboxed macOS apps and their plug-ins.
+- [containermanagerd\_system](processes/containermanagerd_system.md): Creates, removes and manages system containers, the directories macOS keeps for application bundles handled by the app installer daemon, appinstalld.
+- [ContainerMetadataExtractor](processes/containermetadataextractor.md): Probably reads the iCloud Drive details an app declares for its iCloud container and passes them to iCloud Drive's background service.
+- [ContainerMigrationService](processes/containermigrationservice.md): Probably moves an app's existing files into its App Sandbox container. Apple does not publicly describe this process.
+- [contentlinkingd](processes/contentlinkingd.md): Probably links notes to the webpages or app content they refer to, including the Quick Note reminder on returning.
+- [ContextService](processes/contextservice.md): Probably a Siri helper that analyzes text, such as language, dates and topics, for Apple's private ContextKit framework. Apple does not document it.
+- [ContextStoreAgent](processes/contextstoreagent.md): Probably the per-user agent of Apple's private CoreDuet framework, which handles records of device and app activity for other system features.
+- [contextstored](processes/contextstored.md): Probably tracks the Mac's current state, such as user activity and location, for CoreDuet, a private Apple framework for system services.
+- [ContinuityCaptureAgent](processes/continuitycaptureagent.md): Finds your iPhone and offers it to Mac apps as a camera for Continuity Camera.
+- [ControlCenter](processes/controlcenter.md): Runs Control Center and its menu bar controls, such as Wi-Fi, Bluetooth, sound and display, and listens for incoming AirPlay.
+- [ControlCenterHelper](processes/controlcenterhelper.md): Probably supports Control Center's Wi-Fi and camera video controls. Apple does not document it.
+- [ControlCenterSettingsIntents](processes/controlcentersettingsintents.md): Probably lets the system read and change Control Center and menu bar settings through App Intents, which underlies Shortcuts and Siri actions.
+- [ControlStrip](processes/controlstrip.md): ControlStrip provides the default system controls on the Touch Bar, above the keyboard on some MacBook Pro models.
+- [coreaudiod](processes/coreaudiod.md): The Core Audio system daemon, which connects apps to speakers, microphones, audio plug-ins and sound settings.
+- [coreautha](processes/coreautha.md): Shows the interface for LocalAuthentication, the framework apps use to confirm your identity with Touch ID or a password.
+- [coreauthd](processes/coreauthd.md): Runs Apple's LocalAuthentication service, which tracks authentication sessions and shows Touch ID and password prompts.
+- [corebrightnessd](processes/corebrightnessd.md): Manages Night Shift and, according to users and developers, also handles display and keyboard brightness.
+- [corecaptured](processes/corecaptured.md): Saves Wi-Fi logs to disk when a Wi-Fi failure is reported, then quits after one minute without log collection.
+- [coredatad](processes/coredatad.md): Handles iCloud (CloudKit) syncing for apps that store data with Apple's Core Data framework.
+- [coreduetd](processes/coreduetd.md): Probably the main CoreDuet daemon, which collects Mac and app usage data so macOS can make suggestions and time its work.
+- [coreidvd](processes/coreidvd.md): Manages identity verification operations in the background for the logged-in user, who should not launch it directly.
+- [coreimportd](processes/coreimportd.md): Probably a Spotlight helper that takes part in importing content into the logged-in user's search index. Apple does not document it.
+- [corekdld](processes/corekdld.md): Supports Apple Pay and FairPlay, Apple's media copy protection. Apple's manual says it is not meant to be started by hand.
+- [CoreLocationAgent](processes/corelocationagent.md): Shows the prompts asking whether an app, daemon or widget may use your Mac's location.
+- [corercd](processes/corercd.md): Probably the background service for CoreRC, an Apple framework it links; no public source found says what it does.
+- [corerepaird](processes/corerepaird.md): Probably the background service behind Repair Assistant and parts checks, apparently handling calibration and pairing of replaced hardware parts.
+- [coreservicesd](processes/coreservicesd.md): Provides various services for Apple's CoreServices frameworks, used by apps and macOS. Apple's manual page says it must not be terminated.
+- [CoreServicesUIAgent](processes/coreservicesuiagent.md): Shows Launch Services and Gatekeeper dialogs, such as new download checks, app launch errors and the default browser prompt.
+- [corespeechd](processes/corespeechd.md): Listens on the microphone for "Siri" or "Hey Siri", checks whether it was really spoken, and handles its voice training.
+- [corespeechd\_system](processes/corespeechd_system.md): System-level daemon of Apple's private CoreSpeech framework, reported to capture Dictation audio and listen for the Siri trigger phrase.
+- [CoreSpeechXPC](processes/corespeechxpc.md): Probably a helper in Apple's private CoreSpeech framework that handles speech models for Siri and its voice trigger; undocumented by Apple.
+- [corespotlightd](processes/corespotlightd.md): Probably maintains and searches the Core Spotlight indexes, where apps such as Notes store their own content for Spotlight.
+- [CoreSpotlightService](processes/corespotlightservice.md): Probably a per-user helper for Core Spotlight, which lets apps add their content to an on-device search index.
+- [corestoraged](processes/corestoraged.md): Manages CoreStorage volumes, the older macOS volume layer used for encrypted Mac OS Extended (HFS+) disks and older Fusion Drives.
+- [corestoragehelperd](processes/corestoragehelperd.md): Probably a root helper linking CoreStorage, Apple's older volume manager, with EFILogin's FileVault startup login data; undocumented by Apple.
+- [coresymbolicationd](processes/coresymbolicationd.md): Manages the system cache of debug symbols for OS libraries and other programs, so tools can show readable function names.
+- [CoreThreadCommissionerServiced](processes/corethreadcommissionerserviced.md): Probably the helper behind Apple's ThreadNetwork framework, which appears to let apps store and read credentials for Thread smart home networks.
+- [countryd](processes/countryd.md): Estimates the Mac's current country from location, mobile country code and nearby Wi-Fi access points, for other system software.
+- [CrashReporterSupportHelper](processes/crashreportersupporthelper.md): XPC service that provides functions, which Apple does not specify, to the CrashReporterSupport framework.
+- [CredentialProviderExtensionHelper](processes/credentialproviderextensionhelper.md): Probably finds installed password manager extensions, so that Safari and system AutoFill can offer their passwords and passkeys.
+- [cron](processes/cron.md): Runs scheduled commands from crontab files, checking every minute whether one is due.
+- [cryptexd](processes/cryptexd.md): Manages cryptexes, sealed disk images that hold Safari, WebKit and other replaceable parts of macOS.
+- [CSCSupportd](processes/cscsupportd.md): Daemon that listens for requests to return a system property; Apple's manual does not say which or who asks.
+- [csnameddatad](processes/csnameddatad.md): Probably the background service behind CSNamedData, a CoreServices store that shares small pieces of data under named keys between processes.
+- [csrutil](processes/csrutil.md): Shows and changes System Integrity Protection (SIP) settings. A launchd job, com.apple.csrutil.report, also runs it as root.
+- [CSUserAgent](processes/csuseragent.md): Probably handles saved passwords for encrypted Core Storage volumes; named on the keychain prompt when macOS tries to unlock one.
+- [ctkahp](processes/ctkahp.md): Apple's CryptoTokenKit agent, which performs smart card tasks for users and gives authentication hints to other parts of macOS.
+- [ctkbind](processes/ctkbind.md): Pairs a smart card with a Mac user account by linking the user to a public key on the card, for login.
+- [ctkd](processes/ctkd.md): Loads smart card token drivers, keeps token sessions open, and connects smart cards to the rest of macOS.
+- [cups-lpd](processes/cups-lpd.md): Receives print jobs from older computers over the LPD protocol, passes them to CUPS, and reports printer status back.
+- [cupsd](processes/cupsd.md): The macOS print scheduler accepts jobs, keeps printer queues, and runs the programs that prepare and send each job.
+- [CursorUIViewService](processes/cursoruiviewservice.md): Reported to draw indicators at the text cursor, such as Caps Lock and input language. Not part of the Cursor code editor.
+- [CVMCompiler](processes/cvmcompiler-opengl.md): Compiles for CVMServer, the system service that turns OpenGL shaders into native code when an app renders them on the CPU.
+- [CVMCompiler](processes/cvmcompiler-opengl-2.md): Core Virtual Machine Compiler, a short-lived helper in Apple's OpenGL framework that carries out tasks from CVMServer.
+- [CVMServer](processes/cvmserver.md): Root system daemon that compiles OpenGL shaders into native code when an app draws OpenGL on the CPU.
+- [dasd](processes/dasd.md): Decides when macOS background jobs, such as automatic backups and maintenance, run, based on heat, power and device activity.
+- [dataaccessd](processes/dataaccessd.md): Syncs calendar data between your Mac and calendar servers.
+- [DataDetectorsLocalSources](processes/datadetectorslocalsources.md): Manages the private, per-user content used by Data Detectors, which finds dates, locations and phone numbers in text.
+- [DataDetectorsSourceAccess](processes/datadetectorssourceaccess.md): Controls access to the content of the dynamic data sources that Data Detectors uses. Data Detectors finds things like dates, addresses and phone numbers in text.
+- [datastored](processes/datastored.md): Probably stores or hands out data for other Apple software; no public source we found explains it.
+- [DateTimeIntentsExtension](processes/datetimeintentsextension.md): Probably offers Date & Time settings, such as the clock and time zone, as system actions through Apple's App Intents framework.
+- [dbtelemetryd](processes/dbtelemetryd.md): Probably a background daemon that gathers SQLite performance or usage data and passes it to Apple's analytics system.
+- [deleted](processes/deleted.md): Apple's cache management daemon tracks purgeable disk space and asks other services to clear caches when a volume runs low.
+- [deleted\_helper](processes/deleted_helper.md): Root helper of deleted, the CacheDelete daemon, that deletes purgeable files on APFS volumes when macOS needs free space.
+- [DesktopServicesHelper](processes/desktopserviceshelper.md): Copies files for the Finder and handles operations needing elevated rights, such as moving protected files, setting permissions and Trash work.
+- [DesktopServicesScriptingHelper](processes/desktopservicesscriptinghelper.md): Probably a root helper for scripted file operations, such as deletes; Apple does not document it.
+- [DesktopSettingsIntents](processes/desktopsettingsintents.md): Probably lets Shortcuts, widgets or other system features read and change Desktop & Dock settings, such as Stage Manager.
+- [destinationd](processes/destinationd.md): Probably a Maps background agent that collects likely destinations and predicts your next one for suggestions in Maps.
+- [devicecheckd](processes/devicecheckd.md): Handles DeviceCheck and App Attest requests, which let an app prove to its server that it is genuine.
+- [DeviceConfigurationAgent](processes/deviceconfigurationagent.md): Saves configurations that system components define for the logged-in user, and notifies interested processes when they change.
+- [deviceconfigurationd](processes/deviceconfigurationd.md): Stores the configurations that system components define and tells interested processes when they change.
+- [DeviceConfigurationSubscriber](processes/deviceconfigurationsubscriber.md): Probably applies certain device management configurations for Apple's declarative device management system. Apple does not document it.
+- [deviceinterfaced](processes/deviceinterfaced.md): Gives Apple's restore software low-level Debug USB access to a connected iPhone, iPad or Mac in DFU mode.
+- [devicerecoveryd](processes/devicerecoveryd.md): Probably the background service behind Recovery Assistant, the macOS recovery tool that looks for startup problems and tries to repair them. Apple does not document the process itself.
+- [DFRHUD](processes/dfrhud.md): Accessibility helper that users tie to Touch Bar zoom, which shows an enlarged MacBook Pro Touch Bar on the main screen.
+- [dhcp6d](processes/dhcp6d.md): A small DHCPv6 server that gives network settings, but not IPv6 addresses, to devices using this Mac's Internet Sharing.
+- [diagnosticd](processes/diagnosticd.md): Delivers live messages from the macOS unified logging system to Console and the log stream command.
+- [diagnosticextensionsd](processes/diagnosticextensionsd.md): Gathers diagnostic files for Apple's feedback reporting tools, in the background for the logged-in user.
+- [Diagnostics Reporter](processes/diagnostics-reporter.md): Asks the user to send feedback and diagnostic logs to Apple after a kernel panic or certain serious crashes. Its manual page says it prompts on seed and internal builds.
+- [diagnostics\_agent](processes/diagnostics_agent.md): Collects and logs diagnostics and usage data in your user session, and periodically starts sending it to Apple if you agreed.
+- [diagnosticservicesd](processes/diagnosticservicesd.md): An Apple background service that supports reporting analytics and diagnostics.
+- [diagnosticspushd](processes/diagnosticspushd.md): Background process that manages push notifications for Apple Support diagnostic flows and is started by macOS itself.
+- [DictationIM](processes/dictationim.md): Runs the on-screen part of system-wide Dictation and carries out recognized spoken commands.
+- [digest-service](processes/digest-service.md): Server-side helper for digest protocols in the GSS-API suite that checks NTLM logins to services on this Mac.
+- [dirhelper](processes/dirhelper.md): Creates special system directories that users lack permission to create, and reportedly deletes old temporary files under /var/folders daily.
+- [DiskArbitrationAgent](processes/diskarbitrationagent.md): Shows on-screen disk alerts, such as "Disk Not Ejected Properly" and the message that an attached disk is not readable.
+- [diskarbitrationd](processes/diskarbitrationd.md): Watches for disks and file systems, notifies apps, and controls how volumes mount and which program may claim a disk.
+- [diskimages-helper](processes/diskimages-helper.md): Probably attaches disk images, such as DMG files, for Apple's DiskImages framework, and reads and writes their contents.
+- [diskimagesiod](processes/diskimagesiod.md): Reads and writes attached disk images, such as an opened .dmg file, as part of Apple's DiskImages2 framework.
+- [diskimagespawner](processes/diskimagespawner.md): Probably a root helper that starts disk image work for other parts of macOS; no Apple documentation or public description was found.
+- [diskmanagementstartup](processes/diskmanagementstartup.md): Does startup cleanup and configuration for DiskManagement, the macOS disk management framework, and its daemon, diskmanagementd.
+- [DiskManagementSubscriber](processes/diskmanagementsubscriber.md): Applies an organization's external and network storage rules on a managed Mac, and reports whether FileVault is on.
+- [diskspaced](processes/diskspaced.md): Checks free disk space and shows the notifications that your disk is almost full or full.
+- [DiskUnmountWatcher](processes/diskunmountwatcher.md): Removes the cached credentials kept for a mount point when its volume is unmounted.
+- [DisplayControls](processes/displaycontrols.md): Probably supplies Control Center's display-related controls, such as brightness. No Apple documentation or outside write-up was found.
+- [displaypolicyd](processes/displaypolicyd.md): Probably applies system rules for displays and GPUs, such as which GPU dual-GPU Macs use. Apple does not document it.
+- [distnoted](processes/distnoted.md): Runs the distributed notification server, which passes short broadcast messages between running apps and processes that registered for them.
+- [dmd](processes/dmd.md): Backs Apple's private DeviceManagement framework, the internal macOS code for managing a device, per its man page.
+- [Dock](processes/dock.md): Provides the bar of app, folder and window icons, hosts Mission Control and takes part in switching between Spaces.
+- [DockControls](processes/dockcontrols.md): Apple app extension inside Dock.app that probably supplies the Dock's controls to Control Center and the menu bar.
+- [DockHelper](processes/dockhelper.md): Probably does work for the Dock in a separate process; Apple does not document its exact job.
+- [DoNotDisturbAppIntents](processes/donotdisturbappintents.md): Probably offers Focus and Do Not Disturb actions to features such as Shortcuts and Siri through Apple's App Intents framework.
+- [donotdisturbd](processes/donotdisturbd.md): Manages Do Not Disturb and its configuration, part of Focus on current macOS.
+- [doubleagentd](processes/doubleagentd.md): Reads and changes AppleDouble files for the kernel, which hold extended attributes on disks without native support, such as MS-DOS (FAT) and ExFAT.
+- [dprivacyd](processes/dprivacyd.md): Runs Apple's differential privacy system, adding random noise to usage statistics and preparing reports for Apple when analytics sharing is on.
+- [dtfetchsymbolsd](processes/dtfetchsymbolsd.md): Copies symbol cache files from a device to the host computer, so a debugger there can show readable names in backtraces.
+- [duetexpertd](processes/duetexpertd.md): Predicts which apps and actions you may want next, and feeds suggestions and other personalized macOS features.
+- [DumpGPURestart](processes/dumpgpurestart.md): Probably writes a diagnostic report after macOS resets an unresponsive graphics processor.
+- [DumpPanic](processes/dumppanic.md): Checks at every startup for a kernel panic and, if there was one, writes a panic report from the saved data.
+- [DumpPanicRecoveryOS](processes/dumppanicrecoveryos.md): Probably turns kernel panic data connected with recoveryOS into a panic report. Apple does not appear to document it.
+- [Dwell Control](processes/dwell-control.md): Probably runs Dwell, the accessibility feature that clicks, drags or scrolls when the pointer rests on an item.
+- [dynamic\_pager](processes/dynamic_pager.md): Tells the kernel what base name to use for virtual memory swap files and clears old ones at boot.
+- [eapolcfg\_auth](processes/eapolcfg_auth.md): Makes privileged changes to 802.1X (EAPOL) network login settings for authorized processes, such as the credentials used in system mode.
+- [EAUpdaterService](processes/eaupdaterservice.md): Probably updates the firmware of accessories that use Apple's External Accessory framework; Apple does not document it.
+- [ecosystemagent](processes/ecosystemagent.md): Shows notices to the logged-in user for the system daemon ecosystemd, such as a warning about Intel-based apps.
+- [ecosystemanalyticsd](processes/ecosystemanalyticsd.md): Analyzes which frameworks and APIs third-party apps use, for reports that Apple uses to improve its products.
+- [ecosystemd](processes/ecosystemd.md): Tracks when apps use certain macOS functionality, can have the user notified, and collects information Apple uses to improve products.
+- [efilogin-helper](processes/efilogin-helper.md): Probably builds the text and images for the FileVault login screen that Intel Macs show before macOS starts.
+- [eligibilityd](processes/eligibilityd.md): Works out which macOS features are available on this Mac. Apple says users should not launch it by hand.
+- [endpointsecurityd](processes/endpointsecurityd.md): Starts security apps' Endpoint Security system extensions and monitors the health of their clients.
+- [enhancedloggingd](processes/enhancedloggingd.md): Collects diagnostic files for Apple Support and, on macOS 27, runs log collection sessions that organizations start for AppleCare cases.
+- [eoshostd](processes/eoshostd.md): Probably the Mac-side helper for the embedded operating system on Apple's companion chip; undocumented by Apple and unexplained in any source found.
+- [erasecontentsettingshelperd](processes/erasecontentsettingshelperd.md): Probably the privileged helper for Erase All Content and Settings, which wipes user data, settings and apps but keeps macOS.
+- [EscrowSecurityAlert](processes/escrowsecurityalert.md): Probably shows alerts when your iCloud Keychain recovery (escrow) record needs attention, such as creating a new security code.
+- [exchangenotesd](processes/exchangenotesd.md): Probably syncs notes between Apple's Notes app and Microsoft Exchange accounts with Notes turned on.
+- [exchangesyncd](processes/exchangesyncd.md): Syncs Microsoft Exchange and Microsoft 365 accounts set up in macOS; user reports tie it mainly to calendar sync.
+- [ExpansionSlotNotification](processes/expansionslotnotification.md): Probably posts notifications about PCIe expansion cards, such as a card in a poor slot.
+- [ExtensibleSSOSubscriber](processes/extensiblessosubscriber.md): Probably applies Extensible Single Sign-On settings that an organization sends to a managed Mac through declarative device management.
+- [facetimemessagestored](processes/facetimemessagestored.md): Stores carrier voicemails, Live Voicemails and FaceTime video messages for the logged-in user, including copies the Mac Phone app shows.
+- [FaceTimeNotificationService](processes/facetimenotificationservice.md): Helps show FaceTime's incoming call notification, according to one third-party developer project. Apple does not document it.
+- [FaceTimeNotificationViewBridgeService](processes/facetimenotificationviewbridgeservice.md): Probably supplies the FaceTime and phone call notification views shown through Notification Center.
+- [fairplayd](processes/fairplayd.md): Background daemon for FairPlay, Apple's copy protection. It helps control access to protected streams, and its launchd services and entitlements also tie it to App Store and Apple Arcade apps.
+- [fairplaydeviceidentityd](processes/fairplaydeviceidentityd.md): Probably manages the device identity that Apple's FairPlay copy protection uses, with keys held by the system.
+- [familycircled](processes/familycircled.md): Background agent for Apple's Family Sharing that tracks your family group, its members and its invitations.
+- [FamilyControlsAgent](processes/familycontrolsagent.md): Handles app requests for permission to use Apple's Screen Time API and stores the resulting authorization.
+- [FamilyIntents](processes/familyintents.md): Probably a sandboxed Apple extension that offers Family Sharing actions or data to system features through App Intents, the framework behind Shortcuts and Siri actions.
+- [familynotificationd](processes/familynotificationd.md): Probably shows Family Sharing notifications for the logged-in user, on behalf of Apple's private family frameworks.
+- [fbahelperd](processes/fbahelperd.md): Root helper for Apple's Feedback Assistant that gathers logs and runs diagnostic tools needing administrator rights, for bug reports to Apple.
+- [FDERecoveryAgent](processes/fderecoveryagent.md): Sends encrypted FileVault recovery key information to Apple if you chose to store the key there and the first attempt failed.
+- [FeatureAccessAgent](processes/featureaccessagent.md): Manages iCloud subscription status in the background, according to its Apple man page.
+- [feedbackd](processes/feedbackd.md): Background agent that launches Apple's feedback tools, such as Feedback Assistant.
+- [filecoordinationd](processes/filecoordinationd.md): Coordinates file access between processes, so that two do not act on the same file at once. Serves Foundation's NSFileCoordinator class.
+- [filederivatived](processes/filederivatived.md): Extracts text and index data from your files for macOS indexing and intelligence features.
+- [fileproviderd](processes/fileproviderd.md): Coordinates file listing and property lookup between macOS and the file provider extensions of iCloud Drive and other cloud storage apps.
+- [FileSystemUIAgent](processes/filesystemuiagent.md): Probably the per-user helper that shows KernelEventAgent's file system messages, such as disk full or unresponsive file server notices.
+- [filevaultd](processes/filevaultd.md): Probably a per-user FileVault helper that handles recovery keys and the account credentials tied to them. Apple does not document it.
+- [financed](processes/financed.md): Background part of Apple's FinanceKit framework that helps passd manage Apple Pay and Wallet operations.
+- [Finder](processes/finder.md): The Mac's file manager shows files, folders, connected drives and servers in windows, where you open and organize them.
+- [findmybeaconingd](processes/findmybeaconingd.md): Manages the Mac's own Find My beaconing, the Bluetooth signal that lets nearby Apple devices help locate it when offline.
+- [findmydevice-user-agent](processes/findmydevice-user-agent.md): The per-user background agent for Find My Mac, run in the logged-in user's session.
+- [findmydeviced](processes/findmydeviced.md): The daemon for Find My Mac, the iCloud feature that locates, locks or erases a missing Mac.
+- [FindMyDeviceSharedConfigurationXPCService](processes/findmydevicesharedconfigurationxpcservice.md): Probably handles configuration shared between Find My components. Apple does not document it.
+- [findmylocateagent](processes/findmylocateagent.md): Probably handles location sharing with people in Find My; Apple's man page only calls it a Find My user agent.
+- [FindMyMacd](processes/findmymacd.md): Probably the root daemon behind Find My Mac; it appears to handle privileged parts, such as locking and NVRAM state.
+- [FindMyMacMessenger](processes/findmymacmessenger.md): Probably shows Find My Mac's on-screen messages and alerts, such as the one when you play a sound on a lost Mac.
+- [FindMyNotificationsService](processes/findmynotificationsservice.md): Probably prepares incoming Find My alerts about people, devices and items before they appear, and can hold one back.
+- [FindMyWidgetItems](processes/findmywidgetitems.md): Probably the Find My widget extension that supplies the Items widget, which shows where an AirTag or other item is.
+- [FindMyWidgetPeople](processes/findmywidgetpeople.md): Probably the Find My app's extension for the People widget, which shows where friends who share their location are.
+- [Firewall](processes/firewall.md): Handles user authentication for the macOS Application Firewall, which controls incoming connections to apps.
+- [FolderActionsDispatcher](processes/folderactionsdispatcher.md): Starts the attached script or Automator workflow when a watched folder changes, and controls access to Folder Actions settings.
+- [followupd](processes/followupd.md): Runs CoreFollowUp, which lets parts of macOS post account and setup reminders, such as "Verify your Apple ID", in System Settings.
+- [FollowUpUI](processes/followupui.md): Probably shows the windows for CoreFollowUp, Apple's private framework behind follow-up prompts such as "Verify your Apple ID".
+- [fontd](processes/fontd.md): Registers fonts and makes them available to the system and apps.
+- [fontmover](processes/fontmover.md): Moves font files for the font server, fontd; a security researcher's analysis says it copies them into /Library/Fonts.
+- [FontRegistryUIAgent](processes/fontregistryuiagent.md): Probably shows windows or prompts for the macOS font registry, which tracks the fonts available to apps.
+- [FontValidator](processes/fontvalidator.md): Checks font files for errors, for Font Book and for the App Store's check of fonts inside submitted apps.
+- [fontworker](processes/fontworker.md): Registers and validates fonts so that macOS and apps can use them.
+- [fpassetmanagerd](processes/fpassetmanagerd.md): Probably fetches and stores signed asset bundles, including certificate information, for FairPlay, Apple's copy protection system for media and apps.
+- [FPCKService](processes/fpckservice.md): Checks files in iCloud Drive and other cloud folders against File Provider's records and can repair mismatches.
+- [frauddefensed](processes/frauddefensed.md): Probably checks incoming messages for spam and fraud, looks up senders, and sends junk reports to Apple. Undocumented by Apple.
+- [fseventsd](processes/fseventsd.md): Records file and folder changes on each volume and notifies apps that watch them, as part of File System Events (FSEvents).
+- [fskit\_agent](processes/fskit_agent.md): Per-user helper for FSKit, Apple's system for file systems as app extensions. It reports available and enabled modules to fskitd and launches them.
+- [fskit\_helper](processes/fskit_helper.md): Probably opens disk devices for fskitd, the main daemon of FSKit, Apple's system for user-space file systems.
+- [fskitd](processes/fskitd.md): Manages mounting of user space file systems through Apple's FSKit, passing kernel requests to the programs that serve those volumes.
+- [ftp-proxy](processes/ftp-proxy.md): Relays old-style FTP connections redirected by the packet filter (pf), helping data connections get through network address translation.
+- [fudHelperAgent](processes/fudhelperagent.md): Probably notifies the logged-in user about Apple accessory firmware updates for the MobileAccessoryUpdater system.
+- [GameCenterSettingsSearchExtension](processes/gamecentersettingssearchextension.md): Probably makes Game Center settings findable in search, such as in System Settings. No public source describes it.
+- [gamecontrolleragentd](processes/gamecontrolleragentd.md): Probably the per-user helper of Apple's Game Controller system, appearing to work for the main service, gamecontrollerd.
+- [GameControllerConfigService](processes/gamecontrollerconfigservice.md): Reads game controller configuration files for gamecontrollerd, the system's game controller daemon, and manages background updates of that data.
+- [gamecontrollerd](processes/gamecontrollerd.md): Shares connected game controllers among apps that use Apple's GameController framework.
+- [GameControllerSettingsIntents](processes/gamecontrollersettingsintents.md): Probably exposes Game Controllers settings as App Intents for Shortcuts, Siri and Spotlight. No public description was found.
+- [gamed](processes/gamed.md): Runs Game Center sign-in, profiles, friends, achievements, leaderboards, invitations and multiplayer matchmaking for games that use Apple's GameKit.
+- [GameOverlayUI](processes/gameoverlayui.md): Probably draws Game Overlay, the panel opened over a full-screen game with Command-Esc or the menu bar's Game icon.
+- [GamePolicyAgent](processes/gamepolicyagent.md): Helps the system daemon gamepolicyd run Game Mode. It watches for running games, helps adjust system resources for them, and manages the related on-screen controls.
+- [gamepolicyd](processes/gamepolicyd.md): Runs Game Mode, watching for running games and giving them priority over background work for system resources.
+- [gamesaved](processes/gamesaved.md): Probably the background helper for Apple's GameSave framework, which syncs game saves between devices through iCloud Drive.
+- [generativeexperiencesd](processes/generativeexperiencesd.md): Powers Apple Intelligence features such as summaries and text composition. Researchers found it receives every app's Apple Intelligence requests first.
+- [GenerativeExperiencesSafetyInferenceProvider](processes/generativeexperiencessafetyinferenceprovider.md): Probably runs the safety models that check Apple Intelligence requests, and perhaps results, for harmful or sensitive content.
+- [geoanalyticsd](processes/geoanalyticsd.md): Probably handles usage analytics for GeoServices, Apple's framework behind maps and place lookups. We found no public Apple description.
+- [geodMachServiceBridge](processes/geodmachservicebridge.md): Probably lets macOS storage cleanup ask GeoServices, Apple's map and location framework, to shrink its cached data when space is needed.
+- [getty](processes/getty.md): Opens a terminal line, shows a login prompt and passes the user name to the login program.
+- [gputoolsserviced](processes/gputoolsserviced.md): Advertises services that Apple's GPU Debugger and developer tools use to capture and inspect an app's Metal graphics work.
+- [griddatad](processes/griddatad.md): Probably supplies local electricity grid data to macOS features such as Grid Forecast in the Home app. Undocumented by Apple.
+- [GSSCred](processes/gsscred.md): Stores, renews and controls session access to the sign-in credentials that apps use through GSS-API, such as Kerberos tickets.
+- [gssd](processes/gssd.md): Gives the macOS kernel access to the Generic Security Services API for authenticated sessions, such as Kerberos sign-in for NFS mounts.
+- [guidedbrowsingd](processes/guidedbrowsingd.md): Brokers requests to start a Guided Browsing session in Safari; Apple's man page does not say what that is.
+- [handwritingd](processes/handwritingd.md): Probably recognizes handwriting for other Apple software; Apple does not appear to document it.
+- [hdiejectd](processes/hdiejectd.md): Manages attaching and ejecting of disk images. It starts on demand and exits soon after the last image is gone.
+- [heard](processes/heard.md): Apple's hearing accessibility agent, tied by user reports and scripts to Background Sounds; entitlements suggest Bluetooth hearing device support too.
+- [helpd](processes/helpd.md): Registers the Help books of macOS and installed apps and keeps the indexes that the help viewer uses.
+- [hidd](processes/hidd.md): Apple's helper for the HID (human interface device) libraries, run in Apple's published macOS job for keyboard, mouse and other input preferences.
+- [historicalaudiod](processes/historicalaudiod.md): Probably buffers recent microphone audio for features that need sound from just before they start. Apple says only that it serves Core Audio.
+- [homed](processes/homed.md): The home services daemon. It manages the state of your home and controls HomeKit accessories.
+- [homeenergyd](processes/homeenergyd.md): Apple's Home Energy Daemon manages home energy and its interaction with Home, according to its man page.
+- [HomeEnergyWidgetsExtension](processes/homeenergywidgetsextension.md): Probably supplies the Home app's energy widgets on the Mac, such as Grid Forecast or home electricity usage.
+- [homeeventsd](processes/homeeventsd.md): Probably handles Apple Home (HomeKit) event data and syncs it through iCloud. Apple does not document it.
+- [HomeWidget](processes/homewidget.md): Probably runs the Home app's widgets for viewing and controlling smart home accessories.
+- [HomeWidgetIntentsExtension](processes/homewidgetintentsextension.md): Probably runs the actions behind Apple's Home widgets, such as controlling a smart home accessory without opening the Home app.
+- [HostInferenceProviderService](processes/hostinferenceproviderservice.md): Probably links Apple's on-device model management system to an inference service over a remote connection. Apple does not document it.
+- [httpd-wrapper](processes/httpd-wrapper.md): Starts macOS's built-in Apache web server: it can load environment variables from a settings file, then replaces itself with httpd.
+- [HubbleBlastDoorService](processes/hubbleblastdoorservice.md): Probably a sandboxed helper that parses untrusted Messages data for Apple's BlastDoor protection. No source found explains its Hubble part.
+- [hybridsearchd](processes/hybridsearchd.md): Powers on-device search, according to its man page, running in the background as the logged-in user.
+- [icdd](processes/icdd.md): Image Capture's discovery daemon, which matches connected cameras, scanners and other image devices with the right driver modules.
+- [icloudmailagent](processes/icloudmailagent.md): Probably the background helper that sorts iCloud Mail messages into categories such as Primary, Transactions, Updates and Promotions, and keeps that sorting in sync for Mail.
+- [iCloudNotificationAgent](processes/icloudnotificationagent.md): Probably handles iCloud account notices, such as storage and subscription messages. We found no public description from Apple.
+- [iCloudUserNotificationsd](processes/icloudusernotificationsd.md): Probably shows system notifications about the user's iCloud account; Apple does not describe it publicly.
+- [icloudwebd](processes/icloudwebd.md): Backs iCloud Web features and probably helps your Mac answer iCloud.com searches of iCloud Drive and Photos.
+- [iconservicesagent](processes/iconservicesagent.md): Generates the icon images macOS displays, using resources from app bundles and the system.
+- [iconservicesd](processes/iconservicesd.md): Adds and removes images in the shared macOS icon cache, so that apps such as Finder can show icons quickly.
+- [identityservicesd](processes/identityservicesd.md): Runs Apple Identity Services (IDS), linking apps such as Messages to Apple's push service for iMessage, FaceTime and Continuity.
+- [IDSBlastDoorService](processes/idsblastdoorservice.md): Probably the isolated helper that checks untrusted data arriving through Apple Identity Services (IDS), making attacks by malicious messages harder.
+- [IDSRemoteURLConnectionAgent](processes/idsremoteurlconnectionagent.md): Probably makes web requests for Apple's Identity Services (IDS), behind iMessage and FaceTime identity. No source found describes it.
+- [ifcstart](processes/ifcstart.md): Rebuilds the cache files of macOS's international components at boot, started by launchd.
+- [imagent](processes/imagent.md): Background agent for Messages that receives iMessages, hands them off for safe parsing and storage, and sends delivery receipts.
+- [imageplaygroundd](processes/imageplaygroundd.md): Generates images in the background and gathers assets for Image Playground, Apple's image creation feature.
+- [ImageThumbnailExtension](processes/imagethumbnailextension.md): Makes the thumbnails of image files, including camera RAW photos, that Finder shows in place of generic icons.
+- [IMAutomaticHistoryDeletionAgent](processes/imautomatichistorydeletionagent.md): Probably removes old Messages conversations and attachments when "Keep messages" is not Forever. No Apple page naming it was found.
+- [IMDPersistenceAgent](processes/imdpersistenceagent.md): Handles access to the Messages database, which Messages and its helper processes use to read and store conversations.
+- [imklaunchagent](processes/imklaunchagent.md): Starts the input method you select, and blocks one that repeatedly quits unexpectedly within a short time.
+- [IMTranscoderAgent](processes/imtranscoderagent.md): Probably prepares and converts photos, audio and other attachments for Messages, outside the Messages app.
+- [IMTransferAgent](processes/imtransferagent.md): Downloads and decrypts photos and other attachments for iMessage, and takes part in sending them from the Mac.
+- [inboxupdaterd](processes/inboxupdaterd.md): Probably handles software updates for Macs still sealed in their retail box. Apple does not document it.
+- [inputanalyticsd](processes/inputanalyticsd.md): Locally collects diagnostics and usage data about user input, such as how input features are used, for opted-in users.
+- [Install Command Line Developer Tools](processes/install-command-line-developer-tools.md): Shows the dialog that offers to download and install Apple's Command Line Tools for Xcode, for example after xcode-select --install.
+- [Install in Progress](processes/install-in-progress.md): Tells the user that software is being installed and the Mac cannot be restarted yet, then when a restart is okay.
+- [installcoordination\_proxy](processes/installcoordination_proxy.md): Lets another device or connected host query app install records and send app installs over Apple's RemoteXPC.
+- [installcoordinationd](processes/installcoordinationd.md): Probably coordinates app installs and updates, such as App Store ones, tracking progress and starting the install once downloaded.
+- [installd](processes/installd.md): Installs software packages (.pkg files) when an installer package runs. Apple says it should not be started by hand.
+- [Installer Progress](processes/installer-progress.md): Shows the full-screen progress display during macOS installs and updates, and takes part in progress reporting during startup.
+- [installerauthagent](processes/installerauthagent.md): Built-in Apple agent that collects credentials for a macOS installation, running as the logged-in user.
+- [installerdiagd](processes/installerdiagd.md): Probably the background helper of Apple's private, undocumented InstallerDiagnostics framework, which appears to support diagnostics for macOS installs and upgrades.
+- [installerdiagwatcher](processes/installerdiagwatcher.md): Probably watches for macOS installation or update problems, as part of Apple's private InstallerDiagnostics framework. Apple does not document it.
+- [intelligencecontextd](processes/intelligencecontextd.md): Gathers context about the user and device state from various sources for other parts of macOS.
+- [intelligenceflowd](processes/intelligenceflowd.md): Manages sessions and state between apps and Apple's intelligence services; one macOS 27 beta analysis found it runs new Siri's planning loop.
+- [IntelligencePlatformComputeService](processes/intelligenceplatformcomputeservice.md): Probably runs background computing jobs for Apple's Intelligence Platform, which builds a private, on-device knowledge graph about the user.
+- [intelligenceplatformd](processes/intelligenceplatformd.md): Analyzes content on the Mac to help build a knowledge graph about the device and its user, and answers queries.
+- [intelligencetasksd](processes/intelligencetasksd.md): Maintains the data stores and search indexes behind Apple Intelligence in the background.
+- [intelligentroutingd](processes/intelligentroutingd.md): Gives recommendations based on history patterns, says Apple's man page, probably for where to play media, such as nearby AirPlay devices.
+- [intents\_helper](processes/intents_helper.md): Probably does background work for Apple's Intents framework, such as finding app extensions that offer actions to Siri and Shortcuts.
+- [IntentsExtension](processes/intentsextension.md): Probably supplies the choices shown when you edit a Calendar widget, from inside Apple's private CalendarWidget framework.
+- [InteractiveLegacyProfilesSubscriber](processes/interactivelegacyprofilessubscriber.md): Handles declarative device management's interactive legacy profiles: configuration profiles an organization offers and the user may choose to install.
+- [InternationalSettingsExtension](processes/internationalsettingsextension.md): Probably a background App Intents extension that offers Language & Region settings actions to Shortcuts, Siri or Spotlight, for example.
+- [InternetSharing](processes/internetsharing.md): Shares a Mac's internet connection with other devices and builds the shared networks that many virtual machine apps use.
+- [IOAccelMemoryInfoCollector](processes/ioaccelmemoryinfocollector.md): Probably collects graphics processor memory usage and passes it to other system software. Apple does not describe it publicly.
+- [IOMFB\_bics\_daemon](processes/iomfb_bics_daemon.md): Probably manages burn-in compensation data for Apple OLED displays, with the display framebuffer driver. Apple does not document it.
+- [IOMFB\_FDR\_Loader](processes/iomfb_fdr_loader.md): Probably reads protected data that Apple calls FDR and hands it to the Apple silicon display driver at system start.
+- [ionodecache](processes/ionodecache.md): Caches device memory mappings on disk, which can help find the cause of a system crash.
+- [iOSScreenCaptureAssistant](processes/iosscreencaptureassistant.md): Lets Mac apps, several at once if needed, capture audio and video from a connected iPhone or iPad.
+- [IOUIAgent](processes/iouiagent.md): Shows system dialogs for hardware I/O events, such as the request to let a new USB or Thunderbolt accessory connect to a Mac laptop.
+- [ioupsd](processes/ioupsd.md): Tracks the state of an uninterruptible power supply (UPS). macOS starts it when a supported UPS is connected.
+- [IOUserBluetoothSerialDriver](processes/iouserbluetoothserialdriver.md): Probably Apple's driver that presents Bluetooth serial connections as serial ports, such as Bluetooth-Incoming-Port, for apps to open.
+- [IPConfigurationHelper](processes/ipconfigurationhelper.md): Downloads and parses network configuration data for configd, the macOS network configuration daemon, on demand and without root rights.
+- [itunescloudd](processes/itunescloudd.md): Probably handles the Music app's cloud side: synced library, subscription status and play reports.
+- [jetpackassetd](processes/jetpackassetd.md): Probably fetches and updates downloadable asset packages ("jet packs") for Apple apps built on the private JetCore and media services frameworks.
+- [JournalWidgets](processes/journalwidgets.md): App extension inside Journal.app that probably supplies the widgets of Apple's Journal app.
+- [JournalWidgetsSecure](processes/journalwidgetssecure.md): Probably supplies widgets for Apple's Journal app, as a WidgetKit extension inside Journal.app.
+- [kadmind](processes/kadmind.md): The Kerberos administration server. It handles requests to change the Kerberos database, such as adding accounts, if permissions allow.
+- [kcgend](processes/kcgend.md): Probably helps build or install kernel collections, the startup files holding the macOS kernel and its extensions. Apple does not describe it.
+- [kcm](processes/kcm.md): Holds users' Kerberos tickets in memory, so apps can sign in to network services without asking for a password each time.
+- [kcproxy](processes/kcproxy.md): Performs keychain operations that need administrator rights, after checking authorization. launchd starts it when needed.
+- [kdc](processes/kdc.md): Runs the Mac's built-in Kerberos server, issuing tickets that let other devices sign in to its shared services.
+- [kdumpd](processes/kdumpd.md): Receives kernel core dumps that other Macs send over the network when they panic, and saves them as files.
+- [kernel\_task](processes/kernel_task.md): The macOS kernel, shown as a process. It takes up CPU time on purpose when the processor needs to cool down.
+- [KernelEventAgent](processes/kerneleventagent.md): Shows kernel messages when a disk is full or a file server stops responding.
+- [kernelmanager\_helper](processes/kernelmanager_helper.md): Probably does privileged work for macOS kernel extension management, such as handling kernel extension collections and boot data.
+- [kernelmanagerd](processes/kernelmanagerd.md): Loads kernel extensions (kexts), builds approved third-party kexts into a collection for the next restart, and launches driver extensions.
+- [keybagd](processes/keybagd.md): Probably loads and maintains keybags, the sets of wrapped keys protecting files and keychain items, for the system's key store.
+- [KeyboardAccessAgent](processes/keyboardaccessagent.md): Probably runs Full Keyboard Access, the accessibility feature for operating the Mac with the keyboard instead of a mouse or trackpad.
+- [keyboardservicesd](processes/keyboardservicesd.md): Probably manages your text replacements, short typed codes that expand into longer text, and syncs them through iCloud.
+- [KeyboardSettingsIntents](processes/keyboardsettingsintents.md): Probably offers Keyboard settings as App Intents actions, so other parts of macOS can open or change them outside System Settings.
+- [Keychain Circle Notification](processes/keychain-circle-notification.md): Shows iCloud Keychain alerts, such as when another device asks for approval or this Mac's keychain sync needs repair.
+- [keychainsharingmessagingd](processes/keychainsharingmessagingd.md): Probably sends and receives invitations to shared password groups in the Passwords app, using Apple's identity and messaging service (IDS).
+- [KeychainStasher](processes/keychainstasher.md): Temporarily holds a copy of the key that unlocks your login keychain, for securityd to store and load back later.
+- [knowledge-agent](processes/knowledge-agent.md): Probably manages the user's device and app activity for Apple's CoreDuet framework, and helps suggest people for FaceTime, Calendar and Reminders.
+- [knowledgeconstructiond](processes/knowledgeconstructiond.md): Analyzes content on your Mac to help build a private knowledge graph of facts about the device and its user.
+- [KonaSynthesizer](processes/konasynthesizer.md): Probably the speech engine extension behind the Eloquence voices, which VoiceOver and other spoken text features can use.
+- [kpasswdd](processes/kpasswdd.md): Kerberos 5 password changing server that writes network password change requests to the Kerberos database on a master KDC.
+- [kuncd](processes/kuncd.md): Shows notices and alerts for kernel code, such as kernel extensions, and starts user-space helper tools at the kernel's request.
+- [languageassetd](processes/languageassetd.md): Handles language-dependent assets, such as fonts, dictionaries and linguistic data, that macOS downloads on demand.
+- [launchd](processes/launchd.md): The first process macOS starts. It boots the system, then starts, stops and supervises daemons, agents and XPC services.
+- [LaunchPolicyAlertAgent](processes/launchpolicyalertagent.md): Shows the alert that your organization has blocked an app or binary on a managed Mac.
+- [launchservicesd](processes/launchservicesd.md): Tracks running applications and coordinates information about them for the rest of macOS.
+- [LegacyImporterHost](processes/legacyimporterhost.md): Probably a sandboxed helper that loads older-style Spotlight importer plug-ins to read searchable file details. Apple does not document it.
+- [LegacyProfilesSubscriber](processes/legacyprofilessubscriber.md): Applies configuration profiles that a device management service delivers through declarative device management.
+- [lightsoutmanagementd](processes/lightsoutmanagementd.md): Probably the background service for Lights Out Management, which lets an organization remotely start, shut down or restart supported Macs.
+- [linkd](processes/linkd.md): Lets Siri and Shortcuts interact with apps through their App Intents interfaces.
+- [LinkedNotesUIService](processes/linkednotesuiservice.md): Probably shows the small Quick Note thumbnail in the screen corner when you return to a linked webpage or app item.
+- [liquiddetectiond](processes/liquiddetectiond.md): Checks the Mac's USB-C ports for liquid and collects analytics. Apple's name: Liquid Detection and Corrosion Mitigation Daemon.
+- [Live Captions](processes/live-captions.md): Turns speech in Mac audio or from the microphone into on-screen text in real time, as an accessibility feature.
+- [liveactivitiesd](processes/liveactivitiesd.md): Starts Live Activities, live status displays for things like timers and music, and handles push messages that apps' servers send for them.
+- [localizationswitcherd](processes/localizationswitcherd.md): Probably helps macOS apply or suggest app language choices. Apple does not document it, and no source found explains its exact job.
+- [localspeechrecognition](processes/localspeechrecognition.md): Runs on-device speech-to-text for apps that use Apple's Speech framework, such as voice assistants, dictation tools and live transcription.
+- [locate.updatedb](processes/locate.updatedb.md): Builds the file name database that the locate command searches, typically once a week when its launchd job is enabled.
+- [locationaccessstored](processes/locationaccessstored.md): Probably stores location access information for the logged-in user, as part of Location Services. Apple does not describe it publicly.
+- [locationd](processes/locationd.md): The daemon behind Location Services: finds the Mac's location and controls which apps, widgets and system services may use it.
+- [lockdownmoded](processes/lockdownmoded.md): Background process of Lockdown Mode, Apple's optional protection against rare, highly targeted cyberattacks. Probably applies the change when you switch it.
+- [lockoutagent](processes/lockoutagent.md): Probably helps enforce Screen Time and managed app restrictions by checking which apps policy allows. Apple does not describe it publicly.
+- [logd](processes/logd.md): Collects and compresses unified log entries from other processes, then keeps them in memory or writes them to disk.
+- [logd\_helper](processes/logd_helper.md): Helper daemon for logd, which manages the macOS unified log; not meant to be run directly.
+- [logd\_reporter](processes/logd_reporter.md): A system daemon that periodically observes logd, the daemon behind macOS unified logging.
+- [logind](processes/logind.md): Tracks login sessions, connects other processes to the login window's agent, and writes the password file for automatic login.
+- [loginitemregisterd](processes/loginitemregisterd.md): Registers login items contained inside an app with LaunchServices, the macOS database of apps.
+- [LoginUserService](processes/loginuserservice.md): Probably looks up Open Directory account information for Apple's private login framework; Apple does not describe it publicly.
+- [loginwindow](processes/loginwindow.md): Shows the login window, coordinates authentication, sets up the user session, then manages Force Quit, logout, restart, and shutdown.
+- [logkextloadsd](processes/logkextloadsd.md): Logs information about kernel extensions (kexts) loaded on the Mac.
+- [lsd](processes/lsd.md): Runs the Launch Services database of installed apps and the document types and links they can open.
+- [lskdd](processes/lskdd.md): Handles FairPlay Streaming keys for playing copy-protected streams, according to developers who examined it; Apple does not describe it publicly.
+- [LWAnalytics](processes/lwanalytics.md): Probably reports usage or configuration statistics about the login window through Apple's analytics system. Apple does not document it.
+- [MacInCallService](processes/macincallservice.md): Probably shows the Mac's FaceTime and phone call interface, such as incoming and active call screens. Apple does not document it.
+- [MacinTalkAUSP](processes/macintalkausp.md): Probably the speech extension that supplies Apple's MacinTalk text-to-speech voices, such as Fred, to macOS.
+- [maild](processes/maild.md): Probably Apple Mail's background helper; it appears to handle email data and accounts for the logged-in user.
+- [Managed Background Assets Helper Service](processes/managed-background-assets-helper-service.md): Helps macOS fetch extra content, called asset packs, for apps that use Apple's Managed Background Assets feature.
+- [managedappdistributionagent](processes/managedappdistributionagent.md): Helps macOS install apps that a company or school assigns to a Mac through its device management service.
+- [managedappdistributiond](processes/managedappdistributiond.md): Installs managed apps, which an employer or school assigns to a Mac through device management.
+- [managedappsd](processes/managedappsd.md): Gives managed apps the configuration and secrets an administrator provisioned, such as passwords, certificates and identities.
+- [ManagedAppsSubscriber](processes/managedappssubscriber.md): Probably applies managed app settings from an organization's device management service and passes them to the system's app distribution services.
+- [ManagedClient](processes/managedclient.md): Applies managed preferences and configuration profiles, the settings that an organization or an installed profile puts in place.
+- [ManagedClientAgent](processes/managedclientagent.md): Handles device enrollment and notifications for ManagedClient, which applies device management in macOS, in the logged-in user's session.
+- [ManagedConfigurationFilesSubscriber](processes/managedconfigurationfilessubscriber.md): Probably applies an organization's configuration files for services such as sshd and sudo, and its background tasks, to a managed Mac.
+- [managedcorespotlightd](processes/managedcorespotlightd.md): Probably a companion to corespotlightd that works on indexes of content apps hand to Spotlight. No Apple description was found.
+- [managedeventsd](processes/managedeventsd.md): Allows or blocks disk mounts and program launches according to an organization's device management policies.
+- [ManagedPreferencesSubscriber](processes/managedpreferencessubscriber.md): Declarative device management plug-in that applies app allow and deny rules from an organization's device management service.
+- [ManagedSettingsAgent](processes/managedsettingsagent.md): Stores the managed settings in effect for the logged-in user and notifies other software when they change.
+- [ManagedSettingsSubscriber](processes/managedsettingssubscriber.md): Probably applies certain settings from an organization's device management service, such as Math and Calculator settings in a macOS Sequoia log.
+- [ManagementTestSubscriber](processes/managementtestsubscriber.md): Probably handles Apple's declarative device management test, which lets a management server check that management on a Mac works.
+- [mapspushd](processes/mapspushd.md): Apple Maps helper that shows notifications and manages access to Maps data such as preferences, recent items and favorites.
+- [mapssyncd](processes/mapssyncd.md): Handles Maps user data and syncs it through iCloud.
+- [master](processes/master.md): Runs Postfix, the mail server built into macOS, and starts its helpers to queue, send and deliver mail when needed.
+- [MauiAUSP](processes/mauiausp.md): Speech extension that generates audio for most Apple text-to-speech voices when an app or accessibility feature reads aloud.
+- [mbbackgrounduseragent](processes/mbbackgrounduseragent.md): Setup Assistant helper that runs as the user being set up and configures that account from the background.
+- [mbfloagent](processes/mbfloagent.md): Setup Assistant helper that runs Apple's First Login Optimization plug-ins as the user who is logging in.
+- [mbproximityhelper](processes/mbproximityhelper.md): Probably a Setup Assistant helper that detects a nearby Apple device over Bluetooth and shows a notification. Apple does not document it.
+- [mbsystemadministration](processes/mbsystemadministration.md): Configures system-level settings for Setup Assistant, the app that guides you through setting up a Mac.
+- [mbuseragent](processes/mbuseragent.md): Helper for Setup Assistant, which sets up a new Mac or user account. It runs as that user and configures the account.
+- [mbusertrampoline](processes/mbusertrampoline.md): Setup Assistant helper that passes calls between the temporary setup account, \_mbsetupuser, and the actual user account.
+- [mdbulkimport](processes/mdbulkimport.md): Probably imports file metadata into the Spotlight index in large batches. Apple does not document it; no detailed independent analysis was found.
+- [mdflagwriter](processes/mdflagwriter.md): Probably a small Spotlight metadata helper that writes flags on files for other processes; Apple does not document it.
+- [mdmclient](processes/mdmclient.md): The Mac's built-in device management client, which receives and carries out profiles and commands from the organization's management (MDM) server.
+- [mDNSResponder](processes/mdnsresponder.md): Looks up and caches DNS names for apps, and runs Bonjour, which finds and advertises services on the local network.
+- [mDNSResponderHelper](processes/mdnsresponderhelper.md): Root helper that does the few tasks needing more rights than mDNSResponder, the Bonjour and DNS daemon, has.
+- [MDRemoteServiceSupport](processes/mdremoteservicesupport.md): Probably a helper of Apple's MobileDevice framework that lets Mac software reach services on Apple devices such as iPhones over RemoteXPC.
+- [mds](processes/mds.md): The Spotlight metadata server, a root background process that answers searches from Spotlight and all other macOS metadata API clients.
+- [mds\_stores](processes/mds_stores.md): Part of Spotlight. Compresses text extracted from files and adds it to each volume's search index.
+- [mdsync](processes/mdsync.md): Probably a Spotlight helper that scans disks and folders to keep the search index current. Apple does not describe it publicly.
+- [mdworker](processes/mdworker.md): Spotlight's indexing worker, used by the metadata server, mds, to index files when a volume is mounted or a file changes.
+- [mdworker\_shared](processes/mdworker_shared.md): Spotlight's indexing worker, which extracts metadata and text from new and changed files through importer plugins for the Spotlight index.
+- [mdwrite](processes/mdwrite.md): Probably a Spotlight helper that writes file metadata for the logged-in user. We found no public Apple description.
+- [media-indexer](processes/media-indexer.md): Indexes your music library for Siri, so it can quickly find artists, genres, composers, playlists and podcasts.
+- [mediaanalysisd](processes/mediaanalysisd.md): Analyzes images and videos with machine learning for Live Text, Visual Look Up, Spotlight search and Photos.
+- [mediaanalysisd-access](processes/mediaanalysisd-access.md): Probably a small Apple helper that passes requests or results between other software and the Mac's photo and video analysis system.
+- [mediacontinuityd](processes/mediacontinuityd.md): Handles coexistence between Continuity features, which let a Mac work together with other Apple devices.
+- [mediaremoteagent](processes/mediaremoteagent.md): Probably a per-user helper for MediaRemote, Apple's private Now Playing and playback control framework; also appears able to request Live Activities.
+- [mediaremoted](processes/mediaremoted.md): Tracks which app is playing media and passes it play, pause, skip and volume commands.
+- [MediaRemoteUI](processes/mediaremoteui.md): Probably draws system media control panels, such as Now Playing and audio output selection, for the logged-in user.
+- [MediaRemoteUIService](processes/mediaremoteuiservice.md): Probably draws the Mac's system Now Playing and media control screens, using Apple's private MediaRemote framework.
+- [mediasharingd](processes/mediasharingd.md): Shares your media library through Media Sharing and Home Sharing, running separately for each logged-in user.
+- [MemorySlotNotification](processes/memoryslotnotification.md): Shows the "Memory Modules Misconfigured" notification about memory in the wrong slots on the Mac Pro (2019) and systems identifying as one.
+- [MENotificationAgent](processes/menotificationagent.md): Probably shows notifications about media extensions, which let apps read video formats macOS lacks native support for, and helps manage them.
+- [MenuBarAgent](processes/menubaragent.md): Provides the Mac menu bar. On macOS 27 it draws the whole bar, including other apps' icons, as one window.
+- [Messages Assistant Extension](processes/messages-assistant-extension.md): Probably lets Siri and other system features send, read, or search messages in Apple's Messages app.
+- [MessagesActionExtension](processes/messagesactionextension.md): Probably runs actions that Messages offers to other parts of macOS, such as Shortcuts, through App Intents.
+- [MessagesAirlockService](processes/messagesairlockservice.md): Probably a locked-down Messages helper that decodes untrusted audio, images or video outside the main app, under Apple's BlastDoor protection.
+- [MessagesBlastDoorService](processes/messagesblastdoorservice.md): Part of Apple's BlastDoor protection: opens and checks untrusted incoming iMessage content in a tight sandbox before macOS handles it.
+- [messagesescrowd](processes/messagesescrowd.md): Probably a helper for Apple's Messages app that manages a separate protected store, MessagesEscrow, whose contents Apple has not published.
+- [metrickitd](processes/metrickitd.md): Processes app performance metrics and hands them to apps through Apple's MetricKit framework.
+- [micactivityd](processes/micactivityd.md): A Core Audio daemon, per its man page; Apple gives no details, but its entitlements suggest work with microphone activity.
+- [microstackshot](processes/microstackshot.md): Combines microstackshots, small samples of running code, into daily call graph reports saved with the Mac's diagnostic reports.
+- [MIDIServer](processes/midiserver.md): Shared MIDI service that loads driver plug-ins and passes MIDI data between music apps and drivers.
+- [migrationhelper](processes/migrationhelper.md): Probably does per-user work for Migration Assistant, which moves accounts, apps, documents and settings to a Mac. Apple does not document it.
+- [MigrationSubscriber](processes/migrationsubscriber.md): Probably applies an organization's managed Migration Assistant settings by passing device management declarations to the system migration service.
+- [milod](processes/milod.md): Provides Apple's MicroLocation services for the logged-in user. Apple's manual page does not explain MicroLocation or which features use it.
+- [MirrorDisplays](processes/mirrordisplays.md): Probably a small Displays settings helper for mirroring options, such as the mirroring menu bar item in older macOS versions.
+- [misagent](processes/misagent.md): Probably installs, lists and removes provisioning profiles, the signed files that authorize developer-signed apps and their restricted entitlements.
+- [mlhostd](processes/mlhostd.md): Probably runs Apple's own machine learning background jobs as separate worker extensions, scheduled or push-triggered. Apple does not document it.
+- [mlruntimed](processes/mlruntimed.md): Probably runs machine learning evaluation tasks for Apple's own features; no man page or public description was found.
+- [mmaintenanced](processes/mmaintenanced.md): Sets kernel and runtime parameters while the system runs, according to its man page.
+- [mobile\_obliterator](processes/mobile_obliterator.md): Probably the root daemon that wipes a Mac after Erase All Content and Settings or a remote erase command.
+- [mobile\_storage\_proxy](processes/mobile_storage_proxy.md): Probably passes requests to mount special Apple-signed disk images, such as developer disk images, to the system's mobile storage mounter.
+- [mobileactivationd](processes/mobileactivationd.md): Handles device activation and obtains the User Identity Certificate (UCRT) from Apple, which automated device enrollment and Activation Lock rely on.
+- [mobileassetd](processes/mobileassetd.md): Downloads and manages assets delivered separately from macOS, such as Siri voices and Apple Intelligence models, and takes part in macOS updates.
+- [MobileDeviceUpdater](processes/mobiledeviceupdater.md): Prompts for and installs the support software a Mac needs to connect to an iPhone or iPad with newer software.
+- [MobileGestaltHelper](processes/mobilegestalthelper.md): Answers some hardware and system property queries for Apple's private MobileGestalt library, on behalf of other processes.
+- [mobilerepaird](processes/mobilerepaird.md): Probably checks whether parts such as the battery, display and lid angle sensor are genuine and correctly repaired.
+- [MobileStorageMounter](processes/mobilestoragemounter.md): Probably mounts disk images signed by Apple, such as developer disk images and cryptexes, and loads their trust caches.
+- [mobiletimerd](processes/mobiletimerd.md): Manages alarms and timers and is responsible for showing their notifications.
+- [MobileTimerIntents](processes/mobiletimerintents.md): Probably lets Siri and Shortcuts work with Clock timers and alarms. No source found describes it by name.
+- [ModelCatalogAgent](processes/modelcatalogagent.md): Catalogs machine learning models, adapters and tokenizers for the system; its man page calls it a daemon storing base models and adapters.
+- [modelcatalogd](processes/modelcatalogd.md): Keeps the catalog of AI models, adapters and tokenizers that other parts of macOS use.
+- [modelmanagerd](processes/modelmanagerd.md): Routes Apple Intelligence model requests to on-device models or to Apple's Private Cloud Compute servers.
+- [MonogramPosterExtension](processes/monogramposterextension.md): Probably draws the monogram Contact Poster, the full-size contact image built from a person's initials, for Contacts and other apps.
+- [MotionTrackingAgent](processes/motiontrackingagent.md): Captures the user's motion through the camera, as part of Apple's accessibility software, and appears to serve head pointer.
+- [mount\_nfs](processes/mount_nfs.md): Mounts NFS network shares. Also runs briefly at startup to load client settings from /etc/nfs.conf into the kernel.
+- [MouseIntentsExtension](processes/mouseintentsextension.md): Probably offers Mouse settings as system actions and controls, so features such as Shortcuts can read or change them.
+- [MRT](processes/mrt.md): Apple's Malware Removal Tool finds and removes known malware. Last updated in April 2022, it has been replaced by XProtect Remediator.
+- [mstreamd](processes/mstreamd.md): Handles Shared Albums for Photos. Its man page also lists My Photo Stream, a service Apple shut down in 2023.
+- [MTLAssetUpgraderD](processes/mtlassetupgraderd.md): Recompiles apps' Metal binary archives (precompiled GPU code) in the background to match this Mac's GPU and macOS version.
+- [MTLCompilerService](processes/mtlcompilerservice.md): Compiles Metal shaders, small GPU programs, at run time for apps, in a helper process separate from the app.
+- [multiversed](processes/multiversed.md): Daemon a third-party reference links to the T2 chip in Intel Macs; its exact job, especially on Apple silicon, is undocumented publicly.
+- [musicd](processes/musicd.md): Probably the background service behind MusicKit, Apple's framework for app access to Apple Music and the user's music library.
+- [NANDTaskScheduler](processes/nandtaskscheduler.md): Periodically refreshes data on the Mac's NAND flash storage to improve long-term retention.
+- [naturallanguaged](processes/naturallanguaged.md): Handles post-editing requests from apps to check text that you write.
+- [navd](processes/navd.md): Works out when to leave for a calendar event from your location, the event's location and traffic.
+- [ndoagent](processes/ndoagent.md): Probably fetches and stores warranty and AppleCare coverage status for your Mac and related devices, and handles AppleCare notices.
+- [neagent](processes/neagent.md): Hosts Network Extension plugins, such as VPN and content filter app extensions.
+- [nearbyd](processes/nearbyd.md): Apple's proximity daemon. It powers spatial interaction between nearby devices, using ultra wideband and other wireless technologies.
+- [nehelper](processes/nehelper.md): Gives client programs the saved configuration of Apple's Network Extension framework and applies changes to it.
+- [nesessionmanager](processes/nesessionmanager.md): Starts and stops Network Extension sessions, such as VPNs and content filters, and maintains their network configuration and policy.
+- [NetAuthAgent](processes/netauthagent.md): Shows the dialogs for connecting to a network file server: name, password, and which shares to mount.
+- [NetAuthSysAgent](processes/netauthsysagent.md): Mounts network shares, such as file server folders opened in Finder, and calls NetAuthAgent to show sign-in or share-choice dialogs.
+- [netbiosd](processes/netbiosd.md): Registers this Mac's names in NetBIOS, the older Windows-style naming system, and finds other NetBIOS names on the local network.
+- [NetworkExtensionSubscriber](processes/networkextensionsubscriber.md): Probably applies network settings, such as VPN, DNS, relay or content filters, sent to managed Macs through declarative device management.
+- [networkserviceproxy](processes/networkserviceproxy.md): Distributes settings for Apple's built-in network proxy, which researchers link to iCloud Private Relay, and sometimes carries the proxied traffic.
+- [newaliases](processes/newaliases.md): Rebuilds the mail alias database that Postfix, macOS's built-in mail server, uses to redirect mail addressed to local accounts.
+- [newsd](processes/newsd.md): Background agent for Apple News that downloads content; its job names point to feeds, the Today feed, links and analytics.
+- [NewsTag](processes/newstag.md): Probably the Apple News extension behind the News topic widget, which shows stories on a chosen subject on the desktop or in Notification Center.
+- [NewsToday2](processes/newstoday2.md): Runs the Apple News widgets, which show top stories and chosen topics in Notification Center or on the desktop.
+- [NewsTodayIntents](processes/newstodayintents.md): Extension inside the News app that probably handles configurable options of Apple News widgets, such as a Topic widget's topic.
+- [newsyslog](processes/newsyslog.md): Archives log files when they reach a set size or age, and deletes the oldest archives.
+- [nexusd](processes/nexusd.md): Apple's Nexus daemon, which its man page says enables communication between devices. Apple does not say which devices or features.
+- [nfcd](processes/nfcd.md): Controls the Mac's NFC controller and links macOS to the Secure Element, the chip that Apple Pay relies on.
+- [nfsd](processes/nfsd.md): The NFS server daemon. It shares folders from this Mac with other computers over the Network File System protocol.
+- [NFStorageServer](processes/nfstorageserver.md): Probably a small helper that stores data for Apple's private NFC and Secure Element software. Apple does not document it.
+- [nlcd](processes/nlcd.md): Background service for Network Link Conditioner, Apple's developer tool that deliberately slows or degrades a Mac's network for testing.
+- [notification\_proxy](processes/notification_proxy.md): Lets a paired remote Mac read and post notify(3) messages between programs here, not Notification Center banners.
+- [NotificationCenter](processes/notificationcenter.md): Shows notifications and runs Notification Center, the panel with missed notifications and widgets that opens from the menu bar clock.
+- [NotificationsSettingsIntents](processes/notificationssettingsintents.md): Probably provides the Notifications settings as App Intents, actions that Shortcuts, Siri and other system features can use.
+- [notifyd](processes/notifyd.md): Server behind Apple's notify(3) interface, passing short event messages between programs and system services. launchd starts it during system startup.
+- [NowPlayingTouchUI](processes/nowplayingtouchui.md): Shows the Touch Bar media control button when a media app is open, per a GitHub project; apparently undocumented by Apple.
+- [NRDUpdated](processes/nrdupdated.md): Updates System Recovery, a recovery system stored on the Mac's disk. Apple's man page: Network Recovery on Disk Update daemon.
+- [nsattributedstringagent](processes/nsattributedstringagent.md): Converts HTML into styled text (attributed strings) for other apps and system features, outside the requesting process.
+- [nsurlsessiond](processes/nsurlsessiond.md): Carries out background downloads and uploads for apps and macOS services, even when the requesting app is not running.
+- [ntalkd](processes/ntalkd.md): Server for the old Unix talk command that tells a logged-in user someone wants to start a terminal chat.
+- [NVMeAgent](processes/nvmeagent.md): Lets macOS show notifications about NVMe devices, the solid state storage in many Macs.
+- [oahd](processes/oahd.md): Rosetta 2 background service that manages translated copies of Intel code so Intel apps run on Apple silicon Macs.
+- [oahd-root-helper](processes/oahd-root-helper.md): Root helper for Rosetta, which runs Intel apps on Macs with Apple silicon, working alongside the main daemon, oahd.
+- [ocspd](processes/ocspd.md): Fetches and caches certificate revocation lists (CRLs) and OCSP responses, which macOS uses to check for revoked certificates.
+- [odproxyd](processes/odproxyd.md): Handles incoming proxy connections to opendirectoryd, the local Open Directory service.
+- [online-auth-agent](processes/online-auth-agent.md): Reported, on iPhones rather than Macs, to ask an Apple server whether a developer-signed app and its profile may run.
+- [opendirectoryd](processes/opendirectoryd.md): Looks up macOS users, groups and passwords in the local account database or network directories such as Active Directory and LDAP.
+- [osanalyticshelper](processes/osanalyticshelper.md): Writes crash, memory and other diagnostic logs to disk, and supports reporting analytics and diagnostics to Apple.
+- [OSDUIHelper](processes/osduihelper.md): Draws the volume and brightness overlays. On macOS 26 and later, Control Center reportedly draws the usual volume pop-up instead.
+- [ospredictiond](processes/ospredictiond.md): Predicts operating system conditions, according to its man page, which does not say which ones.
+- [otherbsd](processes/otherbsd.md): Hands launchd the jobs it cannot find directly, including login items and launch agents in a user's home folder.
+- [package\_script\_service](processes/package_script_service.md): Runs the preinstall and postinstall scripts in installer packages (.pkg files) during installation.
+- [PackageThumbnailExtension](processes/packagethumbnailextension.md): Probably makes Quick Look thumbnails for files macOS treats as packages. Apple does not document it, and we found no page naming it.
+- [PAH\_Extension](processes/pah_extension.md): Extension inside Apple's PressAndHold input method, which shows the accent menu when you hold down a letter key.
+- [ParentalControls](processes/parentalcontrols.md): Probably the per-user helper app for Screen Time and the older Parental Controls, handling windows and requests.
+- [parentalcontrolsd](processes/parentalcontrolsd.md): Background helper for Parental Controls that manages and tracks restricted user accounts.
+- [parsec-fbf](processes/parsec-fbf.md): Background helper that periodically flushes and uploads Siri Search analytics data to Apple, running as the logged-in user.
+- [parsecd](processes/parsecd.md): Manages the data behind Siri, Spotlight and Safari Suggestions, Lookup, \#images and Apple News article search.
+- [PasscodeSettingsSubscriber](processes/passcodesettingssubscriber.md): Probably applies the password rules that an organization sends to a managed Mac through declarative device management.
+- [passd](processes/passd.md): Apple's background service that manages Apple Pay and Wallet passes for Safari, apps and System Settings.
+- [PasswordBreachAgent](processes/passwordbreachagent.md): Checks whether saved website passwords have appeared in a known data leak, so macOS can warn you.
+- [PasswordService](processes/passwordservice.md): Password server daemon for Open Directory, Mac OS X Server's directory service, which stores and checks network users' passwords.
+- [PasswordSettingsAppIntentsExtension](processes/passwordsettingsappintentsextension.md): Probably offers actions from Apple's password settings or Passwords app to App Intents features such as Shortcuts and Spotlight.
+- [pboard](processes/pboard.md): Runs the pasteboard server, the shared macOS clipboard that holds what you cut or copy and passes it on when you paste.
+- [pbs](processes/pbs.md): Finds the Services that apps and service bundles offer and supplies the list for the Services menu.
+- [pcapd](processes/pcapd.md): Apple's background service that supports collecting network diagnostics information. Not meant to be started by hand.
+- [PCCAgentClientExtension](processes/pccagentclientextension.md): Probably the Mac client for PCC Agent, the part of Apple's Private Cloud Compute that runs multi-step Apple Intelligence workflows.
+- [pcdCheck](processes/pcdcheck.md): Probably a small helper that checks parental control state for the logged-in user. Apple does not document it.
+- [peakpowermanagerd](processes/peakpowermanagerd.md): Probably helps manage short peaks in the Mac's power draw and reports power telemetry. Apple does not describe it publicly.
+- [peopled](processes/peopled.md): Picks which people to show in the Contacts widget and people suggestions, using contacts, calls and messages.
+- [PeopleWidget\_macOSExtension](processes/peoplewidget_macosextension.md): Probably draws the Contacts widgets on the desktop and in Notification Center.
+- [perfpowermetricd](processes/perfpowermetricd.md): Probably collects power and performance measurements for Apple's internal power log and other system processes. Apple does not document it.
+- [PerfPowerServices](processes/perfpowerservices.md): Manages the structured log archives of the Mac's power and performance data for later retrieval.
+- [PerfPowerServicesExtended](processes/perfpowerservicesextended.md): Root daemon that manages structured log archives from which macOS retrieves system power and performance data.
+- [PerfPowerTelemetryClientRegistrationService](processes/perfpowertelemetryclientregistrationservice.md): Probably registers apps and system components as clients of Apple's performance and power telemetry; Apple has published no description.
+- [pfctl](processes/pfctl.md): Command-line tool that controls the macOS packet filter (PF): loads firewall and address translation rules, toggles PF, shows status.
+- [pfd](processes/pfd.md): Lets apps and system services configure the kernel's network firewall and Internet Sharing. Runs in the background as root.
+- [photoanalysisd](processes/photoanalysisd.md): Analyzes your Photos library in the background so Photos can build Memories, group People, and search by scene or object.
+- [photolibraryd](processes/photolibraryd.md): The macOS agent that handles photo library requests from Photos and other apps.
+- [PhotosReliveWidget](processes/photosrelivewidget.md): Probably the Photos app's widget extension, which appears to supply the desktop and Notification Center widgets showing recent photos and memories.
+- [PIPAgent](processes/pipagent.md): Provides picture in picture: the small floating video window that stays on top while you use other apps.
+- [pkd](processes/pkd.md): Keeps PlugInKit's registry of extensions that apps and macOS provide, such as share, Quick Look and Finder extensions.
+- [pkreporter](processes/pkreporter.md): Takes a weekly inventory of the plug-ins (app extensions) known to macOS and reports their state.
+- [PlaceholderSettingsSearchTermsIntents](processes/placeholdersettingssearchtermsintents.md): Probably an Apple extension supplying App Intents for System Settings search terms. Apple does not describe it; no public write-up was found.
+- [PlatformSSOUIAgent](processes/platformssouiagent.md): Shows dialogs and collects credentials for Platform SSO, which signs people in to a Mac with their organization's account.
+- [PodcastContentService](processes/podcastcontentservice.md): Probably a background helper for podcast content in the Podcasts app; one user reports it downloads episodes and ads.
+- [PodcastsWidget](processes/podcastswidget.md): Probably the Apple Podcasts extension that supplies content for widgets, such as Up Next, on the desktop and in Notification Center.
+- [postersyncd](processes/postersyncd.md): Syncs posters and other visual representations of your contacts, according to Apple's man page.
+- [PowerChime](processes/powerchime.md): Plays the chime when you connect a power adapter to a Mac laptop.
+- [powerd](processes/powerd.md): Manages energy preferences and is involved in sleep, scheduled wake events, battery status and power modes.
+- [powerdatad](processes/powerdatad.md): Probably handles power and energy data and passes some of it to Apple's logging frameworks. Apple does not document it.
+- [powerexperienced](processes/powerexperienced.md): Probably manages power modes such as Low Power Mode and applies power limits elsewhere in the system. Undocumented by Apple.
+- [powerlogHelperd](processes/powerloghelperd.md): Supports the battery usage display in System Settings (System Preferences in the man page).
+- [PowerUIAgent](processes/poweruiagent.md): Manages battery charging. Developers of battery tools report that it applies the macOS charge limit.
+- [PrefPaneSearchIntent](processes/prefpanesearchintent.md): Probably an App Intents extension that lets other parts of macOS search for or open System Settings panes.
+- [PreloginSystemBannerRenderer](processes/preloginsystembannerrenderer.md): Probably draws system banners in the menu bar area before login. Apple does not document it.
+- [previewsd](processes/previewsd.md): The daemon for Xcode Previews, the live view of an app's interface that Xcode shows next to the code.
+- [PreviewShell](processes/previewshell.md): Probably the macOS host for Xcode Previews, which appears to manage the processes that draw live interface previews, including SwiftUI.
+- [PreviewShellMac](processes/previewshellmac.md): The macOS agent for Xcode Previews, which shows live previews of an app's interface while a developer edits code.
+- [PrintCenterWidgetExtension.macOS](processes/printcenterwidgetextension.macos.md): Probably draws Print Center's print job status outside the app's own window, as a widget or Live Activity.
+- [printtool](processes/printtool.md): Performs privileged configuration of the macOS printing system and can reset it from the command line.
+- [PrintUITool](processes/printuitool.md): Performs privileged printing operations that involve a user interface, linking Mac apps, the printing system and Apple's software update server.
+- [privatecloudcomputed](processes/privatecloudcomputed.md): Sends Apple Intelligence requests that need larger server models to Apple's Private Cloud Compute, after checking the nodes and encrypting each request.
+- [PrivateMLClientInferenceProviderService](processes/privatemlclientinferenceproviderservice.md): Receives Apple Intelligence requests that need Apple's server-based models and passes them to the privatecloudcomputed daemon for Private Cloud Compute.
+- [proactived](processes/proactived.md): Provides a suggestions service for the Shortcuts app, in the background for the logged-in user.
+- [proactiveeventtrackerd](processes/proactiveeventtrackerd.md): Once a day, converts usage counters logged by Apple's Proactive Siri features and uploads them for diagnostics and analytics.
+- [ProfilesSettingsIntents](processes/profilessettingsintents.md): Probably provides App Intents actions for the Device Management (configuration profiles) pane of System Settings.
+- [progressd](processes/progressd.md): Syncs ClassKit school data (classes, members, student handouts, progress) between student and teacher Managed Apple Accounts.
+- [promotedcontentd](processes/promotedcontentd.md): Probably fetches ads for Apple's own apps, such as the App Store and News, and handles ad metrics and install attribution.
+- [ProtectedCloudKeySyncing](processes/protectedcloudkeysyncing.md): Backs up encrypted Protected Cloud Storage (PCS) keys to iCloud and syncs them through CloudKit.
+- [ptpcamerad](processes/ptpcamerad.md): Handles communication between the Mac and cameras that use PTP (Picture Transfer Protocol), such as USB digital cameras.
+- [quicklookd](processes/quicklookd.md): Quick Look's background daemon, which passes thumbnail and preview requests from apps such as Finder to the plug-in for that file type.
+- [QuickLookUIHelper](processes/quicklookuihelper.md): Probably a background helper for Quick Look, which previews files without opening them in an app.
+- [QuickLookUIService](processes/quicklookuiservice.md): Renders Quick Look previews in a separate process, so Finder and other apps can show files without opening them.
+- [racoon](processes/racoon.md): Negotiates and manages encryption keys for IPSec VPN tunnels, using the older IKE (ISAKMP/Oakley) protocol.
+- [rapportd](processes/rapportd.md): Lets nearby Apple devices find and talk to each other, enabling Phone Call Handoff and other communication features, per Apple's man page.
+- [RapportUIAgent](processes/rapportuiagent.md): Probably shows windows and prompts for Rapport, Apple's private framework for communication between nearby devices, such as during pairing.
+- [rcd](processes/rcd.md): Routes media key presses, such as Play and Pause, and remote controller commands to the right app.
+- [ReceiptInstaller](processes/receiptinstaller.md): Probably writes the App Store receipt, a signed proof of purchase, into a Mac app's bundle when another App Store process asks.
+- [recentsd](processes/recentsd.md): Remembers recently used email addresses, phone numbers and locations so Mail, Messages and other apps can offer them again.
+- [RecordWidgetExtension](processes/recordwidgetextension.md): Probably the widget extension of Apple's Voice Memos app, likely supplying a control or widget for starting a recording.
+- [relatived](processes/relatived.md): Relative Motion daemon that supplies high-frequency data to Apple's RelativeMotion framework, started on demand by launchd.
+- [remindd](processes/remindd.md): Probably the background service behind Reminders: stores reminders, syncs them with iCloud and other accounts, and handles alerts, even with the app closed.
+- [RemindersIntentsExtension](processes/remindersintentsextension.md): Probably handles Reminders requests from Siri and Shortcuts without the full Reminders app.
+- [RemindersSpotlightIndexExtension](processes/remindersspotlightindexextension.md): Probably adds your reminders to the Spotlight index, and rebuilds it when the system asks.
+- [RemindersWidgetExtension](processes/reminderswidgetextension.md): Probably supplies the content of Reminders widgets on the Mac desktop or in Notification Center.
+- [remotecompositorclientd](processes/remotecompositorclientd.md): Probably the Mac side of spatial rendering to Apple Vision Pro, helping Mac apps show immersive content on a connected headset.
+- [remoted](processes/remoted.md): Remote Service Discovery daemon: finds remote devices and services, and holds connections to devices such as a paired iPhone.
+- [RemoteManagementAgent](processes/remotemanagementagent.md): Handles declarative device management for the logged-in user, processing configuration from an organization's management server and reporting status back.
+- [remotemanagementd](processes/remotemanagementd.md): Gets configuration information from an organization's device management server over HTTP, processes it, and sends status messages back.
+- [remotepairingd](processes/remotepairingd.md): Pairs the Mac with physical Apple development devices, such as an iPhone or Apple Watch, and sets up Xcode's trusted tunnel.
+- [RemotePairingDataVaultHelper](processes/remotepairingdatavaulthelper.md): Probably reads or writes protected pairing records for Apple's RemotePairing framework, used when pairing an iPhone or iPad for development.
+- [RemotePairTool](processes/remotepairtool.md): Probably handles pairing between a Mac and an infrared Apple Remote, used with older Macs that have an infrared receiver.
+- [replayd](processes/replayd.md): Runs ReplayKit's capture, recording and broadcast features, and serves apps that capture the screen with ScreenCaptureKit.
+- [replicatord](processes/replicatord.md): Syncs data for remote widgets, such as iPhone widgets on a Mac, and supplies remote device data to iPhone Mirroring.
+- [ReportCrash](processes/reportcrash.md): Analyzes crashes of apps and background processes and saves a report to disk.
+- [ReportGPURestart](processes/reportgpurestart.md): Probably tells the logged-in user about a graphics processor (GPU) restart after the system has saved a diagnostic report.
+- [ReportMemoryException](processes/reportmemoryexception.md): Writes diagnostic logs about memory use when the system signals an event, such as a process exceeding its memory limit.
+- [ReportSystemMemory](processes/reportsystemmemory.md): Writes jetsam event reports, diagnostic files that record system-wide memory use when processes are ended to free memory.
+- [retimerd](processes/retimerd.md): Manages background activities for the Apple Type-C Retimer, a chip in the USB-C signal path of a Mac.
+- [reversetemplated](processes/reversetemplated.md): Analyzes content from suggestd to help detect events for Found in Apps.
+- [revisiond](processes/revisiond.md): Manages the saved versions of documents that apps show under File \> Revert To \> Browse All Versions.
+- [RFBEventHelperd](processes/rfbeventhelperd.md): A helper daemon for Apple's Screen Sharing app, which shows and controls another Mac's screen.
+- [routined](processes/routined.md): Learns the places a user regularly visits and predicts future visits, in the background for each logged-in user.
+- [rpc.lockd](processes/rpc.lockd.md): Handles file and record locks for NFS network shares, whether the Mac is client or server.
+- [rpc.statd](processes/rpc.statd.md): Tracks restarts of computers that share NFS file locks with this Mac, and reports this Mac's restart after a crash.
+- [rpcbind](processes/rpcbind.md): Tells network clients, such as those of NFS file sharing, which port an RPC service uses. It replaces portmap.
+- [rpcsvchost](processes/rpcsvchost.md): Hosts DCE/RPC services, the remote procedure calls that Windows networking uses, loading each as a plugin.
+- [rtcreportingd](processes/rtcreportingd.md): Collects diagnostics and usage telemetry for users who opted in to reporting.
+- [runningboardd](processes/runningboardd.md): Launches, monitors and, for some apps, limits processes, using "assertions", which are requests to keep a process in a given state.
+- [SafariBookmarksSyncAgent](processes/safaribookmarkssyncagent.md): Syncs Safari bookmarks, Reading List and tabs between this Mac and iCloud, in the background as the logged-in user.
+- [SafariConfigurationSubscriber](processes/safariconfigurationsubscriber.md): Applies Safari settings, such as extension rules, that an organization sends to a managed Mac through declarative device management.
+- [SafariHistoryServiceAgent](processes/safarihistoryserviceagent.md): Starts Safari's history service to finish clearing browsing history if a clear was left unfinished.
+- [SafariLaunchAgent](processes/safarilaunchagent.md): Opens Safari at a given web address on request.
+- [SafariLinkExtension](processes/safarilinkextension.md): Probably runs Safari actions built with App Intents, Apple's framework for Shortcuts, Siri and Spotlight actions; Apple does not document it.
+- [SafariNotificationAgent](processes/safarinotificationagent.md): Delivers websites' Safari Push Notifications, records when you allow or remove them, and verifies the sites' push packages.
+- [SafariWidgetExtension](processes/safariwidgetextension.md): Probably supplies the content of Safari's own Mac widgets, such as those on the desktop or in Notification Center.
+- [SafeEjectGPUAgent](processes/safeejectgpuagent.md): Probably the per-user helper for the menu bar item that safely disconnects an external GPU (eGPU).
+- [SafeEjectGPUStartupDaemon](processes/safeejectgpustartupdaemon.md): Probably does startup work for safely disconnecting an external GPU (eGPU). Apple does not document this daemon.
+- [sandboxd](processes/sandboxd.md): Helper daemon for the Sandbox kernel extension that logs sandbox violations and passes privacy approval requests to TCC.
+- [SandboxedServiceRunner](processes/sandboxedservicerunner.md): Probably a helper that AppKit, the Mac app interface framework, uses to run unidentified service work in a separate process.
+- [SCHelper](processes/schelper.md): Changes network and system configuration preferences for apps that cannot write those files, after checking the caller's authorization or entitlement.
+- [ScopedBookmarkAgent](processes/scopedbookmarkagent.md): Creates and resolves security-scoped bookmarks, which let sandboxed apps reopen files and folders you gave them access to.
+- [screencaptureui](processes/screencaptureui.md): Daemon that, per Apple's manual page, presents the UI for screencapture, the Mac's built-in screenshots and screen recordings.
+- [ScreenReaderUIServer](processes/screenreaderuiserver.md): Probably handles on-screen interface work for VoiceOver, macOS's built-in screen reader. We found no public description from Apple.
+- [ScreensharingAgent](processes/screensharingagent.md): Gives remote viewers access to a logged-in user's session during Screen Sharing or Remote Management, together with the system daemon screensharingd.
+- [screensharingd](processes/screensharingd.md): Serves Screen Sharing and Remote Management, listening for VNC connections so another computer can view and control this Mac.
+- [ScreenSharingLiveActivityAgent](processes/screensharingliveactivityagent.md): Shows the logged-in user one or more Live Activities when the screen is being observed through screen sharing.
+- [ScreenSharingLiveActivityExtension](processes/screensharingliveactivityextension.md): Probably draws the Live Activity for Screen Sharing sessions, a small status item in the menu bar or Dynamic Island.
+- [ScreenSharingSubscriber](processes/screensharingsubscriber.md): Applies an organization's screen sharing settings from declarative device management and reports status back. It does not share your screen.
+- [ScreenshotControls](processes/screenshotcontrols.md): Extension in Apple's Screenshot app that probably supplies the Screenshot buttons for Control Center or the menu bar.
+- [ScreenTimeAgent](processes/screentimeagent.md): Supports Apple's Screen Time, which tracks app and website use and applies downtime and app limits.
+- [ScreenTimeAppIntentsExtension](processes/screentimeappintentsextension.md): Probably provides Screen Time's App Intents, actions that system features such as Shortcuts can call, in a separate background process.
+- [ScreenTimeSettingsAgent](processes/screentimesettingsagent.md): Probably manages Screen Time settings, including iCloud sync and requests for more time, website access or a blocked app.
+- [ScreenTimeSettingsDeviceActivityMonitorExtension](processes/screentimesettingsdeviceactivitymonitorextension.md): Probably the helper macOS starts when a Screen Time schedule begins or ends, or a usage limit is reached.
+- [ScreenTimeWidgetExtension](processes/screentimewidgetextension.md): Probably supplies the Screen Time widgets for app and device usage in Notification Center and on the desktop.
+- [ScreenTimeWidgetIntentsExtension](processes/screentimewidgetintentsextension.md): Probably supplies the choices, such as which family member to show, when you edit a Screen Time widget.
+- [Script Menu](processes/script-menu.md): Shows the menu bar's Script menu, which runs AppleScripts, shell scripts and Automator workflows from your Scripts folders.
+- [scrod](processes/scrod.md): Part of VoiceOver, the Mac's built-in screen reader, probably handling its output, such as speech and braille.
+- [scsid](processes/scsid.md): The daemon that handles the Mac's SCSI subsystem preferences and runs when they change.
+- [searchpartyd](processes/searchpartyd.md): Manages the encryption keys and reports that let nearby Apple devices locate lost devices through Apple's Find My network.
+- [searchpartyuseragent](processes/searchpartyuseragent.md): Probably the per-user half of Apple's Find My network, handling server communication and item work alongside the system daemon searchpartyd.
+- [searchtoold](processes/searchtoold.md): Probably searches your mail, messages, photos, contacts, files and other personal content for Siri and Apple Intelligence; undocumented by Apple.
+- [secd](processes/secd.md): Controls access to and changes of the logged-in user's keychain items, such as passwords, keys and tokens.
+- [secinitd](processes/secinitd.md): Sets up the runtime security policy for starting processes, in practice handling App Sandbox setup requests from sandboxed apps.
+- [SecureMessagingAgent](processes/securemessagingagent.md): Probably a background helper for Apple's private SecureMessaging framework that appears to register with Apple services and receive push messages.
+- [SecurityAgent](processes/securityagent.md): Shows the macOS dialogs that ask for a user name and password for authorization, and handles what the user enters.
+- [securityd](processes/securityd.md): Handles keychain access and cryptographic operations, enforcing access controls and keeping private keys out of apps' memory.
+- [securityd\_system](processes/securityd_system.md): Background service that controls access and changes to system keychain items for programs that need them.
+- [SecuritySubscriber](processes/securitysubscriber.md): Handles certificates and identities that an organization sends through declarative device management, and reports the managed certificates back.
+- [securityuploadd](processes/securityuploadd.md): Uploads analytics about the keychain, its syncing and related security features to Apple, after checking the Mac's analytics sharing settings.
+- [seedusaged](processes/seedusaged.md): Probably a Feedback Assistant helper for Macs in Apple's beta (seed) program; can open it at login and probably manages its Dock icon.
+- [seld](processes/seld.md): Manages the Secure Element, the certified chip holding Apple Pay payment credentials, and talks to the trusted service manager.
+- [SelectPerson\_iOS](processes/selectperson_ios.md): Probably the extension for picking which person a Contacts widget shows; Apple does not document it.
+- [sensingpredictd](processes/sensingpredictd.md): Probably makes predictions from sensor data involving Bluetooth audio accessories. Apple does not document it, and its exact job is unknown.
+- [seputil](processes/seputil.md): Probably a helper that talks to the Secure Enclave's kernel driver. The launchd job com.apple.prngseedd also runs it as root.
+- [ServicesPaymentAngel](processes/servicespaymentangel.md): Supports Apple Media Services payment screens; its man page calls it the "Apple Media Services payment UI angel."
+- [ServicesUIAgent](processes/servicesuiagent.md): Shows the interface for AppKit services, the actions that apps offer each other through the Services menu.
+- [seserviced](processes/seserviced.md): Provides other software with services of the Secure Element, the protected chip area holding payment cards and similar credentials.
+- [sessionlogoutd](processes/sessionlogoutd.md): Helps finish a user logout: the login window starts it near the end, and it records the logout in system logs.
+- [setregion](processes/setregion.md): Sets a DVD drive's region code for the DVD Player app.
+- [SetStoreUpdateService](processes/setstoreupdateservice.md): Reportedly an XPC service in Apple's private CascadeSets framework that receives items apps donate for Spotlight and Siri suggestions.
+- [SettingsImportExtension](processes/settingsimportextension.md): Probably a System Settings helper for Spotlight's search index; Apple does not document it, and its exact job is not confirmed.
+- [sharedfilelistd](processes/sharedfilelistd.md): Keeps lists of recent and favorite items: Recent Items in the Apple menu, Open Recent in apps, and part of the Finder sidebar.
+- [sharereportingd](processes/sharereportingd.md): Probably a background agent that handles reports about shared iCloud content; Apple does not document it.
+- [sharingd](processes/sharingd.md): Runs AirDrop, Handoff and Instant Hotspot discovery, and lets the Finder connect to shared computers and Remote Discs.
+- [shazamd](processes/shazamd.md): Manages Shazam services and matches songs for apps that use Apple's ShazamKit framework.
+- [shazameventsd](processes/shazameventsd.md): Manages Shazam Events services, according to its man page; Apple does not explain what those services are.
+- [ShortcutLiveActivityWidgetExtension](processes/shortcutliveactivitywidgetextension.md): Widget extension inside Shortcuts that probably draws the Live Activity the app shows for a shortcut.
+- [ShortcutsViewService](processes/shortcutsviewservice.md): Probably shows Shortcuts interface elements, such as the shortcut editor or action dialogs, inside other apps or system windows.
+- [ShortcutsWidgetExtension](processes/shortcutswidgetextension.md): Probably draws the Shortcuts widgets on the desktop and in Notification Center, and handles clicks that start a shortcut.
+- [SidecarDisplayAgent](processes/sidecardisplayagent.md): Provides the virtual display that Sidecar uses when an iPad is a second screen for the Mac.
+- [SidecarRelay](processes/sidecarrelay.md): Arbitrates between apps that use Sidecar, the feature that lets an iPad act as a second Mac display.
+- [signpost\_reporter](processes/signpost_reporter.md): Periodically gathers timing data that software marks with Apple's os\_signpost interface and reports it to Apple as telemetry.
+- [Siri](processes/siri.md): The Siri app, running in the background so you can call Siri. On macOS 27, users report it also draws Spotlight.
+- [Siri AI](processes/siri-ai.md): Runs the Siri app, home of Siri AI conversations. Users report it also draws the Spotlight search window in macOS 27.
+- [siriactionsd](processes/siriactionsd.md): Background daemon for the Shortcuts app that coordinates running and syncing shortcuts and handles related tasks.
+- [siriappintentsd](processes/siriappintentsd.md): Probably helps Siri carry out app actions offered through App Intents. Apple does not describe it; no public write-up was found.
+- [SiriAUSP](processes/siriausp.md): Probably the text-to-speech extension that produces Siri voices when macOS or an app speaks text.
+- [siriinferenced](processes/siriinferenced.md): Probably a per-user Siri helper that uses contacts, calls, places and app activity to resolve requests and support Siri suggestions.
+- [siriknowledged](processes/siriknowledged.md): Probably keeps the personal knowledge Siri uses to understand requests, such as names, vocabulary and conversation context.
+- [SiriSetupSettingsIntents](processes/sirisetupsettingsintents.md): Probably an Apple extension that offers Siri setup or settings actions to the system through the App Intents framework.
+- [SiriSuggestionsBookkeepingService](processes/sirisuggestionsbookkeepingservice.md): Probably keeps the stored records behind Siri's suggestions up to date, but Apple does not document it.
+- [sirittsd](processes/sirittsd.md): The text-to-speech daemon that produces Siri's spoken voice and handles Siri voice downloads.
+- [SiriTTSTrainingAgent](processes/sirittstrainingagent.md): Probably trains custom text-to-speech voices on the Mac, such as a Personal Voice.
+- [siriusergroundingd](processes/siriusergroundingd.md): Probably a per-user Siri helper that picks out important terms in text, so generative search and Siri can match requests to the user's content.
+- [slapd](processes/slapd.md): The OpenLDAP server built into macOS, which holds the user and group directory on an Open Directory server.
+- [smb-sync-preferences](processes/smb-sync-preferences.md): Synchronizes the Mac's SMB server preferences, used by File Sharing, when they are modified.
+- [smbd](processes/smbd.md): Apple's SMB file server, which gives other computers access to folders this Mac shares through File Sharing.
+- [smd](processes/smd.md): Backs Apple's ServiceManagement framework, which apps use to register login items, launch agents, launch daemons and helper tools.
+- [snmpd](processes/snmpd.md): The Net-SNMP agent that ships with macOS, which answers information requests from network monitoring software.
+- [sntpd](processes/sntpd.md): A very simple time server that lets other devices, such as Macs running timed, get this Mac's time over SNTP.
+- [sociallayerd](processes/sociallayerd.md): Draws private social details, such as contact names and photos, inside other apps without letting those apps read them.
+- [socketfilterfw](processes/socketfilterfw.md): Runs the macOS Application Firewall, which allows or blocks incoming connections per app, and doubles as its command line tool.
+- [softwareupdated](processes/softwareupdated-mobilesoftwareupdate.md): Apple's Software Update daemon; this copy, in the MobileSoftwareUpdate framework, probably prepares and installs system updates.
+- [softwareupdated](processes/softwareupdated-software-update.md): The main Software Update daemon, which checks for macOS updates and runs their download, preparation and installation.
+- [SoftwareUpdateNotificationManager](processes/softwareupdatenotificationmanager.md): Shows macOS software update notifications, such as an available update or an imminent restart.
+- [SoftwareUpdateSettingsExtensionIntents](processes/softwareupdatesettingsextensionintents.md): Probably exposes Software Update settings or actions to system features such as Shortcuts, Spotlight and Siri through App Intents.
+- [SoftwareUpdateSubscriber](processes/softwareupdatesubscriber.md): Applies software update settings and deadlines that an organization sends through declarative device management, and reports update status back.
+- [SoundIntentsExtension](processes/soundintentsextension.md): Probably runs Sound settings actions, such as changing the output device, for Shortcuts, Siri and controls, outside System Settings.
+- [SpacesTouchBarAgent](processes/spacestouchbaragent.md): Probably shows your desktop spaces in a MacBook Pro's Touch Bar when it is set to show Spaces.
+- [spatialpreviewd](processes/spatialpreviewd.md): Probably the background service behind Spatial Preview, which shows Mac documents and 3D models on a nearby Apple Vision Pro in macOS 27.
+- [SpeechDataInstallerd](processes/speechdatainstallerd.md): Downloads speech assets, such as system voices, and removes voices no longer needed.
+- [speechmaintenanced](processes/speechmaintenanced.md): Probably does background upkeep for Apple's on-device speech recognition, used by Siri and Dictation; Apple does not document it.
+- [SpeechSynthesisServerXPC](processes/speechsynthesisserverxpc.md): Probably a sandboxed helper of Apple's SpeechSynthesis framework, doing part of the text-to-speech work for apps using older Mac speech interfaces.
+- [spinandd](processes/spinandd.md): Stores and maintains data on a SPI NAND flash chip.
+- [spindump](processes/spindump.md): Records process activity over a short time and writes a report, when an unresponsive app is force quit or by hand.
+- [spindump\_agent](processes/spindump_agent.md): Helper agent for spindump, which records what apps were doing when they hung. Only spindump is meant to use it.
+- [sportsd](processes/sportsd.md): Probably handles background sports data for Apple apps, updated through Apple's push service. Apple does not document it.
+- [Spotlight](processes/spotlight.md): Probably runs the Command-Space search window, which finds apps, files, messages and clipboard items and runs quick actions.
+- [SpotlightHelper](processes/spotlighthelper.md): Probably a root helper that collects Spotlight information for Apple's built-in Spotlight diagnostic extension.
+- [spotlightknowledged](processes/spotlightknowledged.md): Does background work for Spotlight's "knowledge" features, beyond the plain file index, including requesting text processing of images during indexing.
+- [spotlightknowledged.importer](processes/spotlightknowledged.importer.md): Probably brings content into the knowledge index that Spotlight uses for search. Apple does not describe it publicly.
+- [spotlightknowledged.updater](processes/spotlightknowledged.updater.md): Updates the "knowledge" macOS uses for Spotlight search enhancements, running in the background as the logged-in user.
+- [SpotlightSettingsIntentsExtension](processes/spotlightsettingsintentsextension.md): Probably offers Spotlight's settings as App Intents, actions that Shortcuts and other parts of macOS can run.
+- [srp-mdns-proxy](processes/srp-mdns-proxy.md): Apple's SRP Advertising Proxy accepts service registrations from devices, such as Thread accessories, and advertises them locally with multicast DNS (Bonjour).
+- [ssh-agent](processes/ssh-agent.md): Holds your SSH private keys so ssh can log in to other machines without asking for the passphrase each time.
+- [sshd-keygen-wrapper](processes/sshd-keygen-wrapper.md): Starts the SSH server for Remote Login, creating any missing host keys before handing over to sshd.
+- [SSInvitationAgent](processes/ssinvitationagent.md): Apple's Screen Sharing Invitation Agent tells the logged-in user that someone has asked to view the screen.
+- [SSMenuAgent](processes/ssmenuagent.md): Shows the Screen Sharing menu bar item, which signals that someone is viewing or controlling this Mac remotely.
+- [startupdiskhelper](processes/startupdiskhelper.md): Does the privileged work for Startup Disk settings, where you choose the disk or system the Mac starts from.
+- [StartupDiskWidgetExtension](processes/startupdiskwidgetextension.md): Probably provides a widget or control tied to the Startup Disk settings. No public page describing it was found.
+- [StatusKitAgent](processes/statuskitagent.md): Sends and receives status updates for Apple's private StatusKit framework, which forensic research links to sharing Focus status with contacts.
+- [STExtractionService.privileged](processes/stextractionservice.privileged.md): Probably unpacks macOS updates and other Apple system downloads as they arrive, with access to protected system storage.
+- [stickersd](processes/stickersd.md): Manages your created and recently used stickers, serves apps that use Apple's Stickers API, and does background maintenance.
+- [STMUIHelper](processes/stmuihelper.md): Probably a UI helper for Apple's private StorageManagement framework, which likely supports the Mac storage overview. Apple does not document it.
+- [StocksKitService](processes/stockskitservice.md): Helper service in Apple's private StocksKit framework that supplies currency conversion rates and other data to Spotlight.
+- [StocksWidget](processes/stockswidget.md): Probably the widget extension of Apple's Stocks app, supplying its Symbol and Watchlist widgets on the desktop and in Notification Center.
+- [StorageDEHelper](processes/storagedehelper.md): Gathers statistics about the Mac's internal storage device, using Apple's applessdstatistics.
+- [storagekitd](processes/storagekitd.md): Root daemon of Apple's StorageKit framework that tracks disk state and does privileged disk work for clients such as diskutil.
+- [StorageManagementService](processes/storagemanagementservice.md): Backs the Storage section of System Settings, which shows what uses space on the Mac and offers ways to free it.
+- [StorageSettingsIntentsExtension](processes/storagesettingsintentsextension.md): Probably offers Storage settings actions to App Intents features such as Shortcuts, Siri and Spotlight; no Apple page describing it was found.
+- [storeaccountd](processes/storeaccountd.md): Background agent in Apple's CommerceKit framework that probably handles the signed-in account for Mac App Store and other Apple media purchases.
+- [storeassetd](processes/storeassetd.md): Probably a background Mac App Store helper that handles store apps and purchased content. Apple does not describe it publicly.
+- [storedownloadd](processes/storedownloadd.md): Downloads Mac App Store apps and updates in the background.
+- [storekitagent](processes/storekitagent.md): Background agent for StoreKit, Apple's framework for in-app purchases and App Store features, contacted when apps load products or check purchases.
+- [storelegacy](processes/storelegacy.md): Handles at least part of Mac App Store receipt renewal. Its log messages appear when macOS tries and fails to renew the receipt of an installed app.
+- [storeuid](processes/storeuid.md): Shows App Store windows for other apps, such as rating prompts. Part of Apple's private CommerceKit framework.
+- [studentd](processes/studentd.md): Student side of Apple's Classroom app, which lets teachers guide, view or lock student Macs. Can run without classes.
+- [SubmitDiagInfo](processes/submitdiaginfo.md): Sends crash reports and other diagnostic and usage data to Apple if the user has opted in, and deletes old data.
+- [SUCoreHelperService](processes/sucorehelperservice.md): Probably a helper for Apple's software update code, an XPC service inside the private SoftwareUpdateCore framework.
+- [suggestd](processes/suggestd.md): Reads content from Spotlight, Mail, Messages and other apps to detect contacts, events and names for suggestions and personalization.
+- [suhelperd](processes/suhelperd.md): Root helper daemon for macOS Software Update that does privileged work, such as creating the folder for a download.
+- [swcd](processes/swcd.md): Checks which apps and websites belong together, for Associated Domains features such as universal links and shared web credentials.
+- [swd](processes/swd.md): Collects saved data after a failed sleep or wake and has spindump turn it into a Sleep Wake Failure report.
+- [swiftuitraced](processes/swiftuitraced.md): Collects and writes tracepoints from SwiftUI, Apple's user interface framework, during trace recordings that app developers use to study performance.
+- [swtransparencyd](processes/swtransparencyd.md): Verifies software transparency information for Apple Intelligence and other clients, according to its man page.
+- [symptomsd](processes/symptomsd.md): Runs Apple's private Symptom Framework service, collecting system and network analytics and serving the per-process traffic statistics that netusage shows.
+- [symptomsd-diag](processes/symptomsd-diag.md): Probably collects logs, performance traces and other diagnostic data when macOS detects a problem, and handles Apple's diagnostic requests.
+- [symptomsd-distributed](processes/symptomsd-distributed.md): Provides services for Apple's private Symptom Framework, according to its man page, which does not specify them.
+- [syncdefaultsd](processes/syncdefaultsd.md): Runs Apple's iCloud key-value store, which syncs small app settings and state between devices on the same Apple Account.
+- [SyncServer](processes/syncserver.md): Runs the engine of Apple's old Sync Services framework, merging records such as contacts and calendars between apps and devices.
+- [syncuid](processes/syncuid.md): Probably the user interface helper for Sync Services, Apple's old framework for syncing data between apps, devices and computers.
+- [sysdiagnose\_helper](processes/sysdiagnose_helper.md): Runs critical sub-tasks in separate processes for sysdiagnose, the macOS tool that collects logs and system state for troubleshooting.
+- [sysdiagnosed](processes/sysdiagnosed.md): Daemon for the sysdiagnose tool, which archives logs, reports and system state for troubleshooting and bug reports to Apple.
+- [sysextd](processes/sysextd.md): Manages system extensions: drivers, network filters and security modules that apps install to run outside the kernel. Starts on demand.
+- [syslogd](processes/syslogd.md): The Apple System Log server stores messages from the kernel and the older syslog and asl interfaces, or writes them to log files.
+- [sysmond](processes/sysmond.md): Collects data on running processes, such as CPU and memory use, for Activity Monitor.
+- [syspolicyd](processes/syspolicyd.md): Decides whether software may be installed, loaded or run, performs Gatekeeper checks and manages the system policy database.
+- [System Information](processes/system-information.md): Shows a report on the Mac's hardware, network connections and installed software, including apps and kernel extensions.
+- [System Speech](processes/system-speech.md): Speaks the time at set intervals and reads selected text when you press the speaking keyboard shortcut.
+- [system\_installd](processes/system_installd.md): Background daemon that, according to security researchers, installs packages signed by Apple, while installd handles third-party packages.
+- [systemkeychain](processes/systemkeychain.md): Creates the System keychain, lets one keychain unlock another, and tests that the System keychain unlocks without a password.
+- [systemmigrationd](processes/systemmigrationd.md): Carries out Mac migrations, serving Setup Assistant requests to move accounts, apps, files and settings to a Mac.
+- [systemsettingsagent](processes/systemsettingsagent.md): Probably a System Settings background helper that hosts settings extensions and supports search and App Intents for them.
+- [systemsoundserverd](processes/systemsoundserverd.md): Plays short system sounds, such as alert beeps and notification sounds, when apps ask for them.
+- [systemstats](processes/systemstats.md): Command-line tool and background daemon that collects and summarizes system power usage statistics.
+- [systemstatusd](processes/systemstatusd.md): Tracks which apps use the microphone, screen recording or location, so macOS can show its privacy indicators in the menu bar.
+- [SystemUIServer](processes/systemuiserver.md): Presents status items at the upper right of the menu bar and appears to take part in screenshots.
+- [tailspind](processes/tailspind.md): Helper daemon for Apple's tailspin tool, which continuously samples callstacks and selected kernel events to save recent activity for diagnosis.
+- [talagentd](processes/talagentd.md): Saves and restores app windows so apps can reopen where you left off, a macOS feature known as Resume.
+- [taskgated](processes/taskgated.md): Decides whether one process may get another's task port, which debuggers need to inspect and control it.
+- [taskgated-helper](processes/taskgated-helper.md): Helper for taskgated. Its log messages show it checking whether a provisioning profile allows an app's restricted entitlements.
+- [tccd](processes/tccd.md): tccd checks whether an app may use protected data or services, such as the camera, microphone, screen or personal files.
+- [teslad](processes/teslad.md): Probably fetches Automated Device Enrollment settings from Apple, which tell an organization's Mac which management service to use.
+- [testmanagerd](processes/testmanagerd.md): Probably the go-between for Xcode's XCTest runs, helping test runners control and record the Mac during user interface tests.
+- [textcomposerd](processes/textcomposerd.md): Apple background service that, per its man page, powers generative experiences such as text composition on the Mac.
+- [textcontextd](processes/textcontextd.md): Probably gathers personal context, such as contacts and Spotlight results, for Apple's text and Apple Intelligence features; Apple does not document it.
+- [TextInputMenuAgent](processes/textinputmenuagent.md): Owns the menu bar's Input menu, which switches keyboard layouts and input methods and opens Keyboard Viewer and Character Viewer.
+- [TextInputSwitcher](processes/textinputswitcher.md): Switches between keyboard input sources, such as two languages or layouts, in the background for the logged-in user.
+- [TextThumbnailExtension](processes/textthumbnailextension.md): Makes the thumbnails of plain text files that Finder and other apps show in place of a generic icon.
+- [textunderstandingd](processes/textunderstandingd.md): Runs Text Understanding, which processes the content of documents; Apple's man page says only that much.
+- [tftpd](processes/tftpd.md): Built-in TFTP server, off by default, that lets network devices fetch or, where allowed, write files without a password.
+- [TGOnDeviceInferenceProviderService](processes/tgondeviceinferenceproviderservice.md): Runs Apple's on-device language model for apps, the fm command and Apple Intelligence features.
+- [ThemeWidgetControlViewService](processes/themewidgetcontrolviewservice.md): AppKit helper that appears to draw system window controls, including the green button's tiling menu and the window-sharing indicator's button.
+- [thermalmonitord](processes/thermalmonitord.md): Probably watches the Mac's temperature sensors and helps the system react to heat. Apple provides no man page description.
+- [ThermalTrap](processes/thermaltrap.md): Warns the user when the Mac's temperature exceeds usable limits.
+- [threadradiod](processes/threadradiod.md): Runs the Mac's side of Thread, a low-power mesh network for some smart home accessories, using the built-in Thread radio.
+- [ThunderboltAccessoryUpdaterService](processes/thunderboltaccessoryupdaterservice.md): Helper in Apple's private MobileAccessoryUpdater framework that probably installs firmware updates on Thunderbolt accessories.
+- [timed](processes/timed.md): Keeps the Mac's clock accurate by comparing it with time servers and other reference clocks, then correcting it.
+- [timemachinehelper](processes/timemachinehelper.md): Helper for Apple's Time Machine Diagnostic Extension, a system component not meant to be run on its own.
+- [TimeMachineSettingsIntents](processes/timemachinesettingsintents.md): Probably offers Time Machine settings as App Intents actions for other parts of macOS, such as controls or Shortcuts.
+- [TimeZoneAdminTool](processes/timezoneadmintool.md): Probably the root helper that applies time zone changes for Date & Time settings, including setting it from your location.
+- [tipsd](processes/tipsd.md): Background agent for Apple's Tips app that reportedly downloads tips and chooses which to show or notify you about.
+- [TMHelperAgent](processes/tmhelperagent.md): Probably shows Time Machine notifications to the logged-in user.
+- [tmp\_cleaner](processes/tmp_cleaner.md): Checks /tmp daily and removes old content that has not been modified recently.
+- [toolkitd](processes/toolkitd.md): Indexes system-wide actions, such as App Intents, SiriKit intents and actions bundled with Shortcuts, into the shared ToolKit database.
+- [TouchBarServer](processes/touchbarserver.md): Provides Core Animation rendering for apps that show controls in the Touch Bar on MacBook Pro models that have one.
+- [TouchSettingsIntents](processes/touchsettingsintents.md): Probably offers touch display settings as actions for Shortcuts, Siri and Spotlight. No source found describes it by name.
+- [tracd](processes/tracd.md): Probably manages the trusted link between the Mac and secure accessories, such as a Magic Keyboard with Touch ID.
+- [TrackpadIntentsExtension](processes/trackpadintentsextension.md): Probably exposes Trackpad settings as system actions and controls through Apple's App Intents framework.
+- [translationd](processes/translationd.md): Daemon that enables Apple's Translation features on the Mac, according to Apple's manual page.
+- [transparencyd](processes/transparencyd.md): Checks iMessage public keys your Mac receives against Apple's auditable key log, for identityservicesd and apps such as Messages.
+- [transparencyStaticKey](processes/transparencystatickey.md): Handles pinning setup for Messages, probably the part of iMessage Contact Key Verification where two people compare codes and save keys.
+- [TrialArchivingService](processes/trialarchivingservice.md): Unpacks archives for Trial, which Apple appears to use to deliver updated machine learning models and experiments to Macs.
+- [triald](processes/triald.md): Agent for Trial, an undocumented Apple service that reportedly fetches experiments and machine learning updates for features like Siri and photo analysis.
+- [triald\_system](processes/triald_system.md): Probably the system-wide half of Trial, Apple's private system for delivering experiments, settings and machine learning resources to macOS features.
+- [trustd](processes/trustd.md): Checks whether certificates can be trusted, for secure connections and code signature checks by apps and system services.
+- [trustdFileHelper](processes/trustdfilehelper.md): Helps trustd, the certificate trust service, by repairing ownership and permissions on its data files and removing old ones.
+- [TrustedPeersHelper](processes/trustedpeershelper.md): Tracks which of your devices trust each other for iCloud Keychain, and handles devices joining, leaving or recovering that group.
+- [trustevaluationagent](processes/trustevaluationagent.md): Checks for other processes whether certificates are trusted, including for Apple's OpenSSL and LibreSSL builds, used by the system curl.
+- [tvremoted](processes/tvremoted.md): Apple's background service for Apple TV Remote features; finds, connects to and communicates with Apple TV devices on the local network.
+- [tzd](processes/tzd.md): Downloads and installs updates to the Mac's time zone and daylight saving rules, separately from macOS updates.
+- [tzlinkd](processes/tzlinkd.md): Changes the Mac's system time zone by checking the requested zone and pointing the system link at the matching file.
+- [tznotify](processes/tznotify.md): Notifies you that updated time zone information is available and asks you to restart the Mac to apply it.
+- [uarpassetmanagerd](processes/uarpassetmanagerd.md): Probably manages the firmware files macOS downloads for Apple accessories such as AirPods, so companion update services can install them.
+- [UARPAssetManagerServiceiCloud](processes/uarpassetmanagerserviceicloud.md): Probably fetches accessory firmware updates from Apple's iCloud servers for the UARPAssetManager framework.
+- [UARPAssetManagerServiceMobileAsset](processes/uarpassetmanagerservicemobileasset.md): Probably helps macOS find and download firmware for Apple accessories, such as AirPods, through Apple's MobileAsset system.
+- [uarpd](processes/uarpd.md): Manages UARP devices. UARP is Apple's protocol for delivering firmware updates to accessories such as AirPods and MagSafe chargers.
+- [uarphidd](processes/uarphidd.md): Manages Apple's UARP system for HID accessories, a class that includes keyboards, mice and trackpads.
+- [uarppersonalizationd](processes/uarppersonalizationd.md): Personalizes firmware in UARP SuperBinary files, for all audiences of Tatsu, according to its man page.
+- [UARPUpdaterServiceAFU](processes/uarpupdaterserviceafu.md): Probably updates the firmware of certain accessories or hardware parts. Apple does not appear to document it.
+- [UARPUpdaterServiceDisplay](processes/uarpupdaterservicedisplay.md): Probably handles firmware updates for Apple displays, such as Studio Display, and logs devices connecting or disconnecting in DFU or recovery mode.
+- [UARPUpdaterServiceHID](processes/uarpupdaterservicehid.md): Probably helps macOS update the firmware of HID (human interface) accessories, the class covering keyboards, mice and trackpads.
+- [UARPUpdaterServiceLegacyAudio](processes/uarpupdaterservicelegacyaudio.md): Probably handles firmware updates for some Apple audio accessories, such as AirPods, through the UARP accessory update system.
+- [UARPUpdaterServiceUSBPD](processes/uarpupdaterserviceusbpd.md): Probably handles firmware updates for accessories connected over USB Power Delivery, as a helper of Apple's accessory updater.
+- [UASharedPasteboardProgressUI](processes/uasharedpasteboardprogressui.md): Shows progress while Universal Clipboard transfers copied content between your Apple devices.
+- [UASysAgent](processes/uasysagent.md): Works for UnmountAssistant, the macOS helper that steps in when a disk cannot be ejected.
+- [UIKitSystem](processes/uikitsystem.md): Background app that bridges iOS services to macOS for Mac Catalyst apps and iPhone or iPad apps.
+- [uncd](processes/uncd.md): Probably receives background programs' requests for simple alert dialogs, sent through Apple's CFUserNotification code, and passes them on for display.
+- [uninstalld](processes/uninstalld.md): Probably removes installed apps and related parts, such as containers and system extensions, when another part of macOS asks.
+- [universalAccessAuthWarn](processes/universalaccessauthwarn.md): Shows the alert that an app would like to control this computer using accessibility features, and, per developer logs, the Screen Recording alert.
+- [UniversalAccessControl](processes/universalaccesscontrol.md): Probably shows the Accessibility Shortcuts panel, which toggles features such as color filters. Apple does not document it.
+- [universalaccessd](processes/universalaccessd.md): Provides the system services behind macOS accessibility features, formerly called Universal Access by Apple, for each logged-in user.
+- [UniversalControl](processes/universalcontrol.md): Lets one keyboard and one mouse or trackpad work across a Mac and nearby Macs or iPads.
+- [UnknownSendersBlastDoorService](processes/unknownsendersblastdoorservice.md): Probably the isolated BlastDoor instance that parses messages from unknown senders, so a malicious one cannot easily reach the rest of macOS.
+- [UnmountAssistantAgent](processes/unmountassistantagent.md): Shows the dialog naming the process that prevents a disk from being ejected, and can offer to force eject it.
+- [UpdateSettingsTool](processes/updatesettingstool.md): Probably checks and writes protected system settings, and may carry them forward after a macOS update. Apple does not document it.
+- [UsageTrackingAgent](processes/usagetrackingagent.md): Monitors and reports Screen Time limits, according to its man page.
+- [usbaudiod](processes/usbaudiod.md): Apple's built-in USB audio driver, which lets Core Audio find, control and stream sound with standard USB audio devices.
+- [usbctelemetryd](processes/usbctelemetryd.md): Probably collects statistics about the Mac's USB-C ports or connections for Apple's analytics system. Apple does not document it.
+- [usbmuxd](processes/usbmuxd.md): Connects your Mac to iPhones, iPads and other iOS devices over USB or Wi-Fi.
+- [usbnotificationagent](processes/usbnotificationagent.md): Notifies the active user about problems with connected accessories.
+- [usbpowerd](processes/usbpowerd.md): Detects USB devices that use the Apple Extra Power Protocol and manages it for them.
+- [usbsmartcardreaderd](processes/usbsmartcardreaderd.md): Apple's built-in USB driver that lets macOS and apps use CCID smart card readers and security keys acting as smart cards.
+- [useractivityd](processes/useractivityd.md): Probably handles Handoff and Universal Clipboard, passing user activities and clipboard content between a person's Apple devices.
+- [userauthd](processes/userauthd.md): Manages macOS user authentication data, such as password verifiers, recovery keys and smart cards, and handles login, logout, lock, unlock and verification.
+- [UserEventAgent](processes/usereventagent.md): Loads Apple's system plugins that watch for high-level system events launchd cannot monitor directly.
+- [userfs\_helper](processes/userfs_helper.md): Probably a root helper that handles disk device access for Apple's private UserFS framework, which runs some file systems outside the kernel.
+- [userfsd](processes/userfsd.md): Manages file systems that run in user space and loads UVFSService, which reads external drives in formats like FAT and exFAT.
+- [usermanagerd](processes/usermanagerd.md): Manages user personas, the identity records macOS keeps for each user account, which the login window needs during login.
+- [usermanagerhelper](processes/usermanagerhelper.md): Probably a per-user helper for Apple's user account management that handles the logged-in user's keychain items. Undocumented by Apple.
+- [usernoted](processes/usernoted.md): The Notification Center daemon, which provides notification services to apps and the system for each logged-in user.
+- [UserNotificationCenter](processes/usernotificationcenter.md): Probably draws the simple alerts that background processes request, including privacy prompts such as an app asking for Desktop folder access.
+- [usernotificationsd](processes/usernotificationsd.md): Probably the per-user service behind the UserNotifications framework; appears to handle notification requests and settings for usernoted and other system parts.
+- [UserPictureSyncAgent](processes/userpicturesyncagent.md): Syncs your Mac user account picture with the picture on your own card (the Me card) in Contacts.
+- [uucico](processes/uucico.md): Transfers files and remote command requests between computers over UUCP, an old Unix-to-Unix copy system. Off by default in macOS.
+- [UVCAssistant](processes/uvcassistant.md): Apple's camera extension that delivers video from USB Video Class (UVC) webcams and capture cards to Mac apps.
+- [ValidUpdater](processes/validupdater.md): Updates the certificate revocation database used by trustd, the macOS service that decides whether certificates can be trusted.
+- [VDCAssistant](processes/vdcassistant.md): Captures video from some Apple FaceTime cameras and external USB webcams, and lets several apps share one camera.
+- [videosubscriptionsd](processes/videosubscriptionsd.md): Probably tracks video streaming subscriptions and accounts that apps register, for use by the Apple TV app.
+- [ViewBridgeAuxiliary](processes/viewbridgeauxiliary.md): Probably a helper for ViewBridge, Apple's private framework for showing one process's views inside another app's window.
+- [Virtual Machine Accessories](processes/virtual-machine-accessories.md): Probably shows the menu bar item where you choose whether a USB device goes to a virtual machine app or your Mac.
+- [visualintelligenced](processes/visualintelligenced.md): The daemon behind Visual Intelligence, which lets you ask about, search or act on what is on your Mac screen.
+- [VNCPrivilegeProxy](processes/vncprivilegeproxy.md): Helper daemon for the built-in screen sharing server, which lets other computers view or control this Mac.
+- [voicebankingd](processes/voicebankingd.md): Probably the background service for Personal Voice, Apple's synthetic copy of your voice. It appears to manage stored voices, training requests and iCloud sharing.
+- [voicememod](processes/voicememod.md): Probably the background agent that syncs the Voice Memos recordings library through iCloud.
+- [VoiceMemosSettingsWidgetExtension](processes/voicememossettingswidgetextension.md): Probably a WidgetKit extension that supplies a widget or control tied to Apple's Voice Memos settings. No source found describes it.
+- [VoiceOver](processes/voiceover.md): The Mac's built-in screen reader speaks and brailles the screen and lets people control the Mac with keyboard commands and gestures.
+- [VpnSettingsIntents](processes/vpnsettingsintents.md): Probably provides VPN settings actions to App Intents features such as Shortcuts. No Apple or third-party description was found.
+- [vsdbutil](processes/vsdbutil.md): Checks, turns on or turns off file ownership for a volume, and manages the Mac's database of these settings.
+- [VTDecoderXPCService](processes/vtdecoderxpcservice.md): Decodes video for apps that use Apple's VideoToolbox framework, in a separate process so a decoder crash spares the app.
+- [VTEncoderXPCService](processes/vtencoderxpcservice.md): Encodes video for apps that use Apple's VideoToolbox framework, for example during video calls, screen recording or export.
+- [WallpaperAerialsExtension](processes/wallpaperaerialsextension.md): Draws Apple's aerial video wallpapers: the moving landscape, cityscape, underwater and Earth scenes in Wallpaper settings.
+- [WallpaperAgent](processes/wallpaperagent.md): Manages the logged-in user's desktop wallpaper and screen saver choices, using separate extensions for images and video.
+- [wallpaperexportd](processes/wallpaperexportd.md): Probably saves exported wallpaper copies for macOS and reads their metadata on request. Apple does not document it.
+- [WallpaperSettingsIntents](processes/wallpapersettingsintents.md): Probably the App Intents extension that offers Wallpaper and Screen Saver settings as actions or controls to Shortcuts and other parts of macOS.
+- [WardaSynthesizer](processes/wardasynthesizer.md): Probably a built-in text-to-speech engine for some of the macOS system voices.
+- [warmd](processes/warmd.md): Controls caches that macOS uses during startup and login.
+- [warmd\_agent](processes/warmd_agent.md): Per-user helper that, per Apple's Mac OS X 10.6 manual, sends file warming requests to warmd, the startup and login cache daemon.
+- [watchdogd](processes/watchdogd.md): Checks that macOS stays responsive. If the system hangs, it tries corrective action and may force a kernel panic to restart.
+- [watchlistd](processes/watchlistd.md): Background support daemon for the Apple TV app, run for the logged-in user.
+- [WeatherAppIntents](processes/weatherappintents.md): Probably runs the Weather app's actions for system features such as Shortcuts and Siri, without opening the full app.
+- [weatherd](processes/weatherd.md): Probably the background service behind Apple's Weather features; appears to handle forecasts, weather alerts and apps' WeatherKit requests.
+- [WeatherIntents](processes/weatherintents.md): Probably the Weather extension that answers Siri, Shortcuts or widget settings requests without opening the full app.
+- [WeatherWidget](processes/weatherwidget.md): Supplies the Weather app's widgets, showing conditions and forecasts on the desktop and in Notification Center.
+- [webinspectord](processes/webinspectord.md): Relays commands between Web Inspector and remotely inspectable web views and JavaScript contexts, such as those inside apps.
+- [webprivacyd](processes/webprivacyd.md): Apple launch agent, run as the logged-in user, that updates macOS's web tracking protection lists in the background.
+- [webpushd](processes/webpushd.md): Registers websites with Apple's push service for Safari, receives their push messages, and wakes the right app to process them.
+- [WiFiAgent](processes/wifiagent.md): Performs Wi-Fi tasks in the user session for airportd, the system Wi-Fi daemon.
+- [wifianalyticsd](processes/wifianalyticsd.md): Collects Wi-Fi diagnostic data. Logs also show it judging connection health and requesting a Wi-Fi rejoin after DNS trouble.
+- [WiFiCloudAssetsXPCService](processes/wificloudassetsxpcservice.md): Probably gets Wi-Fi data files that Apple publishes through MobileAsset and passes them to the Mac's Wi-Fi software.
+- [wifiFirmwareLoader](processes/wififirmwareloader.md): Loads firmware, settings (NVRAM) and the regulatory table into the Mac's Wi-Fi chip at system startup.
+- [WiFiMacSettingsIntents](processes/wifimacsettingsintents.md): Probably offers Wi-Fi settings as actions to system features such as Shortcuts, Siri and Spotlight. No public description was found.
+- [wifip2pd](processes/wifip2pd.md): Manages peer-to-peer Wi-Fi discovery and data links between nearby devices without a router, and sets up the interface for them.
+- [wifivelocityd](processes/wifivelocityd.md): Background helper that performs actions needing system-level access for Apple's WiFiVelocity framework.
+- [WindowManager](processes/windowmanager.md): Runs Stage Manager, which centers the current app's windows; its settings also cover window tiling and click wallpaper to show desktop.
+- [WindowManagerControlsExtension](processes/windowmanagercontrolsextension.md): Probably supplies window management controls, such as a Stage Manager switch, for Control Center or the menu bar.
+- [WindowServer](processes/windowserver.md): Manages windows, combines them into each display's image, and routes keyboard, mouse and trackpad events to apps.
+- [WirelessRadioManagerd](processes/wirelessradiomanagerd.md): Manages the policy that lets the Mac's radios, such as Wi-Fi and Bluetooth, work side by side.
+- [WorldClockWidget](processes/worldclockwidget.md): Probably draws the Clock app's world clock widgets on the desktop or in Notification Center.
+- [writeconfig](processes/writeconfig.md): Makes protected system changes as root for Apple tools such as System Settings and sysadminctl.
+- [xartstorageremoted](processes/xartstorageremoted.md): Handles save and fetch requests from the Mac's coprocessor; Apple says multiple partitions and multiple users require it.
+- [xpcroleaccountd](processes/xpcroleaccountd.md): Copies certain Apple-signed XPC services (helper programs) into a protected system folder and verifies them to run under a role account.
+- [XProtect](processes/xprotect.md): Main program of the XProtect app (XProtect Remediator), which scans the Mac in the background and removes known malware.
+- [XProtectBridgeService](processes/xprotectbridgeservice.md): Writes suspicious app behavior, passed on by syspolicyd, to a local database for XProtect, the malware protection in macOS.
+- [xprotectd](processes/xprotectd.md): The XProtect daemon, which helps detect and block known malware by watching running programs, scripts and pasted commands.
+- [XProtectPluginService](processes/xprotectpluginservice.md): Runs XProtect Remediator's periodic scans, which look for known malware and remove it, starting the scanner modules one after another.
+- [XprotectService](processes/xprotectservice.md): Scans apps and other code for known malware with Apple's XProtect YARA rules and reports to syspolicyd during Gatekeeper checks.
+- [XProtectUpdateService](processes/xprotectupdateservice.md): Updates the malware rules of XProtect, macOS's built-in malware protection, from iCloud or from a copy that Software Update installed.
+- [xsand](processes/xsand.md): The management daemon for Xsan, Apple's file system for sharing storage volumes between Macs on a storage area network.
+- [xscertadmin](processes/xscertadmin.md): Lists certificate revocation lists, and adds certificates to them, on a Mac that runs an Open Directory server.
+- [xscertd](processes/xscertd.md): Signs certificate requests and distributes certificate revocation lists (CRLs) using SCEP, a protocol devices use to request certificates.
+- [xscertd-helper](processes/xscertd-helper.md): Helper for xscertd, the daemon that signs certificate requests and distributes certificate revocation lists over SCEP.

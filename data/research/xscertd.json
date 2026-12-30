@@ -1,0 +1,51 @@
+{
+ "slug": "xscertd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Signs certificate requests and distributes certificate revocation lists (CRLs) using SCEP, a protocol that devices use to request certificates.",
+ "summary_basis": "documented",
+ "role": "launchd controls it as a system daemon, and it runs under the _ces account instead of root. Apple's support material mentions it in connection with macOS Server, where its helper needs access to the private keys of the Open Directory certificate authority. It is the side that issues certificates, not the side that requests them. We found no source that describes what uses it on a current Mac without macOS Server.",
+ "features": [
+  "macOS Server",
+  "Open Directory certificate authority"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "On macOS Server 5.3 or earlier, open Keychain Access and find the private keys of the Open Directory root and intermediate certificate authorities. In Access Control, check that slapconfig, xscertd-helper, xscertadmin and servermgrd are allowed.",
+   "risk": "This changes who can use the private keys of a certificate authority. Add only the tools and paths that Apple lists. The article is archived and does not cover current macOS.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-la/101266"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, devices could not get certificates from a certificate authority on this Mac over SCEP, or fetch its revocation lists from this daemon.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It uses SCEP to sign certificate requests and distribute revocation lists. Apple lists incoming TCP port 1640 for SCEP access to the certificate authority in macOS Server before 5.3. That page does not name xscertd, so the link to this port is an inference.",
+ "mdm": [],
+ "history": "Its man page is dated April 6, 2010. Apple's archived troubleshooting article covers it for macOS Server 5.3 and earlier. The daemon is still present in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-la/101266",
+   "title": "Verify your certificates for macOS Server 5.3 and earlier",
+   "site": "support.apple.com",
+   "date": "2024-06-07",
+   "adds": "Apple's full steps for checking the certificate authority identities and key access that xscertd-helper needs.",
+   "quote": "If you're having trouble with xscertd, or when assigning certificates to Services",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

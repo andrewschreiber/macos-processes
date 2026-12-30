@@ -1,0 +1,30 @@
+{
+ "slug": "gamecentersettingssearchextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably makes Game Center settings findable in search, such as the search field in System Settings. No public source describes it.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed Apple app extension in the system ExtensionKit folder, not a launchd job. It links the AppIntents framework, and a private entitlement concerns App Intents attribution to a bundle identifier. This suggests that it offers Game Center settings to the system as App Intents content. That reading comes from its identifier, frameworks and entitlements, not from Apple documentation.",
+ "features": [
+  "Game Center",
+  "System Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Game Center settings may be missing from settings search results.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

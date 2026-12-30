@@ -1,0 +1,41 @@
+{
+ "slug": "xprotectbridgeservice",
+ "pairs": [
+  [
+   "Records suspicious app behavior for XProtect, the malware protection built into macOS. It writes events passed on by syspolicyd to a local database.",
+   "Writes suspicious app behavior, passed on by syspolicyd, to a local database for XProtect, the malware protection in macOS."
+  ],
+  [
+   "This is an XPC service inside Apple's private XprotectFramework. According to a 2026 analysis by Arnaud Abbati, the kernel's system policy code detects a violation of a behavior rule, called a Bastion rule, and tells syspolicyd. When the XProtect/BridgeEngine feature flag is on, syspolicyd passes the event to this service. A 2024 article on the XProtect behavior system says that it records events and reports them to Apple, but does not block the activity or notify the user.",
+   "According to a 2026 analysis by Arnaud Abbati, this XPC service in Apple's private XprotectFramework gets events when the kernel's system policy code reports a violation of a behavior rule (Bastion rule) to syspolicyd and the XProtect/BridgeEngine feature flag is on. A 2024 article on the XProtect behavior system says that it reports events to Apple, but does not block the activity or notify the user."
+  ],
+  [
+   "The XProtect behavior system arrived in macOS Ventura. In November 2025 its database moved to a db subfolder. macOS 26.2 made that folder a protected Data Vault, and macOS 27 restored read access for root processes with Full Disk Access. The sources do not say when this service first appeared.",
+   "The XProtect behavior system arrived in macOS Ventura; the sources do not say when this service first appeared. Its database moved to a db subfolder in November 2025, which macOS 26.2 made a protected Data Vault. macOS 27 restored read access for root processes with Full Disk Access."
+  ],
+  [
+   "A recorded event is not proof of malware. In one analyst's 28-day sample, the database flagged more than 250 unique apps from about 100 developer teams, and much of the activity was routine.",
+   "A recorded event is not proof of malware. One analyst's 28-day sample flagged more than 250 unique apps from about 100 developer teams, and much of the activity was routine."
+  ],
+  [
+   "Probably many apps matching Bastion rules, for example by reading the clipboard. One analyst counted more than 3,000 unique events in 28 days, over half of them clipboard access.",
+   "Probably many apps matching Bastion rules. One analyst counted more than 3,000 unique events in 28 days, over half of them clipboard access."
+  ],
+  [
+   "Probably, new Bastion behavior events are not saved to the local XProtect database, so they cannot be reported to Apple or used in a forensic review.",
+   "Probably, new Bastion events are not saved, so they cannot be reported to Apple or used in a forensic review."
+  ],
+  [
+   "Older location of the same database, used before the November 2025 move to the db subfolder.",
+   "Location of the same database before November 2025."
+  ],
+  [
+   "Traces an event from kernel to database, and covers a recording flaw that Apple fixed in macOS 26.2.",
+   "Traces an event from kernel to database and covers a recording flaw fixed in macOS 26.2."
+  ],
+  [
+   "Explains the behavior rules and what they watch for. It does not name this process.",
+   "Explains the behavior rules, but does not name this process."
+  ]
+ ]
+}

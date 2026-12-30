@@ -1,0 +1,85 @@
+{
+ "slug": "xprotectupdateservice",
+ "pairs": [
+  [
+   "Keeps the malware rules used by XProtect, the malware protection built into macOS, up to date. It fetches new versions from iCloud or copies one that Software Update installed.",
+   "Updates the malware rules of XProtect, macOS's built-in malware protection, from iCloud or from a copy that Software Update installed."
+  ],
+  [
+   "macOS Sequoia introduced XProtect updates over iCloud, a new location for the data and the xprotect command. From macOS 15.2, a manual xprotect update could no longer install the copy delivered by Software Update.",
+   "macOS Sequoia introduced XProtect updates over iCloud, a new data location and the xprotect command. From macOS 15.2, a manual xprotect update could no longer install Software Update's copy."
+  ],
+  [
+   "A short run about once a day is expected. In one published log, an update took about one second, and the service then waited for its next run 24 hours later.",
+   "Expect a short run about once a day. In one published log, an update took about one second and the next run was 24 hours later."
+  ],
+  [
+   "It connects to Apple's iCloud servers through CloudKit to look for and download XProtect updates. The Mac does not need to be signed in to an Apple Account.",
+   "Connects to Apple's iCloud servers through CloudKit to find and download updates. The Mac does not need to be signed in to an Apple Account."
+  ],
+  [
+   "The scheduled check, which runs at least once a day and looks for a new version in iCloud.",
+   "The scheduled iCloud check, which runs at least once a day."
+  ],
+  [
+   "Installing a new XProtect bundle, either downloaded from iCloud or copied from the older location.",
+   "Installing a new XProtect bundle from iCloud or the older location."
+  ],
+  [
+   "Someone runs the xprotect command to check for or install an update.",
+   "Someone checks for or installs an update with the xprotect command."
+  ],
+  [
+   "Run \"xprotect version\" to see the installed version, then \"sudo xprotect check\" to see the version that iCloud offers.",
+   "Run \"xprotect version\" to see the installed version, then \"sudo xprotect check\" to see iCloud's version."
+  ],
+  [
+   "Neither command installs anything. The check can return an error when the fault is on the iCloud side.",
+   "Neither installs anything. The check can return an error when the fault is on the iCloud side."
+  ],
+  [
+   "If iCloud offers a newer version, run \"sudo xprotect update\" to install it.",
+   "If iCloud's version is newer, run \"sudo xprotect update\" to install it."
+  ],
+  [
+   "It cannot work around a missing update if Apple has not released the new version in iCloud.",
+   "Cannot help if Apple has not released the new version in iCloud."
+  ],
+  [
+   "If iCloud has no update, install the XProtect update offered by the softwareupdate command. The service should then update the new location within 24 hours.",
+   "If iCloud has no update, install the one offered by the softwareupdate command. The service should then update the new location within 24 hours."
+  ],
+  [
+   "The new location is updated this way only if the old location has been updated first.",
+   "Works only if the old location has been updated first."
+  ],
+  [
+   "The xprotect check and xprotect update commands would probably fail, because they work through this service.",
+   "The xprotect check and xprotect update commands would probably fail, because they use this service."
+  ],
+  [
+   "The primary copy of the XProtect data since macOS Sequoia. This service updates it.",
+   "The primary XProtect data since macOS Sequoia, updated by this service."
+  ],
+  [
+   "Follows one complete run of the service through the log, from the iCloud check to the finished update.",
+   "Follows one complete run through the log, from iCloud check to finished update."
+  ],
+  [
+   "Shows the iCloud errors that blocked updates on Sequoia 15.8, and which macOS versions were affected.",
+   "Shows the iCloud errors that blocked updates on Sequoia 15.8, and the macOS versions affected."
+  ],
+  [
+   "Compares the Software Update and iCloud routes, and explains the options of the xprotect command.",
+   "Compares the Software Update and iCloud routes and explains the xprotect command's options."
+  ],
+  [
+   "Explains how the update process changed from Sequoia to Tahoe.",
+   "Explains how updating changed from Sequoia to Tahoe."
+  ],
+  [
+   "Records what changed in macOS 15.2. It describes the iCloud service without naming the process.",
+   "Records the macOS 15.2 changes, describing the iCloud service without naming the process."
+  ]
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "slug": "menubaragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides the menu bar on the Mac. On macOS 27 it draws the whole bar as one window, including the icons of other apps.",
+ "summary_basis": "reported",
+ "role": "Apple's man page calls it a system service that provides menu bar functionality, and says users should not run it manually. launchd starts it for each logged-in user and keeps it alive. Developers of menu bar tools report that each display has one menu bar window owned by this process, where older versions had one window per status item. Its entitlements and frameworks for ActivityKit suggest that it also handles Live Activities, but no source found confirms that.",
+ "features": [
+  "Menu bar",
+  "Menu bar icons of third-party apps",
+  "System Settings > Menu Bar"
+ ],
+ "busy": [
+  {
+   "trigger": "A menu bar app that animates or updates its icon often. In one beta 4 test, quitting the app Alcove took this process from about 22% CPU to almost zero.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/20"
+  },
+  {
+   "trigger": "A menu bar item that keeps changing its width. One developer measured about 30 ms or more of CPU time for each width change.",
+   "basis": "reported",
+   "source_url": "https://github.com/DaveyHert/Dishylink/pull/131"
+  },
+  {
+   "trigger": "Memory growth while the Mac is locked and an item keeps changing width. A developer saw this on 27.2.1 and says it no longer happens on 27.3.1.",
+   "basis": "reported",
+   "source_url": "https://github.com/DaveyHert/Dishylink/pull/131"
+  },
+  {
+   "trigger": "A hang on a 27.0 beta (26A5378j), where status item updates from CodexBar appeared to put the main thread in an endless layout loop.",
+   "basis": "reported",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2306"
+  },
+  {
+   "trigger": "An idle CPU problem in macOS 27.0 beta 2 (26A5368g). The tester found it gone in later betas.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-menubaragent-idle-cpu.md"
+  }
+ ],
+ "normal": "One tester on the 27.0 betas saw it stay close to idle when no menu bar app was updating its icon, and rise when one was. Use that stays high after you quit all menu bar apps does not fit that pattern.",
+ "fixes": [
+  {
+   "step": "Quit third-party menu bar apps one at a time and watch this process in Activity Monitor. Start with apps that show animated or live-updating icons.",
+   "risk": "The features of each app stop until you open it again.",
+   "basis": "reported",
+   "source_url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/20"
+  },
+  {
+   "step": "If a menu bar app shows live text, choose a fixed-width or icon-only display in that app, if it offers one.",
+   "risk": "You see less detail in the menu bar.",
+   "basis": "inferred",
+   "source_url": "https://github.com/DaveyHert/Dishylink/pull/131"
+  },
+  {
+   "step": "If it hangs, quit the app that triggers it, then run: killall MenuBarAgent. launchd starts it again. One user did this after a hang on a 27.0 beta.",
+   "risk": "The menu bar probably disappears for a moment and icons may change order. The problem can return if the same app runs again.",
+   "basis": "reported",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2306"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The menu bar and the icons in it, until launchd starts the process again.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apps that add a menu bar icon can block at launch while this process hangs, as seen on a 27.0 beta.",
+   "basis": "reported",
+   "source_url": "https://github.com/steipete/CodexBar/issues/2306"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "New in macOS 27, according to developers of menu bar tools. One tester says ControlCenter handled the menu bar on macOS 26. The change broke older menu bar managers that relied on a separate window for each item.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-menubaragent-idle-cpu.md",
+   "title": "apple-menubaragent-idle-cpu.md",
+   "site": "GitHub",
+   "date": "2026-08-19",
+   "adds": "CPU measurements for each 27.0 beta from 2 to 6, with and without menu bar apps running.",
+   "quote": "holds ~10–14% CPU sustained",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/steipete/CodexBar/issues/2306",
+   "title": "CodexBar's status item updates trigger a MenuBarAgent hang/spin on macOS 27 (Golden Gate) beta",
+   "site": "GitHub",
+   "date": "2026-07-18",
+   "adds": "Process samples, hang reports and an Apple feedback number for a hang tied to one app.",
+   "quote": "MenuBarAgent's handling of a routine status item settings update can enter a layout recompilation that doesn't terminate.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/DaveyHert/Dishylink/pull/131",
+   "title": "Keep the menu bar readout one width at every rate",
+   "site": "GitHub",
+   "date": "2026-12-26",
+   "adds": "Compares CPU time and memory growth on 27.2.1 and 27.3.1, and shows how an app can avoid the cost.",
+   "quote": "each change of width costs `MenuBarAgent` about 30 ms or more",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jizhi0v0/macos27-beta-issues/issues/20",
+   "title": "26A5378j: MenuBarAgent and Control Panel consume a lot of CPU (20-70%) when interacting with the top panel",
+   "site": "GitHub",
+   "date": "2026-07-20",
+   "adds": "Two testers compare results. Explains the difference from macOS 26 and the effect of an animated app.",
+   "quote": "MenuBarAgent does not exist on macOS 26.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/pnikolaidis/icemelt/pull/46",
+   "title": "Support the macOS 27 menu bar hosted by MenuBarAgent (#40)",
+   "site": "GitHub",
+   "date": "2026-09-16",
+   "adds": "For developers: how the menu bar window changed and how a tool can list items through accessibility.",
+   "quote": "The whole menu bar of a display is one window owned by a new MenuBarAgent process",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/cavaldos/Ice/pull/27",
+   "title": "docs: note that macOS-owned menu bar items ignore spacing",
+   "site": "GitHub",
+   "date": "2026-11-03",
+   "adds": "Tests whether the spacing of system icons can change on macOS 27. The two testers disagree.",
+   "quote": "Since macOS 27 the menu bar is a single window rendered by `MenuBarAgent`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/teddychan/ice-2-macos/issues/136",
+   "title": "[Bug]: [macOS 27] Hiding any menu bar item also hides Fast User Switching (username)",
+   "site": "GitHub",
+   "date": "2026-11-03",
+   "adds": "Explains why some system controls vanish when the Ice app hides items on macOS 27.",
+   "quote": "MenuBarAgent's list of system items covers only battery, Bluetooth, clock, displays, keyboard, sound, Wi-Fi,",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

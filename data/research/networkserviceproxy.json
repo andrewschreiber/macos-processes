@@ -1,0 +1,156 @@
+{
+ "slug": "networkserviceproxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads and distributes the settings for Apple's built-in network proxy, which researchers link to iCloud Private Relay. It sometimes carries the proxied traffic itself.",
+ "summary_basis": "documented",
+ "role": "The man page calls it the control plane of the NetworkServiceProxy framework. It fetches the configuration from the internet, passes it to client processes and handles their feedback. Researchers found that it also supplies the access tokens that Apple Intelligence uses for Private Cloud Compute. It runs as a launchd agent for the logged-in user and has a separate Mach service for fetching tokens.",
+ "features": [
+  "iCloud Private Relay",
+  "Safari",
+  "Apple Intelligence (Private Cloud Compute)",
+  "Limit IP address tracking"
+ ],
+ "busy": [
+  {
+   "trigger": "Downloading the proxy configuration and processing feedback from client processes.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Carrying traffic itself for some clients, which the man page says happens in some cases.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Fetching new Private Cloud Compute tokens on demand for Apple Intelligence requests.",
+   "basis": "reported",
+   "source_url": "https://arxiv.org/html/2605.24239"
+  },
+  {
+   "trigger": "One user on macOS 12.2.1 reported that it and logd ran constantly and used 100% of CPU time. No cause was found in the thread listing.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253746198"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To test whether Private Relay is involved, open System Settings, click your name, iCloud, Private Relay, turn it off and choose Turn Off Until Tomorrow.",
+   "risk": "Network providers and websites can monitor your Safari activity while it is off. It turns back on within 24 hours.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/use-icloud-private-relay-mchlecadabe0/mac"
+  },
+  {
+   "step": "If the problem occurs on one network only, open System Settings, Network, select the service, click Details and turn off Limit IP address tracking.",
+   "risk": "Private Relay is then off for that network on every device where it is enabled.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ie/102022"
+  },
+  {
+   "step": "Network admins who must block Private Relay should return NXDOMAIN or an empty DNS answer for mask.icloud.com and mask-h2.icloud.com. Do not drop packets silently.",
+   "risk": "Users are told to turn off Private Relay for the network or choose another one. Dropped packets or DNS timeouts can cause delays.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/support/prepare-your-network-for-icloud-private-relay/"
+  }
+ ],
+ "setting": "System Settings > [your name] > iCloud > Private Relay. This turns off Private Relay only, not the process or its other uses.",
+ "breaks": [
+  {
+   "what": "Apple system services that depend on the NetworkServiceProxy configuration would probably stop getting updates to it.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Apple Intelligence requests to Private Cloud Compute would probably fail once stored tokens run out, because this process supplies them.",
+   "basis": "inferred",
+   "source_url": "https://arxiv.org/html/2605.24239"
+  },
+  {
+   "what": "iCloud Private Relay would probably stop working or fail to refresh.",
+   "basis": "inferred",
+   "source_url": "https://arxiv.org/html/2604.15637v1"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.networkserviceproxy.plist",
+   "note": "Per-user preferences. Kolide reports that the Private Relay on or off state is stored here in encoded form.",
+   "source_url": "https://www.kolide.com/features/checks/mac-disable-icloud-private-relay"
+  }
+ ],
+ "network": "It downloads its configuration from the internet, per the man page. An unofficial client project names mask-api.icloud.com as the configuration host. Apple lists mask.icloud.com and mask-h2.icloud.com for Private Relay, which uses QUIC on port 443.",
+ "mdm": [
+  {
+   "key": "allowCloudPrivateRelay",
+   "effect": "In the com.apple.applicationaccess payload, false disables iCloud Private Relay. Available since macOS 12.0. Apple has deprecated support on unsupervised devices and with Managed Apple Accounts.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated March 3, 2017, before iCloud Private Relay, which requires macOS 12.0.1 or later. Researchers report that macOS 26.2 moved the Apple Intelligence tokens from the login keychain to the iCloud keychain after they disclosed a token theft attack.",
+ "cves": [
+  {
+   "id": "CVE-2025-43509",
+   "component": "Networking",
+   "impact": "An app may be able to access sensitive user data. Help Net Security ties this ID to the theft of Apple Intelligence tokens, which researchers say this process supplies.",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://arxiv.org/html/2605.24239",
+   "title": "Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence",
+   "site": "arXiv",
+   "date": "2026",
+   "adds": "Shows how the process supplies Private Cloud Compute tokens and where they are kept.",
+   "quote": "This is a special keychain item accessible only by the networkserviceproxy daemon.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://arxiv.org/html/2604.15637v1",
+   "title": "Too Private to Tell: Practical Token Theft Attacks on Apple Intelligence",
+   "site": "arXiv",
+   "date": "2026-04-17",
+   "adds": "Explains the token-fetching service, the token theft risk and Apple's change in macOS 26.2.",
+   "quote": "the private framework and daemon of networkserviceproxy appears to be related to the iCloud Private Relay feature",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.kolide.com/features/checks/mac-disable-icloud-private-relay",
+   "title": "Mac: Disable iCloud Private Relay",
+   "site": "Kolide",
+   "date": null,
+   "adds": "For admins: how the process's preferences file records whether Private Relay is on.",
+   "quote": "stores the state of the iCloud Private Relay Service in a binary plist for each user at: ~/Library/Preferences/com.apple.networkserviceproxy.plist",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253746198",
+   "title": "Networkserviceproxy and logd processes taking 100% of the cpu time in the background",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report of constant high CPU on macOS 12.2.1. No fix was found.",
+   "quote": "Networkserviceproxy and logd processes taking 100% of the cpu time in the background",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

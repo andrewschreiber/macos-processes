@@ -1,0 +1,35 @@
+{
+ "slug": "icloudnotificationagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Cause unknown. In December 2020 a user on macOS 11.0.1 reported that it used a large amount of memory and moderate CPU, and slowed the Mac.",
+   "url": "https://www.isitzen.com/work/2020/12/icloudnotificationagent",
+   "verdict": "supported",
+   "why": "The December 2, 2020 post on macOS 11.0.1 reports excessive RAM use, moderate CPU use and slow performance, and states no cause.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ISITZEN — iCloudNotificationAgent\" (2020-12-02) is about this process (score 2/2). A short first-hand report of high memory use on an Intel MacBook Pro with Big Sur. It gives no fix. Quote: Problem with slow performance from iCloud Notification Agent process running wild and consuming large amounts of RAM.",
+   "url": "https://www.isitzen.com/work/2020/12/icloudnotificationagent",
+   "verdict": "supported",
+   "why": "The page title, date and quote match. The post is only about this process, on an Intel MacBook Pro 13-inch with Big Sur, and gives no fix.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

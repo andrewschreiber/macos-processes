@@ -1,0 +1,84 @@
+{
+ "slug": "nlcd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background service for Network Link Conditioner, Apple's developer tool that makes a Mac's network slow or unreliable on purpose for testing.",
+ "summary_basis": "documented",
+ "role": "nlcd runs as root and is started by launchd. It offers the Mach service com.apple.NetworkLinkConditioner. It links the PacketFilter framework and holds the com.apple.pf.allow entitlement, so it probably applies the limits through the macOS packet filter. Its man page says it has no configuration options and should not be run manually.",
+ "features": [
+  "Network Link Conditioner pane in System Settings",
+  "Additional Tools for Xcode",
+  "App testing on slow or lossy networks"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the whole Mac has a slow or lossy network after testing, open the Network Link Conditioner pane in System Settings and turn its switch off.",
+   "risk": "Ends the simulated network condition, so any test in progress is no longer valid.",
+   "basis": "reported",
+   "source_url": "https://www.avanderlee.com/debugging/network-link-conditioner-utility/"
+  },
+  {
+   "step": "If the conditioner stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package. Apple fixed the macOS Sierra failure this way.",
+   "risk": "Replaces the installed pane. A newer package may not fix every failure.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/66042"
+  }
+ ],
+ "setting": "System Settings > Network Link Conditioner > off. The pane is present only if it was installed from Additional Tools for Xcode.",
+ "breaks": [
+  {
+   "what": "Network Link Conditioner would probably be unable to apply its simulated network conditions.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 2, 2011. A community list for OS X 10.10 Yosemite shows nlcd under the launchd label com.apple.NetworkLinkConditioner. In macOS 27.3 the label is com.apple.nlcd.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/66042",
+   "title": "Network Link conditioner doesn't work on macOS Sierra",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Apple support explains why the tool can break after a major macOS upgrade.",
+   "quote": "quite tightly bound to the kernel architecture and, as such, has to be updated with each major OS release",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.avanderlee.com/debugging/network-link-conditioner-utility/",
+   "title": "Network Link Conditioner: Simulating Slow Networking",
+   "site": "SwiftLee",
+   "date": "2025-01-27",
+   "adds": "Shows where to get the Mac tool and compares it with a Simulator-only option.",
+   "quote": "Be aware that your whole machine will be affected by this tool, so don't forget to turn it off.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://nshipster.com/network-link-conditioner/",
+   "title": "Network Link Conditioner",
+   "site": "NSHipster",
+   "date": "2019-07-29",
+   "adds": "Lists the presets and covers a pane that disappears on macOS 10.14.",
+   "quote": "changes the network environment system-wide according to the selected configuration",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

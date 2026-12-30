@@ -1,0 +1,37 @@
+{
+ "slug": "localizationswitcherd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps macOS apply or suggest language choices for apps. Apple does not document it, and no source found explains its exact job.",
+ "summary_basis": "inferred",
+ "role": "It is a launch agent inside Apple's private IntlPreferences framework and runs as the logged-in user. Its entitlements let it launch and terminate apps, look up app containers, and access preferences storage. It also has read-only access to Intelligence Platform views and private access to the follow-up system, so it may use on-device data and post suggestions. That last point is inferred from the entitlements, not confirmed by a source.",
+ "features": [
+  "Language & Region settings (probable)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/localizationswitcherd/",
+   "title": "localizationswitcherd",
+   "site": "kb.shindan.io",
+   "date": null,
+   "adds": "Lists the same process at the same path on iOS, running as the mobile user. It does not explain its purpose.",
+   "quote": "/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "racoon",
+ "pairs": [
+  [
+   "Negotiates and manages the encryption keys for IPSec VPN tunnels, using the older IKE (ISAKMP/Oakley) protocol.",
+   "Negotiates and manages encryption keys for IPSec VPN tunnels, using the older IKE (ISAKMP/Oakley) protocol."
+  ],
+  [
+   "racoon sets up security associations with the other end of an IPSec tunnel or transport channel. The man page says the kernel's Security Policy Database usually triggers it. It runs as root from the launchd job com.apple.racoon, and its entitlements include access to the system keychain. IKEv2 connections log under a different process, NEIKEv2Provider, according to strongSwan's documentation.",
+   "It runs as root from the launchd job com.apple.racoon, and its entitlements include access to the system keychain. IKEv2 connections log under NEIKEv2Provider instead, according to strongSwan's documentation."
+  ],
+  [
+   "The man page says the racoon command first appeared in the YIPS Yokogawa IPsec implementation.",
+   "The man page says racoon first appeared in the YIPS Yokogawa IPsec implementation."
+  ],
+  [
+   "System Settings > VPN > Info button next to the VPN > Remove Configuration. This removes that VPN connection from the Mac. It does not remove racoon.",
+   "System Settings > VPN > Info button next to the VPN > Remove Configuration. This removes that VPN connection, not racoon."
+  ],
+  [
+   "Talks to the VPN server or other IPSec peer to negotiate keys. An older Apple sandbox profile for racoon allows local UDP ports 500 (IKE) and 4500 (NAT traversal).",
+   "Negotiates keys with the VPN server or other IPSec peer. An older Apple sandbox profile allows local UDP ports 500 (IKE) and 4500 (NAT traversal)."
+  ],
+  [
+   "Keys of an open tunnel are renewed. A Mac OS X 10.6 write-up shows a generated lifetime of 3600 seconds, with rekeying after about 48 minutes.",
+   "An open tunnel renews its keys. A Mac OS X 10.6 write-up shows a generated lifetime of 3600 seconds, with rekeying after about 48 minutes."
+  ],
+  [
+   "For a failing L2TP over IPSec VPN, open System Settings > VPN, click the Info button, then Options, and turn on Use verbose logging. Connect again and read the log.",
+   "For a failing L2TP over IPSec VPN, open System Settings > VPN > Info button > Options, turn on Use verbose logging, reconnect, and read the log."
+  ],
+  [
+   "Logs hold more detail about the VPN session. One forum user on Ventura said the connection only worked with verbose logging off, so turn it off afterward.",
+   "Logs hold more VPN session detail. Turn it off afterward: one forum user on Ventura said the connection only worked with it off."
+  ],
+  [
+   "If an L2TP over IPSec VPN fails, create the VPN profile in Apple Configurator, save it, and double-click it to install. Users reported success on Ventura and macOS 15.2.",
+   "If an L2TP over IPSec VPN fails, create and save a VPN profile in Apple Configurator, then double-click it to install. Users reported success on Ventura and macOS 15.2."
+  ],
+  [
+   "It did not work for everyone. The saved profile can contain VPN credentials, so protect the file.",
+   "Did not work for everyone. Protect the saved profile, which can contain VPN credentials."
+  ],
+  [
+   "IPSec tunnels that rely on racoon for IKE key negotiation cannot be set up or renew their keys. This likely includes the built-in Cisco IPSec and L2TP over IPSec VPN types.",
+   "IPSec tunnels that rely on racoon cannot be set up or renew their keys. This likely includes the built-in Cisco IPSec and L2TP over IPSec VPN types."
+  ],
+  [
+   "Socket that an older Apple sandbox profile for racoon allows it to write.",
+   "Socket that an older Apple sandbox profile lets racoon write."
+  ],
+  [
+   "Configures a VPN. The IPSec dictionary holds the settings for an IPSec VPN type, and Apple's example also uses it with VPNType L2TP.",
+   "Configures a VPN. The IPSec dictionary holds IPSec VPN settings, and Apple's example also uses it with VPNType L2TP."
+  ],
+  [
+   "Declaration that configures an IPSec VPN with a shared secret or a certificate. Available from macOS 27.0.",
+   "Declaration for an IPSec VPN with a shared secret or certificate, available from macOS 27.0."
+  ],
+  [
+   "Explains old drops at 48 to 60 minutes and shows the generated racoon configuration. Says 10.6.4 fixed the problem.",
+   "Explains old drops at 48 to 60 minutes, shows the generated configuration, and says 10.6.4 fixed the problem."
+  ],
+  [
+   "Collects L2TP over IPSec failures and user workarounds from Ventura to macOS 15. Racoon is mentioned only once.",
+   "Collects L2TP over IPSec failures and user workarounds from Ventura to macOS 15. Mentions racoon only once."
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "appledevicequeryservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably answers requests from other Apple system software for hardware details, such as identifiers of parts inside the Mac. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private AppleDeviceQuerySupport framework, and no launchd job was found for it. Its entitlements cover storage, camera, cellular baseband, NFC, the Secure Enclave, the SMC and protected MobileGestalt keys. That range suggests it reads data from many hardware parts, but no source confirms this. Some entitlements concern hardware that a given Mac may not have.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A third-party listing of macOS 15.3.1 private frameworks already includes the parent framework, AppleDeviceQuerySupport. No source found says when this service first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

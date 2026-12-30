@@ -1,0 +1,65 @@
+{
+ "slug": "callservicesd",
+ "pairs": [
+  [
+   "Keeps track of the state of calls on the Mac. FaceTime, iPhone calls relayed to the Mac, and apps that use CallKit probably depend on it.",
+   "Tracks call state on the Mac. FaceTime, relayed iPhone calls, and apps that use CallKit probably depend on it."
+  ],
+  [
+   "Apple's man page calls it the call server, the system daemon responsible for maintaining call state. It has no configuration options, and Apple says users should not run it by hand. It runs as an agent for the logged-in user. Its launchd job registers services for CallKit, FaceTime wake messages, group activities and conversation accessibility.",
+   "It runs as an agent for the logged-in user and has no configuration options; Apple says users should not run it by hand. Its launchd job registers services for CallKit, FaceTime wake messages, group activities and conversation accessibility."
+  ],
+  [
+   "It was already present in OS X Yosemite: a 2015 bug report names it on version 10.10.2. The man page is dated November 14, 2016.",
+   "A 2015 bug report names it on OS X Yosemite 10.10.2. The man page is dated November 14, 2016."
+  ],
+  [
+   "FaceTime > Settings > General > deselect Calls From iPhone. This stops iPhone calls on the Mac. It is not a switch for the process or for FaceTime calls.",
+   "FaceTime > Settings > General > deselect Calls From iPhone. This stops only iPhone calls on the Mac, not the process or FaceTime calls."
+  ],
+  [
+   "Probably uses Apple's push notification service for incoming calls. This is inferred from its push entitlements and its FaceTime wake services. No source with a list of hosts was found.",
+   "Probably uses Apple's push notification service for incoming calls, inferred from its push entitlements and FaceTime wake services. No source listing hosts was found."
+  ],
+  [
+   "Memory use grew to several gigabytes after a moderately long FaceTime call, according to a user on macOS Monterey in November 2021.",
+   "Memory grew to several gigabytes after a moderately long FaceTime call, according to a macOS Monterey user in November 2021."
+  ],
+  [
+   "High CPU while the Music app was open. One Monterey user saw the process go away when Music quit and the load return when Music reopened.",
+   "High CPU while Music was open. One Monterey user saw the process go away when Music quit and the load return when it reopened."
+  ],
+  [
+   "High CPU together with soagent. A 2015 bug report for Mac OS X 10.10.2 describes both processes often hanging at full load.",
+   "High CPU together with soagent. A 2015 bug report for Mac OS X 10.10.2 describes both often hanging at full load."
+  ],
+  [
+   "If CPU use stays high, try removing the Google account in the Internet Accounts settings, then add it again. This helped some users on an older macOS version.",
+   "If CPU use stays high, try removing and re-adding the Google account in Internet Accounts settings. This helped some users on an older macOS version."
+  ],
+  [
+   "Contacts, calendars and mail from that account leave the Mac until you add it again. Items not yet synced could be lost.",
+   "That account's contacts, calendars and mail leave the Mac until you re-add it. Unsynced items could be lost."
+  ],
+  [
+   "Playback stops. The load may return when Music opens again.",
+   "Playback stops. The load may return when Music reopens."
+  ],
+  [
+   "FaceTime calls and iPhone calls on the Mac would probably fail or not ring, because the process hosts the FaceTime wake and call services.",
+   "FaceTime and iPhone calls on the Mac would probably fail or not ring."
+  ],
+  [
+   "Third-party calling apps that use CallKit would probably lose system call handling, because the process hosts the CallKit services.",
+   "Third-party calling apps that use CallKit would probably lose system call handling."
+  ],
+  [
+   "SharePlay and other group activities would probably stop working, because the process hosts the group activities conversation service.",
+   "SharePlay and other group activities would probably stop working."
+  ],
+  [
+   "A reader comment reports the memory growth after FaceTime. The article itself covers a different leak.",
+   "A reader comment reports the memory growth after FaceTime; the article covers a different leak."
+  ]
+ ]
+}

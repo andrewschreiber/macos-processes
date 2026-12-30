@@ -1,0 +1,78 @@
+{
+ "slug": "cmfsyncagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the list of blocked phone numbers and email addresses that Phone, FaceTime and Messages share, and appears to sync it through iCloud.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent inside Apple's private CommunicationsFilter framework. A developer who tested the block list on macOS 27.0.1 found that the agent refuses connections from programs without Apple's private entitlement. Its own entitlements include access to Contacts and an iCloud key-value store identifier. Apple does not document the process by name.",
+ "features": [
+  "Blocked Contacts in System Settings",
+  "Phone",
+  "FaceTime",
+  "Messages"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Changes to the blocked list would probably stop syncing between this Mac and other devices on the same Apple Account.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.cmfsyncagent.plist",
+   "note": "Holds the blocked list. One developer reports that reading it needs Full Disk Access, and that an entry added by editing the file never reached the iPhone.",
+   "source_url": "https://github.com/arraypress/swift-call-log"
+  }
+ ],
+ "network": "Probably uses iCloud key-value storage to sync the blocked list. This is inferred from its iCloud key-value store entitlement and a developer's report that the list syncs through iCloud.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/arraypress/swift-call-log",
+   "title": "swift-call-log: A Mac's call history, read-only",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Tests on macOS 27.0.1 show how the agent guards the list and why direct file edits do not sync.",
+   "quote": "the list Phone, FaceTime and Messages share (synced through iCloud)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/abrignoni/iLEAPP/pull/3413",
+   "title": "Blocked contacts: add the block list revision time",
+   "site": "GitHub",
+   "date": "2026-12-23",
+   "adds": "For forensic examiners: what the list's single revision timestamp does and does not show, tested on iPhone images.",
+   "quote": "com.apple.cmfsyncagent.plist stores one revision time for the whole list, and the report did not show it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/personal-safety/block-screen-and-filter-communications-ipsac1e87c54/web",
+   "title": "Block, screen, and filter communications",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's steps for managing blocked contacts on each system. It covers the feature and does not name the process.",
+   "quote": "If you block someone on one device, they’re blocked on all Apple devices signed in to the same Apple Account.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

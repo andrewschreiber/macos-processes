@@ -1,0 +1,53 @@
+{
+ "slug": "com.apple.mobilesoftwareupdate.cleanuppreparepathservice",
+ "pairs": [
+  [
+   "Probably a helper that cleans up and prepares the update volume for macOS software updates. One tester saw it run at each boot and write to the update log.",
+   "Probably cleans up and prepares the update volume for macOS updates. One tester saw it run at each boot."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileSoftwareUpdate framework. Its entitlements cover the Update volume, APFS snapshots, boot policy and update assets, which fits work on system updates. A log posted from a Mac in 2024 shows CleanupPreparePath looking for the APFS container and the Update volume, then opening restore.log there. Apple does not publish a description of it.",
+   "An XPC service in Apple's private MobileSoftwareUpdate framework, it has entitlements for the Update volume, APFS snapshots, boot policy and update assets. A log from a Mac in 2024 shows it looking for the APFS container and the Update volume; Apple does not publish a description of it."
+  ],
+  [
+   "A process with the same name was reported on iOS 13.5 in May 2020. When it first appeared on macOS is not known.",
+   "A process with this name was reported on iOS 13.5 in May 2020; its first macOS version is not known."
+  ],
+  [
+   "In one macOS 27.2.1 guest, it used about 0.3 seconds of CPU time per boot without an old log, and 5 to 9 seconds with a 1.7 MB log. No measurements from a physical Mac were found.",
+   "In one macOS 27.2.1 guest, it used about 0.3 seconds of CPU time per boot without an old log, and 5 to 9 seconds with a 1.7 MB log. No physical Mac measurements were found."
+  ],
+  [
+   "For macOS VM images that never install their own updates: remove the old /System/Volumes/Data/MobileSoftwareUpdate/restore.log before macOS starts. The service writes a new one. In one test this cut its CPU time to 0.3 seconds per boot.",
+   "For macOS VM images that never install their own updates: remove the old /System/Volumes/Data/MobileSoftwareUpdate/restore.log before macOS starts. The service writes a new one; in one test this cut CPU time to 0.3 seconds per boot."
+  ],
+  [
+   "This deletes the existing log of system updates. It was tested on one guest setup, not on a physical Mac. Time to the desktop did not measurably change.",
+   "Deletes the existing update log. Tested on one guest setup, not a physical Mac, with no measurable change in time to the desktop."
+  ],
+  [
+   "Preparing or cleaning up after macOS updates may fail.",
+   "Update preparation or cleanup may fail."
+  ],
+  [
+   "Update log. Reported to grow by about 25 KB at each boot, with nothing that shortens it.",
+   "Update log, reported to grow by about 25 KB per boot, with nothing that shortens it."
+  ],
+  [
+   "Log on the Update volume, opened by CleanupPreparePath in a log excerpt posted in March 2024.",
+   "Log on the Update volume, opened by CleanupPreparePath in a log posted in March 2024."
+  ],
+  [
+   "Before and after CPU measurements, and an alternative fix that made things worse. Useful for people who build VM images.",
+   "CPU measurements before and after, and an alternative fix that made things worse, for people who build VM images."
+  ],
+  [
+   "Shows its log lines during a stuck update. The high CPU there belongs to UpdateBrainService, a different process.",
+   "Shows its log lines during a stuck update; the high CPU there belongs to UpdateBrainService."
+  ],
+  [
+   "Reports of 100% CPU use on jailbroken iPhones. It is not about macOS.",
+   "Reports of 100% CPU use on jailbroken iPhones, not macOS."
+  ]
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "com.apple.gpusw.paravirtualizedgraphicsgputask",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably does GPU work on the host Mac for a macOS virtual machine, as a helper of Apple's ParavirtualizedGraphics framework.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside ParavirtualizedGraphics.framework. Apple says that framework gives hardware-accelerated graphics to macOS running in a virtual machine: a driver in the guest talks to the framework on the host, which uses Metal. The service links Metal and IOSurface and carries hardened-process entitlements, so it probably keeps guest GPU work apart from the virtual machine app. Apple does not describe this service itself.",
+ "features": [
+  "macOS virtual machines",
+  "Virtualization apps that use Apple's ParavirtualizedGraphics framework"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably graphics or Metal compute work inside a running macOS virtual machine.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably accelerated graphics inside macOS virtual machines that use this framework.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Parallels says Apple introduced the ParavirtualizedGraphics framework with macOS Big Sur 11.0. No source found says when this helper process was added.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md",
+   "title": "Paravirtualized Graphics",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Apple's description of the parent framework and how a virtual machine app uses it.",
+   "quote": "The ParavirtualizedGraphics framework implements hardware-accelerated graphics for macOS running in a virtual machine",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/trycua/cua/blob/main/blog/gpu-passthrough-macos-vms.md",
+   "title": "gpu-passthrough-macos-vms.md",
+   "site": "github.com/trycua/cua",
+   "date": "2026-08-11",
+   "adds": "Tests of GPU features and speed in a macOS 26 guest. Does not name this process.",
+   "quote": "defaults write com.apple.gpusw.ParavirtualizedGraphics",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://qemu.googlesource.com/qemu/+/e47a9e886f2df1c8aae47dae03f07d417bb73dd5/hw/display/apple-gfx.m",
+   "title": "QEMU apple-gfx.m",
+   "site": "qemu.googlesource.com",
+   "date": null,
+   "adds": "Source comments explain how a virtual machine app drives the framework, and what a task means there.",
+   "quote": "ParavirtualizedGraphics.framework is a set of libraries that macOS provides",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://kb.parallels.com/en/124095",
+   "title": "Graphics in macOS virtual machines on Mac computers with Intel processors",
+   "site": "kb.parallels.com",
+   "date": null,
+   "adds": "States the host and guest macOS versions the framework needs in Parallels on Intel Macs.",
+   "quote": "both the host and the virtual machine must be running macOS Big Sur 11.0 or above",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

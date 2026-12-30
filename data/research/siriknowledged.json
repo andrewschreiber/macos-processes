@@ -1,0 +1,63 @@
+{
+ "slug": "siriknowledged",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps the personal knowledge that Siri uses to understand requests, such as names, vocabulary and conversation context.",
+ "summary_basis": "inferred",
+ "role": "It runs as a per-user launchd agent and has no man page. Its Mach services cover Siri entity matching, vocabulary administration, conversation context and reference resolution. Its entitlements allow access to contacts, calendars, HomeKit, Find My and significant locations, which suggests that it matches spoken names to a user's own data. This description is inferred from the launchd job, entitlements and frameworks, because no Apple description was found.",
+ "features": [
+  "Siri"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If LockDown Browser reports that siriknowledged is running, open Activity Monitor, choose View > All Processes, select siriknowledged, click the X button and choose Force Quit.",
+   "risk": "Siri requests in progress may fail. The process can start again, because launchd manages it.",
+   "basis": "reported",
+   "source_url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri. This turns off Siri. No source confirms that it also stops this process.",
+ "breaks": [
+  {
+   "what": "Siri may fail to recognize personal names and terms, or to follow references to earlier parts of a conversation.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections, iCloud (CloudKit) and Apple Push Notification service. It probably uses them to sync Siri data between a user's devices. No source found confirms the exact traffic.",
+ "mdm": [],
+ "history": "A MacRumors thread reports it crashing on macOS High Sierra, so it has existed since at least macOS 10.13.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600",
+   "title": "Siri detected as running on Mac",
+   "site": "University of Central Arkansas",
+   "date": "2026-04-23",
+   "adds": "Shows the LockDown Browser prompt that names this process and the steps a university help desk gives students.",
+   "quote": "If the student still gets a prompt about \"siriknowledged\", they can follow the steps as seen in this screen capture",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/siriknowledged-crashing-anyone-seen-this.2051122",
+   "title": "siriknowledged crashing anyone seen this",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "An old user report of repeated crashes on High Sierra, with no confirmed cause found.",
+   "quote": "siriknowledged quit unexpectedly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

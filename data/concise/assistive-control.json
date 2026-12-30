@@ -1,0 +1,45 @@
+{
+ "slug": "assistive-control",
+ "pairs": [
+  [
+   "Probably runs the on-screen panels for Switch Control and the Accessibility Keyboard, which let people control a Mac with switches, a pointer or dwelling.",
+   "Probably runs the on-screen panels for Switch Control and the Accessibility Keyboard, for controlling a Mac with switches, a pointer or dwelling."
+  ],
+  [
+   "It is an Apple input method app that launchd runs as an agent for the logged-in user. Its launchd job includes Switch Control service names, and its entitlements let it monitor, filter and send input events. A 2019 NSHipster article found custom Accessibility Keyboard panels stored in a folder named after this agent. No Apple page describing the process itself was found.",
+   "This Apple input method app is run by launchd as an agent for the logged-in user, with entitlements to monitor, filter and send input events. No Apple page describing the process itself was found."
+  ],
+  [
+   "System Settings > Accessibility > Switch Control, and System Settings > Accessibility > Keyboard > Accessibility Keyboard. These switches control the features. No source confirms that the process exits when both are off.",
+   "System Settings > Accessibility > Switch Control, and System Settings > Accessibility > Keyboard > Accessibility Keyboard. No source confirms that the process exits when both are off."
+  ],
+  [
+   "No source lists its connections. Apple says another Apple device on the same Wi-Fi network can control the Mac with its switches. The process has Apple device messaging entitlements and a Switch Control wake service, so it probably takes part in this.",
+   "No source lists its connections. Apple says another Apple device on the same Wi-Fi network can control the Mac with its switches; the process probably takes part, given its Apple device messaging entitlements and Switch Control wake service."
+  ],
+  [
+   "If the Switch Control panel is on screen and nobody needs it, turn Switch Control off in its settings, or close the panel.",
+   "If nobody needs the Switch Control panel on screen, close it or turn Switch Control off in its settings."
+  ],
+  [
+   "A person who relies on switches loses that way of controlling the Mac.",
+   "Anyone relying on switches loses that way of controlling the Mac."
+  ],
+  [
+   "Switch Control and its on-screen panel would probably stop working.",
+   "Switch Control and its panel would probably stop working."
+  ],
+  [
+   "The Accessibility Keyboard, its Dwell actions and custom panels would probably stop working.",
+   "The Accessibility Keyboard, Dwell actions and custom panels would probably stop working."
+  ],
+  [
+   "Custom panels, stored as bundles with the .ascconfig extension. Reported on macOS Mojave in 2019, not confirmed for newer versions.",
+   "Custom panels, stored as .ascconfig bundles. Reported by NSHipster on macOS Mojave in 2019, not confirmed for newer versions."
+  ],
+  [
+   "Shows the custom panel file format, with example panels that run AppleScript.",
+   "Shows the custom panel file format, with examples that run AppleScript."
+  ]
+ ]
+}

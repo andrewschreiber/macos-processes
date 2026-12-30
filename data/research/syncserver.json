@@ -1,0 +1,137 @@
+{
+ "slug": "syncserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the sync engine of Apple's old Sync Services framework. It merges records such as contacts and calendars between apps and devices on one Mac.",
+ "summary_basis": "documented",
+ "role": "Apple's archived guide describes one sync engine and one truth database per user account. Clients such as apps and device sync tools push their changes to the engine and pull merged changes back. The engine resolves most conflicts and is the only process that opens the truth database directly. The guide does not use the name SyncServer, but this program sits inside the SyncServices framework and its launchd job offers the matching Mach service.",
+ "features": [
+  "Contacts and calendar sync with an iPhone or iPad in Finder",
+  "iTunes device sync on older macOS",
+  "iSync and MobileMe on old Mac OS X",
+  "Third-party apps built on Sync Services"
+ ],
+ "busy": [
+  {
+   "trigger": "A client app or device starts a sync, and the engine merges the changes and works out what each client must pull.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/SyncServices/Articles/SyncOverview.html"
+  },
+  {
+   "trigger": "Trouble with the SyncServices data folder on old Mac OS X. Macworld named a reset of that folder as the solution for high CPU use in 2008.",
+   "basis": "reported",
+   "source_url": "https://www.macworld.com/article/135524/2008/09/cpuoverloads1.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If contacts or calendars sync wrongly to an iPhone by cable or Wi-Fi: select the device in Finder, click Info, select Replace Contacts or Replace Calendars under Advanced, then click Apply.",
+   "risk": "Contacts or calendars on the device are replaced with the copy on the Mac. Entries that exist only on the device can be lost. Apple does not tie this step to SyncServer by name.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-lamr/guide/mac-help/mchlf24d4e49/15.0/mac/15.0"
+  },
+  {
+   "step": "For repeated \"SyncServer quit unexpectedly\" messages: one user on macOS 10.14.6 reinstalled the same macOS version, and the messages stopped.",
+   "risk": "It takes time and needs a current backup. This is one report from 2020, and the cause was never found.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/syncserver-quit-unexpectedly/11313"
+  }
+ ],
+ "setting": "Finder > your device > Info: clear \\\"Sync contacts onto [device name]\\\" and \\\"Sync calendars onto [device name]\\\", then click Apply. This turns off that sync. Apple does not say that it stops SyncServer.",
+ "breaks": [
+  {
+   "what": "Apps and tools that sync through the Sync Services framework cannot exchange data, because every client must go through the sync engine.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/SyncServices/Articles/SyncOverview.html"
+  },
+  {
+   "what": "Probably contacts and calendar sync between Finder and an iPhone or iPad. A user on macOS 12 posted SyncServer log lines while this sync was failing.",
+   "basis": "inferred",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/256172904"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/SyncServices",
+   "note": "Sync Services data folder on old Mac OS X, as described in 2008. Macworld warns not to simply delete it. Its use on current macOS is not confirmed.",
+   "source_url": "https://www.macworld.com/article/135524/2008/09/cpuoverloads1.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's guide covers Sync Services for Mac OS X 10.4 and later. Apple deprecated it in Mac OS X 10.7 in 2011 and pointed developers to iCloud. Old guides use a resetsync.pl script inside the framework. A user on macOS 12 reported that the script is gone.",
+ "cves": [
+  {
+   "id": "CVE-2024-54549",
+   "component": "Sync Services",
+   "impact": "An app may be able to access user-sensitive data.",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  },
+  {
+   "id": "CVE-2024-27847",
+   "component": "Sync Services",
+   "impact": "An app may be able to bypass Privacy preferences.",
+   "fixed_in": "macOS Sonoma 14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/120903"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/SyncServices/Articles/SyncOverview.html",
+   "title": "Sync Services Programming Guide: Sync Services Overview",
+   "site": "developer.apple.com",
+   "date": "2011-07-06",
+   "adds": "Apple's full account of the sync engine, sync modes, snapshots and conflict handling.",
+   "quote": "For each user account, there is one sync engine and one truth database.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macworld.com/article/135524/2008/09/cpuoverloads1.html",
+   "title": "Bugs & Fixes: Dealing with CPU overloads, part one",
+   "site": "macworld.com",
+   "date": "2008-09-12",
+   "adds": "Explains the old reset of Sync Services and its side effect on MobileMe settings.",
+   "quote": "If Activity Monitor cites SyncServer as the CPU hog, a solution is to",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://talk.tidbits.com/t/syncserver-quit-unexpectedly/11313",
+   "title": "SyncServer quit unexpectedly",
+   "site": "talk.tidbits.com",
+   "date": "2020-03-11",
+   "adds": "One Mojave user saw this crash message at nearly every wake, until a macOS reinstall.",
+   "quote": "SyncServer quit unexpectedly.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macosx.com/threads/syncserver-lagging-itunes-not-syncing-contacts-with-iphone.309240/",
+   "title": "syncserver lagging, itunes not syncing contacts with iphone",
+   "site": "macosx.com",
+   "date": "2009-07-21",
+   "adds": "Shows the timeout error from a failed reset. The thread ends without a fix.",
+   "quote": "When I start up my computer, it lags because syncserver is taking up all the cpu and most of the memory.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

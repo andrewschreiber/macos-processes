@@ -1,0 +1,17 @@
+{
+ "slug": "feedbackd",
+ "pairs": [
+  [
+   "Background agent that launches Apple's feedback gathering tools, such as Feedback Assistant.",
+   "Background agent that launches Apple's feedback tools, such as Feedback Assistant."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, not as root. Its man page says it has no configuration options and that users should not run it manually. One of its Mach services is a notification delegate for Feedback Assistant, so it probably handles that app's notifications. It is unrelated to the Linux program of the same name, which plays sounds and drives haptics and LEDs.",
+   "It runs as the logged-in user, not root, and probably handles Feedback Assistant's notifications, since one of its Mach services is a notification delegate for that app. Its man page says it has no configuration options and should not be run manually; it is unrelated to the Linux feedbackd, which drives sounds, haptics, and LEDs."
+  ],
+  [
+   "Feedback tools that rely on it to launch them, such as Feedback Assistant, probably would not open that way. Notifications tied to Feedback Assistant may also stop working.",
+   "Tools that rely on it to launch them, such as Feedback Assistant, probably would not open that way, and Feedback Assistant notifications may stop."
+  ]
+ ]
+}

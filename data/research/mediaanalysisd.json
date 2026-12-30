@@ -1,0 +1,194 @@
+{
+ "slug": "mediaanalysisd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Analyzes images and videos on the Mac with machine learning. It recognizes text and objects for Live Text, Visual Look Up and Spotlight search, and does analysis work for Photos.",
+ "summary_basis": "reported",
+ "role": "When an app opens an image, VisionKit sends requests to this service, which runs text and object recognition. On Apple silicon the models use the Neural Engine. It also extracts text from image files in the background so that Spotlight can find them. Its launchd job has separate services for Photos, HomeKit and an embedding store, and its entitlements cover the Photos library and HomeKit camera clips.",
+ "features": [
+  "Live Text",
+  "Visual Look Up",
+  "Spotlight search for text and objects in images",
+  "Photos",
+  "Home (camera clips)"
+ ],
+ "busy": [
+  {
+   "trigger": "New image files. Spotlight indexing hands them over for text extraction, which can run repeatedly for minutes and take a long time with many files.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/"
+  },
+  {
+   "trigger": "Opening an image in an app such as Preview, which starts Live Text and object recognition at high priority.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/08/12/how-do-live-text-and-visual-look-up-work-now/"
+  },
+  {
+   "trigger": "Background analysis of the Photos library. A reader linked slowdowns on macOS 26.5 to it, but the cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://9to5mac.com/2026/06/03/mac-beachballs-or-lagging-performance-ai-photo-scanning-may-be-the-reason/"
+  },
+  {
+   "trigger": "Repeated visits to the same files with thousands of errors, reported by a user in Apple's forum.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256084597"
+  },
+  {
+   "trigger": "Cache growth on macOS Sequoia. Users reported folders from 15 GB to 140 GB. The cause is not known.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/01/08/com-apple-mediaanalysisd-cache-mac-storage-bloat-fix/"
+  }
+ ],
+ "normal": "In one test on macOS 26.2, text extraction took about 0.25 seconds per file and ran in repeated sessions for about 6 minutes, then ended. The same files coming up again and again with errors, or a cache of many gigabytes, matches the problem reports.",
+ "fixes": [
+  {
+   "step": "After a large import or an update, leave the Mac connected to power overnight so that the analysis can finish.",
+   "risk": "No risk to data. The source offers this as a suggestion and does not confirm that it worked.",
+   "basis": "reported",
+   "source_url": "https://9to5mac.com/2026/06/03/mac-beachballs-or-lagging-performance-ai-photo-scanning-may-be-the-reason/"
+  },
+  {
+   "step": "If the cache is very large on macOS Sequoia, install the available macOS updates first. Some users said that 15.2 solved the growth.",
+   "risk": "Reports are mixed, so the cache may still grow after the update.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/01/08/com-apple-mediaanalysisd-cache-mac-storage-bloat-fix/"
+  },
+  {
+   "step": "If the cache is still abnormally large, make a backup, then move the com.apple.mediaanalysisd folder inside ~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/ to the Trash.",
+   "risk": "Photos may repeat face and object analysis, which uses CPU again. The author's cache grew back by about 20 GB within weeks.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/01/08/com-apple-mediaanalysisd-cache-mac-storage-bloat-fix/"
+  }
+ ],
+ "setting": "No single switch is known. Live Text can be turned off in System Settings > General > Language & Region. Visual Look Up and a more limited image analysis still run after that.",
+ "breaks": [
+  {
+   "what": "Selecting text in images (Live Text) and identifying objects with Visual Look Up, because both send their requests to this service.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/08/12/how-do-live-text-and-visual-look-up-work-now/"
+  },
+  {
+   "what": "Spotlight results based on text or objects inside newly added images.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/08/19/what-happens-to-images-when-you-disable-live-text/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/",
+   "note": "Cache folder. Users on macOS Sequoia reported that it grew to many gigabytes.",
+   "source_url": "https://osxdaily.com/2025/01/08/com-apple-mediaanalysisd-cache-mac-storage-bloat-fix/"
+  }
+ ],
+ "network": "Visual Look Up connects to an Apple server under smoot.apple.com to identify objects. Live Text may also connect to Apple, possibly to update language files. A software firewall may show these connections under mediaanalysisd. Both points come from log analysis by a third party.",
+ "mdm": [],
+ "history": "Users discussed it as early as macOS High Sierra. The Eclectic Light Company says that its image analysis and text extraction for Spotlight indexing came with macOS Sonoma.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/",
+   "title": "How Spotlight indexes in Golden Gate",
+   "site": "The Eclectic Light Company",
+   "date": "2026-10-20",
+   "adds": "Log timings on macOS 27.0.1 show when the process extracts text from new files.",
+   "quote": "mediaanalysisd (MAD) started running its first text recognition task at 2.397 seconds",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/08/12/how-do-live-text-and-visual-look-up-work-now/",
+   "title": "How do Live Text and Visual Look Up work now?",
+   "site": "The Eclectic Light Company",
+   "date": "2025-08-12",
+   "adds": "Follows one image through the logs, from the first request to the network query.",
+   "quote": "Central components are VisionKit and mediaanalysisd, MAD.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/",
+   "title": "In the background: Spotlight indexing",
+   "site": "The Eclectic Light Company",
+   "date": "2026-02-10",
+   "adds": "Shows how long text extraction runs after startup on macOS 26.2, and at which priority.",
+   "quote": "Text extraction from images by mediaanalysisd is performed at the same time, and can take a long time",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2025/01/08/com-apple-mediaanalysisd-cache-mac-storage-bloat-fix/",
+   "title": "com.apple.mediaanalysisd Cache on Mac Using Tons of Storage? Here's the Fix",
+   "site": "OS X Daily",
+   "date": "2025-01-08",
+   "adds": "Full steps and warnings for the oversized cache on macOS Sequoia.",
+   "quote": "com.apple.mediaanalysisd Cache on Mac Using Tons of Storage? Here's the Fix",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2025/07/07/fixing-mediaanalysisd-storage-and-cpu-use/",
+   "title": "Fixing mediaanalysisd Storage and CPU Use",
+   "site": "Michael Tsai",
+   "date": "2025-07-07",
+   "adds": "Collects reports of storage and CPU problems, with reader comments up to macOS 26.1.",
+   "quote": "mediaanalysisd has regularly been sitting on ~100% CPU for over a week now.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256084597",
+   "title": "mediaanalysisd repeatedly visiting same files and throwing thousands of errors",
+   "site": "Apple Support Community",
+   "date": null,
+   "adds": "A user on macOS 15.5 describes log errors from files that are analyzed again and again.",
+   "quote": "mediaanalysisd repeatedly visiting same files and throwing thousands of errors",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/01/27/how-quicklook-preview-doesnt-tell-apple-about-images/",
+   "title": "How QuickLook Preview doesn't tell Apple about images",
+   "site": "The Eclectic Light Company",
+   "date": "2023-01-27",
+   "adds": "Examines firewall alerts for this process and what the connections were for.",
+   "quote": "the client is given as mediaanalysisd, which may well be identified as the parent process by a software firewall",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://9to5mac.com/2026/06/03/mac-beachballs-or-lagging-performance-ai-photo-scanning-may-be-the-reason/",
+   "title": "Mac beachballs or lagging performance? AI photo scanning may be the reason",
+   "site": "9to5Mac",
+   "date": "2026-06-03",
+   "adds": "Reader reports of slowdowns on macOS 26.5, without a confirmed cause.",
+   "quote": "The process mediaanalysisd relates to analysis of the photo library",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "corecaptured",
+ "pairs": [
+  [
+   "Saves Wi-Fi logs to disk when a Wi-Fi failure is reported. It quits by itself after one minute without log collection.",
+   "Saves Wi-Fi logs to disk when a Wi-Fi failure is reported, then quits after one minute without log collection."
+  ],
+  [
+   "It is a system daemon that runs as root and belongs to Apple's CoreCapture logging framework. A 2018 research manual says CoreCapture keeps traces in a kernel buffer until an error occurs or someone triggers a dump by hand. An OS X 10.11 log shows corecaptured receiving a capture notice with a reason, then copying Broadcom Wi-Fi driver logs.",
+   "This root daemon belongs to Apple's CoreCapture logging framework, which, according to a 2018 research manual, keeps traces in a kernel buffer until an error or a manual dump."
+  ],
+  [
+   "The man page is dated February 27, 2017. The daemon is older than that: it appears in an OS X El Capitan (10.11) log from June 2016.",
+   "The man page is dated February 27, 2017, but the daemon already appears in an OS X El Capitan (10.11) log from June 2016."
+  ],
+  [
+   "The man page says it quits after one minute without log collection, so short runs are expected. If it keeps coming back, Wi-Fi failures are probably being reported repeatedly.",
+   "Short runs are expected. If it keeps coming back, Wi-Fi failures are probably being reported repeatedly."
+  ],
+  [
+   "A Wi-Fi failure is reported and the daemon collects logs.",
+   "A Wi-Fi failure is reported."
+  ],
+  [
+   "The Wi-Fi driver hits an error and resets. One OS X 10.11 log shows a capture with the reason \"reinit:2-PSM_WD\".",
+   "The Wi-Fi driver hits an error and resets; one OS X 10.11 log shows the capture reason \"reinit:2-PSM_WD\"."
+  ],
+  [
+   "Look in /Library/Logs/CrashReporter/CoreCapture for recent captures. Comparing their times and reasons with your Wi-Fi drops may help point to the underlying fault.",
+   "Look in /Library/Logs/CrashReporter/CoreCapture for recent captures; comparing their times and reasons with your Wi-Fi drops may help point to the fault."
+  ],
+  [
+   "Reading is harmless. The files may hold details about your network and hardware, so review them before you share them.",
+   "Reading is harmless, but review files before sharing: they may hold network and hardware details."
+  ],
+  [
+   "Probably no Wi-Fi capture logs are saved after a failure, which leaves less evidence for diagnosis.",
+   "Probably no Wi-Fi capture logs are saved after a failure, leaving less evidence for diagnosis."
+  ],
+  [
+   "Capture output on macOS. The 2018 manual lists driver logs, firmware logs, state snapshots and a Metadata folder.",
+   "Capture output: driver logs, firmware logs, state snapshots and a Metadata folder, according to the 2018 manual."
+  ],
+  [
+   "Explains how captures are triggered and what each log file contains. It covers the framework, not the daemon by name.",
+   "Explains capture triggers and each log file's contents, for the framework rather than the daemon by name."
+  ],
+  [
+   "Shows a full log of the daemon working during a Broadcom Wi-Fi driver reset. No fix is given.",
+   "Shows a full log of the daemon during a Broadcom Wi-Fi driver reset, but no fix."
+  ]
+ ]
+}

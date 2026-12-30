@@ -1,0 +1,17 @@
+{
+ "slug": "kernelmanager_helper",
+ "pairs": [
+  [
+   "Probably does privileged work for macOS kernel extension management, such as handling kernel extension collections and boot data, on behalf of other system components.",
+   "Probably does privileged work for macOS kernel extension management, such as handling kernel extension collections and boot data."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.KernelManagementHelperServer. It links Apple's private KernelManagement framework. Its entitlements cover kernel extension and kernel collection storage, the Preboot volume, boot policy and FileVault keys. No public source found describes how it divides work with kernelmanagerd, the documented kernel extension server.",
+   "This root launchd daemon offers the Mach service com.apple.KernelManagementHelperServer, links Apple's private KernelManagement framework, and has entitlements for kernel extension and kernel collection storage, the Preboot volume, boot policy and FileVault keys. No public source found describes how it divides work with kernelmanagerd, the documented kernel extension server."
+  ],
+  [
+   "Probably some kernel extension management tasks, such as installing or updating the auxiliary kernel collection. No source confirms exactly what fails.",
+   "Probably some kernel extension tasks, such as installing or updating the auxiliary kernel collection; no source confirms exactly what fails."
+  ]
+ ]
+}

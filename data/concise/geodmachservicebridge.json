@@ -1,0 +1,17 @@
+{
+ "slug": "geodmachservicebridge",
+ "pairs": [
+  [
+   "Probably lets the macOS storage cleanup system ask Apple's map and location services framework, GeoServices, to shrink its cached data when disk space is needed.",
+   "Probably lets macOS storage cleanup ask GeoServices, Apple's map and location framework, to shrink its cached data when space is needed."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.geod.cachedelete. It ships inside the private GeoServices framework and links the CacheDelete framework. Its only entitlement is com.apple.geoservices.shrinkdb.force, which suggests it can request that a GeoServices database be made smaller. Apple has no man page for it, and our searches found no public explanation of it.",
+   "This per-user launchd agent in the private GeoServices framework offers the Mach service com.apple.geod.cachedelete and links the CacheDelete framework. Its only entitlement, com.apple.geoservices.shrinkdb.force, suggests it can request that a GeoServices database be shrunk; Apple has no man page for it, and our searches found no public explanation."
+  ],
+  [
+   "Probably, macOS could not reclaim space from the GeoServices cache through this service when the disk runs low.",
+   "Probably, macOS could not reclaim GeoServices cache space through this service when the disk runs low."
+  ]
+ ]
+}

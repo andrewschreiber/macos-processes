@@ -1,0 +1,102 @@
+{
+ "slug": "backgroundassets.user",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "An app that uses Background Assets was just installed or updated. The system then fetches its content before the first launch. That this process does the work is inferred.",
+   "url": "https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md",
+   "verdict": "supported",
+   "why": "The page says the system launches the extension during first install and later updates, before a person launches the app, and holds back launch until downloads complete. The claim says that the link to this process is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The system runs its periodic background check for new content while the app is closed. That this process does the work is inferred.",
+   "url": "https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md",
+   "verdict": "supported",
+   "why": "The page says the system launches the extension 'periodically in the background when the app isn't running'. The claim says that the link to this process is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "An app requests a large asset pack on demand. One developer describes a pack of about 6.2 GB, on iOS 27.",
+   "url": "https://www.developer.apple.com/forums/tags/background-assets",
+   "verdict": "supported",
+   "why": "The forum listing has a post titled with 'iOS 27' that says: 'We ship a ~6.2 GB Apple-hosted managed asset pack and request it with AssetPackManager.ensureLocalAvailability(of:).'",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If content downloads are unwanted, open the App Store app, choose App Store > Settings, and turn off \"Automatically download in-app content\". Apple says a setting of this kind does not turn off Background Assets entirely. Risk: Apps and games may have to download needed content after you open them, so the first launch can take longer.",
+   "url": "https://support.apple.com/en-gb/guide/app-store/mchlp2257/mac",
+   "verdict": "overstated",
+   "why": "The page supports the menu path and the setting. It does not mention Background Assets, so the sentence 'Apple says a setting of this kind does not turn off Background Assets entirely' is not backed by it. It also does not say what happens when the setting is off, so the risk must read as an inference.",
+   "fix": "If content downloads are unwanted, open the App Store app, choose App Store > Settings, and turn off \"Automatically download in-app content\". This may reduce the background downloads.",
+   "risk": "Apps and games may have to download extra content after you open them, so some features may not be ready right away.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apps and games that use Background Assets would probably not get their extra content, or updates to it, in the background.",
+   "url": "https://developer.apple.com/documentation/backgroundassets.md",
+   "verdict": "supported",
+   "why": "The page says the framework handles asset downloads and updates for apps, including before first launch and by prefetching. The claim is worded as an inference ('would probably').",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Managed asset pack download fails with `PipelineNotFound` at 100 % after the app is backgrounded (iOS 27)\" (2026) is about this process (score 1/2). Developer report with log details from this process. It is about iOS 27. We read only the forum listing's excerpt. Quote: On backgrounding, backgroundassets.user logs allows BG activity, pausing any foreground downloads",
+   "url": "https://developer.apple.com/forums/thread/848686",
+   "verdict": "supported",
+   "why": "The cited address returned a browser check, but the same thread opened at www.developer.apple.com. Title, year (Sep 2026), iOS 27 and quote match, and the post cites log lines from backgroundassets.user. The remark that only the listing's excerpt was read can be dropped, because the full thread is readable there.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple-hosted managed asset pack not found on macOS\" (null) is about this process (score 1/2). Mac case; search results say it includes this process's log entries. We could not open the thread to check. Quote: Apple-hosted managed asset pack not found on macOS",
+   "url": "https://developer.apple.com/forums/thread/807154",
+   "verdict": "supported",
+   "why": "The cited address returned HTTP 429, but the same thread opened at www.developer.apple.com. The title matches, and the post says: 'I have found the following entries from the backgroundassets.user process'. The remark that the thread could not be opened can be dropped. It was created in Nov 2025 on macOS 26.1, and an Apple engineer says the issue is resolved in macOS 26.4 beta 3.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: 'no Apple page that we read names it' is contradicted by two threads on Apple's developer forums (848686 and 807154). Both name backgroundassets.user in developer posts. The Apple documentation pages opened here do not name it."
+ ],
+ "summary_fix": null,
+ "role_fix": "It runs as a launchd agent for the logged-in user and offers two Mach services, com.apple.backgroundassets.user and com.apple.backgroundassets.system. It links Apple's ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor frameworks. Its entitlements let it launch app extensions, which fits Apple's description of the system running an app's downloader extension while the app is closed. Apple has no man page for it, and no Apple documentation that we read names it. Developers name it in posts on Apple's developer forums."
+}

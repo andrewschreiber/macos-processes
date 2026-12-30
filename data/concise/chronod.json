@@ -1,0 +1,69 @@
+{
+ "slug": "chronod",
+ "pairs": [
+  [
+   "Refreshes the content of widgets on the desktop and in Notification Center. It runs each widget's update on a schedule.",
+   "Refreshes widgets on the desktop and in Notification Center on a schedule."
+  ],
+  [
+   "chronod belongs to Apple's private ChronoCore framework and runs as an agent for the logged-in user. Log analysis by The Eclectic Light Company shows it starting a widget's extension, asking for its timeline, then ending the session and scheduling the next run. Apple has no man page for it. Its launchd job also registers services for push notifications, Control Center and widget connections from apps.",
+   "chronod belongs to Apple's private ChronoCore framework, runs as an agent for the logged-in user, and has no man page. Its launchd job also registers services for Control Center and widget connections from apps."
+  ],
+  [
+   "It drew public attention in late 2023, when Norton 360 began to flag its network connections. The Stats developer reported a chronod bug in macOS 26 in September 2025. He said 26.1 seemed to fix it, but users still reported heavy disk writes on 26.2 and 26.3.",
+   "Norton 360 began to flag its network connections in late 2023. In September 2025, the Stats developer reported a chronod bug in macOS 26; he said 26.1 seemed to fix it, but users still reported heavy disk writes on 26.2 and 26.3."
+  ],
+  [
+   "Short, spaced-out activity fits the design. Apple says a frequently viewed widget typically gets 40 to 70 refreshes a day, roughly one every 15 to 60 minutes. Disk writes that continue for hours do not fit that pattern. Users who reported them traced them to one app's widget.",
+   "Activity should be short and spaced out: Apple says a frequently viewed widget typically gets 40 to 70 refreshes a day, roughly one every 15 to 60 minutes. Disk writes that continue for hours do not fit; users who reported them traced them to one app's widget."
+  ],
+  [
+   "It has the entitlement for outgoing connections, and its launchd job registers push notification services. The Eclectic Light Company says Norton 360 flagged its connections as potentially malicious in late 2023. No source we found lists the servers it contacts.",
+   "It has the entitlement for outgoing connections and registers push notification services. The Eclectic Light Company says Norton 360 flagged its connections as potentially malicious in late 2023. No source we found lists the servers it contacts."
+  ],
+  [
+   "A widget gets stuck in a reload loop. On macOS 26.5.2, one user measured about 606 KB per second of chronod disk writes with the CodexBar widget.",
+   "A widget is stuck in a reload loop. On macOS 26.5.2, one user measured about 606 KB per second of disk writes with the CodexBar widget."
+  ],
+  [
+   "Scheduled widget reloads. Apple says reloads cost networking and processing, and that WidgetKit limits them with a daily budget.",
+   "Scheduled widget reloads. Apple says they cost networking and processing, and WidgetKit limits them with a daily budget."
+  ],
+  [
+   "Updates for widgets that you do not use. chronod schedules these too.",
+   "Scheduled updates for widgets that you do not use."
+  ],
+  [
+   "If you use Stats, update it and keep its \"macOS widgets\" option off. Recent versions turn it off by default, after user reports of heavy chronod disk writes.",
+   "If you use Stats, update it and keep its \"macOS widgets\" option off. Recent versions default to off after user reports of heavy chronod disk writes."
+  ],
+  [
+   "The widget may refresh a little later around a usage reset. The result was confirmed on one Mac.",
+   "Widget may refresh a little later around a usage reset. Result confirmed on one Mac."
+  ],
+  [
+   "You lose that widget and may need to set it up again. An app may still request updates after its widget is gone.",
+   "You may need to set the widget up again. Its app may still request updates."
+  ],
+  [
+   "Widgets would probably stop getting new content and show old data.",
+   "Widgets would probably stop updating and show old data."
+  ],
+  [
+   "Database with widget reload state, named in a user's report on macOS 26.5.2. It has a companion file, chrono.sql-wal. The report leaves out the folder.",
+   "Database with widget reload state, named in a user's report on macOS 26.5.2 without its folder. Its companion file is chrono.sql-wal."
+  ],
+  [
+   "Measured write rates, database row counts, the reload loop behind them, and a fix the reporter confirmed.",
+   "Measured write rates, database row counts, the reload loop, and a fix the reporter confirmed."
+  ],
+  [
+   "Several users report chronod disk writes across macOS 26 versions, with the Stats developer's replies.",
+   "Several users' reports of disk writes across macOS 26 versions, with the Stats developer's replies."
+  ],
+  [
+   "Covers firewall and security app alerts about chronod for general readers. It gives no cause for high CPU use.",
+   "Covers firewall and security app alerts for general readers, but gives no cause for high CPU use."
+  ]
+ ]
+}

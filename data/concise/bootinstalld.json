@@ -1,0 +1,29 @@
+{
+ "slug": "bootinstalld",
+ "pairs": [
+  [
+   "Installs system-provided installer packages while the Mac starts up. It works together with system_installd and softwareupdated.",
+   "Installs system-provided packages while the Mac starts up, working with system_installd and softwareupdated."
+  ],
+  [
+   "bootinstalld is a system daemon that runs as root. launchd starts it automatically, and its man page says not to invoke it manually. It keeps the state of the boot-time installation mechanism in a small database file. Its entitlements include a private connection to system_installd and the right to install into locations protected by System Integrity Protection.",
+   "launchd starts it automatically as root, and its man page says not to invoke it manually. Its entitlements include a private connection to system_installd and the right to install into locations protected by System Integrity Protection."
+  ],
+  [
+   "The man page is dated February 2, 2017. A copy from macOS Mojave (10.14) carries the same date as the one in macOS 27.3.",
+   "The man page is dated February 2, 2017, in both macOS Mojave (10.14) and macOS 27.3."
+  ],
+  [
+   "The Mac starts up and system-provided installer packages are waiting to be installed.",
+   "The Mac starts up with system-provided packages waiting to be installed."
+  ],
+  [
+   "System-provided packages that are set to install at startup would probably not be installed.",
+   "System-provided packages set to install at startup would probably not be installed."
+  ],
+  [
+   "German explainer for Mac users who noticed the process in Activity Monitor. It says the process is not malware.",
+   "German explainer for users who noticed it in Activity Monitor; says it is not malware."
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "mirrordisplays",
+ "pairs": [
+  [
+   "Probably a small helper of the Displays settings that handles display mirroring options, such as the mirroring menu bar item in older macOS versions.",
+   "Probably a small Displays settings helper for mirroring options, such as the mirroring menu bar item in older macOS versions."
+  ],
+  [
+   "It is an app inside the Displays preference pane. A launchd agent starts it as the logged-in user. On macOS High Sierra, users tied its log errors to the menu bar option for mirroring. No Apple page that describes the process was found, and its exact job on macOS 27 is not confirmed.",
+   "A launchd agent starts this app, stored inside the Displays preference pane, as the logged-in user. No Apple page describing it was found, and its exact job on macOS 27 is not confirmed."
+  ],
+  [
+   "It was already present in macOS High Sierra (10.13), where users reported repeated launchd log errors about it in 2018. When it first appeared is not known.",
+   "It was present in macOS High Sierra (10.13), where users reported repeated launchd log errors in 2018; its first appearance is not known."
+  ],
+  [
+   "On macOS High Sierra, the agent could exit at once and be started again by launchd about every 10 to 30 seconds. This filled the system log.",
+   "On macOS High Sierra, the agent could exit at once and be restarted by launchd about every 10 to 30 seconds, filling the system log."
+  ],
+  [
+   "On macOS High Sierra, for the repeated \"Service only ran for 0 seconds\" log entry: in Displays settings, turn off \"Show mirroring options in the menu bar when available\", then reboot.",
+   "On macOS High Sierra, for repeated \"Service only ran for 0 seconds\" log entries, turn off \"Show mirroring options in the menu bar when available\" in Displays settings, then reboot."
+  ],
+  [
+   "The mirroring menu bar item goes away. Results were mixed: some users said the messages came back after the reboot. Not confirmed for current macOS versions.",
+   "Removes the mirroring menu bar item. Results were mixed: some users said the messages returned after the reboot. Not confirmed for current macOS versions."
+  ]
+ ]
+}

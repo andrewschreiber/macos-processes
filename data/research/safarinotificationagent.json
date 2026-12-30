@@ -1,0 +1,85 @@
+{
+ "slug": "safarinotificationagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Delivers Safari Push Notifications from websites, records when you allow or remove a site's notifications, and verifies the push packages that websites supply.",
+ "summary_basis": "documented",
+ "role": "It is a launch agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Apple's developer guide says a site's push package carries a signature that shows it comes from a trusted source. Safari Push Notifications can arrive even when Safari is not open.",
+ "features": [
+  "Safari website notifications",
+  "Safari > Settings > Websites > Notifications",
+  "System Settings > Notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To stop alerts from one website, open System Settings > Notifications, click the website under Application Notifications, then turn off Allow Notifications.",
+   "risk": "You no longer see alerts from that website.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/safari/sfri40734"
+  },
+  {
+   "step": "To stop permission requests, open Safari > Settings > Websites > Notifications and deselect \"Allow websites to ask for permission to send notifications.\"",
+   "risk": "New websites cannot ask to send you notifications, including ones you may want.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/safari/sfri40734"
+  }
+ ],
+ "setting": "Safari > Settings > Websites > Notifications: deselect \"Allow websites to ask for permission to send notifications.\" This stops new requests. Turn off websites you already allowed in System Settings > Notifications.",
+ "breaks": [
+  {
+   "what": "Safari Push Notifications from websites would probably not be delivered.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Allowing or removing a website's Safari Push Notifications would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Safari Push Notifications arrive through the Apple Push Notification service. The Mac also contacts the website's own push server to download the push package, register or remove the device, and report errors. Apple's guide does not say which process makes each connection.",
+ "mdm": [],
+ "history": "Apple's guide says Safari Push Notifications work in OS X 10.9 and later. A crash log from OS X 10.11.6 shows the agent at /usr/libexec. In macOS 27.3 it is at /System/Cryptexes/App/usr/libexec.",
+ "cves": [
+  {
+   "id": "CVE-2014-4417",
+   "component": "Safari",
+   "impact": "Opting in to push notifications from a maliciously crafted website may cause future Safari Push Notifications to be missed",
+   "fixed_in": "OS X Yosemite 10.10",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/kb/HT6535"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/NotificationProgrammingGuideForWebsites/PushNotifications/PushNotifications.html",
+   "title": "Configuring Safari Push Notifications",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Explains push packages, signatures, server requests and error messages for website developers.",
+   "quote": "Signature verification of push package failed.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/101936",
+   "title": "Getting crash while integration safari push notification using APNS",
+   "site": "developer.apple.com",
+   "date": "2018-05",
+   "adds": "Full crash log of the agent on OS X 10.11.6, in its verification queue. No replies.",
+   "quote": "Crashed Thread: 6 Dispatch queue: com.apple.SafariNotificationAgent.Verification",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

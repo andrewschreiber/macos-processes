@@ -1,0 +1,137 @@
+{
+ "slug": "com.apple.dock.external.extra.arm64",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads Dock tile plug-ins from third-party apps, so an app's Dock icon and Dock menu can be customized even when the app is not open.",
+ "summary_basis": "reported",
+ "role": "Apple documents that a Dock tile plug-in is loaded in a system process at login, or when the app's tile is added to the Dock. Security researcher Csaba Fitzl identified this XPC service inside Dock.app as that process, and says it loads only external plug-ins. The plug-in code comes from the app, so a crash here often points to an app's plug-in. Its entitlements turn off library validation, which lets it load code that Apple did not sign.",
+ "features": [
+  "Dock",
+  "Custom Dock icons and badges of third-party apps",
+  "Dock menus of apps that are not open",
+  "Login Items & Extensions > Dock Tiles"
+ ],
+ "busy": [
+  {
+   "trigger": "Login, or adding an app with a Dock tile plug-in to the Dock. The plug-in is loaded at these times.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/appkit/nsdocktileplugin.md"
+  },
+  {
+   "trigger": "A faulty plug-in that crashes the process again and again. In 2026, users reported this with the Codex desktop app, whose plug-in called itself without end.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/27694"
+  }
+ ],
+ "normal": "It is expected to run when an app with a Dock tile plug-in is in the Dock, even if that app is closed. Repeated crash reports that name an app's plug-in point to a problem in that plug-in.",
+ "fixes": [
+  {
+   "step": "Find the plug-in named in the crash report. Then open System Settings > General > Login Items & Extensions and turn off that app's Dock Tile extension. Codex users reported that this stopped the crashes.",
+   "risk": "The app loses its custom Dock icon state, badges and Dock menu items. The app's files are not changed.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/27694"
+  },
+  {
+   "step": "Remove the app that owns the faulty plug-in from the Dock. One Codex user reported that the process then stopped loading the plug-in.",
+   "risk": "You lose the app's Dock shortcut. The plug-in can load again if you add the app back.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/27776"
+  }
+ ],
+ "setting": "System Settings > General > Login Items & Extensions > Dock Tiles (click the Info button). This controls the installed Dock tile extensions, not the process itself.",
+ "breaks": [
+  {
+   "what": "Third-party apps that are not open cannot customize their Dock icon or add their own items to their Dock menu.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/appkit/nsdocktileplugin.md"
+  }
+ ],
+ "files": [
+  {
+   "path": "<App>.app/Contents/PlugIns/",
+   "note": "Where an app keeps its Dock tile plug-in. The NSDockTilePlugIn key in the app's Info.plist names the plug-in.",
+   "source_url": "https://theevilbit.github.io/beyond/beyond_0032"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A macOS 10.15.7 crash report from February 2021 shows the process as com.apple.dock.external.extra, without the arm64 suffix. The arm64 name appears in research from September 2023. In macOS 14.4, Apple added a check so that plug-ins from apps the user has not launched are not loaded.",
+ "cves": [
+  {
+   "id": "CVE-2024-23244",
+   "component": "Dock",
+   "impact": "An app from a standard user account may be able to escalate privilege after admin user login",
+   "fixed_in": "macOS Sonoma 14.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/120895"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openai/codex/issues/27694",
+   "title": "Codex Desktop 26.609.30741 crashes Dock external extra via CodexDockTilePlugin setDockTile recursion on macOS",
+   "site": "GitHub",
+   "date": "2026-06-11",
+   "adds": "Crash logs, a likely cause, and workarounds with their side effects, from several users.",
+   "quote": "Codex Desktop 26.609.30741 crashes Dock external extra via CodexDockTilePlugin setDockTile recursion on macOS",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://theevilbit.github.io/beyond/beyond_0032",
+   "title": "Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins",
+   "site": "theevilbit blog",
+   "date": "2023-09-29",
+   "adds": "Explains for defenders how plug-ins load, and which exec and library load events to monitor.",
+   "quote": "The com.apple.dock.external.extra.arm64 process only loads external Dock tile plugins",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/27776",
+   "title": "macOS Dock helper crashes recursively in CodexDockTilePlugin setDockTile after app update",
+   "site": "GitHub",
+   "date": null,
+   "adds": "The main tracking issue for the Codex crash, with a backtrace and reports from other users.",
+   "quote": "macOS Dock helper crashes recursively in CodexDockTilePlugin setDockTile after app update",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.iru.com/blog/dock-tile-plugins-persistence",
+   "title": "Dock tile plugins persistence",
+   "site": "Iru (formerly Kandji)",
+   "date": "2024-07-19",
+   "adds": "Describes the plug-in loading flaw and the check that Apple added in macOS 14.4.",
+   "quote": "com.apple.dock.external.extra.arm64: (DuckDockTilePlugin) BEYOND setDockTile was called",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.emclient.com/t/dock-extras-crashes-after-updating/70925",
+   "title": "Dock extras crashes after updating",
+   "site": "eM Client forum",
+   "date": "2021-02-20",
+   "adds": "An older crash report that lists the Dock tile plug-in of another app.",
+   "quote": "com.apple.dock.external.extra [1183]",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

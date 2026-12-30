@@ -1,0 +1,21 @@
+{
+ "slug": "mobilestoragemounter",
+ "pairs": [
+  [
+   "Probably mounts special disk images signed by Apple, such as developer disk images and cryptexes, and loads the trust caches that let their code run.",
+   "Probably mounts disk images signed by Apple, such as developer disk images and cryptexes, and loads their trust caches."
+  ],
+  [
+   "It is a launchd daemon that runs as root and takes requests over the Mach service com.apple.mobile.storage_mounter.xpc. Its entitlements let it attach disk images, load trust caches, install cryptexes and submit jobs to launchd. Apple does not describe it in a man page. A 2022 log from Apple security research iPhones shows the process of the same name reporting a cryptex mount point and posting mount notifications.",
+   "This launchd daemon runs as root, takes requests over the Mach service com.apple.mobile.storage_mounter.xpc, and has entitlements to attach disk images, load trust caches, install cryptexes and submit launchd jobs. Apple does not describe it in a man page."
+  ],
+  [
+   "Apple's security notes for macOS Ventura 13.4 name MobileStorageMounter, in an entry that Apple added on July 16, 2024. The notes for macOS Tahoe 26 name it again.",
+   "Apple's security notes name MobileStorageMounter for macOS Ventura 13.4, in an entry added on July 16, 2024, and again for macOS Tahoe 26."
+  ],
+  [
+   "Probably the mounting of developer disk images and other signed images that this daemon handles, and the start of background jobs inside them.",
+   "Probably the mounting of developer disk images and other signed images, and the start of background jobs inside them."
+  ]
+ ]
+}

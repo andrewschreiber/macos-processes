@@ -1,0 +1,87 @@
+{
+ "slug": "ionodecache",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On macOS Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry.",
+   "url": "https://discussions.apple.com/thread/7676338",
+   "verdict": "unreachable",
+   "why": "The Apple thread now answers with a 301 redirect to the support.apple.com home page, which does not mention ionodecache. The thread text could not be read, and the archived copy could not be fetched.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If FlexiHub or USB Network Gate is installed, update it, or uninstall it from inside the app. Sierra users reported that the load ended after removal. Moving the app to the Trash left its daemon and kernel extensions behind. Risk: USB devices shared through that software stop being available. The reports are from 2016 and may not apply to current macOS.",
+   "url": "https://discussions.apple.com/thread/7676338",
+   "verdict": "unreachable",
+   "why": "Same Apple thread: it redirects to the Apple Support home page, so the reports about removal and leftover files could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/ionodecache.json: Cached device tree, as reported by a macOS Sierra user in 2016. Not confirmed on current macOS.",
+   "url": "https://discussions.apple.com/thread/7676338",
+   "verdict": "unreachable",
+   "why": "Same Apple thread: it redirects to the Apple Support home page, so the file path could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ionodecache: CPU >100% on Sierra\" (2016) is about this process (score 2/2). Users trace the high CPU use to USB sharing software and compare what ended it. Quote: ionodecache: CPU >100% on Sierra",
+   "url": "https://discussions.apple.com/thread/7676338",
+   "verdict": "unreachable",
+   "why": "The link redirects to the Apple Support home page. The title, quote and description could not be checked, and readers following the link will not reach the thread.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How-to: fix ionodecache hogging CPU and memory on macOS Sierra.\" (2016-09-26) is about this process (score 2/2). One user's account of removing USB Network Gate by hand. It deletes system-level files, so read it with care. Quote: How-to: fix ionodecache hogging CPU and memory on macOS Sierra.",
+   "url": "https://www.isay.ro/how-to-fix-ionodecache-hogging-cpu-and-memory-on-macos-sierra/",
+   "verdict": "supported",
+   "why": "The page opened. The title and the date (26 September 2016) match. The author blames USB Network Gate by Eltima for the ionodecache load on Sierra, unloads its daemon, deletes its files by hand and forgets its installer receipt.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"ionodecache CPU >100% and fans boosting\" (null) is about this process (score 2/2). Another Sierra-era report of the same symptom, with constant fan noise. No cause is established. Quote: ionodecache CPU >100% and fans boosting",
+   "url": "https://forums.macrumors.com/threads/ionodecache-cpu-100-and-fans-boosting.1999663/",
+   "verdict": "unreachable",
+   "why": "MacRumors returned HTTP 403 Forbidden, and the archived copy could not be fetched. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

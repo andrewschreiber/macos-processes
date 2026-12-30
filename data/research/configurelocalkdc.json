@@ -1,0 +1,144 @@
+{
+ "slug": "configurelocalkdc",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates the Mac's Local KDC, a small built-in Kerberos server, and sets up the service principals that local sharing services use for sign-in.",
+ "summary_basis": "documented",
+ "role": "The Local KDC (LKDC) handles Kerberos sign-in between Macs without a company directory server. Apple's man page calls this tool a non-destructive script that can be run multiple times. It refers to the System keychain, the KDC configuration, and the AFP and SMB server settings. launchd runs it as root.",
+ "features": [
+  "File Sharing (SMB)",
+  "Screen Sharing",
+  "Kerberos sign-in between Macs"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If File Sharing rejects valid logins, run: sudo /usr/libexec/configureLocalKDC. News sites reported this as Apple's own fix after Security Update 2017-001 on macOS 10.13.1.",
+   "risk": "The man page calls it non-destructive. The advice was written for 10.13.1 only, and one admin on Jamf's forum said it did not help.",
+   "basis": "reported",
+   "source_url": "https://www.macrumors.com/2017/11/29/apple-macos-high-sierra-file-sharing-fix/"
+  },
+  {
+   "step": "If cloned Macs share one LKDC identity, admins removed the three com.apple.kerberos.kdc items from the System keychain and the folder /var/db/krb5kdc, then ran configureLocalKDC.",
+   "risk": "This destroys the Mac's local Kerberos database and certificate. It was reported for Mac OS X 10.5 and 10.6 only. Try it on a test machine or image first.",
+   "basis": "reported",
+   "source_url": "https://www.afp548.com/?p=371929"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "A Mac without a working Local KDC would probably fail Kerberos logins to its own shared folders.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/krb5kdc/kdc.conf",
+   "note": "KDC configuration. The tool refers to it but does not own it.",
+   "source_url": "https://www.unix.com/man-page/mojave/1/configureLocalKDC"
+  },
+  {
+   "path": "/Library/Keychains/System.keychain",
+   "note": "The tool refers to it. Admins reported com.apple.kerberos.kdc items here on Mac OS X 10.5.",
+   "source_url": "https://www.unix.com/man-page/mojave/1/configureLocalKDC"
+  },
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.smb.server",
+   "note": "SMB server settings that the tool refers to.",
+   "source_url": "https://www.unix.com/man-page/mojave/1/configureLocalKDC"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.AppleFileServer",
+   "note": "AFP server settings that the tool refers to.",
+   "source_url": "https://www.unix.com/man-page/mojave/1/configureLocalKDC"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in Mac OS X 10.5. In November 2017 it became widely known as the repair command for File Sharing after Security Update 2017-001 on macOS 10.13.1.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.afp548.com/?p=371929",
+   "title": "Forum thread on cloned Macs that share a Local KDC",
+   "site": "AFP548",
+   "date": "2008-03-18",
+   "adds": "Shows how cloned images copy the LKDC identity, and how admins created a new one on 10.5 and 10.6.",
+   "quote": "when I had done the cloning the local KDC had also been cloned",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macrumors.com/2017/11/29/apple-macos-high-sierra-file-sharing-fix/",
+   "title": "Apple Shares Fix for File Sharing Issues Following macOS High Sierra Security Update",
+   "site": "MacRumors",
+   "date": "2017-11-29",
+   "adds": "Repeats Apple's repair steps and notes the revised security update that followed.",
+   "quote": "Type sudo /usr/libexec/configureLocalKDC and press Return.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/security-update-2017-001-root-password-patch-may-break-self-service-when-using-smb-15165",
+   "title": "Security Update 2017-001 (Root Password Patch) may Break Self Service when using SMB",
+   "site": "Jamf Nation",
+   "date": "2017",
+   "adds": "An admin ran the command on managed Macs by policy. Another admin says it did not help.",
+   "quote": "sudo /usr/libexec/configureLocalKDC",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://dev.to/tmlr/mounting-a-macs-smb-share-from-linux-without-gutting-the-macs-security-4ih5",
+   "title": "Mounting a Mac's SMB share from Linux without gutting the Mac's security",
+   "site": "DEV Community",
+   "date": "2026-07-08",
+   "adds": "Explains with command output how SMB logins use the Local KDC. It does not name this tool.",
+   "quote": "the Mac's built-in Local KDC (LKDC), which every Mac runs",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/zoocoup/4069441",
+   "title": "Notes and links about the LKDC",
+   "site": "GitHub Gist",
+   "date": "2012-11-14",
+   "adds": "Collects older references on the Local KDC and the services that used it.",
+   "quote": "The LKDC is used for local authentication for peer-to-peer services",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2017/11/29/fix-file-sharing-macos-high-sierra-security-update/",
+   "title": "How Fix File Sharing in macOS High Sierra After Installing the Root Bug Security Update",
+   "site": "OS X Daily",
+   "date": "2017-11-29",
+   "adds": "Says the repair applied only to 10.13.1. A commenter reports that a later patch fixed File Sharing.",
+   "quote": "this workaround only applies to macOS High Sierra 10.13.1",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

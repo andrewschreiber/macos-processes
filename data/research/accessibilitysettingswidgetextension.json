@@ -1,0 +1,23 @@
+{
+ "slug": "accessibilitysettingswidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies widgets or controls that show and change Accessibility settings outside System Settings. Apple does not document this process.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension in the macOS system folder, and it links WidgetKit, SwiftUI and AppIntents. Its entitlements cover the universal access service, accessibility preferences, Live Transcription, speech and hearing functions. This suggests that it can read and change many accessibility settings, but no source confirms which widgets or controls it provides. It has no launchd job of its own, so another system process probably starts it on demand.",
+ "features": [
+  "Accessibility settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

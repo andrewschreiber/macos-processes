@@ -1,0 +1,56 @@
+{
+ "slug": "mdwrite",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a Spotlight helper that writes file metadata for the logged-in user. Apple has no public description of it that we found.",
+ "summary_basis": "inferred",
+ "role": "It ships inside Apple's Metadata framework. launchd runs it as an agent for the logged-in user, and other processes can reach it through the Mach service com.apple.metadata.mdwrite. It has a private Spotlight entitlement and links SpotlightServerKit. One tutorial groups it with mds, mds_stores and mdworker as Spotlight background processes, but does not explain its separate job.",
+ "features": [
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive. The cause was not established.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666",
+   "title": "mdwrite process on m1 takes 100 cpu",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user report of sustained high CPU on an M1 Mac mini with an encrypted Time Machine drive.",
+   "quote": "The process works all the time, even when I unmount and disconnect the external backup drive.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://herongyang.com/Mac/Process-mds-Metadata-Server-Spotlight.html",
+   "title": "Process mds: Metadata Server for Spotlight",
+   "site": "Herong's Tutorial Examples",
+   "date": "2026",
+   "adds": "Shows mdwrite beside the other Spotlight processes in ps and top output.",
+   "quote": "background processes, \"mds\", \"mdwrite\", \"mds_stores\", \"mdworker\" that index files on you Mac.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

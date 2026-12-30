@@ -1,0 +1,57 @@
+{
+ "slug": "com.apple.fskit.exfat",
+ "pairs": [
+  [
+   "Apple's exFAT file system module. It lets macOS read and write exFAT disks, such as USB flash drives and SD cards, from user space instead of a kernel extension.",
+   "Apple's exFAT file system module, which reads and writes exFAT disks from user space instead of a kernel extension."
+  ],
+  [
+   "It is a sandboxed app extension with Apple's FSKit file system module entitlement. FSKit connects such modules to Disk Arbitration and the mount command. It has no launchd job of its own. On macOS 27, a tester found that exFAT mounts also depend on the FSKit services fskitd, fskit_agent and fskit_helper.",
+   "This sandboxed app extension has Apple's FSKit file system module entitlement and no launchd job of its own; FSKit connects such modules to Disk Arbitration and the mount command. On macOS 27, a tester found that exFAT mounts also depend on fskitd, fskit_agent and fskit_helper."
+  ],
+  [
+   "Probably reading, writing or mounting an exFAT volume, because the file system code runs in this process.",
+   "Probably reading, writing or mounting an exFAT volume."
+  ],
+  [
+   "If exFAT drives stopped mounting after a debloat script, check whether it disabled fskitd, fskit_agent or fskit_helper. Enable them again, then reboot. Logging out reloads only fskit_agent.",
+   "If exFAT drives stopped mounting after a debloat script, re-enable fskitd, fskit_agent or fskit_helper if disabled, then reboot. Logging out reloads only fskit_agent."
+  ],
+  [
+   "Low. It restores Apple's default services. Save open work before the reboot.",
+   "Low; restores Apple's defaults. Save open work before the reboot."
+  ],
+  [
+   "If a drive does not mount by itself, try Disk Utility (reported for APFS drives).",
+   "If a drive does not mount, try Disk Utility (reported for APFS drives)."
+  ],
+  [
+   "Low, if you only click Mount. Erase deletes the data. Manual mounting also fails at times, according to the same source.",
+   "Low if you only click Mount; Erase deletes the data. Manual mounting also fails at times, per the same source."
+  ],
+  [
+   "exFAT volumes do not mount when the FSKit services behind this module are disabled. In a macOS 27.2.1 test, the mount command failed with \"Operation not supported by device\".",
+   "exFAT volumes do not mount when these FSKit services are disabled; in a macOS 27.2.1 test, mount failed with \"Operation not supported by device\"."
+  ],
+  [
+   "Probably, open files on a mounted exFAT volume become unavailable if this process stops during use.",
+   "Open files on a mounted exFAT volume probably become unavailable if this process stops."
+  ],
+  [
+   "Reproduces exFAT mount failure on macOS 27 with FSKit services disabled, and shows the recovery.",
+   "Reproduces the macOS 27 mount failure with FSKit services disabled, and shows the recovery."
+  ],
+  [
+   "Compares exFAT with the other local file systems, including its lack of Trim support in macOS.",
+   "Compares exFAT with other local file systems, including its lack of Trim support in macOS."
+  ],
+  [
+   "Describes Apple's move of secondary file systems from kernel extensions to user space, and quotes the Sonoma release note on exFAT.",
+   "Describes the move of secondary file systems to user space and quotes the Sonoma release note."
+  ],
+  [
+   "Apple's description of how file system modules work and how they connect to the mount command.",
+   "Apple's description of how file system modules work and connect to the mount command."
+  ]
+ ]
+}

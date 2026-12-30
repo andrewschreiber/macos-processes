@@ -1,0 +1,65 @@
+{
+ "slug": "callhistorysynchelper",
+ "pairs": [
+  [
+   "Probably keeps the call history on this Mac in sync with your other Apple devices through iCloud.",
+   "Probably syncs this Mac's call history with your other Apple devices through iCloud."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private CallHistory framework. Its entitlements give it read and write access to call history, plus access to CloudKit, Apple push notifications and Apple's device messaging service (IDS). Apple documents that Phone and FaceTime call history syncs through iCloud, but no Apple page found names this process. In one user's report from macOS 26.4, its stack traces show it looking up the location of the call history database.",
+   "This per-user launchd agent sits in Apple's private CallHistory framework and has read and write access to call history. Apple documents that Phone and FaceTime call history syncs through iCloud, but no Apple page found names this process."
+  ],
+  [
+   "System Settings > your name > iCloud > See All next to Saved to iCloud > turn off FaceTime. Apple's iPhone steps call the same item Phone & FaceTime. This stops the iCloud sync; no source says the process itself stops.",
+   "System Settings > your name > iCloud > See All next to Saved to iCloud > turn off FaceTime (Phone & FaceTime in Apple's iPhone steps). This stops the iCloud sync; no source says the process itself stops."
+  ],
+  [
+   "Probably connects to iCloud (CloudKit) to sync call records, to Apple's push service for change notices, and to Apple's device messaging service (IDS). This is inferred from its entitlements, frameworks and push Mach service.",
+   "Probably connects to iCloud (CloudKit) to sync call records, Apple's push service for change notices, and Apple's device messaging service (IDS), inferred from its entitlements, frameworks and push Mach service."
+  ],
+  [
+   "On macOS 26.4, a user saw it use CPU without stopping while peopled was also stuck. The report shows repeated checks of the call history database location.",
+   "On macOS 26.4, one user saw constant CPU use while peopled was also stuck, with repeated checks of the call history database location."
+  ],
+  [
+   "New calls or changes arriving from other devices on the same Apple Account probably wake it to sync.",
+   "New calls or changes from other devices on the same Apple Account probably wake it."
+  ],
+  [
+   "If peopled is also busy on macOS 26.4, look for a shortcut or automation that reads Contacts. Export a copy, then remove it. One user said this ended the load.",
+   "If peopled is also busy on macOS 26.4, find a shortcut or automation that reads Contacts, export a copy, then remove it. One user said this ended the load."
+  ],
+  [
+   "You lose that automation until you import it again. This is one user's result, and the cause is not confirmed.",
+   "You lose that automation until you import it again. Cause not confirmed."
+  ],
+  [
+   "Turn off FaceTime in the iCloud settings on the Mac to stop syncing this data. No source confirms that this ends high CPU use.",
+   "Turn off FaceTime in the Mac's iCloud settings. No source confirms that this ends high CPU use."
+  ],
+  [
+   "Call history on this Mac no longer syncs with your other devices.",
+   "Call history on this Mac stops syncing with your other devices."
+  ],
+  [
+   "Call history would probably stop syncing between this Mac and your other Apple devices.",
+   "Call history would probably stop syncing with your other Apple devices."
+  ],
+  [
+   "The call history database, in SQLite format. It can also hold calls made on an iPhone. The source does not name this process.",
+   "The SQLite call history database, which can also hold calls made on an iPhone. The source does not name this process."
+  ],
+  [
+   "A property list file stored beside the call history database. The source does not describe its contents.",
+   "A property list beside the call history database. The source does not describe its contents."
+  ],
+  [
+   "A user's peopled report from macOS 26.4 that includes a power and stack section for this process, with a workaround.",
+   "A user's macOS 26.4 peopled report with a power and stack section for this process and a workaround."
+  ],
+  [
+   "Apple's description of the sync feature and what happens when it is off. It does not name the process.",
+   "Apple's description of the sync and what happens when it is off. It does not name the process."
+  ]
+ ]
+}

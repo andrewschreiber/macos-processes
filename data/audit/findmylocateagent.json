@@ -1,0 +1,100 @@
+{
+ "slug": "findmylocateagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Find My cannot be turned on or used, move com.apple.findmy.findmylocateagent.plist from ~/Library/Preferences to another folder, then restart the Mac. iDownloadBlog says macOS creates the file again. Risk: Apple does not document what this file stores, so some Find My preferences may be lost. Keep the moved copy as a backup.",
+   "url": "https://www.idownloadblog.com/?p=1049309",
+   "verdict": "supported",
+   "why": "The page gives this path, offers moving the file to another folder as a backup, then says to restart, after which the Mac re-creates the file.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.findmy.findmylocateagent.plist: Preference file of the agent. It is reported to be created again after a restart if it is removed.",
+   "url": "https://www.idownloadblog.com/?p=1049309",
+   "verdict": "supported",
+   "why": "The page names this file in the user's Library/Preferences folder, calls it a property list for settings and preferences, and says it is re-created after a restart.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/System/Library/Preferences/Logging/Subsystems/com.apple.findmy.findmylocateagent.plist: Unified logging configuration for the agent's subsystem, com.apple.findmy.findmylocateagent, as listed for macOS 15.4.1.",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page lists findmy.findmylocateagent with subsystem com.apple.findmy.findmylocateagent, gives the directory /System/Library/Preferences/Logging/Subsystems, and dates the list to macOS 15.4.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowFindMyFriends (com.apple.applicationaccess): If false, disables Find My Friends in the Find My app. Available on macOS 10.15 and later. Apple does not say whether the process still runs.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key's entry says that if false, the system disables Find My Friends in the Find My app, introduced in macOS 10.15. No effect on the process was found in the entry.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Find My: a location agent crashes\" (2026-11-14) is about this process (score 2/2). Crash analysis on a patched older Mac. The cause was the patcher's code translation, not a general macOS bug. Quote: Find My: a location agent crashes",
+   "url": "https://github.com/lythka/hao-patcher/issues/49",
+   "verdict": "supported",
+   "why": "The issue has this title and a report date of 2026-11-14. It covers findmylocateagent crashes on a MacBookPro9,2 with macOS 27.2.1 and attributes them to the patcher's translated code.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What to do if you can't turn on or use Find My on Mac\" (2025-09-04) is about this process (score 1/2). Walks through Find My troubleshooting, including the step that resets this agent's preference file. Quote: com.apple.findmy.findmylocateagent.plist",
+   "url": "https://www.idownloadblog.com/?p=1049309",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page is a Find My troubleshooting guide whose main step is removing this agent's preference file so that it is re-created.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Accessing subsystem logging configurations used by the macOS unified logging on macOS Sequoia\" (2025-05-05) is about this process (score 0/2). Lists logging subsystems, including this agent's, for admins who want to filter the unified log. Quote: com.apple.findmy.findmylocateagent",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page only lists the agent's subsystem among many, which fits the stated score of 0.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

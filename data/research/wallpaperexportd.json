@@ -1,0 +1,50 @@
+{
+ "slug": "wallpaperexportd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably saves exported copies of wallpapers for the macOS wallpaper system and reads their metadata on request. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers the Mach service com.apple.wallpaper.export. A user's 2024 log shows it answering a readMetadata request from another process and reading metadata for an exported wallpaper. Its private entitlements refer to CacheDelete and to storagekitd status changes, so it probably also deals with cache cleanup and storage events. No source found says where the exported files go or what uses them.",
+ "features": [
+  "Wallpaper"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://pastebin.com/F9WX6idN",
+   "title": "Wallpaper flicker",
+   "site": "pastebin.com",
+   "date": "2024-07-31",
+   "adds": "Raw system log that shows the daemon receiving and finishing a metadata request during a wallpaper flicker.",
+   "quote": "wallpaperexportd Attempting to read metadata for exported wallpaper at <private>",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255684361",
+   "title": "What is \"wallpaperexportd\" process on my …",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "A Sonoma 14.5 iMac user asks about it. Search excerpt says Apple support called it legitimate; page not opened.",
+   "quote": "What is \"wallpaperexportd\" process on my …",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

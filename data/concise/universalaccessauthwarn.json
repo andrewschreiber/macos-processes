@@ -1,0 +1,81 @@
+{
+ "slug": "universalaccessauthwarn",
+ "pairs": [
+  [
+   "Shows the macOS alert that says an app would like to control this computer using accessibility features. Developer logs also tie it to the Screen Recording alert.",
+   "Shows the alert that an app would like to control this computer using accessibility features, and, per developer logs, the Screen Recording alert."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Developer logs show the privacy service tccd handing it permission requests, and this process then opening the alert window. Its private entitlements let it read and change privacy (TCC) permission records. It is the messenger: another app or helper made the request, and the alert names the requester.",
+   "Developer logs show this launchd agent, run as the logged-in user, opening the alert after the privacy service tccd hands it a permission request. Its private entitlements let it read and change privacy (TCC) permission records, and the alert names the app or helper that made the request."
+  ],
+  [
+   "No source found says when the process first appeared. The permission behind its alert changed in macOS 27.3, when Apple split Device Control and Data Access into System & App Protection Override and Accessibility. Some developers report that the prompt call shows no alert on 27.3.",
+   "No source found says when it first appeared. In macOS 27.3, Apple split Device Control and Data Access into System & App Protection Override and Accessibility, and some developers report that the prompt call shows no alert there."
+  ],
+  [
+   "Apple says an alert is expected when a third-party app tries to control the Mac through accessibility features. Repeated alerts for the same app have been traced to that app asking again, not to this process.",
+   "Apple says an alert is expected when a third-party app tries to control the Mac through accessibility features. Repeated alerts for one app have been traced to that app asking again."
+  ],
+  [
+   "An app without Accessibility permission checks whether it has it. In one report on macOS 26 this check started the process.",
+   "An app without Accessibility permission checks for it, which started the process in one report on macOS 26."
+  ],
+  [
+   "An app or its child processes ask again and again while the permission is missing. One developer traced bursts of 4 to 12 prompts to this.",
+   "An app or its child processes keep asking while the permission is missing; one developer traced bursts of 4 to 12 prompts to this."
+  ],
+  [
+   "Several processes of one app each ask for permission, so alerts queue up and can stay on screen after access is granted.",
+   "Several processes of one app ask separately, so alerts queue up and can stay on screen after access is granted."
+  ],
+  [
+   "If you do not know the app that asks, or do not want to give it access now, click Deny in the alert.",
+   "If you do not know the app or do not want to give it access now, click Deny."
+  ],
+  [
+   "The app does not get access. You can change this later in System Settings > Privacy & Security > Accessibility.",
+   "The app gets no access until you allow it in System Settings > Privacy & Security > Accessibility."
+  ],
+  [
+   "If alerts for one app keep coming back, update that app or report it to its developer. Repeated requests have been fixed in the requesting app.",
+   "If alerts for one app keep coming back, update it or report it to its developer; repeated requests have been fixed in the requesting app."
+  ],
+  [
+   "Little risk, but the alerts can continue until the app is fixed.",
+   "Little, but alerts can continue until the app is fixed."
+  ],
+  [
+   "An open alert closes when the process ends. In one CI test on macOS 26 the stored permission did not change.",
+   "An open alert closes; in one CI test on macOS 26 the stored permission did not change."
+  ],
+  [
+   "On supervised Macs with macOS 27 or later, suggests privacy permissions for an app in one consent prompt. The user can choose Allow or Not Now. It does not control this process directly.",
+   "On supervised Macs with macOS 27 or later, suggests privacy permissions for an app in one consent prompt (Allow or Not Now). It does not control this process directly."
+  ],
+  [
+   "For CI jobs on macOS runners: what happens to the alert and the stored permission when the process ends.",
+   "What happens to the alert and stored permission when the process ends, for CI jobs on macOS runners."
+  ],
+  [
+   "Log excerpts show why a second permission request made at the same moment gets no alert.",
+   "Log excerpts show why a second, simultaneous permission request gets no alert."
+  ],
+  [
+   "Reproduced case of an app's launch check starting the process before the user did anything.",
+   "Reproduced case of an app's launch check starting the process before any user action."
+  ],
+  [
+   "Explains why alerts can stay on screen after access is granted, and how the app was changed.",
+   "Why alerts can stay on screen after access is granted, and how the app was changed."
+  ],
+  [
+   "Traces repeated prompts to an app's child processes and a frequent permission check.",
+   "Traces repeated prompts to child processes and a frequent permission check."
+  ],
+  [
+   "Unified log order shows the process re-listing an app in the privacy database after a reset.",
+   "Unified log shows the process re-listing an app in the privacy database after a reset."
+  ]
+ ]
+}

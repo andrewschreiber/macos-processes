@@ -1,0 +1,185 @@
+{
+ "slug": "configd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the Mac's network configuration current. It tracks the desired and actual system state, notifies apps of changes, and hosts agents for IP addresses, DNS, routes and proxies.",
+ "summary_basis": "documented",
+ "role": "configd is the System Configuration Daemon. It loads agents as bundles: IPConfiguration sets IPv4 and IPv6 addresses, IPMonitor picks the primary network service, and InterfaceNamer assigns names such as en0. Apps read its data through the SCDynamicStore APIs of the SystemConfiguration framework. launchd runs it as root and keeps it alive.",
+ "features": [
+  "Network settings",
+  "Wi-Fi and Ethernet",
+  "DNS and proxies",
+  "VPN",
+  "Computer name"
+ ],
+ "busy": [
+  {
+   "trigger": "A network connection that repeatedly tries and fails, for example because of a wrong network configuration. This report is from 2013.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/"
+  },
+  {
+   "trigger": "One macOS 14 user saw nearly 100% CPU, thousands of log messages per second and a freezing interface. The thread has no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/744432"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Safari and curl cannot resolve names but dig can, set DNS servers manually for the active network service.",
+   "risk": "The manual servers stay in use when you change networks. Names that only a local or company DNS server knows may stop resolving.",
+   "basis": "reported",
+   "source_url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27"
+  },
+  {
+   "step": "For the same DNS fault, run: sudo killall -9 configd. launchd starts it again. The author calls the relief temporary.",
+   "risk": "This force-quits a root system daemon. Expect network connections and VPN sessions to be interrupted.",
+   "basis": "reported",
+   "source_url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27"
+  },
+  {
+   "step": "If VPN DNS queries leave through the physical interface on macOS 26, update macOS and ask the VPN vendor for a version based on Network Extension.",
+   "risk": "A VPN client change can need new approvals and settings. The reporter no longer saw the fault on a later macOS 26 version, but Apple confirmed no fix in the thread.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/812271"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "IP addresses are no longer set or renewed by DHCP, DHCPv6 or router advertisements.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  },
+  {
+   "what": "The default route, active DNS configuration and active proxies are no longer updated when the network changes.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  },
+  {
+   "what": "Apps stop getting network change notifications through the SCDynamicStore APIs.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  },
+  {
+   "what": "If configd hangs, the userspace watchdog can force a restart. A macOS 27.0 report shows a panic after 180 seconds without a check-in.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/853261"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/preferences.plist",
+   "note": "Network configuration and the computer and host names.",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  },
+  {
+   "path": "/Library/Preferences/SystemConfiguration/NetworkInterfaces.plist",
+   "note": "Maps network interfaces to BSD names such as en0.",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  },
+  {
+   "path": "/System/Library/SystemConfiguration/",
+   "note": "The agent bundles that configd loads.",
+   "source_url": "https://keith.github.io/xcode-man-pages/configd.8.html"
+  }
+ ],
+ "network": "Its IPConfiguration agent gets addresses on the local network through DHCP or BOOTP, DHCPv6 and IPv6 router advertisements.",
+ "mdm": [],
+ "history": "The man page says configd appeared in Mac OS X Public Beta.",
+ "cves": [
+  {
+   "id": "CVE-2026-20639",
+   "component": "configd",
+   "impact": "Processing a maliciously crafted string may lead to heap corruption",
+   "fixed_in": "macOS Tahoe 26.3",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/126348"
+  },
+  {
+   "id": "CVE-2025-43395",
+   "component": "configd",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-ie/125634"
+  },
+  {
+   "id": "CVE-2025-43461",
+   "component": "configd",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-ie/125634"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/853261",
+   "title": "macOS 27.0/27.0.1: nstat_idle_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "Panic analysis that presents configd as the victim of a kernel deadlock. An Apple engineer asks for a bug report.",
+   "quote": "userspace watchdog timeout: no successful checkins from configd (1 induced crashes) in 180 seconds",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/812271",
+   "title": "macOS Tahoe: IPMonitor incorrectly re-ranks interfaces causing VPN DNS leaks",
+   "site": "Apple Developer Forums",
+   "date": "2026-01",
+   "adds": "Logs of interface ranking, plus an Apple engineer on which VPN designs and dynamic store writes are supported.",
+   "quote": "Investigation indicates that configd (specifically IPMonitor) is incorrectly re-ranking network interfaces after a connectivity failure with probe server.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27",
+   "title": "DNS resolution failures in macOS 26 & 27",
+   "site": "wadetregaskis.com",
+   "date": "2026-10",
+   "adds": "Describes the DNS fault and its workarounds. Comments discuss Microsoft Defender as a possible cause.",
+   "quote": "sudo killall -9 configd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/744432",
+   "title": "configd is locking up my machine constantly and spamming logs",
+   "site": "Apple Developer Forums",
+   "date": "2024-01",
+   "adds": "A detailed description of high CPU and log flooding on macOS 14. Nobody replied.",
+   "quote": "When this occurs, configd is using nearly 100% CPU, and spams logs with thousands of messages per second.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/",
+   "title": "configd: Fixing High CPU Usage Problems with the configd Process in Mac OS X",
+   "site": "OS X Daily",
+   "date": "2013-09-30",
+   "adds": "Older advice on finding the app, printer or network setup that keeps configd busy.",
+   "quote": "some apps and processes cause configd issues more often than others",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

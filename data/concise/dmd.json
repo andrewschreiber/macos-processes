@@ -1,0 +1,21 @@
+{
+ "slug": "dmd",
+ "pairs": [
+  [
+   "Backs Apple's private DeviceManagement framework, the internal macOS code for managing a device, according to its man page.",
+   "Backs Apple's private DeviceManagement framework, the internal macOS code for managing a device, per its man page."
+  ],
+  [
+   "The man page describes dmd as both a system daemon and a user agent. On macOS 27.3 the launchd job listed here is an agent that runs as the logged-in user. Its entitlements name operations such as installing profiles and managed apps, reading restrictions, setting declarations, locking or erasing the device, and Lost Mode. An entitlement shows what the process is allowed to do, not that it does it on a given Mac.",
+   "The man page calls dmd both a system daemon and a user agent; on macOS 27.3 the launchd job listed here is an agent running as the logged-in user. Its entitlements allow, but do not prove, operations such as installing profiles and managed apps, reading restrictions, setting declarations, locking or erasing the device, and Lost Mode."
+  ],
+  [
+   "Probably requests that other Apple software makes through the private DeviceManagement framework, since dmd is the process behind it. No source lists the visible effects.",
+   "Probably requests from other Apple software through the DeviceManagement framework. No source lists the visible effects."
+  ],
+  [
+   "Clears up the mix-up with the D compiler, also called dmd. Its device enrollment remark is a guess.",
+   "Distinguishes it from the D compiler, also called dmd. Its device enrollment remark is a guess."
+  ]
+ ]
+}

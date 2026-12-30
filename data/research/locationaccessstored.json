@@ -1,0 +1,23 @@
+{
+ "slug": "locationaccessstored",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps a store of information about location access for the logged-in user, as part of Location Services. Apple does not describe it publicly.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.locationaccessstored.registration. It links CoreLocation and the LocationAccessStore framework, and it has entitlements related to locationd, the Location Services daemon. It also links BackgroundSystemTasks and has an activity scheduler entitlement, so it probably does some scheduled background work. What it records, and which apps or settings read that data, is not known yet.",
+ "features": [
+  "Location Services"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

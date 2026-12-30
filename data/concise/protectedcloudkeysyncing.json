@@ -1,0 +1,45 @@
+{
+ "slug": "protectedcloudkeysyncing",
+ "pairs": [
+  [
+   "Backs up encrypted Protected Cloud Storage (PCS) keys to iCloud and keeps them in sync through CloudKit.",
+   "Backs up encrypted Protected Cloud Storage (PCS) keys to iCloud and syncs them through CloudKit."
+  ],
+  [
+   "It is a launchd agent inside Apple's private ProtectedCloudStorage framework and runs as the logged-in user. Its entitlements cover CloudKit, the keychain, iCloud Keychain sync (CKKS), push notifications and Apple's device-to-device messaging. The keys are probably the CloudKit service keys in Apple's security guide, which protect a user's private iCloud data. Apple's guide does not use the name PCS or mention this process.",
+   "A launchd agent in Apple's private ProtectedCloudStorage framework, it runs as the logged-in user, with entitlements that also cover the keychain and iCloud Keychain sync (CKKS). The keys are probably the CloudKit service keys in Apple's security guide, which protect private iCloud data, though the guide mentions neither PCS nor this process."
+  ],
+  [
+   "Connects to iCloud through CloudKit to back up and sync encrypted keys, according to its man page. Its entitlements also point to Apple's push service and Apple's device-to-device messaging (IDS).",
+   "Connects to iCloud through CloudKit, according to its man page. Its entitlements also point to Apple's push service and device-to-device messaging (IDS)."
+  ],
+  [
+   "Probably wakes when a push notification or a message from another of the user's devices signals a key change. Its launchd services and entitlements include both channels.",
+   "Probably wakes when a push notification or a message from another of the user's devices signals a key change, as its launchd services and entitlements include both."
+  ],
+  [
+   "For repeated Local Items password prompts on High Sierra, one user turned iCloud Keychain off, deleted the copy on that Mac, then turned it on again so it reloaded.",
+   "For repeated Local Items password prompts on High Sierra, one user turned iCloud Keychain off, deleted that Mac's copy, then turned it on again to reload it."
+  ],
+  [
+   "Passwords that exist only on that Mac can be lost. First confirm that another device has them. This is one user's report from 2017, not Apple advice.",
+   "Passwords only on that Mac can be lost; first confirm another device has them. One user's 2017 report, not Apple advice."
+  ],
+  [
+   "New or changed PCS keys would probably not be backed up or reach the user's other devices.",
+   "New or changed PCS keys would probably not be backed up or reach other devices."
+  ],
+  [
+   "Apps on this Mac could probably fail to read encrypted iCloud data if they need a key that has not arrived.",
+   "Apps on this Mac could probably fail to read encrypted iCloud data if a needed key has not arrived."
+  ],
+  [
+   "Several High Sierra users compare Local Items prompts from this and other iCloud processes, with the workarounds they tried.",
+   "Several High Sierra users compare Local Items prompts from this and other iCloud processes, and workarounds they tried."
+  ],
+  [
+   "Shows the exact prompt wording on macOS Sierra 10.12.5. The thread has no confirmed fix.",
+   "Shows the exact prompt wording on macOS Sierra 10.12.5, with no confirmed fix."
+  ]
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "slug": "duetexpertd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Predicts which apps and actions you may want next, and feeds suggestions and other personalized features in macOS.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it \"powers personalized system experiences\" and has no configuration options. Its launchd job runs it as the logged-in user and registers services for app prediction, action prediction, notification categorization, Control Center and Settings actions. Its entitlements cover call history, visited locations, media devices and App Intents, which suggests that it draws on many kinds of activity.",
+ "features": [
+  "Siri Suggestions",
+  "App suggestions in Spotlight",
+  "Suggested actions and shortcuts",
+  "Notification categorization",
+  "Focus"
+ ],
+ "busy": [
+  {
+   "trigger": "Scheduled background work, including training of its prediction models. One analysis on macOS 26.4.1 counted 26 scheduled activities and 7 training tasks in its launchd job.",
+   "basis": "reported",
+   "source_url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac"
+  },
+  {
+   "trigger": "Apps being registered or removed, which happens when apps are installed or deleted. One test measured only a tiny CPU cost for each registration.",
+   "basis": "reported",
+   "source_url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac"
+  },
+  {
+   "trigger": "Device and context changes, such as Bluetooth, audio, charger, screen unlock and calendar events, can wake it.",
+   "basis": "reported",
+   "source_url": "https://trythrum.app/processes/duetexpertd/"
+  },
+  {
+   "trigger": "Some users report long periods of high CPU use with no confirmed cause, including on macOS 27.",
+   "basis": "reported",
+   "source_url": "https://news.ycombinator.com/item?id=50122133"
+  }
+ ],
+ "normal": "Short bursts of work that end are expected. One analysis says that sustained use of one or more full cores is not normal background behavior for it.",
+ "fixes": [
+  {
+   "step": "During a spike, run \"sample duetexpertd 10\" in Terminal and attach the result to a Feedback Assistant report.",
+   "risk": "It changes nothing on the Mac. It records evidence and does not stop the CPU use.",
+   "basis": "reported",
+   "source_url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac"
+  },
+  {
+   "step": "Quit duetexpertd in Activity Monitor. macOS starts it again.",
+   "risk": "Work in progress is cut off, and the spike can come back. One macOS 27.3 user says it helps only for a while.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2026/12/02/duetexpertd-mac-high-cpu-battery-drain-hot-troubleshooting/"
+  },
+  {
+   "step": "In Siri settings, reduce the apps that are allowed under Suggestions.",
+   "risk": "Suggestions and content from those apps no longer appear in apps, Search and widgets. No source confirms that this lowers CPU use.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3fd7fc15"
+  }
+ ],
+ "setting": "No single switch for the process is known. On macOS 27, the Suggestions option in Siri settings controls which apps can supply suggestions to apps, Search and widgets.",
+ "breaks": [
+  {
+   "what": "App and action predictions, because this process provides those services to the rest of the system.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Siri Suggestions and Spotlight recommendations become weaker or stop while it is suspended.",
+   "basis": "reported",
+   "source_url": "https://github.com/yor-dev/freeze-duetexpertd"
+  },
+  {
+   "what": "Probably also personalized notification categorization and suggested actions in Control Center and Settings, judging by its service names.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/DuetExpertCenter",
+   "note": "Its data folder. macOS protects it, so listing it from Terminal can fail with \"Operation not permitted\".",
+   "source_url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac"
+  },
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.duetexpertd.plist",
+   "note": "The launchd job, with the events and schedules that wake the process.",
+   "source_url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.picklog.cc/blog/what-is-duetexpertd-mac",
+   "title": "What Is duetexpertd on Mac? 91 Wake-Up Triggers, 0.06% CPU",
+   "site": "picklog.cc",
+   "date": "2026-10-20",
+   "adds": "Lists the launchd triggers and measures CPU time and log output over 22 days on a headless Mac mini.",
+   "quote": "Sustained use of one or more full cores is not normal background behavior.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2026/12/02/duetexpertd-mac-high-cpu-battery-drain-hot-troubleshooting/",
+   "title": "duetexpertd on Mac Using High CPU & Draining Battery? Here's How to Fix It",
+   "site": "OS X Daily",
+   "date": "2026-12-02",
+   "adds": "Shows how to quit it in Activity Monitor. A reader comment describes the problem on macOS 27.3.",
+   "quote": "duetexpertd on Mac Using High CPU & Draining Battery? Here's How to Fix It",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=50122133",
+   "title": "Hacker News comments on duetexpertd CPU use",
+   "site": "Hacker News",
+   "date": "2026",
+   "adds": "Users describe heavy CPU use and discuss which priority such background work should have.",
+   "quote": "I just checked now and duetexpertd was trying to use nearly two full cores.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://trythrum.app/processes/duetexpertd/",
+   "title": "duetexpertd on Mac: What It Is and Why CPU Is High",
+   "site": "Thrum",
+   "date": "2026-11-19",
+   "adds": "Explains the launchd job and how to ask launchd why the process started. The site sells a Mac monitoring app.",
+   "quote": "Apple does not document duetexpertd.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

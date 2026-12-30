@@ -1,0 +1,113 @@
+{
+ "slug": "recentsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One user of macOS Sierra 10.12.3 saw recentsd at 96% CPU with 3.63 GB of memory. We found no confirmed cause, and no similar reports for recent macOS versions.",
+   "url": "https://discussions.apple.com/thread/7851905",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also on a second try, so the report could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If Mail suggests an old or wrong address, open Mail, choose Window > Previous Recipients, select the address and click Remove From List. Risk: Mail stops suggesting that address. The list is shared through iCloud when Contacts is on, so the removal may also reach your other devices.",
+   "url": "https://support.apple.com/en-eg/guide/mail/mlhlp1113",
+   "verdict": "supported",
+   "why": "Apple's page gives Window > Previous Recipients, find the address, Remove From List, and says Mail then stops suggesting it. It also says the list is available on other devices with the same Apple Account when Contacts is on in iCloud settings. The effect on other devices is worded as a possibility.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Containers/com.apple.corerecents.recentsd/Data/Library/Recents/: Holds an SQLite database that lists Mail's previous recipient addresses. This is personal data.",
+   "url": "https://lapcatsoftware.com/articles/2026/8/2.html",
+   "verdict": "supported",
+   "why": "The article gives this folder and says it contains an SQLite database that lists all of the author's Mail previous recipient email addresses.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Containers/com.apple.corerecents.recentsd/Data/Library/SyncedPreferences/: Holds iCloud sync state for the recents of Mail, Calendar, FaceTime and others. A developer found no apparent personal data in these files.",
+   "url": "https://lapcatsoftware.com/articles/2026/8/2.html",
+   "verdict": "supported",
+   "why": "The article gives a path under this folder (com.apple.kvs/ChangeTokens), lists files for Mail, Calendar, FaceTime, EventKit and Passbook, and says they do not appear to contain any personal data.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-42823, Core Recents, An app may be able to access user-sensitive data. Apple resolved it by sanitizing logging., fixed in macOS Sonoma 14.1, names-component",
+   "url": "https://support.apple.com/en-us/HT213984",
+   "verdict": "supported",
+   "why": "The macOS Sonoma 14.1 page lists CVE-2023-42823 under Core Recents with the same impact, and says the issue was resolved by sanitizing logging.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Why does Mail app contact iCloud when sending a non-iCloud email?\" (2026-08-03) is about this process (score 1/2). Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and log messages. Quote: The folder below contains an SQLite database that does list all of my Mail app previous recipient email addresses",
+   "url": "https://lapcatsoftware.com/articles/2026/8/2.html",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The article shows captured requests and log messages, and ties the connections to Mail's previous recipients. It names recentsd only in folder paths but treats the feature in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mail User Guide: Previous Recipients\" (null) is about this process (score 1/2). Apple's steps for removing addresses, and the condition under which the list is shared between devices. Quote: your Previous Recipients list is available on your other macOS, iOS, and iPadOS devices.",
+   "url": "https://support.apple.com/en-eg/guide/mail/mlhlp1113",
+   "verdict": "supported",
+   "why": "The page gives the removal steps and the sharing condition, and the quote matches. It does not name the process but is about the feature it runs.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Previous recipients in mail\" (2026-03-24) is about this process (score 1/2). Shows how two people sharing one iCloud account end up with one list. No confirmed way to stop only that sync. Quote: I inadvertently logged my wife's computer into iCloud not realizing she would get my Previous Recipients.",
+   "url": "https://www.mac-forums.com/threads/previous-recipients-in-mail.380243/",
+   "verdict": "supported",
+   "why": "The first post contains the quote and is dated March 24, 2026. The thread is about a couple's shared iCloud account and list, and nobody gives a working way to stop only that sync.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "screentimewidgetintentsextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use Screen Time widgets in Notification Centre on Mac\" (null) is about this process (score 1/2). Apple's guide to the widgets this extension probably serves, including the choice of size and family member. Quote: You can add multiple Screen Time widgets in Notification Centre and choose a different size and family member",
+   "url": "https://support.apple.com/en-hk/guide/mac-help/mchl4caa1f5a/12.0/mac/12.0",
+   "verdict": "supported",
+   "why": "The page is Apple's guide to Screen Time widgets in Notification Centre on Mac. Its tip says you can add multiple widgets and choose a different size and family member for each. It does not name the process, and the description marks the link as probable.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"WidgetKit intent handler without an intents extension?\" (2020) is about this process (score 0/2). Apple staff answer on why configurable widgets come with an Intents extension. It does not name this process. Quote: You'll need to add an Intents Extension. The process is described in the Making a Configurable Widget article.",
+   "url": "https://developer.apple.com/forums/thread/656420",
+   "verdict": "overstated",
+   "why": "The quote is there and is from Apple staff (August 2020). But the answer gives no reason why. It only tells a developer who wants an intent handler without an Intents extension that one is needed.",
+   "fix": "Apple staff tell a developer that a widget's intent handler needs an Intents extension. It does not name this process.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [
+  "Role: \"Apple staff say on the developer forums that a configurable widget needs an Intents extension\" is broader than the source. In the thread, the question is how to add an intent handler for a widget without an Intents extension, and the staff reply is \"You'll need to add an Intents Extension.\" It does not say that every configurable widget needs one."
+ ],
+ "summary_fix": null,
+ "role_fix": "It is an app extension inside Apple's Screen Time app in CoreServices, not a launchd job. It links the Intents and FamilyCircle frameworks, and its entitlements cover Screen Time data, usage tracking and family information. On the developer forums, Apple staff told a developer that a widget's intent handler needs an Intents extension, which fits this process. No Apple page found describes this process by name."
+}

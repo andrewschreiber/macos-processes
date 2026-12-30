@@ -1,0 +1,13 @@
+{
+ "slug": "diagnosticservicesd",
+ "pairs": [
+  [
+   "A background service from Apple that supports reporting analytics and diagnostics.",
+   "An Apple background service that supports reporting analytics and diagnostics."
+  ],
+  [
+   "Apple's man page gives only one line of description and does not say which data the service handles. launchd runs it as a system daemon under its own account, _diagnosticservicesd, not as root. Other processes can reach it through the Mach service com.apple.diagnosticservicesd. It is a separate program from diagnosticd, which has a similar name.",
+   "Apple's one-line man page does not say which data it handles. launchd runs it as a system daemon under its own account, _diagnosticservicesd, not root; other processes reach it through the Mach service com.apple.diagnosticservicesd, and it is separate from the similarly named diagnosticd."
+  ]
+ ]
+}

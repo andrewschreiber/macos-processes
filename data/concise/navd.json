@@ -1,0 +1,41 @@
+{
+ "slug": "navd",
+ "pairs": [
+  [
+   "Works out when you need to leave for a calendar event, using your location, the event's location and traffic conditions.",
+   "Works out when to leave for a calendar event from your location, the event's location and traffic."
+  ],
+  [
+   "Apple's man page calls it the Time to Leave Daemon and says only Calendar should use it. It runs as a launchd agent for the logged-in user and is kept alive, so seeing it while Calendar is closed is expected. Its entitlements cover location, Apple Maps and outgoing network connections. It also links Apple's private Navigation and MapsSupport frameworks, so it may do more Maps work than the man page, dated 2017, describes.",
+   "Apple's man page, dated 2017, calls it the Time to Leave Daemon and says only Calendar should use it, but it links the private Navigation and MapsSupport frameworks, so it may do more Maps work. It is a per-user launchd agent that is kept alive, so seeing it while Calendar is closed is expected."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. It probably contacts Apple's Maps services for traffic and routes. No source found lists the servers it uses.",
+   "It is entitled to make outgoing connections, probably to Apple's Maps services for traffic and routes. No source found lists the servers."
+  ],
+  [
+   "Probably when upcoming calendar events have a location, because it must estimate travel time from your location and current traffic.",
+   "Probably when upcoming calendar events have a location, because it must estimate travel time."
+  ],
+  [
+   "One user on High Sierra named navd as a frequent trigger of locationd Wi-Fi scans. Force quitting navd and turning off Location Services did not stop the scans.",
+   "One user on High Sierra named navd as a frequent trigger of locationd Wi-Fi scans, which continued after force quitting navd and turning off Location Services."
+  ],
+  [
+   "In Calendar, choose Calendar > Settings, click Alerts, and deselect Time to Leave.",
+   "In Calendar > Settings > Alerts, deselect Time to Leave."
+  ],
+  [
+   "You no longer get notifications telling you when to leave for events with a map. Apple does not say that this stops the navd process.",
+   "No notifications of when to leave for events with a map. Apple does not say this stops navd."
+  ],
+  [
+   "Time to Leave notifications in Calendar would probably stop, since navd produces the estimates of when to leave.",
+   "Time to Leave notifications in Calendar would probably stop."
+  ],
+  [
+   "Online copy of Apple's man page for macOS 27.3, useful for citing.",
+   "Online copy of Apple's man page for macOS 27.3."
+  ]
+ ]
+}

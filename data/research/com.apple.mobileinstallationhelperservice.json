@@ -1,0 +1,80 @@
+{
+ "slug": "com.apple.mobileinstallationhelperservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps Apple's app installer prepare iPhone and iPad style app bundles, by staging files and setting their ownership before installation.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileInstallation framework, and no launchd job for it was found on this system. A header extracted from tvOS 13 lists methods to stage an item, wipe the staging folder, change file ownership, migrate content and snapshot an app. The macOS 27.3 version may differ from that header. Its entitlements here cover the protected storage of appinstalld and installcoordinationd, and app containers.",
+ "features": [
+  "iOS Simulator in Xcode"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an app install or update that goes through the MobileInstallation framework, because the helper stages app files.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "App installs into an iOS Simulator can fail. A developer's log paired a failed ownership transfer with \"Couldn't communicate with a helper application\".",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/123550"
+  },
+  {
+   "what": "In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start this service.",
+   "basis": "reported",
+   "source_url": "https://github.com/x86sim/x86sim/issues/279"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/x86sim/x86sim/issues/279",
+   "title": "install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable",
+   "site": "GitHub",
+   "date": "2026-12-11",
+   "adds": "Logs and a cause for failed installs in an unofficial simulator project. It is not about macOS itself.",
+   "quote": "`com.apple.MobileInstallationHelperService` is a `ServiceType = System` XPC service embedded in `MobileInstallation.framework/XPCServices/`.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/lechium/tvOS130Headers/blob/master/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/MobileInstallationHelperService.h",
+   "title": "MobileInstallationHelperService.h",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Lists the service's method names as extracted from tvOS 13.",
+   "quote": "createSafeHarborWithIdentifier:containerType:andMigrateDataFrom:completion:",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/123550",
+   "title": "Error installing into simulator: _takeOwnershipOfInstallableContainingSymlink",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Simulator install error log from macOS 10.14.6 with Xcode 11, and the steps that did not help.",
+   "quote": "The connection to service on pid 0 named com.apple.MobileInstallationHelperService was invalidated.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

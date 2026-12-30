@@ -1,0 +1,61 @@
+{
+ "slug": "viewbridgeauxiliary",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If ReiKey keeps alerting on this process, turn on its preference to ignore Apple signed processes. The developer added it in version 1.1.0 after this report. Risk: ReiKey then stays silent about event taps from every Apple signed process, not only this one.",
+   "url": "https://github.com/objective-see/ReiKey/issues/5",
+   "verdict": "supported",
+   "why": "The issue shows the ReiKey owner added a preference to ignore Apple signed processes, tied to a version 1.1.0 commit on January 6, 2019, after this report. The stated risk follows from how that preference works.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reikey keeps detecting \"ViewBridgeAuxiliary\"\" (2019-01-02) is about this process (score 2/2). Shows why an event tap monitor flagged this process and how the tool's developer handled it. Quote: if new instances `ViewBridgeAuxiliary` are being spawned and register an event tap, will still be detected.",
+   "url": "https://github.com/objective-see/ReiKey/issues/5",
+   "verdict": "supported",
+   "why": "The issue title names ViewBridgeAuxiliary, it was opened January 2, 2019, and the owner's reply contains the quoted text. The description is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Event Taps\" (null) is about this process (score 0/2). Shows that a forensic collector leaves this process out of its event tap results. Quote: It filters out common system processes (ViewBridgeAuxiliary, universalaccessd, AXVisualSupportAgent)",
+   "url": "https://kb.binalyze.com/air/features/acquisition/supported-evidence/macos-collections-detail/event-taps",
+   "verdict": "supported",
+   "why": "The Collection Method section contains the quoted sentence and names ViewBridgeAuxiliary as filtered out. It is only a mention.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Stop the ViewBridge crash in the window tests\" (2026-12-29) is about this process (score 0/2). For developers: a reproduced threading crash in the parent framework on macOS 27.3. It does not name this helper. Quote: ViewBridge decides whether it is on the main thread by comparing `GetCurrentEventLoop()` with `GetMainEventLoop()`.",
+   "url": "https://github.com/hiteacheryouare/veritas/pull/304",
+   "verdict": "supported",
+   "why": "The pull request, dated December 29, 2026, contains the quote and describes a ViewBridge threading crash reproduced in 6 of 8 runs on macOS 27.3. It does not mention ViewBridgeAuxiliary, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

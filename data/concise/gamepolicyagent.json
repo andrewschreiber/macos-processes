@@ -1,0 +1,65 @@
+{
+ "slug": "gamepolicyagent",
+ "pairs": [
+  [
+   "It is a per-user agent started by launchd, and Apple's man page says users should not launch it manually. The daemon gamepolicyd controls Game Mode, and this agent handles the user interface side. Developers' logs show it recording when Game Mode turns on or off and posting the notification that Game Mode is enabled. Its entitlements also let it monitor input device events.",
+   "launchd starts this per-user agent, and Apple's man page says users should not launch it manually. Developers' logs show it recording Game Mode changes and posting the enabled notification, and its entitlements let it monitor input device events."
+  ],
+  [
+   "First appeared in macOS 14.0, according to its man page. Game Mode arrived in the same release. Game Overlay became the place to switch Game Mode in macOS 26.",
+   "First appeared in macOS 14.0, according to its man page, alongside Game Mode. Game Overlay became the place to switch Game Mode in macOS 26."
+  ],
+  [
+   "Log messages from it such as \\\"Game mode is on, with 1 user game processes\\\" are normal when a game enters or leaves Game Mode.",
+   "Log messages such as \\\"Game mode is on, with 1 user game processes\\\" are normal when a game enters or leaves Game Mode."
+  ],
+  [
+   "Per game, on macOS 26 or later: with the game in full screen, press Command-Esc to open Game Overlay, click Settings, then click Game Mode. On macOS 14 and 15, use the Game menu in the menu bar. This turns off Game Mode for that game, not the process.",
+   "On macOS 26 or later, with the game in full screen, press Command-Esc, click Settings, then click Game Mode. On macOS 14 and 15, use the Game menu in the menu bar. This turns off Game Mode for that game, not the process."
+  ],
+  [
+   "A game enters full screen, so Game Mode turns on.",
+   "A full-screen game turns on Game Mode."
+  ],
+  [
+   "Mouse and keyboard input during a game with Game Mode on. One developer on macOS 27.2 saw this process's input event queue overflow. CPU use was not reported.",
+   "Mouse and keyboard input during a game with Game Mode on. One developer on macOS 27.2 saw its input event queue overflow, but CPU use was not reported."
+  ],
+  [
+   "If the keyboard or mouse stalls and then catches up in a game, turn Game Mode off for that game and compare. One developer measured far fewer stalls on macOS 27.2 with it off.",
+   "If keyboard or mouse input stalls and then catches up, turn Game Mode off for that game and compare. One developer measured far fewer stalls on macOS 27.2 with it off."
+  ],
+  [
+   "The game loses its CPU and GPU priority and the lower Bluetooth latency. The setting stays off for that game until you turn it on again.",
+   "The game loses CPU and GPU priority and lower Bluetooth latency until you turn Game Mode on again."
+  ],
+  [
+   "If Game Mode turns on for an app that is not a game, bring that app to the front and check the gamepolicyd log for \"Found game\". Its developer can correct the app category and set LSSupportsGameMode to false.",
+   "If Game Mode turns on for a non-game app, bring it to the front and check the gamepolicyd log for \"Found game\". Its developer can correct the app category and set LSSupportsGameMode to false."
+  ],
+  [
+   "Reading the log changes nothing. The correction has to come from the app's developer.",
+   "None from reading the log; only the app's developer can make the correction."
+  ],
+  [
+   "Measurements of input stalls with Game Mode on and off, with dropped event counts for this process on macOS 27.2.",
+   "Measures input stalls with Game Mode on and off, with this process's dropped event counts on macOS 27.2."
+  ],
+  [
+   "Shows how an app's category can trigger Game Mode and disturb audio in background apps.",
+   "Shows how an app's category can trigger Game Mode and disturb background audio."
+  ],
+  [
+   "Log lines from both processes when an app with LSSupportsGameMode launches, before any switch to full screen.",
+   "Log lines from both processes when an app with LSSupportsGameMode launches, before any full-screen switch."
+  ],
+  [
+   "Explains how a third-party app detects Game Mode by reading the unified log.",
+   "Explains how a third-party app detects Game Mode from the unified log."
+  ],
+  [
+   "Apple's requirements for Game Mode and the steps to turn it on or off in each macOS version.",
+   "Apple's Game Mode requirements and on/off steps for each macOS version."
+  ]
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "quicklookd",
+ "pairs": [
+  [
+   "Quick Look's background daemon. It takes requests from apps such as Finder for file thumbnails and previews, and passes them to the plug-in that can draw that file type.",
+   "Quick Look's background daemon, which passes thumbnail and preview requests from apps such as Finder to the plug-in for that file type."
+  ],
+  [
+   "Apple's archived developer guide calls it a faceless background application that hosts Quick Look generators. It picks a generator by the document's content type, loads it on first request, and returns the result to the app over a Mach port. Third-party generators stopped working in macOS 15, where app extensions replace them. Articles from May 2026 describe a thumbnailing daemon and do not name quicklookd, so how much work quicklookd still does today is not clear.",
+   "It picks a generator by the document's content type, loads it on first request, and returns the result over a Mach port. Articles from May 2026 describe a thumbnailing daemon without naming quicklookd, so how much work it still does is not clear."
+  ],
+  [
+   "Apple introduced Quick Look in Mac OS X 10.5 in 2007. macOS 10.14 closed off the thumbnail cache, macOS 10.15 began a move to the QuickLook Thumbnailing framework, and macOS 15.0 dropped third-party generators.",
+   "Introduced in Mac OS X 10.5 in 2007. macOS 10.14 closed off the thumbnail cache, 10.15 began a move to the QuickLook Thumbnailing framework, and 15.0 replaced third-party generators with app extensions."
+  ],
+  [
+   "Apple's archived guide says Quick Look can end the daemon when it is idle and restart it at once after a crash. Seeing it come and go is therefore expected.",
+   "It is expected to come and go: Apple's archived guide says Quick Look can end it when idle and restart it at once after a crash."
+  ],
+  [
+   "An app asks for a preview or thumbnail of a document type that Quick Look does not handle natively. The daemon then finds and loads a generator.",
+   "An app asks for a preview or thumbnail of a type Quick Look does not handle natively, so the daemon finds and loads a generator."
+  ],
+  [
+   "Run qlmanage -r in Terminal. It resets quicklookd and the generator cache of Quick Look clients.",
+   "Run qlmanage -r in Terminal to reset quicklookd and the generator cache of Quick Look clients."
+  ],
+  [
+   "Thumbnails may appear more slowly for a while. One Mac writer calls it a last resort.",
+   "Thumbnails may be slower for a while. One Mac writer calls it a last resort."
+  ],
+  [
+   "As a possible last resort for Quick Look problems, run qlmanage -r cache in Terminal to reset the thumbnail cache.",
+   "As a possible last resort, run qlmanage -r cache in Terminal to reset the thumbnail cache."
+  ],
+  [
+   "The stored thumbnails are cleared.",
+   "Clears stored thumbnails."
+  ],
+  [
+   "If a drive will not eject and quicklookd holds a file on it, close the Quick Look preview and eject again.",
+   "If quicklookd holds a file on a drive that will not eject, close the Quick Look preview and eject again."
+  ],
+  [
+   "None reported for closing the preview. Force ejecting instead can lose data.",
+   "None reported for closing the preview; force ejecting can lose data."
+  ],
+  [
+   "Previews and thumbnails that depend on a generator loaded by this daemon would probably not appear.",
+   "Previews and thumbnails that depend on a generator it loads would probably not appear."
+  ],
+  [
+   "Per-user thumbnail cache in a randomly named folder. It holds a database file and the raw thumbnail images.",
+   "Per-user thumbnail cache in a randomly named folder, with a database file and raw thumbnail images."
+  ],
+  [
+   "Generators that Apple supplies with macOS.",
+   "Generators supplied with macOS."
+  ],
+  [
+   "Apple's own account of how the daemon, client apps and generators work together. Archived, and older than app extensions.",
+   "Apple's archived account of how the daemon, client apps and generators work together; predates app extensions."
+  ],
+  [
+   "Explains testing with qlmanage, resets, and why Finder can hold gigabytes of thumbnails in memory.",
+   "Covers qlmanage testing, resets, and why Finder can hold gigabytes of thumbnails in memory."
+  ],
+  [
+   "Apple's table of qlmanage options for testing previews and for resetting or inspecting the daemon.",
+   "Apple's table of qlmanage options for testing previews and resetting or inspecting the daemon."
+  ],
+  [
+   "Current steps for missing or generic thumbnails. Covers Quick Look as a whole and does not name quicklookd.",
+   "Current steps for missing or generic thumbnails in Quick Look as a whole; does not name quicklookd."
+  ]
+ ]
+}

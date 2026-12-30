@@ -1,0 +1,87 @@
+{
+ "slug": "intelligenceplatformd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/IntelligencePlatform: Knowledge graph data in SQLite databases. Eighth Rank reports that they are plaintext and that Full Disk Access protection guards the folder.",
+   "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+   "verdict": "supported",
+   "why": "The page says the two daemons keep their work in ~/Library/IntelligencePlatform, a directory of SQLite databases, stored in plaintext in a zone protected by TCC Full Disk Access.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/IntelligencePlatform/graph.db: The graph database, according to Macwelt. It can hold personal details about the user and other people.",
+   "url": "https://www.macwelt.de/article/3304708/mac-kennt-familie-siri-ai-knowledge-graph.html",
+   "verdict": "supported",
+   "why": "Macwelt places the collection in the IntelligencePlatform folder (spelled 'IntelligencePlattform' there) and says opening graph.db shows what the Mac knows about you. It also describes a network of people close to the user.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Anatomy of Apple's Personal Knowledge Graph\" (null) is about this process (score 1/2). Original analysis of the databases, data sources and family scoring, based on data from macOS 26. Quote: It works together with intelligenceplatformd, performing some of the heavy processing tasks, to generate the knowledge graph.",
+   "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+   "verdict": "supported",
+   "why": "The quote is on the page, from the reproduced knowledgeconstructiond man page. The page analyzes the databases, sources and family scoring, with data collected on macOS 26.6.2. It covers both daemons.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Reversing Apple Intelligence - Knosis\" (2026-01-07) is about this process (score 1/2). Static analysis on iOS 26.1 of Knosis, a query service that this process also registers on macOS. Quote: Functionally, the Knosis server operates as the oracle for the system's knowledge graph.",
+   "url": "https://onetw0three.github.io/blog/2026-apple-knosis",
+   "verdict": "overstated",
+   "why": "The quote, date and iOS 26.1 static analysis match. But the page never names intelligenceplatformd and does not mention macOS, so it does not support the statement that this process registers the service on macOS.",
+   "fix": "Static analysis on iOS 26.1 of Knosis, the query service for the system's knowledge graph. It does not cover macOS.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Warum Ihr Mac Ihre Familie kennt – und was Siri damit vorhat\" (2026-12-11) is about this process (score 1/2). German overview of both daemons. It says macOS offers no settings to turn them off. Quote: kommuniziert jedoch nach Bedarf die Ergebnisse aus der erstellten Datenbank an andere Komponenten des Betriebssystems",
+   "url": "https://www.macwelt.de/article/3304708/mac-kennt-familie-siri-ai-knowledge-graph.html",
+   "verdict": "supported",
+   "why": "The headline, date (11 Dec 2026) and quote match. The article describes both daemons and says the Knowledge Graph system offers no settings to turn it off or control it.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Every Mac comes with an (undocumented) family member classifier\" (null) is about this process (score 1/2). Long discussion of the Eighth Rank analysis, with a user report that it runs with Siri features off. Quote: All the intelligence and Siri stuff is turned off and blocked on my Mac yet it's still doing this.",
+   "url": "https://news.ycombinator.com/item?id=50403097",
+   "verdict": "overstated",
+   "why": "The title and quote match, and the thread discusses the Eighth Rank analysis. But no comment found names intelligenceplatformd, and the quoted user speaks of the graph feature in general, not of this process running.",
+   "fix": "Long discussion of the Eighth Rank analysis. One user reports that the graph building continues with Siri features off.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

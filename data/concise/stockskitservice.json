@@ -1,0 +1,41 @@
+{
+ "slug": "stockskitservice",
+ "pairs": [
+  [
+   "Supplies currency conversion rates and other data to Spotlight. It is a helper service inside Apple's private StocksKit framework.",
+   "Helper service in Apple's private StocksKit framework that supplies currency conversion rates and other data to Spotlight."
+  ],
+  [
+   "A DNS lookup of stocks-data-service.v.aaplimg.com can occur with no user action. One macOS build machine logged it from this process, and the answers were in Apple's 17.0.0.0/8 range.",
+   "It can look up stocks-data-service.v.aaplimg.com with no user action, as one macOS build machine logged, with answers in Apple's 17.0.0.0/8 range."
+  ],
+  [
+   "One macOS build machine log shows it looking up stocks-data-service.v.aaplimg.com, which resolved to Apple addresses. That log recorded only the DNS query, not a connection. Its entitlements allow outgoing connections.",
+   "Its entitlements allow outgoing connections, but the build machine log recorded only a DNS query for stocks-data-service.v.aaplimg.com, not a connection."
+  ],
+  [
+   "Spotlight relaunches, and StocksKit reloads the currency conversion rates.",
+   "Spotlight relaunches and StocksKit reloads the currency rates."
+  ],
+  [
+   "To restart the copy that serves Spotlight, open Finder Settings > Advanced and turn \"Show all filename extensions\" off and on, or on and off. Spotlight relaunches and StocksKit reloads the currency rates.",
+   "To restart Spotlight's copy and reload the currency rates, toggle \"Show all filename extensions\" in Finder Settings > Advanced, then toggle it back; Spotlight relaunches."
+  ],
+  [
+   "Spotlight quits and reopens. A Spotlight extension may run into a problem at the relaunch. Return the checkbox to its earlier state.",
+   "Spotlight quits and reopens, and a Spotlight extension may run into a problem. Return the checkbox to its earlier state."
+  ],
+  [
+   "Currency conversion in Spotlight would probably fail or use old rates.",
+   "Spotlight currency conversion would probably fail or use old rates."
+  ],
+  [
+   "Log excerpts show the service ending with Spotlight, and the article explains the Finder method.",
+   "Log excerpts show the service ending with Spotlight; the article explains the Finder method."
+  ],
+  [
+   "Network monitoring on a macOS build machine ties a flagged Apple host to this process, with addresses and times.",
+   "Build machine monitoring ties a flagged Apple host to this process, with addresses and times."
+  ]
+ ]
+}

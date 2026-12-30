@@ -1,0 +1,33 @@
+{
+ "slug": "accountsubscriber",
+ "pairs": [
+  [
+   "Probably sets up and updates the Mail, Calendar, Contacts and Exchange accounts that an organization assigns to a Mac through declarative device management.",
+   "Probably manages the Mail, Calendar, Contacts and Exchange accounts that an organization assigns through declarative device management."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements include a remote management subscriber right and access to all accounts, and it links the Accounts, AddressBook and ExchangeWebServices frameworks. That fits the account configurations in Apple's declarative device management, but no Apple page found names this process. Its persona entitlements suggest that it can work with separate user contexts, such as managed and personal data.",
+   "This XPC service in Apple's private RemoteManagement framework has entitlements for a remote management subscriber right and access to all accounts, and links the Accounts, AddressBook and ExchangeWebServices frameworks; no Apple page found names it. Its persona entitlements suggest that it can work with separate user contexts, such as managed and personal data."
+  ],
+  [
+   "An Apple Community thread from December 2022 already discusses this process on a Mac. No source found says which macOS version introduced it.",
+   "An Apple Community thread from December 2022 discusses it on a Mac; no source found says which macOS version introduced it."
+  ],
+  [
+   "Declaration that configures an Exchange account, on macOS 13 and later. The link to this process is inferred.",
+   "Configures an Exchange account on macOS 13 and later; the link to this process is inferred."
+  ],
+  [
+   "Declaration that configures a Calendar account, on macOS 13 and later. The link to this process is inferred.",
+   "Configures a Calendar account on macOS 13 and later; the link to this process is inferred."
+  ],
+  [
+   "Declaration that configures a Contacts account, on macOS 13 and later. The link to this process is inferred.",
+   "Configures a Contacts account on macOS 13 and later; the link to this process is inferred."
+  ],
+  [
+   "iOS 27.2 test measurements, not macOS. Lists it as a remotemanagementd subscriber and records its CPU time after boot.",
+   "iOS 27.2 tests, not macOS, list it as a remotemanagementd subscriber and record its CPU time after boot."
+  ]
+ ]
+}

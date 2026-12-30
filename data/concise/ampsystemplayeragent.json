@@ -1,0 +1,29 @@
+{
+ "slug": "ampsystemplayeragent",
+ "pairs": [
+  [
+   "Manages the MediaPlayer system player, a per-user service. Apple describes the system player as the way other apps play music by controlling the Music app.",
+   "Per-user agent that manages the MediaPlayer system player, which Apple describes as how other apps play music by controlling Music."
+  ],
+  [
+   "Its man page calls it the agent for the MediaPlayer system player. launchd runs it as the logged-in user, and it offers two Mach services: com.apple.amp.SystemPlayer and com.apple.Music.MPMusicPlayerControllerInternal. Apple's developer pages list the system music player for Mac Catalyst apps, and it shares the Music app's playback state, repeat mode and shuffle mode. The agent is sandboxed, with read-only access to the Music folder and permission to make outgoing network connections.",
+   "launchd runs it with two Mach services: com.apple.amp.SystemPlayer and com.apple.Music.MPMusicPlayerControllerInternal. Apple lists the system music player for Mac Catalyst apps, sharing the Music app's playback state, repeat mode and shuffle mode; the agent is sandboxed, with read-only access to the Music folder."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. No source found says which servers it contacts or why.",
+   "Its entitlements allow outgoing connections, but no source found says which servers it contacts or why."
+  ],
+  [
+   "Probably when an app uses the system music player to read or control playback in the Music app.",
+   "Probably when an app reads or controls Music playback through the system music player."
+  ],
+  [
+   "Apps that play music through the system music player would probably lose control of the Music app.",
+   "Apps that use the system music player would probably lose control of the Music app."
+  ],
+  [
+   "Shows an older launchd job for the agent, including its Adaptive process type and EnablePressuredExit setting.",
+   "Shows an older launchd job for the agent, with its Adaptive process type and EnablePressuredExit setting."
+  ]
+ ]
+}

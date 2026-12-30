@@ -1,0 +1,49 @@
+{
+ "slug": "controlstrip",
+ "pairs": [
+  [
+   "ControlStrip provides the default system controls on the Touch Bar, the touch strip above the keyboard on some MacBook Pro models.",
+   "ControlStrip provides the default system controls on the Touch Bar, above the keyboard on some MacBook Pro models."
+  ],
+  [
+   "It is an app in CoreServices that launchd runs as an agent for the logged-in user. Users can choose which buttons the Control Strip holds, expand it, or hide it in Touch Bar Settings. It links Apple frameworks for audio, display brightness and Siri, which fits the kind of controls it shows. TouchBarServer is a separate process, and Touch Bar repair guides often restart both.",
+   "It is a CoreServices app that launchd runs as an agent for the logged-in user, and it links Apple frameworks for audio, display brightness and Siri. TouchBarServer is a separate process, and Touch Bar repair guides often restart both."
+  ],
+  [
+   "The man page that ships with macOS 27.3 is dated June 1, 2017.",
+   "Its man page in macOS 27.3 is dated June 1, 2017."
+  ],
+  [
+   "If the Touch Bar freezes or its buttons do not respond, run \"sudo pkill TouchBarServer\" and then \"sudo killall ControlStrip\" in Terminal. Both processes restart.",
+   "If the Touch Bar freezes or ignores taps, run \"sudo pkill TouchBarServer\" and then \"sudo killall ControlStrip\" in Terminal. Both processes restart."
+  ],
+  [
+   "The author tested this only on macOS Catalina and does not guarantee it on other versions. The commands need an administrator password.",
+   "Tested by the author only on macOS Catalina, with no guarantee for other versions. Needs an administrator password."
+  ],
+  [
+   "If buttons are missing or wrong, open System Settings > Keyboard > Touch Bar Settings, click Customize Control Strip, and drag the buttons you want onto the strip.",
+   "If buttons are missing or wrong, click Customize Control Strip in System Settings > Keyboard > Touch Bar Settings and drag the buttons you want onto the strip."
+  ],
+  [
+   "This changes your current button layout.",
+   "Changes your button layout."
+  ],
+  [
+   "The default system controls on the Touch Bar would probably be missing or stop responding.",
+   "The default Touch Bar controls would probably be missing or stop responding."
+  ],
+  [
+   "Admins share a script that sets the Control Strip buttons, after a simpler command removed the other buttons.",
+   "Admins share a script that sets the buttons, after a simpler command removed the others."
+  ],
+  [
+   "Walks through restarting the Touch Bar processes from Terminal. Tested only on Catalina.",
+   "Shows how to restart the Touch Bar processes from Terminal, tested only on Catalina."
+  ],
+  [
+   "Describes Touch Bar hangs that end in a watchdog reboot, and a script that restarts both processes when idle.",
+   "Describes Touch Bar hangs ending in a watchdog reboot, and a script that restarts both processes when idle."
+  ]
+ ]
+}

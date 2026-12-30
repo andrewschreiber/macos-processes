@@ -1,0 +1,80 @@
+{
+ "slug": "frauddefensed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably checks incoming messages for spam and fraud on the Mac, looks up senders, and sends junk reports to Apple. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers a Mach service to other processes. Text strings in the binary, published in a sandbox report, refer to spam classification, sender lookup, message signature matching and junk reports. The same strings name com.apple.messages and settings for iMessage, SMS and RCS. Its code belongs to an Apple project called TrustKit, which should not be confused with the open source certificate pinning library of the same name.",
+ "features": [
+  "Messages",
+  "Spam filtering in Messages",
+  "Reporting junk messages"
+ ],
+ "busy": [
+  {
+   "trigger": "One user saw it use more than 90% CPU for about 20 minutes on a MacBook Pro. No cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256165324"
+  },
+  {
+   "trigger": "Probably when it updates its local cache of spam signatures from CloudKit. The binary contains strings for a background task that does this.",
+   "basis": "inferred",
+   "source_url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2"
+  },
+  {
+   "trigger": "Probably when it runs its spam model or compares a message with its signature list.",
+   "basis": "inferred",
+   "source_url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "Messages > Filter button at the top of the sidebar > Manage Filtering > \"Filter spam\". Apple documents this switch for spam filtering in Messages. No source confirms that it stops this process.",
+ "breaks": [
+  {
+   "what": "Probably spam detection in Messages and the sending of junk reports. No source has tested this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "TrustKit_Signatures_v4.sqlite",
+   "note": "Database with a CKSignatures table, a local cache of spam signatures. The name comes from strings in the binary. The full folder path is not known.",
+   "source_url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2"
+  }
+ ],
+ "network": "It has the network client and iCloud services entitlements. Strings in the binary point to three uses: fetching spam signatures from CloudKit, looking up senders through CipherML, and uploading junk, not junk and unknown reports. The host names are not known.",
+ "mdm": [],
+ "history": "A reply in an Apple Community thread says the process was new with macOS Tahoe (macOS 26). Apple has not confirmed this.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2",
+   "title": "Viewing online file analysis results for 'frauddefensed'",
+   "site": "Hybrid Analysis",
+   "date": null,
+   "adds": "Lists the strings in an Apple-signed copy built with the macOS 26.2 SDK. No antivirus engine flagged it.",
+   "quote": "Initializing frauddefensed server.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256165324",
+   "title": "Frauddefensed process consuming most CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User report of high CPU use, with replies that call the process legitimate. No cause is given.",
+   "quote": "I see a process called 'frauddefensed' running for 20 minutes and consuming >90% of CPU on my macbook pro.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

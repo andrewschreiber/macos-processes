@@ -1,0 +1,35 @@
+{
+ "slug": "quicklookuihelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Double-clicking a document in the Finder. In macOS 10.15, the log showed this helper starting at that point. This explains a launch, not heavy use.",
+   "url": "https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/",
+   "verdict": "supported",
+   "why": "The article covers macOS 10.15 Catalina and says the first thing seen in the log after the double-click is the QuickLookUIHelper starting and checking in with LaunchServices. The claim limits itself to a launch, not heavy use.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What happens when you double-click a document? Processes, problems and solutions\" (2020-05-04) is about this process (score 1/2). Follows a document double-click through the macOS 10.15 log and shows where this helper fits. Quote: now appears to be the responsibility of the QuickLookUIHelper app in the Quartz framework",
+   "url": "https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article follows a document double-click through the Catalina log and treats this helper as one of several steps, so a score of 1 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

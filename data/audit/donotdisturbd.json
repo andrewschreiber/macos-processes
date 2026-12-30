@@ -1,0 +1,113 @@
+{
+ "slug": "donotdisturbd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Users reported about 85 to 100% CPU on macOS 12 betas and macOS 13.0, with the process relaunching after a kill. The thread has no confirmed cause and no Apple reply.",
+   "url": "https://developer.apple.com/forums/thread/681860",
+   "verdict": "supported",
+   "why": "The thread reports 99-100% CPU on a macOS 12 beta and 85% on Ventura 13.0. Two posters say the process relaunches after a kill. Causes are only guessed, and no Apple reply is shown.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One user's 2023 diagnostic report logs high CPU use by donotdisturbd three times. The user also says it takes up memory. No cause is given.",
+   "url": "https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d",
+   "verdict": "supported",
+   "why": "The report from macOS 13.4 lists 'donotdisturbd High CPU Use (3 times)' on 2023-06-18. The user's description says services, usually donotdisturbd, take up all the memory. No cause is given.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/DoNotDisturb/DB/Assertions.json: Records a Focus that was turned on manually. The format is not documented by Apple. Reading it can require Full Disk Access. That this daemon maintains it is inferred.",
+   "url": "https://gist.github.com/drewkerr/0f2b61ce34e2b9e3ce0ec6a92ab05c18",
+   "verdict": "overstated",
+   "why": "The gist author says Assertions.json contains the current mode if set manually, and comments mention Full Disk Access. I found nothing on the page saying that Apple does not document the format.",
+   "fix": "Records a Focus that was turned on manually. Reading it can require Full Disk Access. That this daemon maintains it is inferred.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/DoNotDisturb/DB/ModeConfigurations.json: Holds the defined Focus modes and their trigger schedules. That this daemon maintains it is inferred.",
+   "url": "https://gist.github.com/drewkerr/0f2b61ce34e2b9e3ce0ec6a92ab05c18",
+   "verdict": "supported",
+   "why": "The author says ModeConfigurations.json contains the modes, and the script reads each mode's time-based triggers from it. The link to the daemon is marked as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS 12 beta - background task \"donotdisturbd\" causes CPU overload for MacBook Pro 2019\" (2021-06) is about this process (score 2/2). Several users report the same high CPU, from the macOS 12 betas to macOS 13.0. No fix is posted. Quote: There is a background task called \"donotdisturbd\" that consistently uses 99%-100% of cpu usage",
+   "url": "https://developer.apple.com/forums/thread/681860",
+   "verdict": "supported",
+   "why": "The title names the process. Several users report the problem from June 2021 on macOS 12 betas to January 2023 on macOS 13.0, and no fix is posted. The 99-100% figure matches the quote.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"what's with the donotdisturbd using such high cpu\" (null) is about this process (score 2/2). An iMac user on macOS 13.2 reports frequent high CPU. No clear fix was found. Quote: what's with the donotdisturbd using such high cpu",
+   "url": "https://discussions-jp-prz.apple.com/thread/254801861",
+   "verdict": "unreachable",
+   "why": "The cited URL returned HTTP 502 twice. The same thread number on discussions.apple.com redirects to the Apple Support home page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Diagnostic report with donotdisturbd high CPU entries\" (2023-06-18) is about this process (score 1/2). A full system report from a Mac with memory complaints and logged high CPU events for this process. Quote: Services are taking up all the memory. Usually donotdisturbd but now knowledge-agent",
+   "url": "https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d",
+   "verdict": "supported",
+   "why": "The page is a full diagnostic report with the quoted memory complaint and a donotdisturbd entry for high CPU use (3 times). The process is one of several listed.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Script to read the current Focus mode\" (null) is about this process (score 1/2). Shows how the Focus data files are laid out. Comments cover Full Disk Access and mixed results on macOS 26. Quote: getJSON(\"~/Library/DoNotDisturb/DB/Assertions.json\").data[0].storeAssertionRecords",
+   "url": "https://gist.github.com/drewkerr/0f2b61ce34e2b9e3ce0ec6a92ab05c18",
+   "verdict": "supported",
+   "why": "The script contains the quoted expression and reads both Focus data files. Comments cover Full Disk Access and both failures and successes on macOS 26 Tahoe. The page never names donotdisturbd, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

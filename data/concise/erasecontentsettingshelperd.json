@@ -1,0 +1,21 @@
+{
+ "slug": "erasecontentsettingshelperd",
+ "pairs": [
+  [
+   "Probably the privileged helper for Erase All Content and Settings, the feature that wipes user data, settings and apps from a Mac but keeps macOS installed.",
+   "Probably the privileged helper for Erase All Content and Settings, which wipes user data, settings and apps but keeps macOS."
+  ],
+  [
+   "It is a launchd daemon that runs as root and sits inside Apple's private DeauthorizationKit framework. Its entitlements cover FileVault keys, boot policy, NVRAM, software update, payment cards and the NFC secure element. That set fits the preparation of a Mac for an erase, but no Apple page found describes this process or its exact steps.",
+   "This root launchd daemon in Apple's private DeauthorizationKit framework has entitlements for FileVault keys, boot policy, NVRAM, software update, payment cards and the NFC secure element. That fits preparing a Mac for an erase, but no Apple page found describes the process or its exact steps."
+  ],
+  [
+   "Probably when someone starts Erase All Content and Settings on the Mac.",
+   "Probably when someone starts Erase All Content and Settings."
+  ],
+  [
+   "If false, the system disables the Erase All Content and Settings option in the Reset UI. Available since macOS 12.0. It controls the feature; Apple does not mention this process.",
+   "If false, disables Erase All Content and Settings in the Reset UI. Available since macOS 12.0; Apple does not mention this process."
+  ]
+ ]
+}

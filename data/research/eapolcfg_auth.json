@@ -1,0 +1,50 @@
+{
+ "slug": "eapolcfg_auth",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Lets an authorized process make privileged changes to 802.1X (EAPOL) network login settings, such as the credentials used when EAPOL runs in system mode.",
+ "summary_basis": "documented",
+ "role": "launchd starts this root daemon on demand. Apple's published source shows that it checks the caller against the system.preferences authorization right before it acts. It can then set an identity, set or remove a name and password, or check whether a password is stored, all in the system domain. The source shows only local Mach messages and no network code of its own.",
+ "features": [
+  "802.1X network authentication",
+  "Enterprise Wi-Fi and wired Ethernet login in system mode"
+ ],
+ "busy": [
+  {
+   "trigger": "A process asks it to set, remove or check system mode 802.1X credentials.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c"
+  }
+ ],
+ "normal": "It should be short-lived. In Apple's published source, it exits by itself when a 15-second interval passes with no request. Not seeing it most of the time is expected.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that rely on it to set, remove or check system mode 802.1X credentials would probably fail to do so.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c"
+  }
+ ],
+ "files": [],
+ "network": "None seen in Apple's published source. It receives requests from local processes through a Mach service.",
+ "mdm": [],
+ "history": "Apple's source file lists its initial revision as February 22, 2010.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c",
+   "title": "eapolcfg_auth.c",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's source code shows each request it handles, the authorization check and the idle exit.",
+   "quote": "launch-on-demand daemon running as root to perform privileged operations",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

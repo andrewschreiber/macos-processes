@@ -1,0 +1,21 @@
+{
+ "slug": "keychainsharingmessagingd",
+ "pairs": [
+  [
+   "Probably sends and receives the invitation messages for shared password groups in the Passwords app, using Apple's identity and messaging service (IDS).",
+   "Probably sends and receives invitations to shared password groups in the Passwords app, using Apple's identity and messaging service (IDS)."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its entitlements let it register with IDS, send messages there, including urgent ones, and act as the invitation notifier for keychain sharing (kcsharing). Apple has no man page for it, and no page opened for this entry describes its job. The link to shared password groups is inferred from the entitlements.",
+   "This launchd agent runs as the logged-in user, and its entitlements let it send urgent messages and act as the invitation notifier for keychain sharing (kcsharing). Apple has no man page for it, no page opened for this entry describes its job, and the link to shared password groups is inferred from the entitlements."
+  ],
+  [
+   "Probably exchanges messages through Apple's IDS service, because it holds IDS registration and messaging entitlements. The exact hosts are not known.",
+   "Probably exchanges messages through IDS, as it holds IDS registration and messaging entitlements; the exact hosts are not known."
+  ],
+  [
+   "Invitations to shared password groups would probably not be sent or announced on this Mac.",
+   "Shared password group invitations would probably not be sent or announced on this Mac."
+  ]
+ ]
+}

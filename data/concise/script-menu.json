@@ -1,0 +1,77 @@
+{
+ "slug": "script-menu",
+ "pairs": [
+  [
+   "Shows the Script menu in the menu bar, which lets you run AppleScripts, shell scripts and Automator workflows from your Scripts folders.",
+   "Shows the menu bar's Script menu, which runs AppleScripts, shell scripts and Automator workflows from your Scripts folders."
+  ],
+  [
+   "It is a small menu bar app that runs as the logged-in user. launchd starts it when its job loads and keeps it alive. The menu lists your own scripts, can add scripts shared by all users of the Mac, and can show scripts for the app in front. Its man page says the app has no configuration options of its own; the switches are in Script Editor.",
+   "It runs as the logged-in user; launchd starts it when its job loads and keeps it alive. Its man page says the app has no configuration options of its own; the switches are in Script Editor."
+  ],
+  [
+   "The man page is dated May 9, 2018. A mailing list post from November 2018 mentions Script Menu.app in CoreServices. In a 2015 report about OS X Mavericks, a hang in the script menu showed up in SystemUIServer.",
+   "The man page is dated May 9, 2018, and a November 2018 mailing list post mentions Script Menu.app in CoreServices. In a 2015 report about OS X Mavericks, a script menu hang showed up in SystemUIServer."
+  ],
+  [
+   "Apple's older scripting guide says the menu is off by default, so someone or something turned it on if you see it. A progress indicator in the menu bar is normal while a compiled script runs.",
+   "Apple's older scripting guide says the menu is off by default, so if you see it, someone or something turned it on. A menu bar progress indicator is normal while a compiled script runs."
+  ],
+  [
+   "Aliases to network volumes in the Scripts folder. On OS X Mavericks, one user saw the script menu hang while an AFP server was connected. The hang was then in SystemUIServer.",
+   "Aliases to network volumes in the Scripts folder. On OS X Mavericks, one user saw the menu hang, in SystemUIServer, while an AFP server was connected."
+  ],
+  [
+   "If the menu is missing, open Script Editor > Settings > General and select \"Show Script menu in menu bar\".",
+   "If the menu is missing, select \"Show Script menu in menu bar\" in Script Editor > Settings > General."
+  ],
+  [
+   "Low. It only adds the menu.",
+   "Low; only adds the menu."
+  ],
+  [
+   "If the menu hangs while a file server is connected, move aliases to server locations out of the Scripts folder in your Library folder.",
+   "If the menu hangs while a file server is connected, move server aliases out of the Scripts folder in your Library folder."
+  ],
+  [
+   "If the icon comes and goes, the menu bar may be too full. Move the Script menu icon to the right, or remove some items. On macOS Catalina, one user moved the icon, used a larger display, and saw it stay.",
+   "If the icon comes and goes, the menu bar may be too full; move the icon to the right or remove some items. On macOS Catalina, one user moved the icon, used a larger display, and saw it stay."
+  ],
+  [
+   "Low. If you remove menu bar items, you lose quick access to them.",
+   "Low. You lose quick access to any items you remove."
+  ],
+  [
+   "The Script menu is not in the menu bar, so you cannot start scripts from it.",
+   "You cannot start scripts from the menu bar."
+  ],
+  [
+   "Your own scripts, shown in the menu.",
+   "Your own scripts."
+  ],
+  [
+   "Scripts for all users of the Mac. Shown when \"Show Computer scripts\" is selected.",
+   "Scripts for all users, shown when \"Show Computer scripts\" is selected."
+  ],
+  [
+   "One subfolder per app. These scripts show only when that app is in front.",
+   "One subfolder per app, shown only when that app is in front."
+  ],
+  [
+   "Explains per-app script folders and the Shift and Option key shortcuts in the menu.",
+   "Explains per-app script folders and the menu's Shift and Option key shortcuts."
+  ],
+  [
+   "Apple's current steps to turn the menu on and add your own scripts.",
+   "Apple's current steps to turn on the menu and add scripts."
+  ],
+  [
+   "Traces a hanging script menu to server aliases in the Scripts folder.",
+   "Traces a menu hang to server aliases in the Scripts folder."
+  ],
+  [
+   "Covers an icon that comes and goes on Catalina, and what helped the poster.",
+   "Covers an intermittent icon on Catalina and what helped the poster."
+  ]
+ ]
+}

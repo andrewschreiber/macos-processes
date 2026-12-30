@@ -1,0 +1,51 @@
+{
+ "slug": "sirisuggestionsbookkeepingservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps the stored records behind Siri's suggestions up to date. Apple does not document this process.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private SiriSuggestionsSupport framework, and no launchd job was found for it. It links to the SiriSuggestions, SiriRemembers and SiriAutoComplete frameworks. Its entitlements cover Biome data, Siri inference storage and Shortcuts storage. The exact records it keeps are not publicly described.",
+ "features": [
+  "Siri",
+  "Siri Suggestions"
+ ],
+ "busy": [
+  {
+   "trigger": "One user saw very high CPU use from it in October 2025, apparently on macOS 26, while troubleshooting Obsidian freezes. The cause of the CPU use was not established.",
+   "basis": "reported",
+   "source_url": "https://forum.obsidian.md/t/app-is-very-slow-when-navigating-between-notes-on-mac-spinning-beach-ball/94768"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off Siri in System Settings > Apple Intelligence & Siri (or Siri). One user reported that the process went away after this.",
+   "risk": "You lose Siri. Apple says you may need to set up Siri again if you turn it back on. In the report, the Obsidian freezes continued.",
+   "basis": "reported",
+   "source_url": "https://forum.obsidian.md/t/app-is-very-slow-when-navigating-between-notes-on-mac-spinning-beach-ball/94768"
+  }
+ ],
+ "setting": "System Settings > Apple Intelligence & Siri (or Siri): turn off Siri. The same pane lets you choose which apps you get Siri Suggestions for. Apple does not say how either choice affects this process.",
+ "breaks": [],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. Which servers it contacts, if any, is not documented.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forum.obsidian.md/t/app-is-very-slow-when-navigating-between-notes-on-mac-spinning-beach-ball/94768",
+   "title": "App is very slow when navigating between notes on Mac (spinning beach ball)",
+   "site": "Obsidian Forum",
+   "date": "2025-10-24",
+   "adds": "A first-hand report of high CPU use, with the wider iCloud and Obsidian troubleshooting around it.",
+   "quote": "When I opened Activity Monitor, I saw a huge % CPU usage on \"Sirisuggestionsbookkeepingservice\".",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

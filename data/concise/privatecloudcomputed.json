@@ -1,0 +1,77 @@
+{
+ "slug": "privatecloudcomputed",
+ "pairs": [
+  [
+   "Sends Apple Intelligence requests that need larger server models to Apple's Private Cloud Compute. It checks the cloud nodes first and encrypts each request for them.",
+   "Sends Apple Intelligence requests that need larger server models to Apple's Private Cloud Compute, after checking the nodes and encrypting each request."
+  ],
+  [
+   "It is the client side of Private Cloud Compute (PCC) on the Mac. According to a 2026 research paper, requests reach it only when the local models cannot handle that request type. It validates the attestation of a cloud node, which is signed proof of the software the node runs. It runs as a per-user agent, and other system software reaches it through the Mach service com.apple.privatecloudcompute.",
+   "According to a 2026 research paper, requests reach it only when the local models cannot handle that request type. It validates each node's attestation (signed proof of the software it runs), runs as a per-user agent, and is reached through the Mach service com.apple.privatecloudcompute."
+  ],
+  [
+   "The man page says it first appeared in macOS 15. Apple published source code for it in October 2024. Apple's security guide describes a new token flow for macOS 27 and later; earlier versions used a two-step flow with a separate identity service.",
+   "It first appeared in macOS 15, per the man page, and Apple published source code in October 2024. Apple's security guide describes a new token flow for macOS 27 and later, replacing a two-step flow with a separate identity service."
+  ],
+  [
+   "Compare its activity with the Apple Intelligence Report, which lists requests sent to Private Cloud Compute. An empty report does not prove a fault: it can be empty if there were no requests since the duration was changed. Attestation prefetching is also normal.",
+   "Compare its activity with the Apple Intelligence Report, which lists requests sent to Private Cloud Compute. The report can be empty if there were no requests since the duration was changed. Attestation prefetching is also normal."
+  ],
+  [
+   "Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com, on TCP and UDP 443, for Private Cloud Compute. Traffic first goes to a third-party relay, which sees the IP address but cannot decrypt the content.",
+   "Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com, on TCP and UDP 443. Traffic first goes to a third-party relay, which sees the IP address but cannot decrypt the content."
+  ],
+  [
+   "An Apple Intelligence feature sends a request that needs a server model.",
+   "An Apple Intelligence feature needs a server model."
+  ],
+  [
+   "When the user opens an Apple Intelligence feature, it may fetch node attestations before any request is sent.",
+   "Opening an Apple Intelligence feature may fetch node attestations before any request is sent."
+  ],
+  [
+   "Scheduled background tasks fetch server configuration and analyze feature usage. Apple's published source code registers these tasks.",
+   "Scheduled background tasks, registered in Apple's published source code, fetch server configuration and analyze feature usage."
+  ],
+  [
+   "The exported file is a readable record of your requests and may hold private content. Store and share it with care.",
+   "The exported file is readable and may hold private content."
+  ],
+  [
+   "To reduce requests on macOS 27, turn off the features you do not use. For Siri AI, open System Settings > Siri and click Turn Off Siri.",
+   "To reduce requests on macOS 27, turn off features you do not use. For Siri AI, click Turn Off Siri in System Settings > Siri."
+  ],
+  [
+   "Apple Intelligence requests that need Private Cloud Compute would probably fail, because this daemon sends them and validates the nodes.",
+   "Apple Intelligence requests that need Private Cloud Compute would probably fail."
+  ],
+  [
+   "Features that run fully on the Mac's local models should not depend on it.",
+   "Features that run fully on local models should not depend on it."
+  ],
+  [
+   "If false, disables the Apple Intelligence Report. This is a declarative configuration, available from macOS 26.4.",
+   "If false, disables the Apple Intelligence Report. Declarative configuration, available from macOS 26.4."
+  ],
+  [
+   "If false, disables Apple Intelligence reports. This is the older restriction, deprecated in 26.4 in favor of the declarative configuration.",
+   "If false, disables Apple Intelligence reports. Older restriction, deprecated in 26.4 in favor of the declarative configuration."
+  ],
+  [
+   "Apple's step-by-step account of tokens, relays and rate limits, including the macOS 27 change.",
+   "Apple's account of tokens, relays and rate limits, including the macOS 27 change."
+  ],
+  [
+   "Apple's published source code for the daemon, for readers who want to check its behavior.",
+   "Apple's published source code for the daemon."
+  ],
+  [
+   "Apple's announcement of the source code, with a short statement of what the daemon does.",
+   "Apple's announcement of the source code, with a short description of the daemon."
+  ],
+  [
+   "Explains what an exported Apple Intelligence Report can and cannot prove about the cloud nodes.",
+   "What an exported Apple Intelligence Report can and cannot prove about the cloud nodes."
+  ]
+ ]
+}

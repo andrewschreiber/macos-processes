@@ -1,0 +1,65 @@
+{
+ "slug": "assetcacheagent",
+ "pairs": [
+  [
+   "Shows notifications from the macOS content caching service, which keeps local copies of Apple downloads for devices on your network.",
+   "Shows notifications from macOS content caching, which keeps local copies of Apple downloads for devices on your network."
+  ],
+  [
+   "AssetCacheAgent is a launchd agent that runs as the logged-in user. Its man page gives it one job, to display notifications, and says it has no configuration options and should not be run by hand. It logs to the subsystem com.apple.AssetCache, category Agent. The caching service itself has a separate man page, AssetCache(8).",
+   "This launchd agent runs as the logged-in user; its man page says it has no configuration options and should not be run by hand. The caching service has its own man page, AssetCache(8)."
+  ],
+  [
+   "Apple's configuration schema says that content caching alerts are off by default in macOS 10.15, but still available through the DisplayAlerts setting. The man page is dated March 30, 2017.",
+   "Apple's configuration schema says alerts are off by default in macOS 10.15 but still available through DisplayAlerts. The man page is dated March 30, 2017."
+  ],
+  [
+   "System Settings > General > Sharing > Content Caching turns off the whole caching service, not only its notifications.",
+   "System Settings > General > Sharing > Content Caching turns off the whole service, not only its notifications."
+  ],
+  [
+   "To see what the agent did, run in Terminal: log show --last 1d --predicate 'subsystem == \"com.apple.AssetCache\" AND category == \"Agent\"'",
+   "To see what the agent did, run: log show --last 1d --predicate 'subsystem == \"com.apple.AssetCache\" AND category == \"Agent\"'"
+  ],
+  [
+   "None to the system. The command only reads the log.",
+   "None; it only reads the log."
+  ],
+  [
+   "If content caching alerts are unwanted on a managed Mac, check the profile for DisplayAlerts and set it to false.",
+   "To stop alerts on a managed Mac, check the profile for DisplayAlerts and set it to false."
+  ],
+  [
+   "You no longer see alerts about exceptional conditions in the cache.",
+   "No more alerts about exceptional cache conditions."
+  ],
+  [
+   "If this Mac does not need to serve a cache, turn off Content Caching in System Settings > General > Sharing.",
+   "If this Mac need not serve a cache, turn off Content Caching in System Settings > General > Sharing."
+  ],
+  [
+   "Other devices can no longer get cached content from this Mac.",
+   "Other devices lose cached content from this Mac."
+  ],
+  [
+   "Notifications from the content caching service would probably not appear.",
+   "Content caching notifications would probably not appear."
+  ],
+  [
+   "If true, content caching shows exceptional conditions as system notifications. The default is false. Available since macOS 10.15.",
+   "If true, exceptional conditions appear as system notifications. Defaults to false; available since macOS 10.15."
+  ],
+  [
+   "If true, macOS turns on the content cache when possible and prevents disabling it. Removing the profile does not turn the cache off.",
+   "If true, macOS turns on the cache when possible and prevents disabling it. Removing the profile does not turn it off."
+  ],
+  [
+   "If false, macOS disables content caching. The default is true. Not supported on the user channel.",
+   "If false, disables content caching. Defaults to true; not supported on the user channel."
+  ],
+  [
+   "Lists the macOS 27 declarative settings for content caching, including the one for alerts.",
+   "Lists macOS 27 declarative settings for content caching, including alerts."
+  ]
+ ]
+}

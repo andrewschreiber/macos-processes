@@ -1,0 +1,17 @@
+{
+ "slug": "crashreportersupporthelper",
+ "pairs": [
+  [
+   "Background helper that provides functions to Apple's CrashReporterSupport framework through an XPC service. Apple does not say which functions.",
+   "XPC service that provides functions, which Apple does not specify, to the CrashReporterSupport framework."
+  ],
+  [
+   "launchd runs it as a system daemon with root rights. Other code reaches it through the Mach service com.apple.CrashReporterSupportHelper. It is a separate program from ReportCrash. The man page, dated March 6, 2017, does not list the tasks it performs.",
+   "launchd runs it as a root system daemon, separate from ReportCrash, reached through the Mach service com.apple.CrashReporterSupportHelper. Its man page is dated March 6, 2017."
+  ],
+  [
+   "Shows where this helper sits among ReportCrash, Problem Reporter and their launchd property lists.",
+   "Places this helper among ReportCrash, Problem Reporter and their launchd property lists."
+  ]
+ ]
+}

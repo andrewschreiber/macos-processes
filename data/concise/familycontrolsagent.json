@@ -1,0 +1,45 @@
+{
+ "slug": "familycontrolsagent",
+ "pairs": [
+  [
+   "Handles requests from apps for permission to use Apple's Screen Time API, and stores the resulting authorization.",
+   "Handles app requests for permission to use Apple's Screen Time API and stores the resulting authorization."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and ships inside the FamilyControls framework. That framework lets parental control apps ask for approval. A parent or guardian approves for a child in the same Family Sharing group, or the device owner approves for themselves. Its entitlements also cover CloudKit, Apple push notifications, Apple's IDS messaging, managed settings and usage tracking.",
+   "This launchd agent runs as the logged-in user and ships inside the FamilyControls framework, through which a parent or guardian approves parental control apps for a child in the same Family Sharing group, or device owners approve for themselves. Its entitlements also cover managed settings and usage tracking."
+  ],
+  [
+   "The man page is dated January 18, 2022. Apple lists the FamilyControls framework for iOS, iPadOS and Mac Catalyst 15.0 and later. iOS 16 added authorization for individual users, not only children.",
+   "The man page is dated January 18, 2022. Apple lists the framework for iOS, iPadOS and Mac Catalyst 15.0 and later; iOS 16 added authorization for individual users, not only children."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, CloudKit, Apple push notifications and Apple's IDS messaging. It probably uses them to pass family approvals and settings between devices. No source found confirms the exact traffic.",
+   "Its entitlements allow outgoing connections, CloudKit, Apple push notifications and Apple's IDS messaging, probably to pass family approvals and settings between devices. No source found confirms the exact traffic."
+  ],
+  [
+   "Probably when an app requests Family Controls authorization or its status changes.",
+   "Probably when an app requests authorization or its status changes."
+  ],
+  [
+   "Apps that use the Screen Time API probably cannot get or confirm Family Controls authorization.",
+   "Screen Time API apps probably cannot get or confirm authorization."
+  ],
+  [
+   "When the sandbox blocks a Mac Catalyst app from reaching this agent, the app's authorization status stays at not determined.",
+   "If the sandbox blocks a Mac Catalyst app from reaching this agent, its authorization status stays at not determined."
+  ],
+  [
+   "Shows the sandbox error a Mac Catalyst app gets when it cannot reach this agent.",
+   "Shows the sandbox error a Mac Catalyst app gets when blocked."
+  ],
+  [
+   "Has a sandbox log line for the blocked lookup, and a later error saying the agent's service was not found.",
+   "Has a sandbox log line for the blocked lookup and a later service-not-found error."
+  ],
+  [
+   "Developer report from 2022, about iOS 15.5 and not macOS, blaming authorization failures on this agent crashing.",
+   "2022 developer report about iOS 15.5, not macOS, blaming authorization failures on this agent crashing."
+  ]
+ ]
+}

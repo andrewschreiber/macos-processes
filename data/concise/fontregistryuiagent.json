@@ -1,0 +1,13 @@
+{
+ "slug": "fontregistryuiagent",
+ "pairs": [
+  [
+   "Probably shows windows or prompts for the macOS font registry, the system that tracks which fonts are available to apps.",
+   "Probably shows windows or prompts for the macOS font registry, which tracks the fonts available to apps."
+  ],
+  [
+   "It is an Apple app bundle inside the ATS framework, part of ApplicationServices. A launchd agent of the same name runs it as the logged-in user and offers one Mach service, com.apple.FontRegistry.FontRegistryUIAgent. It links AppKit and CoreText, which fits a small helper that shows font-related interface, but no source found describes what it displays.",
+   "This Apple app bundle in the ATS framework, part of ApplicationServices, is run as the logged-in user by a launchd agent of the same name and offers one Mach service, com.apple.FontRegistry.FontRegistryUIAgent. It links AppKit and CoreText, which fits a small font interface helper, but no source found describes what it displays."
+  ]
+ ]
+}

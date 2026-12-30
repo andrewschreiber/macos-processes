@@ -1,0 +1,85 @@
+{
+ "slug": "diskarbitrationd",
+ "pairs": [
+  [
+   "Watches for disks and file systems, tells apps when they appear, and controls how volumes are mounted and which program may claim a disk.",
+   "Watches for disks and file systems, notifies apps, and controls how volumes mount and which program may claim a disk."
+  ],
+  [
+   "It is a system daemon that runs as root, and launchd keeps it running. Apps reach it through the Disk Arbitration framework and are not meant to run it directly. It reads /etc/fstab for user-defined mount points, matched by volume UUID or label. It also links Apple's FSKit, UserFS and LiveFS frameworks, so it probably works with file systems that run outside the kernel too.",
+   "It runs as root, is kept running by launchd, and matches /etc/fstab mount points by volume UUID or label. It links Apple's FSKit, UserFS and LiveFS frameworks, so it probably also works with file systems outside the kernel."
+  ],
+  [
+   "The man page is dated July 18, 2004. In 2026 a developer reported that macOS 26 no longer applied the ro and noauto options in /etc/fstab to external volumes. We found no Apple confirmation.",
+   "The man page is dated July 18, 2004. In 2026 a developer reported that macOS 26 ignored the ro and noauto options in /etc/fstab for external volumes; we found no Apple confirmation."
+  ],
+  [
+   "An external drive is connected. One user on macOS 11 saw a burst of high CPU use for 5 to 40 seconds each time. No cause was confirmed.",
+   "An external drive is connected. One user on macOS 11 saw high CPU use for 5 to 40 seconds each time, cause not confirmed."
+  ],
+  [
+   "An external USB drive is failing. One user has seen the process misbehave in that case.",
+   "An external USB drive is failing, as seen by one user."
+  ],
+  [
+   "A volume fails its quick file system check. Disk Arbitration then runs a full check and mounts the volume only if that passes, so the mount can take longer.",
+   "A volume fails its quick file system check. A full check then runs and must pass before the volume mounts, so mounting can take longer."
+  ],
+  [
+   "If it stays busy, eject external drives one at a time and watch the process after each one. If one drive triggers it, test that drive with another cable and port.",
+   "If it stays busy, eject external drives one at a time, watching the process. Test any drive that triggers it with another cable and port."
+  ],
+  [
+   "Pulling a drive without ejecting it can damage its file system. Copy important data off a suspect drive first.",
+   "Pulling a drive without ejecting can damage its file system. Copy important data off a suspect drive first."
+  ],
+  [
+   "Start in macOS Recovery and run First Aid on the startup disk. One forum user suggests this, but no result was reported.",
+   "Run First Aid on the startup disk from macOS Recovery. One forum user suggests this, but reported no result."
+  ],
+  [
+   "First Aid may write repairs to the disk, so back up first.",
+   "May write repairs to the disk; back up first."
+  ],
+  [
+   "If /etc/fstab rules seem to be ignored on macOS 26, run the mount command and check the volume's real options.",
+   "If macOS 26 seems to ignore /etc/fstab rules, run the mount command to check the volume's real options."
+  ],
+  [
+   "The check changes nothing. Do not rely on an fstab read-only rule to protect a disk until you have confirmed it.",
+   "Changes nothing. Do not rely on an fstab read-only rule until you have confirmed it."
+  ],
+  [
+   "Mount requests and disk claims that go through Disk Arbitration are not handled, so newly connected drives would probably not mount by themselves.",
+   "Mount requests and disk claims through Disk Arbitration are not handled, so new drives would probably not mount by themselves."
+  ],
+  [
+   "Ejecting volumes from Finder would probably fail, because a log of a Finder eject shows this process making the unmount request.",
+   "Ejecting volumes from Finder would probably fail, because a log shows this process making the unmount request."
+  ],
+  [
+   "User-defined mount points and options that the daemon reads.",
+   "User-defined mount points and options."
+  ],
+  [
+   "Detailed log, written when the daemon runs with the -d option.",
+   "Detailed log, written with the -d option."
+  ],
+  [
+   "Listed among the daemon's files in its man page.",
+   "Listed in the daemon's man page."
+  ],
+  [
+   "Declaration for supervised Macs on macOS 15 or later. Sets external storage to allowed, read-only or disallowed. Read-only mounts only media that is read-only by nature, such as DVDs. Writable USB drives are blocked.",
+   "Sets external storage to allowed, read-only or disallowed on supervised Macs with macOS 15 or later. Read-only mounts only inherently read-only media, such as DVDs, and blocks writable USB drives."
+  ],
+  [
+   "Tests of fstab rules on macOS 26, with a workaround that uses mount approval callbacks.",
+   "Tests fstab rules on macOS 26, with a workaround using mount approval callbacks."
+  ],
+  [
+   "An Apple engineer explains the file system checks before a mount and confirms a probing bug in the daemon.",
+   "An Apple engineer explains file system checks before mounting and confirms a probing bug in the daemon."
+  ]
+ ]
+}

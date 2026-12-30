@@ -1,0 +1,35 @@
+{
+ "slug": "fairplaydeviceidentityd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the device identity that Apple's FairPlay copy protection uses on this Mac, with keys held by the system.",
+ "summary_basis": "inferred",
+ "role": "launchd runs it as a system daemon under the _fpsd account, and other processes reach it through one Mach service. Its entitlements cover FairPlay kernel drivers, the system keychain, keystore keys, attestation, and device identifiers from mobileactivationd, the device activation service. It also links Apple's DeviceIdentity framework. Apple has no man page for it, and its exact tasks are not publicly documented.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-fairplayd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61197/",
+   "title": "Was ist fairplayd und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "sir-apfelot.de",
+   "date": "2024-07-17",
+   "adds": "German article on the related fairplayd daemon. It names this process as a companion and mentions the _fpsd account.",
+   "quote": "Der Daemon wird dabei von weiteren Prozessen begleitet, etwa der Geräteerkennung fairplaydeviceidentityd.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "findmydevice-user-agent",
+ "pairs": [
+  [
+   "The per-user background agent for Find My Mac. It runs in the session of the logged-in user.",
+   "The per-user background agent for Find My Mac, run in the logged-in user's session."
+  ],
+  [
+   "launchd runs it as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Its entitlements give it access to findmydeviced and to searchpartyd beacon, pairing and sharing services, so it probably links the user's session to those Find My daemons. It also links Bluetooth, CloudKit and Apple Push Notification frameworks.",
+   "Its man page says it has no configuration options and that users should not run it manually. Its entitlements cover findmydeviced and searchpartyd beacon, pairing and sharing services, so it probably links the user's session to those daemons; it also links Bluetooth, CloudKit and Apple Push Notification frameworks."
+  ],
+  [
+   "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Find My Mac > Turn Off. This is the path for macOS 15 or later. It also removes Activation Lock. Apple does not say whether this agent then stops running.",
+   "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Find My Mac > Turn Off (macOS 15 or later). This also removes Activation Lock. Apple does not say whether this agent then stops running."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, Apple push notifications and CloudKit. It probably uses them to reach Apple's push and iCloud servers for Find My. No source found lists its exact hosts.",
+   "Its entitlements allow outgoing connections, Apple push notifications and CloudKit, probably to reach Apple's push and iCloud servers for Find My. No source found lists its exact hosts."
+  ],
+  [
+   "Probably wakes when a Find My push message arrives. One of its launchd Mach services is a push notification endpoint for Find My.",
+   "Probably wakes when a Find My push message arrives; one of its launchd Mach services is a Find My push endpoint."
+  ],
+  [
+   "Probably the parts of Find My Mac that need the logged-in user's session. No source found lists the exact functions.",
+   "Probably the parts of Find My Mac that need the user's session; no source found lists the exact functions."
+  ],
+  [
+   "The launchd job file that defines this agent. It is part of macOS, not user data.",
+   "The launchd job file for this agent, part of macOS, not user data."
+  ],
+  [
+   "If false, the system disables Find My Device in the Find My app. Available since macOS 10.15. Apple does not say that it stops this agent.",
+   "If false, disables Find My Device in the Find My app (macOS 10.15 or later). Apple does not say that it stops this agent."
+  ]
+ ]
+}

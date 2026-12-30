@@ -1,0 +1,51 @@
+{
+ "slug": "mediaremoteagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a per-user helper for MediaRemote, Apple's private framework for Now Playing information and playback control. It also appears able to request Live Activities.",
+ "summary_basis": "inferred",
+ "role": "It is a launch agent that runs as the logged-in user, and launchd keeps it alive. One third-party article calls it a smaller companion to the system daemon mediaremoted, which is in the same folder. Its entitlements cover media control and private ActivityKit and SessionKit requests, so it probably presents media sessions as Live Activities. Apple has no man page for it, and no source found describes its exact job.",
+ "features": [
+  "Now Playing",
+  "Media playback controls"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.netmute.com/blog/what-is-mediaremoted-mac",
+   "title": "mediaremoted on Mac: MediaRemote Explained, Is It Safe?",
+   "site": "netmute.com",
+   "date": "2026-12-06",
+   "adds": "Covers the related daemon mediaremoted, with signing and network checks on macOS 26.6. The publisher sells a Mac firewall.",
+   "quote": "The companion mediaremoteagent is a launch agent (com.apple.mediaremoteagent) that runs in your own login session.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://macosbin.com/bin/mediaremoteagent",
+   "title": "What is mediaremoteagent on macOS?",
+   "site": "macosbin.com",
+   "date": null,
+   "adds": "Short reference entry that describes the MediaRemote framework the agent belongs to.",
+   "quote": "MediaRemote framework agent",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

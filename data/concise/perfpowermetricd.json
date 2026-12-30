@@ -1,0 +1,13 @@
+{
+ "slug": "perfpowermetricd",
+ "pairs": [
+  [
+   "Probably collects power and performance measurements for Apple's internal power log, and offers them to other system processes. Apple does not document it.",
+   "Probably collects power and performance measurements for Apple's internal power log and other system processes. Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.PerfPowerMetricMonitor.xpc. It links Apple's private PowerlogCore and PowerlogHelperdOperators frameworks, which suggests that it works with the same power log system as PerfPowerServices. Its entitlements include access to extended battery data, performance tracing, and display, Bluetooth and cellular data. An entitlement shows what a process may access, not that it uses that access on a Mac.",
+   "This root launchd daemon offers the Mach service com.apple.PerfPowerMetricMonitor.xpc and links Apple's private PowerlogCore and PowerlogHelperdOperators frameworks, which suggests it shares a power log system with PerfPowerServices. Its entitlements allow, but do not prove, access to extended battery data, performance tracing, and display, Bluetooth and cellular data."
+  ]
+ ]
+}

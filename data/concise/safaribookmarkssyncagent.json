@@ -1,0 +1,85 @@
+{
+ "slug": "safaribookmarkssyncagent",
+ "pairs": [
+  [
+   "Syncs Safari bookmarks, Reading List and tabs between this Mac and iCloud. It runs in the background as the logged-in user.",
+   "Syncs Safari bookmarks, Reading List and tabs between this Mac and iCloud, in the background as the logged-in user."
+  ],
+  [
+   "This is a per-user launch agent that syncs through CloudKit, Apple's iCloud database service. Its launchd job registers a push service, so it can probably be woken when data changes on another device. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This launch agent's launchd job registers a push service, so it can probably be woken when data changes on another device. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Safari. This is the path on macOS 15 or later.",
+   "On macOS 15 or later: System Settings > your name > iCloud > See All (next to Saved to iCloud) > Safari."
+  ],
+  [
+   "Connects to iCloud through CloudKit to sync bookmarks, Reading List and tabs. Its entitlements also cover Apple push notifications and Apple's device messaging service (IDS), probably to learn about changes from other devices.",
+   "Connects to iCloud through CloudKit, Apple's iCloud database service. Its entitlements also cover Apple push notifications and Apple's device messaging service (IDS), probably to learn about changes from other devices."
+  ],
+  [
+   "Bookmark sync fails with CloudKit errors. A High Sierra user saw high CPU and memory use along with \"Sync coordinator failed to sync bookmarks\" in Console.",
+   "Bookmark sync fails with CloudKit errors. A High Sierra user saw high CPU and memory use with \"Sync coordinator failed to sync bookmarks\" in Console."
+  ],
+  [
+   "Large writes to Safari databases. A user in a 2022 thread saw them even with iCloud sync turned off.",
+   "Large writes to Safari databases, which a user in a 2022 thread saw even with iCloud sync off."
+  ],
+  [
+   "Apple's page does not say what happens to Safari data on this Mac while it is off. Export your bookmarks first.",
+   "Apple's page does not say what happens to Safari data on this Mac meanwhile. Export your bookmarks first."
+  ],
+  [
+   "Check that the date and time on the Mac are correct. Apple lists this for bookmarks that do not sync.",
+   "Check that the Mac's date and time are correct, as Apple advises for bookmarks that do not sync."
+  ],
+  [
+   "Low. It only helps if the clock was wrong.",
+   "Low; only helps if the clock was wrong."
+  ],
+  [
+   "Leave Safari turned off in iCloud settings. Two commenters on a High Sierra post said this stopped the high CPU use.",
+   "Leave Safari off in iCloud settings. Two commenters on a High Sierra post said this stopped the high CPU use."
+  ],
+  [
+   "Safari data no longer syncs between this Mac and your other devices. It avoids the problem but does not repair it.",
+   "Safari data no longer syncs with your other devices, and the problem is avoided, not repaired."
+  ],
+  [
+   "This deletes all bookmarks on all devices. A bad or missing export means they are lost. Reported on High Sierra, and one user still saw heavy disk writes afterward.",
+   "Deletes all bookmarks on all devices; a bad or missing export means they are lost. Reported on High Sierra, and one user still saw heavy disk writes afterward."
+  ],
+  [
+   "Bookmarks and Reading List items stop syncing between this Mac and other devices.",
+   "Bookmarks and Reading List items stop syncing with other devices."
+  ],
+  [
+   "Safari tabs stop syncing through iCloud, so tabs from other devices may be missing or out of date.",
+   "Safari tabs stop syncing, so tabs from other devices may be missing or out of date."
+  ],
+  [
+   "Tabs database in the user's Safari container. A user saw it grow to about 391 MB while this process was busy.",
+   "Tabs database in the user's Safari container."
+  ],
+  [
+   "Database a forum user saw this process write to, before naming SafariTabs.db instead.",
+   "A forum user saw this process write to it, before naming SafariTabs.db instead."
+  ],
+  [
+   "If false, the system disables iCloud Bookmark sync. Available since macOS 10.12. The default is true.",
+   "If false, disables iCloud Bookmark sync. Available since macOS 10.12; default is true."
+  ],
+  [
+   "Shows the Console errors and a full bookmark sync reset, with mixed results from readers.",
+   "Shows the Console errors and a full bookmark sync reset, with mixed reader results."
+  ],
+  [
+   "Users report heavy disk writes in a macOS 12.4 thread. One first blames CloudTabs.db, then SafariTabs.db.",
+   "Users report heavy disk writes on macOS 12.4. One first blames CloudTabs.db, then SafariTabs.db."
+  ],
+  [
+   "Apple's own steps for the feature this process runs. The process is not named.",
+   "Apple's own steps for the sync feature, without naming this process."
+  ]
+ ]
+}

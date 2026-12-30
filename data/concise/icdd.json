@@ -1,0 +1,85 @@
+{
+ "slug": "icdd",
+ "pairs": [
+  [
+   "Image Capture's discovery daemon. It matches connected cameras, scanners and other devices that hold images with the right driver modules.",
+   "Image Capture's discovery daemon, which matches connected cameras, scanners and other image devices with the right driver modules."
+  ],
+  [
+   "The man page calls it the ImageCapture Discovery Daemon. It has no configuration options, and Apple says users should not run it manually. The man page calls it a system daemon, but on macOS 27.3 launchd runs it as an agent for the logged-in user. It starts at load and is kept alive, so seeing it with no camera or scanner attached is expected.",
+   "It has no configuration options, and Apple says users should not run it manually. The man page calls it a system daemon, but on macOS 27.3 launchd runs it as an agent for the logged-in user, starting at load and kept alive even with no device attached."
+  ],
+  [
+   "Since macOS Sierra 10.12, Image Capture device modules launch only when a user starts to use the hardware, not when it is connected. Apple's note covers the modules and does not name icdd.",
+   "Since macOS Sierra 10.12, Image Capture device modules launch only when a user starts to use the hardware, not on connection. Apple's note does not name icdd."
+  ],
+  [
+   "Check the size of the cache file in ~/Library/Application Support/icdd. Users with problems reported 28 MB and 80 MB. After a rebuild the file was only a few kilobytes.",
+   "Check the cache file size in ~/Library/Application Support/icdd. Users with problems reported 28 MB and 80 MB; a rebuilt file was only a few kilobytes."
+  ],
+  [
+   "It appears to look for scanners on the local network with Bonjour. A developer's log from icdd shows it creating Bonjour devices. No source found describes connections to internet servers.",
+   "It appears to look for local network scanners with Bonjour; a developer's icdd log shows it creating Bonjour devices. No source found describes connections to internet servers."
+  ],
+  [
+   "Its device cache has grown very large. One user found an 80 MB cache file along with high CPU use and a camera that was not detected.",
+   "A very large device cache. One user found an 80 MB file along with high CPU use and an undetected camera."
+  ],
+  [
+   "Many scanners come and go on a busy network, and each one adds entries to the cache.",
+   "Many scanners come and go on a busy network, each adding cache entries."
+  ],
+  [
+   "Constant disk writes after the update to macOS 13.3. The user reported a 28 MB device cache.",
+   "Constant disk writes after the macOS 13.3 update, reported by a user with a 28 MB cache."
+  ],
+  [
+   "Sustained use of a full CPU core after the update to macOS 11.3.1.",
+   "Sustained use of a full CPU core after the macOS 11.3.1 update."
+  ],
+  [
+   "In ~/Library/Application Support/icdd, move the device cache file (deviceInfoCache.plist or deviceInfoCacheV2.plist) to another folder. Then log out and back in. icdd builds a new file.",
+   "Move deviceInfoCache.plist or deviceInfoCacheV2.plist out of ~/Library/Application Support/icdd to another folder, then log out and back in. icdd builds a new file."
+  ],
+  [
+   "This is a user workaround, not Apple guidance. Remembered device details are lost until rebuilt. One user saw the file slowly grow again.",
+   "User workaround, not Apple guidance. Remembered device details are lost until rebuilt. One user saw the file slowly grow again."
+  ],
+  [
+   "If the old cache comes back at once, log out of the affected account and remove the file from another admin account. A user reported that icdd rewrites it while the session is running.",
+   "If the old cache returns at once, log out and remove the file from another admin account. A user reported that icdd rewrites it during the session."
+  ],
+  [
+   "You are changing files in another user's Library. Remove only the icdd cache file.",
+   "Changes another user's Library. Remove only the icdd cache file."
+  ],
+  [
+   "Image Capture, Photos and third-party apps would probably not find cameras and scanners that depend on Image Capture drivers.",
+   "Image Capture, Photos and third-party apps would probably not find cameras and scanners that need Image Capture drivers."
+  ],
+  [
+   "Cache of known devices, named in reports from macOS 11 and 13.",
+   "Device cache named in reports from macOS 11 and 13."
+  ],
+  [
+   "Another version of the cache. A user reported that it holds printer and scanner names.",
+   "Another cache version. A user reported that it holds printer and scanner names."
+  ],
+  [
+   "Links high icdd CPU use and an undetected camera to an oversized cache, with file sizes before and after.",
+   "Links high CPU use and an undetected camera to an oversized cache, with before and after sizes."
+  ],
+  [
+   "Covers constant disk writes, and warns that the cache slowly grows again after deletion.",
+   "Covers constant disk writes and warns that the deleted cache slowly grows again."
+  ],
+  [
+   "A report of sustained CPU use on a 2018 MacBook Pro after a macOS update.",
+   "Reports sustained CPU use on a 2018 MacBook Pro after a macOS update."
+  ],
+  [
+   "For driver developers: why a scanner driver failed with connection error -21345, and the code change that fixed it.",
+   "For driver developers: why a scanner driver failed with connection error -21345, and the code fix."
+  ]
+ ]
+}

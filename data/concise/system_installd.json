@@ -1,0 +1,61 @@
+{
+ "slug": "system_installd",
+ "pairs": [
+  [
+   "Installs software packages for macOS in the background. Security researchers describe it as the daemon that handles packages signed by Apple, while installd handles third-party packages.",
+   "Background daemon that, according to security researchers, installs packages signed by Apple, while installd handles third-party packages."
+  ],
+  [
+   "The man page is dated January 31, 2017. Researchers report that Apple's January 2022 fix for CVE-2022-22583 gave Apple-signed packages a restricted sandbox path instead of a random path in /tmp. Apple later added a list of package IDs whose scripts lose their SIP privileges, according to Iru.",
+   "The man page is dated January 31, 2017. Researchers report that Apple's January 2022 fix for CVE-2022-22583 moved Apple-signed packages from a random path in /tmp to a restricted sandbox path. According to Iru, Apple later listed package IDs whose scripts lose SIP privileges."
+  ],
+  [
+   "In /var/log/install.log, a completed install by this process has a \\\"Begin install\\\" line and a later \\\"End install\\\" line. A 2018 example shows it suspending Time Machine backups during the install.",
+   "In /var/log/install.log, a completed install has a \\\"Begin install\\\" line and a later \\\"End install\\\" line. A 2018 example shows Time Machine backups suspended during the install."
+  ],
+  [
+   "A package installation is in progress.",
+   "A package is being installed."
+  ],
+  [
+   "An Apple-signed package runs its post-install scripts. The scripts run as child processes of this daemon.",
+   "An Apple-signed package runs its post-install scripts as child processes."
+  ],
+  [
+   "Open /var/log/install.log in Console and find the system_installd lines. They name the package and show whether the install reached \"End install\".",
+   "Open /var/log/install.log in Console and check the system_installd lines for the package name and \"End install\"."
+  ],
+  [
+   "None. This only reads a log.",
+   "None, only reads a log."
+  ],
+  [
+   "Installation of Apple-signed packages would probably fail or wait, because this daemon handles them.",
+   "Installation of Apple-signed packages would probably fail or wait."
+  ],
+  [
+   "Shared installer log. Lines from this process carry the name system_installd and the prefix PackageKit.",
+   "Shared installer log; this process's lines carry its name and the prefix PackageKit."
+  ],
+  [
+   "Explains the daemon's SIP entitlement, how its child processes inherit it, and what Microsoft detects.",
+   "Explains the SIP entitlement, its inheritance by child processes, and what Microsoft detects."
+  ],
+  [
+   "Covers flaws in Apple's own packages and the lists Apple uses to limit their install scripts.",
+   "Covers flaws in Apple's own packages and Apple's lists limiting their install scripts."
+  ],
+  [
+   "Shows how the daemon stores its install sandbox and how Apple's patch separated it from installd.",
+   "Shows how the install sandbox is stored and how Apple's patch separated it from installd."
+  ],
+  [
+   "Describes signature checks during an install and a PackageKit flaw that Apple addressed again in macOS 13.",
+   "Describes install signature checks and a PackageKit flaw Apple addressed again in macOS 13."
+  ],
+  [
+   "Walks through real log lines from the daemon during an unexpected Apple package install.",
+   "Walks through real log lines from an unexpected Apple package install."
+  ]
+ ]
+}

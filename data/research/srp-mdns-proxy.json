@@ -1,0 +1,57 @@
+{
+ "slug": "srp-mdns-proxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple's SRP Advertising Proxy. It accepts service registrations from devices, such as Thread accessories, and advertises them on the local network with multicast DNS (Bonjour).",
+ "summary_basis": "documented",
+ "role": "SRP is the DNS-SD Service Registration Protocol. Apple's source code, part of the mDNSResponder project, describes the program as an SRP server that offers registered addresses using mDNS. A setup guide in that project uses the same daemon on a Thread border router, where it makes Thread accessories visible on the adjacent Wi-Fi network. No source found says when a Mac actively uses it.",
+ "features": [
+  "Bonjour service discovery",
+  "Thread accessories"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Devices that register their services through this Mac with SRP would probably no longer be advertised to other devices on the local network.",
+   "basis": "inferred",
+   "source_url": "https://github.com/apple-oss-distributions/mDNSResponder/blob/main/ServiceRegistration/srp-mdns-proxy.c"
+  }
+ ],
+ "files": [],
+ "network": "Apple's source shows that it listens for SRP registrations and publishes the registered services on the local network with mDNS. The project's border router guide says it also advertises reachability to the Thread network and, if necessary, provides an IPv6 prefix. That guide covers a Raspberry Pi, not a Mac.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/mDNSResponder/blob/main/ServiceRegistration/srp-mdns-proxy.c",
+   "title": "srp-mdns-proxy.c in Apple's mDNSResponder source",
+   "site": "github.com",
+   "date": null,
+   "adds": "Apple's own source code, with the registration, lease and mDNS publishing logic.",
+   "quote": "This file contains the SRP Advertising Proxy, which is an SRP Server that offers registered addresses using mDNS.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/Documents/openthread-border-router.md",
+   "title": "OpenThread Stub Network Border Router",
+   "site": "third-party-mirror.googlesource.com",
+   "date": null,
+   "adds": "Shows the daemon's job in a Thread border router, with build and logging steps for a Raspberry Pi.",
+   "quote": "The `srp-mdns-proxy` daemon advertises any service registrations from the Thread accessory",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

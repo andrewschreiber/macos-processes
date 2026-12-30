@@ -1,0 +1,17 @@
+{
+ "slug": "spacestouchbaragent",
+ "pairs": [
+  [
+   "Probably shows your desktop spaces in the Touch Bar of a MacBook Pro, when the Touch Bar is set to show Spaces.",
+   "Probably shows your desktop spaces in a MacBook Pro's Touch Bar when it is set to show Spaces."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.SpacesTouchBarService. Its two private entitlements cover the Dock's spaces and the spaces part of the Touch Bar server. This suggests that it passes information about spaces between the Dock and the Touch Bar. No Apple page that describes the process itself was found.",
+   "This launchd agent runs as the logged-in user and offers the Mach service com.apple.SpacesTouchBarService. Its two private entitlements, for the Dock's spaces and the spaces part of the Touch Bar server, suggest that it passes information about spaces between the two, but no Apple page describing the process was found."
+  ],
+  [
+   "The Spaces view in the Touch Bar would probably not appear or respond.",
+   "The Touch Bar's Spaces view would probably not appear or respond."
+  ]
+ ]
+}

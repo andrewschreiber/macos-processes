@@ -1,0 +1,48 @@
+{
+ "slug": "diagnosticextensionsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a feedback report is being prepared. Apple says Feedback Assistant collects diagnostic files automatically and attaches them to the report, but its guide does not name this process.",
+   "url": "https://support.apple.com/es-lamr/guide/feedback-assistant/fbad45b5bb25/5.1/mac/27",
+   "verdict": "supported",
+   "why": "The guide says diagnostic files are obtained automatically and attached to the feedback report. It does not name the process, and the claim says so and is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably when Device Diagnostics are requested from another device for a feedback report. Apple says that collection starts immediately after the device is added.",
+   "url": "https://support.apple.com/es-lamr/guide/feedback-assistant/fbad45b5bb25/5.1/mac/27",
+   "verdict": "supported",
+   "why": "The guide describes a device diagnostics option for selecting other devices, and says collection of each device's diagnostic information starts immediately. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"diagnosticextensionsd(8)\" (2023-01-09) is about this process (score 2/2). Online copy of Apple's man page, useful for citing or reading away from a Mac. Quote: diagnosticextensionsd gathers diagnostic files for Apple feedback reporting tools.",
+   "url": "https://keith.github.io/xcode-man-pages/diagnosticextensionsd.8.html",
+   "verdict": "supported",
+   "why": "The page is the man page for diagnosticextensionsd, dated January 9, 2023, and it contains the quoted sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

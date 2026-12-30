@@ -1,0 +1,25 @@
+{
+ "slug": "bluetoothuserd",
+ "pairs": [
+  [
+   "Handles Bluetooth features that belong to the logged-in user, which the main Bluetooth daemon, bluetoothd, cannot handle because it runs as root.",
+   "Handles Bluetooth features of the logged-in user that the main daemon, bluetoothd, cannot handle because it runs as root."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, alongside the system daemon bluetoothd. Apple's man page says it takes no arguments and users should not launch it by hand. Its entitlements cover Apple Account access, CloudKit, Apple push notifications and Apple's device-to-device messaging service (IDS). That suggests it handles the account and iCloud side of Bluetooth, but the man page does not list the exact features.",
+   "This launchd agent takes no arguments and should not be launched by hand, according to Apple's man page. Its entitlements (Apple Account access, CloudKit, Apple push notifications and IDS, Apple's device-to-device messaging service) suggest it handles the account and iCloud side of Bluetooth, but the man page does not list the exact features."
+  ],
+  [
+   "Probably Apple's push notification, iCloud (CloudKit) and IDS messaging services. This is inferred from its entitlements and frameworks. No source found describes its actual connections.",
+   "Probably Apple's push notification, iCloud (CloudKit) and IDS services, inferred from its entitlements and frameworks; no source found describes its actual connections."
+  ],
+  [
+   "User-specific Bluetooth features that bluetoothd cannot handle as root would probably stop working. The man page does not say which ones.",
+   "User-specific Bluetooth features would probably stop working; the man page does not say which ones."
+  ],
+  [
+   "Copy of Apple's short man page, useful because macOS 27.3 has no local man page for it.",
+   "Copy of Apple's short man page, which macOS 27.3 does not include locally."
+  ]
+ ]
+}

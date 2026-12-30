@@ -1,0 +1,65 @@
+{
+ "slug": "airplay-receiver",
+ "pairs": [
+  [
+   "Probably runs the AirPlay Receiver feature, which lets an iPhone, iPad or another Mac stream video and audio to this Mac.",
+   "Probably runs AirPlay Receiver, which lets an iPhone, iPad or another Mac stream video and audio to this Mac."
+  ],
+  [
+   "launchd starts it as an agent for the logged-in user at load and keeps it alive, so it can be present when nothing is streaming. Its entitlements cover incoming and outgoing network connections, Bluetooth, Wi-Fi, device pairing and playback of protected content. It links AirPlayReceiverKit, AVKit and SwiftUI, which suggests that it also shows the player or prompts. No Apple page found describes the process itself.",
+   "launchd starts it at load as an agent for the logged-in user and keeps it alive, so it can be present when nothing is streaming. Its entitlements also cover Bluetooth, Wi-Fi, device pairing and protected content playback, and its links to AirPlayReceiverKit, AVKit and SwiftUI suggest that it also shows the player or prompts; no Apple page found describes it."
+  ],
+  [
+   "Apple says the AirPlay Receiver feature needs macOS 12 or later. Reports on earlier versions show ControlCenter as the process behind it. No source found says when the separate AirPlay Receiver app appeared.",
+   "Apple says the feature needs macOS 12 or later. Reports on earlier versions show ControlCenter as the process behind it; no source found says when the separate app appeared."
+  ],
+  [
+   "Its entitlements allow both incoming and outgoing connections. Apple lists TCP ports 5000 and 7000 among the ports that AirPlay uses. No source found confirms which process holds these ports on macOS 27; reports on earlier versions name ControlCenter.",
+   "Its entitlements allow incoming and outgoing connections. Apple lists TCP ports 5000 and 7000 for AirPlay, but no source found confirms which process holds them on macOS 27; reports on earlier versions name ControlCenter."
+  ],
+  [
+   "Other devices can no longer stream or mirror to this Mac. No source found confirms that the process itself then exits.",
+   "Other devices can no longer stream or mirror to this Mac; no source found confirms that the process then exits."
+  ],
+  [
+   "If strangers can see this Mac in their AirPlay list, set \"Allow AirPlay for\" to Current User.",
+   "If strangers see this Mac in their AirPlay list, set \"Allow AirPlay for\" to Current User."
+  ],
+  [
+   "Devices that are not signed in to your Apple Account can no longer stream to this Mac.",
+   "Blocks streaming from devices not signed in to your Apple Account."
+  ],
+  [
+   "To keep access open to other people, turn on \"Require password\" in the AirPlay Receiver options and set a password.",
+   "To keep access open to others, turn on \"Require password\" in the AirPlay Receiver options and set a password."
+  ],
+  [
+   "People who stream to this Mac may have to enter the password on their device.",
+   "People who stream may have to enter the password on their device."
+  ],
+  [
+   "Streaming video, photos or audio from an iPhone, iPad or another Mac to this Mac would probably stop working.",
+   "Streaming video, photos or audio to this Mac from an iPhone, iPad or another Mac would probably stop."
+  ],
+  [
+   "Mirroring an iPhone or iPad screen on this Mac would probably stop working.",
+   "Mirroring an iPhone or iPad screen on this Mac would probably stop."
+  ],
+  [
+   "If false, the system disables incoming AirPlay requests. The default is true. Available on macOS 12.3 and later.",
+   "False disables incoming AirPlay requests; the default is true. Requires macOS 12.3 or later."
+  ],
+  [
+   "Explains the 2025 AirPlay flaws and which receiver settings exposed a Mac. It covers the feature, not this process.",
+   "Explains the 2025 AirPlay flaws and which receiver settings exposed a Mac, not this process."
+  ],
+  [
+   "Admins compare a profile that users could undo with the restrictions key for the AirPlay Receiver feature.",
+   "Admins compare a profile that users could undo with the restrictions key for the feature."
+  ],
+  [
+   "Gives the compliance check and the profile fix that disable the AirPlay Receiver feature on macOS 26.",
+   "Gives the compliance check and profile fix that disable the feature on macOS 26."
+  ]
+ ]
+}

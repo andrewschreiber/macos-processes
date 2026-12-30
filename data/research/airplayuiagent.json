@@ -1,0 +1,76 @@
+{
+ "slug": "airplayuiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the AirPlay prompts and windows on a Mac and helps set up screen sharing over AirPlay for the logged-in user.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple background app that launchd starts for each logged-in user and keeps running. It offers services to other processes, including one named for AirPlay and one named for a CoreMedia virtual display. Its entitlements include private ScreenCaptureKit ones whose names point to capture without the usual prompt or screen indicator, which would fit screen mirroring. It is sandboxed, with listed exceptions. Apple has no man page for it.",
+ "features": [
+  "AirPlay",
+  "Screen Mirroring"
+ ],
+ "busy": [],
+ "normal": "It is normal to see it when AirPlay is not in use, because its launchd job starts at load and is kept alive. The Apple copy is in /System/Library/CoreServices/AirPlayUIAgent.app and has the signing identifier com.apple.AirPlayUIAgent.",
+ "fixes": [],
+ "setting": "System Settings > General > AirDrop & Continuity > AirPlay Receiver. This only stops other devices from streaming to this Mac. No source found says that it stops this process or turns off AirPlay from the Mac.",
+ "breaks": [
+  {
+   "what": "AirPlay prompts and screen mirroring from this Mac would probably fail or not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowAirPlayIncomingRequests (com.apple.applicationaccess)",
+   "effect": "If false, the system disables incoming AirPlay requests. Available from macOS 12.3, not allowed with User Enrollment. Apple's text does not name this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255785662",
+   "title": "AirPlayUIAgent keeps popping up whenever i wake my M2 MacBook air",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user sees its prompt at every wake or login. Seen only in search results; the page did not open.",
+   "quote": "AirPlayUIAgent keeps popping up whenever i wake my M2 MacBook air",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251775929",
+   "title": "AirPlayUIAgent wants to use your confiden… - Apple Community",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user asks about its keychain prompt for an Apple TV item. Seen only in search results.",
+   "quote": "AirPlayUIAgent wants to use your confiden…",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251539349",
+   "title": "What is AirPlayUIAgent task i see running in activity monitor?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user asks if it is tied to brief screen dimming. Seen only in search results; no confirmed answer.",
+   "quote": "What is AirPlayUIAgent task i see running in activity monitor?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

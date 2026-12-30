@@ -1,0 +1,74 @@
+{
+ "slug": "bookassetd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If it seems to download books you did not ask for on this Mac, open Books > Settings > General and turn off \"Download new purchases automatically\". Risk: Books bought on your other devices no longer arrive on this Mac by themselves. You must download them by hand.",
+   "url": "https://support.apple.com/en-my/guide/books/ibks888f2d84/mac",
+   "verdict": "supported",
+   "why": "The page gives Books > Settings > General > Download new purchases automatically, for books bought on other devices. Turning it off and the resulting risk are a fair inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On iOS, a developer reported that with the service disabled, opening a local EPUB in Apple Books failed with an invalidated XPC connection. The same test on macOS was not found.",
+   "url": "https://github.com/tiann/iDroid/pull/2015",
+   "verdict": "overstated",
+   "why": "The PR reports that disabling bookassetd invalidated Books' XPC connections and stopped local EPUBs from opening. But this was iOS 27.2.1 run through iDroid on a Xiaomi Android phone, not iOS on Apple hardware, and the claim omits that.",
+   "fix": "With iOS run on an Android phone (iDroid), a developer reported that disabling the service stopped Apple Books from opening local EPUBs. No macOS test was found.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowBookstore: If false, removes the Book Store tab from the Books app. Listed for macOS 15.0 and later. Apple does not say that it stops bookassetd.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The file says that if false, the system removes the Book Store tab from the Books app, with macOS introduced 15.0. The part read does not link the key to bookassetd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "allowBookstoreErotica: If false, prevents download of Apple Books media tagged as erotica. Listed for macOS 15.0 and later. Apple does not name bookassetd.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The file says that if false, the user cannot download Apple Books media tagged as erotica, with macOS introduced 15.0. The entry does not name bookassetd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fwprep: keep com.apple.bookassetd on demand for Apple Books\" (2026-12-14) is about this process (score 2/2). Shows what fails in Books on iOS 27 when this service is disabled, and that it can start on demand. Quote: Apple Books depends on com.apple.bookassetd's Mach service",
+   "url": "https://github.com/tiann/iDroid/pull/2015",
+   "verdict": "overstated",
+   "why": "Title, date and quote match, and bookassetd is the main subject. The description omits that the test was iOS run through iDroid on an Android phone, not on an Apple device.",
+   "fix": "Reports that Books could not open local EPUBs with this service disabled, in iOS 27 run on an Android phone.",
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

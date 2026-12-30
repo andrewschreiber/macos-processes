@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.streamingunzipservice.privileged",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "A macOS update is downloading. Eclectic Light saw significant CPU use by the related com.apple.StreamingUnzipService during a Ventura update download. The privileged variant probably behaves the same way.",
+   "url": "https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/",
+   "verdict": "supported",
+   "why": "The page says the download phase has significant CPU use by com.apple.StreamingUnzipService, which decompresses the download as it arrives. The step to the privileged variant is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "macOS update downloads probably could not be unpacked, so updates would fail to prepare.",
+   "url": "https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/",
+   "verdict": "supported",
+   "why": "The page says this service decompresses the UpdateBrainService bundle in the restricted folder and that the OTA package download follows the same process. The failure is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-35983, Assets, An app may be able to modify protected parts of the file system. A researcher reports that this service was introduced as part of the fix., fixed in macOS Ventura 13.5, names-component",
+   "url": "https://support.apple.com/en-us/HT213843",
+   "verdict": "supported",
+   "why": "Apple's macOS Ventura 13.5 page lists CVE-2023-35983 under Assets with this impact. Jin's post describes the new privileged service as part of the fix.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2019-8568, StreamingZip, A local user may be able to modify protected parts of the file system. The entry names the framework, not this service., fixed in macOS Mojave 10.14.5, names-component",
+   "url": "https://support.apple.com/HT210119",
+   "verdict": "supported",
+   "why": "Apple's page lists CVE-2019-8568 under StreamingZip with this impact, fixed in macOS Mojave 10.14.5. The claim says the entry names the framework, not this service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"The Nightmare of Apple's OTA Update: Bypassing the Signature Verification and Pwning the Kernel\" (2023-10-15) is about this process (score 1/2). Explains why Apple added the privileged service and how it fits into the update process. Quote: the newly introduced service com.apple.StreamingUnzipService.privileged.xpc performs the decompression",
+   "url": "https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The post names the service and explains its place in the refactored update process after the downgrade attack.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How does Ventura update faster? Inside the macOS update process\" (2022-11-14) is about this process (score 1/2). Follows a Ventura update through the log and shows when the related, non-privileged unzip service is busy. Quote: streaming decompression is performed by com.apple.StreamingUnzipService, which fills the log",
+   "url": "https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The article covers streaming decompression by the related com.apple.StreamingUnzipService and its CPU use, and the description says it is the related service.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How macOS 26 Tahoe updates: 4 Download, preparation and installation\" (2026-03-18) is about this process (score 0/2). Describes streamed decompression in macOS 26 updates, though it does not name this service. Quote: The main update download is decompressed while streaming, to save preparation time later.",
+   "url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The article briefly describes streamed decompression and does not name the service, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

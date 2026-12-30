@@ -1,0 +1,87 @@
+{
+ "slug": "neagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If neagent asks for keychain access when an IKEv2 VPN connects, and you recognize the VPN, choose Always Allow. Some users report that the prompt still returns. Risk: neagent can then read that VPN credential without asking again. If you choose Deny, the VPN cannot connect.",
+   "url": "https://support.cyberghostvpn.com/hc/en-us/articles/360016474019-What-Is-Neagent",
+   "verdict": "unreachable",
+   "why": "The CyberGhost page returned HTTP 403 on two tries, so the text could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If a provider app extension does not start, read the log in Terminal: log stream --predicate 'subsystem == \"com.apple.networkextension\"'. Look for neagent lines that say Failed to start extension. Risk: This only reads the log and changes nothing. The output can name your VPN or filter apps, so check it before you share it.",
+   "url": "https://developer.apple.com/forums/thread/799336",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums thread returned HTTP 429 on three tries, so the log command and the neagent lines could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.vpn.managed: Sets up VPN connections, including IKEv2, IPsec and third-party or custom VPN apps. It configures the feature, not neagent itself.",
+   "url": "https://support.apple.com/guide/deployment/dep2d2adb35d/web",
+   "verdict": "supported",
+   "why": "The page gives the payload identifier com.apple.vpn.managed, lists macOS, and lists IKEv2, IPsec, third-party and custom VPN app connection types.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.webcontent-filter: Configures web content filters, including settings for a vendor's filter plug-in. It configures the feature, not neagent itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/webcontentfilter.md",
+   "verdict": "supported",
+   "why": "The page says the payload configures web content filters, gives the type com.apple.webcontent-filter, covers macOS 10.15 and later, and has a VendorConfig dictionary for the filtering service plug-in.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-31218, NetworkExtension, An app may be able to observe the hostnames of new network connections. Apple's entry names the framework, not neagent., fixed in macOS Sequoia 15.5, names-component",
+   "url": "https://support.apple.com/122716",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.5 page lists CVE-2025-31218 under NetworkExtension with the same impact text. The entry does not mention neagent, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Network Extension (App Extension) Not Launching\" (2025) is about this process (score 1/2). Shows neagent log lines for an extension that fails to start, with packaging advice from an Apple engineer. Quote: neagent: (NetworkExtension) [com.apple.networkextension:] Failed to start extension $(BUNDLE_ID)",
+   "url": "https://developer.apple.com/forums/thread/799336",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums thread returned HTTP 429 on three tries, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

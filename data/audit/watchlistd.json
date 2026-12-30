@@ -1,0 +1,35 @@
+{
+ "slug": "watchlistd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Watchlistd\" (2024-12-19) is about this process (score 2/2). Short reference note that names the watch list as its job, which the man page does not. Quote: Manage the Apple TV app's watch list. It should not be invoked manually.",
+   "url": "https://tldr.dendron.so/notes/osx.watchlistd.html",
+   "verdict": "supported",
+   "why": "The page is the tldr entry for watchlistd, last modified 12/19/2024. It contains the quoted sentences, and it names the watch list, which the man page does not.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"watchlistd(8) man page\" (2020-12-01) is about this process (score 2/2). Web copy of Apple's man page, for reading it without a Mac. Quote: Support daemon for Apple TV app",
+   "url": "https://keith.github.io/xcode-man-pages/watchlistd.8.html",
+   "verdict": "supported",
+   "why": "The page is a web copy of the watchlistd(8) man page dated 2020-12-01. It contains the phrase 'Support daemon for Apple TV app' and says watchlistd provides support for Apple TV app.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

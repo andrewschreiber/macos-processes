@@ -1,0 +1,61 @@
+{
+ "slug": "com.apple.virtualization.applevirtualplatformidentity-applevirtualplatformidentityservice",
+ "pairs": [
+  [
+   "Probably gives macOS virtual machines their own device identity. On a host Mac, it was logged requesting a client certificate while an app in a VM ran a DeviceCheck.",
+   "Probably gives macOS VMs their own device identity. One host log shows it requesting a client certificate during a VM app's DeviceCheck."
+  ],
+  [
+   "It is an XPC service inside Apple's private AppleVirtualPlatform framework. Its entitlements cover device identifiers, attestation and the system keychain, and one is named GuestToHost. User reports show it in host logs, and show its signing identifier or an Apple Virtual Platform identity service in guest logs. Apple documents that a VM's identity is derived from the host's Secure Enclave, but does not name this process.",
+   "This XPC service in Apple's private AppleVirtualPlatform framework has entitlements for device identifiers, attestation and the system keychain, and one named GuestToHost. User reports show it in host logs, and its signing identifier or an Apple Virtual Platform identity service in guest logs."
+  ],
+  [
+   "In one host log, mobileactivationd recorded this process's certificate request, and a request to Apple then succeeded. The report does not show that this process connects to the network itself.",
+   "In one host log, mobileactivationd recorded this process's certificate request, and a request to Apple then succeeded. The report does not show this process connecting itself."
+  ],
+  [
+   "An app inside a macOS VM asks for a DeviceCheck token. A host log showed this process requesting a client certificate during such a request.",
+   "An app inside a macOS VM asks for a DeviceCheck token, as seen in a host log."
+  ],
+  [
+   "Probably when a VM gets a new identity, for example after a move to another Mac or when a second clone starts beside the first. Apple documents the new identity, not this process's part in it.",
+   "Probably when a VM gets a new identity, for example after a move to another Mac or when a second clone starts beside the first. Apple does not document this process's part."
+  ],
+  [
+   "If ChatGPT or Codex in a macOS VM fails with a DeviceCheck error, update that app. Two users said version 26.1209.41427 ended the error.",
+   "If ChatGPT or Codex in a macOS VM fails with a DeviceCheck error, update it. Two users said version 26.1209.41427 ended the error."
+  ],
+  [
+   "Low. It changes only the app, so it may not help other apps that use DeviceCheck.",
+   "Low, but it may not help other apps that use DeviceCheck."
+  ],
+  [
+   "This is one person's test. They did not test Apple Account sign-in. Keep a copy of the VM before you update it.",
+   "One person's test, without Apple Account sign-in. Copy the VM before you update it."
+  ],
+  [
+   "If iCloud does not work in a VM upgraded from macOS 14 or earlier, create a new VM from a macOS 15 or later restore image.",
+   "If iCloud fails in a VM upgraded from macOS 14 or earlier, create a new VM from a macOS 15 or later restore image."
+  ],
+  [
+   "You must move your data from the old VM to the new one.",
+   "You must move your data to the new VM."
+  ],
+  [
+   "Probably DeviceCheck in apps inside a macOS VM, because the host requests a certificate through this process during the check.",
+   "Probably DeviceCheck in apps inside a macOS VM."
+  ],
+  [
+   "Probably Apple Account and iCloud sign-in inside a macOS VM, which depend on the VM's identity.",
+   "Probably Apple Account and iCloud sign-in inside a macOS VM, which depend on its identity."
+  ],
+  [
+   "Timeline of guest and host logs that shows when this process asks for a certificate.",
+   "Timeline of guest and host logs showing when this process asks for a certificate."
+  ],
+  [
+   "Guest logs of failed VM attestation, and a test that compares 27.2.1 with 27.3 beta 2.",
+   "Guest logs of failed VM attestation, and a test of 27.2.1 against 27.3 beta 2."
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "writeconfig",
+ "pairs": [
+  [
+   "Privileged helper that makes protected system changes as root on behalf of Apple tools such as System Settings and sysadminctl.",
+   "Makes protected system changes as root for Apple tools such as System Settings and sysadminctl."
+  ],
+  [
+   "It is an XPC service inside Apple's private SystemAdministration framework, so an Apple program that connects to it causes it to start. Researchers describe it as a way to keep privileged operations separate from the programs that need them. Since OS X 10.10.3 it accepts only clients that hold a private Apple entitlement. Its own entitlements cover areas such as privacy permissions, Gatekeeper settings, shared folders and time, but Apple does not document what it does with each one.",
+   "This XPC service in Apple's private SystemAdministration framework starts when an Apple program connects to it. Its entitlements cover areas such as privacy permissions, Gatekeeper settings, shared folders and time, but Apple does not document what it does with each one."
+  ],
+  [
+   "Emil Kvarnhammar brought the service to public attention in 2015 with the rootpipe flaw. OS X 10.10.3 began to require a private entitlement from its clients. OS X 10.10.4 also limited the disk locations that clients may run from.",
+   "Emil Kvarnhammar brought it to public attention in 2015 with the rootpipe flaw. OS X 10.10.3 began to require a private Apple entitlement from clients, and 10.10.4 also limited the disk locations they may run from."
+  ],
+  [
+   "Deleting a user account with sysadminctl. A researcher on macOS 15.5 saw writeconfig carry out a large number of the file deletions.",
+   "Deleting a user account with sysadminctl: a researcher on macOS 15.5 saw it carry out many of the file deletions."
+  ],
+  [
+   "One MacRumors user saw it use about 100% CPU for some 12 hours. We found no confirmed cause.",
+   "Unknown: one MacRumors user saw about 100% CPU for some 12 hours, with no confirmed cause."
+  ],
+  [
+   "Probably, administrative changes that Apple tools hand to it, such as parts of deleting a user account with sysadminctl, would fail or stay incomplete.",
+   "Administrative changes that Apple tools hand to it, such as parts of deleting a user account with sysadminctl, would probably fail or stay incomplete."
+  ],
+  [
+   "Recent look at how sysadminctl uses writeconfig, its entitlements, and file events seen during account deletion.",
+   "Recent look at sysadminctl's use of writeconfig, its entitlements, and file events during account deletion."
+  ],
+  [
+   "Explains the helper's design, its clients, and the entitlement check that Apple added in OS X 10.10.3.",
+   "Explains the helper's design, clients, and OS X 10.10.3 entitlement check."
+  ],
+  [
+   "Patrick Wardle's slides on the rootpipe history and how Apple tightened client checks across two updates.",
+   "Patrick Wardle's slides on rootpipe and how Apple tightened client checks across two updates."
+  ],
+  [
+   "A user report of writeconfig at about 100% CPU for some 12 hours.",
+   "The user report of high CPU use."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "anestoragemaintainer",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Caches/com.apple.aned: Compiled model cache of the Neural Engine, seen on macOS 26.6.2. This process probably works on it, based on its model cache entitlement. No source confirms the link.",
+   "url": "https://gist.github.com/andyoneal/f1227ad5a5583704bb75a49b703b180f",
+   "verdict": "supported",
+   "why": "Section 6.1 gives /Library/Caches/com.apple.aned/<build>/InMemoryModelCache/<proc>/<hash> as the place for compiled .hwx files, on macOS 26.6.2. The link to this process is worded as an inference, and the claim says that no source confirms it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 2/2). Lists the entitlements of the iOS 18 executable, useful for comparison with the macOS one. Quote: iOS18 Executable ANEStorageMaintainer",
+   "url": "https://newosxbook.com/ent.php?exec=ANEStorageMaintainer&osVer=iOS18",
+   "verdict": "supported",
+   "why": "The page has the heading 'iOS18 Executable ANEStorageMaintainer' and lists its entitlements: rootless storage for ane_model_cache and triald, and platform-application. The process is the main subject.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"ANE-REFERENCE.md\" (2026-08-31) is about this process (score 0/2). Long unofficial reference on the Neural Engine in macOS 26.6.2, with its entitlements and cache paths. Quote: com.apple.private.ANEStorageMaintainer.allow | Storage maintainer",
+   "url": "https://gist.github.com/andyoneal/f1227ad5a5583704bb75a49b703b180f",
+   "verdict": "supported",
+   "why": "The gist, created August 31, 2026, is a long unofficial Neural Engine reference for macOS 26.6.2. Its entitlement table has the quoted row, and section 6.1 has the cache path. It only mentions the related entitlement.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"mdaiter/ane: Reverse engineered the Apple Neural Engine\" (null) is about this process (score 0/2). Unofficial notes on the Neural Engine runtime that connect the related entitlement with cache cleanup. Quote: com.apple.private.ANEStorageMaintainer.allow | Storage maintenance | Cache cleanup",
+   "url": "https://github.com/mdaiter/ane",
+   "verdict": "supported",
+   "why": "The README's entitlement table has the quoted row, with the columns Entitlement, Purpose and Required For. The description is fair. The page only mentions the related entitlement.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

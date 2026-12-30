@@ -1,0 +1,53 @@
+{
+ "slug": "mapspushd",
+ "pairs": [
+  [
+   "Background helper for Apple Maps. It shows Maps notifications and manages access to Maps data such as preferences, recent items and favorites.",
+   "Apple Maps helper that shows notifications and manages access to Maps data such as preferences, recent items and favorites."
+  ],
+  [
+   "Apple's man page calls it the Maps application services daemon. It does auxiliary work for the Maps app and related system services, including Report an Issue status updates. It runs as a launchd agent for the logged-in user. Its launchd job also registers services named for iCloud, shared trips and ETA messages.",
+   "Apple's man page calls it the Maps application services daemon, doing auxiliary work for Maps and related system services. It runs as a launchd agent for the logged-in user, and its job also registers services named for iCloud and shared trips."
+  ],
+  [
+   "A user described it on OS X 10.10.3 in 2015, so it existed by then. Its man page is dated August 2017.",
+   "A user described it on OS X 10.10.3 in 2015; its man page is dated August 2017."
+  ],
+  [
+   "Its entitlements allow outgoing connections, Apple push notifications, Apple's device messaging service (IDS) and iCloud key-value storage. It probably uses these for Maps notifications, shared trips and synced data. A user on OS X 10.10.3 reported firewall alerts about it contacting various web servers.",
+   "Its entitlements allow outgoing connections, Apple push notifications, Apple's device messaging service (IDS) and iCloud key-value storage, probably for Maps notifications, shared trips and synced data. A user on OS X 10.10.3 reported firewall alerts about it contacting various web servers."
+  ],
+  [
+   "Opening the Maps app starts the process again if it was not running.",
+   "Opening Maps starts the process if it was not running."
+  ],
+  [
+   "This is one user's report. The cause was not explained, so the update may not help in every case.",
+   "One user's report, cause unexplained; may not help in every case."
+  ],
+  [
+   "Quit Maps, then quit mapspushd in Activity Monitor. One user said it usually stayed away until Maps was opened again.",
+   "Quit Maps, then quit mapspushd in Activity Monitor. One user said it usually stayed away until Maps was reopened."
+  ],
+  [
+   "Maps notifications and data updates may be interrupted. The process comes back when Maps opens, so this is only temporary.",
+   "Temporary; may interrupt Maps notifications and data updates."
+  ],
+  [
+   "Maps notifications, such as Report an Issue status updates, would probably not appear.",
+   "Maps notifications, such as Report an Issue status updates, would probably stop."
+  ],
+  [
+   "Maps would probably have trouble with preferences, recent items or favorites, because this process coordinates access to some of that data.",
+   "Maps would probably have trouble with preferences, recent items or favorites."
+  ],
+  [
+   "Shared ETA messages would probably not be handled, because its launchd job registers a wake service for Maps ETA messages.",
+   "Shared ETA messages would probably not be handled, because its launchd job registers a wake service for them."
+  ],
+  [
+   "A user's account of high CPU on several Macs with macOS 13.4, and what changed after 13.5.",
+   "A user's account of high CPU on several Macs with macOS 13.4, and the change after 13.5."
+  ]
+ ]
+}

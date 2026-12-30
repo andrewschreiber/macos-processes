@@ -1,0 +1,146 @@
+{
+ "slug": "fskit_agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Per-user helper for FSKit, Apple's system for file systems that run as app extensions. It tells fskitd which file system modules are available and enabled, and launches them on request.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user, next to the fskitd daemon. App extensions and their enabled state belong to one user, so each user's choices are reported separately. The man page calls it the support agent for third-party extensions. The file system code itself is in the modules, not in this agent.",
+ "features": [
+  "File System Extensions in System Settings",
+  "Third-party file system apps that use FSKit",
+  "macFUSE volumes mounted with the FSKit backend"
+ ],
+ "busy": [
+  {
+   "trigger": "fskitd asks it to list the user's file system modules or to launch one, for example when a volume is mounted.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a file system extension switch stays off and ignores clicks, open Login Items & Extensions in System Settings, switch to the By Category view, and turn it on under File System Extensions.",
+   "risk": "Turning it on lets that third-party module handle volumes for your user account. Enable only modules you trust.",
+   "basis": "reported",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1194"
+  },
+  {
+   "step": "If a third-party volume stops mounting after its app was updated, check that the app's module is still on under File System Extensions. One developer saw the agent drop a module during an update.",
+   "risk": "Checking changes nothing. Turning the module on lets it handle volumes for your account again.",
+   "basis": "reported",
+   "source_url": "https://github.com/rmantilla13/onyxfs/pull/97"
+  },
+  {
+   "step": "If a module works for one user but not another, log in as the other user and enable it there too. Enablement is per user.",
+   "risk": "The module then becomes active for that account as well.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/808594"
+  }
+ ],
+ "setting": "System Settings > General > Login Items & Extensions > File System Extensions. This turns individual modules on or off for the current user. It does not turn off the agent.",
+ "breaks": [
+  {
+   "what": "fskitd would not get this user's list of available and enabled modules, and could not have modules launched through the agent. Volumes that need a third-party FSKit module would probably not mount.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.fskit.fskit_agent.plist",
+   "note": "The launchd job, as listed in the man page.",
+   "source_url": null
+  },
+  {
+   "path": "~/Library/Group Containers/group.com.apple.fskit.settings/enabledModules.plist",
+   "note": "Stores which file system modules this user has enabled, according to an Apple engineer on the developer forums.",
+   "source_url": "https://developer.apple.com/forums/thread/808594"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated March 7, 2024. Apple lists the public FSKit framework as available from macOS 15.4. An Apple engineer said macOS 26.5 improved how fskitd stays in sync with the LaunchServices database.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/macfuse/macfuse/issues/1194",
+   "title": "FSKit: File System Extensions toggles remain off and ignore clicks on macOS 26.6.2",
+   "site": "GitHub (macFUSE)",
+   "date": "2026-08-30",
+   "adds": "Maintainer explains with logs why the switch fails in one view and works in By Category.",
+   "quote": "Code=1 is EPERM, so the request reaches fskitd but is rejected.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/786270",
+   "title": "How can I get the system to use my FSModule for probing?",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Compares module counts in the fskit_agent and fskitd logs to find where a module goes missing.",
+   "quote": "but fskitd is only finding 2 modules (which leads to the failure you're seeing)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/808594",
+   "title": "Enable FSKit module globally pre-login",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Apple engineer explains why modules are enabled per user and where that choice is stored.",
+   "quote": "app extensions are fundamentally scoped to a given user",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/rmantilla13/onyxfs/pull/97",
+   "title": "Onyx for Mac: drives stay disks across updates, and the fallback is never silent",
+   "site": "GitHub (onyxfs)",
+   "date": "2026-09-30",
+   "adds": "Developer notes, from his own logs, on how an app update can make the agent forget an enabled module.",
+   "quote": "fskit_agent keeps switched-on modules by bundle id",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/831396",
+   "title": "AppEx lifecycle improvements",
+   "site": "Apple Developer Forums",
+   "date": "2026-06",
+   "adds": "Apple staff answer on stale extension registrations, per-user state and mounting as root.",
+   "quote": "AppEx state is per-user. In fact, root's LaunchServices database is typically very empty, containing only system applications.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/HuanchuanTech/xlinuxfs/issues/1",
+   "title": "fskit_agent / enabledModules.plist In-Memory Cache Desync & Dirty ext4 Superblock Handling",
+   "site": "GitHub (xlinuxfs)",
+   "date": "2026-08-25",
+   "adds": "One user's theory about stale enablement state. The maintainer recommends the normal enablement flow instead of the script.",
+   "quote": "running pkill -9 fskit_agent alone causes cfprefsd to write back the stale in-memory array",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

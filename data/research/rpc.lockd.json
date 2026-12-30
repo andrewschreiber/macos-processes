@@ -1,0 +1,146 @@
+{
+ "slug": "rpc.lockd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles file and record locks for NFS network shares, both when the Mac connects to a share and when it serves one.",
+ "summary_basis": "documented",
+ "role": "launchd starts it when the NFS client or the NFS server needs locking. It usually works with rpc.statd, which monitors the hosts that hold locks, and it makes sure that service is running. NFS versions 2 and 3 need this separate lock protocol, called NLM. NFS version 4 has locking built into its own protocol.",
+ "features": [
+  "NFS network shares mounted on the Mac",
+  "NFS file sharing from the Mac (nfsd)",
+  "File locking by apps that open files on an NFS share"
+ ],
+ "busy": [
+  {
+   "trigger": "An app requests file locks on a mounted NFS share, or NFS clients request locks from this Mac.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html"
+  },
+  {
+   "trigger": "On a Mac server with Mac OS X 10.6.5, one user saw it take all CPU power while NFS clients froze. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/2668532"
+  },
+  {
+   "trigger": "The host monitor cache is set to zero. Each lock and unlock then needs extra traffic with the client's rpc.statd.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html"
+  }
+ ],
+ "normal": "It runs only while NFS needs locking. By default it stays for 180 seconds after the last NFS mount that needs locks is unmounted, or after the NFS server stops.",
+ "fixes": [
+  {
+   "step": "For \"lockd not responding\", check for a firewall or NAT on or between the client and the server that blocks the lock traffic.",
+   "risk": "Checking changes nothing. Opening the firewall exposes more network services on that computer.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/1885518"
+  },
+  {
+   "step": "Set a fixed port with nfs.lockd.port in /etc/nfs.conf, so that a firewall rule can match it. By default lockd uses any available port.",
+   "risk": "Locking can fail if another service already uses that port. rpc.statd has its own setting, nfs.statd.port.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  },
+  {
+   "step": "Mount the NFSv2 or NFSv3 share with the locallocks option, so that locks are handled on the Mac and not on the server.",
+   "risk": "The server and other clients do not know about these locks. Two computers can change the same file at once and damage it.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/mount_nfs.8.html"
+  },
+  {
+   "step": "Raise nfs.lockd.verbose in /etc/nfs.conf to log lock requests while you look for the cause.",
+   "risk": "Higher levels write much more to the log. Set it back to 0 afterward.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  }
+ ],
+ "setting": "Per NFSv2 or NFSv3 mount: use the mount_nfs option nolocks (no locking) or locallocks (locks stay on this Mac). For a default, set nfs.client.mount.options in /etc/nfs.conf.",
+ "breaks": [
+  {
+   "what": "File locks shared with the server on NFSv2 and NFSv3 mounts. Apps that lock files there can wait or fail.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Lock requests from NFSv2 and NFSv3 clients when this Mac is the NFS server.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/run/lockd.pid",
+   "note": "Process ID of the current lockd daemon.",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html"
+  },
+  {
+   "path": "/etc/nfs.conf",
+   "note": "NFS configuration file. The nfs.lockd options set the port, transport, grace period, logging and shutdown delay.",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.lockd.plist",
+   "note": "The launchd job that starts the daemon.",
+   "source_url": "https://leancrew.com/all-this/man/man8/rpc.lockd.html"
+  }
+ ],
+ "network": "Exchanges lock requests with NFS servers and clients. It accepts TCP and UDP on any available port unless nfs.lockd.port is set. It contacts other hosts over UDP by default.",
+ "mdm": [],
+ "history": "The man page says that a version of rpc.lockd appeared in SunOS 4. It does not say when it came to macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/1885518",
+   "title": "NFS volume, lockd not responding",
+   "site": "Apple Community",
+   "date": "2009",
+   "adds": "Explains how to tell a firewall problem from a fault in the server's lock daemon.",
+   "quote": "almost always due to a firewall or NAT on/between the two systems that is keeping the communications from working correctly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/2668532",
+   "title": "rpc.lockd CPU usage over the top",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A Mac OS X 10.6.5 server case with high CPU, frozen clients and log lines. It has no confirmed fix.",
+   "quote": "rpc.lockd CPU usage over the top",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251670551",
+   "title": "lockd not responding",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A Catalina user whose NFS mount worked only with the Mac firewall off, even with the daemons allowed.",
+   "quote": "despite allowing incoming connections to rpc.lockd, rpc.statd, rpcbind and rpcinfo",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mauserrifle.nl/linux/osx-and-linux-nfs-shares/",
+   "title": "OSX and Linux NFS shares",
+   "site": "Mauserrifle.nl",
+   "date": "2010-06-03",
+   "adds": "Shows the kernel log message on a Leopard client of a Debian server, and the nolocks workaround.",
+   "quote": "kernel[0]: nfs server SERVER:/path: lockd not responding",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

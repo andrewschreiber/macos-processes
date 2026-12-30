@@ -1,0 +1,21 @@
+{
+ "slug": "usermanagerhelper",
+ "pairs": [
+  [
+   "Probably a per-user helper for Apple's user account management that handles keychain items for the logged-in user. Apple does not document it.",
+   "Probably a per-user helper for Apple's user account management that handles the logged-in user's keychain items. Undocumented by Apple."
+  ],
+  [
+   "launchd defines it as an agent, so it runs as the logged-in user and not as root. Other processes can reach it through the Mach service com.apple.usermanagerhelper. It has a keychain access group entitlement and links the Security framework, which suggests keychain work. No source found explains its exact task or confirms a link to the usermanagerd daemon.",
+   "A launchd agent, it runs as the logged-in user, not root, and is reachable through the Mach service com.apple.usermanagerhelper. Its keychain access group entitlement and Security framework link suggest keychain work, but no source found explains its exact task or confirms a link to the usermanagerd daemon."
+  ],
+  [
+   "It is at least as old as macOS 10.15 Catalina. A public list of launchd services generated on that version includes its launch agent. The version that introduced it is not known.",
+   "It dates back to at least macOS 10.15 Catalina, where a public list of launchd services includes its agent; the version that introduced it is not known."
+  ],
+  [
+   "Shows the launch agent and its plist path already present in macOS 10.15, with no man page.",
+   "Shows the launch agent and its plist path in macOS 10.15, with no man page."
+  ]
+ ]
+}

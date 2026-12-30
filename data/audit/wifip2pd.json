@@ -1,0 +1,87 @@
+{
+ "slug": "wifip2pd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Wi-Fi slows or latency spikes, turn AirDrop off and compare. One user on a macOS 27.2 beta said this stopped the spikes while AWDL stayed active. The report does not name wifip2pd. Risk: Nearby devices cannot send files to the Mac with AirDrop while it is off.",
+   "url": "https://developer.apple.com/forums/thread/847171",
+   "verdict": "unreachable",
+   "why": "Three attempts returned only a browser verification page or HTTP 429. No forum post text could be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "AirDrop transfers over direct Wi-Fi would probably fail, because developers describe the daemon as a stage in the AirDrop path.",
+   "url": "https://github.com/Harshshah6/awdl-monitor",
+   "verdict": "overstated",
+   "why": "The README lists wifip2pd as a stage in an 'AWDL Pipeline Probe', before sharingd/rapportd. It is one project, and it calls this the AWDL pipeline, not the AirDrop path.",
+   "fix": "AirDrop transfers over direct Wi-Fi would probably fail, because one monitoring tool lists the daemon as a stage in the AWDL path.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowAirDrop: When false, users cannot use AirDrop. Available on macOS 10.13 and later. Apple does not say that it stops this daemon.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/restrictions",
+   "verdict": "supported",
+   "why": "The cited page rendered without body text, but Apple's JSON data for the same page says 'If false, the system disables AirDrop' and lists macOS 10.13+. The part of the data that was read, including this entry, does not mention the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Watch Auto Unlock: what is missing, and a plan to find out\" (2026-11-20) is about this process (score 1/2). Shows wifip2pd log messages about the awdl0 MAC address, on a Mac using a third-party Wi-Fi driver. Quote: wifip2pd now logs Successfully updated awdl0 MAC address",
+   "url": "https://github.com/retropineaple/ForbiddenItlwm/issues/85",
+   "verdict": "supported",
+   "why": "The title, date and quote match. A tester's comment reports the wifip2pd log message on a Mac running the third-party ForbiddenItlwm driver. The issue also analyzes wifip2pd's ioctls, but its main subject is Auto Unlock.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MT7922 + AMD + 26.7.3: AirDrop data never flows over awdl0\" (2026-11-21) is about this process (score 1/2). Traces an AirDrop failure to missing awdl0 network entries. Applies to a third-party driver, not Apple Wi-Fi hardware. Quote: Adding the route alone did not help, because wifip2pd did not create the neighbour.",
+   "url": "https://github.com/Dino-VN/MtkWireless/issues/10",
+   "verdict": "supported",
+   "why": "The date and quote match. The issue gives the root cause as a missing awdl0 route and neighbour entry, with a third-party MediaTek driver. wifip2pd is discussed as one part of the failure.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"AWDL Monitor\" (null) is about this process (score 1/2). Shows where the daemon sits among the AirDrop components, and offers a tool that reads their logs. Quote: sharingd, wifip2pd, rapportd, airportd, and bluetoothd",
+   "url": "https://github.com/Harshshah6/awdl-monitor",
+   "verdict": "supported",
+   "why": "The README places wifip2pd between awdl0 and sharingd/rapportd, and says the tool streams logs for the five daemons quoted.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

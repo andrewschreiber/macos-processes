@@ -1,0 +1,61 @@
+{
+ "slug": "airplayuiagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowAirPlayIncomingRequests (com.apple.applicationaccess): If false, the system disables incoming AirPlay requests. Available from macOS 12.3, not allowed with User Enrollment. Apple's text does not name this process.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "Apple's YAML says that if false, the system disables incoming AirPlay requests. It lists macOS 12.3 and forbids the key for user enrollments. AirPlayUIAgent is not named anywhere in the file.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"AirPlayUIAgent keeps popping up whenever i wake my M2 MacBook air\" (null) is about this process (score 2/2). A user sees its prompt at every wake or login. Seen only in search results; the page did not open. Quote: AirPlayUIAgent keeps popping up whenever i wake my M2 MacBook air",
+   "url": "https://discussions.apple.com/thread/255785662",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, which does not show the thread. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"AirPlayUIAgent wants to use your confiden… - Apple Community\" (null) is about this process (score 2/2). A user asks about its keychain prompt for an Apple TV item. Seen only in search results. Quote: AirPlayUIAgent wants to use your confiden…",
+   "url": "https://discussions.apple.com/thread/251775929",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, which does not show the thread. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What is AirPlayUIAgent task i see running in activity monitor?\" (null) is about this process (score 2/2). A user asks if it is tied to brief screen dimming. Seen only in search results; no confirmed answer. Quote: What is AirPlayUIAgent task i see running in activity monitor?",
+   "url": "https://discussions.apple.com/thread/251539349",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, which does not show the thread. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

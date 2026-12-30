@@ -1,0 +1,17 @@
+{
+ "slug": "musicd",
+ "pairs": [
+  [
+   "Probably the background service behind MusicKit, the Apple framework that lets apps use Apple Music and the user's music library.",
+   "Probably the background service behind MusicKit, Apple's framework for app access to Apple Music and the user's music library."
+  ],
+  [
+   "It ships inside MusicKit.framework and runs as a launchd daemon under root, offering the Mach service com.apple.musicd. It links the MusicLibrary and iTunesCloud frameworks. Its entitlements cover Apple account access, Apple media services and outgoing network connections. No public Apple description of its exact job was found.",
+   "It ships inside MusicKit.framework, runs as a root launchd daemon offering the Mach service com.apple.musicd, and links the MusicLibrary and iTunesCloud frameworks. Its entitlements cover Apple account access and Apple media services, but no public Apple description of its exact job was found."
+  ],
+  [
+   "It holds the com.apple.security.network.client entitlement, which allows outgoing connections. Its destinations are not documented. Its media services and iTunesCloud ties suggest Apple's media servers, but this is an inference.",
+   "The com.apple.security.network.client entitlement allows outgoing connections. Destinations are undocumented; its media services and iTunesCloud ties suggest Apple's media servers, but this is an inference."
+  ]
+ ]
+}

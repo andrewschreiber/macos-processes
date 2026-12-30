@@ -1,0 +1,49 @@
+{
+ "slug": "passcodesettingssubscriber",
+ "pairs": [
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Published macOS Sequoia logs list it among the configuration subscriber plugins of the remote management system. In those logs it fetches configurations of the type com.apple.configuration.passcode.settings, then runs a passcode applicator in device scope and in user scope. Apple documents that configuration type as the declaration for passcode policy, but does not describe this process.",
+   "This XPC service in Apple's private RemoteManagement framework appears in published macOS Sequoia logs as a configuration subscriber plugin, fetching com.apple.configuration.passcode.settings configurations and then running a passcode applicator. Apple documents that type as the declaration for passcode policy, but does not describe this process."
+  ],
+  [
+   "In published macOS Sequoia logs, each pass writes a \\\"starting processing\\\" line and a \\\"finished processing\\\" line well under a second apart. A start line with no finish line would differ from that sample.",
+   "In published macOS Sequoia logs, each pass writes \\\"starting processing\\\" and \\\"finished processing\\\" lines well under a second apart; a start without a finish would differ from that sample."
+  ],
+  [
+   "The remote management system processes passcode configurations. Published logs show a separate pass for device scope and for user scope.",
+   "The remote management system processes passcode configurations, in separate passes for device and user scope in published logs."
+  ],
+  [
+   "To see what it did, run in Terminal: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for lines that name PasscodeSettingsSubscriber.",
+   "To see what it did, run in Terminal: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for PasscodeSettingsSubscriber."
+  ],
+  [
+   "It only reads the log and changes nothing. Some values appear as <private>.",
+   "Read-only; some values appear as <private>."
+  ],
+  [
+   "Changing the declaration changes the password rules on every Mac that receives it. Apple warns that regular expression mistakes can make a policy impossible to satisfy.",
+   "Changes the rules on every Mac that receives the declaration; Apple warns that regular expression mistakes can make a policy impossible to satisfy."
+  ],
+  [
+   "New or changed passcode rules sent as declarations would probably not be applied to the Mac.",
+   "New or changed passcode declarations would probably not be applied."
+  ],
+  [
+   "Sets the minimum number of characters in the password, from 0 to 16. This declaration type needs macOS 13 or later.",
+   "Sets the minimum password length, from 0 to 16 characters. This declaration type needs macOS 13 or later."
+  ],
+  [
+   "Sets the longest idle time before the device locks. On macOS it is translated into screen saver settings.",
+   "Sets the longest idle time before the device locks, translated into screen saver settings on macOS."
+  ],
+  [
+   "Forces a password reset at the user's next authentication. In system scope it applies to all users. Needs macOS 13.1 or later.",
+   "Forces a password reset at the next authentication, for all users in system scope. Needs macOS 13.1 or later."
+  ],
+  [
+   "Shows full log output with this process at work, and the commands to collect the same logs.",
+   "Shows full log output of this process and the commands to collect it."
+  ]
+ ]
+}

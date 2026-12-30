@@ -1,0 +1,53 @@
+{
+ "slug": "newaliases",
+ "pairs": [
+  [
+   "Rebuilds the mail alias database that Postfix, the mail server built into macOS, uses to redirect mail addressed to local accounts.",
+   "Rebuilds the mail alias database that Postfix, macOS's built-in mail server, uses to redirect mail addressed to local accounts."
+  ],
+  [
+   "A TidBITS Talk user says it should not run at all unless you are modifying /etc/postfix/aliases. The same post says it also runs when /etc/aliases.db is missing.",
+   "A TidBITS Talk user says it should not run at all unless you are modifying /etc/postfix/aliases or /etc/aliases.db is missing."
+  ],
+  [
+   "The database is rebuilt from the current alias file, so a mistake in that file changes where local mail goes.",
+   "A mistake in the alias file changes where local mail goes."
+  ],
+  [
+   "If it runs repeatedly, check that /etc/aliases.db exists after a run. The job is reported to start whenever that file is missing.",
+   "If it runs repeatedly, check that /etc/aliases.db exists after a run, since a missing file is reported to start the job."
+  ],
+  [
+   "None from looking. This only checks one possible cause.",
+   "None from looking; checks only one possible cause."
+  ],
+  [
+   "Edits to the alias file do not reach the indexed database that the mail system uses for lookups.",
+   "Alias file edits do not reach the database the mail system uses for lookups."
+  ],
+  [
+   "Text file with the aliases. The command reads it as input.",
+   "Text file of aliases that the command reads."
+  ],
+  [
+   "Indexed database that the command generates.",
+   "Indexed database the command generates."
+  ],
+  [
+   "The launchd job that runs the command.",
+   "Launchd job that runs the command."
+  ],
+  [
+   "Walks through the Postfix launchd jobs and explains why the main Postfix process may start.",
+   "Covers the Postfix launchd jobs and why the main Postfix process may start."
+  ],
+  [
+   "Shows an admin's mail server setup that leaves Apple's Postfix jobs running.",
+   "An admin's mail server setup that leaves Apple's Postfix jobs running."
+  ],
+  [
+   "Explains the alias file format and the settings that select which databases are updated.",
+   "Explains the alias file format and the settings for which databases are updated."
+  ]
+ ]
+}

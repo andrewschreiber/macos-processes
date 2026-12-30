@@ -1,0 +1,56 @@
+{
+ "slug": "tracd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the trusted link between the Mac and secure accessories, such as a Magic Keyboard with Touch ID.",
+ "summary_basis": "inferred",
+ "role": "tracd is a launchd daemon that runs as root and is kept alive. It offers a Mach service named com.apple.TrustedAccessory.XPC, and its entitlements give it access to protected input (HID) devices. A third-party glossary lists it with TrustedAccessory.framework under connections to a Secure Enclave outside the main chip. Linux developers traced a macOS \"trusted-accessory daemon\" while studying the Magic Keyboard with Touch ID, but they did not name tracd, so the match is an inference.",
+ "features": [
+  "Magic Keyboard with Touch ID (inferred)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Touch ID on an external Magic Keyboard may stop pairing or working. No source confirms this for tracd.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A glossary copy posted in October 2022 already lists the com.apple.tracd launchd service, so it is not new in macOS 27. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/extratone/44d3919bff9b755cb364decf1595d049",
+   "title": "Apple Internals (glossary copy)",
+   "site": "gist.github.com",
+   "date": "2022-10-04",
+   "adds": "The only page found that names com.apple.tracd. It lists it with TrustedAccessory.framework under RemoteXPC.",
+   "quote": "RemoteServiceDiscovery.framework, TrustedAccessory.framework; launchd service: com.apple.remoted, com.apple.tracd;",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/aurora-silicon/linux/pull/1810",
+   "title": "Magic Keyboard with Touch ID: Touch ID channel on USB, trusted-accessory client and pairing relay",
+   "site": "github.com",
+   "date": "2026-11-13",
+   "adds": "Describes how macOS 27 talks to the keyboard when it connects and pairs. It does not name tracd.",
+   "quote": "macOS unified-log traces of the trusted-accessory daemon and driver on the same Mac (report IDs, lengths and order).",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

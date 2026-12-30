@@ -1,0 +1,108 @@
+{
+ "slug": "audioanalyticsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects and analyzes audio usage data for audio diagnostics and usage reporting, for users who have opted in to reporting.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a launch agent, but on macOS 27.3 its launchd job is a daemon that runs as root. It offers the Mach service com.apple.audioanalyticsd to other processes. The man page says it has no configuration options and that users should not run it manually. A developer reports that audio playback calls in sandboxed apps can log an error that names this service.",
+ "features": [
+  "Share Mac Analytics",
+  "Audio playback in apps"
+ ],
+ "busy": [
+  {
+   "trigger": "One MacBook Air user reported it near 99% CPU after upgrading to macOS Sonoma 14.4. Quitting apps did not stop it. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255532304"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For high CPU use, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. A forum reply suggested this as a guess, and nobody is known to have confirmed it.",
+   "risk": "Your Mac stops sharing analytics with Apple, including crash and usage information that is not about audio.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255532304"
+  },
+  {
+   "step": "App developers: if a sandboxed app logs that com.apple.audioanalyticsd is missing from its mach-lookup exceptions, do not count on adding the exception. One project reports that it fails App Store Connect validation with error 90285.",
+   "risk": "The message stays in the log. One developer says it does not significantly hinder playback, but worries about App Store review.",
+   "basis": "reported",
+   "source_url": "https://github.com/jessiegibson/deep-state/pull/30"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This opts out of reporting. No source confirms that the process then stops running.",
+ "breaks": [
+  {
+   "what": "Probably only the audio usage and diagnostic reporting described in the man page. No source found has tested what else depends on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "If false, the device does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. Apple's entry does not name audioanalyticsd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated 2022. A user reported the process on macOS Sonoma 14.4. The release that first included it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://note.com/acerola_software/n/n0a1d0cc6e473?hl=en",
+   "title": "MGL Weekly Report #118 - Audio Playback Issues in Sandboxed macOS Apps",
+   "site": "note.com",
+   "date": "2026-05-10",
+   "adds": "A developer traces the sandbox error to specific audio API calls and lists the workarounds that failed.",
+   "quote": "setting an exception for this audioanalyticsd does not necessarily solve the problem.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255532304",
+   "title": "MacBook after macOS Sonoma update, \"audio…",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "The one user report found of high CPU use by this process, on Sonoma 14.4.",
+   "quote": "MacBook after macOS Sonoma update, \"audio…",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/jessiegibson/deep-state/pull/30",
+   "title": "Correct audioanalyticsd entitlement guidance in status and runbook",
+   "site": "GitHub",
+   "date": "2026-08-04",
+   "adds": "A project removed the sandbox exception for this service after an App Store Connect validation error.",
+   "quote": "fails App Store Connect validation with error 90285",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://inframac.run/services/com.apple.audioanalyticsd",
+   "title": "com.apple.audioanalyticsd - inframac",
+   "site": "inframac.run",
+   "date": null,
+   "adds": "Service catalog entry for server admins, with a note on SIP limits when turning services off.",
+   "quote": "Collects the audio usage data, for the accounts that share analytics.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

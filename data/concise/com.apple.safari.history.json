@@ -1,0 +1,109 @@
+{
+ "slug": "com.apple.safari.history",
+ "pairs": [
+  [
+   "Probably manages Safari's browsing history for the logged-in user and keeps it in sync with other Apple devices through iCloud.",
+   "Probably manages the logged-in user's Safari history and syncs it with other Apple devices through iCloud."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It offers a history service and a cloud history push service to other processes. Its entitlements cover CloudKit, push notifications and Safari's protected storage, which fits history sync. Apple has no man page for it, and this research found no Apple page that describes it.",
+   "This launchd agent offers a history service and a cloud history push service to other processes. Apple has no man page for it, and this research found no Apple page that describes it."
+  ],
+  [
+   "User reports about its memory use go back at least to the OS X El Capitan era.",
+   "User reports about its memory use date back at least to OS X El Capitan."
+  ],
+  [
+   "To turn off iCloud sync for Safari on macOS 15 or later: System Settings > Apple Account > iCloud > Saved to iCloud > See All > Safari. This does not turn off local history.",
+   "To stop iCloud sync for Safari on macOS 15 or later, but not local history: System Settings > Apple Account > iCloud > Saved to iCloud > See All > Safari."
+  ],
+  [
+   "Its entitlements and Mach services point to iCloud (CloudKit) for history sync and to Apple's push service for change notices. Apple says that Safari history in iCloud is end-to-end encrypted.",
+   "Entitlements and Mach services point to iCloud (CloudKit) for sync and Apple's push service for change notices. Apple says Safari history in iCloud is end-to-end encrypted."
+  ],
+  [
+   "Safari's iCloud sync. A user with Safari 17.1 on macOS 13.6.1 saw memory and CPU saturated, and tied it to this sync. Other users dispute that it is the usual cause.",
+   "Safari's iCloud sync, according to a user with Safari 17.1 on macOS 13.6.1 who saw memory and CPU saturated. Other users dispute that it is the usual cause."
+  ],
+  [
+   "Opening Safari 18.2 on macOS 15.2, even with no tabs. One user saw memory climb from about 15 GB to over 60 GB, and suspected the 1Password extension without proof.",
+   "Opening Safari 18.2 on macOS 15.2, even with no tabs. One user saw memory climb from about 15 GB to over 60 GB and suspected the 1Password extension without proof."
+  ],
+  [
+   "A large history database. A user in the forum says that the database needs more processing as it grows.",
+   "A large history database, which needs more processing as it grows, according to a forum user."
+  ],
+  [
+   "Turn Safari off in iCloud settings and see if the load stops. Some users say that this ended the problem.",
+   "Turn Safari off in iCloud settings, which some users say ended the problem."
+  ],
+  [
+   "Safari data such as history, bookmarks, Reading List and Tab Groups stops syncing on this Mac.",
+   "Safari history, bookmarks, Reading List, Tab Groups and other data stop syncing on this Mac."
+  ],
+  [
+   "Quit Safari, then move the files that start with History from ~/Library/Safari to a backup folder. Safari creates new ones. This helped some users, but not the user with Safari 18.2.",
+   "Quit Safari, then move the files that start with History from ~/Library/Safari to a backup folder; Safari creates new ones. This helped some users, but not the one with Safari 18.2."
+  ],
+  [
+   "Local history is gone from Safari unless it syncs back from iCloud. Keep the moved files until you are sure.",
+   "Local history is lost from Safari unless iCloud restores it. Keep the moved files until you are sure."
+  ],
+  [
+   "If you use the 1Password extension for Safari, remove it and install it again. One user did this and also reinstalled macOS 15.2. Memory then stayed under 10 MB.",
+   "Reinstall the 1Password extension for Safari if you use it. After one user did this and also reinstalled macOS 15.2, memory stayed under 10 MB."
+  ],
+  [
+   "Password filling in Safari is unavailable until the extension is back. The user could not prove that the extension was the cause.",
+   "No password filling in Safari until the extension is back. The user could not prove it was the cause."
+  ],
+  [
+   "Safari may show an empty or outdated history, and new visits may not be saved.",
+   "Safari may show empty or outdated history and may not save new visits."
+  ],
+  [
+   "History changes may not sync between this Mac and other devices that use iCloud for Safari.",
+   "History may not sync with other devices that use iCloud for Safari."
+  ],
+  [
+   "SQLite database with Safari's visited pages. That this process manages it is an inference.",
+   "SQLite database of visited pages. That this process manages it is an inference."
+  ],
+  [
+   "Write-ahead log. It can hold recent visits that are not in the main database yet.",
+   "Write-ahead log, which can hold recent visits not yet in the main database."
+  ],
+  [
+   "Shared memory file for the database. Examiners should collect all three files together.",
+   "Shared memory file. Examiners should collect all three files together."
+  ],
+  [
+   "If false, users cannot clear browsing history in Safari. Apple's schema lists it for macOS 26.0 and later.",
+   "If false, users cannot clear Safari history. Apple's schema lists it for macOS 26.0 and later."
+  ],
+  [
+   "A user's tests on an M4 Mac mini: Safe Mode, database removal and an extension reinstall.",
+   "One user's M4 Mac mini tests: Safe Mode, database removal and extension reinstall."
+  ],
+  [
+   "Report in French from macOS 13.6.1 that links the load to iCloud sync for Safari.",
+   "French report from macOS 13.6.1 linking the load to Safari's iCloud sync."
+  ],
+  [
+   "Long thread about high CPU use, with the workaround of moving the history files.",
+   "Long thread on high CPU use, with the workaround of moving the history files."
+  ],
+  [
+   "More reports of high CPU use by this process.",
+   "More reports of high CPU use."
+  ],
+  [
+   "An early report of high memory use, from the El Capitan era.",
+   "Early report of high memory use, from the El Capitan era."
+  ],
+  [
+   "Describes the database tables and deletion records for examiners. It does not name this process.",
+   "Describes database tables and deletion records for examiners, without naming this process."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "remoted",
+ "pairs": [
+  [
+   "Discovers remote devices and services for macOS. It is the Remote Service Discovery daemon, and it holds connections to devices such as a paired iPhone.",
+   "Remote Service Discovery daemon: finds remote devices and services, and holds connections to devices such as a paired iPhone."
+  ],
+  [
+   "launchd runs it as root and keeps it alive. According to the pymobiledevice3 project, local processes register services with it for clients on other devices, and can ask it to look for newly connected devices. When it finds a device, it opens a RemoteXPC connection and gets the list of services the device offers. Its Mach service names and entitlements also refer to CoreDevice and virtualization, but no source found explains the virtualization part.",
+   "launchd runs it as root and keeps it alive; according to pymobiledevice3, local processes register services with it for clients on other devices and can ask it to look for newly connected devices. Its Mach service names and entitlements also refer to CoreDevice and virtualization, but no source found explains the virtualization part."
+  ],
+  [
+   "The man page is dated August 26, 2019. The pymobiledevice3 project reports that from iOS 17, developer services that once went through lockdownd are reached through remoted.",
+   "The man page is dated August 26, 2019. pymobiledevice3 reports that from iOS 17, developer services that once went through lockdownd are reached through remoted."
+  ],
+  [
+   "One MacRumors user saw it send and receive small packets every few seconds with sharing turned off. A reply called it a standard part of macOS. Another user saw no network activity from it on an older Mac.",
+   "One MacRumors user saw small packets sent and received every few seconds with sharing off; a reply called it a standard part of macOS. Another user saw no network activity from it on an older Mac."
+  ],
+  [
+   "Connects to the service discovery endpoint of Apple devices that it finds, to get their list of services. The pymobiledevice3 project reports that it browses with Bonjour and that the device port is 58783. With newer iPhones the connection can run through a tunnel.",
+   "Opens a RemoteXPC connection to the service discovery endpoint of Apple devices it finds, to list their services. pymobiledevice3 reports that it browses with Bonjour and that the device port is 58783. With newer iPhones the connection can run through a tunnel."
+  ],
+  [
+   "pymobiledevice3 opens a discovery connection to the same iPhone with the identity of remoted. The device drops the connection from remoted, which reconnects about a second later. This can repeat for a few rounds.",
+   "pymobiledevice3 opens a discovery connection to the same iPhone with the identity of remoted. The device drops remoted, which reconnects about a second later; this can repeat for a few rounds."
+  ],
+  [
+   "To force remoted to reconnect to a device, for example to see the tunnel details in the log, run: sudo pkill -9 remoted.",
+   "To force a reconnect to a device, for example to see tunnel details in the log, run: sudo pkill -9 remoted."
+  ],
+  [
+   "It probably drops the current device connections, so a debug session or a file transfer to a device may fail.",
+   "Probably drops current device connections, so a debug session or file transfer may fail."
+  ],
+  [
+   "If you use pymobiledevice3, update to a version that includes pull request 1995. It stops the tool from competing with remoted for the device connection.",
+   "Update pymobiledevice3 to a version that includes pull request 1995, which stops it from competing with remoted for the device connection."
+  ],
+  [
+   "The userspace tunnel becomes the default on macOS. The web inspector check then returns unknown unless you use --native.",
+   "Userspace tunnel becomes the default on macOS; the web inspector check then returns unknown without --native."
+  ],
+  [
+   "When remoted loses its connection to an iPhone and stops reconnecting, devicectl has incomplete device information until remoted restarts.",
+   "If remoted loses its iPhone connection and stops reconnecting, devicectl has incomplete device information until remoted restarts."
+  ],
+  [
+   "Explains, with test results, why the iPhone connection of remoted drops and why devicectl then loses device details.",
+   "Test results on why the iPhone connection drops and devicectl then loses device details."
+  ],
+  [
+   "Describes the protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17.",
+   "Protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17."
+  ],
+  [
+   "Explains how to find the remoted connection to a device tunnel, and why netstat can hide it on macOS 27.2.1.",
+   "How to find the remoted connection to a device tunnel, and why netstat can hide it on macOS 27.2.1."
+  ]
+ ]
+}

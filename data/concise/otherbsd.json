@@ -1,0 +1,21 @@
+{
+ "slug": "otherbsd",
+ "pairs": [
+  [
+   "Starts launchd jobs that launchd cannot find directly, including launch agents in a user's home folder and login items.",
+   "Hands launchd the jobs it cannot find directly, including login items and launch agents in a user's home folder."
+  ],
+  [
+   "Apple's man page calls it the \"Other Bootstrapper Daemon\". It hands jobs to launchd that launchd does not look up itself \"for layering reasons\". On macOS 27.3 it is a launchd agent that runs as the logged-in user. It links the BackgroundTaskManagement framework and has an entitlement named for bootstrapping login items.",
+   "Apple's man page calls it the \"Other Bootstrapper Daemon\" and says launchd does not look up these jobs itself \"for layering reasons\". On macOS 27.3 it is a launchd agent that runs as the logged-in user, links the BackgroundTaskManagement framework, and has an entitlement named for bootstrapping login items."
+  ],
+  [
+   "If a login item or user launch agent does not start, running \"sfltool dumpbtm\" in Terminal may help you find out why. It prints the current status of login and background items.",
+   "If a login item or user launch agent does not start, running \"sfltool dumpbtm\" in Terminal, which prints the current status of login and background items, may help show why."
+  ],
+  [
+   "It only prints information. The output may list installed background software, so review it before you share it.",
+   "Only prints information, but review the output before sharing: it may list installed background software."
+  ]
+ ]
+}

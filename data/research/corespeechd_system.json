@@ -1,0 +1,109 @@
+{
+ "slug": "corespeechd_system",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "System-level daemon of Apple's private CoreSpeech framework. It is reported to capture Dictation audio and listen for the Siri trigger phrase.",
+ "summary_basis": "reported",
+ "role": "launchd starts it at load, keeps it alive, and runs it as the _corespeechd account. A developer who inspected macOS 27.2.1 describes it as the counterpart of corespeechd, which runs in the user session. Its entitlements cover Siri, Dictation, audio recording and the Neural Engine. Apple has no man page for it, and how the two processes split the work is not documented.",
+ "features": [
+  "Siri",
+  "Voice activation with \"Siri\" or \"Hey Siri\"",
+  "Dictation"
+ ],
+ "busy": [
+  {
+   "trigger": "Dictation in any app. A developer saw the CoreSpeech daemon start microphone input on macOS 27 while dictating. The report names corespeechd, not this process.",
+   "basis": "reported",
+   "source_url": "https://github.com/fastrepl/anarlog/pull/8811"
+  },
+  {
+   "trigger": "Sound playing on the built-in speakers while Siri listens for its trigger. The report is about the sibling corespeechd, which held a microphone stream.",
+   "basis": "reported",
+   "source_url": "https://github.com/donethatai/donethat-electron/pull/18"
+  }
+ ],
+ "normal": "It is normal for it to be present all the time, because its launchd job starts at load and is kept alive. Developers report that the CoreSpeech daemons can show microphone input in the background without a call.",
+ "fixes": [
+  {
+   "step": "If you do not use voice activation, turn off voice listening in System Settings > Siri, under Requests.",
+   "risk": "Siri no longer responds to your voice trigger. The Siri icon and keyboard shortcut still work. No source confirms that this process then exits or uses less.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3fd7fc15"
+  }
+ ],
+ "setting": "System Settings > Siri > Requests: turn off voice listening. This stops the \\\"Siri\\\" or \\\"Hey Siri\\\" trigger. It is not documented to stop the process.",
+ "breaks": [
+  {
+   "what": "Probably voice activation of Siri and some Dictation audio capture. The effect of stopping only this process, and not corespeechd, is not documented.",
+   "basis": "inferred",
+   "source_url": "https://github.com/fastrepl/anarlog/pull/8811"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowAssistant (com.apple.applicationaccess)",
+   "effect": "If false, disables Siri. macOS 14.0 and later, deprecated in 26.4. Apple points to com.apple.configuration.siri.settings instead. Not documented to stop this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowDictation (com.apple.applicationaccess)",
+   "effect": "If false, disallows dictation input. macOS 10.13 and later, deprecated in 26.4. Apple points to com.apple.configuration.keyboard.settings instead. Not documented to stop this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-145439",
+   "component": "CoreSpeech",
+   "impact": "An app may be able to bypass Privacy preferences",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/fastrepl/anarlog/pull/8811",
+   "title": "fix(desktop-gpui): never treat Apple's speech daemons as meetings",
+   "site": "GitHub",
+   "date": "2026-12-13",
+   "adds": "Names both CoreSpeech daemons and shows why meeting detectors mistake their microphone use for a call.",
+   "quote": "corespeechd (user session) and corespeechd_system (_corespeechd account): CoreSpeech.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/cognivore/deshitify-mac-scripts",
+   "title": "cognivore/deshitify-mac-scripts",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Claims this daemon sits idle once the user-session one is disabled. Its script disables many features, and rebooting was not tested.",
+   "quote": "it sits idle once your user-session com.apple.corespeechd is disabled",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/donethatai/donethat-electron/pull/18",
+   "title": "Ignore Apple daemons with empty bundle IDs in mic detection; detect Safari calls",
+   "site": "GitHub",
+   "date": "2026-11-03",
+   "adds": "Covers the sibling corespeechd: after a crash and relaunch, CoreAudio reported an empty bundle ID for it.",
+   "quote": "While the built-in speakers play, corespeechd holds a mic stream for Hey Siri barge-in.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

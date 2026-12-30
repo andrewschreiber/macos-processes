@@ -1,0 +1,25 @@
+{
+ "slug": "thermalmonitord",
+ "pairs": [
+  [
+   "Probably watches the Mac's temperature sensors and helps the system react to heat. Apple does not describe it in a man page.",
+   "Probably watches the Mac's temperature sensors and helps the system react to heat. Apple provides no man page description."
+  ],
+  [
+   "The name appears in an iPhone crash log from July 2020, on iOS 13.6. We found no source for when it first appeared in macOS.",
+   "The name appears in an iPhone crash log from July 2020, on iOS 13.6; we found no source for its first macOS appearance."
+  ],
+  [
+   "Temperature monitoring and the system's response to heat would probably suffer on a Mac.",
+   "Temperature monitoring and the response to heat would probably suffer on a Mac."
+  ],
+  [
+   "Explains thermalmonitord watchdog panics with and without a missing sensor. It covers iPhones, not Macs.",
+   "Explains these watchdog panics on iPhones, not Macs, with and without a missing sensor."
+  ],
+  [
+   "A full iPhone log of a thermalmonitord watchdog panic, useful to compare with your own panic report.",
+   "A full iPhone log of such a panic, to compare with your own report."
+  ]
+ ]
+}

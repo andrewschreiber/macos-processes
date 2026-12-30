@@ -1,0 +1,35 @@
+{
+ "slug": "managedsettingssubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.math.settings: Declaration type, not a profile key. It configures Calculator modes and system math behavior. On macOS 15 or later it needs supervision and applies in user scope.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/mathsettings.md",
+   "verdict": "supported",
+   "why": "Apple's page gives com.apple.configuration.math.settings as the declaration type, with Calculator and system math behavior objects. It lists macOS 15.0 or later, supervised enrollment only, and user scope for macOS.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 0/2). Shows how to read device management logs, with sample lines from this process and its sibling subscribers. Quote: Applicator ManagedSettingsSubscriber.ManagedSettingsApplicator in user scope starting processing configurations of types",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page, dated August 19, 2025, explains how to read DDM logs. Its sample log contains the quoted ManagedSettingsApplicator line and similar lines from sibling subscribers. The process is one of many shown, not the main subject.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

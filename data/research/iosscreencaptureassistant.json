@@ -1,0 +1,95 @@
+{
+ "slug": "iosscreencaptureassistant",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Lets Mac apps capture audio and video from a connected iPhone or iPad, and lets several apps capture from the same device at once.",
+ "summary_basis": "documented",
+ "role": "It is the helper for a CoreMediaIO plug-in that offers iOS devices as capture sources through Apple's AVFoundation capture APIs. launchd runs it as a root daemon. A developer on Apple's forums says an app must first opt in through CoreMediaIO before connected devices become visible to it, and that they take a moment to appear.",
+ "features": [
+  "QuickTime Player: New Movie Recording with a connected iPhone or iPad as the camera",
+  "Third-party Mac apps that record a USB-connected iPhone or iPad screen"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably active while an app such as QuickTime Player records or previews a connected iPhone or iPad.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, Mac apps could not capture the screen or audio of a connected iPhone or iPad, including through QuickTime Player.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/tmp and its own preference domain under /var/root",
+   "note": "A developer who examined it on macOS 27.2.1 reports that its sandbox lets it write only to these places.",
+   "source_url": "https://github.com/callstack/agent-device/issues/5199"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 11, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/callstack/agent-device/issues/5199",
+   "title": "iOS devices: record a USB-connected iPhone through CoreMediaIO screen capture (7.5 fps → 55+ fps)",
+   "site": "GitHub",
+   "date": "2026-11-29",
+   "adds": "Measured tests of USB iPhone capture, including two recorders swapping phones and the camera permission needed.",
+   "quote": "iOSScreenCaptureAssistant does map each device to its UDID internally",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/new-macos-backdoor-linked-to-oceanlotus-found",
+   "title": "New macOS Backdoor Linked to OceanLotus Found",
+   "site": "Trend Micro",
+   "date": "2018-04-04",
+   "adds": "Malware used a similarly named plug-in folder under /Library, not /System/Library, with a process called screenassistantd.",
+   "quote": "/Library/CoreMediaIO/Plug-Ins/FCP-DAL/iOSScreenCapture.plugin/Contents/Resources/",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/759245",
+   "title": "What is the programmatic way to capture screen from a connected iOS device to the Mac?",
+   "site": "Apple Developer Forums",
+   "date": "2024-07",
+   "adds": "Shows the CoreMediaIO opt-in an app needs before connected iOS devices appear as capture sources.",
+   "quote": "For connected devices to become visible you have to explicitly opt-in to them being considered sources for your app using CoreMediaIO.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/quicktime-player/record-a-movie-qtp356b55534/mac",
+   "title": "Record a movie in QuickTime Player on Mac",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's steps for recording a connected iPhone or iPad, the feature this process supports.",
+   "quote": "capture what you're seeing on a connected device and save it as a movie file on your Mac",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

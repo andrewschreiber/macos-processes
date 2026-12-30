@@ -1,0 +1,65 @@
+{
+ "slug": "wallpaperaerialsextension",
+ "pairs": [
+  [
+   "Draws Apple's aerial video wallpapers, the moving landscape, cityscape, underwater and Earth scenes you can choose in Wallpaper settings.",
+   "Draws Apple's aerial video wallpapers: the moving landscape, cityscape, underwater and Earth scenes in Wallpaper settings."
+  ],
+  [
+   "It is a sandboxed system extension, not a launchd job. A developer who watched its open files found that it plays the aerial video that is currently selected. Its entitlements allow outgoing network connections, location access and work with the system's cache cleanup. Apple has no man page for it.",
+   "It is a sandboxed system extension, not a launchd job, and a developer who watched its open files found that it plays the selected aerial. Its entitlements also allow location access and work with the system's cache cleanup, and Apple has no man page for it."
+  ],
+  [
+   "A September 2025 article about macOS 26 Tahoe already names it as the process that renders aerial wallpapers. No source found says when it first appeared.",
+   "A September 2025 article about macOS 26 Tahoe names it as the aerial wallpaper renderer. No source found says when it first appeared."
+  ],
+  [
+   "System Settings > Wallpaper: choose a picture or color that is not an aerial. By default the chosen aerial is also the screen saver, so check that setting too.",
+   "System Settings > Wallpaper: choose a picture or color that is not an aerial. Check the screen saver too, as it uses the same aerial by default."
+  ],
+  [
+   "It has the entitlement to make outgoing connections. Probably this is for downloading aerial videos or their catalog, but no source found names the servers or confirms that this process does the download.",
+   "Its entitlements allow outgoing connections, probably to download aerial videos or their catalog, but no source found names the servers or confirms that it does the download."
+  ],
+  [
+   "An aerial wallpaper starts to move. Apple says aerials animate as you lock or unlock the Mac.",
+   "An aerial starts to move, which Apple says happens as you lock or unlock the Mac."
+  ],
+  [
+   "Memory can grow in a separate process, VTDecoderXPCService, that decodes video for this extension. One user measured a 44 GB footprint there in November 2026.",
+   "Memory can grow in VTDecoderXPCService, a separate process that decodes its video. One user measured a 44 GB footprint there in November 2026."
+  ],
+  [
+   "If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings > Wallpaper. Also choose a screen saver that is not an aerial.",
+   "If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings > Wallpaper and a screen saver that is not an aerial."
+  ],
+  [
+   "You lose the moving wallpaper and the matching screen saver. The one report behind this step also stopped the extension by hand, so the settings change alone is not proven.",
+   "You lose the moving wallpaper and matching screen saver. Not proven alone: the one report behind this step also stopped the extension by hand."
+  ],
+  [
+   "Aerial wallpapers would probably stop moving or not appear.",
+   "Aerial wallpapers would probably freeze or not appear."
+  ],
+  [
+   "The aerial screen saver that matches the wallpaper would probably not play.",
+   "The matching aerial screen saver would probably not play."
+  ],
+  [
+   "Aerial video files, as reported on macOS 26. Not confirmed for macOS 27.",
+   "Aerial videos, as reported on macOS 26. Not confirmed for macOS 27."
+  ],
+  [
+   "Reported location of aerial videos on macOS 15 and earlier. Old files can remain after an upgrade.",
+   "Reported aerial video location on macOS 15 and earlier. Old files can remain after an upgrade."
+  ],
+  [
+   "Shows how the author identified the process and which video files it uses.",
+   "How the author identified the process and its video files."
+  ],
+  [
+   "Timed memory and swap measurements that tie a growing video decoder to this extension.",
+   "Timed memory and swap measurements tying a growing video decoder to this extension."
+  ]
+ ]
+}

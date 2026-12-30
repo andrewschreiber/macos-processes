@@ -1,0 +1,113 @@
+{
+ "slug": "systemsoundserverd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app or Notification Center asks for an alert or system sound. The daemon logs each request that it accepts.",
+   "url": "https://dev.to/zernonia/which-app-made-that-beep-tracing-system-sounds-on-macos-3987",
+   "verdict": "supported",
+   "why": "The article says apps and NotificationCenter ask the system sound server to play sounds, and that each accepted request logs an Incoming Request line.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If alert sounds go silent but other audio still works, run: sudo killall systemsoundserverd. One developer on macOS 27.0 reports that this restored alert sounds without a reboot. launchd starts the daemon again on the next request. Risk: It needs an administrator password. A system sound that is playing may be cut off. This is one person's report, and the fault may return.",
+   "url": "https://github.com/Akurganow/slovo/issues/182",
+   "verdict": "supported",
+   "why": "The issue, on macOS 27.0 (26A428), says sudo killall systemsoundserverd brings completions back, launchd restarts it on the next request, and no reboot was needed. The risk text is cautious and nothing on the page contradicts it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "To find which app causes an unexplained beep, read the daemon's \"Incoming Request\" lines with the log command. They give the process ID and name of the caller. Risk: This only reads the log and changes nothing. For notification sounds the caller is NotificationCenter, so check its log lines for the app.",
+   "url": "https://dev.to/zernonia/which-app-made-that-beep-tracing-system-sounds-on-macos-3987",
+   "verdict": "overstated",
+   "why": "The lines do give the caller's PID and name, but the article says they are not persisted, so only a live log stream catches them and log show does not. The claim says only \"the log command\", which could send readers to log show.",
+   "fix": "To find which app causes an unexplained beep, watch the daemon's \"Incoming Request\" lines live with log stream. They give the caller's process ID and name.",
+   "risk": "This only reads the log and changes nothing. log show will not find these lines later. For notification sounds the caller is NotificationCenter, so check its log lines for the app.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Alert sounds and app cues that use AudioServices can go silent. In one report of a stuck daemon, sounds played with NSSound and AVAudioPlayer still worked.",
+   "url": "https://github.com/Akurganow/slovo/issues/182",
+   "verdict": "supported",
+   "why": "The issue reports that both AudioServices calls stalled while the daemon was stuck, and that NSSound and AVAudioPlayer completed normally.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Notification sounds would probably not play, because they are reported to go through this daemon.",
+   "url": "https://dev.to/zernonia/which-app-made-that-beep-tracing-system-sounds-on-macos-3987",
+   "verdict": "supported",
+   "why": "The article says the notification ping goes through the system sound server, and the claim is worded as an inference (\"probably\").",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Sound cues fall silent when macOS stops completing alert sounds, and Slovo leaves no readable trace\" (2026-10-16) is about this process (score 2/2). Log evidence of the daemon getting stuck after a coreaudiod failure on macOS 27.0, and what restored the sounds. Quote: From that moment, systemsoundserverd logs Starting audio for every request but never plays it.",
+   "url": "https://github.com/Akurganow/slovo/issues/182",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The issue covers the stuck daemon after the coreaudiod failure on macOS 27.0 and the killall recovery.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Which app made that beep? Tracing system sounds on macOS\" (2026-12-04) is about this process (score 2/2). Shows the log predicate and line format that reveal which app asked for a sound. Quote: Core Audio blames every beep on systemsoundserverd.",
+   "url": "https://dev.to/zernonia/which-app-made-that-beep-tracing-system-sounds-on-macos-3987",
+   "verdict": "supported",
+   "why": "The title and date match. The quoted sentence is in the article's description metadata. The article gives the log predicate and the line format.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"[macOS] Deny mach-lookup to the service 'com.apple.audio.SystemSoundServer-OSX' in the WebContent process\" (2020-12-07) is about this process (score 1/2). Record of the sandbox change that cut web content processes off from this daemon's Mach service. Quote: mach-lookup to the service 'com.apple.audio.SystemSoundServer-OSX' in the WebContent process can be denied",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=219590",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The bug was resolved fixed as r270517 and concerns the com.apple.audio.SystemSoundServer-OSX Mach service.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

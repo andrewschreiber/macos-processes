@@ -1,0 +1,57 @@
+{
+ "slug": "touchbarserver",
+ "pairs": [
+  [
+   "Draws the Touch Bar. It provides Core Animation rendering for apps that show controls in the Touch Bar on MacBook Pro models that have one.",
+   "Provides Core Animation rendering for apps that show controls in the Touch Bar on MacBook Pro models that have one."
+  ],
+  [
+   "Apple's man page calls it the Touch Bar render server. launchd runs it as a root daemon and publishes four Mach services for it, including one for rendering and one for plug-ins. A separate process, ControlStrip, is often restarted along with it in repair guides. Its presence on disk does not mean that the Mac has a Touch Bar.",
+   "launchd runs this render server, as Apple's man page calls it, as a root daemon with four Mach services, including one for rendering and one for plug-ins. Its presence on disk does not mean that the Mac has a Touch Bar."
+  ],
+  [
+   "Some users report high CPU use by TouchBarServer and DFRHUD while the Mac sits idle. One describes it with an external monitor attached, ending when they use the Mac again.",
+   "Some users report high CPU use by TouchBarServer and DFRHUD while the Mac sits idle; one, with an external monitor attached, says it ends on using the Mac again."
+  ],
+  [
+   "Some users report that its memory use grows over time after login, to several gigabytes. No confirmed cause was found.",
+   "Some users report memory use growing after login to several gigabytes, with no confirmed cause found."
+  ],
+  [
+   "If the Touch Bar is frozen, find TouchBarServer in Activity Monitor, select it, click the stop button and choose Force Quit. It starts again by itself.",
+   "If the Touch Bar is frozen, select TouchBarServer in Activity Monitor, click the stop button and choose Force Quit. It restarts by itself."
+  ],
+  [
+   "The Touch Bar stops working until the process is back. This does not repair failing hardware.",
+   "No Touch Bar until the process is back; does not repair failing hardware."
+  ],
+  [
+   "In Terminal, run: sudo pkill TouchBarServer. Then run: sudo killall ControlStrip. This restarts both Touch Bar processes.",
+   "To restart both Touch Bar processes, run in Terminal: sudo pkill TouchBarServer. Then run: sudo killall ControlStrip."
+  ],
+  [
+   "Needs an administrator password. The Touch Bar and Control Strip may disappear briefly. The guide was only tested on macOS Catalina.",
+   "Needs an administrator password; Touch Bar and Control Strip may disappear briefly. Guide only tested on macOS Catalina."
+  ],
+  [
+   "Apps probably cannot draw their controls in the Touch Bar, because this process does the rendering.",
+   "Apps probably cannot draw their controls in the Touch Bar."
+  ],
+  [
+   "The Control Strip, and the function keys shown in the Touch Bar, would probably be missing too.",
+   "The Control Strip and the Touch Bar function keys would probably be missing too."
+  ],
+  [
+   "Links Touch Bar hardware hangs to watchdog reboots. The workaround adds a sudo rule that applies to every user.",
+   "Links Touch Bar hardware hangs to watchdog reboots; the workaround adds a sudo rule for every user."
+  ],
+  [
+   "Shows how to restart the process in Activity Monitor, without Terminal.",
+   "Shows the restart in Activity Monitor, without Terminal."
+  ],
+  [
+   "Gives the Terminal commands for both Touch Bar processes, step by step.",
+   "Gives the Terminal commands for both processes, step by step."
+  ]
+ ]
+}

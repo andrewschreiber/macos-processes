@@ -1,0 +1,91 @@
+{
+ "slug": "ocspd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Fetches and caches certificate revocation lists (CRLs) and OCSP responses, which macOS uses to check whether a certificate has been revoked.",
+ "summary_basis": "documented",
+ "role": "Security.framework asks ocspd for revocation data while it verifies a certificate. ocspd first looks in its cache for a valid entry. If there is none, it downloads the data, saves it, and returns it. It runs as root from the launchd job com.apple.ocspd, and its man page says it is not meant to be run directly.",
+ "features": [
+  "Certificate verification",
+  "Certificate revocation checks (OCSP and CRL)"
+ ],
+ "busy": [
+  {
+   "trigger": "Security.framework needs a CRL or OCSP response that is not in the cache, or whose cached copy is no longer valid. ocspd then downloads it.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/ocspd.1.html"
+  },
+  {
+   "trigger": "Repeated CRL downloads used a lot of bandwidth on OS X Mavericks in 2013. The author suggested a very short CRL lifespan or an app that asks for a refresh.",
+   "basis": "reported",
+   "source_url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/"
+  },
+  {
+   "trigger": "A 2014 mailing list post says one analysis found ocspd downloading full CRLs again without checking whether they had changed.",
+   "basis": "reported",
+   "source_url": "https://sourceforge.net/p/openca/mailman/message/33041361/"
+  }
+ ],
+ "normal": "Per the man page, a download is expected when the cache has no valid entry. Later requests should use the cache until that entry expires.",
+ "fixes": [
+  {
+   "step": "For repeated CRL downloads on OS X Mavericks, one user set CRL to Off and OCSP to Best Attempt in the Certificates tab of Keychain Access preferences. This is not confirmed for current macOS.",
+   "risk": "Turns off CRL checks, so a revoked certificate that is listed only in a CRL may be accepted. The author calls it a workaround, not a fix.",
+   "basis": "reported",
+   "source_url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Software that relies on ocspd through Security.framework would probably not get new or cached CRLs and OCSP responses, so revoked certificates could go unnoticed or checks could fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/crls/crlcache.db",
+   "note": "CRL cache, as listed in the man page dated 2005.",
+   "source_url": "https://keith.github.io/xcode-man-pages/ocspd.1.html"
+  },
+  {
+   "path": "/private/var/db/crls/ocspcache.db",
+   "note": "OCSP response cache, as listed in the man page dated 2005.",
+   "source_url": "https://keith.github.io/xcode-man-pages/ocspd.1.html"
+  }
+ ],
+ "network": "Downloads CRLs and OCSP responses when the cache has no valid copy. Apple lists hosts for certificate validation, including ocsp.apple.com and crl.apple.com on TCP port 80, but does not say which process contacts them.",
+ "mdm": [],
+ "history": "First introduced in Mac OS X 10.4 (Tiger), according to its man page. Security Update 2006-007 made ocspd use the system proxy settings, according to CERT/CC.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/",
+   "title": "OS X Mavericks Bug Consumes A Lot Of Bandwidth [UPDATED x2]",
+   "site": "itnerd.blog",
+   "date": "2013-12-12",
+   "adds": "First-hand account of heavy ocspd downloads, with possible causes and a workaround.",
+   "quote": "A service called OCSPD was chewing up the bandwidth.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://kb.cert.org/vuls/id/811384",
+   "title": "CERT/CC Vulnerability Note VU#811384",
+   "site": "kb.cert.org",
+   "date": null,
+   "adds": "Covers CVE-2006-4409, an old revocation checking flaw that Apple fixed in ocspd.",
+   "quote": "This update addresses this issue by using the system proxy settings in ocpsd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

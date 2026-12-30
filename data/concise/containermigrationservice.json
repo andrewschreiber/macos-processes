@@ -1,0 +1,25 @@
+{
+ "slug": "containermigrationservice",
+ "pairs": [
+  [
+   "Probably moves an app's existing files into its private App Sandbox container. Apple does not publicly describe this process.",
+   "Probably moves an app's existing files into its App Sandbox container. Apple does not publicly describe this process."
+  ],
+  [
+   "launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root. It links Apple's AppContainer and AppSandbox frameworks, and its entitlements let it look up containers through MobileContainerManager. Apple documents that macOS can move an app's older files into its container when the app first launches with the App Sandbox entitlement. That page does not name this process, so the link between the two is an inference.",
+   "launchd defines a per-user agent and a root daemon for it, which link Apple's AppContainer and AppSandbox frameworks and can look up containers through MobileContainerManager. Apple documents that macOS can move an app's older files at its first launch with the App Sandbox entitlement, but does not name this process, so the link is an inference."
+  ],
+  [
+   "Probably the first launch of an app that has just adopted App Sandbox and has existing files to move into its container.",
+   "Probably the first launch of an app that has just adopted App Sandbox and has existing files to move."
+  ],
+  [
+   "Probably the move of an app's older documents and support files into its new container, so the app might not find its earlier data.",
+   "Probably the move of an app's older documents and support files, so the app might not find its earlier data."
+  ],
+  [
+   "The app's container, where macOS puts migrated files. Apple documents the folder but does not name this process.",
+   "The app's container, where macOS puts migrated files. Apple documents the folder but not this process."
+  ]
+ ]
+}

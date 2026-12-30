@@ -1,0 +1,77 @@
+{
+ "slug": "addressbooksourcesync",
+ "pairs": [
+  [
+   "Syncs the data in Contacts with iCloud, CardDAV and Exchange servers. It runs in the background as the logged-in user.",
+   "Syncs Contacts with iCloud, CardDAV and Exchange servers in the background, as the logged-in user."
+  ],
+  [
+   "It is a helper app inside the AddressBook framework. launchd runs it as a per-user agent, com.apple.AddressBook.SourceSync. The job also registers Mach services for scheduled sync and push notifications, so sync probably starts from a timer, a server push or a request from another process. Apple's man page says it is not meant to be run directly.",
+   "launchd runs this AddressBook framework helper as the per-user agent com.apple.AddressBook.SourceSync; Apple's man page says it is not meant to be run directly. Its job registers Mach services for scheduled sync and push notifications, so a timer, a server push or another process probably starts a sync."
+  ],
+  [
+   "For a CardDAV account, a Nextcloud forum user says Console should show an AddressBookSourceSync entry once per sync interval. This advice is from 2017.",
+   "In 2017, a Nextcloud forum user said Console should show one AddressBookSourceSync entry per sync interval for a CardDAV account."
+  ],
+  [
+   "Contacts > Accounts, select the account, then turn off Contacts. Repeat for each account that syncs contacts.",
+   "Contacts > Accounts, select each account that syncs contacts, then turn off Contacts."
+  ],
+  [
+   "It connects to iCloud, CardDAV and Exchange servers to sync contacts, according to its man page. Its entitlements and Mach service names suggest that it also uses Apple push notifications.",
+   "It connects to iCloud, CardDAV and Exchange servers, according to its man page. Its entitlements and Mach service names suggest that it also uses Apple push notifications."
+  ],
+  [
+   "Contacts sync was just turned on again. A user on macOS 14.1 then saw about 98% CPU and 1.85 GB of memory.",
+   "Contacts sync was just turned on again. One user on macOS 14.1 saw about 98% CPU and 1.85 GB of memory."
+  ],
+  [
+   "A sync that does not settle. A user on macOS 15 saw more than 99% CPU, and Contacts was empty after the process was killed.",
+   "A sync does not settle. One user on macOS 15 saw more than 99% CPU, and Contacts was empty after killing the process."
+  ],
+  [
+   "Sync activity during sleep. A MacBook Pro M4 user linked it to battery drain and logged a \"Contacts shared filesystem lock\" power assertion.",
+   "It syncs during sleep. One MacBook Pro M4 user linked this to battery drain and logged a \"Contacts shared filesystem lock\" power assertion."
+  ],
+  [
+   "Find the account that causes it. In Contacts, choose Contacts > Accounts, select one account, turn off Contacts for it, and see if the activity stops.",
+   "In Contacts > Accounts, turn off Contacts for one account at a time and see if the activity stops."
+  ],
+  [
+   "That account's contacts are not available on this Mac while it is off. First check that they exist on the server.",
+   "That account's contacts are unavailable on this Mac while it is off. First check that they exist on the server."
+  ],
+  [
+   "Contacts that exist only on this Mac, or that have not reached iCloud, can be lost. Keep the archive.",
+   "Contacts that exist only on this Mac or have not reached iCloud can be lost. Keep the archive."
+  ],
+  [
+   "Contacts on this Mac stop syncing with iCloud, CardDAV and Exchange servers, so changes do not move in either direction.",
+   "Contacts on this Mac stop syncing with iCloud, CardDAV and Exchange servers in both directions."
+  ],
+  [
+   "Local Contacts data for the user. Forum users report moving or removing this folder when sync fails. Back it up before any change.",
+   "The user's local Contacts data. Forum users report moving or removing this folder when sync fails; back it up first."
+  ],
+  [
+   "If false, the system disables iCloud Contacts services. Available from macOS 10.12.",
+   "If false, disables iCloud Contacts services. Available from macOS 10.12."
+  ],
+  [
+   "Configures a CardDAV Contacts account. On macOS it is delivered on the user channel.",
+   "Configures a CardDAV Contacts account, delivered on the user channel on macOS."
+  ],
+  [
+   "Sleep log from a MacBook Pro M4. The user had already reset the address book and reinstalled macOS.",
+   "MacBook Pro M4 sleep log from a user who had already reset the address book and reinstalled macOS."
+  ],
+  [
+   "Shows how to follow CardDAV sync in Console, with log output from this process.",
+   "Shows how to follow CardDAV sync in Console, with this process's log output."
+  ],
+  [
+   "Report from macOS 14.1 after contacts sync was turned on again.",
+   "macOS 14.1 report after contacts sync was turned on again."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "schelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An app or tool opens, reads, changes or applies system configuration preferences through the SystemConfiguration framework with an authorization.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c",
+   "verdict": "overstated",
+   "why": "SCPOpen.c calls the helper only for open, access, synchronize and close, and only when the caller holds an authorization and direct file access fails with EPERM or EACCES. Changing and applying preferences are not handled in this file, and the claim omits the missing permission condition.",
+   "fix": "An app or tool opens or reads system configuration preferences with an authorization but lacks permission to read the file directly.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apps without direct write permission would probably fail to save network or VPN configuration changes, even after the user authorizes them.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c",
+   "verdict": "overstated",
+   "why": "The page shows the helper is used to open and read preferences when direct file access is denied. It does not cover saving changes, and the text VPN does not appear in the file.",
+   "fix": "Apps without direct file permission would probably fail to open protected network configuration preferences, even with an authorization.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SCHelper_server.c\" (null) is about this process (score 2/2). Apple's source for the helper: every command it accepts, its access checks and its denial log messages. Quote: SCHelper-%4d-%02d-%02d-%02d%02d%02d.log",
+   "url": "https://github.com/apple-oss-distributions/configd/blob/main/SystemConfiguration.fproj/helper/SCHelper_server.c",
+   "verdict": "supported",
+   "why": "The file is the helper's source. It holds the command table, the hasAuthorization and entitlement checks, the denial messages, and the quoted log file name pattern.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"SCHelper_client.c\" (null) is about this process (score 2/2). Shows how apps reach the helper and which messages are logged when it cannot be contacted or started. Quote: sandbox restricting SCHelper access",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/helper/SCHelper_client.c",
+   "verdict": "supported",
+   "why": "The file is the client side code that looks up the helper, opens a session and sends requests. It contains the quoted message and the 'could not contact' and 'could not start' messages.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

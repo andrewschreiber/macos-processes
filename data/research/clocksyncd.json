@@ -1,0 +1,41 @@
+{
+ "slug": "clocksyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages clock and timing sources on the Mac and connects apps to them, for time synchronization features such as the Precision Time Protocol (PTP) and USB SSAM.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root. Launchd starts it on demand, and Apple's man page says not to launch it manually. It offers three Mach services under com.apple.timesync, including one for PTP management. It links Apple's private TimeSync framework.",
+ "features": [],
+ "busy": [],
+ "normal": "Apple's man page says it is launched automatically on demand. Its presence, or its absence when nothing needs it, is therefore not a fault in itself.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably apps and system features that get PTP or other shared clock timing through this daemon would lose that synchronization.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/clocksyncd.1.html"
+  }
+ ],
+ "files": [],
+ "network": "Its man page names the Precision Time Protocol, which synchronizes clocks between devices over a network. It also holds a private entitlement for reserved network ports. No source found lists its actual ports or peers.",
+ "mdm": [],
+ "history": "The man page is dated September 5, 2025. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/clocksyncd.1.html",
+   "title": "clocksyncd(1) man page",
+   "site": "keith.github.io",
+   "date": "2025-09-05",
+   "adds": "Online copy of Apple's man page, for readers without a Mac at hand.",
+   "quote": "The clocksyncd executable is used for the management of various clock/timing sources",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

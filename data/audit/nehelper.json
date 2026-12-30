@@ -1,0 +1,113 @@
+{
+ "slug": "nehelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If an app is wrongly denied local network access on macOS 27.2 or later, open System Settings > Privacy & Security > Local Network, select the app and click the remove button. This resets its permission. Risk: The saved choice is lost. The app has to ask for local network access again.",
+   "url": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.md",
+   "verdict": "supported",
+   "why": "TN3179 says to select the program in System Settings > Privacy & Security > Local Network and click the remove button to reset its privilege. It says the buttons were introduced in macOS 27.2. The page frames this as a testing step, but the action and effect match.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If local network permissions misbehave on macOS 15.0, update to macOS 15.1 or later and test again. Apple says 15.1 fixed a number of these bugs. Risk: This is a system update, so check that your VPN and filter apps support the new version first.",
+   "url": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.md",
+   "verdict": "supported",
+   "why": "TN3179 says macOS 15.1 fixed a number of local network privacy bugs and to retest on 15.1 or later if you see problems on 15.0.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Do not expect ending nehelper to clear a wrong local network denial. One user on macOS 26.6.2 ended it and the denial stayed. Risk: Ending it may interrupt programs that are reading or changing network extension settings.",
+   "url": "https://developer.apple.com/forums/thread/844209",
+   "verdict": "supported",
+   "why": "The poster, on macOS 26.6.2, lists 'sudo pkill -f nehelper' under what did not fix it and says the denial survived it. The risk is worded as a possibility.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/com.apple.networkextension.plist: Network Extension preferences file. A forum user reports that stale local network decisions persisted until it was deleted. Deleting it may also erase other network settings, such as VPN configurations.",
+   "url": "https://developer.apple.com/forums/thread/844209",
+   "verdict": "supported",
+   "why": "The poster says the denied decision was persisted and that deleting this file, with SIP temporarily disabled, was the working fix. Policy state was then rebuilt from scratch. A reply asks how to repair the rule while preserving VPN configurations, which fits the cautious 'may also erase' wording.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.vpn.managed: Payload that configures a VPN. It manages the VPN feature, not the nehelper process itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/vpn.md",
+   "verdict": "supported",
+   "why": "The page says 'The payload that configures a VPN' and gives com.apple.vpn.managed as the payload type. It does not mention nehelper, which fits the claim.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.webcontent-filter: Payload that configures web content filters. It manages the filter feature, not the nehelper process itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/webcontentfilter.md",
+   "verdict": "supported",
+   "why": "The page says 'The payload that configures web content filters' and gives com.apple.webcontent-filter as the payload type. It does not mention nehelper, which fits the claim.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-31218, NetworkExtension, An app may be able to observe the hostnames of new network connections, fixed in macOS Sequoia 15.5, names-component",
+   "url": "https://support.apple.com/en-us/122716",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.5 page lists CVE-2025-31218 under NetworkExtension with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2025-30426, NetworkExtension, An app may be able to enumerate a user's installed apps, fixed in macOS Sequoia 15.4, names-component",
+   "url": "https://support.apple.com/en-us/122373",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.4 page lists CVE-2025-30426 under NetworkExtension with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

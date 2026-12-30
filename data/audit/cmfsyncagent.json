@@ -1,0 +1,61 @@
+{
+ "slug": "cmfsyncagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.cmfsyncagent.plist: Holds the blocked list. One developer reports that reading it needs Full Disk Access, and that an entry added by editing the file never reached the iPhone.",
+   "url": "https://github.com/arraypress/swift-call-log",
+   "verdict": "supported",
+   "why": "The README lists this plist as the block list store, says all four stores sit behind Full Disk Access, and says an entry written directly stayed in the file but never reached the iPhone's list.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"swift-call-log: A Mac's call history, read-only\" (2026) is about this process (score 1/2). Tests on macOS 27.0.1 show how the agent guards the list and why direct file edits do not sync. Quote: the list Phone, FaceTime and Messages share (synced through iCloud)",
+   "url": "https://github.com/arraypress/swift-call-log",
+   "verdict": "supported",
+   "why": "The README describes the agent's entitlement refusal and the failed direct edit, with measurements on macOS 27.0.1. The quote is on the page. The block list is one of several stores covered.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Blocked contacts: add the block list revision time\" (2026-12-23) is about this process (score 1/2). For forensic examiners: what the list's single revision timestamp does and does not show, tested on iPhone images. Quote: com.apple.cmfsyncagent.plist stores one revision time for the whole list, and the report did not show it.",
+   "url": "https://github.com/abrignoni/iLEAPP/pull/3413",
+   "verdict": "supported",
+   "why": "The title, the December 23, 2026 date and the commit message quote match. The notes say the timestamp is one value for the whole list and does not show when an entry was blocked. It was tested on four iPhone images.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Block, screen, and filter communications\" (null) is about this process (score 0/2). Apple's steps for managing blocked contacts on each system. It covers the feature and does not name the process. Quote: If you block someone on one device, they’re blocked on all Apple devices signed in to the same Apple Account.",
+   "url": "https://support.apple.com/guide/personal-safety/block-screen-and-filter-communications-ipsac1e87c54/web",
+   "verdict": "supported",
+   "why": "The page gives blocking steps for iPhone, iPad and Mac, contains the quote, and does not name the process, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "com.apple.podcasts.spotlightindexextension",
+ "pairs": [
+  [
+   "Probably the part of Apple Podcasts that adds shows and episodes to the Spotlight index, so that searches on the Mac can find them.",
+   "Probably the part of Apple Podcasts that adds shows and episodes to the Spotlight index."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. What it connects to, and why, is not documented.",
+   "Its entitlements allow outgoing connections, but what it connects to, and why, is not documented."
+  ],
+  [
+   "The system asks an app's reindexing extension to regenerate the index when it is missing or needs updated data and the app is not running.",
+   "The system asks an app's reindexing extension to rebuild a missing or outdated index while the app is not running."
+  ],
+  [
+   "Users report that it stays near 100% CPU for days, even with no podcasts downloaded. Reports mention macOS 15 and macOS 26. No cause is confirmed.",
+   "Users report near 100% CPU for days on macOS 15 and macOS 26, even with no podcasts downloaded. No cause is confirmed."
+  ],
+  [
+   "In System Settings > Spotlight, turn off Podcasts under Results from Apps, if it is listed.",
+   "In System Settings > Spotlight, turn off Podcasts under Results from Apps, if listed."
+  ],
+  [
+   "Podcasts content no longer shows in Spotlight results. Apple describes this as a results filter, not an indexing switch, and some users say a similar step did not lower CPU use.",
+   "Podcasts content disappears from Spotlight results. Apple describes this as a results filter, not an indexing switch, and some users say a similar step did not lower CPU use."
+  ],
+  [
+   "In the Podcasts app's Advanced settings, turn off Show Siri Suggestions.",
+   "In Podcasts' Advanced settings, turn off Show Siri Suggestions."
+  ],
+  [
+   "You lose Siri suggestions from Podcasts. At least one user said it did not help.",
+   "No Siri suggestions from Podcasts. At least one user said it did not help."
+  ],
+  [
+   "This can erase downloads, settings and local library data. It worked for some users, but another said the Podcasts app itself then used 100% CPU.",
+   "Can erase downloads, settings and local library data. It worked for some users, but another said Podcasts itself then used 100% CPU."
+  ],
+  [
+   "Podcasts results in Spotlight may be missing or out of date, at least until the Podcasts app updates the index itself.",
+   "Podcasts results in Spotlight may be missing or outdated, at least until the app updates the index itself."
+  ],
+  [
+   "Several users compare what did and did not stop the CPU use, with reports from macOS 15 and 26.",
+   "Several users compare what did and did not stop the CPU use on macOS 15 and 26."
+  ],
+  [
+   "A macOS 15.7 report, with a suggestion to exclude the Podcasts group container in Spotlight Privacy.",
+   "A macOS 15.7 report that suggests excluding the Podcasts group container in Spotlight Privacy."
+  ],
+  [
+   "Another user report of the same sustained CPU use.",
+   "Another user report of sustained CPU use."
+  ],
+  [
+   "Apple explains when the system runs an app's reindexing extension. It does not name Podcasts.",
+   "Apple explains when the system runs reindexing extensions, without naming Podcasts."
+  ]
+ ]
+}

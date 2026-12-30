@@ -1,0 +1,25 @@
+{
+ "slug": "callintelligenced",
+ "pairs": [
+  [
+   "Apple's call intelligence server. Its man page says it runs call intelligence features, but does not name those features.",
+   "Apple's call intelligence server, which runs call intelligence features that its man page does not name."
+  ],
+  [
+   "launchd starts it as an agent, and it offers two Mach services, one of them named for a call assistant. Its entitlements cover call history, telephony audio, microphone input, and requests to Apple's on-device model services. This suggests that it links phone or FaceTime calls with Apple Intelligence, but Apple does not say which features use it. The man page says that it has no configuration options and that users should not run it manually.",
+   "This launchd agent offers two Mach services, one named for a call assistant, and has entitlements for call history, telephony audio, microphone input, and Apple's on-device model services. This suggests that it links phone or FaceTime calls with Apple Intelligence; the man page says it has no configuration options and users should not run it manually."
+  ],
+  [
+   "The man page is dated November 22, 2024. The process is also part of iOS: a comparison of two iOS 27.2 builds lists it at the same path.",
+   "The man page is dated November 22, 2024. A comparison of two iOS 27.2 builds lists the process at the same path."
+  ],
+  [
+   "Probably during or around calls, when a call feature needs audio or a language model. This is based on its call audio and model inference entitlements. No report confirms it.",
+   "Probably during or around calls, when a feature needs audio or a language model, judging by its entitlements; no report confirms it."
+  ],
+  [
+   "Call intelligence features, which the man page says this process runs. Apple does not list them by name.",
+   "Call intelligence features, which Apple does not list by name."
+  ]
+ ]
+}

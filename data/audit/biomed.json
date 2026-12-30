@@ -1,0 +1,74 @@
+{
+ "slug": "biomed",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/biome: System-level Biome data. Forensic sources describe event streams here, stored as binary SEGB files. The link to biomed is inferred from its system role and Biome storage entitlement.",
+   "url": "https://belkasoft.com/biome-forensics-artifacts",
+   "verdict": "overstated",
+   "why": "The page lists /private/var/db/biome/ and says most Biome data is stored in SEGB files, but the listing is under a heading about iOS. It does not say the path applies to macOS, does not call it system-level, and does not name biomed.",
+   "fix": "Biome data. A forensic source lists this folder for iOS, with event streams stored as binary SEGB files. Its use by biomed on macOS is inferred from the daemon's system role and Biome storage entitlement.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Biome isn't about biometrics, but suggestions\" (2022-06-27) is about this process (score 1/2). Explains the Biome subsystem, its user-level processes and its stream folders. It does not name biomed. Quote: Biome has nothing to do with biometrics, but is a sub-system responsible for compiling contextual suggestions.",
+   "url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/",
+   "verdict": "supported",
+   "why": "The quote is on the page. It explains Biome, the biomesyncd and BiomeAgent processes started from LaunchAgents, and the stream folders in ~/Library/Biome. It does not name biomed, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple Biome Forensics: Artifacts, Locations, and SEGB format\" (null) is about this process (score 1/2). Covers Biome storage locations, the SEGB file format and record retention for investigators. It does not name biomed. Quote: Biome is an internal iOS and macOS framework that logs what happens on the device",
+   "url": "https://belkasoft.com/biome-forensics-artifacts",
+   "verdict": "supported",
+   "why": "The quote is on the page. It covers storage locations, SEGB versions and retention of about 28 days. Its location section is about iOS. It does not name biomed, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Add macOS Biome plugins\" (2026-06-18) is about this process (score 1/2). Forensic tool request that lists the macOS Biome folders and launch agents. It does not name biomed. Quote: /private/var/db/biome/",
+   "url": "https://github.com/fox-it/dissect.target/issues/1868",
+   "verdict": "overstated",
+   "why": "The issue does list the Biome folders and the BiomeAgent and biomesyncd launch agents, and the quoted path is there. But it is a short feature request that never mentions biomed and does not treat Biome in depth, so a score of 1 is too high.",
+   "fix": "Short forensic tool request that lists macOS Biome folders and two related launch agents. It does not name biomed.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"biomed(8)\" (null) is about this process (score 2/2). Online copy of Apple's man page for this daemon. Quote: accepts downstream subscriptions for real time event processing",
+   "url": "https://manp.gs/mac/8/biomed",
+   "verdict": "supported",
+   "why": "The page is the biomed(8) man page. It names the Biome operation graph execution daemon, contains the quote, and points to BiomeAgent(8) and biomesyncd(8).",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

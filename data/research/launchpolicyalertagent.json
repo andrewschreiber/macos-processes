@@ -1,0 +1,125 @@
+{
+ "slug": "launchpolicyalertagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the alert that tells you your organization has blocked an app or binary on a managed Mac.",
+ "summary_basis": "reported",
+ "role": "It is the messenger, not the part that blocks. In published logs from a macOS 27 test, managedeventsd denied the launch and sent the alert to this agent, which displayed it in the user's session. Apple documents the feature and its alert, but the Apple pages checked do not name this process. Its entitlements also give it access to background task management data, and no source found explains why.",
+ "features": [
+  "App and binary allow and deny lists set by an organization",
+  "Declarative device management",
+  "Supervised Macs"
+ ],
+ "busy": [
+  {
+   "trigger": "A user opens an app or binary that the organization's policy denies, and the agent has an alert to show.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "normal": "On a supervised Mac with an app policy, its activity should follow a denied launch. In one test, the log showed a \\\"DENIED exec\\\" line from managedeventsd, then \\\"Showing alert for\\\" from this agent.",
+ "fixes": [
+  {
+   "step": "If an app you need is blocked, ask the administrator to review the policy. In an allow list, the missing binary needs a rule with its Team ID or CDHash. A deny rule wins over an allow rule.",
+   "risk": "A broad rule, such as a whole Team ID, allows more software than the one app.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  },
+  {
+   "step": "To find what was blocked, an administrator can search the unified log with log show for the category LaunchPolicy and the word DENIED. Each line gives the process ID and binary path.",
+   "risk": "Reading the log changes nothing, but the output can reveal which software the user runs.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "step": "If a new policy blocks too much, the administrator can remove its assignment in the device management service and sync the Mac.",
+   "risk": "The Mac loses that app control policy until a corrected one is assigned.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The alert about a blocked app would probably not appear. The block itself would probably still apply, because managedeventsd makes that decision.",
+   "basis": "inferred",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.DeniedBinaries",
+   "effect": "Stops listed binaries from launching and quits them if they are running. The user sees an alert. Needs a supervised Mac with macOS 27.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.AllowedBinaries",
+   "effect": "Lets only listed binaries and essential system binaries run. Others are stopped from launching and quit if they are running.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.AlwaysAllowManagedApps",
+   "effect": "Automatically allows managed apps when AllowedBinaries is also set. It does not change the policy when used alone.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  }
+ ],
+ "history": "Apple lists the app settings configuration behind these alerts as available from macOS 27.0. No source found says when this process itself first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "title": "WDAC for macOS? App Control on macOS 27 with Intune",
+   "site": "Intune - In Real Life",
+   "date": "2026-10-01",
+   "adds": "Names this process in real logs and traces a block from policy decision to alert.",
+   "quote": "LaunchPolicyAlertAgent [Agent] Showing alert for: Chess",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-mt/guide/deployment/dep001044b08/1/web/1.0",
+   "title": "Allow and deny apps and binaries on Apple devices",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's explanation of the decision steps and the built-in core policy. It does not name this process.",
+   "quote": "The client also shows the user an alert explaining that their organization prevents the use of the binary.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md",
+   "title": "Allowing and denying apps and binaries",
+   "site": "Apple Developer",
+   "date": "2026",
+   "adds": "Shows how to write rules and read signing details with codesign. It does not name this process.",
+   "quote": "it shows an alert to inform the user that their organization prevented the use of the binary.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://northpole.security/blog/macos-27-app-settings",
+   "title": "Apple made a list. Santa still checks it twice",
+   "site": "North Pole Security",
+   "date": "2026-09-30",
+   "adds": "Covers limits of Apple's alert, such as no custom message. The author's company makes Santa, a competing tool.",
+   "quote": "the organization prevented execution",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

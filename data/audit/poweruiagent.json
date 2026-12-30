@@ -1,0 +1,100 @@
+{
+ "slug": "poweruiagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If charging is on hold or stops at the limit and you need a full battery, choose Charge to Full Now from the battery status menu. Risk: The battery spends more time at full charge, which the feature is meant to reduce.",
+   "url": "https://support.apple.com/102338",
+   "verdict": "supported",
+   "why": "Apple says to choose Charge to Full Now from the battery status menu, both when charging is on hold and when the Mac is charged to its limit. The risk fits the purpose of these features.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the Mac stays at 100% for over an hour despite a limit, unplug the power adapter and connect it again. Developers of AlDente suggest this when macOS is calibrating the battery. Risk: It is an interim workaround. macOS can start the calibration again, and some replacement batteries repeat it.",
+   "url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846",
+   "verdict": "overstated",
+   "why": "The developer gives this step for an AlDente bug that stops the app from continuing after macOS has finished calibrating, until a fix in AlDente 1.40. It is not general advice for use during calibration. The original post says to keep the adapter connected while macOS calibrates.",
+   "fix": "If you use AlDente older than 1.40 and the Mac stays at 100% for over an hour after macOS calibrates the battery, unplug the power adapter and connect it again. The AlDente developers suggest this.",
+   "risk": "It is a stopgap for an AlDente bug. Do not unplug during the calibration itself. macOS can calibrate again, and some replacement batteries repeat it.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.smartcharging.topoffprotection (preference domain): Reported to hold the charge limit value that PowerUIAgent reads. The source gives no file path.",
+   "url": "https://github.com/tyldra/chargectl",
+   "verdict": "supported",
+   "why": "The page says lower limits are written to PowerUIAgent's preferences in this domain, under the key mclLimitValue, and that a notification makes PowerUIAgent reload them. It gives no file path.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS battery calibration overrides the charge limit (Issue #1846)\" (2026-10-07) is about this process (score 1/2). Explains, with logs from several users, why macOS can charge to 100% despite a limit. Quote: PowerUIAgent reports optimized charge limit: 100, MCL target: 100%, chargingOverrideAllowed: 0",
+   "url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The quote comes from a user comment of November 23. The issue explains the calibration override, and several users post PowerUIAgent logs.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Pro 1.40.3 / macOS 27.3: limit lost after shutting down unplugged\" (2026-12-21) is about this process (score 1/2). Timestamped logs show a third-party app setting and clearing the macOS limit on 27.3. Quote: PowerUIAgent: Client requests MCL limit: 100",
+   "url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1886",
+   "verdict": "supported",
+   "why": "The issue was opened on December 21, 2026, for macOS 27.3. Its timestamped PowerUIAgent lines show the limit disabled, set to 85, then disabled again. The quote is in the log.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Soglia: menu bar app built on the macOS charge limit\" (2026) is about this process (score 1/2). Developer notes on how the process and battery firmware share the work of holding the limit. Quote: enforced by PowerUIAgent and the SMC firmware",
+   "url": "https://github.com/cpibia/Soglia",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but the page only says that PowerUIAgent and the SMC firmware enforce the limit. It does not explain how they share the work.",
+   "fix": "Developer notes on an app that sets the macOS charge limit, which PowerUIAgent and the SMC firmware enforce.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"chargectl: Battery charge limiter for Mac\" (2026) is about this process (score 1/2). Describes how a third-party tool talks to the process, and warns that these private interfaces can change. Quote: Chargectl relies on private macOS interfaces: PowerUI, PowerUIAgent's preferences and SMC keys.",
+   "url": "https://github.com/tyldra/chargectl",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page describes setting limits through PowerUI and PowerUIAgent's preferences, and warns that a macOS update can change the private interfaces.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

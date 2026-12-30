@@ -1,0 +1,178 @@
+{
+ "slug": "quicklookd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Quick Look's background daemon. It takes requests from apps such as Finder for file thumbnails and previews, and passes them to the plug-in that can draw that file type.",
+ "summary_basis": "documented",
+ "role": "Apple's archived developer guide calls it a faceless background application that hosts Quick Look generators. It picks a generator by the document's content type, loads it on first request, and returns the result to the app over a Mach port. Third-party generators stopped working in macOS 15, where app extensions replace them. Recent articles on macOS 26 describe a separate thumbnailing daemon, so how much work quicklookd still does today is not clear.",
+ "features": [
+  "Quick Look previews",
+  "Finder thumbnails"
+ ],
+ "busy": [
+  {
+   "trigger": "An app asks for a preview or thumbnail of a document type that Quick Look does not handle natively. The daemon then finds and loads a generator.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html"
+  }
+ ],
+ "normal": "Apple's archived guide says Quick Look can end the daemon when it is idle and restart it at once after a crash. Seeing it come and go is therefore expected.",
+ "fixes": [
+  {
+   "step": "Run qlmanage -r in Terminal. It resets quicklookd and the generator cache of Quick Look clients.",
+   "risk": "Thumbnails may appear more slowly for a while. One Mac writer calls it a last resort.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/mac/documentation/userexperience/conceptual/quicklook_programming_guide/Articles/QLDebugTest.html"
+  },
+  {
+   "step": "If thumbnails are wrong or missing, run qlmanage -r cache in Terminal to reset the thumbnail cache.",
+   "risk": "Stored thumbnails are lost and must be generated again.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/04/05/a-quick-look-at-quicklook-and-its-problems/"
+  },
+  {
+   "step": "If a drive will not eject and quicklookd holds a file on it, close the Quick Look preview and eject again.",
+   "risk": "None reported for closing the preview. Force ejecting instead can lose data.",
+   "basis": "reported",
+   "source_url": "https://www.ejecta.app/en/blog/quicklook-holding-drive-hostage/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Previews and thumbnails that depend on a generator loaded by this daemon would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/folders/.../com.apple.QuickLook.thumbnailcache",
+   "note": "Per-user thumbnail cache in a randomly named folder, as described for older systems. Reported to be sealed from other software since macOS 10.14. The daemon has an entitlement named for this protected storage.",
+   "source_url": "https://en.wikipedia.org/wiki/Quick_Look"
+  },
+  {
+   "path": "/System/Library/QuickLook",
+   "note": "Generators that Apple supplies with macOS.",
+   "source_url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Apple introduced Quick Look in Mac OS X 10.5 in 2007. macOS 10.14 closed off the thumbnail cache, macOS 10.15 began a move to the QuickLook Thumbnailing framework, and macOS 15.0 dropped third-party generators.",
+ "cves": [
+  {
+   "id": "CVE-2026-84548",
+   "component": "Quick Look",
+   "impact": "Processing a maliciously crafted document may lead to an out-of-bounds read",
+   "fixed_in": "macOS Tahoe 26.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149042"
+  },
+  {
+   "id": "CVE-2026-43656",
+   "component": "Quick Look",
+   "impact": "Parsing a maliciously crafted file may lead to an unexpected app termination",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/127115"
+  },
+  {
+   "id": "CVE-2024-44195",
+   "component": "Quick Look",
+   "impact": "An app may be able to read arbitrary files",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121564"
+  },
+  {
+   "id": "CVE-2023-32401",
+   "component": "Quick Look",
+   "impact": "Parsing an office document may lead to an unexpected app termination or arbitrary code execution",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html",
+   "title": "Quick Look Programming Guide: Quick Look Architecture",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Apple's own account of how the daemon, client apps and generators work together. Archived, and older than app extensions.",
+   "quote": "The Quick Look daemon (quicklookd) is a faceless background application that acts as a host for the CFPlugIn-based generators.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/04/05/a-quick-look-at-quicklook-and-its-problems/",
+   "title": "A quick look at QuickLook and its problems",
+   "site": "eclecticlight.co",
+   "date": "2024-04-05",
+   "adds": "Explains testing with qlmanage, resets, and why Finder can hold gigabytes of thumbnails in memory.",
+   "quote": "It depends on its server quicklookd and qlgenerator plugins installed in QuickLook folders and app bundles.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/library/mac/documentation/userexperience/conceptual/quicklook_programming_guide/Articles/QLDebugTest.html",
+   "title": "Quick Look Programming Guide: Debugging and Testing a Generator",
+   "site": "developer.apple.com",
+   "date": "2013-12-16",
+   "adds": "Apple's table of qlmanage options for testing previews and for resetting or inspecting the daemon.",
+   "quote": "Resets quicklookd and the Quick Look client’s generator cache",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/",
+   "title": "Tackle QuickLook problems",
+   "site": "eclecticlight.co",
+   "date": "2026-05-20",
+   "adds": "Current steps for missing or generic thumbnails. Covers Quick Look as a whole and does not name quicklookd.",
+   "quote": "By far the most common problem with QuickLook thumbnailing is when a file's specific thumbnail isn't shown.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/",
+   "title": "How QuickLook provides thumbnails and previews",
+   "site": "eclecticlight.co",
+   "date": "2026-05-18",
+   "adds": "Traces how recent macOS makes and caches thumbnails. Names a thumbnailing daemon, not quicklookd.",
+   "quote": "Otherwise the Thumbnailing Daemon queues a thumbnail request.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/10/31/how-sequoia-has-changed-quicklook-and-its-thumbnails/",
+   "title": "How Sequoia has changed QuickLook and its thumbnails",
+   "site": "eclecticlight.co",
+   "date": "2024-10-31",
+   "adds": "Explains why custom thumbnails vanished in macOS 15. Does not name quicklookd.",
+   "quote": "From now on, QuickLook Generator plugins no longer work.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

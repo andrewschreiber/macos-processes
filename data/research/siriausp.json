@@ -1,0 +1,55 @@
+{
+ "slug": "siriausp",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the text-to-speech extension that produces Siri voices when macOS or an app speaks text aloud.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension stored with the iOS support files in macOS. Its signing identifier is in Apple's texttospeech group, and it links AudioToolbox and TextToSpeechBundleSupport. Its entitlements mention a system voice provider, Siri text-to-speech assets and voice banking services. No launchd job was found for it, so it probably starts on demand when something needs a voice.",
+ "features": [
+  "Siri voices (probable)",
+  "Accessibility > Read & Speak (probable)"
+ ],
+ "busy": [
+  {
+   "trigger": "One Apple Community user on macOS 14 said the speech function was slow and SiriAUSP used a lot of memory. We saw this only in a search result; the thread did not open.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255200309"
+  },
+  {
+   "trigger": "Probably when text is being spoken with a voice that it provides.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Speech that uses the voices it provides would probably fail or fall back to another voice.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/zotero/zotero/pull/6071",
+   "title": "Read Aloud: Work around macOS 27 speech synthesis memory leak",
+   "site": "GitHub",
+   "date": "2026-10-13",
+   "adds": "Measures a memory leak in the related MauiAUSP extension on macOS 27.0.1. It does not name SiriAUSP.",
+   "quote": "kill the speech extension process (*AUSP) if it has grown above 1 GB",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

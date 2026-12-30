@@ -1,0 +1,70 @@
+{
+ "slug": "safeejectgpustartupdaemon",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably does startup work for the macOS feature that safely disconnects an external GPU (eGPU). Apple does not document this daemon.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and sits inside the SafeEjectGPUExtra menu bar bundle. What it does at startup is not documented. Apple's man page for the related SafeEjectGPU command says that tool prepares eGPUs for disconnection and gets apps to move off them. Apple says eGPUs need a Mac with an Intel processor, so this daemon probably has little to do on Apple silicon.",
+ "features": [
+  "External graphics processors (eGPU)",
+  "eGPU icon in the menu bar"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.SafeEjectGPUStartupDaemon.plist",
+   "note": "The launchd job file, as listed on macOS 10.15. It is configuration, not user data.",
+   "source_url": "https://Gist.github.com/varenc/4be11dcf11aa26bc71fcae28f24b187d"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A forum user named its job file in December 2018, while testing the macOS 10.14.3 beta. A list generated on macOS 10.15 also includes it. The version that first shipped it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/SafeEjectGPU.8.html",
+   "title": "SafeEjectGPU(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Copy of the man page for the related command. Explains the eject stages and how apps are moved off an eGPU.",
+   "quote": "The SafeEjectGPU command is used to prepare for safe eject/disconnect of eGPUs from the system.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-qa/102363",
+   "title": "Use an external graphics processor with your Mac",
+   "site": "support.apple.com",
+   "date": "2024-01-12",
+   "adds": "Apple's eGPU requirements and disconnect steps. It covers the feature and does not name this daemon.",
+   "quote": "To use an eGPU, a Mac with an Intel processor is required.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.insanelymac.com/forum/topic/336841-pre-release-macos-mojave-10143/page/2/",
+   "title": "[pre-release] macOS Mojave 10.14.3 - Page 2",
+   "site": "insanelymac.com",
+   "date": "2018-12-23",
+   "adds": "One user's report of SafeEjectGPUService memory use and console spam. The workaround renames system files, which is risky.",
+   "quote": "sudo launchctl unload -wF com.apple.SafeEjectGPUStartupDaemon.plist",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

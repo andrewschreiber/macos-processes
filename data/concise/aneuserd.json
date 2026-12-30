@@ -1,0 +1,25 @@
+{
+ "slug": "aneuserd",
+ "pairs": [
+  [
+   "Probably a helper daemon for the Apple Neural Engine. It appears to give other processes access to the engine and to have machine learning models compiled for it.",
+   "Probably a helper daemon that gives other processes access to the Apple Neural Engine and has machine learning models compiled for it."
+  ],
+  [
+   "An independent guide to the Neural Engine calls it the per-user sibling of aned, the system daemon that brokers access to the engine. On this system, launchd runs it as a daemon under the _neuralengine account, not under the logged-in user's account. Its entitlements allow it to open the Neural Engine driver, use ANECompilerService and the large model compiler service, and reach protected model cache storage. Apple does not provide a man page for it.",
+   "An independent guide calls it the per-user sibling of aned, the system daemon that brokers access to the engine, but on this system launchd runs it under the _neuralengine account, not the logged-in user's. Its entitlements cover the Neural Engine driver, ANECompilerService, the large model compiler service and protected model cache storage; Apple provides no man page."
+  ],
+  [
+   "Probably when a machine learning model has to be compiled for the Neural Engine. The daemon is entitled to use two Neural Engine compiler services.",
+   "Probably when a machine learning model has to be compiled for the Neural Engine."
+  ],
+  [
+   "Short definitions of aneuserd, aned and the other software layers around the Neural Engine.",
+   "Defines aneuserd, aned and the other software layers around the Neural Engine."
+  ],
+  [
+   "Explains how apps reach the Neural Engine through the system daemon, and how compiled models are cached.",
+   "How apps reach the Neural Engine through the system daemon, and how compiled models are cached."
+  ]
+ ]
+}

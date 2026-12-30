@@ -1,0 +1,61 @@
+{
+ "slug": "perfpowerservicesextended",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Battery usage history may be missing. One project that runs macOS on a tablet tells users to enable both this job and PerfPowerServices again to bring it back. It does not say which job matters.",
+   "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/releases/tag/v0.12.1",
+   "verdict": "supported",
+   "why": "The v0.12.1 upgrade note tells users who had turned PerfPowerServices off to run launchctl enable for both PerfPowerServices and PerfPowerServicesExtended, then restart, 'to bring back the battery usage history'. It does not say which job matters.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"m27: turn off PerfPowerServices, it holds a cpu with no smc\" (2026-12-13) is about this process (score 1/2). Traces a CPU loop on macOS 27.3 in QEMU to PerfPowerServices, and notes that the Extended daemon was not busy. Quote: PerfPowerServicesExtended, perfpowermetricd and powerlogHelperd stay on; none of them showed up as busy.",
+   "url": "https://github.com/summythq/anathema/pull/71",
+   "verdict": "overstated",
+   "why": "The quote, date and description match the page, but the pull request is about PerfPowerServices. The Extended daemon appears only in one sentence, which says it stays on and was not busy. That is a mention, not a subject.",
+   "fix": "Traces a CPU loop on macOS 27.3 in QEMU to PerfPowerServices. Mentions the Extended daemon once, as not busy.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Release v0.12.1\" (2026-12-17) is about this process (score 1/2). Explains an SMC loop in the sibling PerfPowerServices on unofficial hardware, and how to restore battery history. Quote: sudo launchctl enable system/com.apple.PerfPowerServicesExtended",
+   "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/releases/tag/v0.12.1",
+   "verdict": "overstated",
+   "why": "The quoted command and the SMC loop explanation are on the page, but the release notes are about PerfPowerServices. The Extended job appears only in the re-enable command, with no explanation of what it does.",
+   "fix": "Explains an SMC loop in the sibling PerfPowerServices. Names the Extended job only in a command to restore battery history.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"perfpowerservicesextended(8) mojave man page\" (null) is about this process (score 2/2). Online copy of Apple's man page from macOS Mojave. Quote: manages structured log archives that enable retrieval of system power and performance data.",
+   "url": "https://www.unix.com/man-page/mojave/8/PerfPowerServicesExtended/",
+   "verdict": "supported",
+   "why": "The page is the Mojave man page for PerfPowerServicesExtended(8), and its NAME section contains the quoted text.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

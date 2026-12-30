@@ -1,0 +1,78 @@
+{
+ "slug": "xpcroleaccountd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Copies certain Apple-signed XPC services (helper programs) into a protected system folder and checks their signature, so that they can run under a role account such as root.",
+ "summary_basis": "reported",
+ "role": "Some Apple XPC services declare in their Info.plist that they run under a role account. A security researcher found that when a client contacts one, this daemon stages a copy of the service bundle first. The bundle must be signed by Apple and carry a specific entitlement, or the daemon returns an error and the service does not launch. The daemon itself runs as root.",
+ "features": [
+  "macOS software update",
+  "Xcode"
+ ],
+ "busy": [
+  {
+   "trigger": "A client contacts an XPC service that uses a role account, and the daemon copies and verifies its bundle.",
+   "basis": "reported",
+   "source_url": "https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple XPC services that must be staged for a role account would probably fail to launch.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/com.apple.xpc.roleaccountd.staging",
+   "note": "Staging folder for copied XPC service bundles, protected by SIP. Apple's com.apple.MobileSoftwareUpdate.UpdateBrainService has been seen running from here.",
+   "source_url": "https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2023-42942",
+   "component": "libxpc",
+   "impact": "A malicious app may be able to gain root privileges",
+   "fixed_in": "macOS Sonoma 14.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ng/109051"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/objective-see/BlockBlock/issues/59",
+   "title": "Flood of Kext Updates Today? Thursday, Jan 12th, 2023 ~10am Eastern",
+   "site": "GitHub (objective-see/BlockBlock)",
+   "date": "2023-01-12",
+   "adds": "Shows security tool alerts for Apple's update service running from the staging folder. The maintainer fixed them in BlockBlock 2.1.5.",
+   "quote": "/private/var/db/com.apple.xpc.roleaccountd.staging/",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/",
+   "title": "Forensic Methodology Report: How to catch NSO Group's Pegasus",
+   "site": "Amnesty International",
+   "date": "2021-07",
+   "adds": "For defenders: on iPhones, not Macs, Pegasus spyware binaries were found in a folder with the same path.",
+   "quote": "The binaries are located inside the folder /private/var/db/com.apple.xpc.roleaccountd.staging/",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "slug": "assetcachemanagerservice",
+ "pairs": [
+  [
+   "Manages Content Caching, the Sharing feature that lets a Mac keep local copies of Apple software and iCloud content for other devices.",
+   "Manages Content Caching, which lets a Mac keep local copies of Apple software and iCloud content for other devices."
+  ],
+  [
+   "It is a launchd daemon that runs as root. Its man page says it has no configuration options and that users should not run it manually. It logs to the subsystem com.apple.AssetCacheServices, category Manager. The man page lists the cache itself, AssetCache, and the command line tool, AssetCacheManagerUtil, separately.",
+   "This launchd daemon runs as root, and its man page says it has no configuration options and should not be run manually. It logs to the subsystem com.apple.AssetCacheServices, category Manager, and is separate from the cache itself, AssetCache."
+  ],
+  [
+   "The man page is dated May 1, 2017. Apple lists the restriction that controls Content Caching as introduced in macOS 10.13.",
+   "The man page is dated May 1, 2017. Apple dates the Content Caching restriction to macOS 10.13."
+  ],
+  [
+   "The Content Caching feature downloads a signed configuration from Apple over HTTP on port 80. It registers the Mac's private IP address and listening port with Apple, and refreshes this every hour or when the network changes. Apple does not say which process makes these connections.",
+   "Content Caching downloads a signed configuration from Apple over HTTP on port 80. It registers the Mac's private IP address and listening port with Apple, refreshing hourly or when the network changes. Apple does not say which process connects."
+  ],
+  [
+   "Probably when Content Caching is turned on or off, or its settings change, because this service manages the cache.",
+   "Probably when Content Caching is turned on or off, or its settings change."
+  ],
+  [
+   "Possibly when the cache is moved, imported or flushed. Apple says an import continues in the background, but does not name the process that does the work.",
+   "Possibly when the cache is moved, imported or flushed. Apple says imports continue in the background, but does not name the process."
+  ],
+  [
+   "Check the state of the cache with AssetCacheManagerUtil status, and check eligibility with AssetCacheManagerUtil canActivate.",
+   "Check the cache with AssetCacheManagerUtil status, and eligibility with AssetCacheManagerUtil canActivate."
+  ],
+  [
+   "These commands only report. They do not change the cache.",
+   "None to the cache; these commands only report."
+  ],
+  [
+   "If activation times out, look for RegistrationError in the status output. In one 2025 case it showed a 500 error from Apple's registration server, and caching worked again the next day.",
+   "If activation times out, look for RegistrationError in the status output. In one 2025 case it showed a 500 error from Apple's registration server, and caching worked the next day."
+  ],
+  [
+   "Waiting changes nothing on the Mac. This is one administrator's report, and Apple did not confirm the cause.",
+   "Waiting changes nothing on the Mac. One administrator reported this; Apple did not confirm the cause."
+  ],
+  [
+   "This removes all cached content.",
+   "Removes all cached content."
+  ],
+  [
+   "Other devices can no longer get content from this Mac's cache.",
+   "Other devices lose access to this Mac's cache."
+  ],
+  [
+   "Probably turning Content Caching on or off and changing its settings, because this service manages the cache.",
+   "Probably turning Content Caching on or off and changing its settings."
+  ],
+  [
+   "Content Caching metrics. They stay here even when the cached content is moved.",
+   "Content Caching metrics, which stay here even if the cache is moved."
+  ],
+  [
+   "If false, the system disables content caching. The declarative equivalent is DenyActivation, with the opposite value.",
+   "False disables content caching. The declarative equivalent is DenyActivation, with the opposite value."
+  ],
+  [
+   "If true, the system turns on the content cache when possible and prevents turning it off.",
+   "True turns on the content cache when possible and prevents turning it off."
+  ],
+  [
+   "Sets the maximum number of bytes of disk space for the cache. 0 means unlimited.",
+   "Sets the cache's maximum disk space in bytes; 0 means unlimited."
+  ],
+  [
+   "Follows a failed activation on macOS 26.0 with status output and a packet capture. It also deletes the settings file.",
+   "Follows a failed activation on macOS 26.0 with status output and a packet capture, and deletes the settings file."
+  ],
+  [
+   "Explains the cache's log entries, including the summary it writes every five minutes.",
+   "Explains the cache's log entries, including its five-minute summary."
+  ],
+  [
+   "Covers the \"temporarily unavailable\" error and how to test the connection to Apple's registration server.",
+   "Covers the \"temporarily unavailable\" error and testing the connection to Apple's registration server."
+  ]
+ ]
+}

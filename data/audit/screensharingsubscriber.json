@@ -1,0 +1,100 @@
+{
+ "slug": "screensharingsubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A device management sync. Logs show it fetching configurations, applying them and publishing status during declarative management activity.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "overstated",
+   "why": "The logs show ScreenSharingSubscriber fetching configurations by type, starting and finishing processing of them, and starting and finishing a status publisher. They do not show settings actually being applied, and the page does not report high load.",
+   "fix": "Device management activity. Logs show it fetching configurations by type, processing them and handling status keys during declarative management activity.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.screensharing.host.settings: Sets screen sharing host settings and restrictions, such as PreventCopyFilesFromHost, PreventCopyFilesToHost and PreventHighPerformanceConnections. macOS 14 and later.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/screensharinghostsettings.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type for screen-sharing host settings and restrictions, shows all three named keys in its example, and lists macOS 14.0 and later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.screensharing.connection: Configures a connection to a screen sharing host, with host name, display name and display type. macOS 14 and later.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/screensharingconnection.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type for a connection to a screen-sharing host. Its example has HostName, DisplayName and DisplayType, and availability is macOS 14.0 and later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.configuration.screensharing.connection.group: Defines a named group of screen sharing connections. macOS 14 and later.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/screensharingconnectiongroup.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type for a group of screen-sharing connections. Its example has GroupName and Members, and availability is macOS 14.0 and later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Shows real log output from this process and how to filter the log for declarative management activity. Quote: Applicator ScreenSharingSubscriberLib.HostSettingsApplicator in device scope starting processing",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The quoted log text is on the page, along with other ScreenSharingSubscriber log lines and log show commands that filter for declarative management activity. The process is one of several shown.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Screen Sharing declarative configuration\" (null) is about this process (score 1/2). Explains each managed screen sharing setting, including the default port and enrollment types. Quote: Use the Screen Sharing configuration to set viewer and server-side configurations",
+   "url": "https://support.apple.com/guide/deployment/dep26ac077b3/web",
+   "verdict": "supported",
+   "why": "The quote is on the page. It describes the connection, group and host settings, gives default TCP port 5900 and lists enrollment methods. It covers the feature, and the description does not claim that it names the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What is ScreenSharingSubscriber process on MacBook Pro?\" (2023) is about this process (score 2/2). A user with remote management turned off asks why it runs and posts log entries. Quote: Service stub created for com.apple.remotemanagement.ScreenSharingSubscriber",
+   "url": "https://discussions.apple.com/thread/255337154",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page (301), also with a sort parameter added, so the thread and the quote could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

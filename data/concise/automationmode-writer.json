@@ -1,0 +1,69 @@
+{
+ "slug": "automationmode-writer",
+ "pairs": [
+  [
+   "Turns the macOS UI automation mode on or off for clients that are authorized and entitled to ask for it.",
+   "Turns macOS UI automation mode on or off for authorized, entitled clients."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers two Mach services, one named reader and one named writer. Apple's man page calls it the daemon entitled to enable or disable UI automation. It links the LocalAuthentication framework, and it probably takes part in the authentication check before Automation Mode starts. The related command line tool automationmodetool sets whether that authentication is required.",
+   "This launchd daemon runs as root and offers two Mach services, one named reader and one named writer. It links the LocalAuthentication framework and probably takes part in the authentication check before Automation Mode starts."
+  ],
+  [
+   "The man page is dated January 6, 2021. A developer reported the UI automation password prompt on macOS 12 Monterey and said macOS 11 Big Sur did not have it.",
+   "The man page is dated January 6, 2021. A developer reported the password prompt on macOS 12 Monterey but not on macOS 11 Big Sur."
+  ],
+  [
+   "Probably runs when a UI test starts and a test tool asks to enable Automation Mode.",
+   "Probably runs when a UI test tool asks to enable Automation Mode."
+  ],
+  [
+   "Run automationmodetool with no arguments. It reports whether Automation Mode is enabled and whether this Mac requires user authentication to enable it.",
+   "Run automationmodetool with no arguments to see whether Automation Mode is enabled and whether enabling it requires user authentication."
+  ],
+  [
+   "None known. With no arguments it only reports status and exits.",
+   "None known; it only reports status."
+  ],
+  [
+   "On a dedicated test or CI Mac that keeps asking for a password before UI tests, run: sudo automationmodetool enable-automationmode-without-authentication",
+   "If a dedicated test or CI Mac keeps asking for a password before UI tests, run: sudo automationmodetool enable-automationmode-without-authentication"
+  ],
+  [
+   "Removes a security prompt, so UI automation can start without a user approving it. Needs an administrator. Keep it off personal Macs.",
+   "Lets UI automation start without user approval. Needs an administrator. Keep it off personal Macs."
+  ],
+  [
+   "The password prompt returns, and unattended UI tests can stall or time out on it.",
+   "The password prompt returns and can stall or time out unattended UI tests."
+  ],
+  [
+   "If tests on a connected iPhone or iPad still time out while enabling automation mode, look for a passcode prompt on the device. The Mac command did not stop that prompt for one user.",
+   "If tests on a connected iPhone or iPad still time out while enabling automation mode, look for a passcode prompt on the device. For one user, the Mac command did not stop it."
+  ],
+  [
+   "Removing the device passcode avoids the prompt but lowers the security of the device.",
+   "Removing the device passcode avoids the prompt but lowers device security."
+  ],
+  [
+   "UI tests that need Automation Mode would probably fail to start, because this daemon is what enables it.",
+   "UI tests that need Automation Mode would probably fail to start."
+  ],
+  [
+   "Mirror of Apple's manual for the tool that sets whether Automation Mode needs authentication.",
+   "Mirror of Apple's manual for automationmodetool."
+  ],
+  [
+   "An Apple engineer explains why the prompt on a connected device exists and cannot be automated.",
+   "An Apple engineer explains why the connected-device prompt exists and cannot be automated."
+  ],
+  [
+   "Shows the same prompt and the same fix on macOS Sequoia with Jenkins.",
+   "Shows the same prompt and fix on macOS Sequoia with Jenkins."
+  ],
+  [
+   "Short CI recipe for the automation mode timeout error.",
+   "Short CI recipe for the timeout error."
+  ]
+ ]
+}

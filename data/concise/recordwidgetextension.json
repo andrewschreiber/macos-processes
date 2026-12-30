@@ -1,0 +1,13 @@
+{
+ "slug": "recordwidgetextension",
+ "pairs": [
+  [
+   "Probably the widget extension of Apple's Voice Memos app. It likely supplies a control or widget for starting a recording.",
+   "Probably the widget extension of Apple's Voice Memos app, likely supplying a control or widget for starting a recording."
+  ],
+  [
+   "It is an app extension inside VoiceMemos.app, with the signing identifier com.apple.VoiceMemos.RecordWidget. It links WidgetKit, SwiftUI and AppIntents, the Apple frameworks for widgets, controls and their actions. It runs in the app sandbox and has app group entitlements, which let an extension share data with related apps. No Apple page that names this process was found.",
+   "This sandboxed extension inside VoiceMemos.app has the signing identifier com.apple.VoiceMemos.RecordWidget, links WidgetKit, SwiftUI and AppIntents, and has app group entitlements for sharing data with related apps. No Apple page that names this process was found."
+  ]
+ ]
+}

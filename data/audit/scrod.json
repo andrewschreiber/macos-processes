@@ -1,0 +1,48 @@
+{
+ "slug": "scrod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-43530, VoiceOver, An app may be able to access sensitive user data, fixed in macOS Tahoe 26.2, names-component",
+   "url": "https://support.apple.com/en-us/125886",
+   "verdict": "supported",
+   "why": "Apple's macOS Tahoe 26.2 page lists CVE-2025-43530 under VoiceOver with the impact 'An app may be able to access sensitive user data'. It names the component, not scrod, which matches the names-component label.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"New macOS TCC Bypass Vulnerability Allow Attackers to Access Sensitive User Data\" (2026-01-06) is about this process (score 1/2). Explains the privacy bypass through the scrod service and how macOS 26.2 fixed it. Quote: ScreenReader.framework (VoiceOver), com.apple.scrod MIG Service",
+   "url": "https://cybersecuritynews.com/macos-tcc-attack-bypass-vulnerability/",
+   "verdict": "supported",
+   "why": "The title, the January 6, 2026 date and the quote match. The article describes the TCC bypass through the com.apple.scrod service and the entitlement-based fix in macOS 26.2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Bypassing TCC Protection in macOS: User Data at Risk\" (null) is about this process (score 1/2). A security advisory that covers the same flaw and the change to entitlement and audit token checks. Quote: The issue arises specifically through the ScreenReader.framework and the private MIG service com.apple.scrod.",
+   "url": "https://uzcert.uz/en/bypassing-tcc-protection-in-macos-user-data-at-risk/",
+   "verdict": "supported",
+   "why": "The title and quote match, and the page shows no publication date. It covers the same flaw, the required com.apple.private.accessibility.scrod entitlement and the audit token check in macOS 26.2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

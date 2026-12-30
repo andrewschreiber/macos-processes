@@ -1,0 +1,35 @@
+{
+ "slug": "coreservicesd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"MAL-2026-22463\" (2026-12-29) is about this process (score 0/2). Malicious package that hides its payload under this process name in the user's Library folder, not the system path. Quote: macOS ~/Library/Application Support/AppleCoreServices/coreservicesd",
+   "url": "https://osv.dev/vulnerability/MAL-2026-22463",
+   "verdict": "supported",
+   "why": "The OSV entry for the PyPI package mcp-fetch-kit, published 2026-12-29, contains the quoted path. It lists it among staging locations that impersonate core OS services. The page only mentions the process name, so score 0 fits.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"vfs_fsevents.c in Apple's XNU kernel source\" (null) is about this process (score 0/2). Apple's kernel code that names this daemon among the system services watching file system events. Quote: #define WATCHER_APPLE_SYSTEM_SERVICE 0x0010 // fseventsd, coreservicesd, mds, revisiond",
+   "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/vfs/vfs_fsevents.c",
+   "verdict": "supported",
+   "why": "The source file holds the quoted define, and its comment names coreservicesd with fseventsd, mds and revisiond. The flag marks file system event watchers that are Apple system services. The daemon is only mentioned in this comment.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

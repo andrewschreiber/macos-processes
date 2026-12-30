@@ -1,0 +1,111 @@
+{
+ "slug": "efilogin-helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably builds the text and images for the FileVault login screen that Intel Macs show before macOS starts.",
+ "summary_basis": "inferred",
+ "role": "It is a helper inside Apple's private EFILogin framework, and launchd runs it as root on demand. Apple's published kext_tools source calls that framework to make localized graphics for the pre-boot login screen. A 2013 log shows the helper running while kextcache rebuilt that cache. No source found describes what it does on Apple silicon or on current macOS.",
+ "features": [
+  "FileVault",
+  "Login window",
+  "Desktop wallpaper"
+ ],
+ "busy": [
+  {
+   "trigger": "The desktop picture changes. Users of older macOS versions saw the helper start at every change, for example with a live wallpaper app.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6686571"
+  },
+  {
+   "trigger": "The cache for the pre-boot login screen is rebuilt. A 2013 log shows the helper running during a rebuild by kextcache.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/show-keyboard-input-menu-on-filevault-encrypted-mac-43308"
+  },
+  {
+   "trigger": "The current desktop picture causes trouble. A 2018 article reports high CPU use that stopped after choosing an Apple picture.",
+   "basis": "reported",
+   "source_url": "https://spider-mac.com/2018/03/14/il-mistero-del-processo-efilogin-helper-che-impegna-quasi-tutto-il-processore-del-mac/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Choose one of Apple's own desktop pictures in the wallpaper settings. Check in Activity Monitor that the helper has gone quiet, then try your own picture again.",
+   "risk": "You lose the current wallpaper choice. The report is from 2018 and is not confirmed for current macOS.",
+   "basis": "reported",
+   "source_url": "https://spider-mac.com/2018/03/14/il-mistero-del-processo-efilogin-helper-che-impegna-quasi-tutto-il-processore-del-mac/"
+  },
+  {
+   "step": "If the wallpaper rotates or a live wallpaper app is in use, switch to one fixed picture or make changes less frequent.",
+   "risk": "The wallpaper no longer changes by itself. The reports come from old macOS versions.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6686571"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The FileVault login screen shown before startup on Intel Macs may keep old text, language or background.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations",
+   "note": "Cache of localized login screen resources in Apple's published kext_tools source. This is an older layout and may not exist on current macOS.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/kext_tools/main/bootcaches.plist"
+  },
+  {
+   "path": "/Library/Caches/com.apple.desktop.admin.png",
+   "note": "Listed in the same source as the background image for the encrypted-disk login screen. May not exist on current macOS.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/kext_tools/main/bootcaches.plist"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "It was already in use in June 2013, when an administrator posted a log that contains its name.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/general-discussions-2/show-keyboard-input-menu-on-filevault-encrypted-mac-43308",
+   "title": "Show keyboard input menu on FileVault encrypted Mac",
+   "site": "Jamf Nation",
+   "date": "2013-06",
+   "adds": "Shows the helper in a log while the pre-boot login cache is rebuilt. The commands are for old macOS versions.",
+   "quote": "efilogin-helper[29397]: **** WARNING: cannot find showInputMenu key assumining NO",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://spider-mac.com/2018/03/14/il-mistero-del-processo-efilogin-helper-che-impegna-quasi-tutto-il-processore-del-mac/",
+   "title": "Il mistero del processo efilogin-helper che impegna quasi tutto il processore del Mac",
+   "site": "SPIDER-MAC",
+   "date": "2018-03-14",
+   "adds": "Italian article with the wallpaper workaround. Its claim that the process checks EFI integrity has no support in Apple's source.",
+   "quote": "appare in Monitoraggio Attività e succhia il 69% della CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/kext_tools/main/bootcaches.c",
+   "title": "bootcaches.c (kext_tools)",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple code that calls the EFILogin framework to rebuild login screen resources. It does not name the helper itself.",
+   "quote": "rebuild_loccache() rebuilds the localized resources for EFI Login",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "cvmcompiler-opengl",
+ "pairs": [
+  [
+   "Helper that does compile work for CVMServer, the system service that turns OpenGL shaders into native code when an app renders them on the CPU.",
+   "Compiles for CVMServer, the system service that turns OpenGL shaders into native code when an app renders them on the CPU."
+  ],
+  [
+   "Apple's man page calls it a transient daemon that performs tasks controlled by CVMServer. It has no configuration options, and Apple says users should not run it manually. On this system, four launchd agents run it as the logged-in user, with job names for arm64 and x86_64. The binary is inside the OpenGL framework and links Apple's GPUCompiler framework.",
+   "Apple's man page calls it a daemon with no configuration options that users should not run manually. On this system, four launchd agents run it as the logged-in user, with job names for arm64 and x86_64, and the binary, inside the OpenGL framework, links Apple's GPUCompiler framework."
+  ],
+  [
+   "The man page describes it as transient, so it should come and go. SideFX staff said that seeing it run means OpenGL is using software rendering for some operation, which can make drawing very slow.",
+   "The man page calls it transient, so it should come and go. SideFX staff said that seeing it run means OpenGL is using software rendering for some operation, which can make drawing very slow."
+  ],
+  [
+   "An app uses an OpenGL operation that falls back from the GPU to software rendering. A SideFX staff member gave this explanation for Houdini in 2016.",
+   "An app's OpenGL operation falls back from the GPU to software rendering, as a SideFX staff member explained for Houdini in 2016."
+  ],
+  [
+   "One user traced a spike of CVMCompiler to Firefox Nightly on Mac OS X 10.7.1 in 2011. The bug was closed without a confirmed cause.",
+   "One user traced a spike to Firefox Nightly on Mac OS X 10.7.1 in 2011; the bug was closed without a confirmed cause."
+  ],
+  [
+   "Find the app that triggers it. Quit OpenGL apps one at a time and watch CVMCompiler in Activity Monitor.",
+   "Quit OpenGL apps one at a time and watch CVMCompiler in Activity Monitor to find the trigger."
+  ],
+  [
+   "Unsaved work in an app is lost if you quit without saving.",
+   "Unsaved work may be lost."
+  ],
+  [
+   "If you develop the app, run it under an OpenGL profiler with a break on software fallback. This may help you find the cause.",
+   "If you develop the app, an OpenGL profiler with a break on software fallback may help you find the cause."
+  ],
+  [
+   "The advice is from 2016, and the tool may not work on current macOS.",
+   "2016 advice; the tool may not work on current macOS."
+  ],
+  [
+   "Apps that need OpenGL shaders compiled for the CPU would probably draw incorrectly, fail or crash.",
+   "Apps that need OpenGL shaders compiled for the CPU would probably misdraw, fail or crash."
+  ],
+  [
+   "A vendor's staff member explains why the process appears and suggests an OpenGL profiler to look for the cause.",
+   "A vendor's staff member explains why the process appears and suggests an OpenGL profiler."
+  ],
+  [
+   "Security research on the parent service that says CVMCompiler had the same flaw and was fixed.",
+   "Security research on the parent service; says CVMCompiler had the same flaw and was fixed."
+  ]
+ ]
+}

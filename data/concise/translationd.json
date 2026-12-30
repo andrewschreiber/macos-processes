@@ -1,0 +1,45 @@
+{
+ "slug": "translationd",
+ "pairs": [
+  [
+   "Runs the background work for Apple's Translation features on the Mac. Apple's manual page describes it as the daemon that enables them.",
+   "Daemon that enables Apple's Translation features on the Mac, according to Apple's manual page."
+  ],
+  [
+   "It is a launchd agent inside Apple's Translation framework and runs as the logged-in user. It offers two Mach services, com.apple.translation.text and com.apple.translationd, probably so that apps can request translations. Its entitlements cover the Neural Engine, model assets and outgoing network connections. That fits a service that can translate on the Mac and also contact servers.",
+   "This launchd agent in Apple's Translation framework runs as the logged-in user and offers two Mach services, com.apple.translation.text and com.apple.translationd, probably so that apps can request translations. Its entitlements cover the Neural Engine, model assets and outgoing network connections."
+  ],
+  [
+   "Probably contacts Apple to translate text online and to download languages. Apple says translations can be processed on its servers unless On-Device Mode is selected, and that Siri and Safari always translate online. No source found lists the hosts.",
+   "Probably contacts Apple to translate text online and download languages. Apple says its servers can process translations unless On-Device Mode is selected, and that Siri and Safari always translate online. No source found lists the hosts."
+  ],
+  [
+   "Probably when an app translates text on the Mac. Apple says its Translation API uses on-device machine learning models, and this process has Neural Engine and GPU entitlements.",
+   "Probably when an app translates text on the Mac: Apple says its Translation API uses on-device models, and this process has Neural Engine and GPU entitlements."
+  ],
+  [
+   "Probably while translation languages download. Apple says downloads started from an app continue in the background, even after the user leaves that app.",
+   "Probably while languages download, which Apple says continues in the background even after the user leaves the app that started it."
+  ],
+  [
+   "To remove downloaded languages you do not use, open System Settings > General > Language & Region > Translation Languages and click Remove next to each one.",
+   "To remove unused languages, open System Settings > General > Language & Region > Translation Languages and click Remove next to each one."
+  ],
+  [
+   "Those languages no longer work offline until you download them again.",
+   "Those languages will not work offline until downloaded again."
+  ],
+  [
+   "To process translations on the Mac even when it is online, download the languages you need in Translation Languages, then select On-Device Mode.",
+   "To translate on the Mac even when it is online, download the languages you need in Translation Languages, then select On-Device Mode."
+  ],
+  [
+   "Apple says offline translations may be less accurate than those from its servers. Siri and Safari still process translations online.",
+   "Apple says offline translations may be less accurate; Siri and Safari still translate online."
+  ],
+  [
+   "Probably the system Translate features, and translation in apps that use Apple's Translation framework.",
+   "Probably system Translate features and translation in apps that use Apple's Translation framework."
+  ]
+ ]
+}

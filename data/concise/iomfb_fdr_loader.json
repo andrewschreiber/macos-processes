@@ -1,0 +1,29 @@
+{
+ "slug": "iomfb_fdr_loader",
+ "pairs": [
+  [
+   "Probably reads protected data that Apple calls FDR and hands it to the display driver on Apple silicon Macs when the system starts.",
+   "Probably reads protected data that Apple calls FDR and hands it to the Apple silicon display driver at system start."
+  ],
+  [
+   "Launchd starts it as root when its job, com.apple.iomfb_fdr_loader, loads. The job offers no Mach services. Its entitlements allow it to set data blocks in IOMobileFramebuffer, Apple's display driver layer, and to use FDR keys through the system keystore. Apple does not document the program, and no source found says what the FDR data contains.",
+   "Launchd runs it as root through the job com.apple.iomfb_fdr_loader, which offers no Mach services; its entitlements allow setting data blocks in IOMobileFramebuffer, Apple's display driver layer, and using FDR keys through the system keystore. Apple does not document it, and no source found says what the FDR data contains."
+  ],
+  [
+   "A list of Arm-only executables published on GitHub in July 2020 already includes /usr/bin/IOMFB_FDR_Loader. An entitlement database also lists the program in iOS 18.",
+   "A July 2020 GitHub list of Arm-only executables already includes /usr/bin/IOMFB_FDR_Loader, and an entitlement database lists it in iOS 18."
+  ],
+  [
+   "On Intel Macs with macOS 11, the job could show status 78 or an \"Other\" state. An Apple Community reply, seen only in search results, calls this harmless because the program is built only for Apple silicon.",
+   "On Intel Macs with macOS 11, the job could show status 78 or \"Other\"; an Apple Community reply, seen only in search results, calls this harmless because the program is built only for Apple silicon."
+  ],
+  [
+   "Shows the entitlement values in the iOS 18 version, including the display driver client class it may open.",
+   "Entitlement values in the iOS 18 version, including the display driver client class it may open."
+  ],
+  [
+   "Log lines from macOS 11.2.3 that show the job exiting with code 1.",
+   "macOS 11.2.3 log lines showing the job exiting with code 1."
+  ]
+ ]
+}

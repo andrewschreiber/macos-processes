@@ -1,0 +1,162 @@
+{
+ "slug": "com.apple.quicklook.thumbnailsagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates the small preview images (thumbnails) of files that Finder and other apps show in place of generic icons, and keeps them in a cache.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent inside Apple's QuickLookThumbnailing framework. Security researchers found that it builds the thumbnail database and stores it in the user's cache folder. Its entitlements mark it as a host for Quick Look extensions, so it probably also starts the thumbnail extensions that apps supply for their own file types. A second Mach service, named CacheDelete, suggests that macOS can ask it to free cache space.",
+ "features": [
+  "Finder file thumbnails",
+  "Quick Look",
+  "Spotlight results",
+  "Thumbnail extensions in third-party apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Open Finder windows that show files needing thumbnails. One user saw CPU use drop after closing the open Finder windows.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/118440?page=2"
+  },
+  {
+   "trigger": "Quick Look previews of large 3D files, such as STL and OBJ point clouds. One user reported high CPU and memory use on macOS 12.6.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/118440?page=2"
+  },
+  {
+   "trigger": "Possibly an iCloud Drive problem. One user on a macOS 10.13 beta saw constant CPU use end after turning iCloud Drive off and on.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/79354"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Close open Finder windows, especially folders with many or large files, and see if CPU use drops.",
+   "risk": "No data risk. The load may return when you open the same folder again.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/118440?page=2"
+  },
+  {
+   "step": "Clear the thumbnail cache in Terminal with: qlmanage -r cache",
+   "risk": "Thumbnails must be created again, so they may appear slowly for a while. This is not a confirmed cure for high CPU use.",
+   "basis": "reported",
+   "source_url": "https://objective-see.org/blog/blog_0x30.html"
+  },
+  {
+   "step": "Turn iCloud Drive off and on again in System Settings. One user on a macOS 10.13 beta said this ended the high CPU use.",
+   "risk": "Turning iCloud Drive off can remove local copies of its files, and they must download again. Let uploads finish first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/79354"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Finder and other apps would probably show generic icons for files that have no cached thumbnail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "$TMPDIR/../C/com.apple.QuickLook.thumbnailcache/",
+   "note": "Per-user thumbnail cache as described in 2018. The real path is under /private/var/folders. A 2026 article describes this cache as protected.",
+   "source_url": "https://objective-see.org/blog/blog_0x30.html"
+  },
+  {
+   "path": "$TMPDIR/../C/com.apple.QuickLook.thumbnailcache/index.sqlite",
+   "note": "Database with the full paths and names of files that have thumbnails, as described in 2018.",
+   "source_url": "https://objective-see.org/blog/blog_0x30.html"
+  },
+  {
+   "path": "$TMPDIR/../C/com.apple.QuickLook.thumbnailcache/thumbnails.data",
+   "note": "The cached preview images, as described in 2018. They could remain after the original files were deleted.",
+   "source_url": "https://www.securing.pl/your-encrypted-photos-revealed-in-macos-cache/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A user reported this process on a macOS 10.13 beta in June 2017. In June 2018, researchers showed that its cache kept previews of files from encrypted containers.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://objective-see.org/blog/blog_0x30.html",
+   "title": "Cache Me Outside",
+   "site": "Objective-See",
+   "date": "2018-06",
+   "adds": "Shows what the thumbnail cache records, when thumbnails are made, and how to clear it. Describes 2018 behavior.",
+   "quote": "Quicklook registers the com.apple.quicklook.ThumbnailsAgent XPC service",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.securing.pl/your-encrypted-photos-revealed-in-macos-cache/",
+   "title": "Your encrypted photos revealed in macOS cache",
+   "site": "Securing",
+   "date": "2018-06-19",
+   "adds": "The original research on previews from encrypted volumes that stay in the cache.",
+   "quote": "Quicklook registers com.apple.quicklook.ThumbnailsAgent XPC service",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/118440?page=2",
+   "title": "com.apple.quicklook.ThumbnailsAgent CPU CPU Usage",
+   "site": "Apple Developer Forums",
+   "date": "2019-06",
+   "adds": "Several users report high CPU use from Catalina beta to macOS 12.6, with triggers and workarounds.",
+   "quote": "the process com.apple.quicklook.ThumbnailsAgent CPU is consistently consuming between 70% - 90% on my MacBook Pro 2016",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/",
+   "title": "How QuickLook provides thumbnails and previews",
+   "site": "The Eclectic Light Company",
+   "date": "2026-05-18",
+   "adds": "Explains step by step how recent macOS finds or creates a thumbnail. It does not name this agent.",
+   "quote": "If the thumbnail can’t be found in those, then a new thumbnail is generated locally for that file.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/",
+   "title": "Tackle QuickLook problems",
+   "site": "The Eclectic Light Company",
+   "date": "2026-05-20",
+   "adds": "Help for files that do not show the right thumbnail, with log examples. It does not name this agent.",
+   "quote": "the most common problem with QuickLook thumbnailing",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/79354",
+   "title": "com.apple.quicklook.ThumbnailsAgent cpu usage",
+   "site": "Apple Developer Forums",
+   "date": "2017-06",
+   "adds": "An early report in which turning iCloud Drive off and on ended the CPU use.",
+   "quote": "I just disconnected from iCloud and desactivated icloud Drive and reactivate it",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

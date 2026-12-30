@@ -1,0 +1,57 @@
+{
+ "slug": "ptpcamerad",
+ "pairs": [
+  [
+   "Handles communication between the Mac and cameras that use PTP (Picture Transfer Protocol), such as digital cameras connected by USB.",
+   "Handles communication between the Mac and cameras that use PTP (Picture Transfer Protocol), such as USB digital cameras."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Apple's man page says it has no configuration options and that users should not run it manually. Users report that it starts when a PTP camera is plugged in and takes exclusive hold of the camera's USB interface. This can block tools that talk to the camera directly, such as gphoto2.",
+   "This launchd agent runs as the logged-in user; Apple's man page says it has no configuration options and should not be run manually. Users report that its exclusive hold on the camera's USB interface can block tools that talk to the camera directly, such as gphoto2."
+  ],
+  [
+   "Reports describe it starting when a PTP camera is plugged in, and coming back soon after it is killed. An ioreg entry that names ptpcamerad as UsbExclusiveOwner means it holds that camera.",
+   "Reports describe it starting when a PTP camera is plugged in and returning soon after it is killed. An ioreg entry naming ptpcamerad as UsbExclusiveOwner means it holds that camera."
+  ],
+  [
+   "Imports or transfers running in those apps stop. The poster says a Mac restart may still be needed.",
+   "Stops imports or transfers in those apps. The poster says a Mac restart may still be needed."
+  ],
+  [
+   "On macOS 26, if the camera stays claimed, run: killall -9 ptpcamerad. Then try the other tool again. A plain killall was reported to have no effect.",
+   "On macOS 26, if the camera stays claimed, run killall -9 ptpcamerad, then retry the other tool. A plain killall reportedly had no effect."
+  ],
+  [
+   "This is a forced kill, reported by one user with a Canon EOS R8 on macOS 26.6.2. launchd starts the process again on demand.",
+   "Forced kill, reported by one user with a Canon EOS R8 on macOS 26.6.2. launchd restarts the process on demand."
+  ],
+  [
+   "In a setup with several camera brands, connect the Nikon or Sony camera before the Canon camera, so the other software claims it first.",
+   "With several camera brands, connect the Nikon or Sony camera before the Canon, so the other software claims it first."
+  ],
+  [
+   "Probably camera access and photo import over PTP in apps that rely on the macOS camera service, such as Image Capture and Photos.",
+   "Probably PTP camera access and photo import in apps that rely on the macOS camera service, such as Image Capture and Photos."
+  ],
+  [
+   "Reproduction with ioreg output on macOS 26.6.2, and the change the app's maintainer made.",
+   "Reproduction with ioreg output on macOS 26.6.2, and the app maintainer's change."
+  ],
+  [
+   "Shows how killing the process during a transfer can leave a camera stuck, with a merged libgphoto2 fix.",
+   "Shows how killing the process mid-transfer can leave a camera stuck, with a merged libgphoto2 fix."
+  ],
+  [
+   "A developer lists what failed and what worked with Canon and Nikon cameras on one Mac.",
+   "A developer lists what failed and worked with Canon and Nikon cameras on one Mac."
+  ],
+  [
+   "Long-running libgphoto2 issue with mixed results for sudo and for repeated killing.",
+   "Long-running libgphoto2 issue with mixed results for sudo and repeated killing."
+  ],
+  [
+   "Explains how launchctl disable and bootout behave for this agent on macOS 15.",
+   "Explains launchctl disable and bootout behavior for this agent on macOS 15."
+  ]
+ ]
+}

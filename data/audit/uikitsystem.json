@@ -1,0 +1,87 @@
+{
+ "slug": "uikitsystem",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A Catalyst app opens. The process was seen to start on demand at that point in macOS Catalina.",
+   "url": "https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/",
+   "verdict": "supported",
+   "why": "The page says UIKitSystem is launched on demand when a Catalyst app runs, and the logs are from macOS 10.15.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Mac Catalyst apps would probably fail to open or work correctly, because they are reported to depend on it.",
+   "url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/",
+   "verdict": "supported",
+   "why": "The page says Catalyst apps are dependent on RunningBoard, UIKitSystem and the -board services. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"All aboard for Catalyst: how macOS runs iPadOS apps\" (2019-11-28) is about this process (score 1/2). Describes when the process starts and quits, and the subsystems that work inside it. Quote: Catalyst apps depend on two new processes, UIKitSystem and runningboardd.",
+   "url": "https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/",
+   "verdict": "supported",
+   "why": "The quote is on the page. It covers the on-demand start, the quit after the last Catalyst app closes, and FrontBoard and BaseBoard inside UIKitSystem.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How macOS manages iOS apps: RunningBoard comes of age\" (2021-04-21) is about this process (score 1/2). Extends the picture from Catalyst apps to iOS apps, using Big Sur 11.2.3. Quote: UIKitSystem, which first appeared in Mojave, is a background app",
+   "url": "https://eclecticlight.co/2021/04/21/how-macos-manages-ios-apps-runningboard-comes-of-age/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article covers iOS and Catalyst apps in Big Sur 11.2.3 and explains the role of UIKitSystem.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What does RunningBoard do? 2 Managed apps\" (2025-07-15) is about this process (score 0/2). A more recent comparison of how regular, Catalyst and iPadOS apps are launched and managed. Quote: with some additional overhead resulting from their UIKitSystem and -board service support.",
+   "url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/",
+   "verdict": "supported",
+   "why": "The quote is on the page, which compares regular, Catalyst and iPadOS apps. UIKitSystem is only mentioned briefly.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"How macOS launches an iOS app\" (2021-04-26) is about this process (score 0/2). Follows an iOS app launch on an M1 Mac and shows how FrontBoard tracks this process. Quote: which is managed by FrontBoard as an FBApplicationProcess, and UIKitSystem app which is an FBProcess",
+   "url": "https://eclecticlight.co/2021/04/26/how-macos-launches-an-ios-app/",
+   "verdict": "supported",
+   "why": "The quote is on the page. It follows an iOS app launch on M1 Macs and lists UIKitSystem as an FBProcess managed by FrontBoard.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

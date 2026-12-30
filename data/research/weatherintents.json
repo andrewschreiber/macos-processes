@@ -1,0 +1,29 @@
+{
+ "slug": "weatherintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the Weather app's extension that answers requests from Siri, Shortcuts or weather widget settings without opening the full app.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Weather.app and links Apple's Intents framework. Apple says that framework still supports Shortcuts actions, widget configuration and most existing Siri interactions. Which of these WeatherIntents handles is not documented. It runs in the app sandbox, and its entitlements allow location access and outgoing network connections.",
+ "features": [
+  "Weather app"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably any Siri requests, Shortcuts actions or widget location choices that Weather handles through this extension. The exact list is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections. It probably fetches weather or place data for a request, but no source found lists the servers it contacts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,165 @@
+{
+ "slug": "timed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the Mac's clock accurate. It compares the system clock with time servers and other reference clocks, then corrects it.",
+ "summary_basis": "documented",
+ "role": "launchd starts it at load as the _timed user and keeps it alive. It merges time readings from its inputs and calculates how uncertain the clock is, which helps it schedule its next checks. It also takes power and battery conditions into account. Published log extracts show it receiving time from sources labeled NTP and APNS.",
+ "features": [
+  "Date & Time settings",
+  "Set time and date automatically",
+  "Menu bar clock"
+ ],
+ "busy": [
+  {
+   "trigger": "Startup: it reads its cached state, sets the system time, and waits for the network so it can reach a time server.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/"
+  },
+  {
+   "trigger": "Periodic time checks. Observers of macOS 10.13 reported different intervals: about every 15 minutes in one case, hourly in another.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/83240"
+  }
+ ],
+ "normal": "It is normal for it to run all the time, because launchd keeps it alive. In published logs, healthy syncs appear as \\\"Received time\\\" entries under the com.apple.timed subsystem. A message that it wants time but has no network means it is waiting for a connection.",
+ "fixes": [
+  {
+   "step": "If the clock is wrong, look at recent activity in Terminal: log show --last 1h --predicate 'subsystem == \"com.apple.timed\"'. Check whether time is being received and from which source.",
+   "risk": "None to the clock. It only reads the log.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/"
+  },
+  {
+   "step": "If you use a VPN, disconnect it briefly and see whether the clock corrects itself. Routing time requests through a VPN can cause wrong local time.",
+   "risk": "Your traffic is not protected by the VPN while it is off. Work rules may forbid this.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/"
+  },
+  {
+   "step": "In Date & Time settings, turn off automatic time, set the time by hand, and restart. Then turn automatic time back on. One macOS 26.2 user fixed a clock that was 23 hours behind this way.",
+   "risk": "A wrong manual time can upset secure connections and file dates. The clock is not corrected until automatic time is on again.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/mac-clock-lost-time-with-side-effects/32541"
+  },
+  {
+   "step": "Request a one-time correction in Terminal: sudo sntp -sS time.apple.com",
+   "risk": "Needs an administrator password and changes the system clock. Its effect on timed is unclear, and the cause may remain.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/"
+  }
+ ],
+ "setting": "System Settings > General > Date & Time > Set time and date automatically",
+ "breaks": [
+  {
+   "what": "Automatic clock correction stops, so the clock can slowly drift from the correct time.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Services that depend on an accurate clock, such as Kerberos sign-in and certificate checks, can fail once the clock is far enough off.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/ntp.conf",
+   "note": "NTP server configuration. It holds the time server chosen in Date & Time settings.",
+   "source_url": "https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation"
+  },
+  {
+   "path": "/var/db/timed/com.apple.timed.plist",
+   "note": "Cached state of timed, including details of the last NTP attempt.",
+   "source_url": "https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation"
+  },
+  {
+   "path": "/var/db/timed/Library/Preferences/com.apple.timed.plist",
+   "note": "Preferences reported on macOS 10.13. The author who described them advises leaving them alone.",
+   "source_url": "https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.timed.plist",
+   "note": "The launchd job. It is part of the protected system.",
+   "source_url": "https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation"
+  }
+ ],
+ "network": "Connects to the time server set in Date & Time, normally time.apple.com. Apple lists time.apple.com and time-macos.apple.com on UDP port 123 as the hosts Macs use to set date and time. A custom server changes the destination.",
+ "mdm": [
+  {
+   "key": "timeServer (TimeServer payload, PayloadType com.apple.MCX)",
+   "effect": "Sets the time server for the Mac. The last payload installed wins, and removing it does not restore the earlier setting.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/timeserver.md"
+  }
+ ],
+ "history": "The man page says this timed first appeared in Mac OS X 10.13 and iOS 5.0. In macOS 10.13 High Sierra (2017) it replaced ntpd as the service that syncs the clock.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/",
+   "title": "System time, clocks and their syncing in macOS",
+   "site": "The Eclectic Light Company",
+   "date": "2025-05-21",
+   "adds": "Walks through timed log entries from startup to first sync, and explains VPN and virtual machine clock problems.",
+   "quote": "This is run as a LaunchDaemon, found at /System/Library/LaunchDaemons/com.apple.timed.plist.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation",
+   "title": "Has anyone got the time? How High Sierra has changed time synchronisation",
+   "site": "The Eclectic Light Company",
+   "date": "2017-10-27",
+   "adds": "Describes the three timed property lists and discusses a prompt about incoming connections to timed.",
+   "quote": "Do you want the application “timed” to accept incoming network connections?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/83240",
+   "title": "ntpd, timed and chronyd in 10.13",
+   "site": "Apple Developer Forums",
+   "date": "2017-07",
+   "adds": "A user's early observations of timed polling, and an adjtime bug during the 10.13 beta.",
+   "quote": "It looks as though the ntpd NTP daemon has been retired from time-keeping duties in 10.13 and replaced by timed.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/26/a-brief-history-of-time-synchronisation/",
+   "title": "A brief history of time synchronisation",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-26",
+   "adds": "Places timed in the longer history of Mac clock syncing, from System 8.5 onward.",
+   "quote": "For some, though, syncing using timed isn't sufficiently accurate.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://talk.tidbits.com/t/mac-clock-lost-time-with-side-effects/32541",
+   "title": "Mac clock lost time ... with side effects",
+   "site": "TidBITS Talk",
+   "date": "2025-12",
+   "adds": "A macOS 26.2 case of a clock 23 hours behind, with effects on Maps and Weather.",
+   "quote": "time.apple.com was either down or glitching",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

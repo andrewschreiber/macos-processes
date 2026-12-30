@@ -1,0 +1,17 @@
+{
+ "slug": "ospredictiond",
+ "pairs": [
+  [
+   "A background daemon that predicts operating system conditions, according to its man page. Apple does not say there which conditions it predicts.",
+   "Predicts operating system conditions, according to its man page, which does not say which ones."
+  ],
+  [
+   "launchd manages it as a system daemon that runs as root. Its job registers OSIntelligence services named battery, charging and lastlock, so its predictions probably concern power and device use. Its entitlements cover usage history, visited locations, calendars and Low Power Mode, which are probably inputs or controls for those predictions. One developer reports that the macOS 27.3 build registers the battery and charging services but never starts them, so the names alone do not prove that a Mac uses them.",
+   "It runs as root, and its launchd job registers OSIntelligence services named battery, charging and lastlock, while its entitlements cover usage history, visited locations, calendars and Low Power Mode, so its predictions probably concern power and device use. One developer reports that the macOS 27.3 build registers the battery and charging services but never starts them, so the names alone do not prove that a Mac uses them."
+  ],
+  [
+   "Tests on a non-Apple PC: how dasd waits for a charging prediction. It edits a system job, so not general advice.",
+   "Tests on a non-Apple PC of how dasd waits for a charging prediction; edits a system job, so not general advice."
+  ]
+ ]
+}

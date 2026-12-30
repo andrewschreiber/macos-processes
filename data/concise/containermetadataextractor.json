@@ -1,0 +1,25 @@
+{
+ "slug": "containermetadataextractor",
+ "pairs": [
+  [
+   "Probably reads the iCloud Drive details that an app declares for its iCloud container, and hands them to the iCloud Drive background service.",
+   "Probably reads the iCloud Drive details an app declares for its iCloud container and passes them to iCloud Drive's background service."
+  ],
+  [
+   "It is an XPC service inside Apple's private iCloudDriveService framework, and its signing identifier ties it to CloudDocsDaemon. A header dumped from the iOS 8.3 version shows one request: extract container metadata for a given container ID and app bundle ID. Apple says iCloud Drive extracts the NSUbiquitousContainers entry from an app's Info.plist and associates it with the app's iCloud containers, but does not name the process that does this. Its entitlements also let it look up app containers and read, change and delete privacy (TCC) records; the reason for the TCC access is not documented.",
+   "Its signing identifier ties this XPC service to CloudDocsDaemon, and Apple says iCloud Drive extracts the NSUbiquitousContainers entry from an app's Info.plist and associates it with the app's iCloud containers, without naming the process. Its entitlements also let it look up app containers and read, change and delete privacy (TCC) records, for an undocumented reason."
+  ],
+  [
+   "A service with the same name was already in iOS 8.3, inside the CloudDocsDaemon private framework. In macOS 27.3 it is inside the iCloudDriveService private framework.",
+   "A service with the same name was in the CloudDocsDaemon private framework in iOS 8.3; in macOS 27.3 it is in the iCloudDriveService private framework."
+  ],
+  [
+   "Probably runs when an app that uses iCloud Drive is first opened, or when a newer build of it is detected. Apple describes this timing for the metadata on iOS, without naming this process.",
+   "Probably when an app that uses iCloud Drive is first opened or a newer build is detected; Apple describes this timing for iOS, without naming this process."
+  ],
+  [
+   "Probably, new or changed iCloud container details from an app would not reach iCloud Drive, so the app's folder could be missing or out of date there.",
+   "Probably, an app's new or changed container details would not reach iCloud Drive, so its folder there could be missing or outdated."
+  ]
+ ]
+}

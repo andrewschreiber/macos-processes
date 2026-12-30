@@ -1,0 +1,48 @@
+{
+ "slug": "followupd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2022-22660, System Preferences, An app may be able to spoof system notifications and UI., fixed in macOS Monterey 12.3, names-component",
+   "url": "https://support.apple.com/102882",
+   "verdict": "supported",
+   "why": "Apple's macOS Monterey 12.3 page lists CVE-2022-22660 under System Preferences with the impact 'An app may be able to spoof system notifications and UI'. It does not name followupd; the researcher's post links the CVE to the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How a macOS bug could have allowed for a serious phishing attack against users\" (2022-03-15) is about this process (score 2/2). The researcher's own account of the flaw, both fixes and the reporting timeline. Quote: The problem was that the daemon failed to validate connections made to it on macOS.",
+   "url": "https://rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users",
+   "verdict": "supported",
+   "why": "The post is by the researcher, names followupd as the flawed daemon, contains the quote, and covers the partial fix in 11.3, the full fix in 12.3 and a dated reporting timeline.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"CoreFollowUp Phishing\" (2022-03-29) is about this process (score 2/2). Short excerpts from the research, with links to related posts on macOS security. Quote: CoreFollowUp is used by several components of both macOS and iOS",
+   "url": "https://mjtsai.com/blog/2022/03/29/corefollowup-phishing",
+   "verdict": "supported",
+   "why": "The post holds four excerpts from Rambo's research, names followupd, contains the quoted phrase, and links to earlier related posts on macOS 12.3, the bug bounty program and privileged operations.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

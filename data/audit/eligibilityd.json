@@ -1,0 +1,74 @@
+{
+ "slug": "eligibilityd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/os_eligibility/eligibility.plist: Cached eligibility results, according to an iOS analysis. A developer reported the same path on a Mac, where an app was not permitted to open it.",
+   "url": "https://hsu.cy/2024/09/ios-feature-regional-lockout/",
+   "verdict": "overstated",
+   "why": "The page gives this exact path as the cache of feature status that eligibilityd has checked. It covers iOS only and says nothing about a developer report on a Mac or an app being refused access, so the second sentence is not in the cited source.",
+   "fix": "Cached eligibility results, according to an iOS analysis. The analysis does not cover macOS.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_OSEligibility/: Holds the Config.plist rules that link inputs to features. This path comes from an iOS analysis and was not confirmed for macOS.",
+   "url": "https://hsu.cy/2024/09/ios-feature-regional-lockout/",
+   "verdict": "supported",
+   "why": "The page places the configurations at this path, under purpose_auto/$HASH.asset/AssetData/Config.plist, and describes them as one of two ways to associate inputs with managed features. It covers iOS, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How iOS Restricts Features by Region: A Look at MobileGestalt and Eligibility\" (2024-09-26) is about this process (score 2/2). Lists the inputs, the feature code names and the rule files. It covers iOS, not macOS. Quote: The core of Eligibility is the daemon /usr/libexec/eligibilityd.",
+   "url": "https://hsu.cy/2024/09/ios-feature-regional-lockout/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page lists the known inputs, the feature code names, and the rule and cache files, and it covers iOS. The score should be 1, not 2, because the page has two subjects, MobileGestalt and Eligibility.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"plist failed to open after upgrading Xcode to Version 16.4 (16F6)\" (2025-06) is about this process (score 1/2). Discusses the missing eligibility.plist message in the simulator. Most replies treat it as noise. Quote: private/var/db/eligibilityd/eligibility.plist: No such file or directory",
+   "url": "https://developer.apple.com/forums/thread/786561",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a browser security verification page, and the retry returned HTTP 429. The thread content, quote and replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"On Log Noise - Debugging\" (2024-08) is about this process (score 1/2). Several developers report the message. An Apple engineer points to his general advice on log noise. Quote: load_eligibility_plist: Failed to open //private/var/db/os_eligibility/eligibility.plist: Operation not permitted(1)",
+   "url": "https://developer.apple.com/forums/thread/762815",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a browser security verification page, and the retry returned HTTP 429. The thread content, quote and replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

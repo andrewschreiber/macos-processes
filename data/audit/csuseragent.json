@@ -1,0 +1,74 @@
+{
+ "slug": "csuseragent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An encrypted Core Storage drive is connected and macOS looks for its password in the keychain.",
+   "url": "https://confusatory.org/post/128349278756/os-x-creating-a-keychain-entry-for-a-full-disk",
+   "verdict": "supported",
+   "why": "The page says that on connection OS X tries to mount the drive and CoreStorage tries to access the keychain entry, which shows a prompt under the name CSUserAgent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A user logs in while another encrypted volume is still locked. The password message can return at each login.",
+   "url": "https://github.com/ygini/EFVU",
+   "verdict": "supported",
+   "why": "The README's known problems say that a user who logs in while another volume is locked sees the CSUserAgent password message, and that it comes back at each login.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"OS X: Creating a Keychain Entry for a Full-Disk Encryption Volume's Password\" (2015-09-04) is about this process (score 1/2). Shows the CSUserAgent keychain prompt and how a saved volume password leads to it. Quote: This will display a UI prompt for Keychain Access under the name \"CSUserAgent\".",
+   "url": "https://confusatory.org/post/128349278756/os-x-creating-a-keychain-entry-for-a-full-disk",
+   "verdict": "supported",
+   "why": "Title, date (4 September 2015) and quote match. The page explains saving a volume password in the keychain and the CSUserAgent prompt that follows on reconnection.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"EFVU: Unlock multiple Core Storage encrypted volumes at boot\" (null) is about this process (score 0/2). Describes the repeated password message at login when a second encrypted volume stays locked. Quote: when a volume is locked and a user login on a other volume, he see the CSUserAgent message asking for the volume password",
+   "url": "https://github.com/ygini/EFVU",
+   "verdict": "supported",
+   "why": "The README contains the quoted wording as a known problem and says the message returns at each login. It mentions CSUserAgent only in passing.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Script to add password for encrypted volume to keychain\" (2014-05-21) is about this process (score 0/2). Admin script that names CSUserAgent as an app trusted to read a saved volume password. Quote: -T /System/Library/CoreServices/CSUserAgent",
+   "url": "https://community.jamf.com/t5/jamf-pro/script-to-add-password-for-encrypted-volume-to-keychain/m-p/102993/highlight/true",
+   "verdict": "supported",
+   "why": "Title and date (May 21, 2014) match. The script saves the volume password in the login keychain and passes -T /System/Library/CoreServices/CSUserAgent to allow it access.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

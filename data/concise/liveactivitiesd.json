@@ -1,0 +1,77 @@
+{
+ "slug": "liveactivitiesd",
+ "pairs": [
+  [
+   "Runs Live Activities, the live status displays for things like timers and music. It starts activities and handles the push messages that apps' servers send for them.",
+   "Starts Live Activities, live status displays for things like timers and music, and handles push messages that apps' servers send for them."
+  ],
+  [
+   "Apple's ActivityKit documentation names liveactivitiesd as a process whose logs can help explain failed Live Activity pushes, next to apsd and chronod. In iOS logs posted by developers, it starts an activity and asks the system to open the app when an activity reaches its scheduled end. On the Mac it is a per-user launchd agent that is kept alive, so it is expected to run even when no activity is visible. Its launchd job registers Mach services for push notifications.",
+   "In iOS logs posted by developers, it asks the system to open the app when an activity reaches its scheduled end. On the Mac it is a per-user launchd agent that is kept alive, so it is expected to run even when no activity is visible."
+  ],
+  [
+   "No source found says when this process first appeared on the Mac. macOS 26 added Live Activities from iPhone. macOS 27.3 added menu bar Live Activities from Mac apps, on Macs without a Dynamic Island too.",
+   "No source found says when it first appeared on the Mac. macOS 26 added Live Activities from iPhone, and macOS 27.3 added menu bar ones from Mac apps, including on Macs without a Dynamic Island."
+  ],
+  [
+   "For iPhone activities: System Settings > Notifications > Allow notifications from iPhone > Allow Live Activities from iPhone. For Mac apps, macOS 27.3 or later: System Settings > Menu Bar > Live Activities, per app.",
+   "iPhone activities: System Settings > Notifications > Allow notifications from iPhone > Allow Live Activities from iPhone. Mac apps, macOS 27.3 or later: System Settings > Menu Bar > Live Activities, per app."
+  ],
+  [
+   "Live Activity pushes arrive through Apple Push Notification service (APNs), and its launchd job registers push notification services. Its entitlements also allow messaging through IDS, Apple's identity and device messaging service, probably to work with the user's other devices.",
+   "Pushes arrive through Apple Push Notification service (APNs), for which its launchd job registers Mach services. Its entitlements also allow messaging through IDS, Apple's identity and device messaging service, probably to work with the user's other devices."
+  ],
+  [
+   "Probably does more work when apps or their servers send frequent Live Activity updates. Apple limits these pushes with an hourly budget and may throttle apps that exceed it.",
+   "Probably frequent Live Activity updates from apps or their servers. Apple limits these pushes with an hourly budget and may throttle apps that exceed it."
+  ],
+  [
+   "To stop activities from one Mac app on macOS 27.3 or later, open System Settings > Menu Bar, scroll to Live Activities, and turn the app off.",
+   "To stop activities from one Mac app on macOS 27.3 or later, turn the app off in System Settings > Menu Bar, under Live Activities."
+  ],
+  [
+   "You no longer see live status from that app in the menu bar.",
+   "No live status from that app in the menu bar."
+  ],
+  [
+   "To stop all iPhone activities on the Mac, open System Settings > Notifications > Allow notifications from iPhone, then turn off Allow Live Activities from iPhone.",
+   "To stop all iPhone activities on the Mac, turn off System Settings > Notifications > Allow notifications from iPhone > Allow Live Activities from iPhone."
+  ],
+  [
+   "No iPhone app shows Live Activities on this Mac. Incoming call activities can still appear if the Mac is set up for iPhone calls.",
+   "No Live Activities from iPhone apps, though incoming call activities can still appear if the Mac is set up for iPhone calls."
+  ],
+  [
+   "For developers: if a pushed activity does not appear, check liveactivitiesd, apsd and chronod messages in the Console app.",
+   "For developers: if a pushed activity does not appear, check liveactivitiesd, apsd and chronod messages in Console."
+  ],
+  [
+   "None to the system. Reading logs changes nothing.",
+   "None; reading logs changes nothing."
+  ],
+  [
+   "For developers: if the log says \"Received start without an alert configuration\", add an alert to the start payload. Apple requires one.",
+   "For developers: if the log says \"Received start without an alert configuration\", add the alert Apple requires to the start payload."
+  ],
+  [
+   "The user gets a visible alert each time an activity starts by push.",
+   "A visible alert each time an activity starts by push."
+  ],
+  [
+   "Apple's reference for push payloads, update budgets and which process logs to check.",
+   "Apple's reference for push payloads, update budgets and process logs to check."
+  ],
+  [
+   "Traces a liveactivitiesd log message on iOS 27.3 to a missing alert in the push payload.",
+   "Traces a log message on iOS 27.3 to a missing alert in the push payload."
+  ],
+  [
+   "iOS 26.6 logs show the daemon asking the system to open an app when its activity ends.",
+   "iOS 26.6 logs of the daemon asking to open an app when its activity ends."
+  ],
+  [
+   "iOS logs where the daemon starts an activity normally but the display stays blank.",
+   "iOS logs where an activity starts normally but the display stays blank."
+  ]
+ ]
+}

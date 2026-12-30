@@ -1,0 +1,123 @@
+{
+ "slug": "replicatord",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Syncs data for remote widgets, such as iPhone widgets shown on a Mac, and supplies remote device data to iPhone Mirroring.",
+ "summary_basis": "documented",
+ "role": "It runs as a per-user agent, so each logged-in user has their own copy. One user's logs show iPhone Mirroring asking the ReplicatorServices framework, which this agent backs, for the paired iPhone before it connects. The same user found that the agent keeps pairing records and synced widget data in a local SQLite database.",
+ "features": [
+  "iPhone widgets on the Mac",
+  "iPhone Mirroring",
+  "System Settings > Desktop & Dock > Widgets"
+ ],
+ "busy": [
+  {
+   "trigger": "A corrupt local database. On macOS 27.0.1, one user saw it stay near 100% CPU after login. Its last log line was \"Vacuuming\", and an integrity check on a copy of the database found errors.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911"
+  },
+  {
+   "trigger": "Xcode simulators can add extra copies of the process. One author saw two more, from iOS 27.0 and 27.1 simulator runtimes.",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/replicatord-mac"
+  }
+ ],
+ "normal": "One author measured only seconds of processor time per day on macOS 27.0.1, and says error lines in its log also appear on a healthy Mac. In the one detailed problem report, CPU use stayed high from login and iPhone Mirroring timed out.",
+ "fixes": [
+  {
+   "step": "If you do not use iPhone widgets on the Mac, turn off \"Use iPhone widgets\" in System Settings > Desktop & Dock > Widgets.",
+   "risk": "iPhone widgets are no longer available on the Mac. No source confirms that this cures high CPU use from a damaged database.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/108996"
+  },
+  {
+   "step": "Check for database damage first. Copy replicatord.sql with its -wal and -shm files, then run a SQLite integrity check on the copy, never on the live file.",
+   "risk": "The copy holds private device and widget data. macOS privacy controls may deny access to the folder.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911"
+  },
+  {
+   "step": "If the copy is corrupt, one user moved the replicatord folder inside its group container aside, not deleted, and ended the process so that it built a new database. CPU use fell and iPhone Mirroring got past the timeout.",
+   "risk": "Cached iPhone widget and notification data is lost and must sync again. This is one user's workaround, not an Apple procedure. Another guide advises against it and suggests contacting Apple Support.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911"
+  }
+ ],
+ "setting": "System Settings > Desktop & Dock > Widgets > Use iPhone widgets. This covers the widgets only, not iPhone Mirroring.",
+ "breaks": [
+  {
+   "what": "iPhone Mirroring can fail with \"Timed Out\". One user traced this to a stuck replicatord that did not answer the request for the paired iPhone.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911"
+  },
+  {
+   "what": "iPhone widgets on the Mac would probably stop updating, because this process syncs their data.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.replicatord/replicatord/replicatord.sql",
+   "note": "SQLite database with pairing records and synced data. It has companion -wal and -shm files.",
+   "source_url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911"
+  }
+ ],
+ "network": "It holds the entitlement for outgoing network connections. One author saw a UDP socket and local IPv6 traffic to an iPhone over awdl0, Apple's direct device-to-device wireless interface. Its entitlements also cover Apple's IDS messaging and push services.",
+ "mdm": [
+  {
+   "key": "allowiPhoneMirroring",
+   "effect": "In com.apple.applicationaccess. If false, iPhone Mirroring is prohibited. On a Mac (macOS 15 or later), the Mac cannot mirror any iPhone. It controls the feature, not the process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowiPhoneWidgetsOnMac",
+   "effect": "Set on a supervised iPhone with iOS 17 or later, not on the Mac. If false, its widgets are not allowed on a Mac signed in to the same Apple Account.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated September 23, 2024. An Apple Community thread asks about the process in macOS Sequoia 15.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911",
+   "title": "iPhone Mirroring said \"Timed Out\" for months. It was two unrelated bugs.",
+   "site": "GitHub Gist",
+   "date": "2026-10-11",
+   "adds": "Full diagnosis with logs, a process sample and database checks, plus a second, separate iPhone Mirroring bug.",
+   "quote": "spinning at 100% CPU from the moment I logged in, because its SQLite database was corrupt",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.ribbonmac.com/guides/replicatord-mac",
+   "title": "What Is replicatord on Mac? The Remote Widget Sync Daemon",
+   "site": "ribbonmac.com",
+   "date": "2026-11-20",
+   "adds": "Measurements from one Mac on 27.0.1: CPU time, memory, sockets and log volume. The site promotes its own app.",
+   "quote": "What Is replicatord on Mac? The Remote Widget Sync Daemon",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/",
+   "title": "macOS 27 Battery Drain Overnight? Find What Wakes Your Mac",
+   "site": "macos-tahoe.com",
+   "date": "2026",
+   "adds": "Explains why it withdrew its database reset advice, and what to record for Apple Support.",
+   "quote": "Reports mention high CPU use by replicatord and agentstored.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

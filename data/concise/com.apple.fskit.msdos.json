@@ -1,0 +1,41 @@
+{
+ "slug": "com.apple.fskit.msdos",
+ "pairs": [
+  [
+   "Apple's FSKit extension for the MS-DOS (FAT) file system. It lets macOS read and write FAT-formatted drives and disk images from user space instead of the kernel.",
+   "Apple's FSKit extension that lets macOS read and write FAT-formatted drives and disk images from user space, not the kernel."
+  ],
+  [
+   "Apple's macOS Sonoma 14 release notes say the msdos and exfat file systems are now provided by user-space services instead of kernel extensions. The Eclectic Light Company says the change began in Ventura 13.0.",
+   "Apple's macOS Sonoma 14 release notes say user-space services now provide msdos and exfat instead of kernel extensions. The Eclectic Light Company says the change began in Ventura 13.0."
+  ],
+  [
+   "No connections are expected. It is sandboxed, and its listed entitlements include no network access.",
+   "No connections are expected; its listed entitlements include no network access."
+  ],
+  [
+   "Probably large copies, or folders with many files, on a mounted FAT volume, because the file system work runs in this process.",
+   "Probably large copies, or folders with many files, on a mounted FAT volume."
+  ],
+  [
+   "FAT volumes that are mounted through this extension would probably become unavailable. Unsaved writes to them could be lost.",
+   "FAT volumes mounted through this extension would probably become unavailable, and unsaved writes could be lost."
+  ],
+  [
+   "Explains how the MS-DOS and exFAT file systems moved out of the kernel, and what FSKit changes.",
+   "Explains how MS-DOS and exFAT moved out of the kernel, and what FSKit changes."
+  ],
+  [
+   "Compares FAT with the other formats macOS 26 supports, and lists which FAT types diskutil can create.",
+   "Compares FAT with other formats macOS 26 supports, and lists FAT types diskutil can create."
+  ],
+  [
+   "An Apple engineer explains how the published msdos.appex source relates to the current FSKit API.",
+   "An Apple engineer relates the published msdos.appex source to the current FSKit API."
+  ],
+  [
+   "Apple's published source for the FAT file system, including the extension, the older kernel extension and the disk tools.",
+   "Apple's msdosfs source, including the extension (msdos_appex folder), the older kernel extension and the disk tools."
+  ]
+ ]
+}

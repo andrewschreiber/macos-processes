@@ -1,0 +1,137 @@
+{
+ "slug": "authd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Decides whether an app or service may perform a protected action, such as one that needs administrator approval. It checks each request against the macOS authorization database.",
+ "summary_basis": "reported",
+ "role": "authd is an XPC service inside Security.framework. It receives requests for named rights, such as system.privilege.admin, and evaluates the matching rule in the authorization database. A rule can call authorization plug-ins or lead to a password dialog, which a separate process, SecurityAgent, displays. Its entitlements also cover FileVault keystore access, LocalAuthentication credentials and sending authorization events to Endpoint Security.",
+ "features": [
+  "Administrator password prompts",
+  "System Settings changes that need an administrator",
+  "Authorization plug-ins from security products",
+  "The security authorizationdb command"
+ ],
+ "busy": [
+  {
+   "trigger": "A management agent or tool requests a right again and again. One admin traced a systemsetup call every 15 minutes that woke authd and then SecurityAgent.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/836061"
+  },
+  {
+   "trigger": "A right that is evaluated through a chain of authorization plug-ins, for example on a managed Mac with a privilege management product.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If windows lose keyboard focus during silent authorization checks on macOS 26, test macOS 26.6 or later. Apple's support engineer pointed to improvements in this area in a 26.6 beta.",
+   "risk": "The thread does not confirm that the update fixes every case. Test authorization plug-ins on the new version first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  },
+  {
+   "step": "If a right fails, search the unified log in Console for \"Failed to authorize right\", with info and debug messages included. The message names the right and the client.",
+   "risk": "This only reads logs. It finds the requester but does not repair the rule.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/86537"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and services that ask Authorization Services for a right would probably get errors, so actions that need administrator approval would fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/auth.db",
+   "note": "SQLite database of rights and rules. Apple's support engineer says its location and format are not API and may change.",
+   "source_url": "https://developer.apple.com/forums/thread/86537"
+  },
+  {
+   "path": "/System/Library/Security/authorization.plist",
+   "note": "Default rights and rules from which the database is first built.",
+   "source_url": "https://angelica.gitbook.io/hacktricks/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-authorizations-db-and-authd"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Older macOS versions wrote its messages to /var/log/authd.log. A developer reported that this file was gone in macOS 10.13 High Sierra, with the messages found in the unified log instead.",
+ "cves": [
+  {
+   "id": "CVE-2026-112430",
+   "component": "Security",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 27.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  },
+  {
+   "id": "CVE-2017-2535",
+   "component": "Security",
+   "impact": "An application may be able to escape its sandbox",
+   "fixed_in": "macOS 10.12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT207797"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/807112",
+   "title": "SecurityAgent taking focus for plugin in macOS 26.1",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Long thread on focus stealing during authorization checks, with a reproduction and replies from Apple's support engineer.",
+   "quote": "authd evaluates the right and walks the authorization plugin chain",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/836061",
+   "title": "SecurityAgent stealing keyboard focus on macOS 26 Tahoe — confirmed chain via exec logs",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Shows how one admin traced repeated authorization requests to a management agent.",
+   "quote": "Each invocation requests the system.preferences authorization right, waking authd → writeconfig.xpc → SecurityAgent.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/86537",
+   "title": "Adding a new security right",
+   "site": "Apple Developer Forums",
+   "date": "2017",
+   "adds": "Apple's support engineer on custom rights, inspecting the database and the limits of its documentation.",
+   "quote": "The location and format of the authorisation database is not considered API.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://zerodayinitiative.com/advisories/ZDI-17-356",
+   "title": "ZDI-17-356",
+   "site": "Zero Day Initiative",
+   "date": "2017-05-18",
+   "adds": "Advisory that ties CVE-2017-2535, listed by Apple under Security, to authd.",
+   "quote": "The specific flaw exists within the authd service.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

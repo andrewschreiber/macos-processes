@@ -1,0 +1,53 @@
+{
+ "slug": "netauthagent",
+ "pairs": [
+  [
+   "Shows the dialogs for connecting to a network file server: it asks for your name and password and lets you select the shares to mount.",
+   "Shows the dialogs for connecting to a network file server: name, password, and which shares to mount."
+  ],
+  [
+   "NetAuthAgent is the visible half of a pair. NetAuthSysAgent, in the same app bundle, mounts the network shares and calls NetAuthAgent when a dialog is needed. For SMB, an Apple engineer says it handles the authentication side, while the smbfs kernel extension does the actual networking. launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root.",
+   "NetAuthSysAgent, in the same app bundle, mounts the shares and calls NetAuthAgent when a dialog is needed. launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root."
+  ],
+  [
+   "macOS Sequoia 15.1 added entitlement checks to the NetAuth component, after a flaw that could let a malicious app leak a user's credentials.",
+   "macOS Sequoia 15.1 added entitlement checks to NetAuth after a flaw that could let a malicious app leak a user's credentials."
+  ],
+  [
+   "A request to click Connect before a server reconnects can be normal. Since macOS 10.12, Apple asks for this confirmation on volumes that need a name and password, even when they are saved in the keychain.",
+   "A request to click Connect before a server reconnects can be normal. Since macOS 10.12, Apple asks this for volumes that need a name and password, even when saved in the keychain."
+  ],
+  [
+   "Removes a check that helps keep your login from being sent to an unintended server. Apple says to delete the key to restore the more secure default.",
+   "Removes a check that helps keep your login from unintended servers. Apple says to delete the key to restore the more secure default."
+  ],
+  [
+   "If a mount request does nothing, the partner process NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent.",
+   "If a mount request does nothing, NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent."
+  ],
+  [
+   "Any mount request in progress will probably fail and need to be repeated.",
+   "Mount requests in progress will probably fail and need repeating."
+  ],
+  [
+   "Probably no login or share selection dialog when you connect to a file server, so connections that need your input could not finish.",
+   "Probably no login or share selection dialog, so server connections that need your input could not finish."
+  ],
+  [
+   "Holds the AllowUnknownServers key if an admin set it. The key controls the confirmation shown before connecting to a server.",
+   "Holds the AllowUnknownServers key, if an admin set it, which controls the confirmation before connecting to a server."
+  ],
+  [
+   "An Apple engineer explains why per-app VPN and proxy rules for this process do not catch SMB traffic.",
+   "An Apple engineer explains why per-app VPN and proxy rules for this process miss SMB traffic."
+  ],
+  [
+   "General Mac troubleshooting notes. One step covers a stuck NetAuthSysAgent and mentions that it uses NetAuthAgent for dialogs.",
+   "General Mac troubleshooting notes, with one step on a stuck NetAuthSysAgent and its use of NetAuthAgent for dialogs."
+  ],
+  [
+   "Several macOS Sierra users describe repeated keychain prompts from the partner process with scripted NAS mounts.",
+   "Several macOS Sierra users describe repeated keychain prompts from NetAuthSysAgent with scripted NAS mounts."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "containermanagerd_system",
+ "pairs": [
+  [
+   "Creates, removes and manages system containers, the directories that macOS keeps for application bundles handled by the app installer daemon, appinstalld.",
+   "Creates, removes and manages system containers, the directories macOS keeps for application bundles handled by the app installer daemon, appinstalld."
+  ],
+  [
+   "It is a launch daemon that runs as root and works for appinstalld. launchd manages it, and Apple says users should not run it by hand or change its arguments. Its launchd job provides two Mach services, com.apple.containermanagerd and com.apple.containermanagerd.system. Its entitlements cover protected storage for app bundles and containers, and allow writes when disk space is low.",
+   "This launch daemon runs as root under launchd, provides the Mach services com.apple.containermanagerd and com.apple.containermanagerd.system, and Apple says users should not run it by hand or change its arguments. Its entitlements cover protected storage for app bundles and containers, and allow writes when disk space is low."
+  ],
+  [
+   "Probably when apps are installed, updated or removed, because it manages containers for appinstalld.",
+   "Probably when apps are installed, updated or removed."
+  ],
+  [
+   "App installs, updates or removals that go through appinstalld would probably fail, because this daemon creates and destroys the containers they use.",
+   "App installs, updates or removals through appinstalld would probably fail, because they use its containers."
+  ],
+  [
+   "Listed in the man page. Probably where the system containers are kept.",
+   "Probably holds the system containers; listed in the man page."
+  ],
+  [
+   "The daemon's own directory in the root user's Library, listed in the man page.",
+   "The daemon's own directory in root's Library, listed in the man page."
+  ],
+  [
+   "Cache directory in the root user's Library, listed in the man page.",
+   "Cache directory in root's Library, listed in the man page."
+  ],
+  [
+   "Web copy of Apple's man page, with the full file list and history.",
+   "Web copy of Apple's man page, with full file list and history."
+  ]
+ ]
+}

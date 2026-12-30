@@ -1,0 +1,87 @@
+{
+ "slug": "remotemanagementd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The management server sends a push, even a blank one. The daemon then syncs and checks whether it has a status report to send.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The post says a blank push from the MDM server triggers the Mac to send a DDM status report. Its log shows remotemanagementd writing 'Syncing only if needed' and 'There was no status report to send'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "A subscribed status item changes on the Mac, which causes a status report to the server. A full report also goes out every 24 hours.",
+   "url": "https://support.apple.com/guide/deployment/depb1bab77f8",
+   "verdict": "supported",
+   "why": "Apple says a status report is sent when a relevant status item changes, that the server can subscribe to specific items, and that full reports send every 24 hours.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Read its recent log: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for sync, status and server response entries. Risk: None to the system, because it only reads logs. The output can contain details of the organization's management setup.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The post gives this exact command, and its output includes sync, status and 'Got back from MDM: 200' entries.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the server shows old status, have the administrator send a blank push from the management server, then check the log for a new sync. Risk: The Mac may also fetch and apply pending management changes.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "overstated",
+   "why": "The post only says that a blank push triggers a DDM status report and shows how to find the sync in the log. It never mentions old status on the server or offers the push as a remedy. It also does not say that a push fetches pending changes.",
+   "fix": "To trigger a status report, have the administrator send a blank push from the management server, then check the log for a new sync.",
+   "risk": "The page names no risk. The Mac may also fetch pending management changes when it syncs.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 2/2). Shows real log output for a blank push, a sync and a status report, with the filters to find them. Quote: Since we can see that the relevant process is remotemanagementd and the string to search for includes Syncing only if needed",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page contains the quoted text, and it shows log output for a blank push, a sync and a status report from remotemanagementd, with the filters to find them.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"remotemanagementd(1) mojave man page\" (2017-10-12) is about this process (score 2/2). The older man page, which describes the daemon as an MDM Version 2 client. Quote: remotemanagementd handles HTTP communication with an Mobile Device Management (MDM) Version 2 server",
+   "url": "https://www.unix.com/man-page/mojave/1/remotemanagementd/",
+   "verdict": "supported",
+   "why": "This is the Mojave man page dated October 12, 2017. Its name line is 'MDM Version 2 protocol daemon', and the quoted opening of the description matches.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

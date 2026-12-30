@@ -1,0 +1,21 @@
+{
+ "slug": "corercd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service for CoreRC, an Apple framework that it links. No public source found says what it does.",
+ "summary_basis": "inferred",
+ "role": "launchd runs it as a root daemon, and other processes can reach it through the Mach service com.apple.corercd. Its entitlements cover access to certain IOKit user clients, which are connections to kernel drivers, so it probably talks to a driver. It also has an entitlement for TapToRadarKit. Apple has no man page for it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

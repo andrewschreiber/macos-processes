@@ -1,0 +1,85 @@
+{
+ "slug": "screensharingagent",
+ "pairs": [
+  [
+   "Gives a remote viewer access to a logged-in user's session during Screen Sharing or Remote Management. It works together with the system daemon screensharingd.",
+   "Gives remote viewers access to a logged-in user's session during Screen Sharing or Remote Management, together with the system daemon screensharingd."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, not as root. Apple's man page says it should not be run directly and that you use it by enabling Screen Sharing or Remote Management. Developers who tested it report that it needs the Screen Recording permission to show the screen and the PostEvent permission to pass on mouse and keyboard input. Its entitlements also cover virtual displays, audio capture and the shared clipboard.",
+   "This launchd agent runs as the logged-in user, not as root, and Apple's man page says not to run it directly. Its entitlements also cover virtual displays, audio capture and the shared clipboard."
+  ],
+  [
+   "Since macOS 10.14, using the kickstart tool gives view-only Screen Sharing access. Since macOS 12.1, kickstart can no longer enable Screen Sharing. Apple's guide points to the Sharing settings or device management instead.",
+   "Since macOS 10.14, kickstart gives view-only Screen Sharing access. Since macOS 12.1, it can no longer enable Screen Sharing; Apple's guide points to the Sharing settings or device management."
+  ],
+  [
+   "Black physical displays can be normal. Apple says a High Performance session blanks the displays connected to the remote Mac when you sign in as its logged-in user.",
+   "Apple says a High Performance session blanks the remote Mac's connected displays when you sign in as its logged-in user."
+  ],
+  [
+   "System Settings > General > Sharing: turn off Screen Sharing and Remote Management. Only one of the two can be on at a time.",
+   "System Settings > General > Sharing: turn off Screen Sharing and Remote Management. Only one can be on at a time."
+  ],
+  [
+   "Screen Sharing uses TCP port 5900 by default. High Performance sessions also need UDP ports 5900, 5901 and 5902 between the two Macs. The agent has network client and server entitlements, but Apple does not say which ports it handles itself.",
+   "Screen Sharing uses TCP port 5900 by default; High Performance sessions also need UDP ports 5900, 5901 and 5902 between the Macs. The agent has network client and server entitlements, but Apple does not say which ports it handles."
+  ],
+  [
+   "A High Performance session. Apple says this type needs 75 megabits per second for a single 4K display. Which process carries that traffic is not stated.",
+   "A High Performance session, which Apple says needs 75 megabits per second for a single 4K display. Which process carries that traffic is not stated."
+  ],
+  [
+   "If viewers get \"Screen Sharing is disabled\" after setup with launchctl or kickstart, turn the feature on in System Settings instead. One developer reports that only this switch adds the agent's permissions.",
+   "If viewers get \"Screen Sharing is disabled\" after setup with launchctl or kickstart, turn it on in System Settings. One developer reports that only this switch adds the agent's permissions."
+  ],
+  [
+   "It opens the Mac to remote viewing and control. Limit who has access.",
+   "Opens the Mac to remote viewing and control; limit who has access."
+  ],
+  [
+   "On managed Macs where a remote user can see but not control, deploy a privacy profile that allows PostEvent for com.apple.screensharing.agent, then run kickstart. Admins reported that this worked on macOS 10.14.",
+   "If remote users of managed Macs can see but not control, deploy a privacy profile allowing PostEvent for com.apple.screensharing.agent, then run kickstart. Admins reported this worked on macOS 10.14."
+  ],
+  [
+   "It lets remote sessions send mouse and keyboard input without a local approval. The reports are from 2018 and 2019, so test on current macOS.",
+   "Allows remote mouse and keyboard input without local approval. Reports are from 2018 and 2019, so test on current macOS."
+  ],
+  [
+   "Check the screensharingd log for the screenCapture and postEvents flags. A value of 0 was reported when the agent lacked that permission.",
+   "Check the screensharingd log for the screenCapture and postEvents flags; 0 was reported when the agent lacked that permission."
+  ],
+  [
+   "None, this only reads the log.",
+   "None, only reads the log."
+  ],
+  [
+   "Remote access to the user's session through Screen Sharing or Remote Management, which the man page says this process provides.",
+   "Remote access to the user's session through Screen Sharing or Remote Management, according to the man page."
+  ],
+  [
+   "If it runs without the PostEvent permission, remote clicks and keys do nothing.",
+   "Without the PostEvent permission, remote clicks and keys do nothing."
+  ],
+  [
+   "Allows specified apps to send input events to the system.",
+   "Lets specified apps send input events to the system."
+  ],
+  [
+   "Can deny a specified app access to the screen contents. Apple describes it as a deny setting, so a profile cannot grant this access.",
+   "Can deny an app access to the screen contents. Apple describes it as a deny setting, so a profile cannot grant access."
+  ],
+  [
+   "Tests each permission separately on macOS 26.7 and shows which ones fix black captures and ignored input.",
+   "Tests each permission separately on macOS 26.7, showing which fix black captures and ignored input."
+  ],
+  [
+   "Admins share and confirm a privacy profile that restores remote control on macOS 10.14.",
+   "Admins confirm a privacy profile that restores remote control on macOS 10.14."
+  ],
+  [
+   "Shows how to build the PostEvent profile for this process with Jamf's PPPC Utility.",
+   "Shows how to build the PostEvent profile with Jamf's PPPC Utility."
+  ]
+ ]
+}

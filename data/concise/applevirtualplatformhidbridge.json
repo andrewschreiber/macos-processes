@@ -1,0 +1,21 @@
+{
+ "slug": "applevirtualplatformhidbridge",
+ "pairs": [
+  [
+   "Creates and manages virtual input devices inside a macOS virtual machine, on behalf of the host Mac. It serves guests made with Apple's Virtualization framework.",
+   "Creates and manages virtual input devices, on the host's behalf, inside macOS virtual machines made with Apple's Virtualization framework."
+  ],
+  [
+   "It is a launchd daemon that runs under its own account, _avphidbridge. Its man page says it works when macOS is the guest system and the virtual machine is configured with an AppleVirtualPlatformHIDBridge device. Its entitlements let it dispatch input events and name a user client for the virtual platform's HID interface. It takes no arguments, and Apple says users should not launch it manually.",
+   "This launchd daemon runs as _avphidbridge and, per its man page, works when the virtual machine is configured with an AppleVirtualPlatformHIDBridge device. Its entitlements let it dispatch input events and name a user client for the virtual platform's HID interface; it takes no arguments, and Apple says users should not launch it manually."
+  ],
+  [
+   "The man page says it first appeared in macOS 13.",
+   "First appeared in macOS 13, per the man page."
+  ],
+  [
+   "Probably the virtual input devices that the host provides through this bridge would be missing in the macOS guest. No source says which devices depend on it.",
+   "The macOS guest would probably lose the virtual input devices the host provides through this bridge; no source says which."
+  ]
+ ]
+}

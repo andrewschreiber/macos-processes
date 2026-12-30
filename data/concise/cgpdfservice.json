@@ -1,0 +1,73 @@
+{
+ "slug": "cgpdfservice",
+ "pairs": [
+  [
+   "Handles PDF work for other processes as a helper inside Core Graphics. Spotlight's indexing workers use it to get text out of PDF files.",
+   "Core Graphics helper that handles PDF work for other processes, such as extracting PDF text for Spotlight's indexing workers."
+  ],
+  [
+   "It is a small XPC service inside the CoreGraphics framework, so it starts when another process connects to it. Howard Oakley of The Eclectic Light Company saw Spotlight's mdworker and mdworker_shared processes connect to it when a PDF is created or saved. He found that it can extract a PDF's text layer, but not text that exists only as an image. Several copies can run at the same time.",
+   "This small XPC service starts when another process connects to it; Howard Oakley of The Eclectic Light Company saw mdworker and mdworker_shared do so when a PDF is created or saved. He found that it can extract a PDF's text layer, but not text that exists only as an image."
+  ],
+  [
+   "It first appeared in macOS 14 Sonoma, according to The Eclectic Light Company. Apple did not explain why it was added.",
+   "It first appeared in macOS 14 Sonoma, according to The Eclectic Light Company; Apple did not explain why."
+  ],
+  [
+   "Several copies next to mdworker and mds_stores after startup, or after PDFs are saved, fit reported Spotlight indexing. Sandbox errors about reading global preference files were also seen in the log at startup on macOS 14.",
+   "Several copies next to mdworker and mds_stores after startup, or after PDFs are saved, fit reported Spotlight indexing. Sandbox errors about reading global preference files were also logged at startup on macOS 14."
+  ],
+  [
+   "No switch for the process itself is known. For its Spotlight work, turn off PDF Documents in System Settings > Siri & Spotlight (the macOS 14 location; the name and place may differ in later versions).",
+   "No switch for the process itself is known. For its Spotlight work, turn off PDF Documents in System Settings > Siri & Spotlight (macOS 14; later versions may differ in name and place)."
+  ],
+  [
+   "Spotlight is indexing PDF files that were just created or saved.",
+   "Spotlight is indexing newly created or saved PDFs."
+  ],
+  [
+   "One or a few PDF files repeatedly cause it trouble.",
+   "One or a few PDFs repeatedly cause it trouble."
+  ],
+  [
+   "If only a few PDFs cause the load, move them to one folder and add that folder to the Spotlight Privacy list.",
+   "If only a few PDFs cause the load, move them to one folder and add it to the Spotlight Privacy list."
+  ],
+  [
+   "Spotlight no longer finds anything in that folder. Finding the PDF that causes the load can be slow.",
+   "Spotlight no longer finds anything in that folder, and finding the PDF at fault can be slow."
+  ],
+  [
+   "Remove PDF Documents from the Search results list in Siri & Spotlight settings.",
+   "Remove PDF Documents from Search results in Siri & Spotlight settings."
+  ],
+  [
+   "PDF files no longer appear in Spotlight results.",
+   "PDFs no longer appear in Spotlight results."
+  ],
+  [
+   "Add the folder or volume that holds your PDF library to the Spotlight Privacy list.",
+   "Add your PDF library's folder or volume to the Spotlight Privacy list."
+  ],
+  [
+   "Spotlight no longer finds any file in that folder or volume, not only PDFs.",
+   "Spotlight no longer finds any file there, not only PDFs."
+  ],
+  [
+   "Spotlight would probably not index the text inside new or changed PDF files.",
+   "Spotlight would probably not index text inside new or changed PDFs."
+  ],
+  [
+   "Short summary, with comments on how hard it is to find the PDF that causes the trouble.",
+   "Short summary, with comments on how hard it is to find the PDF at fault."
+  ],
+  [
+   "User reports of many copies running after the update to macOS 14.",
+   "User reports of many copies after the update to macOS 14."
+  ],
+  [
+   "User reports of very high memory use by the process.",
+   "User reports of very high memory use."
+  ]
+ ]
+}

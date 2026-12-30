@@ -1,0 +1,45 @@
+{
+ "slug": "mdnsresponderhelper",
+ "pairs": [
+  [
+   "Root helper for mDNSResponder, the Bonjour and DNS daemon. It does the few tasks that need more rights than mDNSResponder has.",
+   "Root helper that does the few tasks needing more rights than mDNSResponder, the Bonjour and DNS daemon, has."
+  ],
+  [
+   "mDNSResponder runs under the unprivileged account _mdnsresponder and asks this helper to do work that needs root. Apple's source notes, which are undated, list tasks such as setting the computer name or local hostname and reading DNS keys from the system keychain. launchd starts the helper, and users should not run it by hand. On macOS 27.3 its entitlements let it write to the system configuration store and preferences.",
+   "mDNSResponder runs as the unprivileged account _mdnsresponder; Apple's undated source notes list helper tasks such as setting the computer name or local hostname and reading DNS keys from the system keychain. launchd starts the helper, users should not run it by hand, and on macOS 27.3 its entitlements let it write to the system configuration store and preferences."
+  ],
+  [
+   "It first appeared in Mac OS X 10.5 Leopard, according to its man page.",
+   "Its man page says it first appeared in Mac OS X 10.5 Leopard."
+  ],
+  [
+   "Apple's source notes say it starts on demand and exits after about 10 seconds of idle time, so it can come and go. The notes are undated, and current versions may behave differently.",
+   "Apple's undated source notes say it starts on demand and exits after about 10 seconds idle, but current versions may differ."
+  ],
+  [
+   "Probably when another device or app claims the Mac's own .local name, because macOS then renames the Mac.",
+   "Probably when another device or app claims the Mac's .local name, because macOS then renames the Mac."
+  ],
+  [
+   "If the Mac's local hostname gained a number, open System Settings > General > Sharing, click Edit under Local hostname, and enter a name no other device uses.",
+   "If the local hostname gained a number, open System Settings > General > Sharing, click Edit under Local hostname, and enter a name no other device uses."
+  ],
+  [
+   "Other devices, scripts and bookmarks that use the old .local name must be updated.",
+   "Devices, scripts and bookmarks using the old .local name must be updated."
+  ],
+  [
+   "If the name keeps changing, look for an app on the Mac that advertises itself over mDNS under the Mac's own hostname. Update it, or set it to use its own name.",
+   "If the name keeps changing, find any app on the Mac that advertises over mDNS under the Mac's hostname, then update it or give it its own name."
+  ],
+  [
+   "This does not undo earlier renames. You must set the old name again in System Settings.",
+   "Earlier renames remain; set the old name again in System Settings."
+  ],
+  [
+   "Source notes on the privilege split, with the helper's calls and the reasons behind the design.",
+   "Source notes on the privilege split, the helper's calls and the design reasons."
+  ]
+ ]
+}

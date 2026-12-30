@@ -1,0 +1,44 @@
+{
+ "slug": "fbahelperd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Root helper for Apple's Feedback Assistant app. It gathers logs and runs diagnostic tools that need administrator rights, for use in bug reports to Apple.",
+ "summary_basis": "reported",
+ "role": "The helper is stored inside the Feedback Assistant app and runs as a launchd daemon under the root account. A 2019 security write-up lists its functions at that time: copy log files, collect install logs and system logs, sample a process, and run diagnostics for Time Machine, Bluetooth, Wi-Fi and system profiling. The write-up says it was set to accept connections only from the Feedback Assistant app. That page is not linked here because it contains exploit code, and its details may not match current macOS.",
+ "features": [
+  "Feedback Assistant"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Feedback Assistant collects logs and diagnostics for a report.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Feedback Assistant would probably be unable to attach logs and diagnostics that need root access.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The helper existed by macOS Mojave. Apple fixed a race condition in Feedback Assistant in macOS 10.14.4 (March 2019), and a security write-up from April 2019 ties that flaw to this helper.",
+ "cves": [
+  {
+   "id": "CVE-2019-8565",
+   "component": "Feedback Assistant",
+   "impact": "A malicious application may be able to gain root privileges",
+   "fixed_in": "macOS Mojave 10.14.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT209600"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

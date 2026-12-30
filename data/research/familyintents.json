@@ -1,0 +1,23 @@
+{
+ "slug": "familyintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a sandboxed Apple extension that offers Family Sharing actions or data to system features through App Intents, the framework behind Shortcuts and Siri actions.",
+ "summary_basis": "inferred",
+ "role": "No public page that describes this process was found, so this is inferred from its files. It is an ExtensionKit extension in the system folder, and it links the AppIntents and FamilyCircle frameworks. It holds a private FamilyCircle entitlement, which suggests that it works with Family Sharing group data. It has no launchd job of its own, so the system probably starts it on request. Which actions it offers is not known.",
+ "features": [
+  "Family Sharing"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

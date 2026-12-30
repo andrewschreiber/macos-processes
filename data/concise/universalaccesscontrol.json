@@ -1,0 +1,17 @@
+{
+ "slug": "universalaccesscontrol",
+ "pairs": [
+  [
+   "Probably shows the Accessibility Shortcuts panel, where you turn features such as color filters on or off. Apple does not document this process.",
+   "Probably shows the Accessibility Shortcuts panel, which toggles features such as color filters. Apple does not document it."
+  ],
+  [
+   "It is an app in CoreServices that launchd starts as an agent for the logged-in user. An old Apple Community thread, seen only as a search summary, links it to the panel that opens with Option-Command-F5. No source was found that confirms this for current macOS. It is separate from universalaccessd, a different accessibility process that is discussed more often.",
+   "This CoreServices app, separate from the more often discussed universalaccessd, is started by launchd as an agent for the logged-in user. An old Apple Community thread, seen only as a search summary, links it to the panel opened with Option-Command-F5, but no source was found that confirms this for current macOS."
+  ],
+  [
+   "The Accessibility Shortcuts panel would probably not open. This follows from the reported link to the panel and has not been tested on current macOS.",
+   "The Accessibility Shortcuts panel would probably not open, judging by the reported link; this is untested on current macOS."
+  ]
+ ]
+}

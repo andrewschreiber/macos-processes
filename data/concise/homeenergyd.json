@@ -1,0 +1,45 @@
+{
+ "slug": "homeenergyd",
+ "pairs": [
+  [
+   "Apple's Home Energy Daemon. It manages home energy and its interaction with Home, according to its man page.",
+   "Apple's Home Energy Daemon manages home energy and its interaction with Home, according to its man page."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, and Apple says users should not launch it manually. It registers several EnergyKit services, so it probably stores and serves the data behind EnergyKit and the Energy section of the Home app. Apple describes EnergyKit as a framework for grid forecasts and home electricity insights. Its entitlements cover HomeKit, iCloud, push notifications and WeatherKit.",
+   "This launchd agent runs as the logged-in user, and Apple says users should not launch it manually. It probably stores and serves the data behind EnergyKit, Apple's framework for grid forecasts and home electricity insights, and the Home app's Energy section."
+  ],
+  [
+   "The man page says it first appeared in macOS 14.0. However, the FreeBSD manual page archive also lists the same page under macOS 13.6.5.",
+   "The man page says it first appeared in macOS 14.0, but the FreeBSD manual page archive also lists the page under macOS 13.6.5."
+  ],
+  [
+   "Apple's copy runs from /System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/. Huntress lists a Mac stealer that uses the path ~/Library/Caches/homeenergyd/com.apple.homeenergyd. A program running from that Caches path is not Apple's daemon.",
+   "Apple's copy runs from /System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/. A program running from ~/Library/Caches/homeenergyd/com.apple.homeenergyd is not Apple's daemon; Huntress lists a Mac stealer using that path."
+  ],
+  [
+   "Home app > More > Home Settings > Energy: turn off Show Grid Forecast. To unlink a utility, click the electricity account there, then Disconnect Account. Apple does not say whether this stops the process.",
+   "Home app > More > Home Settings > Energy: turn off Show Grid Forecast, or click the electricity account, then Disconnect Account to unlink a utility. Apple does not say whether this stops the process."
+  ],
+  [
+   "Its entitlements allow Apple push notifications, iCloud (CloudKit) and WeatherKit. Apple says devices periodically download utility usage and billing data from its servers. This process probably does that work, but Apple does not name it.",
+   "Its entitlements cover HomeKit, Apple push notifications, iCloud (CloudKit) and WeatherKit. It probably also does the periodic downloads of utility usage and billing data from Apple's servers, but Apple does not name the process."
+  ],
+  [
+   "Probably the periodic download of electricity usage and billing data when a utility account is connected. Apple says the device does this download but does not name the process.",
+   "Probably the periodic download of electricity usage and billing data when a utility account is connected."
+  ],
+  [
+   "Probably the energy features in the Home app, such as Grid Forecast and electricity usage, would stop updating.",
+   "Home app energy features, such as Grid Forecast and electricity usage, would probably stop updating."
+  ],
+  [
+   "Lists the path and SHA256 of a stealer executable that borrows this daemon's name.",
+   "Path and SHA256 of a stealer executable that borrows this daemon's name."
+  ],
+  [
+   "Community notes on the same stealer, including how the payload is written and its other indicators.",
+   "Community notes on the same stealer, including how the payload is written and other indicators."
+  ]
+ ]
+}

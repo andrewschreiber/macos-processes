@@ -1,0 +1,81 @@
+{
+ "slug": "pbs",
+ "pairs": [
+  [
+   "Finds the Services that apps and service bundles offer, and supplies the list that fills the Services menu.",
+   "Finds the Services that apps and service bundles offer and supplies the list for the Services menu."
+  ],
+  [
+   "pbs is a per-user agent. It normally starts the first time Services are needed in a login session. It reads the Services declarations in each app's or bundle's Info.plist and caches them, so it does not scan the whole system at every boot. It is not related to the pasteboard, which the pboard agent manages.",
+   "This per-user agent caches the Services declarations in each Info.plist, so it does not scan the whole system at every boot. It is not related to the pasteboard, which pboard manages."
+  ],
+  [
+   "The man page says pbs first appeared in NextStep. Its past jobs ranged from pasteboard management to Unicode glyph generation. Now it only handles Services.",
+   "The man page says pbs first appeared in NextStep and once did jobs from pasteboard management to Unicode glyph generation. Now it only handles Services."
+  ],
+  [
+   "It is normal for pbs to appear when Services are first needed after login. A long, heavy scan is expected after its cache was erased.",
+   "pbs normally appears when Services are first needed after login. A long, heavy scan is expected after its cache was erased."
+  ],
+  [
+   "System Settings > Keyboard > Keyboard Shortcuts > Services: deselect items to remove them from the Services menu. This hides individual Services and is not described as a way to turn pbs off.",
+   "System Settings > Keyboard > Keyboard Shortcuts > Services: deselect items to hide them from the Services menu. This is not described as a way to turn pbs off."
+  ],
+  [
+   "A complete rescan for apps that offer Services, after its cache was erased with pbs -flush. The man page warns that this rescan may be very expensive.",
+   "A complete rescan after its cache was erased with pbs -flush, which the man page warns may be very expensive."
+  ],
+  [
+   "If a new or changed Service is missing, run /System/Library/CoreServices/pbs in Terminal with no options. It triggers an immediate rescan of Services.",
+   "If a new or changed Service is missing, run /System/Library/CoreServices/pbs in Terminal with no options to rescan immediately."
+  ],
+  [
+   "Low. Apple describes the tool as for debugging only, with no guaranteed interface, and says it may be removed in a future version.",
+   "Low. Apple says the tool is for debugging only, has no guaranteed interface, and may be removed in a future version."
+  ],
+  [
+   "If a renamed Service still shows its old name, run /System/Library/CoreServices/pbs -update. A blog author reports that it corrected the names.",
+   "If a renamed Service still shows its old name, run /System/Library/CoreServices/pbs -update, which a blog author reports corrected the names."
+  ],
+  [
+   "The report that it helped is from 2018. The post does not explain what the command does, and it may use CPU and disk for a while.",
+   "The 2018 report does not explain what the command does. It may use CPU and disk for a while."
+  ],
+  [
+   "If a Service is still missing, run /System/Library/CoreServices/pbs -flush, then open a Services menu so that pbs builds a new list.",
+   "If a Service is still missing, run /System/Library/CoreServices/pbs -flush, then open a Services menu to build a new list."
+  ],
+  [
+   "This erases the Services cache and resets pbs. The next scan may be very expensive. The man page says a flush is not needed just because you installed a new Service.",
+   "Erases the Services cache and resets pbs; the next scan may be very expensive. The man page says installing a new Service alone does not require a flush."
+  ],
+  [
+   "The Services menu probably cannot be filled or updated, so Services from other apps may be missing.",
+   "The Services menu probably cannot be filled or updated, so other apps' Services may be missing."
+  ],
+  [
+   "List of available Services, maintained by pbs, according to a 2018 article. Not confirmed for current macOS.",
+   "List of available Services, according to a 2018 article. Not confirmed for current macOS."
+  ],
+  [
+   "Preferences domain named pbs. A 2017 forum thread reads on and off states for Services from its NSServicesStatus key. The thread does not give this folder. Not confirmed for current macOS.",
+   "Preferences domain named pbs. A 2017 forum thread reads Services' on and off states from its NSServicesStatus key but does not give this folder. Not confirmed for current macOS."
+  ],
+  [
+   "Explains how Services are collected and how to check whether a missing one was recognized.",
+   "How Services are collected and how to check whether a missing one was recognized."
+  ],
+  [
+   "Apple's guide for developers on where to install a Service and how to test it with pbs.",
+   "Apple's developer guide on where to install a Service and how to test it with pbs."
+  ],
+  [
+   "French post on a renamed Service that kept its old name until a pbs command reset the Services menu.",
+   "French post on a renamed Service that kept its old name until a pbs command reset the menu."
+  ],
+  [
+   "Shows how the pbs preferences store the state of each Service. Written for macOS Sierra.",
+   "How the pbs preferences store each Service's state, written for macOS Sierra."
+  ]
+ ]
+}

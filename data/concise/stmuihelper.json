@@ -1,0 +1,13 @@
+{
+ "slug": "stmuihelper",
+ "pairs": [
+  [
+   "Probably a user interface helper for Apple's private StorageManagement framework, which likely supports the storage overview on a Mac. Apple does not document it.",
+   "Probably a UI helper for Apple's private StorageManagement framework, which likely supports the Mac storage overview. Apple does not document it."
+  ],
+  [
+   "It is a small app bundle inside the private StorageManagement framework, and it links AppKit. A launchd agent runs it as the logged-in user and registers the Mach service com.apple.STMUIHelper, so other processes can reach it by that name. It runs in the App Sandbox, with an exception that lets it look up specific Mach services. Its exact task is not known: no public description of it was found.",
+   "A launchd agent runs this small AppKit app bundle from inside the framework as the logged-in user and registers the Mach service com.apple.STMUIHelper, through which other processes can reach it. It runs in the App Sandbox, with an exception for looking up specific Mach services, and its exact task is not known, as no public description was found."
+  ]
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "tvremoted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finds Apple TV devices on the local network, connects to them and communicates with them. It is Apple's background service for Apple TV Remote features.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user, not as root. Other software reaches it through the Mach service com.apple.tvremotecore.xpc, and it links Apple's private TVRemoteCore framework. Its entitlements also cover Bluetooth, HomeKit, device pairing records and Apple account data. Each booted iPhone simulator can run its own separate copy from the simulator runtime.",
+ "features": [
+  "Apple TV Remote",
+  "Apple TV",
+  "iPhone simulators in Xcode"
+ ],
+ "busy": [],
+ "normal": "The Mac's own copy is /usr/libexec/tvremoted. One developer traced a Local Network prompt for tvremoted to a booted iPhone simulator. That copy ran under launchd_sim, from a path inside an iOS simruntime folder.",
+ "fixes": [
+  {
+   "step": "If a Local Network prompt names tvremoted, check for a booted iPhone simulator. One project disabled tvremoted in each simulator's own disabled.plist before its first boot.",
+   "risk": "The Apple TV remote service is then missing in that simulator. The author had not confirmed that the prompt stays away.",
+   "basis": "reported",
+   "source_url": "https://github.com/KellamA/pi2/issues/1286"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mac software that relies on this service would probably be unable to find or control an Apple TV.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "In an iPhone simulation project, not on a Mac, the Remote app kept looking for the missing service and then closed by itself.",
+   "basis": "reported",
+   "source_url": "https://github.com/Developing-Gamer/agent-sim/pull/175"
+  }
+ ],
+ "files": [],
+ "network": "It discovers, connects to and communicates with Apple TV devices on the local network, according to its man page.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/KellamA/pi2/issues/1286",
+   "title": "An agent's iPhone simulator sets off a macOS Local Network prompt for `tvremoted`",
+   "site": "GitHub",
+   "date": "2026-12-03",
+   "adds": "Traces a Local Network prompt to a simulator's copy of tvremoted, and describes how the project stopped that copy.",
+   "quote": "every booted iPhone simulator runs Apple's own `tvremoted`",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Developing-Gamer/agent-sim/pull/175",
+   "title": "Run the daemons iOS keeps asking for",
+   "site": "GitHub",
+   "date": "2026-12-23",
+   "adds": "Measures what the iOS Remote app does when tvremoted is missing. It covers simulated iPhones, not Macs.",
+   "quote": "looks up `com.apple.tvremotecore.xpc`, a service of `tvremoted`, about 500 times a second",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

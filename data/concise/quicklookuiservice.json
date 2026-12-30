@@ -1,0 +1,85 @@
+{
+ "slug": "quicklookuiservice",
+ "pairs": [
+  [
+   "Renders Quick Look file previews in a separate process, so that Finder and other apps can show a file without opening it.",
+   "Renders Quick Look previews in a separate process, so Finder and other apps can show files without opening them."
+  ],
+  [
+   "It is an XPC service inside Apple's QuickLookUI framework. A developer who traced a leak in his own Quick Look app describes previews as rendered out of process in QuickLookUIService.xpc. Activity Monitor can show the client app in parentheses, for example \"QuickLookUIService (Finder)\". The process is sandboxed, and it links MarkupUI and ScreenTimeUI.",
+   "It is a sandboxed XPC service inside Apple's QuickLookUI framework and links MarkupUI and ScreenTimeUI. Activity Monitor can show the client app in parentheses, for example \"QuickLookUIService (Finder)\"."
+  ],
+  [
+   "Its entitlements allow outgoing network connections and use of Apple's maps service. No source found says which servers it contacts or when.",
+   "Its entitlements allow outgoing connections and Apple's maps service; no source found says which servers it contacts or when."
+  ],
+  [
+   "Previewing STL 3D files in Finder. A user on macOS 10.13.6 saw its memory grow while previewing them.",
+   "Previewing STL 3D files in Finder: a user on macOS 10.13.6 saw its memory grow."
+  ],
+  [
+   "Previewing PDFs made with InDesign. A user in 2024 linked high memory use mainly to these files.",
+   "Previewing InDesign PDFs: a user in 2024 linked high memory use mainly to these."
+  ],
+  [
+   "If previews keep crashing, force quit QuickLookUIService. One user on macOS 13.3 said this helped only for a while.",
+   "If previews keep crashing, force quit it. One user on macOS 13.3 said this helped only for a while."
+  ],
+  [
+   "Any open preview may close or fail. Unsaved edits in a preview may be lost.",
+   "Open previews may close or fail, and unsaved edits in them may be lost."
+  ],
+  [
+   "If it keeps a disk from ejecting, close all previews first. One user could then free the disk only with: killall -9 QuickLookUIService",
+   "If it keeps a disk from ejecting, close all previews. One user could then free the disk only with: killall -9 QuickLookUIService"
+  ],
+  [
+   "This ends the process at once, for every app that shows a preview. Unsaved edits in a Quick Look window may be lost.",
+   "Ends it at once for every app showing a preview; unsaved Quick Look edits may be lost."
+  ],
+  [
+   "If memory grows with one file type, stop previewing those files and open them in their own app. Multichannel Ogg audio is one reported case.",
+   "If memory grows with one file type, such as multichannel Ogg audio in one reported case, open those files in their own app instead."
+  ],
+  [
+   "You lose the quick preview for those files. The underlying bug remains.",
+   "No quick preview for those files; the bug remains."
+  ],
+  [
+   "If InDesign PDFs trigger the growth, turn off the InDesign Quick Look extension. One user said this seemed to ease some of the problem.",
+   "If InDesign PDFs trigger the growth, turn off the InDesign Quick Look extension. One user said this seemed to ease some of it."
+  ],
+  [
+   "InDesign files may lose their Quick Look preview. Some PDFs still used more memory afterward.",
+   "InDesign files may lose their preview; some PDFs still used more memory afterward."
+  ],
+  [
+   "Quick Look previews in Finder. A user on macOS 13.3 could preview only 2 or 3 pictures before the service crashed.",
+   "Finder previews. A user on macOS 13.3 could preview only 2 or 3 pictures before the service crashed."
+  ],
+  [
+   "Probably also previews in other apps that use Apple's QuickLookUI framework.",
+   "Probably also previews in other apps that use QuickLookUI."
+  ],
+  [
+   "Detailed samples and memory maps of a runaway leak and hang on macOS 27. No Apple reply when read.",
+   "Samples and memory maps of a runaway leak and hang on macOS 27; no Apple reply when read."
+  ],
+  [
+   "For developers: shows how an app's own unclosed preview views can leak while this service is not at fault.",
+   "For developers: how an app's own unclosed preview views can leak while this service is not at fault."
+  ],
+  [
+   "A user's case of the process keeping an SD card busy, and what released it.",
+   "A user's case of it keeping an SD card busy, and what released it."
+  ],
+  [
+   "Short report of repeated crashes after the macOS 13.3 update. It has no replies.",
+   "Short report of repeated crashes after the macOS 13.3 update, with no replies."
+  ],
+  [
+   "Users compare memory growth from InDesign's Quick Look plugin and from InDesign PDFs.",
+   "Users compare memory growth from InDesign's Quick Look plugin and InDesign PDFs."
+  ]
+ ]
+}

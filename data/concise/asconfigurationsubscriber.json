@@ -1,0 +1,13 @@
+{
+ "slug": "asconfigurationsubscriber",
+ "pairs": [
+  [
+   "Probably applies settings from an organization's device management service to Apple's sign-in framework, AuthenticationServices. No public page we found describes it.",
+   "Probably applies settings from an organization's device management service to Apple's sign-in framework, AuthenticationServices. We found no public description."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework, and it holds a private entitlement as a remote management subscriber. It links AuthenticationServicesCore and RemoteManagementStore, which suggests that it reads managed configurations that concern sign-in. Another entitlement names Safari's protected storage, so it probably reads or writes data there. Which configurations it handles is not confirmed.",
+   "This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement and links AuthenticationServicesCore and RemoteManagementStore, which suggests that it reads managed sign-in configurations; which ones is not confirmed. Another entitlement names Safari's protected storage, so it probably reads or writes data there."
+  ]
+ ]
+}

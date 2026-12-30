@@ -1,0 +1,13 @@
+{
+ "slug": "mbproximityhelper",
+ "pairs": [
+  [
+   "Probably a Setup Assistant helper that uses Bluetooth to detect a nearby Apple device and shows a notification about it. Apple does not document it.",
+   "Probably a Setup Assistant helper that detects a nearby Apple device over Bluetooth and shows a notification. Apple does not document it."
+  ],
+  [
+   "It is an Apple app bundle stored inside Setup Assistant. A launchd agent runs it as the logged-in user. It links CoreBluetooth and UserNotifications, and it has a system Bluetooth entitlement and a private notification entitlement. No source found says which setup step uses it or which devices it looks for.",
+   "A launchd agent runs this Apple app bundle, stored inside Setup Assistant, as the logged-in user; it links CoreBluetooth and UserNotifications and has system Bluetooth and private notification entitlements. No source found says which setup step uses it or which devices it looks for."
+  ]
+ ]
+}

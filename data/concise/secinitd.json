@@ -1,0 +1,77 @@
+{
+ "slug": "secinitd",
+ "pairs": [
+  [
+   "Sets up the runtime security policy for processes as they start. In practice it handles App Sandbox setup requests from sandboxed apps at launch.",
+   "Sets up the runtime security policy for starting processes, in practice handling App Sandbox setup requests from sandboxed apps."
+  ],
+  [
+   "When a sandboxed app starts, system library code inside the app sends a request to secinitd and waits for the reply, according to a third-party analysis. The same analysis says secinitd compiles the app's entitlements into sandbox rules and regenerates a missing app container. One instance runs as root and another runs as the logged-in user. An Apple engineer says it logs an error when a client's user ID does not match the session that its instance serves.",
+   "A third-party analysis says system library code inside the app sends the request and waits for the reply, while secinitd compiles the app's entitlements into sandbox rules. One instance runs as root and another as the logged-in user."
+  ],
+  [
+   "It normally sits waiting for requests from sandboxed apps, according to a third-party analysis. One developer with very slow app launches saw a long run of secinitd error -67050 in the log.",
+   "It normally sits waiting for requests, according to a third-party analysis. One developer with very slow app launches saw a long run of secinitd error -67050 in the log."
+  ],
+  [
+   "An app's container record holds thousands of code signing identities. A developer hit this on High Sierra after many test builds, and app launch became very slow.",
+   "An app's container record holds thousands of code signing identities, which made launches very slow for a developer on High Sierra after many test builds."
+  ],
+  [
+   "If a sandboxed app crashes at launch in libsystem_secinit, search the system log for entries from the secinitd process at that moment. They can name the container check that failed.",
+   "If a sandboxed app crashes at launch in libsystem_secinit, search the system log for secinitd entries at that moment, which can name the failed container check."
+  ],
+  [
+   "If the crash report says \"failed integrity checks for container\", back up that app's folder in ~/Library/Containers, then remove its Data folder. One developer reported that this cleared the crash.",
+   "If the crash report says \"failed integrity checks for container\", back up the app's folder in ~/Library/Containers, then remove its Data folder. One developer reported that this cleared the crash."
+  ],
+  [
+   "Removes the app's local documents, settings and other data stored in the container. The cause was not found, so the crash may return.",
+   "Removes the app's local documents, settings and other container data. Cause not found, so the crash may return."
+  ],
+  [
+   "For developers: if launches get slower with each build, check the Identity array in the app's Container.plist, and turn on code signing for the unit test bundle target.",
+   "For developers: if launches slow with each build, check the Identity array in the app's Container.plist and turn on code signing for the unit test bundle target."
+  ],
+  [
+   "Reported on High Sierra only. The container layout may differ on current macOS.",
+   "Reported on High Sierra only; container layout may differ on current macOS."
+  ],
+  [
+   "For developers: if the log says the message euid does not match the secinitd uid, check which user the sandboxed helper runs as. Apple says App Sandbox is designed for user programs, not daemons.",
+   "For developers: if the log says the message euid does not match the secinitd uid, check which user the sandboxed helper runs as. Apple says App Sandbox is for user programs, not daemons."
+  ],
+  [
+   "A daemon without App Sandbox needs another way to limit its access.",
+   "A daemon without App Sandbox needs another way to limit access."
+  ],
+  [
+   "Sandboxed programs can hang before their own code runs. A developer saw this on macOS 27.2.1 when a sandboxed helper got no reply from secinitd.",
+   "Sandboxed programs can hang before their own code runs, as a developer saw on macOS 27.2.1 when a sandboxed helper got no reply from secinitd."
+  ],
+  [
+   "One folder for each sandboxed app. secinitd regenerates a missing container when the app launches. The folders hold app data.",
+   "One folder of app data for each sandboxed app."
+  ],
+  [
+   "Container record with the app's known code signing identities, as seen on High Sierra. Newer versions may differ.",
+   "Lists the app's known code signing identities, as seen on High Sierra; newer versions may differ."
+  ],
+  [
+   "Apple engineer explains the container ownership check and shows which secinitd log entries to look for.",
+   "Apple engineer explains the container ownership check and which secinitd log entries to look for."
+  ],
+  [
+   "Detailed third-party analysis of how apps and secinitd talk to each other during sandbox setup.",
+   "Detailed third-party analysis of how apps and secinitd communicate during sandbox setup."
+  ],
+  [
+   "Stack samples and logs of a launch hang on 27.2.1 that was gone on 27.3. Cause unknown.",
+   "Stack samples and logs of a launch hang on 27.2.1, gone on 27.3, cause unknown."
+  ],
+  [
+   "Shows where secinitd compiles an app's entitlements into sandbox rules, using Calculator as the example.",
+   "Shows where secinitd compiles entitlements into sandbox rules, using Calculator."
+  ]
+ ]
+}

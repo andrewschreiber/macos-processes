@@ -1,0 +1,57 @@
+{
+ "slug": "findmylocateagent",
+ "pairs": [
+  [
+   "Probably handles location sharing with people in Find My, including friend relationships and location alerts. Apple's man page only calls it a user agent for the Find My subsystem.",
+   "Probably handles location sharing with people in Find My; Apple's man page only calls it a Find My user agent."
+  ],
+  [
+   "Its launchd job offers separate services named for friendship, location, fences and settings. It also registers for push notifications and for Apple's device messaging service under Find My Friends (fmf) and Find My Device (fmd) names. It links the CloudKit, Contacts and CoreLocation frameworks. Apple does not document how it divides work with other Find My processes such as searchpartyd.",
+   "Its launchd job offers separate services named for friendship, location, fences and settings, and registers under Find My Friends (fmf) and Find My Device (fmd) names. It links CoreLocation and Contacts, and Apple does not document how it divides work with other Find My processes such as searchpartyd."
+  ],
+  [
+   "A May 2025 post on Der Flounder lists its logging subsystem in macOS 15.4.1, so the name was in use by then. No source found says when it first appeared.",
+   "A May 2025 Der Flounder post lists its logging subsystem in macOS 15.4.1; no source found says when it first appeared."
+  ],
+  [
+   "Its entitlements and launchd job point to Apple push notifications, Apple's device messaging service (IDS) and iCloud through CloudKit. The purpose is probably to exchange sharing requests and locations. No source found lists its hosts.",
+   "Its entitlements and launchd job point to Apple push notifications, Apple's device messaging service (IDS) and iCloud through CloudKit, probably to exchange sharing requests and locations. No source found lists its hosts."
+  ],
+  [
+   "If Find My cannot be turned on or used, move com.apple.findmy.findmylocateagent.plist from ~/Library/Preferences to another folder, then restart the Mac. iDownloadBlog says macOS creates the file again.",
+   "If Find My cannot be turned on or used, move com.apple.findmy.findmylocateagent.plist out of ~/Library/Preferences, then restart the Mac. iDownloadBlog says macOS recreates the file."
+  ],
+  [
+   "Apple does not document what this file stores, so some Find My preferences may be lost. Keep the moved copy as a backup.",
+   "Some Find My preferences may be lost, as Apple does not document the file's contents. Keep the moved copy."
+  ],
+  [
+   "Probably location sharing with friends and family in Find My, and location notifications about people.",
+   "Probably location sharing with friends and family, and location notifications about people."
+  ],
+  [
+   "Preference file of the agent. It is reported to be created again after a restart if it is removed.",
+   "Preference file, reported to be recreated after a restart if removed."
+  ],
+  [
+   "Unified logging configuration for the agent's subsystem, com.apple.findmy.findmylocateagent, as listed for macOS 15.4.1.",
+   "Unified logging configuration for the subsystem com.apple.findmy.findmylocateagent, as listed for macOS 15.4.1."
+  ],
+  [
+   "If false, disables Find My Friends in the Find My app. Available on macOS 10.15 and later. Apple does not say whether the process still runs.",
+   "If false, disables Find My Friends in the Find My app (macOS 10.15 and later). Apple does not say whether the process still runs."
+  ],
+  [
+   "Crash analysis on a patched older Mac. The cause was the patcher's code translation, not a general macOS bug.",
+   "Crash analysis on a patched older Mac, caused by the patcher's code translation, not a general macOS bug."
+  ],
+  [
+   "Walks through Find My troubleshooting, including the step that resets this agent's preference file.",
+   "Find My troubleshooting, including resetting this agent's preference file."
+  ],
+  [
+   "Lists logging subsystems, including this agent's, for admins who want to filter the unified log.",
+   "Lists logging subsystems, including this agent's, for admins filtering the unified log."
+  ]
+ ]
+}

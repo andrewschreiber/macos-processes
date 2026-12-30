@@ -1,0 +1,120 @@
+{
+ "slug": "uarpupdaterserviceusbpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles firmware updates for accessories connected over USB Power Delivery, the USB-C charging standard, as a helper of Apple's accessory updater.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileAccessoryUpdater framework, and no launchd job for it is known. An Apple patent describes UARP as the Universal Accessory Restore Protocol, a system that watches for new accessory firmware and transfers it. The service links CoreUARP and holds USB-C and IOKit entitlements, which fits work with USB-C hardware. No Apple page that describes this process was found.",
+ "features": [
+  "USB-C charging",
+  "Accessory firmware updates"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 14.4.1, users reported that its memory grew over hours or days to several GB. One user with a 2019 Intel MacBook Pro saw it only when charging through one particular USB-C port.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255580206"
+  },
+  {
+   "trigger": "Rapid, repeated power source notifications. One bug report shows about 4.8 percent CPU and 840 XPC log events in 10 seconds, on an unofficial macOS 27.3 port to a tablet, not on a Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/yzddmr6/onepluspad-2pro-macos/issues/618"
+  }
+ ],
+ "normal": "One user reported that after updating to macOS 14.5 it stayed at about 4.3 MB after five hours. On 14.4.1, users described steady growth past 2 GB, which was treated as a memory leak.",
+ "fixes": [
+  {
+   "step": "If its memory keeps growing on macOS 14.4.1, update to macOS 14.5 or later. One affected user reported that the growth stopped after 14.5.",
+   "risk": "This rests on one user's report. No Apple statement about a fix was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255580206"
+  },
+  {
+   "step": "On a Mac with several USB-C ports, connect the charger to a different port and watch the process memory in Activity Monitor.",
+   "risk": "The Mac runs on battery while you move the cable. This avoids the trigger that one user found and does not repair the cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255580206"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Firmware updates for accessories that are updated over USB Power Delivery would probably not be installed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Users reported a memory leak in this process on macOS 14.4.1 in April 2024. One user reported that it was gone in macOS 14.5.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255580206",
+   "title": "UARPUpdaterServiceUSBPD process consuming huge amounts of memory",
+   "site": "Apple Community",
+   "date": "2024",
+   "adds": "Users compare memory growth, charger ports and the result of updating to macOS 14.5.",
+   "quote": "UARPUpdaterServiceUSBPD process consuming huge amounts of memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://openradar.appspot.com/FB13736647",
+   "title": "rdar://FB13736647: UARPUpdaterServiceUSBPD 2Gb+ memory leak",
+   "site": "Open Radar",
+   "date": "2024-04-22",
+   "adds": "Public copy of a bug report to Apple, with a feedback number that others can cite.",
+   "quote": "UARPUpdaterServiceUSBPD 2Gb+ memory leak",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forum.3dconnexion.com/viewtopic.php?t=55637",
+   "title": "UARPUpdaterServiceUSBPD memory leak?",
+   "site": "3Dconnexion Forum",
+   "date": null,
+   "adds": "Users of a third-party USB device maker's products ask about the same memory growth.",
+   "quote": "UARPUpdaterServiceUSBPD memory leak?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/issues/618",
+   "title": "ErhaiPower issue 618: power notification storm on a weak 5V or computer USB port",
+   "site": "GitHub",
+   "date": "2026-12-25",
+   "adds": "Logs show how repeated power notifications wake this service. The hardware is a tablet, not a Mac.",
+   "quote": "UARPUpdaterServiceUSBPD 频繁建连/断开 840 次 XPC",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://patents.google.com/patent/US12032951",
+   "title": "US12032951B2 - Techniques for firmware updates with accessories",
+   "site": "Google Patents",
+   "date": null,
+   "adds": "Apple's own description of the UARP accessory update system. It gives background and does not name this process.",
+   "quote": "The accessory device 150 can include Universal Accessory Restore Protocol (UARP) client library 251.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

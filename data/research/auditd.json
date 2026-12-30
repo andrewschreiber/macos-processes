@@ -1,0 +1,159 @@
+{
+ "slug": "auditd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the log files of the old macOS security audit system (OpenBSM). Apple deprecated that system in macOS 11 and has disabled it since macOS 14.",
+ "summary_basis": "documented",
+ "role": "The daemon answers requests from the audit command and notifications from the kernel. It manages the audit log files and the locations where they are stored. Its launchd job runs as root. Apple says the audit system will be removed in a future macOS version, and tells developers to use the EndpointSecurity API instead.",
+ "features": [
+  "Security audit logs in /var/audit",
+  "The audit command",
+  "CIS and DISA STIG compliance baselines"
+ ],
+ "busy": [
+  {
+   "trigger": "Auditing was turned back on, and audit_control selects many event classes. More recorded events probably mean more work and more disk writes.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit_control.5.html"
+  },
+  {
+   "trigger": "Log files use more disk space over time if audit_control has no expire-after value, because they then never expire.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit_control.5.html"
+  }
+ ],
+ "normal": "Auditing is disabled by default since macOS 14. If new audit logs appear in /var/audit on a later version, check whether an admin or a compliance script turned auditing back on.",
+ "fixes": [
+  {
+   "step": "If /var/audit grows too large, set expire-after in /etc/security/audit_control, then run sudo audit -s to reload the file. sudo audit -e removes logs that already meet the expiration rule.",
+   "risk": "Expired audit logs are removed. Check your retention rules and export the logs you need first.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit.8.html"
+  },
+  {
+   "step": "If too many events are recorded, reduce the event classes in the flags and naflags lines of audit_control, then run sudo audit -s. Changes to flags for users apply at their next login.",
+   "risk": "Events in the removed classes are no longer recorded. This can break a compliance rule or leave a gap in an investigation.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit_control.5.html"
+  },
+  {
+   "step": "If you need auditing on macOS 14 or later, copy /etc/security/audit_control.example to /etc/security/audit_control, run sudo launchctl enable system/com.apple.auditd, and restart the Mac.",
+   "risk": "You depend on a deprecated system that Apple says it will remove. Audit logs also start to use disk space.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/auditd.8.html"
+  },
+  {
+   "step": "Check the policy line in audit_control for the ahlt flag. The manual recommends cnt without ahlt, unless you want the Mac to halt when it cannot audit.",
+   "risk": "With cnt, processes continue to run even when events are not audited, so records can be missing.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit_control.5.html"
+  }
+ ],
+ "setting": "Auditing is already off by default since macOS 14. If it was turned back on, sudo audit -t stops auditing and closes the log files.",
+ "breaks": [
+  {
+   "what": "Audit log files in /var/audit are no longer managed, so there is no current audit trail to review.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/auditd.8.html"
+  },
+  {
+   "what": "Compliance checks that require security auditing, such as the DISA STIG rule for macOS 15, fail.",
+   "basis": "inferred",
+   "source_url": "https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_15_Sequoia_v1r4.audit:22872428b060baadbfde52fdf0127817"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/audit",
+   "note": "Default directory for audit log files.",
+   "source_url": "https://keith.github.io/xcode-man-pages/auditd.8.html"
+  },
+  {
+   "path": "/etc/security/audit_control",
+   "note": "Main configuration: event classes, log directory, file size, expiration and policy.",
+   "source_url": "https://keith.github.io/xcode-man-pages/audit_control.5.html"
+  },
+  {
+   "path": "/etc/security/audit_control.example",
+   "note": "Template that Apple says to copy or rename to turn auditing back on.",
+   "source_url": "https://keith.github.io/xcode-man-pages/auditd.8.html"
+  },
+  {
+   "path": "/etc/security",
+   "note": "Also holds the other audit configuration files: audit_class, audit_event and audit_warn.",
+   "source_url": "https://keith.github.io/xcode-man-pages/auditd.8.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "McAfee Research created the OpenBSM code for Apple in 2004. The audit system was deprecated in macOS 11 and disabled in macOS 14. The macOS 27.3 manual still says that it can be turned back on.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2022/110345",
+   "title": "WWDC22 session 110345 on Endpoint Security",
+   "site": "developer.apple.com",
+   "date": "2022",
+   "adds": "Apple explains which newer Endpoint Security events replace the audit trail, including login and authentication events.",
+   "quote": "The audit trail has been deprecated since macOS Big Sur and will be removed in a future version of macOS.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/audit_control.5.html",
+   "title": "AUDIT_CONTROL(5) File Formats Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Copy of Apple's manual page with every configuration line, policy flag and default value.",
+   "quote": "Maximum trail size in bytes; if set to a non-0 value, the audit daemon will rotate the audit trail",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_15_Sequoia_v1r4.audit:22872428b060baadbfde52fdf0127817",
+   "title": "APPL-15-001003 - The macOS system must enable security auditing.",
+   "site": "tenable.com",
+   "date": null,
+   "adds": "Gives the DISA STIG commands that turn on auditing in macOS 15.",
+   "quote": "Configure the macOS system to enable the auditd service with the following command:",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v2.0.0_L1.audit:249c7df808f94171458e6b803fbb2a77",
+   "title": "3.1 Ensure Security Auditing Is Enabled",
+   "site": "tenable.com",
+   "date": null,
+   "adds": "Shows why the CIS benchmark for macOS 14 still asks for this deprecated service.",
+   "quote": "Apple has deprecated auditd as of macOS 11.0 Big Sur.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://blog.trailofbits.com/2021/11/10/announcing-osquery-5-now-with-endpointsecurity-on-macos/",
+   "title": "Announcing osquery 5: Now with EndpointSecurity on macOS",
+   "site": "blog.trailofbits.com",
+   "date": "2021-11-10",
+   "adds": "A security tool's developers compare the audit trail with its replacement.",
+   "quote": "Compared to OpenBSM, EndpointSecurity is more reliable, is more performant, and anecdotally captures more process events.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

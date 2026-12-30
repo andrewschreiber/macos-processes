@@ -1,0 +1,49 @@
+{
+ "slug": "axassetsd",
+ "pairs": [
+  [
+   "Probably manages the text-to-speech voices and other assets that macOS accessibility features use, and tells apps which voices are available.",
+   "Probably manages text-to-speech voices and other assets for macOS accessibility features, and tells apps which voices are available."
+  ],
+  [
+   "It is a per-user agent that starts at login and registers two Mach services for accessibility voices. It links Apple's TextToSpeech and SiriTTSService frameworks, and its entitlements let it work with system assets and host audio units. One developer saw it handle voice discovery and render a system voice on a macOS 27.3 beta. Its voice banking entitlement suggests a link to Personal Voice, but no source found confirms that.",
+   "This per-user agent starts at login, registers two Mach services for accessibility voices, links Apple's TextToSpeech and SiriTTSService frameworks, and has entitlements to work with system assets and host audio units. One developer saw it render a system voice on a macOS 27.3 beta, and its voice banking entitlement suggests a link to Personal Voice, but no source found confirms that link."
+  ],
+  [
+   "Its entitlements allow both outgoing and incoming connections. Apple says system voices are downloaded from Apple, but no source found shows whether this process makes that connection itself.",
+   "Its entitlements allow outgoing and incoming connections. Apple says system voices are downloaded from Apple, but no source found shows whether this process connects itself."
+  ],
+  [
+   "macOS runs voice discovery, for example while a developer tests a third-party speech extension.",
+   "Voice discovery, for example while a developer tests a third-party speech extension."
+  ],
+  [
+   "Probably when a system voice is downloaded or removed in the Read & Speak settings.",
+   "Probably when a system voice is downloaded or removed in Read & Speak settings."
+  ],
+  [
+   "For developers of speech extensions: if axassetsd crashes during voice discovery, test the extension without the outgoing network entitlement. This restored discovery on macOS 27.3 beta build 26C5035r.",
+   "For speech extension developers: if axassetsd crashes during voice discovery, test without the extension's outgoing network entitlement, which restored discovery on macOS 27.3 beta build 26C5035r."
+  ],
+  [
+   "The extension can no longer reach the network itself. The result covers one developer and one beta build.",
+   "The extension loses its own network access. Tested by one developer on one beta build."
+  ],
+  [
+   "Speech settings stored in the file may return to defaults. Some users said the crashes came back. Keep the moved file as a backup.",
+   "Speech settings may reset, and some users said the crashes came back. Keep the moved file as a backup."
+  ],
+  [
+   "Downloaded voices can be missing for software that runs without a logged-in user, because per-user agents such as this one do not run there.",
+   "Downloaded voices can be missing for software that runs without a logged-in user, because per-user agents do not run there."
+  ],
+  [
+   "Shows how to tell an axassetsd crash from slow voice discovery when testing a speech extension.",
+   "How to tell an axassetsd crash from slow voice discovery when testing a speech extension."
+  ],
+  [
+   "Explains why a system service sees fewer voices than a logged-in user, with voice counts.",
+   "Why a system service sees fewer voices than a logged-in user, with voice counts."
+  ]
+ ]
+}

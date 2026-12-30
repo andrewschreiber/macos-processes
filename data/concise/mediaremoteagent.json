@@ -1,0 +1,21 @@
+{
+ "slug": "mediaremoteagent",
+ "pairs": [
+  [
+   "Probably a per-user helper for MediaRemote, Apple's private framework for Now Playing information and playback control. It also appears able to request Live Activities.",
+   "Probably a per-user helper for MediaRemote, Apple's private Now Playing and playback control framework; also appears able to request Live Activities."
+  ],
+  [
+   "It is a launch agent that runs as the logged-in user, and launchd keeps it alive. One third-party article calls it a smaller companion to the system daemon mediaremoted, which is in the same folder. Its entitlements cover media control and private ActivityKit and SessionKit requests, so it probably presents media sessions as Live Activities. Apple has no man page for it, and no source found describes its exact job.",
+   "launchd keeps this launch agent alive; one third-party article calls it a smaller companion to the system daemon mediaremoted, in the same folder. Its entitlements cover media control and private ActivityKit and SessionKit requests, so it probably presents media sessions as Live Activities, but Apple has no man page for it and no source found describes its exact job."
+  ],
+  [
+   "Covers the related daemon mediaremoted, with signing and network checks on macOS 26.6. The publisher sells a Mac firewall.",
+   "Covers mediaremoted, with signing and network checks on macOS 26.6; the publisher sells a Mac firewall."
+  ],
+  [
+   "Short reference entry that describes the MediaRemote framework the agent belongs to.",
+   "Short reference entry on the MediaRemote framework."
+  ]
+ ]
+}

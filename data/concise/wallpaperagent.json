@@ -1,0 +1,93 @@
+{
+ "slug": "wallpaperagent",
+ "pairs": [
+  [
+   "Manages the desktop wallpaper for the logged-in user. It keeps the wallpaper and screen saver choices and works with separate extensions for images and video.",
+   "Manages the logged-in user's desktop wallpaper and screen saver choices, using separate extensions for images and video."
+  ],
+  [
+   "launchd runs it as a per-user agent and keeps it alive, so it comes back after it quits. Its entitlements let it host wallpaper and screen saver extensions. Users report that it holds the settings from Index.plist in memory, so a manual edit of that file has no effect until the agent restarts. It also keeps a cache of converted wallpaper images.",
+   "launchd runs it as a per-user agent and restarts it after it quits. Users report that it holds the settings from Index.plist in memory, so manual edits have no effect until it restarts."
+  ],
+  [
+   "An app or script changes the wallpaper often, each time with a new image file. The agent keeps a BMP file for each one. One report on macOS 27 counted about 24 GB in 5 days.",
+   "An app or script often sets a new image file as wallpaper, and the agent keeps a BMP file for each. One report on macOS 27 counted about 24 GB in 5 days."
+  ],
+  [
+   "A third-party wallpaper app rotates a playlist and also sets each picture as the macOS desktop picture. A user on macOS 27.2.1 saw the cache grow without limit.",
+   "A third-party wallpaper app rotates a playlist and also sets each picture as the desktop picture. A user on macOS 27.2.1 saw the cache grow without limit."
+  ],
+  [
+   "If the wallpaper cache keeps growing, find the app that changes the wallpaper often. Turn off its option to set the macOS desktop picture. In WallpaperMachine this is \"Use the wallpaper as the macOS desktop picture\".",
+   "If the cache keeps growing, find the app that changes the wallpaper often and turn off its option to set the macOS desktop picture. In WallpaperMachine this is \"Use the wallpaper as the macOS desktop picture\"."
+  ],
+  [
+   "The app no longer updates the real macOS desktop picture. Cache files that already exist stay on disk.",
+   "The app no longer updates the macOS desktop picture. Existing cache files stay on disk."
+  ],
+  [
+   "To recover the space, one user quit the wallpaper app, deleted the BMP files in the agent's image cache, then ran: killall WallpaperAgent. Only the current wallpaper's files came back.",
+   "To recover space, one user quit the wallpaper app, deleted the BMP files in the agent's image cache, then ran: killall WallpaperAgent. Only the current wallpaper's files came back."
+  ],
+  [
+   "The desktop picture briefly flashes to black.",
+   "Brief flash to black."
+  ],
+  [
+   "The desktop picture briefly flashes to black when the agent is restarted, according to one source.",
+   "The desktop picture briefly flashes to black on restart, according to one source."
+  ],
+  [
+   "Changes made in Wallpaper settings would probably not take effect.",
+   "Wallpaper settings changes would probably not take effect."
+  ],
+  [
+   "Screen saver choices on macOS Sonoma. Users report that the system can overwrite manual edits with the values it has in memory.",
+   "Screen saver choices on macOS Sonoma. Users report that the system can overwrite manual edits with values in memory."
+  ],
+  [
+   "Cache of wallpaper images as BMP files. One user reports that it grew by about 24 GB in 5 days.",
+   "Wallpaper images cached as BMP files."
+  ],
+  [
+   "Downloaded aerial videos on macOS 27, according to the author of a third-party tool. Earlier versions kept them in a system folder.",
+   "Aerial videos downloaded on macOS 27, according to a third-party tool's author. Earlier versions used a system folder."
+  ],
+  [
+   "Container of the image extension. On macOS 26 it holds wallpaper configuration as embedded plist data.",
+   "Image extension's container. On macOS 26 it holds wallpaper configuration as embedded plist data."
+  ],
+  [
+   "Sets the path to the desktop picture. If set, the picture is always locked.",
+   "Sets the desktop picture path. If set, the picture is always locked."
+  ],
+  [
+   "If false, the system prevents changing the wallpaper. Available from macOS 10.13, not with User Enrollment.",
+   "If false, prevents changing the wallpaper. Available from macOS 10.13, not with User Enrollment."
+  ],
+  [
+   "File counts, sizes, growth per day, Apple feedback numbers and a before-and-after test of clearing the cache.",
+   "File counts, sizes, daily growth, Apple feedback numbers and a before-and-after cache clearing test."
+  ],
+  [
+   "Explains why playlist rotation creates new bitmaps, with a 7-day test after turning the option off.",
+   "Why playlist rotation creates new bitmaps, with a 7-day test after turning the option off."
+  ],
+  [
+   "Shows how picture count and display size add up to 104 GB, and which app version reduced the growth.",
+   "How picture count and display size add up to 104 GB, and which app version reduced the growth."
+  ],
+  [
+   "Developers work out the format of Index.plist and why edits need an agent restart.",
+   "Developers work out the Index.plist format and why edits need an agent restart."
+  ],
+  [
+   "Short explanation of where Sonoma keeps the screen saver settings and why an edit needs an agent restart.",
+   "Where Sonoma keeps the screen saver settings and why edits need an agent restart."
+  ],
+  [
+   "For admins: how macOS 26 stores added wallpaper folders, and a tool that adds them.",
+   "For admins: how macOS 26 stores added wallpaper folders, and a tool to add them."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "macintalkausp",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably when the system or an app loads the list of available voices. Apple says the system scans speech extensions for their voices.",
+   "url": "https://developer.apple.com/documentation/avfaudio/avspeechsynthesisprovideraudiounit.md",
+   "verdict": "supported",
+   "why": "The page says the system scans and loads voices for audio unit extensions of this type. The timing is marked as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For repeated crashes of MacinTalkAUSP together with MauiAUSP and axassetsd, a user on macOS 14.5 removed ~/Library/Preferences/com.apple.SpeakSelection.plist. Move the file to another folder so you can put it back. Risk: Saved Speak Selection preferences are probably lost. The reports date from macOS 14 and 15, and no Apple confirmation was found.",
+   "url": "https://mastodon.social/@davewoodx/112571421141601149",
+   "verdict": "overstated",
+   "why": "The post supports deleting this file after crash reports on macOS 14.5. It covers only 14.5 and says nothing about macOS 15, so the risk text goes beyond the source.",
+   "fix": "For repeated crash reports from MacinTalkAUSP, MauiAUSP and axassetsd after upgrading to macOS 14.5, a user advised deleting ~/Library/Preferences/com.apple.SpeakSelection.plist. Move the file to another folder so you can put it back.",
+   "risk": "Saved Speak Selection preferences are probably lost. The report is from one user on macOS 14.5, and no Apple confirmation was found.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.SpeakSelection.plist: Speak Selection preferences, not this process's own data. Users linked a bad copy to crashes of the speech extensions.",
+   "url": "https://mastodon.social/@davewoodx/112571421141601149",
+   "verdict": "overstated",
+   "why": "The post says that deleting the file stops the crashes. It does not say the file was a bad copy, and it does not say whose data the file holds.",
+   "fix": "Probably Speak Selection preferences, judging by the name. A user reported that deleting it stopped crashes of the speech extensions.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Dave Wood: PSA: If your Mac is constantly crashing\" (null) is about this process (score 1/2). Short report that ties the crashes to one preference file after the macOS 14.5 upgrade. Quote: PSA: If your Mac is constantly crashing, giving you crash reports for: axassetsd, MauiAUSP, MacinTalkAUSP",
+   "url": "https://mastodon.social/@davewoodx/112571421141601149",
+   "verdict": "supported",
+   "why": "The post names MacinTalkAUSP, mentions the macOS 14.5 upgrade and points to the one preference file. The quote matches apart from code formatting. The post was read through the public Mastodon API because the page itself showed only a truncated title.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"TextToSpeech crashing Safari?\" (null) is about this process (score 1/2). Browser crashes on macOS 14.5 with a crash report that points to loading the voice list. Quote: The crash occurred during the process of loading voices for the speech synthesis framework, specifically in the -[BabelFish allVoices] method.",
+   "url": "https://discussions.apple.com/thread/255655882",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the support.apple.com home page, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"text to speech api calls crashing in system\" (null) is about this process (score 1/2). Shows the process name appearing in Console when Chrome crashes on text-to-speech calls. Quote: When Chrome dies, the process name in the console variously says \"AccessibilitySettingsExtension\", \"MauiAUSP\", or \"MacinTalkAUSP\".",
+   "url": "https://discussions.apple.com/thread/255684326",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the support.apple.com home page, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Read Aloud: Work around macOS 27 speech synthesis memory leak\" (2026-10-13) is about this process (score 0/2). Measures a macOS 27 memory leak in the sibling MauiAUSP and compares it with a MacinTalk voice. Quote: Fred (MacinTalk) ~3 MB",
+   "url": "https://github.com/zotero/zotero/pull/6071",
+   "verdict": "supported",
+   "why": "The pull request, dated Oct 13, 2026, measures the MauiAUSP leak on macOS 27.0.1 and lists Fred (MacinTalk) at about 3 MB per interruption. It does not name MacinTalkAUSP.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

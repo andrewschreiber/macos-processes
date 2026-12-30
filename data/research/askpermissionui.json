@@ -1,0 +1,44 @@
+{
+ "slug": "askpermissionui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the windows for Ask to Buy, where a child asks a parent in the family group to approve an App Store purchase or download.",
+ "summary_basis": "inferred",
+ "role": "It is an app inside Apple's private AskPermission framework. launchd runs it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.AskPermissionUI. It links StoreKit, AppleMediaServicesUI and AuthKitUI, and has entitlements for Apple Accounts and in-app payments, which fits a purchase approval and sign-in screen. No Apple page that names this process was found.",
+ "features": [
+  "Ask to Buy",
+  "Family Sharing",
+  "App Store"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Ask to Buy requests do not arrive, check that the child is signed in with their own Child Account and that the organizer or a parent is in the child's contacts.",
+   "risk": "Low. This only checks account and contact details. Apple's advice covers Ask to Buy and does not name this process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/ht203025"
+  },
+  {
+   "step": "If the parent uses a Focus, check that it allows time-sensitive notifications, which include Ask to Buy requests.",
+   "risk": "Low. Other time-sensitive notifications may also come through during that Focus.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/ht203025"
+  }
+ ],
+ "setting": "System Settings > Family > the child's name > Ask To Buy > Require Purchase Approval. This controls Ask to Buy, not the process itself. In some regions it cannot be turned off for a child under 18.",
+ "breaks": [
+  {
+   "what": "Ask to Buy request or approval windows on this Mac would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. The servers it contacts are not documented.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

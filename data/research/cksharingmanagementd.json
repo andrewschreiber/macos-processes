@@ -1,0 +1,29 @@
+{
+ "slug": "cksharingmanagementd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's background daemon behind the CloudKit Sharing Participant Management feature. CloudKit sharing lets people share an app's iCloud data with other iCloud users.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user, not as root. Its man page says it takes no arguments and that users should not launch it manually. Its launchd job registers a Mach service whose name ends in \"idswake\", and its entitlements cover CloudKit sharing and Apple's private IDS messaging. This suggests that a message from Apple's servers can wake it, but Apple does not describe this.",
+ "features": [
+  "Apps that share iCloud data through CloudKit"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the management of participants in CloudKit shares. Apple does not say which apps or actions depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections, CloudKit access and Apple's private IDS messaging. It probably talks to Apple's iCloud and messaging servers. No source lists the exact hosts.",
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 27.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "uarpupdaterservicedisplay",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Can't install macOS Golden Gate into a VM\" (2026-06) is about this process (score 0/2). Shows its DFU and recovery messages beside the real VM restore error, with workarounds that users tried. Quote: UARPUpdaterServiceDisplay[999]: Entered:_AMDFUDeviceConnected, libusbrestore-device:0x0xa15110780",
+   "url": "https://github.com/utmapp/UTM/issues/7746",
+   "verdict": "supported",
+   "why": "The issue from June 8, 2026 holds the quoted line, DFU and recovery messages from this process, the restore error (result = 11) and several workarounds. The process is only seen in the log.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Unable to create macOS VM from IPSW file\" (2023-12-18) is about this process (score 0/2). Its messages appear beside a separate authorization error. The reporter succeeded with a different macOS image. Quote: UARPUpdaterServiceDisplay[780]: Entered:_AMDFUDeviceConnected, libusbrestore-device:0x0x122022330",
+   "url": "https://github.com/cirruslabs/tart/issues/690",
+   "verdict": "supported",
+   "why": "The issue from Dec 18, 2023 holds the quoted line and the error 'Declined to authorize this DFU file on this device for this user'. The reporter then installed a different image successfully.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Virtualized ARM MacOS new VM first run fails \"An error occurred during installation. Installation failed.\"\" (null) is about this process (score 0/2). Shows its locationID message during a failed VM install on macOS 15.6.1. No cause was confirmed. Quote: _findMatchingLocationID: Failure to create 'locationID' property from IORegistryEntry",
+   "url": "https://github.com/utmapp/UTM/issues/7545",
+   "verdict": "supported",
+   "why": "The log shows this process printing the quoted locationID message, as do four other processes. The original host is on macOS 15.6.1, and no cause is confirmed in the comments.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"A2179 820-01958 Not turning on, 20V 0.06A - DFU Restore error 4013\" (2025-05) is about this process (score 0/2). Shows the process logging a physical MacBook in DFU and recovery mode during failed restores. Quote: UARPUpdaterServiceDisplay[26479]: \"DFU mode device disconnected\"",
+   "url": "https://boards.rossmanngroup.com/threads/a2179-820-01958-not-turning-on-20v-0-06a-dfu-restore-error-4013.65528/",
+   "verdict": "supported",
+   "why": "The May 2025 thread logs this process (PID 26479) with 'DFU mode device disconnected' and then a recovery connection for an A2179 MacBook board, during repeated failed restores.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "usernotificationcenter",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a dialog stays up, read it and answer it first. In one macOS 27.2 report, command-line processes that hung behind an unanswered Desktop folder prompt continued within a second of the click. Risk: Your answer is a real privacy decision. Allow gives the named program access, and Don't Allow blocks it.",
+   "url": "https://github.com/anthropics/claude-code/issues/107839",
+   "verdict": "supported",
+   "why": "The issue, on macOS 27.2, says a hung keepalive returned within a second of the click on Don't Allow, and that waiting processes were released within one second of an Allow click the day before. It also logs denials after Don't Allow.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the buttons of a dialog do nothing, quit UserNotificationCenter in Activity Monitor or run: killall UserNotificationCenter. Users report that this clears the stuck dialog. Risk: The dialog closes without your answer, and other open alerts may close too. The app may not get the access it asked for. One user had to repeat the command four times.",
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/672",
+   "verdict": "overstated",
+   "why": "The page has killall and pkill UserNotificationCenter for dialogs with dead buttons, and one user ran pkill four times. It does not mention Activity Monitor, and it does not say that other open alerts close. That user then had to enable the permissions by hand.",
+   "fix": "If the buttons of a permission dialog do nothing, run: killall UserNotificationCenter. Two users on macOS 12.4 report using this command or pkill for stuck dialogs.",
+   "risk": "The app may not get the access it asked for. One user had to repeat the command four times, then turn on the app's permissions by hand in Security & Privacy.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "If an app does not ask again after its stuck prompt was cleared, reset that one permission with tccutil reset, the service name and the app's bundle ID. One developer did this for a Photos prompt. Risk: The app loses its saved answer for that service and must ask again. Without a bundle ID, the command resets the service for all apps.",
+   "url": "https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189",
+   "verdict": "overstated",
+   "why": "The pull request supports the reset step for Photos with a bundle ID, and says it let the app ask again. It says nothing about what happens without a bundle ID.",
+   "fix": "If an app does not ask again after its stuck prompt was cleared, reset that one permission with tccutil reset, the service name and the app's bundle ID. One developer did this for a Photos prompt.",
+   "risk": "The app's saved entry for that service is reset, so it must ask again.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[BUG] macOS: headless print-mode CLI requests Desktop access at startup; one unanswered prompt blocks every new Claude Code process\" (2026-11-06) is about this process (score 1/2). Log timeline on macOS 27.2 of a prompt, the tccd response and the processes that waited for it. Quote: 16:09:08 `UserNotificationCenter` opened a dialog: \"python3.11\" would like to access files in your Desktop folder.",
+   "url": "https://github.com/anthropics/claude-code/issues/107839",
+   "verdict": "supported",
+   "why": "Title, date, macOS version, log timeline and quote all match the page.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Dummy mirroring: unable to click macOS notifications / cannot right-click-on-desktop ability when running installers\" (2022-06-01) is about this process (score 1/2). Two users on macOS 12.4 describe permission dialogs with dead buttons, with tccd log lines. Quote: I ended up having to run `pkill UserNotificationCenter` four times",
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/672",
+   "verdict": "overstated",
+   "why": "The description is fair, but the quote is not verbatim. As returned to me, the page reads: \"I just installed Alfred, and ended up having to run `pkill UserNotificationCenter` four times\". The quote should start at \"ended up\".",
+   "fix": "Two users on macOS 12.4 describe permission dialogs with dead buttons and killing this process, with tccd log lines.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"fix(cua-driver): refuse input to macOS security and consent prompts\" (2026-11-11) is about this process (score 1/2). Shows which processes own system prompts on macOS 26, and that this one also shows crash alerts. Quote: UserNotificationCenter windows count only when they ask for consent.",
+   "url": "https://github.com/trycua/cua/pull/7338",
+   "verdict": "supported",
+   "why": "The pull request lists the prompt owners, was checked on macOS 26, and separates this process's consent alerts from crash alerts. The quote matches.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Mac: the Photos question is asked once per launch, so a second one can't get stuck on screen\" (2026-10-14) is about this process (score 1/2). A developer explains how a repeated Photos request left a stuck prompt, and how it was cleared. Quote: Restarting UserNotificationCenter cleared it",
+   "url": "https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189",
+   "verdict": "overstated",
+   "why": "The quote and the way it was cleared match. The cause is only suspected: the page says the log fits just as well with the app being quit while the question was up.",
+   "fix": "A developer describes a stuck Photos prompt, two possible causes, and how restarting this process cleared it.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"VU#315856: Apple UserNotificationCenter privilege escalation vulnerability\" (2007-02-19) is about this process (score 2/2). The advisory for the 2007 flaw in this process, of historical interest only. Quote: Apple's UserNotificationCenter contains a vulnerability that may allow local users to gain elevated privileges.",
+   "url": "https://kb.cert.org/vuls/id/315856",
+   "verdict": "supported",
+   "why": "The CERT advisory is about this process, is dated 2007-02-19, and contains the quoted overview sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

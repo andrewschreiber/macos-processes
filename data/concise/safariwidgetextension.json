@@ -1,0 +1,25 @@
+{
+ "slug": "safariwidgetextension",
+ "pairs": [
+  [
+   "Probably supplies the content of Safari's own widgets on the Mac, such as those on the desktop or in Notification Center.",
+   "Probably supplies the content of Safari's own Mac widgets, such as those on the desktop or in Notification Center."
+  ],
+  [
+   "It is an app extension stored inside Safari.app, and it links Apple's WidgetKit and SwiftUI frameworks. It runs in the app sandbox. Its entitlements include a private one for Safari's protected storage and a read-only exception for certain paths in the home folder. This suggests that it reads Safari data to draw widgets, but no Apple page found describes it or says which widgets it provides.",
+   "This sandboxed app extension inside Safari.app links WidgetKit and SwiftUI, and its entitlements include a private one for Safari's protected storage and a read-only exception for certain home folder paths. This suggests that it reads Safari data to draw widgets, but no Apple page found describes it or says which widgets it provides."
+  ],
+  [
+   "A user's list of macOS 26 extensions already includes com.apple.Safari.SafariWidgetExtension. No source found says when it first appeared.",
+   "A user's list of macOS 26 extensions includes com.apple.Safari.SafariWidgetExtension; no source found says when it first appeared."
+  ],
+  [
+   "Safari's own widgets would probably stop updating or show no content.",
+   "Safari's widgets would probably stop updating or show no content."
+  ],
+  [
+   "Lists the identifier among app extensions in a note on macOS 26, without explaining it.",
+   "Lists the identifier in a note on macOS 26, without explaining it."
+  ]
+ ]
+}

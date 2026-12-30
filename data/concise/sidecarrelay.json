@@ -1,0 +1,69 @@
+{
+ "slug": "sidecarrelay",
+ "pairs": [
+  [
+   "Arbitrates between apps that use Sidecar services. Sidecar is the feature that lets an iPad act as a second display for a Mac.",
+   "Arbitrates between apps that use Sidecar, the feature that lets an iPad act as a second Mac display."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach services com.apple.sidecar-relay and com.apple.SpatialConnect.host. Its entitlements cover remote display, companion device links, display control and peer-to-peer Wi-Fi. A process with the same name and path also runs on the iPad, so check which device a report or log is about. Apple's man page does not explain the SpatialConnect service.",
+   "This launchd agent runs as the logged-in user and offers the Mach services com.apple.sidecar-relay and com.apple.SpatialConnect.host, the latter unexplained in Apple's man page. Its entitlements cover remote display, companion device links and display control; a process with the same name and path also runs on the iPad, so check which device a report or log is about."
+  ],
+  [
+   "The man page is dated April 1, 2018. Apple lists macOS Catalina 10.15 as the earliest version that supports Sidecar.",
+   "The man page is dated April 1, 2018. Sidecar requires macOS Catalina 10.15 or later, according to Apple."
+  ],
+  [
+   "One user who tracked repeated Sidecar timeouts on macOS 26.6.2 saw the Mac's SidecarRelay keep running throughout. A running process therefore does not show that Sidecar is working.",
+   "A running process does not show that Sidecar works: one user on macOS 26.6.2 saw the Mac's SidecarRelay keep running throughout repeated timeouts."
+  ],
+  [
+   "Sidecar links the Mac to a nearby iPad over Wi-Fi and Bluetooth, or over USB. This process has peer-to-peer Wi-Fi entitlements and uses the Rapport framework, so it probably takes part in that link. No source found shows it contacting internet servers.",
+   "Sidecar links the Mac to a nearby iPad over Wi-Fi and Bluetooth, or USB. This process probably takes part, as it has peer-to-peer Wi-Fi entitlements and uses the Rapport framework. No source found shows it contacting internet servers."
+  ],
+  [
+   "Probably when a Sidecar session with an iPad starts, runs or ends. No source found measures its CPU or network use.",
+   "Probably when a Sidecar session starts, runs or ends. No source found measures its CPU or network use."
+  ],
+  [
+   "If Sidecar fails to connect, check Apple's requirements: same Apple Account with two-factor authentication on both devices. Wireless use also needs Wi-Fi, Bluetooth and Handoff on, within 30 feet (10 meters).",
+   "If Sidecar fails to connect, check that both devices use the same Apple Account with two-factor authentication. Wireless use also needs Wi-Fi, Bluetooth and Handoff on, within 30 feet (10 meters)."
+  ],
+  [
+   "Turning Handoff on also enables its other uses between your devices.",
+   "Also enables Handoff's other uses between your devices."
+  ],
+  [
+   "Turn off internet sharing on the Mac and cellular sharing on the iPad before you use Sidecar wirelessly.",
+   "For wireless Sidecar, first turn off internet sharing on the Mac and cellular sharing on the iPad."
+  ],
+  [
+   "Other devices that use the shared connection go offline.",
+   "Devices using the shared connection go offline."
+  ],
+  [
+   "For repeated \"The device timed out\" errors (-201) over USB, one user force-ended the iPad's SidecarRelay from the Mac with Xcode's devicectl, then reconnected. The linked thread has the steps.",
+   "For repeated \"The device timed out\" errors (-201) over USB, one user force-ended the iPad's SidecarRelay from the Mac with Xcode's devicectl, then reconnected. Steps are in the linked thread."
+  ],
+  [
+   "It force-ends a system process on the iPad and needs Xcode and Developer Mode. The author calls it a recovery workaround, not a permanent fix.",
+   "Force-ends an iPad system process; needs Xcode and Developer Mode. The author calls it a recovery workaround, not a permanent fix."
+  ],
+  [
+   "If the Mac firewall blocks all incoming connections, check whether that setting is what stops Sidecar. One admin allowed com.apple.sidecar-relay and com.apple.sidecar-display-agent.",
+   "If the Mac firewall blocks all incoming connections, check whether that stops Sidecar. One admin allowed com.apple.sidecar-relay and com.apple.sidecar-display-agent."
+  ],
+  [
+   "Allowing them opens the Mac to more incoming connections. The admin said it stopped working after a few days.",
+   "Opens the Mac to more incoming connections. The admin said it stopped working after a few days."
+  ],
+  [
+   "Probably Sidecar: the Mac could not start or keep a session that uses an iPad as a display.",
+   "Probably Sidecar: the Mac could not start or keep a session."
+  ],
+  [
+   "Shows SidecarRelay errors in the unified log during a failed session on unsupported hardware.",
+   "SidecarRelay errors in the unified log during a failed session on unsupported hardware."
+  ]
+ ]
+}

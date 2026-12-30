@@ -1,0 +1,69 @@
+{
+ "slug": "stockskitservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Supplies currency conversion rates and other data to Spotlight. It is a helper service inside Apple's private StocksKit framework.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service, so it runs on behalf of another process and has no launchd job of its own. A published log shows launchd running a copy for Spotlight and removing it when Spotlight quit. The binary links the StocksCore and StocksKit frameworks and may make outgoing network connections. Apple has no man page for it.",
+ "features": [
+  "Spotlight currency conversion"
+ ],
+ "busy": [
+  {
+   "trigger": "Spotlight relaunches, and StocksKit reloads the currency conversion rates.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/"
+  }
+ ],
+ "normal": "A DNS lookup of stocks-data-service.v.aaplimg.com can occur with no user action. One macOS build machine logged it from this process, and the answers were in Apple's 17.0.0.0/8 range.",
+ "fixes": [
+  {
+   "step": "To restart the copy that serves Spotlight, open Finder Settings > Advanced and turn \"Show all filename extensions\" off and on, or on and off. Spotlight relaunches and StocksKit reloads the currency rates.",
+   "risk": "Spotlight quits and reopens. A Spotlight extension may run into a problem at the relaunch. Return the checkbox to its earlier state.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Currency conversion in Spotlight would probably fail or use old rates.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/"
+  }
+ ],
+ "files": [],
+ "network": "One macOS build machine log shows it looking up stocks-data-service.v.aaplimg.com, which resolved to Apple addresses. That log recorded only the DNS query, not a connection. Its entitlements allow outgoing connections.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/",
+   "title": "How to restart Spotlight, and why you might want to",
+   "site": "eclecticlight.co",
+   "date": "2025-12-02",
+   "adds": "Log excerpts show the service ending with Spotlight, and the article explains the Finder method.",
+   "quote": "This also takes out the StocksKit service, responsible for providing currency conversion rates and more",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ArcavenAE/marvel/pull/769",
+   "title": "ci(macos): allow stocks-data-service.v.aaplimg.com in the view-test job under audit",
+   "site": "github.com",
+   "date": "2026-10-08",
+   "adds": "Network monitoring on a macOS build machine ties a flagged Apple host to this process, with addresses and times.",
+   "quote": "The macOS runner image's StocksKitService looks up this host within seconds of the agent starting, before checkout",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

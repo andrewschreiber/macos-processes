@@ -1,0 +1,33 @@
+{
+ "slug": "xscertd-helper",
+ "pairs": [
+  [
+   "Helper for xscertd, the macOS daemon that signs certificate requests and distributes certificate revocation lists over the SCEP protocol.",
+   "Helper for xscertd, the daemon that signs certificate requests and distributes certificate revocation lists over SCEP."
+  ],
+  [
+   "Its man page says only that xscertd uses it for various functions and that it should not be invoked directly. launchd defines it as a daemon that runs as root and offers the Mach service com.apple.xscertd.helper. An archived Apple article for macOS Server 5.3 and earlier lists it among the tools that need access to the private keys of the Open Directory root and intermediate certificate authorities.",
+   "Its man page says only that xscertd uses it for various functions and that it should not be invoked directly. launchd runs it as root with the Mach service com.apple.xscertd.helper."
+  ],
+  [
+   "On macOS Server 5.3 or earlier, if logs mention getCACerts, open Keychain Access. Check that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control.",
+   "On macOS Server 5.3 or earlier, if logs mention getCACerts, check in Keychain Access that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control."
+  ],
+  [
+   "This changes which programs can use the certificate authority's private keys. Add only the exact paths that Apple lists. The article is archived and does not cover current macOS.",
+   "Changes which programs can use the CA private keys. Add only the exact paths Apple lists; the archived article does not cover current macOS."
+  ],
+  [
+   "On a Mac that runs an Open Directory certificate authority, xscertd would probably fail at certificate tasks that depend on this helper.",
+   "On an Open Directory certificate authority, xscertd would probably fail at certificate tasks that depend on this helper."
+  ],
+  [
+   "Apple's full steps for checking which tools can use the Open Directory certificate authority keys.",
+   "Apple's full steps for checking which tools can use the Open Directory CA keys."
+  ],
+  [
+   "Short man page for xscertd, the certificate signing daemon. It does not mention the helper.",
+   "Short man page for xscertd; does not mention the helper."
+  ]
+ ]
+}

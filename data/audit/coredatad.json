@@ -1,0 +1,48 @@
+{
+ "slug": "coredatad",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a client of NSPersistentCloudKitContainer has many changes to sync. Apple says this API exports every change in the local store to CloudKit, but does not say how much of that work coredatad does.",
+   "url": "https://developer.apple.com/documentation/technotes/tn3164-debugging-the-synchronization-of-nspersistentcloudkitcontainer.md",
+   "verdict": "supported",
+   "why": "TN3164 says NSPersistentCloudKitContainer \"exports every change on the Core Data store to CloudKit\" and that many changes in a short time give a high export rate. The page never mentions coredatad, and the claim says so and is worded as an inference (\"Probably\").",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"TN3163: Understanding the synchronization of NSPersistentCloudKitContainer\" (2024-02-28) is about this process (score 0/2). Shows how to trace each sync step in the logs and spot system throttles. Does not name coredatad. Quote: Multiple system services get involved in the process.",
+   "url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md",
+   "verdict": "supported",
+   "why": "The quote is verbatim. The page traces export and import phases through log filters and has a section on system throttles. It does not name coredatad, as stated. The date 2024-02-28 matches the latest revision. It treats in depth the sync feature that this process serves, so the score should be 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"TN3164: Debugging the synchronization of NSPersistentCloudKitContainer\" (2024-02-20) is about this process (score 0/2). Explains common sync errors, CloudKit limits and fixes for app developers. Does not name coredatad. Quote: The system determines when to synchronize data.",
+   "url": "https://developer.apple.com/documentation/technotes/tn3164-debugging-the-synchronization-of-nspersistentcloudkitcontainer.md",
+   "verdict": "supported",
+   "why": "The quote is verbatim. The page covers common sync errors, CloudKit limits, rate limit throttles and fixes for developers. It does not name coredatad, as stated. The date 2024-02-20 matches. It treats in depth the sync feature that this process serves, so the score should be 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

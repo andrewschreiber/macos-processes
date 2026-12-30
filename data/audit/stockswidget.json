@@ -1,0 +1,61 @@
+{
+ "slug": "stockswidget",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you do not use the Stocks widgets, remove them. Control-click the widget and choose Remove Widget. This probably takes away the main reason for the process to run. Risk: You lose the prices and news at a glance. You can add the widget again from Edit Widgets, but you may need to choose its symbol or watchlist again.",
+   "url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The page says to Control-click the widget and choose Remove Widget, and it describes adding widgets through Edit Widgets. The effect on the process and the need to choose the symbol again are worded as inferences (probably, may).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"little-snitch-rules: Stocks.appex.lsrules\" (null) is about this process (score 1/2). Firewall rules that list the hosts used by the Stocks app and each of its extensions. Quote: /System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget",
+   "url": "https://github.com/ruimarinho/little-snitch-rules/blob/master/rules/Stocks.appex.lsrules",
+   "verdict": "overstated",
+   "why": "The quoted path is in the file, with two hosts: apple-finance.query.yahoo.com and c.apple.news. But the file covers only the Stocks app and two extensions, StocksWidget and StocksDetailIntents. It does not say that these are all of its extensions.",
+   "fix": "Firewall rules that list hosts for the Stocks app and two of its extensions, including this one.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Blocked Internet access to MacOS daemons & agents\" (2023-04-02) is about this process (score 0/2). One user blocked network access for many Apple processes, including this one, and describes the result. Quote: /System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The post of April 2, 2023 lists the StocksWidget.appex path among many blocked Apple processes. The author says the Mac still works fine with no critical functionality affected yet.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Use Stocks widgets on Mac\" (null) is about this process (score 1/2). Apple's guide to the two widget types and what you can customize. It does not name the process. Quote: There are two types of Stocks widgets: Symbol widgets and Watchlist widgets.",
+   "url": "https://support.apple.com/en-la/guide/stocks/st83ed914f64/6.0/mac/14.0",
+   "verdict": "supported",
+   "why": "The page contains the quoted sentence, and it covers choosing symbols or watchlists and showing news stories. The description correctly says that the process is not named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

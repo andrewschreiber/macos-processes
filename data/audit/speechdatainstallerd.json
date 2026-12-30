@@ -1,0 +1,87 @@
+{
+ "slug": "speechdatainstallerd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A speech asset, such as a system voice, is being downloaded.",
+   "url": "https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html",
+   "verdict": "overstated",
+   "why": "The man page says it normally runs only when 'speech-related assets are actively being downloaded'. It does not give a system voice as an example of a download. It mentions voices only for the weekly removal.",
+   "fix": "A speech-related asset is being downloaded.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "The weekly run removes purged assets, such as voices that a client marked as no longer needed.",
+   "url": "https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html",
+   "verdict": "supported",
+   "why": "The man page says it is scheduled to run once a week 'to remove any purged assets, such as voices that have been marked by a client as no longer needed'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If \"Speech Downloader is trying to modify your system settings\" keeps appearing on an older macOS, open Accessibility > Speech > System Voice > Customize and uncheck voices set to upgrade to enhanced quality. Risk: Those voices stay at standard quality. The menu differs in newer macOS versions, and the prompt did not stop for everyone.",
+   "url": "https://discussions.apple.com/thread/250057484",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support homepage, also with a sort parameter added. The homepage has no thread content, so the steps and risk could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "To remove a downloaded voice in macOS 27, open System Settings > Accessibility > Read & Speak. Click the Info button next to System voice, click the voice name, swipe left on the voice, then click Delete. Risk: The voice is unavailable until you download it again. Only voices that you downloaded can be deleted.",
+   "url": "https://support.apple.com/guide/mac-help/mchlp2290",
+   "verdict": "overstated",
+   "why": "The steps match the guide, whose links point to macOS 27. The page says 'You can delete a voice that you downloaded to your Mac', but it does not say that only downloaded voices can be deleted.",
+   "fix": "To remove a downloaded voice in macOS 27, open System Settings > Accessibility > Read & Speak. Click the Info button next to System voice, click the voice name, swipe left on the voice, then click Delete.",
+   "risk": "The voice is unavailable until you download it again.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Speech downloader is trying to modify your system settings\" (null) is about this process (score 2/2). Users trace the repeated Speech Downloader prompt to this process and share the voice setting that stopped it for some. Quote: The problem is a process called SpeechDataInstallerd.",
+   "url": "https://discussions.apple.com/thread/250057484",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support homepage, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"As of 9.30.25 Speech Downloader popups continue\" (2025) is about this process (score 1/2). Shows that the Speech Downloader prompt was still being reported on macOS Tahoe 26.0.1. Quote: As of 9.30.25 Speech Downloader popups continue",
+   "url": "https://discussions.apple.com/thread/256152635",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support homepage, so the title, date, macOS version and quote could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

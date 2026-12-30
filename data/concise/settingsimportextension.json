@@ -1,0 +1,13 @@
+{
+ "slug": "settingsimportextension",
+ "pairs": [
+  [
+   "Probably a System Settings helper that works with Spotlight's search index. Apple does not document it, and its exact job is not confirmed.",
+   "Probably a System Settings helper for Spotlight's search index; Apple does not document it, and its exact job is not confirmed."
+  ],
+  [
+   "It is an app extension stored inside the System Settings app and it runs in the app sandbox. It links Apple's Core Spotlight framework and holds private Core Spotlight entitlements, which points to search work. It also holds entitlements for App Intents, for hosting Settings extensions and for read-only access to files the user selects. No public source found explains how these parts fit together.",
+   "This sandboxed app extension inside the System Settings app links Apple's Core Spotlight framework and holds private Core Spotlight entitlements, which points to search work. It also holds entitlements for App Intents, hosting Settings extensions and read-only access to user-selected files; no public source found explains how these fit together."
+  ]
+ ]
+}

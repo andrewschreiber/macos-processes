@@ -1,0 +1,187 @@
+{
+ "slug": "cron",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs commands on a schedule. It reads crontab files and checks every minute whether a listed command is due.",
+ "summary_basis": "documented",
+ "role": "launchd starts cron when /etc/crontab or a file in /usr/lib/cron/tabs exists, so a running cron usually means that someone or some software added a scheduled job. It reloads changed crontabs without a restart and mails any command output to the crontab's owner. Apple still ships it but recommends launchd for timed jobs.",
+ "features": [
+  "crontab command in Terminal",
+  "Scheduled scripts and backups",
+  "Login Items & Extensions settings",
+  "Full Disk Access"
+ ],
+ "busy": [
+  {
+   "trigger": "A scheduled command is due. cron starts it, and the load normally belongs to that command, not to cron itself.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "A crontab changed. cron checks modification times each minute and reloads the crontabs that changed.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "cron wakes once a minute to check its schedule, so brief, regular activity is by design. It is expected to run when /etc/crontab or a file in /usr/lib/cron/tabs exists.",
+ "fixes": [
+  {
+   "step": "Run crontab -l for your account and sudo crontab -l for root to see which jobs cron runs. Then edit the unwanted line with crontab -e.",
+   "risk": "Listing changes nothing. Removing a line stops that job, which may be a backup or a task that other software needs.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If jobs fail with \"Operation not permitted\", add /usr/sbin/cron in System Settings > Privacy & Security > Full Disk Access. Press Shift-Command-G in the file dialog to reach /usr/sbin.",
+   "risk": "Every command that cron starts can then read protected files, including a job added by malware. One user still could not reach ~/.Trash after this.",
+   "basis": "reported",
+   "source_url": "https://brandur.org/fragments/modals-mysterious-macos-cron-failures"
+  },
+  {
+   "step": "If jobs are missed during sleep, move them to a launchd job that uses StartCalendarInterval. It runs when the Mac wakes.",
+   "risk": "The job must be rewritten as a property list. Remove the old crontab line, or the job runs twice. A Mac that is turned off still misses the scheduled time.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html"
+  }
+ ],
+ "setting": "On macOS 15, the Legacy Background Tasks toggle in System Settings > General > Login Items & Extensions. An accepted Apple forum answer from the beta period says it controls whether cron jobs can run. Not confirmed for macOS 27.",
+ "breaks": [
+  {
+   "what": "Commands in user crontabs and /etc/crontab do not run at their scheduled times.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Backups, scripts or third-party tools that depend on a crontab entry stop without a visible error.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/usr/lib/cron/tabs",
+   "note": "Crontab files, one per user account and named after the account.",
+   "source_url": null
+  },
+  {
+   "path": "/private/var/at/tabs",
+   "note": "Where the crontab command stores the files, according to a security researcher. Only root can read it.",
+   "source_url": "https://theevilbit.github.io/beyond/beyond_0004/"
+  },
+  {
+   "path": "/etc/crontab",
+   "note": "Optional system crontab. It uses a different format from the user crontabs.",
+   "source_url": null
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.vix.cron.plist",
+   "note": "The launchd job that starts cron.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "cron came with Mac OS X. Apple released launchd in Mac OS X 10.4 Tiger in 2005 and intended it to replace cron. macOS Sequoia removed the related periodic tool, but cron remained.",
+ "cves": [],
+ "attack": [
+  {
+   "id": "T1053.003",
+   "relation": "abused",
+   "sentence": "Adversaries may abuse the cron utility to perform task scheduling for initial or recurring execution of malicious code.",
+   "url": "https://attack.mitre.org/techniques/T1053/003/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://brandur.org/fragments/modals-mysterious-macos-cron-failures",
+   "title": "Modals & mysterious macOS Cron failures",
+   "site": "brandur.org",
+   "date": "2024-03-05",
+   "adds": "Shows a nightly backup that failed under cron on Ventura, and how Full Disk Access fixed it.",
+   "quote": "Cron scripts are now denied disk access by default.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html",
+   "title": "Scheduling Timed Jobs",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Apple's comparison of cron and launchd, including what happens when the Mac sleeps or is off.",
+   "quote": "If the system is turned off or asleep, cron jobs do not execute; they will not run until the next designated time occurs.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/745692",
+   "title": "MacOS Sonoma cron job doesn't have access to ~/.Trash even though it has full system access",
+   "site": "Apple Developer Forums",
+   "date": "2024-02",
+   "adds": "An Apple engineer explains why privacy controls and scripts work badly together. The Trash problem stays open.",
+   "quote": "MacOS Sonoma cron job doesn't have access to ~/.Trash even though it has full system access",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://theevilbit.github.io/beyond/beyond_0004/",
+   "title": "Beyond the good ol' LaunchAgents - 4 - cron jobs",
+   "site": "theevilbit.github.io",
+   "date": "2021-03-18",
+   "adds": "For defenders: where crontabs are stored and which tools notice a new cron job.",
+   "quote": "Objective-See's BlockBlock will alert us upon cron job creation.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.josephspurrier.com/macos-sleep-cron",
+   "title": "When Cron Jobs Disappear: MacOS Sleep",
+   "site": "josephspurrier.com",
+   "date": "2026-04-13",
+   "adds": "Compares ways to handle jobs missed during sleep: scheduled wake, caffeinate and launchd.",
+   "quote": "When a Mac is asleep, cron doesn’t run.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/01/25/a-brief-history-of-scheduled-tasks/",
+   "title": "A brief history of scheduled tasks",
+   "site": "The Eclectic Light Company",
+   "date": "2025-01-25",
+   "adds": "Places cron in the history of Mac scheduling, from early Mac OS X to macOS Sequoia.",
+   "quote": "cron remains available for the traditionalist, but is disabled by default.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2020/04/27/fix-cron-permissions-macos-full-disk-access",
+   "title": "How to Fix Cron Permission Issues in macOS Big Sur, Catalina, & Mojave",
+   "site": "OSXDaily",
+   "date": "2020-04-27",
+   "adds": "Step-by-step Full Disk Access guide for older macOS versions, with a warning about the security cost.",
+   "quote": "you will need to grant cron full disk access on the Mac.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "appstorecomponentsd",
+ "pairs": [
+  [
+   "Probably the background helper for Apple's private AppStoreComponents framework, which appears to supply App Store content and purchase functions to other software.",
+   "Probably the helper for Apple's private AppStoreComponents framework, which appears to supply App Store content and purchase functions to other software."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the service com.apple.appstorecomponentsd.xpc to other processes. Its entitlements cover the App Store background services, Apple media services, Apple accounts and payments. This suggests that it takes part in App Store account and purchase tasks. No Apple documentation of its exact job was found.",
+   "This launchd agent runs as the logged-in user and offers the service com.apple.appstorecomponentsd.xpc. Its entitlements cover App Store background services, Apple media services, Apple accounts and payments, which suggests a part in account and purchase tasks, but no Apple documentation of its exact job was found."
+  ],
+  [
+   "Cache folder, listed with other App Store caches in a 2023 troubleshooting guide. Not confirmed on macOS 27.",
+   "Cache folder listed in a 2023 troubleshooting guide; not confirmed on macOS 27."
+  ],
+  [
+   "Traces the related appstoreagent loop on macOS 27 beta 2 to a database error. Mentions this process only once.",
+   "Covers the appstoreagent loop on macOS 27 beta 2 and mentions this process only once."
+  ]
+ ]
+}

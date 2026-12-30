@@ -1,0 +1,113 @@
+{
+ "slug": "assessmentagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a testing app starts or ends an assessment session, because system features are then turned off or restored.",
+   "url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md",
+   "verdict": "supported",
+   "why": "The page says that after begin() the session starts disabling system features, and that end() ends it. The wording marks the link to this process as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For app developers: if a session fails with error 4097 naming com.apple.assessmentagent, check the app's capabilities. One developer had only the EDU Assessment Mode capability and fixed the error by adding others. Risk: The needed capabilities appear only in a screenshot in the thread. An app whose entitlements do not match its provisioning profile will not start.",
+   "url": "https://developer.apple.com/forums/thread/710949",
+   "verdict": "supported",
+   "why": "The accepted answer says EDU Assessment Mode alone was not sufficient and that additional capabilities were needed, shown in a screenshot. The post also says the app won't start if the provisioning profile does not match.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If a testing app cannot start its session, check whether another app already has one open, and end that session in its own app. The system allows only one active session at a time. Risk: Ending the other session ends the protection of any test that is still in progress there.",
+   "url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md",
+   "verdict": "supported",
+   "why": "The page says only one active session is allowed across all processes, and later attempts fail until the first ends. It also says the owning app calls end(). The risk follows from the session protecting the assessment.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Testing apps can fail to start an assessment session. A developer's log shows activation failing when the connection to com.apple.assessmentagent failed.",
+   "url": "https://developer.apple.com/forums/thread/710949",
+   "verdict": "supported",
+   "why": "The log shows an error running activation of assessmentMode.enable, with error 4097 for the connection to com.apple.assessmentagent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Error Domain=NSCocoaErrorDomain Code=4097 \"connection to service named com.apple.assessmentagent\"\" (2022) is about this process (score 2/2). Full error log from a failed session on macOS 12.4, with the developer's own accepted fix. Quote: Encountered error running activation: com.apple.assessment.assessmentMode.enable.",
+   "url": "https://developer.apple.com/forums/thread/710949",
+   "verdict": "supported",
+   "why": "The title names the service. The quote is in the log, the post is from 2022 on macOS 12.4, and the developer posted the accepted answer.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Set up iPad and Mac to give tests and assessments\" (2026-07-09) is about this process (score 0/2). Apple's full list of Mac features that assessment mode disables. It does not name the process. Quote: Autocorrect and spell checker aren't restricted in macOS automatically.",
+   "url": "https://support.apple.com/en-az/101976",
+   "verdict": "supported",
+   "why": "The page lists the features disabled on a Mac in assessment mode, contains the quote and is dated July 9, 2026. It does not name the process, but it covers the feature in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"WWDC 2026 session 230, on Automatic Assessment Configuration for macOS\" (2026) is about this process (score 0/2). Covers macOS 27 options such as precondition checks, menu bar filtering and app launch limits. It does not name the process. Quote: Your app can make the Menu Bar available to allow students to access essential application functions during an assessment.",
+   "url": "https://developer.apple.com/videos/play/wwdc2026/230",
+   "verdict": "supported",
+   "why": "The session covers macOS 27 precondition checks, Menu Bar item control and limiting which apps can run. The quote is present. It does not name the process, but it covers the feature in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"AEAssessmentSession\" (null) is about this process (score 0/2). Explains how an app begins and ends a session and handles interruptions. It does not name the process. Quote: The system allows only one active session at a time across all processes.",
+   "url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md",
+   "verdict": "supported",
+   "why": "The page explains begin(), end() and the interruption callback, and contains the quote. It does not name the process, but it covers the feature in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

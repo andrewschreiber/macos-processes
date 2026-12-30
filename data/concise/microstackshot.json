@@ -1,0 +1,29 @@
+{
+ "slug": "microstackshot",
+ "pairs": [
+  [
+   "Combines microstackshots, small samples of what running code was doing, into daily call graph reports. It saves them with the Mac's diagnostic reports.",
+   "Combines microstackshots, small samples of running code, into daily call graph reports saved with the Mac's diagnostic reports."
+  ],
+  [
+   "The launchd job com.apple.systemstats.microstackshot_periodic starts it as root. Apple's man page says it works only inside a launchd job and should not be run from the command line. The reports may be sent to Apple if the device is opted into data collection. It holds a private spindump entitlement, so it probably uses spindump to build the reports.",
+   "The launchd job com.apple.systemstats.microstackshot_periodic starts it as root; Apple's man page says it works only inside a launchd job and should not be run from the command line. The reports may be sent to Apple if the device is opted into data collection, and a private spindump entitlement means it probably uses spindump to build them."
+  ],
+  [
+   "The man page is dated March 30, 2017. The launchd job was listed among scheduled root activities in macOS Catalina 10.15.7 in 2020, and was present in macOS 14.4 in 2024.",
+   "The man page is dated March 30, 2017. The launchd job was listed in macOS Catalina 10.15.7 in 2020 and present in macOS 14.4 in 2024."
+  ],
+  [
+   "The daily run, when it aggregates the collected call graphs and saves the report.",
+   "The daily run, when it aggregates call graphs and saves the report."
+  ],
+  [
+   "The daily microstackshot call graph reports would probably not be saved, so they would be missing from the diagnostic reports.",
+   "The daily call graph reports would probably not be saved."
+  ],
+  [
+   "Tests launchctl kickstart -k on system daemons in macOS 14.4. This job was among those that still accepted it.",
+   "Tests launchctl kickstart -k on system daemons in macOS 14.4; this job still accepted it."
+  ]
+ ]
+}

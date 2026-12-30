@@ -1,0 +1,135 @@
+{
+ "slug": "gamepolicyagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helps the system daemon gamepolicyd run Game Mode. It watches for running games, helps adjust system resources for them, and manages the related on-screen controls.",
+ "summary_basis": "documented",
+ "role": "It is a per-user agent started by launchd, and Apple's man page says users should not launch it manually. The daemon gamepolicyd controls Game Mode, and this agent handles the user interface side. Developers' logs show it recording when Game Mode turns on or off and posting the notification that Game Mode is enabled. Its entitlements also let it monitor input device events.",
+ "features": [
+  "Game Mode",
+  "Game Overlay",
+  "Game menu in the menu bar",
+  "Game Mode notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "A game is running or enters full screen, so Game Mode turns on.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/105118"
+  },
+  {
+   "trigger": "Heavy keyboard and mouse input during a game with Game Mode on. One developer on macOS 27.2 saw this process's input event queue overflow. No high CPU use was reported.",
+   "basis": "reported",
+   "source_url": "https://github.com/AsherJN/recall/pull/84"
+  }
+ ],
+ "normal": "Log messages from it such as \\\"Game mode is on, with 1 user game processes\\\" are normal when a game enters or leaves Game Mode.",
+ "fixes": [
+  {
+   "step": "If the keyboard or mouse stalls and then catches up in a game, turn Game Mode off for that game and compare. One developer measured far fewer stalls on macOS 27.2 with it off.",
+   "risk": "The game loses its CPU and GPU priority and the lower Bluetooth latency. The setting stays off for that game until you turn it on again.",
+   "basis": "reported",
+   "source_url": "https://github.com/AsherJN/recall/pull/84"
+  },
+  {
+   "step": "If Game Mode turns on for an app that is not a game, bring that app to the front and check the gamepolicyd log for \"Found game\". Its developer can correct the app category and set LSSupportsGameMode to false.",
+   "risk": "Reading the log changes nothing. The correction has to come from the app's developer.",
+   "basis": "reported",
+   "source_url": "https://github.com/seedds/nxnative/issues/4227"
+  }
+ ],
+ "setting": "Per game, on macOS 26 or later: with the game in full screen, press Command-Esc to open Game Overlay, click Settings, then click Game Mode. On macOS 14 and 15, use the Game menu in the menu bar. This turns off Game Mode for that game, not the process.",
+ "breaks": [
+  {
+   "what": "Probably the Game Mode controls and notifications, and the help this agent gives gamepolicyd in tracking running games.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "First appeared in macOS 14.0, according to its man page. Game Mode arrived in the same release. Game Overlay became the place to switch Game Mode in macOS 26.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/AsherJN/recall/pull/84",
+   "title": "Help: turn off Game Mode when controls stop for a moment",
+   "site": "GitHub",
+   "date": "2026-11-26",
+   "adds": "Measurements of input stalls with Game Mode on and off, with dropped event counts for this process on macOS 27.2.",
+   "quote": "while WindowServer logged GamePolicyAgent's HID event queue overflowing",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/10/17/what-does-game-mode-do/",
+   "title": "What does Game Mode do?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-10-17",
+   "adds": "Walks through the log as a game enters and leaves Game Mode, including this agent's messages.",
+   "quote": "GamePolicyAgent next records Game mode is on, with 1 user game processes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/seedds/nxnative/issues/4227",
+   "title": "gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost",
+   "site": "GitHub",
+   "date": "2026-12-19",
+   "adds": "Shows how an app's category can trigger Game Mode and disturb audio in background apps.",
+   "quote": "[com.apple.gamepolicyd:Policy] Game mode enabled.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/skate6743/skate2-rust-port/pull/9",
+   "title": "Add macOS builds: game, dedicated server and a Skate 2.app bundle",
+   "site": "GitHub",
+   "date": "2026-10-22",
+   "adds": "Log lines from both processes when an app with LSSupportsGameMode launches, before any switch to full screen.",
+   "quote": "GamePolicyAgent: Posted game mode enabled notification",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/rocavence/Gamely-app/blob/main/README.en.md",
+   "title": "Gamely README",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains how a third-party app detects Game Mode by reading the unified log.",
+   "quote": "gamepolicyd / GamePolicyAgent prints Game mode is on, with N user game processes",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-us/105118",
+   "title": "Use Game Mode",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's requirements for Game Mode and the steps to turn it on or off in each macOS version.",
+   "quote": "When your game enters full screen, Game Mode automatically turns on for that game.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

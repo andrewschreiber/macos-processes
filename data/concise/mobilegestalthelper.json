@@ -1,0 +1,25 @@
+{
+ "slug": "mobilegestalthelper",
+ "pairs": [
+  [
+   "Answers some questions about the device's hardware and system properties for Apple's private MobileGestalt library, on behalf of other processes.",
+   "Answers some hardware and system property queries for Apple's private MobileGestalt library, on behalf of other processes."
+  ],
+  [
+   "launchd runs it as root and gives it the Mach service com.apple.mobilegestalt.xpc. A 2015 analysis of iOS says the MobileGestalt library handles some queries by calling this helper over XPC. On this Mac, its entitlements name the Secure Enclave manager, the camera, NFC and Wi-Fi, so it probably reads properties from those parts. An Apple engineer calls MobileGestalt an implementation detail, not an API, and says it is mostly relevant on iOS.",
+   "launchd runs it as root with the Mach service com.apple.mobilegestalt.xpc. On this Mac, its entitlements name the Secure Enclave manager, the camera, NFC and Wi-Fi, so it probably reads properties from those parts."
+  ],
+  [
+   "Device property queries that need the helper would probably fail or hang. WebKit developers report failed queries on iOS when a process cannot reach the daemon and the cache is invalid.",
+   "Device property queries that need it would probably fail or hang. WebKit developers report failed queries on iOS when a process cannot reach the daemon and the cache is invalid."
+  ],
+  [
+   "Shows how the library, its cache and this helper worked together on iOS 8.",
+   "Shows how the library, its cache and this helper interacted on iOS 8."
+  ],
+  [
+   "Explains what fails on iOS when a sandboxed process cannot reach the MobileGestalt daemon.",
+   "Explains what fails on iOS when a sandboxed process cannot reach the daemon."
+  ]
+ ]
+}

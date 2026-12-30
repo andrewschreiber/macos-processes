@@ -1,0 +1,48 @@
+{
+ "slug": "keyboardaccessagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a focus highlight appears or keys act in unexpected ways, check Full Keyboard Access in System Settings > Accessibility > Keyboard and turn it off if you do not use it. Risk: People who rely on the keyboard instead of a mouse or trackpad lose that way to operate the Mac.",
+   "url": "https://support.apple.com/guide/mac-help/mchlc06d1059",
+   "verdict": "overstated",
+   "why": "The page says the feature highlights the item that has focus and can be turned on or off under Accessibility > Motor > Keyboard. It says nothing about keys acting in unexpected ways; it only mentions interference with game interaction.",
+   "fix": "If a focus highlight appears around items on the screen, check Full Keyboard Access in System Settings > Accessibility > Keyboard and turn it off if you do not use it.",
+   "risk": "People who use the keyboard instead of a mouse or trackpad lose that way to navigate the Mac.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If Full Keyboard Access commands do not respond as expected, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults. Risk: Your custom shortcuts are reset, including any advanced ones that you added.",
+   "url": "https://support.apple.com/guide/mac-help/mchlc06d1059",
+   "verdict": "overstated",
+   "why": "The Info button and Restore Defaults steps match, and the page says this also removes shortcuts for advanced commands. It does not offer this as a remedy for commands that do not respond as expected.",
+   "fix": "To restore the default Full Keyboard Access shortcuts, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults.",
+   "risk": "Your custom shortcuts are reset, and shortcuts for advanced commands are removed.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS man page entries for launchctl services\" (null) is about this process (score 0/2). Preserves the short man page text for this agent from macOS 10.15, next to entries for other launchd services. Quote: NAME: KeyboardAccessAgent - Keyboard Access Launch Agent",
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26",
+   "verdict": "supported",
+   "why": "The gist, auto-generated on macOS 10.15, lists com.apple.KeyboardAccessAgent with the quoted NAME text and the description \"Controls Keyboard Access\". It is one short entry in a long list of launchd services.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

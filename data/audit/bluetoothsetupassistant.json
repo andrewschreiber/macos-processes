@@ -1,0 +1,100 @@
+{
+ "slug": "bluetoothsetupassistant",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The Mac starts with no keyboard, mouse or trackpad detected, for example a Mac mini used only over VNC. The assistant then searches for a Bluetooth keyboard. Reported in 2016.",
+   "url": "https://www.donovanbrown.com/post/Stop-Bluetooth-Setup-Assistant-on-Mac-Mini-with-no-keyboard-or-mouse",
+   "verdict": "supported",
+   "why": "The 2016 post describes a Mac mini used over VNC without keyboard and mouse that shows a dialog searching for a Bluetooth keyboard. The checkbox labels confirm opening at startup when no keyboard, or no mouse or trackpad, is detected.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On older macOS with System Preferences, open Bluetooth, click Advanced, and uncheck both options that open Bluetooth Setup Assistant at startup when no keyboard, or no mouse or trackpad, is detected. Risk: The Mac no longer offers pairing at startup. If your only keyboard or mouse loses its pairing, you may need a wired one or remote access. Not confirmed on current macOS.",
+   "url": "https://www.donovanbrown.com/post/Stop-Bluetooth-Setup-Assistant-on-Mac-Mini-with-no-keyboard-or-mouse",
+   "verdict": "supported",
+   "why": "The post gives these steps: System Preferences, Bluetooth, Advanced, then uncheck both startup options. The risk is reasonable, and commenters report being stuck at login without a working input device.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "For managed or headless Macs, a 2015 admin configuration sets BluetoothAutoSeekKeyboard and BluetoothAutoSeekPointingDevice to 0 in /Library/Preferences/com.apple.Bluetooth to stop the pop-ups. Risk: We found no Apple documentation for these keys, and they may have no effect on current macOS. If they work, a Mac without a wired input device gets no pairing prompt.",
+   "url": "https://gist.github.com/loyaltyarm/069c7fab1386c9d7f3fd",
+   "verdict": "overstated",
+   "why": "The gist, created October 15, 2015, holds both commands with value 0 under managedmac and popups key names. It never mentions headless Macs.",
+   "fix": "For managed Macs, a 2015 admin configuration sets BluetoothAutoSeekKeyboard and BluetoothAutoSeekPointingDevice to 0 in /Library/Preferences/com.apple.Bluetooth to stop the pop-ups.",
+   "risk": "We found no Apple documentation for these keys, and they may have no effect on current macOS. If they work, a Mac without a wired input device gets no pairing prompt.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/com.apple.Bluetooth.plist: System Bluetooth preferences. Admin scripts from 2012 and 2015 set the keys for the assistant's automatic keyboard and mouse search here. Not confirmed on current macOS.",
+   "url": "https://gist.github.com/loyaltyarm/069c7fab1386c9d7f3fd",
+   "verdict": "overstated",
+   "why": "The gist supports the file and the two keys, but only for 2015. It contains nothing from 2012.",
+   "fix": "/Library/Preferences/com.apple.Bluetooth.plist: System Bluetooth preferences. A 2015 admin configuration sets the keys for the assistant's automatic keyboard and mouse search here. Not confirmed on current macOS.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use macOS Recovery on a Mac with Apple silicon\" (null) is about this process (score 1/2). Apple's full steps for starting in Recovery and pairing Bluetooth input devices there. Quote: Use Bluetooth Setup Assistant to pair your Bluetooth accessories to your Mac.",
+   "url": "https://support.apple.com/en-gb/guide/mac-help/mchl82829c17/mac",
+   "verdict": "supported",
+   "why": "The quote is on the page, which has a section with full steps for starting in Recovery and pairing Bluetooth input devices. The assistant is one step in a broader page.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Stop Bluetooth Setup Assistant on Mac Mini with no keyboard or mouse\" (2016-06-07) is about this process (score 2/2). Step-by-step way to stop the dialog on a Mac mini used over VNC, for older macOS. Quote: I am using my Mac Mini without a keyboard and mouse",
+   "url": "https://www.donovanbrown.com/post/Stop-Bluetooth-Setup-Assistant-on-Mac-Mini-with-no-keyboard-or-mouse",
+   "verdict": "supported",
+   "why": "The title, the date of June 7, 2016 and the quote match. The post is entirely about stopping this assistant's dialog on a Mac mini used over VNC.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Managed Mac configuration with Bluetooth assistant pop-ups disabled\" (2015-10-15) is about this process (score 0/2). Exact preference commands that an admin used to stop the keyboard and mouse pop-ups. Quote: disable_bluetooth_assistant_popups_keyboard",
+   "url": "https://gist.github.com/loyaltyarm/069c7fab1386c9d7f3fd",
+   "verdict": "supported",
+   "why": "The quoted key is on the page, with the exact defaults commands for the keyboard and mouse pop-ups. The gist is dated October 15, 2015. It refers to the assistant only through key names, and its own title is sample_bt_execs.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

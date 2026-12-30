@@ -1,0 +1,53 @@
+{
+ "slug": "installd",
+ "pairs": [
+  [
+   "Installs software packages (.pkg files) in the background. macOS calls it when an installer package runs. Apple says it should not be started by hand.",
+   "Installs software packages (.pkg files) when an installer package runs. Apple says it should not be started by hand."
+  ],
+  [
+   "installd is part of Apple's private PackageKit framework. launchd defines two jobs for it: a daemon that runs as root and an agent that runs as the logged-in user. A second daemon, system_installd, shares the work: security researchers report that it handles Apple-signed packages and has an entitlement to write to protected system locations. They report that installd does not have that entitlement.",
+   "Part of Apple's private PackageKit framework, it has two launchd jobs: a root daemon and an agent that runs as the logged-in user. Security researchers report that a second daemon, system_installd, handles Apple-signed packages and has an entitlement, which installd lacks, to write to protected system locations."
+  ],
+  [
+   "One Mac blog reports that temporary CPU and memory use is normal during installs, updates and uninstalls. Look closer if the load continues when none of these is running.",
+   "One Mac blog reports that temporary CPU and memory use is normal during installs, updates and uninstalls. Look closer if it continues afterward."
+  ],
+  [
+   "A large app or game is being installed.",
+   "Installing a large app or game."
+  ],
+  [
+   "App updates are being downloaded or installed, especially several apps of a suite at once.",
+   "Downloading or installing app updates, especially several apps of a suite at once."
+  ],
+  [
+   "A large app is being uninstalled.",
+   "Uninstalling a large app."
+  ],
+  [
+   "If a package install fails on macOS 13 because files cannot be moved to a protected folder, give Full Disk Access to the app that starts the install, such as Terminal or Installer.",
+   "If a package install fails on macOS 13 because files cannot be moved to a protected folder, give Full Disk Access to the app that starts it, such as Terminal or Installer."
+  ],
+  [
+   "That app can then read protected data, such as mail and messages. Remove the access after the install.",
+   "Exposes protected data, such as mail and messages, to that app. Remove the access after the install."
+  ],
+  [
+   "Working area for packages during an install. Apple-signed packages for the system volume use a separate, protected folder. PackageKit removes a package's sandbox when the install ends.",
+   "Working area for packages during an install; PackageKit removes a package's sandbox when it ends. Apple-signed packages for the system volume use a separate, protected folder."
+  ],
+  [
+   "Explains how installd differs from system_installd and how PackageKit restricts or rewrites risky installer scripts.",
+   "How installd differs from system_installd, and how PackageKit restricts or rewrites risky installer scripts."
+  ],
+  [
+   "Discusses package installs that fail when the installer sandbox disappears, and the Full Disk Access requirement on Ventura.",
+   "Package installs that fail when the installer sandbox disappears, and Ventura's Full Disk Access requirement."
+  ],
+  [
+   "German article for users on what installd does and when high CPU or memory use is expected.",
+   "German user article on what installd does and when high CPU or memory use is expected."
+  ]
+ ]
+}

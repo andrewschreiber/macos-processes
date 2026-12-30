@@ -1,0 +1,101 @@
+{
+ "slug": "notificationcenter",
+ "pairs": [
+  [
+   "Shows notifications on the Mac and runs Notification Center, the panel with missed notifications and widgets that opens from the date and time in the menu bar.",
+   "Shows notifications and runs Notification Center, the panel with missed notifications and widgets that opens from the menu bar clock."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user and keeps it alive, so it comes back after it quits. Its entitlements include widget rendering, Focus and Do Not Disturb state, and input for notification summaries. A separate daemon, usernoted, was seen working with the notification database. Apple's man page says that users should not run NotificationCenter manually.",
+   "launchd runs it as an agent for the logged-in user and restarts it if it quits; Apple's man page says users should not run it manually. Its entitlements include widget rendering, Focus and Do Not Disturb state, and input for notification summaries."
+  ],
+  [
+   "macOS 15 moved the notification database from a temporary folder under /private/var/folders to a group container that privacy prompts protect.",
+   "macOS 15 moved the notification database from /private/var/folders to a group container protected by privacy prompts."
+  ],
+  [
+   "No single switch for the whole process was found. Turn off notifications for each app in System Settings > Notifications. Hide desktop widgets in System Settings > Desktop & Dock > Widgets.",
+   "No single switch for the whole process was found. Turn off notifications per app in System Settings > Notifications, and hide desktop widgets in System Settings > Desktop & Dock > Widgets."
+  ],
+  [
+   "Widgets on the desktop. A user of macOS 26 reported high CPU use while desktop widgets were active.",
+   "Active desktop widgets: a macOS 26 user reported high CPU use."
+  ],
+  [
+   "The widget extension of the third-party app Stats. A user on macOS 26.2 reported steady high CPU use in NotificationCenter, even with no Stats widgets added.",
+   "The widget extension of the third-party app Stats: a macOS 26.2 user reported steady high CPU use, even with no Stats widgets added."
+  ],
+  [
+   "Hide desktop widgets: open System Settings > Desktop & Dock > Widgets and clear the desktop checkbox next to Show Widgets. Then see if the CPU use drops.",
+   "In System Settings > Desktop & Dock > Widgets, clear the desktop checkbox next to Show Widgets, then see if CPU use drops."
+  ],
+  [
+   "Widgets no longer show on the desktop.",
+   "Hides desktop widgets."
+  ],
+  [
+   "If you use the Stats app, turn off its system widgets updates option, or quit Stats. Two users reported that one of these lowered the CPU use.",
+   "Turn off the system widgets updates option in Stats, or quit Stats. Two users reported that one of these lowered CPU use."
+  ],
+  [
+   "Stats widgets stop updating. If you quit Stats, its menu bar readings are gone too.",
+   "Stats widgets stop updating; quitting also removes its menu bar readings."
+  ],
+  [
+   "If the panel is frozen, run killall NotificationCenter in Terminal. The process starts again by itself.",
+   "If the panel is frozen, run killall NotificationCenter in Terminal; the process restarts by itself."
+  ],
+  [
+   "Banners and widgets may vanish for a moment. This does not remove the cause, so the freeze can return.",
+   "Banners and widgets may vanish briefly, and the freeze can return."
+  ],
+  [
+   "Notifications are probably not displayed on screen, because this is the service that displays them.",
+   "Notifications are probably not displayed on screen."
+  ],
+  [
+   "The Notification Center panel probably does not open from the date and time in the menu bar.",
+   "The Notification Center panel probably does not open."
+  ],
+  [
+   "Widgets on the desktop and in Notification Center probably disappear, because this process holds the widget rendering entitlement.",
+   "Widgets on the desktop and in Notification Center probably disappear."
+  ],
+  [
+   "Notification database, reported at this path since macOS 15. It can hold the text of messages. Privacy prompts protect the folder. The folder name points to usernoted, not to this process.",
+   "Notification database, reported here since macOS 15, in a folder protected by privacy prompts. It can hold message text. The folder name points to usernoted, not to this process."
+  ],
+  [
+   "Older location of the notification database, before macOS 15. A 2018 analysis found that usernoted accesses it.",
+   "Notification database before macOS 15. A 2018 analysis found that usernoted, a separate daemon, accesses it."
+  ],
+  [
+   "Turns notifications on or off for the app named in BundleIdentifier. macOS 10.15 or later.",
+   "Turns notifications on or off for the app in BundleIdentifier (macOS 10.15 or later)."
+  ],
+  [
+   "Sets whether notifications from that app show in Notification Center.",
+   "Sets whether that app's notifications show in Notification Center."
+  ],
+  [
+   "Sets the alert style for that app: 0 for none, 1 for a temporary banner, 2 for a persistent banner.",
+   "Sets that app's alert style: 0 for none, 1 for a temporary banner, 2 for a persistent banner."
+  ],
+  [
+   "Process samples that show a layout loop, and a workaround from a second user.",
+   "Process samples showing a layout loop, and a second user's workaround."
+  ],
+  [
+   "Shows how message text stays in the notification database, and which daemon accesses it.",
+   "Shows how message text stays in the database and which daemon accesses it."
+  ],
+  [
+   "Explains what the database holds and how macOS 15 protects it.",
+   "Explains the database contents and macOS 15 protection."
+  ],
+  [
+   "Names third-party window and menu bar apps that users linked to freezes.",
+   "Names third-party window and menu bar apps users linked to freezes."
+  ]
+ ]
+}

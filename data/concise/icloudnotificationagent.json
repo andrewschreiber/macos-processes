@@ -1,0 +1,29 @@
+{
+ "slug": "icloudnotificationagent",
+ "pairs": [
+  [
+   "Probably handles notices about your iCloud account, such as storage and subscription messages, for the logged-in user. Apple does not describe it publicly as far as we found.",
+   "Probably handles iCloud account notices, such as storage and subscription messages. We found no public description from Apple."
+  ],
+  [
+   "It is a launchd agent, so it runs as the logged-in user and not as root. It links Apple's push notification, Apple Account, iCloud quota and cloud subscription frameworks. Its entitlements cover full Apple Account access, follow-up items and a write permission for the availability of cloud subscription features. These facts suggest account and storage notices, but they do not prove what each one is used for.",
+   "This launchd agent runs as the logged-in user, not root, and links Apple Account, iCloud quota and cloud subscription frameworks. Its entitlements cover full Apple Account access, follow-up items and writing the availability of cloud subscription features, which suggests but does not prove its purpose."
+  ],
+  [
+   "Probably receives pushes through the Apple Push Notification service. It links ApplePushService, has a push connection entitlement and registers the Mach service com.apple.ind.aps. The servers it contacts are not confirmed.",
+   "Probably receives pushes through the Apple Push Notification service: it links ApplePushService, has a push connection entitlement and registers the Mach service com.apple.ind.aps. Its servers are not confirmed."
+  ],
+  [
+   "Cause unknown. In December 2020 a user on macOS 11.0.1 reported that it used a large amount of memory and moderate CPU, and slowed the Mac.",
+   "Cause unknown. In December 2020 a user on macOS 11.0.1 reported high memory use, moderate CPU and a slowed Mac."
+  ],
+  [
+   "Probably some notices about the iCloud account, storage or subscription would be late or missing.",
+   "Some iCloud account, storage or subscription notices would probably be late or missing."
+  ],
+  [
+   "A short first-hand report of high memory use on an Intel MacBook Pro with Big Sur. It gives no fix.",
+   "First-hand report of high memory use on an Intel MacBook Pro with Big Sur, with no fix."
+  ]
+ ]
+}

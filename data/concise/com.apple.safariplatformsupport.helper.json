@@ -1,0 +1,89 @@
+{
+ "slug": "com.apple.safariplatformsupport.helper",
+ "pairs": [
+  [
+   "Helps macOS offer AutoFill in apps, such as one-time codes and passwords. macOS starts it on demand for an app when a text field is used.",
+   "Helps macOS offer AutoFill in apps, such as one-time codes and passwords, starting on demand when a text field is used."
+  ],
+  [
+   "App developers report that it appears in Activity Monitor as \"AutoFill (app name)\", with a separate copy for each app. launchd starts it, so it is not a child process of the app. It is an XPC service inside Apple's private SafariPlatformSupport framework. Its entitlements cover keychain groups, passkey AutoFill, Safari history and password breach checks, which fits password work, but Apple does not describe the process publicly.",
+   "App developers report that it appears in Activity Monitor as \"AutoFill (app name)\"; it is an XPC service in Apple's private SafariPlatformSupport framework, started by launchd and not a child process of the app. Its entitlements cover keychain groups, passkey AutoFill, Safari history and password breach checks, which fits password work, but Apple does not describe the process publicly."
+  ],
+  [
+   "Developers report per-app AutoFill helpers from macOS 26, which extended AutoFill of codes from Messages and Mail to all Mac apps. No source found says when the process itself first appeared.",
+   "Developers report per-app helpers from macOS 26, which extended AutoFill of codes from Messages and Mail to all Mac apps. No source found says when the process first appeared."
+  ],
+  [
+   "Reports describe one helper per app, started when a text field is used. Copies that remain after the app quits are a reported macOS 26 problem, seen with several apps.",
+   "Reports describe one helper per app. Copies that remain after the app quits are a reported macOS 26 problem, seen with several apps."
+  ],
+  [
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This controls password AutoFill. No source confirms that it stops the helper from starting.",
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys controls password AutoFill. No source confirms that it stops the helper from starting."
+  ],
+  [
+   "A text field gets focus in an app on macOS 26 or later. This starts a helper for that app, with its own memory and threads.",
+   "A text field gets focus in an app on macOS 26 or later, which starts a helper with its own memory and threads."
+  ],
+  [
+   "Helpers stay behind after their app quits and add up over repeated launches. One report on macOS 26.2 measured about 43 MB for a helper.",
+   "Helpers outlive their app and add up over repeated launches. One report on macOS 26.2 measured about 43 MB for a helper."
+  ],
+  [
+   "The AutoFill completion list service ends and restarts in a loop. In one macOS 26.5 report, the CPU load was in the app's main thread.",
+   "The AutoFill completion list service restarts in a loop. In one macOS 26.5 report, the CPU load was in the app's main thread."
+  ],
+  [
+   "For app developers: set NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac to true in the app's Info.plist. The Rover developers say macOS then no longer starts this helper for their app.",
+   "For app developers: set NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac to true in Info.plist. The Rover developers say macOS then no longer starts this helper for their app."
+  ],
+  [
+   "Only fields explicitly marked as one-time code fields get code AutoFill in that app.",
+   "Only fields explicitly marked for one-time codes get code AutoFill in that app."
+  ],
+  [
+   "For one affected app: start it with the argument -NSAutoFillHeuristicsEnabled NO. One report on macOS 26.2 says this prevents the helper.",
+   "Start an affected app with the argument -NSAutoFillHeuristicsEnabled NO. One report on macOS 26.2 says this prevents the helper."
+  ],
+  [
+   "AutoFill is off in that app, including passwords on its sign-in screen.",
+   "No AutoFill in that app, including sign-in passwords."
+  ],
+  [
+   "Probably AutoFill suggestions for one-time codes and saved passwords in the app that the helper serves.",
+   "Probably AutoFill suggestions for one-time codes and saved passwords in the helper's app."
+  ],
+  [
+   "If false, turns off prompts to use saved passwords in Safari and apps, and strong password suggestions. macOS 10.14 or later. Apple does not say whether it stops this helper.",
+   "If false, turns off saved password prompts in Safari and apps, and strong password suggestions. macOS 10.14 or later. Apple does not say whether it stops this helper."
+  ],
+  [
+   "The kitty developer tests two changes that do not stop the helper from starting, and lists other affected apps.",
+   "The kitty developer tests two changes that do not stop the helper, and lists other affected apps."
+  ],
+  [
+   "Measures the leftover helpers on macOS 26.2 and tests a launch argument that prevents them.",
+   "Measures leftover helpers on macOS 26.2 and tests a launch argument that prevents them."
+  ],
+  [
+   "Shows how to see the helper in Activity Monitor and how an app opts out.",
+   "Shows the helper in Activity Monitor and how an app opts out."
+  ],
+  [
+   "Stack analysis of an app freeze in AutoFill code on macOS 27, where ending the helper did not help.",
+   "Stack analysis of an app freeze in AutoFill code on macOS 27; ending the helper did not help."
+  ],
+  [
+   "Samples of a CPU loop in an app on macOS 26.5 while the AutoFill view service kept ending.",
+   "Samples of an app's CPU loop on macOS 26.5 while the AutoFill view service kept ending."
+  ],
+  [
+   "Release note in Chinese that says when macOS starts the helper and how the app avoided it.",
+   "Chinese release note on when macOS starts the helper and how the app avoided it."
+  ],
+  [
+   "Background on the macOS 26 code AutoFill change and the developer opt-out key. Does not name the helper.",
+   "Covers the macOS 26 code AutoFill change and developer opt-out key. Does not name the helper."
+  ]
+ ]
+}

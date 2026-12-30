@@ -1,0 +1,22 @@
+{
+ "slug": "rapportuiagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"List of launchd jobs auto-generated on macOS 10.15 (Catalina)\" (2022-01-06) is about this process (score 0/2). Shows that the launchd job already existed in macOS 10.15. It does not explain what the process does. Quote: com.apple.RapportUIAgent | /System/Library/LaunchAgents/com.apple.RapportUIAgent.plist",
+   "url": "https://Gist.github.com/varenc/4be11dcf11aa26bc71fcae28f24b187d",
+   "verdict": "supported",
+   "why": "The gist, dated January 6, 2022 and generated on macOS 10.15 (Catalina), has a table row with com.apple.RapportUIAgent and /System/Library/LaunchAgents/com.apple.RapportUIAgent.plist. Its other columns are False, None and None, so it says nothing about what the process does, as the description states. The page's own title is \"macOS man page entries for launchctl services\". About half of the page was read, including the quoted row.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

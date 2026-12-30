@@ -1,0 +1,149 @@
+{
+ "slug": "package_script_service",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the preinstall and postinstall scripts inside installer packages (.pkg files) while macOS installs them.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's PackageKit framework. Security researcher Mickey Jin reports that launchd starts it, so it runs package scripts as root but without the System Integrity Protection bypass that system_installd holds. Install logs show it setting the responsible process to the app that asked for the install, such as Installer or appstored, and then setting it back to itself. Script output appears in the install log under its name.",
+ "features": [
+  "Installer app",
+  "Installer packages (.pkg)",
+  "App Store installs of apps that include package scripts"
+ ],
+ "busy": [
+  {
+   "trigger": "A package's preinstall or postinstall script is doing long work, such as copying many gigabytes with rsync.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/791461"
+  },
+  {
+   "trigger": "A postinstall script downloads data. The MacPorts installer syncs its ports tree over the network from this step.",
+   "basis": "reported",
+   "source_url": "https://lists.macports.org/pipermail/macports-tickets/2024-September/345401.html"
+  }
+ ],
+ "normal": "It is expected during a package install. The install log should show it executing a named preinstall or postinstall script, followed by that script's output. If a script stalls, the last lines under its name show how far the script got.",
+ "fixes": [
+  {
+   "step": "If an install stays at \"Running package scripts\", open Window > Installer Log in Installer, show all logs, and search for package_script_service to see which script is running and its last output.",
+   "risk": "None from reading the log. Quitting the install partway can leave the software partly installed.",
+   "basis": "inferred",
+   "source_url": "https://scriptingosx.com/2025/09/another-simple-package-policy-banner/"
+  },
+  {
+   "step": "If you build the package and its script is ended after 10 minutes, move the work to a component-specific script and set BundleInstallScriptTimeout, in seconds, in the pkgbuild component property list.",
+   "risk": "The package must be rebuilt. The key is only respected on versions newer than macOS 15.0, and a long limit lets a stuck script block the install for longer.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/pkgbuild.1.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Packages that rely on this service for their preinstall or postinstall scripts would probably fail to install or be left incomplete.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/InstallerSandboxes/.PKInstallSandboxManager/",
+   "note": "Working folders for active installs. A log shows it running scripts from a Scripts folder in here.",
+   "source_url": "https://developer.apple.com/forums/content/attachment/eb5c5122-7b66-459a-a960-43b4fc981662"
+  },
+  {
+   "path": "/tmp/PKInstallSandbox.*",
+   "note": "Temporary folder that a script ran from in a test with the Installer app.",
+   "source_url": "https://scriptingosx.com/2025/09/another-simple-package-policy-banner/"
+  }
+ ],
+ "network": "No connections of its own are known. The scripts it runs can use the network. For example, the MacPorts postinstall script downloads its ports tree with rsync.",
+ "mdm": [],
+ "history": "A 2021 conference talk already lists it as a parent of package scripts. Trend Micro describes it as an addition Apple made to run scripts without the SIP bypass. The pkgbuild manual says the system ends scripts after a default of 10 minutes, and a developer forum reply says macOS 15 introduced that limit.",
+ "cves": [
+  {
+   "id": "CVE-2022-26690",
+   "component": "PackageKit",
+   "impact": "A malicious application may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Monterey 12.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213183"
+  },
+  {
+   "id": "CVE-2022-32786",
+   "component": "PackageKit",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Monterey 12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213345"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/791461",
+   "title": "Installer package is terminated after 600 seconds",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Shows the log line for a script ended at 600 seconds, and debates whether package-level scripts can change the limit.",
+   "quote": "package_script_service[21562]: PackageKit: Terminating PKInstallTask(pid:21573). Task has exceeded its 600 seconds of runtime.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.trendmicro.com/en_gb/research/22/l/diving-into-an-old-exploit-chain-and-discovering-3-new-sip-bypas.html",
+   "title": "Diving into an Old Exploit Chain and Discovering 3 new SIP-Bypass Vulnerabilities",
+   "site": "Trend Micro",
+   "date": "2022-12-20",
+   "adds": "Explains why Apple added the service and when package scripts are sent to it. Includes technical vulnerability detail.",
+   "quote": "add a new XPC service named package_script_service.xpc, which is a bundle inside the PackageKit framework",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://scriptingosx.com/2025/09/another-simple-package-policy-banner/",
+   "title": "Another Simple Package: Policy Banner",
+   "site": "Scripting OS X",
+   "date": "2025-09-06",
+   "adds": "Walks through a postinstall script and how to find its lines in the Installer log.",
+   "quote": "package_script_service[1168]: ./postinstall: running updatePreboot",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://speakerdeck.com/forensicitguy/the-wild-world-of-macos-installers",
+   "title": "The Wild World of macOS Installers",
+   "site": "Speaker Deck",
+   "date": "2021-10-01",
+   "adds": "Detection advice for defenders on parent processes of package scripts, with a warning about noise.",
+   "quote": "Parent = Installer, installer, OR package_script_service",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://lists.macports.org/pipermail/macports-tickets/2024-September/345401.html",
+   "title": "[MacPorts] #70809: Installer stuck on Running Package Scripts on macOS Sonoma 14.7",
+   "site": "MacPorts mailing list",
+   "date": "2024-09-19",
+   "adds": "A full log of an install that seemed stuck while its postinstall script synced files.",
+   "quote": "package_script_service[1547]: PackageKit: Executing script \"postinstall\" in",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

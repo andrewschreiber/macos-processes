@@ -1,0 +1,35 @@
+{
+ "slug": "powerdatad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles power and energy data for macOS and passes some of it to Apple's logging frameworks. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers the Mach service com.apple.powerdatad to other processes. It links Apple's PowerLog, CoreAnalytics and IOKit frameworks, which suggests that it reads hardware data and records power events or statistics. Its entitlements include com.apple.griddata.allow, a location identity and outgoing network access. No public source found explains what it uses them for.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections (com.apple.security.network.client). The servers it contacts, if any, are not known.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/chainguard-dev/osquery-defense-kit/blob/main/detection/persistence/2-unexpected-uid0-daemon-macos.sql",
+   "title": "2-unexpected-uid0-daemon-macos.sql",
+   "site": "github.com/chainguard-dev",
+   "date": null,
+   "adds": "For defenders: an osquery rule for unexpected root processes on macOS that lists this path among its known programs.",
+   "quote": "'/usr/libexec/powerdatad',",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

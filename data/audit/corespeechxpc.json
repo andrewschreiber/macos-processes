@@ -1,0 +1,22 @@
+{
+ "slug": "corespeechxpc",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"iOS 17.1 Runtime Headers - CoreSpeech\" (null) is about this process (score 0/2). Lists class and protocol names in the iOS version of CoreSpeech, including CoreSpeechXPC. It does not explain them. Quote: CoreSpeechXPC.h",
+   "url": "https://developer.limneos.net/?framework=CoreSpeech.framework&ios=17.1",
+   "verdict": "supported",
+   "why": "The page has this exact title and is an index of iOS 17.1 CoreSpeech headers. It lists CoreSpeechXPC.h verbatim, along with CoreSpeechXPCProtocol.h, and gives no explanation of them. It only mentions the name, so the score of 0 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

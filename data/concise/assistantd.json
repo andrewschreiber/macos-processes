@@ -1,0 +1,69 @@
+{
+ "slug": "assistantd",
+ "pairs": [
+  [
+   "The Siri daemon. It runs in the background for the logged-in user and enables Siri features on the Mac.",
+   "The background daemon that enables Siri features for the logged-in user."
+  ],
+  [
+   "It is a launchd agent inside Apple's private AssistantServices framework. It registers Mach services for Siri clients, dictation, settings, sync and analytics, so other processes can reach it. Its entitlements also cover HomeKit, push notifications, iCloud and Apple's generative experiences services.",
+   "This launchd agent in Apple's private AssistantServices framework registers Mach services for Siri clients, dictation, settings, sync and analytics. Its entitlements also cover HomeKit, push notifications, iCloud and Apple's generative experiences services."
+  ],
+  [
+   "How-To Geek wrote in 2018 that this process should not spike CPU use. It can still be present after Siri is turned off, according to a guide tested up to macOS 15.3.2.",
+   "It should not spike CPU use, How-To Geek wrote in 2018. It can remain after Siri is turned off, according to a guide tested up to macOS 15.3.2."
+  ],
+  [
+   "Bursts of high CPU use. One Apple Community user saw them without using Siri or Dictation. No cause was confirmed.",
+   "Bursts of high CPU use, seen by one Apple Community user without using Siri or Dictation. No cause was confirmed."
+  ],
+  [
+   "Intermittent memory use and battery drain on macOS 26, described by one Apple Community user. No cause was confirmed.",
+   "Intermittent memory use and battery drain on macOS 26, reported by one Apple Community user. No cause was confirmed."
+  ],
+  [
+   "If it keeps using a lot of CPU, consider turning off Siri. The guide says this should help.",
+   "If high CPU use continues, consider turning off Siri, which the guide says should help."
+  ],
+  [
+   "Siri features, because this is the daemon that enables them.",
+   "Siri features."
+  ],
+  [
+   "Probably Dictation, because this job registers the com.apple.assistant.dictation service.",
+   "Probably Dictation, because it registers com.apple.assistant.dictation."
+  ],
+  [
+   "Per-user folder. Files here are created or changed when Siri or assistantd becomes active, according to one guide.",
+   "Per-user folder. Its files are created or changed when Siri or assistantd becomes active, according to one guide."
+  ],
+  [
+   "Declarative management setting. If false, it disables Siri. Available from macOS 26.4.",
+   "Declarative setting that disables Siri if false. Available from macOS 26.4."
+  ],
+  [
+   "If false, it disables Siri. Available from macOS 14 and deprecated in 26.4 in favor of the declarative setting.",
+   "Disables Siri if false. Available from macOS 14, deprecated in 26.4 in favor of the declarative setting."
+  ],
+  [
+   "If true, it disables connections to Siri servers for dictation. Available from macOS 14 and deprecated in 26.4.",
+   "Disables connections to Siri servers for dictation if true. Available from macOS 14, deprecated in 26.4."
+  ],
+  [
+   "Traffic analysis of what Siri sends to Apple's servers, with Apple's response to the findings.",
+   "Analyzes Siri traffic to Apple's servers and includes Apple's response."
+  ],
+  [
+   "Shows a side effect of disabling assistantd, but in the iOS 26.4 simulator, not in macOS itself.",
+   "Shows a side effect of disabling assistantd in the iOS 26.4 simulator, not in macOS itself."
+  ],
+  [
+   "Details on Siri processes and files after Siri is off. Some steps weaken system security, as the page warns.",
+   "Details Siri processes and files after Siri is off. The page warns that some steps weaken system security."
+  ],
+  [
+   "Short plain explainer, including reports of prompts for access to Contacts.",
+   "Short explainer that includes reports of prompts for access to Contacts."
+  ]
+ ]
+}

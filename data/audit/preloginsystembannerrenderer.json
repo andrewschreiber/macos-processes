@@ -1,0 +1,22 @@
+{
+ "slug": "preloginsystembannerrenderer",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macos27-beta-issues: apple-menubaragent-idle-cpu.md\" (2026-12-14) is about this process (score 0/2). Mainly about MenuBarAgent CPU use. Shows which process offered the pre-login banner service in macOS 27 beta 5. Quote: com.apple.PreloginSystemBannerService",
+   "url": "https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-menubaragent-idle-cpu.md",
+   "verdict": "overstated",
+   "why": "The quote is on the page, and the beta 5 detail is right (inspected on 26A5406e). But the page never names PreloginSystemBannerRenderer. It is about MenuBarAgent and lists com.apple.PreloginSystemBannerService only as one of MenuBarAgent's Mach services.",
+   "fix": "About MenuBarAgent CPU use. Lists the pre-login banner service under MenuBarAgent in macOS 27 beta 5. Does not name this process.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

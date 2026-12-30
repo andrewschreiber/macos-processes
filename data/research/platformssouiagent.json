@@ -1,0 +1,120 @@
+{
+ "slug": "platformssouiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the dialogs and collects the credentials for Platform SSO, which lets people sign in to a Mac with their organization's account.",
+ "summary_basis": "documented",
+ "role": "Its man page describes two modes. Normal mode serves a logged-in user's session, and login mode covers FileVault unlock, macOS installation and migration. Login mode turns on by itself based on the boot mode, or with the -l flag. Apple says the command should not be run directly.",
+ "features": [
+  "Platform SSO (Platform Single Sign-on)",
+  "Login window and Lock Screen on managed Macs",
+  "FileVault unlock with an organization account",
+  "System Settings > Users & Groups"
+ ],
+ "busy": [
+  {
+   "trigger": "Locking the screen on a Mac with Platform SSO. One user's logs on macOS 27.0.1 show a new PlatformSSOUIAgent process at every lock.",
+   "basis": "reported",
+   "source_url": "https://github.com/immurok/app-macos/issues/13"
+  },
+  {
+   "trigger": "Web-based sign-in. macOS shows a web view at FileVault unlock, the Lock Screen and the login window, and can use the camera to scan a QR code. This agent probably handles part of that, given its camera, network and WebKit entitlements.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web"
+  }
+ ],
+ "normal": "On a Mac with Platform SSO, one user's logs show it starting at each screen lock and being the frontmost app there. That is a single report from macOS 27.0.1, not a statement by Apple.",
+ "fixes": [
+  {
+   "step": "If Platform SSO sign-in fails, open System Settings > Users & Groups, select the user, and repair the registration. You can also force a refresh of the authentication token there.",
+   "risk": "Apple's guide, as read for this entry, names no risk. Expect to need a working sign-in and a connection to the identity provider.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web"
+  },
+  {
+   "step": "If Platform SSO devices unexpectedly ask to register again on macOS 26, update to macOS 26.6 or later. Apple lists this problem as resolved in 26.6.",
+   "risk": "This is a macOS update, so test it with your identity provider's extension before a wide rollout.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/124963"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Platform SSO prompts may not appear. An admin on macOS 27.0 saw no password-change window after a forced password expiry, was locked out, and found that this agent had never run. The cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/847116"
+  },
+  {
+   "what": "The login window can hang at its start-up text. A developer running build 26C62 in QEMU traced this to SecurityAgent waiting for the AuthenticationHintsProvider service that this agent registers.",
+   "basis": "reported",
+   "source_url": "https://github.com/summythq/anathema/pull/549"
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections. Apple says Platform SSO must reach the organization's identity provider, for some features even before FileVault unlock. Which connections this agent makes itself is not documented.",
+ "mdm": [
+  {
+   "key": "PlatformSSO (payload type com.apple.extensiblesso)",
+   "effect": "The dictionary that configures Platform SSO on macOS 14 and later. It requires the payload's Type to be set to Redirect.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/extensiblesinglesignon/platformsso-data.dictionary.md"
+  }
+ ],
+ "history": "Platform SSO requires macOS 13 or later. Apple says that on macOS 27.2 it uses its own login experience at FileVault unlock, the Lock Screen and the login window when web-based authentication or Touch ID is configured. No source found says when this agent first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/847116",
+   "title": "macOS 27 gives no password-change UI on forced password expiry — permanent lockout",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Detailed lockout report with Microsoft Entra ID, including what the admin ruled out. It had no replies when checked.",
+   "quote": "com.apple.PlatformSSOUIAgent — the per-user LaunchAgent that renders Platform SSO's interactive prompts — shows runs = 0 for the entire session",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/immurok/app-macos/issues/13",
+   "title": "macOS 27.0.1: Fingerprint recognised but screen unlock fails with Platform SSO",
+   "site": "GitHub",
+   "date": "2026-11-22",
+   "adds": "Logs show how the agent's Lock Screen window affects a third-party unlock app. The cause is still a hypothesis.",
+   "quote": "Every lock starts a new `PlatformSSOUIAgent` process in the same second.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web",
+   "title": "Platform Single Sign-on for Mac",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's full guide to the feature: sign-in methods, registration, network needs and version requirements. It does not name the agent.",
+   "quote": "Platform SSO uses its own login experience at FileVault unlock, at the Lock Screen, and at the login window",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/summythq/anathema/pull/549",
+   "title": "translate PlatformSSOUIAgent: the login window comes with \"Name and password\"",
+   "site": "GitHub",
+   "date": "2026-12-24",
+   "adds": "For VM builders: explains a login window hang on build 26C62 when this agent cannot run.",
+   "quote": "its launchd job registers the service `com.apple.PlatformSSO.AuthenticationHintsProvider` at the login window.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

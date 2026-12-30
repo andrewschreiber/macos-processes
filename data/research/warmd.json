@@ -1,0 +1,62 @@
+{
+ "slug": "warmd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "warmd controls caches that macOS uses during startup and login.",
+ "summary_basis": "documented",
+ "role": "launchd starts warmd as root when the system loads its jobs and keeps it alive. The man page says it is not meant to be invoked directly. An unattributed text quoted on Jamf Nation in 2018 says it waited up to 10 minutes after launch for requests from a companion agent, warmd_agent. That detail may not apply to current macOS.",
+ "features": [
+  "Startup",
+  "Login"
+ ],
+ "busy": [
+  {
+   "trigger": "Startup and login, when the caches it controls are in use. The man page ties it to this period but does not mention CPU or disk load.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man-page/osx/8/warmd"
+  },
+  {
+   "trigger": "One iMac user on macOS 10.14.6 saw it at 100% CPU about 90 seconds after a reboot and login. It left the process list within seconds. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251424319"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The Mac OS X 10.6 man page, dated September 2009, says warmd \"pre-heats commonly used files\". Later versions of the man page say it controls caches used during startup and login.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/warm-daemon/td-p/204801",
+   "title": "warm daemon",
+   "site": "Jamf Nation",
+   "date": "2018-05-11",
+   "adds": "Quotes a text on how warmd waits after launch for requests from warmd_agent. The source of that text is not named.",
+   "quote": "While performing this work, warmd also listens for warming requests from its associated launch agent, warmd_agent.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "http://www.manpagez.com/man/8/warmd/osx-10.6.php",
+   "title": "man page warmd section 8",
+   "site": "manpagez.com",
+   "date": "2009-09-17",
+   "adds": "The Mac OS X 10.6 man page, with an older description of the job and a reference to warmd_agent.",
+   "quote": "warmd pre-heats commonly used files.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

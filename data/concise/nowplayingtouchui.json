@@ -1,0 +1,37 @@
+{
+ "slug": "nowplayingtouchui",
+ "pairs": [
+  [
+   "Shows the media control button that appears in the Touch Bar when a media app is open, according to a GitHub project. Apple does not appear to document this process.",
+   "Shows the Touch Bar media control button when a media app is open, per a GitHub project; apparently undocumented by Apple."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, and launchd keeps it alive. Its entitlements let it read what is now playing and send media commands. It links Apple's private MediaRemote framework and DFRFoundation, and it holds a private entitlement named DFRSystemExtra. Those facts fit the reported Touch Bar role, but they do not prove it.",
+   "A per-user launchd agent that launchd keeps alive, it has entitlements to read what is now playing and send media commands. It links Apple's private MediaRemote framework and DFRFoundation and holds the private DFRSystemExtra entitlement, which fits the reported role but does not prove it."
+  ],
+  [
+   "An Apple Community user reported launchd messages about this service after upgrading to macOS Sierra, so it dates back at least that far.",
+   "An Apple Community user reported launchd messages about it after upgrading to macOS Sierra, so it dates back at least that far."
+  ],
+  [
+   "One Apple Community user reported that it constantly used 2 to 3 GB of memory on an M1 Mac with macOS Sonoma 14.7.2. Search results show no confirmed cause.",
+   "One Apple Community user reported constant use of 2 to 3 GB of memory on an M1 Mac with macOS Sonoma 14.7.2; no confirmed cause was found."
+  ],
+  [
+   "If the Touch Bar media button is missing, open NowPlayingTouchUI. If it is already running, quit it first and then open it again. A GitHub project from about 2018 automates these steps.",
+   "If the Touch Bar media button is missing, open NowPlayingTouchUI, quitting it first if it is running. A GitHub project from about 2018 automates this."
+  ],
+  [
+   "The Touch Bar media button may be missing until the process is running again. The steps were not confirmed on current macOS.",
+   "The button may be missing until the process runs again; not confirmed on current macOS."
+  ],
+  [
+   "The extra media control button may not appear in the Touch Bar when a media app is open.",
+   "The Touch Bar media control button may not appear when a media app is open."
+  ],
+  [
+   "Ties the missing Touch Bar media button to this process and offers small apps that start or quit it.",
+   "Ties the missing button to this process and offers small apps that start or quit it."
+  ]
+ ]
+}

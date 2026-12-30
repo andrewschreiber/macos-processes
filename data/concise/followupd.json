@@ -1,0 +1,29 @@
+{
+ "slug": "followupd",
+ "pairs": [
+  [
+   "Runs Apple's CoreFollowUp system, which lets parts of macOS post account and setup reminders, such as \"Verify your Apple ID\", in System Settings.",
+   "Runs CoreFollowUp, which lets parts of macOS post account and setup reminders, such as \"Verify your Apple ID\", in System Settings."
+  ],
+  [
+   "followupd is a launchd agent that runs as the logged-in user. Other Apple components reach it through the Mach service com.apple.corefollowup.agent. According to security researcher Guilherme Rambo, callers must hold the private entitlement com.apple.private.followup, and the daemon denies connections from processes without it. CoreFollowUp also exists on iOS.",
+   "This launchd agent runs as the logged-in user and is reached through the Mach service com.apple.corefollowup.agent; CoreFollowUp also exists on iOS. According to security researcher Guilherme Rambo, it denies callers without the private entitlement com.apple.private.followup."
+  ],
+  [
+   "Before a full fix in macOS 12.3 (March 2022), the daemon did not validate connections, so any app could post a fake alert in System Preferences. macOS 11.3 had a partial fix. Guilherme Rambo reported the flaw in December 2020.",
+   "Until macOS 12.3 (March 2022), the daemon did not validate connections, so any app could post a fake alert in System Preferences. Guilherme Rambo reported the flaw in December 2020; macOS 11.3 had a partial fix."
+  ],
+  [
+   "Account and setup reminders that Apple components post through CoreFollowUp would probably not appear or update.",
+   "Apple's account and setup reminders would probably not appear or update."
+  ],
+  [
+   "The researcher's own account of the flaw, both fixes and the reporting timeline.",
+   "The researcher's account of the flaw, fixes and reporting timeline."
+  ],
+  [
+   "Short excerpts from the research, with links to related posts on macOS security.",
+   "Research excerpts, with links to related macOS security posts."
+  ]
+ ]
+}

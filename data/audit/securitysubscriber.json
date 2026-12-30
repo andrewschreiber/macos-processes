@@ -1,0 +1,61 @@
+{
+ "slug": "securitysubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Device management processes certificate or identity configurations, or collects the managed certificate list for a status report.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The log excerpts show SecuritySubscriber processing the security.certificate and security.identity configuration types, and its SecurityStatus publisher processing the status key security.certificate.list.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.security.certificate: Declarative configuration, not a classic profile payload. Installs a certificate from a referenced credential asset. Available from macOS 14.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/securitycertificate.md",
+   "verdict": "supported",
+   "why": "Apple's page calls it a declaration with this type, says the example installs a certificate on the device, shows a CredentialAssetReference, and lists macOS 14.0 and later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.security.identity: Declarative configuration, not a classic profile payload. Installs a certificate identity from a referenced credential asset. Available from macOS 14.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/securityidentity.md",
+   "verdict": "supported",
+   "why": "Apple's page calls it a declaration with this type, says the example installs a certificate identity on the device, shows a CredentialAssetReference, and lists macOS 14.0 and later.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Long real log excerpt that shows this process and the other subscribers at work. Quote: Publisher SecuritySubscriber.SecurityStatus starting processing status keys",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The post is dated August 19, 2025, contains the quoted line, and its long log excerpts show SecuritySubscriber alongside many other subscribers. The process is one of several shown.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

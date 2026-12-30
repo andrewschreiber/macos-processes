@@ -1,0 +1,33 @@
+{
+ "slug": "pfd",
+ "pairs": [
+  [
+   "Gives apps and system services a way to configure the kernel's network firewall and Internet Sharing. It runs in the background as root.",
+   "Lets apps and system services configure the kernel's network firewall and Internet Sharing. Runs in the background as root."
+  ],
+  [
+   "Apple's man page says launchd starts pfd and that it is not meant to be run by hand. A book chapter on macOS internals says clients use the private PacketFilter framework to send rule changes to the com.apple.pfd service. pfd then turns those messages into control calls to the kernel's Packet Filter (PF). The same chapter says the Network Link Conditioner daemon, nlcd, also sends its requests through pfd.",
+   "Apple's man page says launchd starts pfd and that it is not meant to be run by hand. A book chapter on macOS internals says clients send rule changes through the private PacketFilter framework to com.apple.pfd, and pfd turns them into control calls to the kernel's Packet Filter (PF)."
+  ],
+  [
+   "The man page is dated May 10, 2017. A copy from macOS Mojave is also online. No source found says when pfd first appeared.",
+   "The man page is dated May 10, 2017, and a macOS Mojave copy is online. No source found says when pfd first appeared."
+  ],
+  [
+   "Internet Sharing would probably fail to set up its network rules, because pfd is the documented interface to that kernel subsystem.",
+   "Internet Sharing would probably fail to set up its network rules, because pfd is the documented interface to that subsystem."
+  ],
+  [
+   "Explains how the private PacketFilter framework, pfd and the kernel fit together, and how nlcd uses pfd.",
+   "Explains how the PacketFilter framework, pfd, the kernel and nlcd fit together."
+  ],
+  [
+   "Apple's advice on custom PF rules, which can clash with system services. It does not name pfd.",
+   "Apple's advice on custom PF rules, which can clash with system services; does not name pfd."
+  ],
+  [
+   "Apple engineer confirms there is no API to control how Internet Sharing is loaded.",
+   "Apple engineer confirms no API controls how Internet Sharing is loaded."
+  ]
+ ]
+}

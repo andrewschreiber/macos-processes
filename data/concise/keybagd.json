@@ -1,0 +1,21 @@
+{
+ "slug": "keybagd",
+ "pairs": [
+  [
+   "Probably loads and maintains keybags, the sets of wrapped keys that protect files and keychain items, for the system's key store.",
+   "Probably loads and maintains keybags, the sets of wrapped keys protecting files and keychain items, for the system's key store."
+  ],
+  [
+   "The daemon already existed on iOS by 2011, when security researchers described it in a conference talk. No source found says when it first appeared on macOS.",
+   "It existed on iOS by 2011, but no source found says when it first appeared on macOS."
+  ],
+  [
+   "Shows how keybagd, AppleKeyStore, and the system keybag fit together on early iOS. It does not cover the Mac.",
+   "Shows how keybagd, AppleKeyStore, and the system keybag fit together on early iOS, not the Mac."
+  ],
+  [
+   "Apple's explanation of keybag types and where a Mac stores the user keybag. It does not name keybagd.",
+   "Apple's explanation of keybag types and where a Mac stores the user keybag, without naming keybagd."
+  ]
+ ]
+}

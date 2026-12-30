@@ -1,0 +1,13 @@
+{
+ "slug": "searchtoold",
+ "pairs": [
+  [
+   "Probably searches your personal content, such as mail, messages, photos, contacts and files, on behalf of Siri and Apple Intelligence. Apple does not document it.",
+   "Probably searches your mail, messages, photos, contacts, files and other personal content for Siri and Apple Intelligence; undocumented by Apple."
+  ],
+  [
+   "It is an Apple launchd agent in the private OmniSearch framework. It runs as the logged-in user and offers a Mach service named com.apple.omniSearch.search. Its entitlements cover internal Spotlight search, contacts, mail, the Messages database, photos, HomeKit and Apple's on-device intelligence services. This suggests a shared search service that other system parts call, but no public source confirms which ones.",
+   "This Apple launchd agent in the private OmniSearch framework runs as the logged-in user and offers the Mach service com.apple.omniSearch.search. Its entitlements, which cover internal Spotlight search, contacts, mail, the Messages database, photos, HomeKit and on-device intelligence services, suggest a shared search service, but no public source confirms which system parts call it."
+  ]
+ ]
+}

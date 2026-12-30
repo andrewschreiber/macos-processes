@@ -1,0 +1,29 @@
+{
+ "slug": "signpost_reporter",
+ "pairs": [
+  [
+   "Periodically gathers timing data about operations that software marks with Apple's os_signpost interface, and reports it to Apple as telemetry.",
+   "Periodically gathers timing data that software marks with Apple's os_signpost interface and reports it to Apple as telemetry."
+  ],
+  [
+   "It is a system daemon that launchd runs as root. Its launchd job lists no Mach services. Its man page says it should not be invoked directly. It holds a private logging entitlement and links Apple's SignpostCollection, SignpostSupport and CoreAnalytics frameworks.",
+   "launchd runs it as root, with no Mach services listed in its job; its man page says not to invoke it directly. It holds a private logging entitlement and links Apple's SignpostCollection, SignpostSupport and CoreAnalytics frameworks."
+  ],
+  [
+   "The man page says it reports telemetry to Apple. It does not name servers, or say whether this process connects itself or hands the data to another service.",
+   "The man page names no servers and does not say whether this process connects itself or hands the telemetry to another service."
+  ],
+  [
+   "Reading and processing signpost events from the system log. A 2019 CPU usage report shows this work, but it comes from an iPhone with iOS 12.3.1, not a Mac.",
+   "Reading and processing signpost events from the system log, as shown in a 2019 CPU usage report from an iPhone with iOS 12.3.1, not a Mac."
+  ],
+  [
+   "Probably only the periodic signpost telemetry to Apple stops. No source found describes other effects.",
+   "Probably only the periodic signpost telemetry to Apple; no source found describes other effects."
+  ],
+  [
+   "Stack samples show it reading log events and processing signposts. The device is an iPhone, not a Mac.",
+   "Stack samples from an iPhone, not a Mac, show it reading log events and processing signposts."
+  ]
+ ]
+}

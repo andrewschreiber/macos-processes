@@ -1,0 +1,17 @@
+{
+ "slug": "calculatorwidget",
+ "pairs": [
+  [
+   "Probably the widget extension of Apple's Calculator app. It likely supplies a Calculator widget or control that the system can show outside the app.",
+   "Probably the widget extension of Apple's Calculator app, likely supplying a widget or control shown outside the app."
+  ],
+  [
+   "The program is an app extension stored inside Calculator.app, not a separate app, and no launchd job is known for it. It links WidgetKit, SwiftUI and AppIntents, which fits a widget or a control that performs an action. Its only listed entitlement is the app sandbox. No Apple page or independent report about this process was found, so its exact function is not confirmed.",
+   "It is stored inside Calculator.app, has no known launchd job, links WidgetKit, SwiftUI and AppIntents, and lists only the app sandbox entitlement. No Apple page or independent report about it was found, so its exact function is not confirmed."
+  ],
+  [
+   "Any Calculator widget or control that this extension supplies would probably not load or update.",
+   "Any Calculator widget or control it supplies would probably not load or update."
+  ]
+ ]
+}

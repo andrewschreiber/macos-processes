@@ -1,0 +1,113 @@
+{
+ "slug": "sysmond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects information about running processes, such as CPU and memory use, and passes it to Activity Monitor.",
+ "summary_basis": "reported",
+ "role": "Apple's man page calls it the system monitor daemon and says not to run it directly. launchd runs it as root. Developers who examined Activity Monitor report that the app requests data from sysmond through a private library, libsysmon.dylib. One of them found that only programs with Apple's restricted com.apple.sysmond.client entitlement can connect.",
+ "features": [
+  "Activity Monitor"
+ ],
+ "busy": [
+  {
+   "trigger": "Activity Monitor is open, including when it is used as a live monitor in the Dock.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  },
+  {
+   "trigger": "The Memory tab of Activity Monitor is in use, or you just switched from it to the CPU tab.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  },
+  {
+   "trigger": "Activity Monitor is set to a short update interval, so sysmond samples processes more often.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  }
+ ],
+ "normal": "Reports describe CPU use that rises while Activity Monitor is open and drops after you leave the Memory tab or quit the app. Load that continues with Activity Monitor closed does not fit that pattern.",
+ "fixes": [
+  {
+   "step": "In Activity Monitor, choose View > Update Frequency and pick a longer interval. Apple gives 5 seconds as the default.",
+   "risk": "Figures refresh less often, so short spikes are easier to miss.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  },
+  {
+   "step": "Switch Activity Monitor from the Memory tab to another tab, then give the CPU use time to drop.",
+   "risk": "You lose the live memory view while you are on another tab.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  },
+  {
+   "step": "Quit Activity Monitor and any other system monitoring app.",
+   "risk": "Live monitoring stops until you open the app again.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Activity Monitor would probably show missing or stale process figures, because it gets them from sysmond.",
+   "basis": "inferred",
+   "source_url": "https://www.bazhenov.me/posts/activity-monitor-anatomy/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated May 11, 2010. OS X Yosemite 10.10.2 and Security Update 2015-001 fixed a flaw in sysmond that let a local app gain root privileges.",
+ "cves": [
+  {
+   "id": "CVE-2014-8835",
+   "component": "sysmond",
+   "impact": "A malicious application may be able to execute arbitrary code with root privileges.",
+   "fixed_in": "OS X Yosemite 10.10.2 and Security Update 2015-001",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/ht204244"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.bazhenov.me/posts/activity-monitor-anatomy/",
+   "title": "Activity Monitor Anatomy",
+   "site": "bazhenov.me",
+   "date": "2025-07-20",
+   "adds": "Shows how Activity Monitor gets its memory figures and why other programs cannot query sysmond.",
+   "quote": "The real work happens in a background process called sysmond – the system monitor daemon.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/",
+   "title": "sysmond on Mac Using High CPU? Here's the Likely Reason & How to Fix It",
+   "site": "OSXDaily",
+   "date": "2024-06-01",
+   "adds": "Describes the CPU spike linked to the Memory tab and how to reduce it.",
+   "quote": "you may notice that sysmond can use a lot of CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/655349",
+   "title": "Obtaining CPU usage by process",
+   "site": "Apple Developer Forums",
+   "date": "2020-07",
+   "adds": "Developers discuss the private library behind Activity Monitor and other ways to read CPU use per process.",
+   "quote": "That's a user library which wraps an XPC connection to sysmond (/usr/libexec/sysmond)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

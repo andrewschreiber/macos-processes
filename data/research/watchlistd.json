@@ -1,0 +1,58 @@
+{
+ "slug": "watchlistd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Support daemon for the Apple TV app. It runs in the background for the logged-in user.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it provides support for the Apple TV app. The tldr pages project says it manages the app's watch list and should not be started by hand. Its launchd job registers services for Apple push messages and for notifications of the TV app (com.apple.tv). It links Apple's frameworks for accounts, TV provider subscriptions and now-playing media, but Apple does not explain how it uses them.",
+ "features": [
+  "Apple TV app",
+  "Watchlist and Continue Watching rows in the Apple TV app",
+  "Apple TV app notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the Watchlist in the Apple TV app stops updating, and notifications from the app may not arrive. No source confirms this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably receives messages through Apple's push service, because its launchd job registers push service names. The servers it contacts are not documented.",
+ "mdm": [],
+ "history": "Its man page is dated December 1, 2020. That is not necessarily when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://tldr.dendron.so/notes/osx.watchlistd.html",
+   "title": "Watchlistd",
+   "site": "tldr.dendron.so",
+   "date": "2024-12-19",
+   "adds": "Short reference note that names the watch list as its job, which the man page does not.",
+   "quote": "Manage the Apple TV app's watch list. It should not be invoked manually.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/watchlistd.8.html",
+   "title": "watchlistd(8) man page",
+   "site": "keith.github.io",
+   "date": "2020-12-01",
+   "adds": "Web copy of Apple's man page, for reading it without a Mac.",
+   "quote": "Support daemon for Apple TV app",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "homeenergyd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the periodic download of electricity usage and billing data when a utility account is connected. Apple says the device does this download but does not name the process.",
+   "url": "https://www.apple.com/legal/privacy/data/en/home-electricity/",
+   "verdict": "supported",
+   "why": "The page says the device periodically downloads electricity usage and billing information to display in the Home app. It names no process, and the claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Mac Malware Drains Crypto Wallets Via Fake CAPTCHA Scam\" (2026-08-06) is about this process (score 0/2). Lists the path and SHA256 of a stealer executable that borrows this daemon's name. Quote: $HOME/Library/Caches/homeenergyd/com.apple.homeenergyd",
+   "url": "https://www.huntress.com/blog/mac-crypto-draining-malware",
+   "verdict": "supported",
+   "why": "The indicator tables list the quoted path and a SHA256 for com.apple.homeenergyd, a stealer executable (x86_64). The page covers malware using the name, not Apple's daemon, so a score of 0 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macos-malware-kb: cryptodrainer\" (2026-08-07) is about this process (score 0/2). Community notes on the same stealer, including how the payload is written and its other indicators. Quote: Payload path (x86_64): ~/Library/Caches/homeenergyd/com.apple.homeenergyd",
+   "url": "https://github.com/stuartjash/macos-malware-kb/blob/main/families/infostealer/cryptodrainer.md",
+   "verdict": "supported",
+   "why": "The page, updated 2026-08-07, lists the quoted x86_64 payload path, explains how the payload is downloaded and written, and gives other indicators. It does not discuss Apple's daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to fix 'homeenergyd quit unexpectedly…\" (2025) is about this process (score 1/2). One user's repeated crash pop-ups on macOS 15.7 after a downgrade from Tahoe. Seen only in search results. Quote: How to fix 'homeenergyd quit unexpectedly…",
+   "url": "https://discussions.apple.com/thread/256186741",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, so the thread, its quote and the described details could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

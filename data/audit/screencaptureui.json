@@ -1,0 +1,100 @@
+{
+ "slug": "screencaptureui",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the screenshot toolbar or thumbnail is frozen, search for screencaptureui in Activity Monitor, select it, and click the Stop button to quit it. Risk: A capture that is still in progress, or shown only as a thumbnail and not yet saved, may be lost.",
+   "url": "https://macepic.com/blog/screenshot-not-working-mac",
+   "verdict": "overstated",
+   "why": "The page gives these steps for a frozen toolbar or thumbnail. It does not warn about losing a capture in progress. It only says the file is saved when the thumbnail disappears.",
+   "fix": "If the screenshot toolbar or thumbnail is frozen, search for screencaptureui in Activity Monitor, select it, click the Stop button, then click Quit.",
+   "risk": "The file is saved only when the thumbnail disappears, so a capture still shown as a thumbnail may be lost.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If screenshots stopped saving after an upgrade to macOS Tahoe, check whether the type setting in com.apple.screencapture is pdf, and change it to png. Risk: New screenshots are saved as PNG instead of PDF. The report comes from one Mac admin.",
+   "url": "https://community.jamf.com/general-discussions-2/screenshot-bug-in-macos-tahoe-57450",
+   "verdict": "supported",
+   "why": "A single post by one user reports that screenshots stopped saving after the Tahoe upgrade, blames the pdf type setting in com.apple.screencapture, and offers a script that changes it to png. No replies confirm it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Desktop: Default place where finished screenshots are saved. The Options menu of the Screenshot app can change it.",
+   "url": "https://support.apple.com/en-us/102646",
+   "verdict": "supported",
+   "why": "Apple says screenshots save to the desktop by default and that the Options menu of the Screenshot app can change the location.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowScreenShot (com.apple.applicationaccess): If false, macOS disables saving screenshots and capturing screen recordings. It also stops the Classroom app from observing remote screens. Available from macOS 10.14.4.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The allowScreenShot entry lists macOS 10.14.4 and says false disables saving screenshots and capturing screen recordings, and stops Classroom from observing remote screens.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ShotPin: keep macOS screenshots pinned in the corner\" (null) is about this process (score 1/2). Describes an undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6. Quote: defaults write com.apple.screencaptureui thumbnailExpiration -float 600",
+   "url": "https://github.com/DeweyMarco/shotpin",
+   "verdict": "supported",
+   "why": "The page contains the quoted command, calls the key undocumented, says it extends the native thumbnail's lifetime, and says it was verified on macOS 26.6. The page is mainly about the ShotPin tool.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mac screenshot floating thumbnail pro tip\" (2023-01-25) is about this process (score 1/2). Short tip on making the screenshot thumbnail stay for 30 seconds instead of 5. Quote: defaults write com.apple.screencaptureui \"thumbnailExpiration\" -float 30 && killall SystemUIServer",
+   "url": "https://cloudy.dev/code/mac-screenshot-floating-thumbnail-pro-tip/",
+   "verdict": "supported",
+   "why": "The title, the date 2023-01-25, the command, and the change from 5 to 30 seconds all match the page.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"macos-screencapture-fix\" (null) is about this process (score 1/2). Workaround for a thumbnail setting that keeps turning itself back on. It names this agent as a possible cause to test. Quote: launchctl disable gui/501/com.apple.screencaptureui.agent",
+   "url": "https://github.com/churris-x/macos-screencapture-fix",
+   "verdict": "supported",
+   "why": "The page describes a temporary fix for a thumbnail option that keeps reverting. It suggests first checking whether disabling this agent solves the problem, using the quoted command.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

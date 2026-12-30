@@ -1,0 +1,45 @@
+{
+ "slug": "mobiletimerd",
+ "pairs": [
+  [
+   "Manages alarms and timers on the Mac and is responsible for showing their notifications when they go off.",
+   "Manages alarms and timers and is responsible for showing their notifications."
+  ],
+  [
+   "It runs as a background agent for the logged-in user, separate from the Clock app. Its launchd job offers separate services for alarms, timers, stopwatches and sessions, plus one for AlarmKit. The Clock app's Timers view depends on it: when the process is killed, the view stays empty.",
+   "It runs as a background agent for the logged-in user, separate from the Clock app. Its launchd job offers separate services for alarms, timers, stopwatches, sessions and AlarmKit."
+  ],
+  [
+   "Its preferences file is normally a few KB. An empty Timers view together with a file of several MB points to the timer buildup bug, reported in macOS Sequoia and Tahoe.",
+   "Its preferences file is normally a few KB. Several MB plus an empty Timers view points to the timer buildup bug, reported in macOS Sequoia and Tahoe."
+  ],
+  [
+   "Memory: a very large com.apple.mobiletimerd.plist. Each timer adds an entry and old ones are not removed. In one case a file of nearly 7 MB went with the process passing its 15 MB limit at startup.",
+   "Memory: a very large com.apple.mobiletimerd.plist, because old timer entries are not removed. In one case a file of nearly 7 MB went with the process passing its 15 MB limit at startup."
+  ],
+  [
+   "If the Timers view does not show its contents, quit Clock and remove com.apple.mobiletimerd.plist from ~/Library/Preferences.",
+   "If the Timers view is empty, quit Clock and remove com.apple.mobiletimerd.plist from ~/Library/Preferences."
+  ],
+  [
+   "The file holds settings from previous timers. The fix is temporary because entries build up again. One user saw old entries return.",
+   "Removes settings from previous timers. Temporary, as entries build up again; one user saw old entries return."
+  ],
+  [
+   "The Timers view in the Clock app is empty and timers cannot be used.",
+   "The Clock app's Timers view is empty and timers cannot be used."
+  ],
+  [
+   "Alarm and timer notifications would probably not appear, because the man page makes this process responsible for them.",
+   "Alarm and timer notifications would probably not appear, as the man page makes this process responsible for them."
+  ],
+  [
+   "Stores timers, alarms and stopwatches. Old timer entries stay in it, so it also shows when timers were run.",
+   "Stores timers, alarms and stopwatches. Old timer entries remain, showing when timers were run."
+  ],
+  [
+   "Retests the bug on macOS 26.4.1, measures how fast entries build up, and discusses old entries returning.",
+   "Retests the bug on macOS 26.4.1, measures entry buildup, and discusses old entries returning."
+  ]
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "slug": "fileproviderd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Coordinates cloud storage in the Finder. It works between macOS and the file provider extensions of iCloud Drive and other cloud storage apps, and handles file listing and property lookup.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it controls the interaction between extensions and filecoordinationd, the file coordination daemon. It runs as a launchd agent for the logged-in user. Cloud apps supply an extension that knows their server, and macOS asks that extension to list items, upload changes and fetch the content of files that are not stored locally. The man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "iCloud Drive",
+  "Desktop & Documents Folders in iCloud",
+  "Third-party cloud storage in the Finder, such as OneDrive",
+  "Open and Save panels that show cloud folders",
+  "Optimize Mac Storage"
+ ],
+ "busy": [
+  {
+   "trigger": "A cloud service such as iCloud, Dropbox, OneDrive or Google Drive is actively syncing files.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/03/16/what-is-fileproviderd-on-mac-why-doe"
+  },
+  {
+   "trigger": "On macOS 26.1, browsing folders in Open and Save panels while files or folders sit at the top level of iCloud Drive. Apple confirmed the panel lag as a known issue.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "trigger": "An iCloud Drive sync that never finishes. One user on macOS 26.5.2 saw constant CPU use with \"Possible slow statement\" and \"scheduler not stable\" log messages.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/837682"
+  },
+  {
+   "trigger": "Opening OneDrive on a Mac, in one 2023 user report. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://techcommunity.microsoft.com/discussions/onedriveforbusiness/onedrive-for-mac-causes-the-mac-to-hang/3848943"
+  }
+ ],
+ "normal": "OSXDaily ties high CPU use to active cloud syncing and advises letting the sync finish. Use that continues after syncing has ended is the case it treats as a problem.",
+ "fixes": [
+  {
+   "step": "If Open and Save panels lag on macOS 26.1, update to macOS 26.2 or later. An Apple engineer said the bug should be fixed as of 26.2 beta 2, and the reporter confirmed it.",
+   "risk": "This covers the panel lag only. It may not help with other causes of high CPU use.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "step": "If you must stay on macOS 26.1, move loose files and folders from the top level of iCloud Drive into its Documents or Downloads folder.",
+   "risk": "File paths change, so apps, aliases and shortcuts that point to the old location may break. The move also syncs to your other devices.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806709"
+  },
+  {
+   "step": "To examine a stuck provider, run fileproviderctl check -v -o followed by an output file path. It lists files that fail the File Provider consistency check.",
+   "risk": "Results are hard to interpret. In one test every run ended with an error, and the separate repair command fixed only some reported items. Back up before any repair.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/"
+  }
+ ],
+ "setting": "No single switch turns it off. For iCloud Drive: System Settings > your name > iCloud > Drive. Apple says you can keep a local copy of the files in an iCloud Drive (Archive) folder. Other cloud apps have their own controls.",
+ "breaks": [
+  {
+   "what": "iCloud Drive syncing and downloads would probably stop, because iCloud Drive has used File Provider since macOS Sonoma.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/05/09/explainer-file-provider-and-cloud-services/"
+  },
+  {
+   "what": "Third-party cloud folders built on File Provider would probably stop listing, uploading and downloading files.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/fileprovider/synchronizing-files-using-file-provider-extensions.md"
+  },
+  {
+   "what": "Files that exist only in the cloud would probably fail to open, because macOS must ask the provider extension for their content.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/fileprovider/synchronizing-files-using-file-provider-extensions.md"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/FileProvider/",
+   "note": "Holds folders named by UUID that the File Provider system uses to manage transfers. The article's author believes files are staged here on the way to and from iCloud Drive.",
+   "source_url": "https://eclecticlight.co/2024/03/07/icloud-drive-in-sonoma-clones-sparse-files-versions-and-more/"
+  },
+  {
+   "path": "~/Library/CloudStorage/",
+   "note": "Location of a third-party provider's folder, as shown in a developer's error message.",
+   "source_url": "https://developer.apple.com/forums/thread/765374"
+  }
+ ],
+ "network": "Its launchd job registers push services for file providers. Apple says a provider's server can send a push notification that makes macOS check for changes. The provider's extension contacts its own server to list and transfer files.",
+ "mdm": [
+  {
+   "key": "ManagementAllowsRemoteSyncing (payload com.apple.fileproviderd)",
+   "effect": "Default true. When false, File Provider sync is disabled for all apps. Apple's deployment guide says this also stops Desktop and Documents sync. macOS 26.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.fileproviderd.yaml"
+  },
+  {
+   "key": "ManagementAllowsKnownFolderSyncing (payload com.apple.fileproviderd)",
+   "effect": "Default true. When false, no app can sync the Desktop and Documents folders. Other file syncing is not affected. macOS 15.2 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.fileproviderd.yaml"
+  },
+  {
+   "key": "AllowManagedFileProvidersToRequestAttribution (payload com.apple.fileproviderd)",
+   "effect": "Default false. When true, file providers can see the path of the process that requests a file.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.fileproviderd.yaml"
+  }
+ ],
+ "history": "The man page is dated November 2017. The Eclectic Light Company says Apple began encouraging cloud services to use File Provider in 2021, and that iCloud Drive adopted it fully in macOS Sonoma in 2023.",
+ "cves": [
+  {
+   "id": "CVE-2026-43659",
+   "component": "FileProvider",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/127115"
+  },
+  {
+   "id": "CVE-2024-54469",
+   "component": "FileProvider",
+   "impact": "A local user may be able to leak sensitive user information",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  },
+  {
+   "id": "CVE-2024-44131",
+   "component": "FileProvider",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/806709",
+   "title": "macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)",
+   "site": "Apple Developer Forums",
+   "date": "2025-11",
+   "adds": "Apple engineer confirms the bug, explains the repeated work behind it, and names the beta that fixes it.",
+   "quote": "CPU spikes from fileproviderd, cloudd, bird, and siriactionsd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/",
+   "title": "iCloud Drive, File Provider and FPCK",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-04",
+   "adds": "Tests the fileproviderctl check and repair commands on a real iCloud Drive and shows their limits.",
+   "quote": "trying to fix a problem with fileproviderd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/837682",
+   "title": "Xcode hangs on Loading and iCloud Drive Desktop never finishes syncing (Possible slow statement / FileProvider)",
+   "site": "Apple Developer Forums",
+   "date": "2026-07",
+   "adds": "Log messages from a sync that never finishes on macOS 26.5.2. It had no replies when checked.",
+   "quote": "fileproviderd constantly uses around 70% CPU.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2024/03/16/what-is-fileproviderd-on-mac-why-doe",
+   "title": "What is fileproviderd on Mac & Why Does it Use High CPU?",
+   "site": "OSXDaily",
+   "date": "2024-03-16",
+   "adds": "Short plain explanation for users who found the process in Activity Monitor.",
+   "quote": "let the process triggering fileproviderd to complete",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

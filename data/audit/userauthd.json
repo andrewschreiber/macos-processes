@@ -1,0 +1,35 @@
+{
+ "slug": "userauthd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Accessing the Keychain Without the Password\" (2026-10-01) is about this process (score 0/2). Discusses a keychain unlocking change after macOS 26.4 that one author suspects userauthd caused. Quote: Something is different after macOS 26.4 (I believe it's the new, User Authentication Daemon — userauthd).",
+   "url": "https://mjtsai.com/blog/2026/10/01/accessing-the-keychain-without-the-password/",
+   "verdict": "supported",
+   "why": "The post, dated October 1, 2026, quotes Bob Gendler with this exact sentence. It covers the changed keychain unlocking since macOS 26.4, and he only suspects userauthd. The process is mentioned once.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"userauthd(8) System Manager's Manual\" (2025-08-05) is about this process (score 2/2). Online copy of Apple's man page, readable without a Mac. Quote: should not be run directly",
+   "url": "https://keith.github.io/xcode-man-pages/userauthd.8.html",
+   "verdict": "supported",
+   "why": "The page is the userauthd(8) man page dated August 5, 2025. It says: \"The userauthd command should not be run directly.\"",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

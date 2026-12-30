@@ -1,0 +1,100 @@
+{
+ "slug": "netauthagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If macOS asks you to confirm every reconnection to a server, an admin can run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES. Apple's article for this is archived and covers macOS 10.12 and later. Risk: Removes a check that helps keep your login from being sent to an unintended server. Apple says to delete the key to restore the more secure default.",
+   "url": "https://support.apple.com/HT207112",
+   "verdict": "overstated",
+   "why": "The command, the archived status and the restore advice match. But the prompt began in macOS 10.12, while the article requires 10.12.2 or later for the command.",
+   "fix": "If macOS asks you to confirm every reconnection to a server, an admin can run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES. Apple's article for this is archived and requires macOS 10.12.2 or later.",
+   "risk": "Removes a check that helps keep your login from being sent to an unintended server. Apple says to delete the key to restore the more secure default.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If a mount request does nothing and no dialog appears, the partner process NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent. Risk: Any mount request in progress will probably fail and need to be repeated.",
+   "url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/",
+   "verdict": "overstated",
+   "why": "The page says NetAuthSysAgent sometimes gets stuck, that this shows when a mount request is not executed, and gives killall NetAuthSysAgent. It does not mention a missing dialog as a symptom.",
+   "fix": "If a mount request does nothing, the partner process NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent.",
+   "risk": "Any mount request in progress will probably fail and need to be repeated.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/com.apple.NetworkAuthorization.plist: Holds the AllowUnknownServers key if an admin set it. The key controls the confirmation shown before connecting to a server.",
+   "url": "https://support.apple.com/HT207112",
+   "verdict": "supported",
+   "why": "The article writes and deletes AllowUnknownServers in this preferences domain, and the key controls the Connect confirmation prompt.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2024-54471, NetAuth, A malicious application may be able to leak a user's credentials, fixed in macOS Sequoia 15.1, names-component",
+   "url": "https://support.apple.com/en-us/121564",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.1 page lists CVE-2024-54471 under NetAuth with the impact 'A malicious application may be able to leak a user's credentials'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SMB traffic not received for App Proxy on macOS\" (2023-02) is about this process (score 1/2). An Apple engineer explains why per-app VPN and proxy rules for this process do not catch SMB traffic. Quote: NetAuthAgent handles the authentication side of SMB",
+   "url": "https://developer.apple.com/forums/thread/724560",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on every attempt, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Troubleshooting\" (null) is about this process (score 1/2). Mac support team notes on mount requests that never run because the partner process is stuck. Quote: It may display dialogs using NetAuthAgent when necessary.",
+   "url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but this is a general troubleshooting page. Its step is about NetAuthSysAgent, and NetAuthAgent is only mentioned as the process that shows dialogs.",
+   "fix": "General Mac troubleshooting notes. One step covers a stuck NetAuthSysAgent and mentions that it uses NetAuthAgent for dialogs.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"NetAuthSysAgent wants to use the \"login\" keychain\" (2016-09) is about this process (score 1/2). Several macOS Sierra users describe repeated keychain prompts from the partner process with scripted NAS mounts. Quote: Since I switched to Sierra, I keep getting the message that \"NetAuthSysAgent wants to use the \"login\" keychain\".",
+   "url": "https://developer.apple.com/forums/thread/61951",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on every attempt, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "motiontrackingagent",
+ "pairs": [
+  [
+   "Captures the user's motion through the camera. It is part of Apple's accessibility software and appears to serve the head pointer feature.",
+   "Captures the user's motion through the camera, as part of Apple's accessibility software, and appears to serve head pointer."
+  ],
+  [
+   "Apple's man page calls it the Motion Tracking Launch Agent and says it captures motion via camera input. It runs as the logged-in user and offers one Mach service, com.apple.accessibility.MotionTrackingAgent. It links AVFoundation and Vision, Apple's frameworks for camera capture and image analysis. The link to head pointer comes from a user report, not from an Apple statement.",
+   "It runs as the logged-in user, offers the Mach service com.apple.accessibility.MotionTrackingAgent, and links AVFoundation (camera capture) and Vision (image analysis). The link to head pointer comes from a user report, not from Apple."
+  ],
+  [
+   "The man page is dated November 13, 2018. A user reported seeing the process in September 2020, in a comment on an article about macOS Catalina.",
+   "The man page is dated November 13, 2018. A user reported the process in September 2020, commenting on an article about macOS Catalina."
+  ],
+  [
+   "Head pointer is on, so the process probably has to analyze camera video continuously.",
+   "Head pointer is on, which probably requires continuous analysis of camera video."
+  ],
+  [
+   "You can no longer move the pointer with your head or face. Have another way to control the pointer ready.",
+   "You can no longer move the pointer with your head or face, so have another way ready."
+  ],
+  [
+   "If tracking continues after head pointer is off, quit MotionTrackingAgent in Activity Monitor. One Catalina user said this stopped it.",
+   "If tracking continues after that, quit MotionTrackingAgent in Activity Monitor, which one Catalina user said stopped it."
+  ],
+  [
+   "This is a single report from 2020. Anyone who relies on head pointer could lose pointer control.",
+   "Single report from 2020; head pointer users could lose pointer control."
+  ],
+  [
+   "If head pointer moves erratically, improve the lighting so the camera can clearly detect your face and head.",
+   "If head pointer moves erratically, improve the lighting on your face and head."
+  ],
+  [
+   "Head pointer and its facial expression actions probably stop working. One user reported that the Mac stopped reacting to facial expressions after the process was force quit.",
+   "Head pointer and its facial expression actions probably stop working; one user reported that expressions had no effect after a force quit."
+  ],
+  [
+   "A reader comment describes tracking that stayed active after head pointer was turned off.",
+   "Reader comment about tracking that stayed active after head pointer was turned off."
+  ],
+  [
+   "Online copy of Apple's man page for the process.",
+   "Online copy of Apple's man page."
+  ]
+ ]
+}

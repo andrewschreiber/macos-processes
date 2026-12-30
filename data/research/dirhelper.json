@@ -1,0 +1,124 @@
+{
+ "slug": "dirhelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates special system directories that a user has no permission to create. It is also reported to delete old temporary files under /var/folders each day.",
+ "summary_basis": "reported",
+ "role": "Apple's man page describes a helper that launchd starts on demand with root privileges, and that exits after a period of inactivity. It should not be run by hand. Users who read its launchd file report a second job: a run at 03:35 with a file age limit of 3 days. Files in the per-user temporary folder that were not accessed in that time can be removed.",
+ "features": [
+  "Per-user temporary folder ($TMPDIR)",
+  "Temporary files under /var/folders"
+ ],
+ "busy": [
+  {
+   "trigger": "The scheduled cleanup at 03:35, which removes old files from the per-user temporary folders.",
+   "basis": "reported",
+   "source_url": "https://github.com/getpaseo/paseo/issues/2592"
+  }
+ ],
+ "normal": "It starts on demand and exits by itself after a period of inactivity, according to its man page. Seeing it appear and disappear is expected.",
+ "fixes": [
+  {
+   "step": "If files vanish from $TMPDIR after about three days, keep them in the app's own data folder instead. The Paseo project fixed its lost images this way.",
+   "risk": "This cleanup no longer covers those files, so the app must delete old ones itself.",
+   "basis": "reported",
+   "source_url": "https://github.com/getpaseo/paseo/issues/2592"
+  },
+  {
+   "step": "For a command line tool that keeps long-lived work in $TMPDIR, start that tool with TMPDIR set to a durable folder.",
+   "risk": "Everything the tool writes as temporary data goes there too, and it can pile up.",
+   "basis": "reported",
+   "source_url": "https://github.com/developing-today/code/issues/1862"
+  },
+  {
+   "step": "For a Mac app packed with PyInstaller, avoid the --onefile option. That option unpacks the program into the temporary folder, where files can be removed while the app runs.",
+   "risk": "The app ships as a folder of files instead of one file.",
+   "basis": "reported",
+   "source_url": "https://pyinstaller.narkive.com/JO1pAoXj/mac-osx-s-dirhelper-deletes-files-from-frozen-bins-while-the-app-is-running"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Special directories that need root privileges to create would probably not be made for programs that ask for them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Old files in the per-user temporary folders would probably pile up, because the daily cleanup would not run.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/folders/*/T",
+   "note": "Per-user temporary folders. Files not accessed in 3 days are reported to be deleted here.",
+   "source_url": "https://github.com/developing-today/code/issues/1862"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.bsd.dirhelper.plist",
+   "note": "Its launchd job. Users report a 03:35 schedule and CLEAN_FILES_OLDER_THAN_DAYS set to 3.",
+   "source_url": "https://github.com/getpaseo/paseo/issues/2592"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated November 1, 2006. An article first written in 2014 about Mac OS X 10.9 already describes the 3:35 AM run and the 3-day limit.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/getpaseo/paseo/issues/2592",
+   "title": "bug: the daemon writes agent images into a temp dir macOS deletes after 3 days",
+   "site": "GitHub",
+   "date": "2026-07-29",
+   "adds": "Shows the launchd schedule read from a real Mac, and how one app stopped losing files.",
+   "quote": "roughly three days after an image is written, dirhelper deletes it during its 03:35 run",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "http://www.magnusviri.com/Mac/what-is-var-folders.html",
+   "title": "What is \"/var/folders\"?",
+   "site": "Magnusviri",
+   "date": "2014-02-12",
+   "adds": "Explains the /var/folders layout and traces the cleanup to Apple's published source code.",
+   "quote": "responsible for cleaning out old files in",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/developing-today/code/issues/1862",
+   "title": "Files under $TMPDIR/opencode are being deleted (9 repos lost HEAD, config and loose refs)",
+   "site": "GitHub",
+   "date": "2026-10",
+   "adds": "Shows how the cleanup can damage Git repositories kept in $TMPDIR. The log held no dirhelper entries.",
+   "quote": "runs /usr/libexec/dirhelper daily at 03:35 with CLEAN_FILES_OLDER_THAN_DAYS=3",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://pyinstaller.narkive.com/JO1pAoXj/mac-osx-s-dirhelper-deletes-files-from-frozen-bins-while-the-app-is-running",
+   "title": "[PyInstaller] Mac OSX's dirhelper deletes files from pyinstaller frozen bins while the app is running",
+   "site": "PyInstaller mailing list",
+   "date": "2015-06-24",
+   "adds": "Discusses why long-running one-file Python apps fail after days idle, with options for developers.",
+   "quote": "Mac OSX's dirhelper deletes files from pyinstaller frozen bins while the app is running",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

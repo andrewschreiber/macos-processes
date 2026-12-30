@@ -1,0 +1,48 @@
+{
+ "slug": "textunderstandingd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is /usr/libexec/textunderstandingd on macOS?\" (2025) is about this process (score 2/2). A user asks about its memory use, about 148 MB, on macOS 15.4. Replies link it to Apple Intelligence. Quote: It appears related to Apple Intelligence",
+   "url": "https://discussions.apple.com/thread/256035512",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, with and without a query string. The thread content could not be read, so the quote, the memory figure and the macOS version are unchecked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Joe on X: turning off Siri and Apple Intelligence on macOS 27\" (null) is about this process (score 1/2). One user's report of seeing it in Activity Monitor after updating to macOS 27. Quote: After the update Activity Monitor was full of stuff I never asked for: siriactionsd, textunderstandingd, mediaanalysisd, photolibraryd, ANECompilerService.",
+   "url": "https://x.com/J0EBKK/status/2124057810551906464",
+   "verdict": "unreachable",
+   "why": "X returned HTTP 402 for the post, and its public embed endpoint did the same. The quote and the macOS 27 context are unchecked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"textunderstandingd(8)\" (2024-10-08) is about this process (score 2/2). Web copy of Apple's short man page, the only Apple description found. Quote: textunderstandingd powers Text Understanding functionalities for processing documents.",
+   "url": "https://manp.gs/mac/8/textunderstandingd",
+   "verdict": "supported",
+   "why": "The page is the man page for textunderstandingd, dated October 8, 2024. It says the daemon powers Text Understanding functionalities for processing documents, and shows no options. That it is the only Apple description found is the writer's own search remark, which the page cannot confirm.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

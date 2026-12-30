@@ -1,0 +1,27 @@
+{
+ "slug": "audioconverterservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably converts or decodes audio for apps that use Apple's AudioToolbox framework, in a process separate from the app itself.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's AudioToolbox framework, and it has no launchd job of its own. Apple's Core Audio guide says the framework's Audio Converter Services interface converts audio data between formats, but does not mention this process. Its fairplay-client entitlement suggests that it may also handle protected audio. Its hardened-process entitlement suggests that Apple gives it extra protection, which would fit a process that reads untrusted audio data.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Audio playback or conversion could fail in apps that rely on this service. No source confirms which apps do.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

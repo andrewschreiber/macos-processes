@@ -1,0 +1,33 @@
+{
+ "slug": "symptomsd-diag",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably collects diagnostic data, such as logs and performance traces, when macOS detects a problem, and handles diagnostic requests from Apple.",
+ "summary_basis": "inferred",
+ "role": "It has two launchd jobs: a daemon that runs as root and an agent that runs as the logged-in user. The daemon offers Mach services for symptom diagnostics and for a diagnostic pipeline with tasking. It links the private frameworks AutoBugCaptureCore and DiagnosticRequestService, and it holds entitlements for logging administration, tailspin output and hosting diagnostic extensions. No man page or public Apple description of it was found.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably when it gathers logs or a tailspin trace after a detected problem. Its entitlements cover logging administration and tailspin output, but no source confirms the load.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the automatic collection of diagnostic data for detected problems, and the handling of diagnostic pipeline requests.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple's CloudKit and push notification services. It holds entitlements for both, and one of its Mach services is named for push tasking of the diagnostic pipeline. No source lists its hosts or what it sends.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "escrowsecurityalert",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If an alert asks for a new iCloud security code, read each button first. An older version offered both Create New Code and Reset & Turn Off Keychain. Risk: The reset choice turns off iCloud Keychain. Passwords that exist only in iCloud could be lost. Current macOS versions may use different wording.",
+   "url": "https://discussions.apple.com/thread/5500091",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page. The alert text and button names could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCloudKeychainSync: In the com.apple.applicationaccess payload, false disables iCloud Keychain synchronization (macOS 10.12 or later). Apple marks its use on unsupervised devices and with Managed Apple Accounts as deprecated. It does not name this process.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The entry says false disables iCloud Keychain synchronization, gives macOS 10.12 as the introduced version, and says support on unsupervised devices and with Managed Apple Accounts is deprecated. The part of the entry that was read does not name this process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is Escrow Security Alert.app?\" (null) is about this process (score 2/2). Lists the alert text from an older version and its former path. The link may redirect to Apple Support. Quote: What is Escrow Security Alert.app?",
+   "url": "https://discussions.apple.com/thread/5500091",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, so the title, alert text and path could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Escrow security for iCloud Keychain\" (null) is about this process (score 1/2). Explains escrow records, the 10-attempt limit and the message about a lost record. It does not name the process. Quote: the owner of each keychain protected by the cluster receives a message informing them that their escrow record has been lost",
+   "url": "https://support.apple.com/en-gb/guide/security-pdf/sec3e341e75d/web",
+   "verdict": "supported",
+   "why": "The page covers escrow records, the limit of 10 attempts, and the message telling owners that their escrow record has been lost, after which they can reenroll. It covers the feature, not the process by name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"EscrowSecurityAlert on Activity Monitor?\" (null) is about this process (score 2/2). Mavericks-era users conclude that it comes from Apple. Quote: EscrowSecurityAlert on Activity Monitor?",
+   "url": "https://forums.macrumors.com/threads/escrowsecurityalert-on-activity-monitor.1702887/",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403 Forbidden, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"TAU Threat Analysis: Bundlore (macOS) mm-install-macos\" (2020-06) is about this process (score 0/2). Lists this name among apps seen installed by adware, without details. Defenders should check path and signature. Quote: A few of the applications observed to be installed by this variant are as follows: EscrowSecurityAlert",
+   "url": "https://blogs.vmware.com/security/2020/06/tau-threat-analysis-bundlore-macos-mm-install-macos.html",
+   "verdict": "overstated",
+   "why": "The page lists EscrowSecurityAlert among apps installed by this Bundlore variant and gives no details on it. The advice to check path and signature was not found on the page. The quote also joins the intro sentence to a later list item, skipping MyShopcoupon, mediaDownloader and UpToDateMac.",
+   "fix": "Lists this name among apps seen installed by a Bundlore adware variant in 2020, without details about it.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,124 @@
+{
+ "slug": "desktopserviceshelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Does file work for the Finder. It handles copies, and operations that need elevated rights, such as moving protected files, setting permissions and working with the Trash.",
+ "summary_basis": "reported",
+ "role": "launchd starts it as a root daemon, and it takes requests over the Mach service com.apple.DesktopServicesHelper. Security researchers at PT SWARM report that it checks who is calling: sandboxed apps get a short list of allowed requests, and other callers need a private Apple entitlement. One of its jobs is to repair permissions on iCloud files. In security logs, a file copied by the Finder can show this helper as the process that opened it, with launchd as its parent.",
+ "features": [
+  "Finder file copies and moves",
+  "Trash",
+  "File permissions",
+  "iCloud files in the Finder"
+ ],
+ "busy": [
+  {
+   "trigger": "A file copy in the Finder, including copies to network volumes and mounted disk images.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/811022"
+  },
+  {
+   "trigger": "A script that tells the Finder to duplicate a file. The helper opens the file, not the script.",
+   "basis": "reported",
+   "source_url": "https://github.com/vulnix0x4/a-better-antivirus/pull/13"
+  }
+ ],
+ "normal": "launchd as its parent is expected, even when a script asked the Finder for the copy. The file event alone does not show who asked. It has been seen running as a normal user as well as root.",
+ "fixes": [
+  {
+   "step": "If Finder copies fail while an Endpoint Security product is installed, test whether its file scan delays the copy. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds.",
+   "risk": "Excluding files from scanning, even for a test, leaves them unchecked during that time.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/811022"
+  },
+  {
+   "step": "If ClearanceKit 5 tamper protection blocks a Finder copy of an app, add a temporary Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove the entry.",
+   "risk": "While the entry is active, it loosens protection for app bundles in general, not only the one you copy.",
+   "basis": "reported",
+   "source_url": "https://github.com/Ikalus1988/MisakaNet/issues/3297"
+  },
+  {
+   "step": "On macOS Tahoe, update to 26.6 or later to get the fix for CVE-2026-43783.",
+   "risk": "This is a full system update, so check that your security tools support the new version first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Finder copies would probably fail or stop partway, along with moves, permission changes and Trash actions that need elevated rights.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "An Apple engineer said that timeouts were added to the Finder copy system to resolve hangs, in a thread about macOS Tahoe. PT SWARM reports that macOS 26.6 limited the iCloud permission repair request to callers with a new private entitlement.",
+ "cves": [
+  {
+   "id": "CVE-2026-43783",
+   "component": "DesktopServices",
+   "impact": "A malicious app may be able to gain root privileges",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/811022",
+   "title": "DesktopServicesHelper appears to delete or unlink the source file before the ESF auth event deadline is reached",
+   "site": "Apple Developer Forums",
+   "date": "2025-12",
+   "adds": "An Apple engineer discusses copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause.",
+   "quote": "during file copies through finder application, DesktopServicesHelper unlinks the source file if the ESF authorization response is delayed for ~5 seconds",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/vulnix0x4/a-better-antivirus/pull/13",
+   "title": "macOS research spike: detection, attribution, response (do not merge)",
+   "site": "GitHub",
+   "date": "2026-11-21",
+   "adds": "Tests on macOS 15 and 26 show how to tie a Finder copy back to the script that asked.",
+   "quote": "DesktopServicesHelper, an Apple helper whose parent is launchd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Ikalus1988/MisakaNet/issues/3297",
+   "title": "[Intake] On macOS with ClearanceKit 5 application tamper protection enabled, copying a ve",
+   "site": "GitHub",
+   "date": "2026-10-15",
+   "adds": "A Finder app copy blocked by a security tool, with the exception used and the checks made afterward.",
+   "quote": "Apple's separate DesktopServicesHelper running as a normal user with launchd ancestry",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/tiann/iDroid/pull/3215",
+   "title": "kernel: let Finder copy apps into /Applications on a macOS guest",
+   "site": "GitHub",
+   "date": "2026-12-17",
+   "adds": "For people who build macOS guests: system calls that made Finder app copies fail, found by tracing this helper.",
+   "quote": "A Finder trace (--log trap --only Finder,DesktopServicesHelper,DesktopServicesScriptingHelper) showed four causes.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

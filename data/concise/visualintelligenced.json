@@ -1,0 +1,29 @@
+{
+ "slug": "visualintelligenced",
+ "pairs": [
+  [
+   "The background daemon behind Visual Intelligence, the feature that lets you ask about, search or act on what is on your Mac screen.",
+   "The daemon behind Visual Intelligence, which lets you ask about, search or act on what is on your Mac screen."
+  ],
+  [
+   "Apple's man page calls it the system daemon backing Visual Intelligence features. It runs as a launchd agent for the logged-in user, and users should not launch it by hand. One of its Mach services is named for visual action prediction, so it probably helps suggest actions for selected content. Its entitlements include model inference and Neural Engine access, but no source found describes how it divides the work with other processes.",
+   "It runs as a launchd agent for the logged-in user, and Apple's man page says users should not launch it by hand. Its entitlements include model inference and Neural Engine access, but no source found describes how it divides the work with other processes."
+  ],
+  [
+   "The man page says it first appeared in macOS 27. Apple's developer documentation also lists the Visual Intelligence framework for macOS from 27.0.",
+   "The man page says it first appeared in macOS 27, and Apple's developer documentation lists the Visual Intelligence framework from macOS 27.0."
+  ],
+  [
+   "No source found lists this process's own connections. iDownloadBlog reports that the Image Search option in Visual Intelligence uses Google, but does not say which process makes the connection.",
+   "No source found lists its own connections. iDownloadBlog reports that Image Search in Visual Intelligence uses Google, but not which process connects."
+  ],
+  [
+   "Probably when you select a window or part of the screen and ask Siri about it or search with it.",
+   "Probably when you ask Siri about a selected window or part of the screen, or search with it."
+  ],
+  [
+   "Suggested actions for selected content, such as Add to Calendar, may not appear. The link to this process is inferred from its visual action prediction service.",
+   "Suggested actions for selected content, such as Add to Calendar, may not appear; this is inferred from its Mach service for visual action prediction."
+  ]
+ ]
+}

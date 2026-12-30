@@ -1,0 +1,85 @@
+{
+ "slug": "corespeechd",
+ "pairs": [
+  [
+   "Listens for the \"Siri\" or \"Hey Siri\" phrase on the Mac's microphone, checks whether it was really spoken, and handles the voice training for it.",
+   "Listens on the microphone for \"Siri\" or \"Hey Siri\", checks whether it was really spoken, and handles its voice training."
+  ],
+  [
+   "The first version of macOS that had it is not known yet. User reports about it go back to at least January 2019.",
+   "The first macOS version with it is not known yet. User reports go back to at least January 2019."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. To stop only the spoken phrase, change Requests in the same pane.",
+   "System Settings > Siri > Turn Off Siri. To stop only the spoken phrase, change Requests there."
+  ],
+  [
+   "Users have reported large amounts of outgoing data from it, in one case with Ask Siri off and no microphone connected. No Apple explanation was found, and the destination and purpose are not confirmed.",
+   "Users have reported large outgoing data, in one case with Ask Siri off and no microphone connected. No Apple explanation was found, and destination and purpose are not confirmed."
+  ],
+  [
+   "Recording the Siri wake phrases may add work. Logs from macOS 27.3.1 show training and trigger checks overlapping, but give no CPU figures.",
+   "Recording the Siri wake phrases may add work. macOS 27.3.1 logs show training and trigger checks overlapping, but no CPU figures."
+  ],
+  [
+   "Another app that uses audio is open. On macOS 26.4 a user saw it use CPU while the Godot editor ran, and stop when Godot quit. A second user did not see this.",
+   "Another audio app is open. On macOS 26.4 a user saw CPU use while the Godot editor ran, ending when it quit; a second user did not."
+  ],
+  [
+   "Repeated CPU peaks on a Mac mini in 2019. They stopped after Siri was turned on, its shortcut set to Off, and Siri turned off. The cause was not found.",
+   "Repeated CPU peaks on a Mac mini in 2019 stopped after Siri was turned on, its shortcut set to Off, and Siri turned off. The cause was not found."
+  ],
+  [
+   "If you do not use voice activation, open System Settings > Siri and choose under Requests to start Siri with the keyboard shortcut instead of a spoken phrase.",
+   "If you do not use voice activation, open System Settings > Siri and under Requests choose the keyboard shortcut instead of a spoken phrase."
+  ],
+  [
+   "Siri no longer answers to its spoken phrase. The process may still run, because launchd keeps it alive.",
+   "Siri ignores its spoken phrase. The process may still run, because launchd keeps it alive."
+  ],
+  [
+   "If it uses CPU while Siri is off, turn Siri on, set its keyboard shortcut to Off, then turn Siri off again. Three users reported in 2019 that this ended the CPU load.",
+   "If it uses CPU while Siri is off, turn Siri on, set its keyboard shortcut to Off, then turn Siri off. Three users reported in 2019 that this ended the load."
+  ],
+  [
+   "Siri is on for a moment and its shortcut setting changes. The reports are old, nobody explained why it worked, and another user said disabling Siri did not help.",
+   "Siri is briefly on and its shortcut setting changes. The reports are old and unexplained, and another user said disabling Siri did not help."
+  ],
+  [
+   "Quit apps that use audio one at a time and watch whether its CPU use falls. One user saw the load stop when an open app quit.",
+   "Quit audio apps one at a time and watch whether its CPU use falls. One user saw the load stop this way."
+  ],
+  [
+   "Unsaved work in the apps you quit can be lost. This may find a trigger but does not fix the cause.",
+   "Unsaved work can be lost. This may find a trigger but does not fix the cause."
+  ],
+  [
+   "Starting Siri by voice, probably.",
+   "Probably starting Siri by voice."
+  ],
+  [
+   "Training Siri to recognize your voice, probably.",
+   "Probably Siri voice training."
+  ],
+  [
+   "Possibly Dictation. The process has dictation entitlements, but no source found confirms the effect.",
+   "Possibly Dictation. The process has the entitlements, but no source found confirms the effect."
+  ],
+  [
+   "If false, disables Siri. This is a declarative management configuration, listed for macOS 26.4 and later.",
+   "If false, disables Siri. Declarative management configuration, listed for macOS 26.4 and later."
+  ],
+  [
+   "If false, the system disables Siri. Available from macOS 14.0 and deprecated in 26.4 in favor of the Siri settings configuration.",
+   "If false, disables Siri. Available from macOS 14.0, deprecated in 26.4 in favor of the Siri settings configuration."
+  ],
+  [
+   "A recent case where CPU use follows an open app, with a second user who could not reproduce it.",
+   "A recent case of CPU use following an open app, which a second user could not reproduce."
+  ],
+  [
+   "Long user thread on unexplained network traffic from the process, with mixed results from Siri settings changes.",
+   "Long user thread on unexplained network traffic, with mixed results from Siri settings changes."
+  ]
+ ]
+}

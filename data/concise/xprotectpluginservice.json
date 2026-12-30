@@ -1,0 +1,61 @@
+{
+ "slug": "xprotectpluginservice",
+ "pairs": [
+  [
+   "Runs the periodic malware scans of XProtect Remediator, the part of macOS that looks for known malware and removes it. It starts the scanner modules one after another.",
+   "Runs XProtect Remediator's periodic scans, which look for known malware and remove it, starting the scanner modules one after another."
+  ],
+  [
+   "XProtect Remediator, which this service runs, arrived with macOS 12.3 in March 2022. It replaced Apple's older Malware Removal Tool (MRT) in summer 2022. Version 151, in March 2025, changed scan behavior, and a timer now cuts long scans short.",
+   "XProtect Remediator arrived with macOS 12.3 in March 2022 and replaced Apple's older Malware Removal Tool (MRT) in summer 2022. Version 151, in March 2025, changed scan behavior, and a timer now cuts long scans short."
+  ],
+  [
+   "Activity that comes in bursts while the Mac is idle and on mains power fits a scheduled scan. In the log, BadPluginServiceSignature with status_code 31 is normal just after an XProtect Remediator update. PluginCanceled with status_code 30 means a timer cut the scan short.",
+   "Bursts of activity while the Mac is idle and on mains power fit a scheduled scan. In the log, BadPluginServiceSignature with status_code 31 is normal just after an XProtect Remediator update, and PluginCanceled with status_code 30 means a timer cut the scan short."
+  ],
+  [
+   "A scheduled scan is running. Reported intervals are 6 hours for fast scans, 24 hours for standard scans and 7 days for slow scans.",
+   "A scheduled scan is running, reportedly every 6 hours for fast, 24 hours for standard and 7 days for slow scans."
+  ],
+  [
+   "The Mac is awake but doing little other than background tasks, which is when scans are most likely to run.",
+   "The Mac is awake but doing little beyond background tasks, when scans are most likely."
+  ],
+  [
+   "Scanner modules that use large sets of Yara detection rules. In January 2025 a full set of scans was reported to take over half an hour on some Macs.",
+   "Modules are using large sets of Yara detection rules. In January 2025 a full set of scans reportedly took over half an hour on some Macs."
+  ],
+  [
+   "The scans that failed give no result until the next set runs.",
+   "Failed scans give no result until the next set runs."
+  ],
+  [
+   "None stated in the source.",
+   "None stated in source."
+  ],
+  [
+   "The periodic XProtect Remediator scans would not run, so known malware already on the Mac could go unnoticed by them.",
+   "Periodic XProtect Remediator scans would not run, so they could miss known malware already on the Mac."
+  ],
+  [
+   "Walks through the log to show why scans fail after an update and how the service recovers.",
+   "Uses the log to show why scans fail after an update and how the service recovers."
+  ],
+  [
+   "Explains the signature mismatch between the old running service and newly installed scanner modules.",
+   "Explains the signature mismatch between the old running service and new modules."
+  ],
+  [
+   "Early account of the scans, with how often individual modules ran and for how long.",
+   "Early account of how often individual modules ran and for how long."
+  ],
+  [
+   "Details the scan schedule and what defers a scan, such as battery power, heat or other heavy tasks.",
+   "Details the schedule and what defers a scan, such as battery power, heat or heavy tasks."
+  ],
+  [
+   "Shows why scans in version 151 can end early with status_code 30 and differ between Macs.",
+   "Shows why version 151 scans can end early with status_code 30 and differ between Macs."
+  ]
+ ]
+}

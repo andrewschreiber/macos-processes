@@ -1,0 +1,57 @@
+{
+ "slug": "privatemlclientinferenceproviderservice",
+ "pairs": [
+  [
+   "Handles Apple Intelligence requests that need Apple's server-based models. It receives them first, then passes them to the privatecloudcomputed daemon, which deals with Private Cloud Compute.",
+   "Receives Apple Intelligence requests that need Apple's server-based models and passes them to the privatecloudcomputed daemon for Private Cloud Compute."
+  ],
+  [
+   "Apple's Private Cloud Compute security guide describes the request path. The modelmanagerd daemon orchestrates model use and routes inference requests for server-based models to this extension. The extension then hands them to privatecloudcomputed, which handles authentication and fetches attestations. It is an ExtensionKit extension with no launchd job of its own.",
+   "Apple's Private Cloud Compute security guide says the modelmanagerd daemon routes requests to this extension, and privatecloudcomputed then handles authentication and fetches attestations. It is an ExtensionKit extension with no launchd job of its own."
+  ],
+  [
+   "To see whether the Mac really sent requests to Private Cloud Compute, open the Apple Intelligence Report in System Settings > Privacy & Security. It covers the last 15 minutes by default, or the last 7 days. It can be empty if nothing was sent since you changed the duration.",
+   "To see whether the Mac really sent requests, open the Apple Intelligence Report in System Settings > Privacy & Security. It covers the last 15 minutes by default, or the last 7 days, and can be empty if nothing was sent since you changed the duration."
+  ],
+  [
+   "Apple's guide says this extension passes requests to privatecloudcomputed. Whether the extension opens connections itself is not known. For Private Cloud Compute, Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP.",
+   "Whether the extension opens connections itself is not known. For Private Cloud Compute, Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP."
+  ],
+  [
+   "An Apple Intelligence request is sent to a server-based model instead of an on-device model.",
+   "An Apple Intelligence request goes to a server-based model."
+  ],
+  [
+   "If cloud requests fail on a managed network, allow the Private Cloud Compute hosts that Apple lists: apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com, on port 443, TCP and UDP.",
+   "If cloud requests fail on a managed network, allow apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP."
+  ],
+  [
+   "This opens outbound traffic to these relay hosts. Check it against your network policy first.",
+   "Opens outbound traffic to these hosts; check your network policy first."
+  ],
+  [
+   "The exported file is a record of your requests and may hold private content. Store it with care.",
+   "The file records your requests and may hold private content; store it with care."
+  ],
+  [
+   "Apple Intelligence requests that need server-based models would probably fail, because this extension is the first step in that path.",
+   "Apple Intelligence requests that need server-based models would probably fail."
+  ],
+  [
+   "If false, disables Writing Tools. It is not documented to stop this process.",
+   "If false, disables Writing Tools; not documented to stop this process."
+  ],
+  [
+   "Apple's own description of the full request path, including authentication, one-time tokens and rate limits.",
+   "Apple's description of the full request path, including authentication, one-time tokens and rate limits."
+  ],
+  [
+   "Independent study of the Private Cloud Compute client on macOS 15.5, covering the daemons next to this extension.",
+   "Independent study of the Private Cloud Compute client on macOS 15.5, covering related daemons."
+  ],
+  [
+   "Apple confirms admins cannot limit Macs to on-device features only, and lists the available controls.",
+   "Apple confirms admins cannot limit Macs to on-device features only, and lists available controls."
+  ]
+ ]
+}

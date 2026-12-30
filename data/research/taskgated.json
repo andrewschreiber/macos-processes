@@ -1,0 +1,134 @@
+{
+ "slug": "taskgated",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Decides whether one process may get the task port of another, the access a debugger needs to inspect and control it. The kernel asks it through launchd.",
+ "summary_basis": "documented",
+ "role": "When a program calls task_for_pid and the kernel's first checks pass, the kernel asks taskgated to decide. The daemon checks an authorization right that depends on the caller's debugger entitlement. For ordinary debuggers that is com.apple.security.cs.debugger, checked against system.privilege.taskport. The name also appears in crash reports as \"Taskgated Invalid Signature\", when macOS kills a program over a code signing problem.",
+ "features": [
+  "Xcode debugging",
+  "Debuggers such as LLDB and GDB",
+  "Administrator password prompt for debugging tools",
+  "Crash reports that say \"Taskgated Invalid Signature\""
+ ],
+ "busy": [
+  {
+   "trigger": "A debugger or other tool asks for the task port of another process. launchd starts the daemon to answer.",
+   "basis": "documented",
+   "source_url": "https://www.manpagez.com/man/8/taskgated/"
+  }
+ ],
+ "normal": "It is normal for it to start on demand. An older version of the man page says it can quit when idle and that launchd relaunches it as needed.",
+ "fixes": [
+  {
+   "step": "If your own app may not attach to other processes, enable Hardened Runtime in Xcode and select Debugging Tool under Runtime Exceptions. The target app also needs the Get Task Allow entitlement.",
+   "risk": "Get Task Allow lets debuggers attach to the app. Xcode removes it before App Store submission.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger.md"
+  },
+  {
+   "step": "If your own app is killed at launch over its signature, run codesign -d --entitlements - on it. Compare the result with its provisioning profile, then remove or authorize any restricted entitlement that does not match.",
+   "risk": "Removing an entitlement disables the feature that needs it. The app must be signed again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/706427"
+  },
+  {
+   "step": "If GDB reports \"Unable to find Mach task port\", sign the gdb binary with a trusted code signing certificate, as the GNAT guide describes.",
+   "risk": "The guide adds a self-signed, always trusted certificate to the System keychain. Anyone with its private key could sign code that your Mac trusts.",
+   "basis": "reported",
+   "source_url": "https://gcc.gnu.org/onlinedocs/gnat_ugn/Codesigning-the-Debugger.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Debuggers and other tools that need taskgated's approval would probably fail to get task ports, so they could not attach to other processes.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/authorization",
+   "note": "The man page names this file as the place to configure the authorization used. The page is dated 2007.",
+   "source_url": "https://www.manpagez.com/man/8/taskgated/"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.taskgated",
+   "note": "Startup configuration for the daemon, as written in the man page.",
+   "source_url": "https://www.manpagez.com/man/8/taskgated/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Introduced in Mac OS X 10.5 Leopard. Some 10.4 updates had already limited task port access to the procmod and procview groups. Before that, any process could get the task port of another with the same user ID. The SecTaskAccess key is deprecated as of macOS 10.14 in favor of the debugger entitlement.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/706427",
+   "title": "Resolving Code Signing Crashes on Launch",
+   "site": "Apple Developer Forums",
+   "date": "2022-05-20",
+   "adds": "An Apple engineer lists the signing and entitlement mistakes that get an app killed at launch, with checks for each.",
+   "quote": "process: taskgated-helper subsystem: com.apple.ManagedClient category: ProvisioningProfiles",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger.md",
+   "title": "Debugging tool entitlement",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Apple explains which processes a debugger can access, and the 10-hour authorization session for non-root users.",
+   "quote": "See the man page for taskgated(8) for more information about getting task ports.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.manpagez.com/man/8/taskgated/",
+   "title": "taskgated(8) man page",
+   "site": "manpagez.com",
+   "date": null,
+   "adds": "An older man page with the history section and command options that the current page does not have.",
+   "quote": "taskgated is a system daemon that implements a policy for the task_for_pid system service.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/787827",
+   "title": "Using restricted entitlements in a macOS 26 VM",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "For VM builders: helper logs from a rejected profile, and a workaround that upgrades a macOS 15 VM.",
+   "quote": "Disallowing com.company.foo because no eligible provisioning profiles found",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/issues/28903",
+   "title": "[BUG] macOS kills 3rd+ concurrent Claude Code instance with SIGKILL (Taskgated Invalid Signature)",
+   "site": "GitHub",
+   "date": "2026-02-26",
+   "adds": "Crash report fields from macOS 26.3 for a program killed although codesign called its signature valid. No confirmed cause.",
+   "quote": "The macOS crash report confirms the cause is code signature validation failure by taskgated, not an OOM condition.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

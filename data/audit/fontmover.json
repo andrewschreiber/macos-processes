@@ -1,0 +1,74 @@
+{
+ "slug": "fontmover",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If installs for all users fail, open Font Book > Settings > Installation and set Default install location to Current User. Then install the font again. Risk: The font is then available only to your account, in ~/Library/Fonts. Apple documents the setting; its use as a way around this failure is inferred.",
+   "url": "https://support.apple.com/guide/font-book/fntbk1004/mac",
+   "verdict": "supported",
+   "why": "The page documents Font Book > Settings, the Installation settings, and Default install location with Current User (~/Library/Fonts, available only to you). The claim says that its use as a workaround is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On macOS 10.15 Catalina, a 2020 mailing list post fixed failed installs to Computer by adding fontmover to Full Disk Access in Security & Privacy. Risk: This gives a root helper wide access to user data. The post suggests removing the access after the install. We found no report that current macOS needs it.",
+   "url": "https://lists.uwaterloo.ca/pipermail/mactug/2020-January/003613.html",
+   "verdict": "unreachable",
+   "why": "The cited mailing list URL returned HTTP 404 on both https and http. The January 2020 thread index also returned 404, so the post could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Fonts/: Shared folder for fonts that Font Book installs for All Users. The researcher's analysis names it as the place fontmover copies fonts to.",
+   "url": "https://support.apple.com/guide/font-book/fntbk1004/mac",
+   "verdict": "overstated",
+   "why": "The page says All Users fonts are located in /Library/Fonts/. It does not mention fontmover or any researcher's analysis, so the second sentence is not supported by this source.",
+   "fix": "Shared folder for fonts that Font Book installs for All Users. Installing there requires an administrator password.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2022-32902, ATS, An app may be able to bypass Privacy preferences, fixed in macOS Monterey 12.6, names-component",
+   "url": "https://support.apple.com/HT213444",
+   "verdict": "supported",
+   "why": "The macOS Monterey 12.6 page lists CVE-2022-32902 under ATS with the impact 'An app may be able to bypass Privacy preferences'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2019-8837, ATS, A malicious application may be able to access restricted files, fixed in macOS Catalina 10.15.2, Security Update 2019-002 Mojave, Security Update 2019-007 High Sierra, names-component",
+   "url": "https://support.apple.com/HT210788",
+   "verdict": "supported",
+   "why": "The page lists CVE-2019-8837 under ATS with the impact 'A malicious application may be able to access restricted files'. Its title names Catalina 10.15.2, Security Update 2019-002 Mojave and Security Update 2019-007 High Sierra.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

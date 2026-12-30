@@ -1,0 +1,93 @@
+{
+ "slug": "xprotect",
+ "pairs": [
+  [
+   "Main program of the XProtect app, known as XProtect Remediator. The app scans the Mac in the background for known malware and removes what it finds.",
+   "Main program of the XProtect app (XProtect Remediator), which scans the Mac in the background and removes known malware."
+  ],
+  [
+   "The app holds separate scanning modules, most aimed at one malware family. Scans run as scheduled background activity, in paired sets as the user and as root. This is different from the XProtect check that runs when an app is first opened or has changed. Apple's guide says only that XProtect includes an engine that remediates infections and checks for them periodically.",
+   "Separate scanning modules, most aimed at one malware family, run in paired sets as the user and as root. The XProtect check that runs when an app is first opened or has changed is different."
+  ],
+  [
+   "XProtect Remediator first appeared in macOS 12.3 and was also brought to older systems back to Catalina. It succeeded the Malware Removal Tool. macOS 27.0 shipped with version 159, an Arm-only build. Since version 163, released on September 18, 2026, users can no longer start a scan by opening the app. Version 171 followed in November 2026.",
+   "XProtect Remediator first appeared in macOS 12.3, was also brought to systems back to Catalina, and succeeded the Malware Removal Tool. macOS 27.0 shipped with version 159, an Arm-only build. Since version 163, released on September 18, 2026, users can no longer start a scan by opening the app. Version 171 followed in November 2026."
+  ],
+  [
+   "A burst of CPU and disk work about once a day on mains power fits the reported schedule. A scan reported as PluginCanceled with status_code 30 was stopped by its timer. That status is not a malware detection.",
+   "A burst of CPU and disk work about once a day on mains power fits the reported schedule. PluginCanceled with status_code 30 means a timer stopped the scan, not that malware was detected."
+  ],
+  [
+   "The daily scan set, which is marked as intensive for both CPU and disk. It is dispatched when the Mac is awake, lightly loaded and on mains power.",
+   "The daily scan set, marked as CPU and disk intensive, dispatched when the Mac is awake, lightly loaded and on mains power."
+  ],
+  [
+   "The weekly slow scan, when the modules are given time to finish. Daily sets are normally cut short by a timer.",
+   "The weekly slow scan, which gives modules time to finish; a timer normally cuts daily sets short."
+  ],
+  [
+   "The Adload module, which has over 1,000 detection rules and takes a long time to scan.",
+   "The slow Adload module, which has over 1,000 detection rules."
+  ],
+  [
+   "Several external disks or a long series of Time Machine backups. These Macs may complete few standard scans, as seen with version 151.",
+   "Several external disks or a long series of Time Machine backups; few standard scans may complete, as seen with version 151."
+  ],
+  [
+   "No data risk. The scan uses CPU and disk while it runs, and the system still decides when it starts.",
+   "No data risk; scans use CPU and disk, and the system still decides when they start."
+  ],
+  [
+   "If scans keep being canceled, eject old Time Machine or external volumes that you do not need mounted. One author found that this seemed to help with version 151.",
+   "If scans keep being canceled, eject unneeded Time Machine or external volumes; one author found this seemed to help with version 151."
+  ],
+  [
+   "Backups to an ejected disk stop until you connect it again.",
+   "Backups to an ejected disk stop until you reconnect it."
+  ],
+  [
+   "Scheduled scans that find and remove known malware would probably not run.",
+   "Scheduled malware scans and removal would probably not run."
+  ],
+  [
+   "The app itself, on the Data volume. It holds the scanning modules and is updated separately from macOS.",
+   "The app, on the Data volume, with its scanning modules; updated separately from macOS."
+  ],
+  [
+   "Bastion rules used by the separate XProtect Behaviour Service.",
+   "Bastion rules for the separate XProtect Behaviour Service."
+  ],
+  [
+   "Database of the XProtect Behaviour Service. It records access to sensitive locations, such as browser data folders.",
+   "XProtect Behaviour Service database, which records access to sensitive locations, such as browser data folders."
+  ],
+  [
+   "Explains why scans are missed or cut short, and shows a log entry that names this process.",
+   "Why scans are missed or cut short, with a log entry naming this process."
+  ],
+  [
+   "Describes what happens when you open the app by hand, with a reader report from macOS 27.0.",
+   "What happens when you open the app by hand, with a reader report from macOS 27.0."
+  ],
+  [
+   "Details the three scan schedules, the scan timer and the mains power rule on Tahoe.",
+   "The three scan schedules, scan timer and mains power rule on Tahoe."
+  ],
+  [
+   "Shows how the system schedules and defers the user and root scans.",
+   "How the system schedules and defers user and root scans."
+  ],
+  [
+   "Shows how to find past scan reports, even when the active log no longer holds them.",
+   "How to find past scan reports, even those no longer in the active log."
+  ],
+  [
+   "Covers canceled scans, the timer log message and the link with many backup disks.",
+   "Canceled scans, the timer log message and the link with many backup disks."
+  ],
+  [
+   "Sorts out the different XProtect parts and what changed in macOS 27.",
+   "The different XProtect parts and what changed in macOS 27."
+  ]
+ ]
+}

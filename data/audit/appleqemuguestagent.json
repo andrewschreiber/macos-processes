@@ -1,0 +1,87 @@
+{
+ "slug": "appleqemuguestagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On macOS 10.14.1 beta in 2018, it could not open its serial port, exited, and was restarted by launchd about every second. This flooded the logs.",
+   "url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884",
+   "verdict": "supported",
+   "why": "Posters on 10.14.1 beta (18B50c) report errors every second in guestagent.log, a failure to open the serial port, exit with abnormal code 1, and launchd respawning after 1 second.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/log/guestagent.log: Log file where users saw its version line and serial port errors on macOS 10.14.1 beta in 2018. Not confirmed for current macOS.",
+   "url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884",
+   "verdict": "supported",
+   "why": "The thread names /var/log/guestagent.log and shows the version line 'AppleQEMUGuestAgent 1.3-AppleVirtIO-2.0.8~58' and the serial port error on the 10.14.1 beta.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mac-guest-agent: Native QEMU Guest Agent for macOS and OS X VMs\" (null) is about this process (score 1/2). Explains why Apple's agent does not launch under QEMU or Proxmox, and compares its commands with a third-party agent. Quote: macOS Big Sur and newer ship Apple's own `AppleQEMUGuestAgent` (18 commands, no filesystem freeze).",
+   "url": "https://github.com/mav2287/mac-guest-agent",
+   "verdict": "overstated",
+   "why": "The quote is on the page, and it explains why Apple's agent does not launch under QEMU or Proxmox. It does not compare commands one by one. It only gives command counts and says Apple's agent has no filesystem freeze.",
+   "fix": "Third-party agent project. Explains why Apple's agent does not launch under QEMU or Proxmox, and gives its command count.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"AppleVirtUI errors in guestagent.log\" (2018-10-04) is about this process (score 2/2). Shows the serial port error and the launchd restart messages side by side. Quote: Error opening serial port: '/dev/tty.org.qemu.guest_agent.0' (No such file or directory)",
+   "url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884",
+   "verdict": "supported",
+   "why": "The quote is on the page, dated Oct 4, 2018. The second post shows both the guestagent.log serial port error and the system.log launchd exit and respawn messages.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mojave beta 10.14.1 weird console message\" (2018-10) is about this process (score 2/2). Several users report the same log flood on the 10.14.1 beta. No Apple reply appears. Quote: com.apple.xpc.launchd[1] (com.apple.AppleQEMUGuestAgent): Service only ran for 0 seconds. Pushing respawn out by 1 seconds.",
+   "url": "https://developer.apple.com/forums/thread/109460",
+   "verdict": "supported",
+   "why": "The title, the October 2018 date and the quoted log line match. Several users report the same messages, and no Apple reply appears.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"AppleQEMUGuestAgent(8)\" (2018-06-12) is about this process (score 2/2). Web copy of Apple's man page. Quote: The AppleQEMUGuestAgent daemon works only within the context of a launchd job and should not be run from the command line.",
+   "url": "https://keith.github.io/xcode-man-pages/AppleQEMUGuestAgent.8.html",
+   "verdict": "supported",
+   "why": "This is the AppleQEMUGuestAgent(8) man page dated June 12, 2018, and it contains the quoted sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "nowplayingtouchui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the media control button that appears in the Touch Bar when a media app is open, according to a GitHub project. Apple does not appear to document this process.",
+ "summary_basis": "reported",
+ "role": "It runs as a launchd agent for the logged-in user, and launchd keeps it alive. Its entitlements let it read what is now playing and send media commands. It links Apple's private MediaRemote framework and DFRFoundation, and it holds a private entitlement named DFRSystemExtra. Those facts fit the reported Touch Bar role, but they do not prove it.",
+ "features": [
+  "Touch Bar",
+  "Now Playing media controls"
+ ],
+ "busy": [
+  {
+   "trigger": "One Apple Community user reported that it constantly used 2 to 3 GB of memory on an M1 Mac with macOS Sonoma 14.7.2. Search results show no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions-cn-prz.apple.com/thread/256147445"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the Touch Bar media button is missing, open NowPlayingTouchUI. If it is already running, quit it first and then open it again. A GitHub project from about 2018 automates these steps.",
+   "risk": "The Touch Bar media button may be missing until the process is running again. The steps were not confirmed on current macOS.",
+   "basis": "reported",
+   "source_url": "https://github.com/jatinbansal1998/MacBook-Pro-TouchBar-Media-Controls"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The extra media control button may not appear in the Touch Bar when a media app is open.",
+   "basis": "reported",
+   "source_url": "https://github.com/jatinbansal1998/MacBook-Pro-TouchBar-Media-Controls"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "An Apple Community user reported launchd messages about this service after upgrading to macOS Sierra, so it dates back at least that far.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jatinbansal1998/MacBook-Pro-TouchBar-Media-Controls",
+   "title": "MacBook-Pro-TouchBar-Media-Controls",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Ties the missing Touch Bar media button to this process and offers small apps that start or quit it.",
+   "quote": "It is due to system killing \"nowPlayingTouchUI\" service which is responsible to control the extra button.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

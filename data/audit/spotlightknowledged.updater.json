@@ -1,0 +1,87 @@
+{
+ "slug": "spotlightknowledged.updater",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Scheduled Spotlight knowledge work. Howard Oakley lists several parts of com.apple.spotlightknowledged among Core Spotlight background services, some of which are not allowed on battery. He does not name the updater there.",
+   "url": "https://eclecticlight.co/2025/01/27/does-your-macbook-pro-or-air-need-a-lunchbreak/",
+   "verdict": "supported",
+   "why": "The page says Core Spotlight consists of many services, some not allowed on battery, and lists several parts of com.apple.spotlightknowledged. The string spotlightknowledged.updater does not appear.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Unexplained activity on macOS Tahoe. One M1 MacBook Pro user saw about 40% CPU, and briefly 89%. No cause was found.",
+   "url": "https://eclecticlight.co/2026/06/26/what-to-do-with-a-hot-mac/",
+   "verdict": "supported",
+   "why": "A commenter with an M1 MacBook Pro on Tahoe reports the process at around 40% CPU and briefly 89%. Howard Oakley replies that he does not know why it is so active.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What to do with a hot Mac\" (2026-06-26) is about this process (score 1/2). The comments hold a user's high CPU report and Howard Oakley's reply on what the process does. Quote: spotlightknowledged.updater is responsible for updating the 'knowledge' used for enhancements to Spotlight search.",
+   "url": "https://eclecticlight.co/2026/06/26/what-to-do-with-a-hot-mac/",
+   "verdict": "supported",
+   "why": "The quote is in Howard Oakley's reply of June 27, 2026, and the description of the comments is fair. The process is discussed only in the comments, as one of several.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Can you disable Spotlight and Siri in macOS Tahoe?\" (2026-01-16) is about this process (score 1/2). Tests how far Spotlight can be turned off, and finds the related spotlightknowledged process still listed afterward. Quote: mds, Spotlight and spotlightknowledged are still present in the list of processes.",
+   "url": "https://eclecticlight.co/2026/01/16/can-you-disable-spotlight-and-siri-in-macos-tahoe/",
+   "verdict": "supported",
+   "why": "The quote is on the page and the description is fair. However, the page mentions spotlightknowledged only once, in a list of processes, and does not name the updater, so the score should be 0.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"trim-s1.list: note why spotlightknowledged must stay enabled\" (2026-12-11) is about this process (score 2/2). Covers iOS 27, not macOS. Logs show Settings retrying repeatedly when the service this job provides is disabled. Quote: failed lookup: name = com.apple.spotlightknowledged, requestor = Preferences[887], error = 3: No such process",
+   "url": "https://github.com/Scion-Project/scion-kernel/pull/579",
+   "verdict": "overstated",
+   "why": "The log quote is on the page, and it says the updater job provides the service. But the description implies that disabling the service explains the rapid retries. The page was superseded by #592, which gives the cause found since: Swift sleep calls returning at once on the S9 test hardware.",
+   "fix": "Covers iOS 27, not macOS. Settings lookups failed while the service was disabled; a timing bug explained the rapid retries.",
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Does your MacBook Pro or Air need a lunchbreak?\" (2025-01-27) is about this process (score 0/2). Explains which background services wait for mains power, including parts of the Spotlight knowledge service. Quote: several parts of com.apple.spotlightknowledged, which is concerned with 'knowledge' additions to Spotlight features",
+   "url": "https://eclecticlight.co/2025/01/27/does-your-macbook-pro-or-air-need-a-lunchbreak/",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the article explains which background services are not allowed on battery, including parts of the Spotlight knowledge service. It is only a brief mention.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

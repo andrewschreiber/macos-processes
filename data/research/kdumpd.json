@@ -1,0 +1,126 @@
+{
+ "slug": "kdumpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Receives kernel core dumps that another Mac sends over the network when it panics, and saves them as files on this Mac.",
+ "summary_basis": "documented",
+ "role": "kdumpd is the server half of Apple's network core dump setup for kernel debugging. The panicking Mac is the client and is told the server's address through boot arguments. The server only creates new files and rejects file names that contain a path. It runs as the low-privilege user nobody, and its code is based on Berkeley tftpd.",
+ "features": [
+  "Kernel Debug Kit",
+  "Kernel extension development",
+  "Kernel panic debugging between two Macs"
+ ],
+ "busy": [
+  {
+   "trigger": "Another Mac panics, or is forced to dump, and sends its kernel core to this Mac. Dumps are large: an Apple manual from the Mac OS X 10.6 era says 200 MB to 500 MB, or much more.",
+   "basis": "documented",
+   "source_url": "https://manualsdump.com/en/manuals/apple-10.6/145821/178"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If dumps do not arrive, check that the dump directory exists. The default is /var/tmp/PanicDumps, and kdumpd does not save dumps without it.",
+   "risk": "Setup guides make this directory writable by every user (mode 1777). The dumps in it hold kernel memory from the other Mac.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/kdumpd.8.html"
+  },
+  {
+   "step": "Check that the job is loaded: sudo launchctl list | grep kdump. The result should list com.apple.kdumpd.",
+   "risk": "None. The command only reads the job list.",
+   "basis": "documented",
+   "source_url": "https://manualsdump.com/en/manuals/apple-10.6/145821/178"
+  },
+  {
+   "step": "Make sure the sending Mac can reach this Mac over IPv4 on UDP port 1069.",
+   "risk": "Opening the port lets other machines on the network send files to this Mac. Keep it to a trusted network.",
+   "basis": "documented",
+   "source_url": "https://manualsdump.com/en/manuals/apple-10.6/145821/178"
+  },
+  {
+   "step": "Send the dump over wired Ethernet, either built-in or Thunderbolt. One guide says Wi-Fi is not supported, and another says USB Ethernet adapters do not work for two-machine debugging.",
+   "risk": "None for data. The sending Mac needs a suitable wired port.",
+   "basis": "reported",
+   "source_url": "https://steipete.me/posts/2020/network-kernel-core-dump"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "This Mac cannot receive kernel core dumps that other Macs send over the network.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/tmp/PanicDumps",
+   "note": "Default directory for received kernel cores. It must already exist. A different directory can be given as an argument.",
+   "source_url": "https://keith.github.io/xcode-man-pages/kdumpd.8.html"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.kdumpd.plist",
+   "note": "The launchd job that starts the server.",
+   "source_url": "https://manualsdump.com/en/manuals/apple-10.6/145821/178"
+  }
+ ],
+ "network": "Listens on UDP port 1069 for core dumps from other Macs. An older Apple technical note says the client sends its kernel memory unencrypted, so anyone able to watch that network traffic could read it.",
+ "mdm": [],
+ "history": "Apple's Technical Note TN2118 says kdumpd is installed by default on Mac OS X 10.3 and later. At that time xinetd started it. The current man page says to start it with launchctl.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://diverto.github.io/2022/03/06/macos-two-Machine-kernel-debugging",
+   "title": "MacOS Two-machine Kernel Debugging",
+   "site": "diverto.github.io",
+   "date": "2022-03-06",
+   "adds": "Shows a full setup on macOS 12, with separate limits for Apple silicon and Intel. Targets need SIP disabled.",
+   "quote": "The core dump can then be found in the previously set /var/tmp/PanicDumps directory and loaded in LLDB once unzipped.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://steipete.me/posts/2020/network-kernel-core-dump",
+   "title": "Network Kernel Core Dump",
+   "site": "steipete.me",
+   "date": "2020",
+   "adds": "Covers both Macs step by step, including boot arguments and forcing a dump when the client hangs.",
+   "quote": "sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.kdumpd.plist",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discmaster.textfiles.com/file/19409/Dev.CD%20Mar%2005.iso/%20What's%20New/Technical%20Notes%20and%20Q&As/ADC%20Reference%20Library/technotes/tn2004/tn2118.html?html=true",
+   "title": "Technical Note TN2118",
+   "site": "discmaster.textfiles.com",
+   "date": "2004",
+   "adds": "Archived Apple note on the design, file naming and security risks. Its setup steps are obsolete.",
+   "quote": "the kernel core dump server, kdumpd, is installed by default on Mac OS X 10.3 and later.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://manualsdump.com/en/manuals/apple-10.6/145821/178",
+   "title": "Setting Up a Core Dump Server",
+   "site": "manualsdump.com",
+   "date": null,
+   "adds": "Copy of an Apple 10.6 manual page with server requirements, directory permissions and the check command.",
+   "quote": "The result should list com.apple.kdumpd.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

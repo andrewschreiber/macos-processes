@@ -1,0 +1,64 @@
+{
+ "slug": "xscertadmin",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages certificate revocation lists on a Mac that runs an Open Directory server. Administrators can list the revocation lists or add a certificate to them.",
+ "summary_basis": "documented",
+ "role": "It is a command-line tool that also has a launchd job, which runs as root. The add command revokes a certificate by user or record name, by a file of names, or by issuer and serial number, with an optional reason code. A related daemon, xscertd, signs certificate requests and distributes the revocation lists over the SCEP protocol. The man page does not say what the launchd job does or when it runs.",
+ "features": [
+  "Open Directory server",
+  "macOS Server certificates"
+ ],
+ "busy": [],
+ "normal": "One published log shows slapconfig calling xscertadmin with reason code 5 (cessationOfOperation) while an Open Directory server was being removed. It then unloaded the com.apple.xscertadmin job. In that context, both events are part of the removal.",
+ "fixes": [
+  {
+   "step": "On macOS Server 5.3 or earlier, if logs show getCACerts messages, open the private keys of the ROOT_CA_IDENTITY and INT_CA_IDENTITY certificates in Keychain Access. Check that Access Control lists /usr/sbin/xscertadmin and the other tools Apple names.",
+   "risk": "This changes which programs can use the server's certificate private keys. Add only the paths that Apple lists. The Apple article is archived, and its procedure ends with a server reboot.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-la/101266"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the listing and updating of certificate revocation lists on an Open Directory server. A Mac that does not host one probably does not depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page included with macOS 27.3 is dated March 11, 2011. An archived Apple article lists the tool for macOS Server 5.3 and earlier.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-la/101266",
+   "title": "Apple Support article 101266 (macOS Server 5.3 and earlier)",
+   "site": "support.apple.com",
+   "date": "2024-06-07",
+   "adds": "Full Apple steps for checking which server tools may use the certificate private keys.",
+   "quote": "If you see messages containing \"getCACerts\" in your log files",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://just.graphica.com.au/tips/os-x-server-mail-alias-debugging/",
+   "title": "OS X Server Mail - Alias Debugging, Open Directory Setup & ClamAV Update",
+   "site": "just.graphica.com.au",
+   "date": null,
+   "adds": "Shows a 2024 slapconfig log where xscertadmin is called and its launchd job is unloaded.",
+   "quote": "command: /usr/sbin/xscertadmin add --reason 5 --issuer CA-DOMAIN-NAME --serial 19",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

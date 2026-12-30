@@ -1,0 +1,79 @@
+{
+ "slug": "assetcacheagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows notifications from the macOS content caching service, which keeps local copies of Apple downloads for devices on your network.",
+ "summary_basis": "documented",
+ "role": "AssetCacheAgent is a launchd agent that runs as the logged-in user. Its man page gives it one job, to display notifications, and says it has no configuration options and should not be run by hand. It logs to the subsystem com.apple.AssetCache, category Agent. The caching service itself has a separate man page, AssetCache(8).",
+ "features": [
+  "Content Caching (System Settings > General > Sharing)",
+  "Notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To see what the agent did, run in Terminal: log show --last 1d --predicate 'subsystem == \"com.apple.AssetCache\" AND category == \"Agent\"'",
+   "risk": "None to the system. The command only reads the log.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "step": "If content caching alerts are unwanted on a managed Mac, check the profile for DisplayAlerts and set it to false.",
+   "risk": "You no longer see alerts about exceptional conditions in the cache.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml"
+  },
+  {
+   "step": "If this Mac does not need to serve a cache, turn off Content Caching in System Settings > General > Sharing.",
+   "risk": "Other devices can no longer get cached content from this Mac. A profile with AutoActivation prevents turning it off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3b6c3720"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Content Caching turns off the whole caching service, not only its notifications.",
+ "breaks": [
+  {
+   "what": "Notifications from the content caching service would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "DisplayAlerts (com.apple.AssetCache.managed)",
+   "effect": "If true, content caching shows exceptional conditions as system notifications. The default is false. Available since macOS 10.15.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml"
+  },
+  {
+   "key": "AutoActivation (com.apple.AssetCache.managed)",
+   "effect": "If true, macOS turns on the content cache when possible and prevents disabling it. Removing the profile does not turn the cache off.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml"
+  },
+  {
+   "key": "allowContentCaching (com.apple.applicationaccess)",
+   "effect": "If false, macOS disables content caching. The default is true. Not supported on the user channel.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Apple's configuration schema says that content caching alerts are off by default in macOS 10.15, but still available through the DisplayAlerts setting. The man page is dated March 30, 2017.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/deployment/depa23d42e67/web",
+   "title": "Content caching declarative configuration for Apple devices",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Lists the macOS 27 declarative settings for content caching, including the one for alerts.",
+   "quote": "If turned on, content caching displays exceptional conditions (alerts) as system notifications.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

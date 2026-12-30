@@ -1,0 +1,29 @@
+{
+ "slug": "seserviced",
+ "pairs": [
+  [
+   "Provides Secure Element services to other software. The Secure Element is the protected chip area that holds payment cards and similar credentials.",
+   "Provides other software with services of the Secure Element, the protected chip area holding payment cards and similar credentials."
+  ],
+  [
+   "Apple's man page calls it the \"SE service daemon\" and says it must not be invoked directly. It runs as a launchd agent for the logged-in user. Its entitlements cover payment cards, NFC, Bluetooth, nearby interaction, HomeKit and car pairing. This suggests a role in Wallet cards and digital keys, but Apple does not describe which of these it handles on a Mac.",
+   "Apple's man page says this launchd agent of the logged-in user must not be invoked directly. Its entitlements cover payment cards, NFC, Bluetooth, nearby interaction, HomeKit and car pairing, which suggests a role in Wallet cards and digital keys, but Apple does not describe which it handles on a Mac."
+  ],
+  [
+   "The man page in macOS 27.3 is dated November 29, 2022. When the process first appeared on macOS is not known.",
+   "The macOS 27.3 man page is dated November 29, 2022; the process's first macOS version is not known."
+  ],
+  [
+   "Software that relies on its Secure Element services would probably lose them. Apple Pay and Wallet credentials are the likely candidates, but no source confirms the effect on a Mac.",
+   "Software relying on it would probably lose Secure Element services, with Apple Pay and Wallet credentials the likely candidates, but no source confirms the effect on a Mac."
+  ],
+  [
+   "iPhone research that observed seserviced in system logs, checking the state of ultra-wideband Express mode at a low-battery shutdown.",
+   "iPhone research that saw seserviced in system logs, checking ultra-wideband Express mode at a low-battery shutdown."
+  ],
+  [
+   "Lists the iOS 18 version's entitlements with values, including storage paths and key sharing topics. The macOS values may differ.",
+   "Lists iOS 18 entitlements with values, including storage paths and key sharing topics; macOS values may differ."
+  ]
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "slug": "dynamic_pager",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sets up swap files for virtual memory. It tells the kernel what base name to use for swap files and clears old ones at boot.",
+ "summary_basis": "documented",
+ "role": "Apple's published source sets or reads the kernel setting vm.swapfileprefix, deletes leftover files whose names start with \"swap\", prepares the swap directory, and exits. It does not move memory pages itself, and its source comments say the kernel can keep creating swap files even if this setup fails. The launchd job in macOS 27.3 runs as root and is marked as kept alive, while the published source describes a job that runs once at boot. The shipped version may differ from the published source.",
+ "features": [
+  "Virtual memory",
+  "Swap files",
+  "Swap Used in Activity Monitor"
+ ],
+ "busy": [
+  {
+   "trigger": "Startup, when it deletes old swap files and prepares the swap directory.",
+   "basis": "documented",
+   "source_url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c"
+  }
+ ],
+ "normal": "In Apple's published source it runs once at boot and then exits. By that design, not seeing it in a process list does not by itself mean that swap is broken.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Old swap files may not be cleared at boot, and a custom swap file base name would not be set.",
+   "basis": "inferred",
+   "source_url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c"
+  },
+  {
+   "what": "Swap itself may continue. Apple's source comments say the kernel can still create swap files if this program's setup fails.",
+   "basis": "documented",
+   "source_url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/vm/swapfile*",
+   "note": "Default base name and location of swap files, according to the man page.",
+   "source_url": null
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.dynamic_pager.plist",
+   "note": "The launchd job, which the man page calls the configuration file.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "An older version created swap files itself and handed them to the kernel, and could stay running to add or remove files as memory demand changed. The current published source no longer does this. A 2025 Hacker News comment says the kernel now creates the files.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c",
+   "title": "system_cmds/dynamic_pager/dynamic_pager.c",
+   "site": "GitHub (Apple open source)",
+   "date": null,
+   "adds": "Apple's own code shows each step the program takes and why it exits without reporting errors.",
+   "quote": "we want this job to run only once at boot and exit regardless of whether",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=43597778",
+   "title": "Apple's Darwin OS and XNU Kernel Deep Dive",
+   "site": "Hacker News",
+   "date": "2025-04-06",
+   "adds": "Comments compare the old and current versions and explain how swap file creation moved into the kernel.",
+   "quote": "that functionality has since moved into the kernel, so now dynamic_pager does basically nothing.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://flylib.com/books/en/3.126.1.94/1/",
+   "title": "Section 8.11. The Dynamic Pager Program",
+   "site": "flylib.com",
+   "date": null,
+   "adds": "Book section on the original design in the Mac OS X 10.4 era. Current macOS works differently.",
+   "quote": "The \"pager\" in its name notwithstanding, dynamic_pager does not perform any paging operations.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/?p=8412",
+   "title": "Mac Virtual Memory – What it is, the Swap Location, and How to Disable Swap in Mac OS X",
+   "site": "OS X Daily",
+   "date": "2010-10-08",
+   "adds": "Old article on turning swap off, with its own warning against it and mixed reader reports.",
+   "quote": "This will unload the dynamic pager from the Mac OS X kernel",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

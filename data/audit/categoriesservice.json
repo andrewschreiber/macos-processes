@@ -1,0 +1,61 @@
+{
+ "slug": "categoriesservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Caches/com.apple.ctcategories.service: Cache folder named after the service's signing identifier. Users report finding it there.",
+   "url": "https://discussions.apple.com/thread/256127396",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, with and without a query string. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/HTTPStorages/com.apple.ctcategories.service: HTTP storage under the same identifier. A forum reply that lists the process's open files includes cache and HTTP storage paths.",
+   "url": "https://discussions.apple.com/thread/255643010",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, with and without a query string. The reply listing open files could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"weird file on mac\" (null) is about this process (score 2/2). A reply calls it a normal Apple process and lists the files it has open. Quote: was looking at cache and i found a file called \"com.apple.ctcategories.service\"",
+   "url": "https://discussions.apple.com/thread/255643010",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page. The quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Is it safe to delete 'com.apple.ctcategories.service' in ~/Library/Caches for storage optimization?\" (null) is about this process (score 2/2). Discusses the service's cache folder. A reply says the process that made a cache will typically recreate it. Quote: Is it safe to delete 'com.apple.ctcategories.service' in ~/Library/Caches for storage optimization?",
+   "url": "https://discussions.apple.com/thread/256127396",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page. The title, quote and reply could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

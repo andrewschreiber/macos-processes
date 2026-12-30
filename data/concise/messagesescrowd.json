@@ -1,0 +1,13 @@
+{
+ "slug": "messagesescrowd",
+ "pairs": [
+  [
+   "Probably a helper for Apple's Messages app that manages a separate protected store called MessagesEscrow. Apple has not published what it holds.",
+   "Probably a helper for Apple's Messages app that manages a separate protected store, MessagesEscrow, whose contents Apple has not published."
+  ],
+  [
+   "It is an XPC service inside the private MessagesEscrow framework, and launchd runs it as an agent for the logged-in user. Its entitlements cover two protected storage areas, one for Messages and one for MessagesEscrow. It links SwiftData, Apple's database framework, so it probably keeps structured records. It also has Apple's hardened process entitlements, which add memory safety protections.",
+   "This XPC service in the private MessagesEscrow framework is run by launchd as an agent for the logged-in user, with entitlements for the Messages and MessagesEscrow protected storage areas and Apple's hardened process memory protections. It links SwiftData, Apple's database framework, so it probably keeps structured records."
+  ]
+ ]
+}

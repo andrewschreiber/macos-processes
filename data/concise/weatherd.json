@@ -1,0 +1,41 @@
+{
+ "slug": "weatherd",
+ "pairs": [
+  [
+   "Probably the background service behind Apple's Weather features. It appears to handle forecast data, weather alerts and WeatherKit requests from apps.",
+   "Probably the background service behind Apple's Weather features; appears to handle forecasts, weather alerts and apps' WeatherKit requests."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, from Apple's private WeatherDaemon framework. Its launchd job offers services named for WeatherKit, notifications, predicted locations and a database. Its entitlements cover push connections, time-sensitive notifications and locations of interest. Apple has no man page for it, so its exact duties are read from these names.",
+   "A launchd agent from Apple's private WeatherDaemon framework, it runs as the logged-in user, with services for predicted locations and a database and entitlements for push connections, time-sensitive notifications and locations of interest. Apple has no man page for it, so its exact duties are read from these names."
+  ],
+  [
+   "It is not new in macOS 27. A forum post from April 2023 already lists weatherd at the same path.",
+   "Not new in macOS 27: an April 2023 forum post lists weatherd at the same path."
+  ],
+  [
+   "No single switch for weatherd was found. Weather alerts: Weather > Settings > Notifications, for each location. Weather's location access: System Settings > Privacy & Security > Location Services > Weather.",
+   "No single switch was found. Alerts, per location: Weather > Settings > Notifications. Location access: System Settings > Privacy & Security > Location Services > Weather."
+  ],
+  [
+   "Apple says the Weather app sends it your current or followed location to get forecasts, not linked to your identity. Regions with severe weather alerts turned on are also sent and can be linked to your Apple Account. Apple does not say which process makes these requests. A user's firewall list shows weatherd trying to connect to the internet.",
+   "Apple says the Weather app sends it your current or followed location for forecasts, not linked to your identity. Regions with severe weather alerts on are also sent and can be linked to your Apple Account. Apple does not say which process makes these requests, but a user's firewall list shows weatherd trying to connect to the internet."
+  ],
+  [
+   "Internet connections. One user listed weatherd among the Apple background processes that kept trying to reach the internet.",
+   "Internet connections: one user listed weatherd among Apple background processes that kept trying to connect."
+  ],
+  [
+   "Probably weather alerts. Its launchd job has push and notification services, and Weather can send alerts for each saved location.",
+   "Probably weather alerts, which Weather can send for each saved location; its launchd job has push and notification services."
+  ],
+  [
+   "Probably weather notifications, because its launchd job receives Weather push messages and acts as the notification delegate for com.apple.weather.",
+   "Probably weather notifications: its launchd job receives Weather push messages and is the notification delegate for com.apple.weather."
+  ],
+  [
+   "A user's firewall list of Apple background processes, with weatherd and WeatherWidget as separate entries.",
+   "A user's firewall list of Apple background processes, with separate weatherd and WeatherWidget entries."
+  ]
+ ]
+}

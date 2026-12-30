@@ -1,0 +1,83 @@
+{
+ "slug": "uarpupdaterservicedisplay",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles firmware updates for Apple displays, such as Studio Display. It also logs when a device in DFU or recovery mode connects or disconnects.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileAccessoryUpdater framework. Its entitlements cover accessory updates, OS updates and restore services, and it links the SoftwareUpdate and MobileDevice frameworks. The display role is inferred from the name and these links, because no Apple description was found. User logs show it noticing devices in DFU and recovery mode, including virtual Macs during macOS installation.",
+ "features": [
+  "Apple display firmware updates (probable)",
+  "Software Update (probable)"
+ ],
+ "busy": [],
+ "normal": "Log lines such as \"Entered:_AMDFUDeviceConnected\" record a device connecting. They are not errors in themselves. In reports of failed macOS VM installs, the actual failure was logged separately from this process's lines.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Firmware updates for Apple displays would probably not be found or installed from this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in macOS Sonoma 14.2. A user log from December 2023 shows it running. The version that introduced it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/utmapp/UTM/issues/7746",
+   "title": "Can't install macOS Golden Gate into a VM",
+   "site": "GitHub (utmapp/UTM)",
+   "date": "2026-06",
+   "adds": "Shows its DFU and recovery messages beside the real VM restore error, with workarounds that users tried.",
+   "quote": "UARPUpdaterServiceDisplay[999]: Entered:_AMDFUDeviceConnected, libusbrestore-device:0x0xa15110780",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/cirruslabs/tart/issues/690",
+   "title": "Unable to create macOS VM from IPSW file",
+   "site": "GitHub (cirruslabs/tart)",
+   "date": "2023-12-18",
+   "adds": "Its messages appear beside a separate authorization error. The reporter succeeded with a different macOS image.",
+   "quote": "UARPUpdaterServiceDisplay[780]: Entered:_AMDFUDeviceConnected, libusbrestore-device:0x0x122022330",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/utmapp/UTM/issues/7545",
+   "title": "Virtualized ARM MacOS new VM first run fails \"An error occurred during installation. Installation failed.\"",
+   "site": "GitHub (utmapp/UTM)",
+   "date": null,
+   "adds": "Shows its locationID message during a failed VM install on macOS 15.6.1. No cause was confirmed.",
+   "quote": "_findMatchingLocationID: Failure to create 'locationID' property from IORegistryEntry",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://boards.rossmanngroup.com/threads/a2179-820-01958-not-turning-on-20v-0-06a-dfu-restore-error-4013.65528/",
+   "title": "A2179 820-01958 Not turning on, 20V 0.06A - DFU Restore error 4013",
+   "site": "Rossmann Group boards",
+   "date": "2025-05",
+   "adds": "Shows the process logging a physical MacBook in DFU and recovery mode during failed restores.",
+   "quote": "UARPUpdaterServiceDisplay[26479]: \"DFU mode device disconnected\"",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

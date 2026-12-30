@@ -1,0 +1,21 @@
+{
+ "slug": "storelegacy",
+ "pairs": [
+  [
+   "It is a per-user launchd agent inside Apple's private CommerceKit framework, and it offers the Mach service com.apple.storeagent-xpc. A developer traced failed receipt renewals to log entries tagged StoreLegacy. An App Store app can exit with status 173 to say its receipt is invalid, and macOS then tries to get a valid receipt and relaunch the app. Apple has no man page for this process, and its full set of duties is not known.",
+   "It is a per-user launchd agent inside Apple's private CommerceKit framework and offers the Mach service com.apple.storeagent-xpc. Apple has no man page for it, and its full set of duties is not known."
+  ],
+  [
+   "The first release that included it is not known. A developer post from December 2021 already quotes its log messages.",
+   "The first release with it is not known, but a developer post from December 2021 quotes its log messages."
+  ],
+  [
+   "Renewal of an invalid Mac App Store receipt would probably fail. A developer reports that when renewal fails, macOS can say the app is damaged and must be downloaded again.",
+   "Renewal of an invalid receipt would probably fail. A developer reports that macOS can then say the app is damaged and must be downloaded again."
+  ],
+  [
+   "Apple Developer Forums thread about the same receipt renewal error.",
+   "Apple Developer Forums thread about the same error."
+  ]
+ ]
+}

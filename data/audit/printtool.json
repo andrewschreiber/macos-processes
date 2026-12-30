@@ -1,0 +1,113 @@
+{
+ "slug": "printtool",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a prompt says printtool is trying to modify the printer settings, remove printers you no longer use in System Settings > Printers & Scanners. Risk: You must add a removed printer again before you can print to it.",
+   "url": "https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/",
+   "verdict": "supported",
+   "why": "The page names a printer that is no longer available as a cause and says to delete unused printers in Printers & Scanners. It uses the older name System Preferences.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If printing still fails after other fixes, open System Settings > Printers & Scanners, Control-click the printer list, and choose Reset Printing System. Risk: Deletes all printers from the list, information about completed print jobs, and all printer presets. You must add the printers again.",
+   "url": "https://support.apple.com/en-mn/guide/mac-help/reset-printing-system-mac-solve-a-problem-mh14001/26/mac/26",
+   "verdict": "supported",
+   "why": "Apple's page gives these steps, advises trying other troubleshooting first, and lists the same deleted items: printers, completed job information and presets.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Admins can reset the printing system by running printtool with --reset from its full path. If a script fails to clear printers on macOS 13.1, update to 13.2, which worked for two admins. Risk: Resets the printing system, so expect to add printers again. The -f option skips the confirmation prompt.",
+   "url": "https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html",
+   "verdict": "overstated",
+   "why": "The full path, --reset, the 13.1 failure and success on 13.2 for stevewood and erik_crouch are in the thread. No post explains -f, so the statement that it skips the confirmation prompt is not supported.",
+   "fix": "Admins can reset the printing system by running printtool with --reset from its full path. If a script fails to clear printers on macOS 13.1, update to 13.2, which worked for two admins.",
+   "risk": "Resets the printing system, so expect to add printers again.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2020-3915, Printing, A malicious application may be able to overwrite arbitrary files, fixed in macOS Catalina 10.15.4, Security Update 2020-002 Mojave, Security Update 2020-002 High Sierra, names-component",
+   "url": "https://support.apple.com/en-us/103028",
+   "verdict": "supported",
+   "why": "The page lists CVE-2020-3915 under Printing with this exact impact, and the page title matches the three fixed releases.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Programmatically \"reset printing system\" via command line\" (2013-10-18) is about this process (score 2/2). Admins discuss scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved. Quote: I was able to run the printtool command on my macOS 13.2 device both with sudo and without and did not receive any errors.",
+   "url": "https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html",
+   "verdict": "supported",
+   "why": "The title, 2013-10-18 date and quote match. The thread covers scripting the reset with printtool, Killed: 9 with exit code 137, and the 13.1 failure that 13.2 resolved.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple macOS printtool Daemon Improper Input Validation Privilege Escalation Vulnerability\" (2020-05-06) is about this process (score 2/2). Ties CVE-2020-3915 to the printtool daemon and gives the cause and disclosure timeline. Quote: The specific flaw exists within the printtool daemon.",
+   "url": "https://www.zerodayinitiative.com/advisories/ZDI-20-587/",
+   "verdict": "supported",
+   "why": "The advisory title, 2020-05-06 date and CVE match. It places the flaw in the printtool daemon and gives the cause and a disclosure timeline.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mac e10s printing needs refactoring, causes sandbox violations to be logged\" (null) is about this process (score 1/2). Shows why a sandboxed browser process logs a denied lookup of the printtool agent, with a stack trace. Quote: SandboxViolation: plugin-container(80445) deny(1) mach-lookup com.apple.printtool.agent",
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1328975",
+   "verdict": "supported",
+   "why": "The title and log line match. The bug explains that content process code asking for a native page format object triggers the printtool agent, and it includes a stack trace.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Printtool is Trying to Modify the Printer Settings\" (2022-04-06) is about this process (score 2/2). Covers the recurring password prompt, including a user-permission cause that this entry does not detail. Quote: Printtool is Trying to Modify the Printer Settings",
+   "url": "https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/",
+   "verdict": "supported",
+   "why": "The title and 2022-04-06 date match. The page covers the prompt and includes a cause where the user lacks print privileges, fixed through the Print Administrators group.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

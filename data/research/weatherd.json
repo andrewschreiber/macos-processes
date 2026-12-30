@@ -1,0 +1,74 @@
+{
+ "slug": "weatherd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service behind Apple's Weather features. It appears to handle forecast data, weather alerts and WeatherKit requests from apps.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, from Apple's private WeatherDaemon framework. Its launchd job offers services named for WeatherKit, notifications, predicted locations and a database. Its entitlements cover push connections, time-sensitive notifications and locations of interest. Apple has no man page for it, so its exact duties are read from these names.",
+ "features": [
+  "Weather app",
+  "Severe weather and next-hour precipitation notifications",
+  "Apps that use WeatherKit"
+ ],
+ "busy": [
+  {
+   "trigger": "Internet connections. One user listed weatherd among the Apple background processes that kept trying to reach the internet.",
+   "basis": "reported",
+   "source_url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223"
+  },
+  {
+   "trigger": "Probably weather alerts. Its launchd job has push and notification services, and Weather can send alerts for each saved location.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "No single switch for weatherd was found. Weather alerts: Weather > Settings > Notifications, for each location. Weather's location access: System Settings > Privacy & Security > Location Services > Weather.",
+ "breaks": [
+  {
+   "what": "Probably WeatherKit requests from other apps, because its launchd job provides the com.apple.weatherd.weatherkit service.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably weather notifications, because its launchd job receives Weather push messages and acts as the notification delegate for com.apple.weather.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple says the Weather app sends it your current or followed location to get forecasts, not linked to your identity. Regions with severe weather alerts turned on are also sent and can be linked to your Apple Account. Apple does not say which process makes these requests. A user's firewall list shows weatherd trying to connect to the internet.",
+ "mdm": [],
+ "history": "It is not new in macOS 27. A forum post from April 2023 already lists weatherd at the same path.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/789157",
+   "title": "WeatherKit suddenly returning JWT errors - no changes",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "Developers compare WeatherDaemon sign-in errors on iOS 18.5. One workaround helped its author but failed for another developer.",
+   "quote": "They all return an \"Error Domain=WeatherDaemon.WDSJWTAuthenticatorServiceListener.Errors Code=2\" error.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "A user's firewall list of Apple background processes, with weatherd and WeatherWidget as separate entries.",
+   "quote": "/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

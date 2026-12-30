@@ -1,0 +1,147 @@
+{
+ "slug": "identityservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple Identity Services (IDS) on the Mac. It sits between apps such as Messages and Apple's push service, and supports iMessage, FaceTime and Continuity.",
+ "summary_basis": "reported",
+ "role": "A 2021 NowSecure analysis places it in the iMessage send path: Messages.app, then imagent, then identityservicesd, then apsd, which handles the network. Apple says a sending device asks the Apple Identity Service for the recipient devices' public keys and push addresses. Apple does not name this process there. On macOS 27.3 it is a launchd agent that runs as the logged-in user and is kept alive.",
+ "features": [
+  "iMessage and the Messages app",
+  "FaceTime",
+  "Handoff and Continuity"
+ ],
+ "busy": [
+  {
+   "trigger": "A very large ids.db file. One user saw high CPU and stalled Messages sync start when the file reached about 1 GB.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255880975"
+  },
+  {
+   "trigger": "A macOS update. One user reported about 100% CPU after updating to Sequoia 15.4. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256034563"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Messages stops syncing while this process uses high CPU, force quit identityservicesd in Activity Monitor. launchd starts it again.",
+   "risk": "Messages and other features that use it are interrupted for a short time. The user who reported this saw the problem return, often within 15 minutes.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255880975"
+  },
+  {
+   "step": "Check the size of ids.db in ~/Library/IdentityServices. If it is near 1 GB, one user quits Messages, deletes that folder and reopens Messages.",
+   "risk": "This deletes local identity data, and Apple does not document it. Back up the folder first. You may have to sign in again. The user got only a few days of relief.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255880975"
+  }
+ ],
+ "setting": "No single switch is known. For iMessage only: open Messages, choose Messages > Settings, click iMessage, then sign out. FaceTime and Handoff have their own settings.",
+ "breaks": [
+  {
+   "what": "iMessage sending is likely to fail, because messages pass through this process on the way to apsd.",
+   "basis": "inferred",
+   "source_url": "https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/"
+  },
+  {
+   "what": "Handoff is probably affected. A 2018 system log shows this process starting the Bluetooth advertising of type Activity.",
+   "basis": "inferred",
+   "source_url": "https://gist.github.com/6f841e2ea881c7ef2d57e9134109a2f9"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/IdentityServices/ids.db",
+   "note": "The local IDS database. One user reported that it grew each day to about 1 GB.",
+   "source_url": "https://discussions.apple.com/thread/255880975"
+  }
+ ],
+ "network": "Users of network monitors report connections to Apple addresses, including the host init.ess.apple.com. Apple says devices query its Identity Service for public keys and push addresses. The full list of hosts is not known yet.",
+ "mdm": [
+  {
+   "key": "allowActivityContinuation (com.apple.applicationaccess)",
+   "effect": "If false, the system disables activity continuation (Handoff). Available from macOS 10.15. It does not stop this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2023-27928",
+   "component": "Identity Services",
+   "impact": "An app may be able to access information about a user's contacts.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213670"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255880975",
+   "title": "identityservicesd high cpu + Messages stops syncing until I kill identityservicesd",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Describes a year of the problem on several Macs, the growing ids.db file and a scripted workaround.",
+   "quote": "identityservicesd high cpu + Messages stops syncing until I kill identityservicesd",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/",
+   "title": "Reverse Engineering iMessage: Leveraging the Hardware to Protect the Software",
+   "site": "NowSecure",
+   "date": "2021-01-27",
+   "adds": "Shows where the process sits in the chain that an outgoing iMessage follows.",
+   "quote": "it travels through multiple processes, namely Messages.app -> imagent -> identityservicesd -> apsd",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://theapplewiki.com/wiki/Identity_Services",
+   "title": "Identity Services",
+   "site": "The Apple Wiki",
+   "date": null,
+   "adds": "Technical notes on the IDS protocol, including the fields of a registration request.",
+   "quote": "it can also refer to the local identityservicesd daemon",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256034563",
+   "title": "identityservicesd hogging 100% CPU after updating MacOS from Sequioa 15.2.4 to Sequoia 15.4",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of high CPU right after a macOS update. No confirmed fix.",
+   "quote": "identityservicesd hogging 100% CPU after updating MacOS from Sequioa 15.2.4 to Sequoia 15.4",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/identityservicesd-connecting-to-chinese-servers.2409199",
+   "title": "identityservicesd connecting to chinese servers",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user asks why a network monitor places init.ess.apple.com in China.",
+   "quote": "identityservicesd connecting to chinese servers",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

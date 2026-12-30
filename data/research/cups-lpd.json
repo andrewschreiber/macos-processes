@@ -1,0 +1,124 @@
+{
+ "slug": "cups-lpd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Receives print jobs from older computers that use the LPD network printing protocol, passes them to the Mac's print system, and reports printer status back.",
+ "summary_basis": "documented",
+ "role": "It is a small server that belongs to CUPS, the macOS printing system. It does not listen on the network by itself. launchd can start it when a client connects, and each connection gets its own process, which runs as the _lp user. Apple's man page marks it as deprecated and recommends the native IPP support in CUPS for large setups.",
+ "features": [
+  "Printing from legacy LPD or LPR clients",
+  "Shared printers on a Mac",
+  "CUPS"
+ ],
+ "busy": [
+  {
+   "trigger": "Many LPD clients or print jobs at once. Each connection creates a new process, and each process queries the printing system before every job.",
+   "basis": "documented",
+   "source_url": "https://man7.org/linux/man-pages/man8/cups-lpd.8.html"
+  },
+  {
+   "trigger": "Reverse DNS lookups. It normally tries to find the host name of each client, unless it is started with the -n option.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "It handles LPD connections, one process per connection. The man page says standard CUPS does not enable it. If it runs on a Mac that serves no LPD clients, find out who enabled it and which computer connects.",
+ "fixes": [
+  {
+   "step": "Move clients from LPD to IPP, which CUPS supports natively.",
+   "risk": "Very old clients may not support IPP and would lose access to the shared printer.",
+   "basis": "documented",
+   "source_url": "https://man7.org/linux/man-pages/man8/cups-lpd.8.html"
+  },
+  {
+   "step": "If LPD jobs print as garbage, check whether the service is started with -o document-format=application/octet-stream. This makes CUPS detect the file type and filter the job.",
+   "risk": "It applies to all print queues. The report that it helped is from Mac OS X 10.2, where the service was set up differently.",
+   "basis": "reported",
+   "source_url": "https://harvey.nu/lpr_on_mac_osx.html"
+  },
+  {
+   "step": "To see whether the job is loaded, run: sudo launchctl print system/org.cups.cups-lpd",
+   "risk": "None expected. The command only reads the state of the job.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Legacy clients cannot send print jobs to this Mac over LPD or read printer status over LPD.",
+   "basis": "documented",
+   "source_url": "https://man7.org/linux/man-pages/man8/cups-lpd.8.html"
+  },
+  {
+   "what": "Printing from this Mac to its own printers should not depend on it, because it only serves incoming LPD clients.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/org.cups.cups-lpd.plist",
+   "note": "The launchd job for the service, listed in the man page.",
+   "source_url": null
+  }
+ ],
+ "network": "Accepts incoming LPD connections, which use TCP port 515, and may do reverse DNS lookups on clients. It has no access control of its own. If enabled, any computer that can reach it can print. The -h option can point it at another CUPS server.",
+ "mdm": [],
+ "history": "A user guide shows it in use on Mac OS X 10.2, started by xinetd. PaperCut says Macs have not supported serving printers over LPD since OS X 10.7. The program and its launchd job are still present in macOS 27.3.",
+ "cves": [
+  {
+   "id": "CVE-2026-39875",
+   "component": "CUPS",
+   "impact": "A malicious app may be able to gain root privileges. Apple's entry names CUPS as a whole and does not mention cups-lpd.",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/128071"
+  },
+  {
+   "id": "CVE-2026-64701",
+   "component": "CUPS",
+   "impact": "A malicious app may be able to gain root privileges. Apple's entry names CUPS as a whole and does not mention cups-lpd.",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/128071"
+  },
+  {
+   "id": "CVE-2026-43698",
+   "component": "CUPS",
+   "impact": "An app may be able to gain root privileges. Apple's entry names CUPS as a whole and does not mention cups-lpd.",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/128071"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://harvey.nu/lpr_on_mac_osx.html",
+   "title": "lpr on mac os x: printing from mac os 9",
+   "site": "harvey.nu",
+   "date": null,
+   "adds": "Shows an old LPD setup on Mac OS X 10.2 and 10.4, and how garbled print jobs were fixed.",
+   "quote": "server = /usr/libexec/cups/daemon/cups-lpd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.papercut.com/kb/Main/CommonMacPrintingIssues/",
+   "title": "Common Mac Printing Issues",
+   "site": "PaperCut",
+   "date": "2026-12-09",
+   "adds": "Covers Mac print server problems for admins, including failed LPD connections to a Mac.",
+   "quote": "Since OS X 10.7 Macs no longer supports LPD or SMB printer serving.",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

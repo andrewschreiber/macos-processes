@@ -1,0 +1,45 @@
+{
+ "slug": "swiftuitraced",
+ "pairs": [
+  [
+   "Collects and writes tracepoints from SwiftUI, Apple's user interface framework, while a trace is being recorded. App developers use such traces to study performance.",
+   "Collects and writes tracepoints from SwiftUI, Apple's user interface framework, during trace recordings that app developers use to study performance."
+  ],
+  [
+   "The man page says this daemon orchestrates collecting and writing tracepoints that come from the SwiftUI layer. It takes no arguments, and users should not launch it manually. launchd runs it as root and offers it to other processes through the Mach service com.apple.swiftuitracingsupport.xpc. A developer's logs from iPad and iOS recordings tie the same daemon to the SwiftUI instrument in Apple's Instruments app.",
+   "It takes no arguments, users should not launch it manually, and launchd runs it as root with the Mach service com.apple.swiftuitracingsupport.xpc. A developer's logs from iPad and iOS recordings tie it to the SwiftUI instrument in Apple's Instruments app."
+  ],
+  [
+   "The man page says it initializes only during tracing. Seeing it during a SwiftUI recording fits that description. Seeing it when nobody is recording a trace does not.",
+   "The man page says it initializes only during tracing, so seeing it during a SwiftUI recording fits, but seeing it when nobody is recording does not."
+  ],
+  [
+   "A trace that records SwiftUI activity is running. The man page says the daemon initializes only during tracing.",
+   "A trace that records SwiftUI activity is running."
+  ],
+  [
+   "If a SwiftUI trace comes out empty, stop the recording in Instruments before you quit the app being profiled. An Apple engineer describes a known issue where quitting first loses the data.",
+   "If a SwiftUI trace comes out empty, stop the recording in Instruments before quitting the profiled app; an Apple engineer describes a known issue where quitting first loses the data."
+  ],
+  [
+   "No known risk. Another developer in the same thread still got empty traces when stopping this way.",
+   "No known risk, but another developer in the thread still got empty traces."
+  ],
+  [
+   "If the SwiftUI instrument fails on iOS earlier than 26, remove it from the trace and add the legacy View Body and View Properties instruments with Add Instrument.",
+   "If the SwiftUI instrument fails on iOS earlier than 26, replace it with the legacy View Body and View Properties instruments using Add Instrument."
+  ],
+  [
+   "No known risk. The newer SwiftUI instrument requires iOS 26 or later.",
+   "No known risk. The newer instrument requires iOS 26 or later."
+  ],
+  [
+   "SwiftUI recordings in Instruments can come out empty. One developer saw this on iPadOS 26.5.2 and the iOS 27 beta when logs showed the daemon never launched.",
+   "SwiftUI recordings in Instruments can come out empty, as one developer saw on iPadOS 26.5.2 and the iOS 27 beta when logs showed the daemon never launched."
+  ],
+  [
+   "Crash in Instruments 26.2 on a queue named after the same tracing support component. It does not name the daemon.",
+   "Instruments 26.2 crash on a queue named after the same tracing support component, without naming the daemon."
+  ]
+ ]
+}

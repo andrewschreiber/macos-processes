@@ -1,0 +1,49 @@
+{
+ "slug": "ftp-proxy",
+ "pairs": [
+  [
+   "Relays old-style FTP connections. The packet filter (pf) redirects FTP control traffic to it, and it helps the data connections get through network address translation.",
+   "Relays old-style FTP connections redirected by the packet filter (pf), helping data connections get through network address translation."
+  ],
+  [
+   "This is a proxy for FTP clients, not an FTP server that shares files from the Mac. Apple's man page says it needs a packet filter anchor named com.apple/100.InternetSharing/ftp-proxy, which ties it to Internet Sharing. It runs from a launchd job as the _ftp user. Users report that the job's configuration has a listener on localhost port 8021.",
+   "It is not an FTP server that shares files from the Mac. Apple's man page says it needs a packet filter anchor named com.apple/100.InternetSharing/ftp-proxy, which ties it to Internet Sharing, and its launchd job runs as the _ftp user."
+  ],
+  [
+   "The launchd job was already present in OS X 10.8.5, according to a mailing list post from October 2013.",
+   "An October 2013 mailing list post says the launchd job was already present in OS X 10.8.5."
+  ],
+  [
+   "A listener on localhost port 8021 can belong to this job. In a 2013 report, lsof showed launchd (PID 1, root) on the port under the name intu-ec-client. That name is only the registered label for port 8021.",
+   "A listener on localhost port 8021 can belong to this job. In a 2013 report, lsof showed it as launchd (PID 1, root) under intu-ec-client, which is only the port's registered label."
+  ],
+  [
+   "Receives FTP control connections that a packet filter rule redirects to it, then connects to the FTP server the client asked for. Users report a listener on localhost TCP port 8021. By default its data connections use ports 49152 to 65535.",
+   "Receives redirected FTP control connections, then connects to the FTP server the client asked for. Users report a listener on localhost TCP port 8021. Data connections use ports 49152 to 65535 by default."
+  ],
+  [
+   "Probably only when a client on a network shared by this Mac opens FTP connections, because its traffic then passes through the proxy.",
+   "Probably only when a client on a network shared by this Mac opens FTP connections."
+  ],
+  [
+   "If your own server cannot use port 8021, move that server to another port. A FreeSWITCH user chose to do this in event_socket.conf.xml and left Apple's job alone.",
+   "If your own server cannot use port 8021, move it to another port, as a FreeSWITCH user did in event_socket.conf.xml, leaving Apple's job alone."
+  ],
+  [
+   "Clients of your server will probably need the new port too.",
+   "Your server's clients will probably need the new port."
+  ],
+  [
+   "FTP transfers that need the proxy, mainly active mode, would probably fail for devices that reach the internet through this Mac's Internet Sharing.",
+   "FTP transfers that need the proxy, mainly active mode, would probably fail for devices using this Mac's Internet Sharing."
+  ],
+  [
+   "Copy of the macOS man page, with all options, a pf redirect example and the known limits.",
+   "Copy of the macOS man page, with all options, a pf redirect example and known limits."
+  ],
+  [
+   "Traces a port 8021 conflict from launchd to this job and avoids it by changing the other program's port.",
+   "Traces a port 8021 conflict to this job and avoids it by changing the other program's port."
+  ]
+ ]
+}

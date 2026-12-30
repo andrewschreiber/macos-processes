@@ -1,0 +1,109 @@
+{
+ "slug": "syspolicyd",
+ "pairs": [
+  [
+   "Decides whether software may be installed, loaded or run on the Mac. It carries out Gatekeeper checks when apps open and manages the system policy database.",
+   "Decides whether software may be installed, loaded or run, performs Gatekeeper checks and manages the system policy database."
+  ],
+  [
+   "Other parts of macOS ask this root daemon for a verdict on a proposed operation. Log studies of app launches show it starting the Gatekeeper assessment, checking the notarization ticket and recording XProtect results. Its launchd job also offers separate services for program execution and kernel extensions.",
+   "Log studies show this root daemon checking the notarization ticket and recording XProtect results at app launch. Its launchd job also offers separate services for program execution and kernel extensions."
+  ],
+  [
+   "Work when an app opens is expected. In one test on macOS 15.4.1, the XProtect scan took about 0.13 seconds. Load that stays high while one app is open, with thousands of open files pointing to that app, matches the reported runaway cases.",
+   "Work when an app opens is expected; one test on macOS 15.4.1 put the XProtect scan at about 0.13 seconds. Load that stays high while one app is open, with thousands of open files pointing to it, matches the reported runaway cases."
+  ],
+  [
+   "Notarization tickets are looked up with Apple through CloudKit, even on Macs not signed in to iCloud. Apple lists api.apple-cloudkit.com on TCP port 443 for app notarization. Gatekeeper's online checks also cover revoked developer certificates.",
+   "Looks up notarization tickets with Apple through CloudKit, even on Macs not signed in to iCloud. Apple lists api.apple-cloudkit.com on TCP port 443 for this. Gatekeeper's online checks also cover revoked developer certificates."
+  ],
+  [
+   "Opening downloaded software for the first time. Gatekeeper checks the developer, the notarization and whether the software was altered.",
+   "First launch of downloaded software, when Gatekeeper checks the developer, notarization and alterations."
+  ],
+  [
+   "An app that starts a helper again and again, which can cause a new check each time. Users of the Codex desktop app reported this in 2026, with high CPU and 8.5 GB of memory in one case. The exact cause is not confirmed.",
+   "An app that repeatedly starts a helper, which can cause a new check each time. Codex desktop app users reported this in 2026, with high CPU and 8.5 GB of memory in one case. The exact cause is not confirmed."
+  ],
+  [
+   "Use lsof to see if syspolicyd holds thousands of open files from one app. If it does, quit that app and see if the load drops.",
+   "Use lsof to see if syspolicyd holds thousands of open files from one app. If so, quit that app and see if the load drops."
+  ],
+  [
+   "Listing open files only reads. Quitting the app can lose unsaved work, and the load can return when the app opens again.",
+   "Listing files only reads. Quitting can lose unsaved work, and the load can return when the app reopens."
+  ],
+  [
+   "Watch the system log for the process syspolicyd and the sender AppleSystemPolicy while you open the app that has trouble.",
+   "Watch the system log for the process syspolicyd and the sender AppleSystemPolicy while you open the affected app."
+  ],
+  [
+   "Reading the log changes nothing. The output is large and technical.",
+   "Read-only, but the output is large and technical."
+  ],
+  [
+   "If you develop the app, run syspolicy_check distribution on the app bundle. It needs macOS 14 or later and finds many signing and notarization faults.",
+   "If you develop the app, run syspolicy_check distribution on the app bundle (macOS 14 or later) to find many signing and notarization faults."
+  ],
+  [
+   "It is a diagnostic check. Apple says there are a few issues it cannot diagnose.",
+   "Diagnostic only; Apple says it cannot diagnose a few issues."
+  ],
+  [
+   "Other system components lose the service that gives the policy verdict on what may be installed, loaded or executed.",
+   "Other system components lose the policy verdict on what may be installed, loaded or executed."
+  ],
+  [
+   "App launches can freeze across the whole system when it runs out of file descriptors. The spctl command then fails with \"Too many open files\".",
+   "App launches can freeze system-wide when it runs out of file descriptors, and spctl then fails with \"Too many open files\"."
+  ],
+  [
+   "The master system policy database, according to the man page. Older articles give the path /var/db/SystemPolicy.",
+   "Master system policy database, per the man page. Older articles give /var/db/SystemPolicy."
+  ],
+  [
+   "SQLite database that Gatekeeper uses for scan results and execution history. Protected by SIP.",
+   "SQLite database of Gatekeeper scan results and execution history, protected by SIP."
+  ],
+  [
+   "SQLite database with kernel extension approval records.",
+   "SQLite database of kernel extension approvals."
+  ],
+  [
+   "If true, enables Gatekeeper. If false, disables Gatekeeper.",
+   "True enables Gatekeeper; false disables it."
+  ],
+  [
+   "If true, allows apps from the Mac App Store and identified developers. If false, only the Mac App Store. Has no effect unless EnableAssessment is true.",
+   "True allows apps from the Mac App Store and identified developers; false allows only the Mac App Store. Has no effect unless EnableAssessment is true."
+  ],
+  [
+   "If false, Gatekeeper does not ask the user to upload blocked malware to Apple. Needs macOS 15 or later.",
+   "If false, Gatekeeper does not ask to upload blocked malware to Apple. Needs macOS 15 or later."
+  ],
+  [
+   "Shows the file descriptor pattern in lsof and lists attempts that did not solve it.",
+   "Shows the file descriptor pattern in lsof and lists failed fixes."
+  ],
+  [
+   "Step-by-step diagnosis for apps that macOS blocks, with the full log command.",
+   "Steps to diagnose blocked apps, with the full log command."
+  ],
+  [
+   "Timings from Ventura and Sequoia, and a debate about why app launches are slow.",
+   "Ventura and Sequoia timings, and a debate about slow app launches."
+  ],
+  [
+   "Follows the checks through the log in order, from Gatekeeper assessment to XProtect result.",
+   "Follows the checks through the log, from Gatekeeper assessment to XProtect result."
+  ],
+  [
+   "Describes the policy databases and their tables for defenders.",
+   "Describes the policy databases and tables for defenders."
+  ],
+  [
+   "An osquery extension that reads execution history and kernel extension policy for fleet inventory.",
+   "An osquery extension that reads execution history and kernel extension policy for fleets."
+  ]
+ ]
+}

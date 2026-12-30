@@ -1,0 +1,100 @@
+{
+ "slug": "sntpd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin. When the file is missing, sntpd creates one that says the server is unsynchronized. The man page points to sntp(1) for syncing with a higher server. Risk: Reading the file changes nothing. Replacing its contents changes what every client of this server is told.",
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "verdict": "supported",
+   "why": "The man page says a missing state file is created from a template indicating the server is unsynchronized, with /var/sntpd/state.bin as the launchd default. It names sntp(1) as the way to synchronize with a higher stratum server. The client symptom is a fair inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "For a primary server that does not sync from another server, use the -L option. It writes a header for a stratum 1 uncalibrated local clock. Risk: It overwrites the existing state. Clients may then follow this Mac's clock even if it is wrong.",
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "verdict": "supported",
+   "why": "The man page says -L overwrites any existing state with a header for a stratum 1 uncalibrated local clock, useful for a root (primary) server that does not use sntp(1) to synchronize with a higher one.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/sntpd/state.bin: SNTP header data that the server uses in its replies. Created from an unsynchronized template if missing.",
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "verdict": "supported",
+   "why": "The FILES section lists it as SNTP header data, and the -z text says a missing file is created from an unsynchronized template.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.sntpd.plist: The launchd job that starts it.",
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "verdict": "supported",
+   "why": "The FILES section lists this path as the launchd job.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"System time, clocks and their syncing in macOS\" (2025-05-21) is about this process (score 1/2). Explains how macOS keeps time and where sntp and sntpd fit beside timed. Quote: sntpd is a basic SNTP server daemon that can be launched through",
+   "url": "https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but sntpd gets only a one-line definition and a remark that it does not appear to be used routinely. The article is mainly about clocks and timed, so this is a mention, not a subject.",
+   "fix": "Explains how macOS keeps time with timed. Briefly notes sntpd as a basic SNTP server that does not appear routinely used.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"A brief history of time synchronisation\" (2025-07-26) is about this process (score 1/2). Traces Mac time sync from older NTP tools to timed, including the Big Sur additions. Quote: In 2020, macOS 11.0 Big Sur brought two additions to support basic SNTP",
+   "url": "https://eclecticlight.co/2025/07/26/a-brief-history-of-time-synchronisation/",
+   "verdict": "overstated",
+   "why": "The quote is on the page and the history is described fairly, but sntpd gets only a one-line definition and a remark that it does not appear to be used routinely. This is a mention, not a subject.",
+   "fix": "Traces Mac time sync from older NTP tools to timed. Briefly mentions sntpd as a Big Sur addition.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"SNTPD(8) System Manager's Manual\" (null) is about this process (score 2/2). Web copy of Apple's man page, with both options and the file locations. Quote: SNTPD(8) System Manager's Manual SNTPD(8)",
+   "url": "https://keith.github.io/xcode-man-pages/sntpd.8.html",
+   "verdict": "supported",
+   "why": "The page is the sntpd(8) man page and covers the -L and -z options and both file locations. The SNTPD(8) header is present.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

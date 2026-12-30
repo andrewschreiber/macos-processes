@@ -1,0 +1,49 @@
+{
+ "slug": "doubleagentd",
+ "pairs": [
+  [
+   "Reads, and when needed changes, AppleDouble files for the kernel. These files hold extended attributes on disks that cannot store them natively, such as MS-DOS (FAT) and ExFAT volumes.",
+   "Reads and changes AppleDouble files for the kernel, which hold extended attributes on disks without native support, such as MS-DOS (FAT) and ExFAT."
+  ],
+  [
+   "The kernel sends requests to this daemon, so the parsing happens in userspace. launchd starts it when the kernel needs an AppleDouble file that contains extended attributes for a base file. It runs as root, takes no arguments, and Apple says users should not launch it manually.",
+   "It parses the files in userspace, as root and without arguments. Apple says users should not launch it manually."
+  ],
+  [
+   "It is normal for launchd to start it on its own when the kernel needs an AppleDouble file with extended attributes. A user does not have to open anything.",
+   "launchd starts it on its own when the kernel needs an AppleDouble file with extended attributes for a base file."
+  ],
+  [
+   "The kernel accesses AppleDouble files that contain extended attributes, for example on an ExFAT or MS-DOS volume.",
+   "The kernel accesses AppleDouble files with extended attributes, for example on an ExFAT or MS-DOS volume."
+  ],
+  [
+   "Probably copying or scanning many files with extended attributes on such a volume, because each one can need a request to the daemon.",
+   "Probably copying or scanning many files with extended attributes on such a volume, as each can need a request."
+  ],
+  [
+   "If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom also says DLP 25.1 has a code correction.",
+   "If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom says DLP 25.1 has a code correction."
+  ],
+  [
+   "Whitelisting may reduce what the DLP agent inspects for this process. Test that real copies to removable media are still detected.",
+   "May reduce what the DLP agent inspects for this process; test that real copies to removable media are still detected."
+  ],
+  [
+   "Probably, extended attributes stored in AppleDouble files on ExFAT and MS-DOS volumes could not be read or changed normally.",
+   "Probably, extended attributes in AppleDouble files on ExFAT and MS-DOS volumes could not be read or changed normally."
+  ],
+  [
+   "The launchd job file, as listed in the man page.",
+   "The launchd job file, per the man page."
+  ],
+  [
+   "Explains why Symantec DLP logs duplicate removable media events for this process, with a workaround and a fixed version.",
+   "Explains the duplicate removable media events in Symantec DLP, with a workaround and a fixed version."
+  ],
+  [
+   "Web copy of Apple's man page for the daemon.",
+   "Web copy of Apple's man page."
+  ]
+ ]
+}

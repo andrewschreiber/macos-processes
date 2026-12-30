@@ -1,0 +1,178 @@
+{
+ "slug": "anecompilerservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Compiles machine learning models into a form the Apple Neural Engine can run. It works when an app loads a model that has no cached compiled copy.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private AppleNeuralEngine framework, and it links the ANECompiler framework. Published security research describes it as the compiler service that the aned daemon calls. Apple describes the wider step as device specialization: Core ML splits a model between compute devices, compiles each part for its device, and caches the result for later loads. The app that loads the model is the real source of the work, even though the CPU time shows under this process.",
+ "features": [
+  "Apps that run Core ML models on the Mac",
+  "Dictation and transcription apps that use Whisper or Parakeet models",
+  "On-device image generation, such as Stable Diffusion",
+  "Background removal tools such as rembg"
+ ],
+ "busy": [
+  {
+   "trigger": "An app loads a Core ML model for the first time, or with a new configuration, so no compiled copy is in the cache.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2023/10049/"
+  },
+  {
+   "trigger": "The system deleted the cached copy because of low disk space, a system update, or a changed model. The next load compiles again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2023/10049/"
+  },
+  {
+   "trigger": "The compile fails. Core ML does not cache the failure, so every launch of the app repeats it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/856356"
+  },
+  {
+   "trigger": "A large Whisper encoder loads on an M6 Mac. One report on macOS 27.0.1 and 27.2 shows 20 minutes or more and tens of GB of swap files.",
+   "basis": "reported",
+   "source_url": "https://github.com/argmaxinc/argmax-oss-swift/issues/560"
+  },
+  {
+   "trigger": "Models with long unrolled recurrent layers load on an M6 Mac. A developer saw compile time grow with the number of steps.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/850058"
+  }
+ ],
+ "normal": "A burst of work at the first load of a model is expected, and later loads should come from the cache. The same long wait at every launch of one app points to a failed compile or a lost cache.",
+ "fixes": [
+  {
+   "step": "Find the app that is loading a model. If it lets you choose the compute device, select GPU instead of Neural Engine.",
+   "risk": "The model may run slower or use more power. Not every app has this option.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/850058"
+  },
+  {
+   "step": "Free up disk space if the compile returns again and again. The system deletes the compiled model cache when space runs short.",
+   "risk": "None from the free space itself. The next load still has to compile once.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2023/10049/"
+  },
+  {
+   "step": "In a Whisper app on an M6 Mac, choose openai_whisper-large-v3-v20240930 instead of its turbo variant, as the maintainer suggests.",
+   "risk": "The app must offer that model, and it means a new download. The maintainer says one optimization is off in it.",
+   "basis": "reported",
+   "source_url": "https://github.com/argmaxinc/argmax-oss-swift/issues/560"
+  },
+  {
+   "step": "If one compile hangs for a very long time, force quit ANECompilerService in Activity Monitor. Several whisper.cpp users say their job then finished.",
+   "risk": "The running compile is lost, and the app may fail or fall back to another device. Users report that the hang can return on the next run.",
+   "basis": "reported",
+   "source_url": "https://github.com/ggml-org/whisper.cpp/issues/773"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Models without a cached compiled copy probably cannot be prepared for the Neural Engine. Apps may wait, fail, or use the CPU or GPU.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "When the compiler refuses a model, Core ML can silently run that model on the CPU instead of the Neural Engine.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/856356"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Caches/com.apple.aned/",
+   "note": "One report saw the compiler's temporary swap files here. They are unlinked at once, so only the falling free space shows.",
+   "source_url": "https://github.com/argmaxinc/argmax-oss-swift/issues/560"
+  },
+  {
+   "path": "~/Library/Caches/<app bundle ID>/com.apple.e5rt.e5bundlecache",
+   "note": "Compiled Core ML model cache of one app, as seen with TypeWhisper. macOS can purge it, which leads to a new compile.",
+   "source_url": "https://github.com/TypeWhisper/typewhisper-mac/issues/1605"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/argmaxinc/argmax-oss-swift/issues/560",
+   "title": "large-v3-turbo AudioEncoder on M6: first ANE load takes 20+ min and writes tens of GB of swap (Apple ANE compiler bug)",
+   "site": "GitHub",
+   "date": "2026-11-04",
+   "adds": "Measurements of a runaway compile on M6 that fills the disk, with a proposed cause and a model to use instead.",
+   "quote": "The files are unlinked as soon as they are created, so the only sign is free space disappearing.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/850058",
+   "title": "iPhone 18 Pro: First Core ML load on Neural Engine up to 65× slower than on iPhone 17 Pro",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "Load timings, M6 Mac results, and a reply from an Apple engineer about improvement in iOS 27.2 Beta 4.",
+   "quote": "During the slow load, ANECompilerService runs almost entirely on the efficiency cores.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/856356",
+   "title": "Neural Engine compiler fails (\"Graph traversal failure\", Code=22) on a slice of a concat; the model silently falls back to the CPU",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "Shows how to watch the compiler's log and which model pattern makes it fail on an M2 Pro.",
+   "quote": "log stream --level info --predicate 'process == \"ANECompilerService\"'",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/TypeWhisper/typewhisper-mac/issues/1605",
+   "title": "Dictation stalls ~30s when macOS purges the Core ML compiled model cache (recompile happens mid-dictation)",
+   "site": "GitHub",
+   "date": "2026-10-15",
+   "adds": "Links a dictation stall to a purged model cache on a nearly full disk. The app has since been changed.",
+   "quote": "ANECompilerService as the top process at 100% CPU.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ggml-org/whisper.cpp/issues/773",
+   "title": "Stuck on convert_encoder while converting to CoreML",
+   "site": "GitHub",
+   "date": "2023-04-16",
+   "adds": "Many users compare wait times and the results of a force quit during Whisper model conversion.",
+   "quote": "if I force-quit ANECompilerService after waiting for a few mins the process appears to complete successfully.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/danielgatis/rembg/issues/677",
+   "title": "[BUG] client stuck on anecompilerservice execution",
+   "site": "GitHub",
+   "date": "2024-10-07",
+   "adds": "The same hang in a background removal tool on macOS 14.5. The reporter suspects onnxruntime.",
+   "quote": "the process ANECompilerService is consuming 100% of the CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

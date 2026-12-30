@@ -1,0 +1,113 @@
+{
+ "slug": "keychain-circle-notification",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "launchd starts it when the group of trusted devices changes, or when the keychain sync public key becomes available or unavailable.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist",
+   "verdict": "supported",
+   "why": "LaunchEvents lists circlechanged, publickeyavailable and publickeynotavailable. It also lists a com.apple.security.tick event, and the job is disabled when the feature flag Security/EnableSecureObjectSync is off; the claim omits both but is not contradicted.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "A scheduled timer check runs when a reminder about a pending approval is due. The default interval is one day.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m",
+   "verdict": "supported",
+   "why": "scheduleActivityAt registers an XPC activity that runs timerCheck at the pending application reminder time. The fallback interval is 24*60*60 seconds.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Alerts about devices that ask to join iCloud Keychain, and reminders about a pending approval, would probably not appear on this Mac.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m",
+   "verdict": "supported",
+   "why": "The source has postForApplicant with Approve and Decline buttons and postApplicationReminder for pending requests. The wording marks the inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Prompts to repair iCloud Keychain after this Mac loses its trusted status would probably not be started by this process.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m",
+   "verdict": "supported",
+   "why": "When the device is out of the circle, outOfCircleAlert calls startFollowupKitRepair on iCDP accounts, or posts its own alert on others. The wording marks the inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.security.KCN.plist: Saved state: last known circle status, application date, and reminder and notification times. Path comes from Apple's published source.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNPersistentState.m",
+   "verdict": "supported",
+   "why": "The file resolves Preferences/com.apple.security.KCN.plist in the user Library and stores lastCircleStatus, applicationDate, pendingApplicationReminder and applicantNotificationTimestamp.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCloudKeychainSync: In the Restrictions payload (com.apple.applicationaccess). If false, the system disables iCloud Keychain synchronization. Available since macOS 10.12, default true.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key is listed with macOS introduced 10.12, default true, and the text 'If false, the system disables iCloud Keychain synchronization.'",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"KNAppDelegate.m, main source file of Keychain Circle Notification\" (null) is about this process (score 2/2). Shows the exact conditions for each alert, reminder and repair prompt. Quote: [cdpd postFollowUpWithContext:context error:&localError ];",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m",
+   "verdict": "supported",
+   "why": "The page is the app delegate source of this process. The quoted line is present, and the code holds the conditions for alerts, reminders and repair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Launch agent of Keychain Circle Notification\" (null) is about this process (score 2/2). Lists the system events that make launchd start the process. Quote: com.apple.security.keychain-circle-notification",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist",
+   "verdict": "supported",
+   "why": "The page is the launchd plist of this process, with this label and its LaunchEvents list.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

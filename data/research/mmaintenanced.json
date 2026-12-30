@@ -1,0 +1,61 @@
+{
+ "slug": "mmaintenanced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sets kernel and runtime parameters while the system runs, according to its man page. Its launchd job is named memory-maintenance.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as a root daemon under the job com.apple.memory-maintenance. Its entitlements cover memory information, memory status, kernel experiment factors and Apple's Trial client. It also has entitlements to query the model manager and hold assertions with it. Apple's man page does not say which parameters it changes or when.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The macOS man page is dated March 29, 2021. The process is older on iOS: a log posted in February 2016 shows it on iOS 9.0.2, where it started a userspace reboot.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.jamf.com/blog/predator-spyware-anti-analysis-techniques-ios-error-codes-detection/",
+   "title": "Predator iOS Spyware: Undocumented Anti-Analysis Techniques",
+   "site": "jamf.com",
+   "date": "2026-01-14",
+   "adds": "For defenders: reports that Predator spyware on iOS kills this daemon to hinder memory forensics. It is not about macOS.",
+   "quote": "When a crash report filename contains \"SystemMemory,\" the handler immediately locates and kills the mmaintenanced process",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/coolstar/6c84a47a7a007de8bedeaf6d9eda4f6d",
+   "title": "About iOS's Overnight Reboots",
+   "site": "gist.github.com",
+   "date": "2019-01-23",
+   "adds": "Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices to this daemon. It is not about macOS.",
+   "quote": "It appears mmaintenanced unregisters an xpc activity \"com.apple.memory-maintenance.userspace_reboot\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://pastebin.com/FetvitZ4",
+   "title": "mmaintenanced \"OOM\"",
+   "site": "pastebin.com",
+   "date": "2016-02-03",
+   "adds": "Raw iOS 9.0.2 log in which the daemon records a high water mark activity and starts a userspace reboot.",
+   "quote": "Userspace reboot initiated by: mmaintenanced.24143<-launchd.1",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

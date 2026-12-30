@@ -1,0 +1,35 @@
+{
+ "slug": "applessdstatistics",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "After an update to macOS Sierra in 2016, a user with a 2009 iMac and a conventional hard disk reported that it read from the disk constantly. No report for current macOS versions was found.",
+   "url": "https://discussions.apple.com/thread/7798092",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a query string added. The archived copy could not be fetched, so the report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Exploring Sierra 10.12.5 startup in the log 2 Dispatch\" (2017-06-03) is about this process (score 0/2). Shows where its scheduled activity sits among the other background activities in a Sierra startup log. Quote: applessdbgrefresh.activity and applessdstatistics.activity, which are run infrequently",
+   "url": "https://eclecticlight.co/2017/06/03/exploring-sierra-10-12-5-startup-in-the-log-2-dispatch/",
+   "verdict": "supported",
+   "why": "The page contains the quoted list item, among activities 'whose purpose is little understood outside Apple', in a walk-through of the Sierra 10.12.5 startup log. The description is fair, but the page mentions the process only once.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

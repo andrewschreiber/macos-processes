@@ -1,0 +1,87 @@
+{
+ "slug": "xprotectbridgeservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably many apps matching Bastion rules, for example by reading the clipboard. One analyst counted more than 3,000 unique events in 28 days, over half of them clipboard access.",
+   "url": "https://melomac.com/posts/xprotect-behavioral-flop/",
+   "verdict": "supported",
+   "why": "The page says XPdb recorded more than 3,000 unique events over 28 days, more than half of them clipboard access. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably, new Bastion behavior events are not saved to the local XProtect database, so they cannot be reported to Apple or used in a forensic review.",
+   "url": "https://melomac.com/posts/xprotect-behavioral-flop/",
+   "verdict": "supported",
+   "why": "The page says this service records Bastion events to XPdb, that events are uploaded to Apple, and that the database serves forensic investigations. When recording was blocked, events were neither recorded nor uploaded. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/protected/xprotect/db/XPdb: SQLite database of behavior events, kept for about a month. The folder is protected. In macOS 27, a root process with Full Disk Access can read it.",
+   "url": "https://melomac.com/posts/xprotect-behavioral-flop/",
+   "verdict": "supported",
+   "why": "The page gives the db/XPdb path, retention of a month, Data Vault protection of the folder, and restored read access in macOS 27 for any root process with Full Disk Access.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/protected/xprotect/XPdb: Older location of the same database, used before the November 2025 move to the db subfolder.",
+   "url": "https://melomac.com/posts/xprotect-behavioral-flop/",
+   "verdict": "supported",
+   "why": "The page says XPdb moved from /var/protected/xprotect/ to the db subfolder with XProtectPayloads-156 on November 4, 2025.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"XProtect behavioral flop\" (2026-02-04) is about this process (score 1/2). Traces an event from kernel to database, and covers a recording flaw that Apple fixed in macOS 26.2. Quote: XProtectBridgeService then records the event to the XPdb database",
+   "url": "https://melomac.com/posts/xprotect-behavioral-flop/",
+   "verdict": "supported",
+   "why": "The quote is on the page. It traces events from the kernel through syspolicyd and this service to XPdb, and covers the file lock flaw fixed in macOS 26.2. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What do XProtect BehaviourService and Bastion rules do?\" (2024-06-28) is about this process (score 1/2). Explains the behavior rules and what they watch for. It does not name this process. Quote: At present, XBS and Bastion only record suspicious events in the XBS database",
+   "url": "https://eclecticlight.co/2024/06/28/what-do-xprotect-behaviourservice-and-bastion-rules-do/",
+   "verdict": "supported",
+   "why": "The quote is on the page, dated June 28, 2024. It treats the behavior rules and event recording in depth and does not name this process, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,112 @@
+{
+ "slug": "systemstatusd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks which apps are using the microphone, recording the screen or using location, and passes that status on so macOS can show its privacy indicators in the menu bar.",
+ "summary_basis": "reported",
+ "role": "It is a root daemon in the private SystemStatusServer framework, and Apple has no man page for it. One admin's log excerpt shows coreaudiod reporting a recording client, then systemstatusd updating its media data with the app that is recording. Its Mach services include one for publishers and one for activity attribution. A developer's report says it publishes an update when a screen capture stream starts or stops, and Control Center then works out which app to show.",
+ "features": [
+  "Orange microphone dot in the menu bar",
+  "Screen recording indicator",
+  "Location indicator",
+  "Control Center"
+ ],
+ "busy": [
+  {
+   "trigger": "An app that starts and stops a new screen capture stream for every screenshot. Each start and stop is a status change that the daemon publishes.",
+   "basis": "reported",
+   "source_url": "https://github.com/screenpipe/screenpipe/issues/7955"
+  },
+  {
+   "trigger": "Short-lived screen capture helpers whose app name it cannot resolve. One user linked repeated name lookup failures in the log to sustained high CPU with Codex Desktop's Chronicle feature.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/24367"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If screenpipe is running, set its disableScreenshots option to true. One user's tests showed the combined CPU use of the macOS daemons, including this one, fall sharply.",
+   "risk": "screenpipe no longer saves images. Its text capture stays on.",
+   "basis": "reported",
+   "source_url": "https://github.com/screenpipe/screenpipe/issues/7955"
+  },
+  {
+   "step": "If Recording Indicator Utility was used to hide the dot, turn the indicator back on in that app. Users in the thread saw CPU use in locationd, coreaudiod and replayd return to normal.",
+   "risk": "The recording indicator shows again. One user also rebooted, so save open work first.",
+   "basis": "reported",
+   "source_url": "https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The dot that shows an audio recording no longer appears, so a user gets no menu bar warning that the microphone is in use.",
+   "basis": "reported",
+   "source_url": "https://notes.alinpanaitiu.com/Can-we-hide-the-orange-dot-without-disabling-SIP"
+  },
+  {
+   "what": "The location indicator no longer appears when an app such as Weather uses location.",
+   "basis": "reported",
+   "source_url": "https://notes.alinpanaitiu.com/Can-we-hide-the-orange-dot-without-disabling-SIP"
+  },
+  {
+   "what": "locationd, coreaudiod and replayd may use a lot of CPU. Users of a utility that hides the indicator reported this after updating to macOS 15.4.",
+   "basis": "reported",
+   "source_url": "https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.systemstatusd.plist",
+   "note": "The launchd job that starts the daemon. A developer found that System Integrity Protection blocks deleting it.",
+   "source_url": "https://notes.alinpanaitiu.com/Can-we-hide-the-orange-dot-without-disabling-SIP"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A Mac admin's 2022 post says the SystemStatusServer framework, which runs this daemon, was new in macOS Monterey (12).",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openai/codex/issues/24367",
+   "title": "Codex Desktop Chronicle screen-capture helper repeatedly triggers macOS systemstatusd high CPU",
+   "site": "GitHub",
+   "date": "2026-05-24",
+   "adds": "Log lines, CPU and power readings that tie high CPU to short-lived capture helpers.",
+   "quote": "systemstatusd frequently sits around 85-95% CPU.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/screenpipe/screenpipe/issues/7955",
+   "title": "macOS: per-screenshot ScreenCaptureKit streams drive ControlCenter/opendirectoryd/systemstatusd CPU via privacy-indicator churn",
+   "site": "GitHub",
+   "date": "2026-11-15",
+   "adds": "Traces the chain from capture streams to Control Center and opendirectoryd, with tests of several settings.",
+   "quote": "Each stream register/deregister is a screen-recording state change, so macOS `systemstatusd` publishes an update",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24",
+   "title": "Very high CPU usage after upgrading to 15.4 when idle",
+   "site": "GitHub",
+   "date": "2025",
+   "adds": "Shows side effects of hiding the indicator, and the developer's command to load the daemon again.",
+   "quote": "how system services such as `coreaudiod`, `replayd`, and `locationd` communicate with or depend on `systemstatusd`",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

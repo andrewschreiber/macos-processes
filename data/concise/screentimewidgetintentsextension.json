@@ -1,0 +1,25 @@
+{
+ "slug": "screentimewidgetintentsextension",
+ "pairs": [
+  [
+   "Probably supplies the choices, such as which family member to show, when you edit a Screen Time widget on the Mac.",
+   "Probably supplies the choices, such as which family member to show, when you edit a Screen Time widget."
+  ],
+  [
+   "It is an app extension inside Apple's Screen Time app in CoreServices, not a launchd job. It links the Intents and FamilyCircle frameworks, and its entitlements cover Screen Time data, usage tracking and family information. On the developer forums, Apple staff told a developer that a widget's intent handler needs an Intents extension, which fits this process. No Apple page found describes this process by name.",
+   "This app extension inside Apple's Screen Time app in CoreServices, not a launchd job, links the Intents and FamilyCircle frameworks. Its entitlements cover Screen Time data, usage tracking and family information, and no Apple page found describes it by name."
+  ],
+  [
+   "Probably the choice of family member when you edit a Screen Time widget.",
+   "Probably the family member choice when editing a Screen Time widget."
+  ],
+  [
+   "Apple's guide to the widgets this extension probably serves, including the choice of size and family member.",
+   "Apple's guide to the widgets this extension probably serves, including size and family member choices."
+  ],
+  [
+   "Apple staff tell a developer that a widget's intent handler needs an Intents extension. It does not name this process.",
+   "Apple staff tell a developer that a widget's intent handler needs an Intents extension, without naming this process."
+  ]
+ ]
+}

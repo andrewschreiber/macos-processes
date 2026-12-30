@@ -1,0 +1,23 @@
+{
+ "slug": "sucorehelperservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper for Apple's software update code. It is an XPC service inside the private SoftwareUpdateCore framework.",
+ "summary_basis": "inferred",
+ "role": "It has no launchd job of its own, so it probably starts when a process that uses SoftwareUpdateCore asks for it. Its entitlements cover access to asset types, read access to stored OS eligibility data, and an Apple Intelligence availability service. This suggests that it looks up assets and feature eligibility for update code. No public source that describes its exact task was found.",
+ "features": [
+  "Software Update"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

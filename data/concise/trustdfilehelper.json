@@ -1,0 +1,45 @@
+{
+ "slug": "trustdfilehelper",
+ "pairs": [
+  [
+   "Helps trustd, the macOS certificate trust service, by repairing ownership and permissions on its data files and removing old ones.",
+   "Helps trustd, the certificate trust service, by repairing ownership and permissions on its data files and removing old ones."
+  ],
+  [
+   "It runs as root and offers one Mach service, com.apple.trustdFileHelper. In Apple's published source, the trust code checks its files first and calls the helper only if something needs repair. The helper then fixes the certificate revocation database and trust settings files, prepares an analytics folder, and deletes leftover databases from older locations. The man page says it is not meant to be run directly.",
+   "It runs as root, offers one Mach service, com.apple.trustdFileHelper, and per its man page is not meant to be run directly. In Apple's published source, it fixes the certificate revocation database and trust settings files, prepares an analytics folder, and deletes leftover databases from older locations."
+  ],
+  [
+   "The man page is dated December 17, 2020. Apple's published source file for the helper carries dates of 2020 to 2021.",
+   "The man page is dated December 17, 2020, and Apple's published source file 2020 to 2021."
+  ],
+  [
+   "Apple's source skips the helper when the file permissions are already correct. By that design it should be called only when a repair is needed, not for every certificate check.",
+   "By design in Apple's source, it should be called only when file permissions need repair, not for every certificate check."
+  ],
+  [
+   "trustd's files are missing, or have the wrong owner or permissions, so the trust code asks the helper to repair them.",
+   "trustd's files are missing or have the wrong owner or permissions."
+  ],
+  [
+   "Wrong ownership or permissions on trustd's files would probably stay unrepaired, so trustd might not read or update its revocation data or migrate older trust settings.",
+   "Wrong ownership or permissions would probably stay unrepaired, so trustd might not read or update revocation data or migrate older trust settings."
+  ],
+  [
+   "The helper makes the .plist files here readable so trustd can migrate their contents.",
+   "The helper makes the .plist files here readable so trustd can migrate them."
+  ],
+  [
+   "trustd's protected data folder, as named in Apple's source comments. It holds the valid.sqlite3 revocation database. The location on a given macOS version may differ.",
+   "trustd's protected data folder, per Apple's source comments, with the valid.sqlite3 revocation database. The location may differ by macOS version."
+  ],
+  [
+   "Apple's source for the helper, with every file it repairs or deletes.",
+   "The helper's source, with every file it repairs or deletes."
+  ],
+  [
+   "Shows the exact file checks that decide whether the helper is called.",
+   "The exact file checks that decide whether the helper is called."
+  ]
+ ]
+}

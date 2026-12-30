@@ -1,0 +1,23 @@
+{
+ "slug": "sirisetupsettingsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably an Apple extension that makes Siri setup or Siri settings actions available to the system through the App Intents framework.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension in the system ExtensionKit folder, not a launchd job. It links Apple's App Intents framework and a SiriSetup framework, which suggests that it offers Siri-related actions to other parts of macOS. Its entitlements include read-only access to some shared preferences. No Apple page or independent article that names it was found, so its exact actions are not known.",
+ "features": [
+  "Siri"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

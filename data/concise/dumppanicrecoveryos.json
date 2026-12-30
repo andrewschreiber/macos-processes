@@ -1,0 +1,17 @@
+{
+ "slug": "dumppanicrecoveryos",
+ "pairs": [
+  [
+   "Probably collects kernel panic data connected with recoveryOS and turns it into a panic report. Apple does not appear to document this process.",
+   "Probably turns kernel panic data connected with recoveryOS into a panic report. Apple does not appear to document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root, starts at load and is kept alive. It links Apple's PanicProcessingSupport, OSAnalytics and CoreDiagnostics frameworks, and has entitlements for DumpPanic storage, the VM volume, disk devices and a core dump encryption key. A Mojave man page for the similarly named DumpPanic says that tool reads panic log information and writes a panic report to disk. No source found explains how the two divide the work, or whether this one handles panics from recoveryOS or runs there.",
+   "This root launchd daemon starts at load, is kept alive, links PanicProcessingSupport, OSAnalytics and CoreDiagnostics, and has entitlements for DumpPanic storage, the VM volume, disk devices and a core dump encryption key. A Mojave man page says the similarly named DumpPanic reads panic log information and writes a panic report to disk, but no source found explains how the two divide the work, or whether this one handles panics from recoveryOS or runs there."
+  ],
+  [
+   "Panic reports connected with recoveryOS may not be created. This has not been tested.",
+   "Panic reports connected with recoveryOS may not be created (untested)."
+  ]
+ ]
+}

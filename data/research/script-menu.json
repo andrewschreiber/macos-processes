@@ -1,0 +1,139 @@
+{
+ "slug": "script-menu",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the Script menu in the menu bar, which lets you run AppleScripts, shell scripts and Automator workflows from your Scripts folders.",
+ "summary_basis": "documented",
+ "role": "It is a small menu bar app that runs as the logged-in user. launchd starts it when its job loads and keeps it alive. The menu lists your own scripts, can add scripts shared by all users of the Mac, and can show scripts for the app in front. Its man page says the app has no configuration options of its own; the switches are in Script Editor.",
+ "features": [
+  "Script menu in the menu bar",
+  "Script Editor",
+  "AppleScript",
+  "Automator workflows"
+ ],
+ "busy": [
+  {
+   "trigger": "Aliases to network volumes in the Scripts folder. On OS X Mavericks, one user saw the script menu hang while an AFP server was connected. The hang was then in SystemUIServer.",
+   "basis": "reported",
+   "source_url": "https://macscripter.net/t/applescript-drop-down-menu-hangs-when-connected-via-afp/68426"
+  }
+ ],
+ "normal": "Apple's older scripting guide says the menu is off by default, so someone or something turned it on if you see it. A progress indicator in the menu bar is normal while a compiled script runs.",
+ "fixes": [
+  {
+   "step": "If the menu is missing, open Script Editor > Settings > General and select \"Show Script menu in menu bar\".",
+   "risk": "Low. It only adds the menu.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/script-editor/scpedt27975/mac"
+  },
+  {
+   "step": "If the menu hangs while a file server is connected, move aliases to server locations out of the Scripts folder in your Library folder.",
+   "risk": "Those shortcuts no longer appear in the menu. The files on the server are not changed. The report is from OS X Mavericks.",
+   "basis": "reported",
+   "source_url": "https://macscripter.net/t/applescript-drop-down-menu-hangs-when-connected-via-afp/68426"
+  },
+  {
+   "step": "If the icon comes and goes, reduce the number of menu bar items and move the Script menu icon to the right. This helped one user on macOS Catalina.",
+   "risk": "You lose quick access to the menu bar items that you remove.",
+   "basis": "reported",
+   "source_url": "https://www.macscripter.net/viewtopic.php?pid=204720"
+  }
+ ],
+ "setting": "Script Editor > Settings > General > Show Script menu in menu bar",
+ "breaks": [
+  {
+   "what": "The Script menu is not in the menu bar, so you cannot start scripts from it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Scripts/",
+   "note": "Your own scripts, shown in the menu.",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html"
+  },
+  {
+   "path": "/Library/Scripts/",
+   "note": "Scripts for all users of the Mac. Shown when \"Show Computer scripts\" is selected.",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html"
+  },
+  {
+   "path": "~/Library/Scripts/Applications/",
+   "note": "One subfolder per app. These scripts show only when that app is in front.",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated May 9, 2018. A mailing list post from November 2018 mentions Script Menu.app in CoreServices. In a 2015 report about OS X Mavericks, a hang in the script menu showed up in SystemUIServer.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html",
+   "title": "Using the Systemwide Script Menu",
+   "site": "Apple Developer Documentation Archive",
+   "date": "2016-06-13",
+   "adds": "Explains per-app script folders and the Shift and Option key shortcuts in the menu.",
+   "quote": "The script menu can run compiled scripts, as well as scripts saved as apps. It can also run UNIX shell scripts and Automator workflows.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/script-editor/scpedt27975/mac",
+   "title": "Access scripts using the Script menu",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's current steps to turn the menu on and add your own scripts.",
+   "quote": "You can show the Script menu in the menu bar to make it easy to access your scripts.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macscripter.net/t/applescript-drop-down-menu-hangs-when-connected-via-afp/68426",
+   "title": "AppleScript Drop-down Menu Hangs when Connected via AFP",
+   "site": "MacScripter",
+   "date": "2015-01-08",
+   "adds": "Traces a hanging script menu to server aliases in the Scripts folder.",
+   "quote": "Don't put aliases to AFP shares in your Library/Scripts folder!",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macscripter.net/viewtopic.php?pid=204720",
+   "title": "Missing Script Icon",
+   "site": "MacScripter",
+   "date": "2020-12-02",
+   "adds": "Covers an icon that comes and goes on Catalina, and what helped the poster.",
+   "quote": "Just switched to Catalina and I have lost the Script Icon in the menu bar.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/125448",
+   "title": "Enable Script menu by AppleScript in Catalina",
+   "site": "Apple Developer Forums",
+   "date": "2019-11",
+   "adds": "For admins: the old AppleScript Utility way to enable the menu times out on Catalina.",
+   "quote": "I would suggest to launch it with its application id \"com.apple.ScriptMenuApp\".",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

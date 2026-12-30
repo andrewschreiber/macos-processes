@@ -1,0 +1,172 @@
+{
+ "slug": "com.apple.safari.history",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages Safari's browsing history for the logged-in user and keeps it in sync with other Apple devices through iCloud.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. It offers a history service and a cloud history push service to other processes. Its entitlements cover CloudKit, push notifications and Safari's protected storage, which fits history sync. Apple has no man page for it, and this research found no Apple page that describes it.",
+ "features": [
+  "Safari browsing history",
+  "Clear History in Safari",
+  "iCloud sync for Safari"
+ ],
+ "busy": [
+  {
+   "trigger": "Safari's iCloud sync. A user with Safari 17.1 on macOS 13.6.1 saw memory and CPU saturated, and tied it to this sync. Other users dispute that it is the usual cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255247964"
+  },
+  {
+   "trigger": "Opening Safari 18.2 on macOS 15.2, even with no tabs. One user saw memory climb from about 15 GB to over 60 GB, and suspected the 1Password extension without proof.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255919479"
+  },
+  {
+   "trigger": "A large history database. A user in the forum says that the database needs more processing as it grows.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251212116"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn Safari off in iCloud settings and see if the load stops. Some users say that this ended the problem.",
+   "risk": "Safari data such as history, bookmarks, Reading List and Tab Groups stops syncing on this Mac.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255247964"
+  },
+  {
+   "step": "Quit Safari, then move the files that start with History from ~/Library/Safari to a backup folder. Safari creates new ones. This helped some users, but not the user with Safari 18.2.",
+   "risk": "Local history is gone from Safari unless it syncs back from iCloud. Keep the moved files until you are sure.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251212116"
+  },
+  {
+   "step": "If you use the 1Password extension for Safari, remove it and install it again. One user did this and also reinstalled macOS 15.2. Memory then stayed under 10 MB.",
+   "risk": "Password filling in Safari is unavailable until the extension is back. The user could not prove that the extension was the cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255919479"
+  }
+ ],
+ "setting": "To turn off iCloud sync for Safari on macOS 15 or later: System Settings > Apple Account > iCloud > Saved to iCloud > See All > Safari. This does not turn off local history.",
+ "breaks": [
+  {
+   "what": "Safari may show an empty or outdated history, and new visits may not be saved.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "History changes may not sync between this Mac and other devices that use iCloud for Safari.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Safari/History.db",
+   "note": "SQLite database with Safari's visited pages. That this process manages it is an inference.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/browsers/safari/history"
+  },
+  {
+   "path": "~/Library/Safari/History.db-wal",
+   "note": "Write-ahead log. It can hold recent visits that are not in the main database yet.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/browsers/safari/history"
+  },
+  {
+   "path": "~/Library/Safari/History.db-shm",
+   "note": "Shared memory file for the database. Examiners should collect all three files together.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/browsers/safari/history"
+  }
+ ],
+ "network": "Its entitlements and Mach services point to iCloud (CloudKit) for history sync and to Apple's push service for change notices. Apple says that Safari history in iCloud is end-to-end encrypted.",
+ "mdm": [
+  {
+   "key": "allowSafariHistoryClearing",
+   "effect": "If false, users cannot clear browsing history in Safari. Apple's schema lists it for macOS 26.0 and later. It does not stop this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "User reports about its memory use go back at least to the OS X El Capitan era.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255919479",
+   "title": "Safari v18.2 History Memory Problem",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user's tests on an M4 Mac mini: Safe Mode, database removal and an extension reinstall.",
+   "quote": "Safari v18.2 History Memory Problem",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255247964",
+   "title": "Le processus com.apple.Safari.History sat…",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Report in French from macOS 13.6.1 that links the load to iCloud sync for Safari.",
+   "quote": "Le processus com.apple.Safari.History sat…",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251212116",
+   "title": "com.apple.Safari.History CPU Usage",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long thread about high CPU use, with the workaround of moving the history files.",
+   "quote": "com.apple.Safari.History CPU Usage",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/252521527",
+   "title": "com.apple.Safari.History using large amounts of my CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "More reports of high CPU use by this process.",
+   "quote": "com.apple.Safari.History using large amounts of my CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7353687",
+   "title": "What would cause \"com.apple.Safari.History\" to take up 1.05 GB?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "An early report of high memory use, from the El Capitan era.",
+   "quote": "What would cause \"com.apple.Safari.History\" to take up 1.05 GB?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://kb-macfor-io.pages.dev/docs/browsers/safari/history",
+   "title": "Safari history",
+   "site": "macfor knowledge base",
+   "date": null,
+   "adds": "Describes the database tables and deletion records for examiners. It does not name this process.",
+   "quote": "history_tombstones",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

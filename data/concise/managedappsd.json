@@ -1,0 +1,53 @@
+{
+ "slug": "managedappsd",
+ "pairs": [
+  [
+   "Gives managed apps the configuration and secrets that an administrator provisioned for them, such as passwords, certificates and identities.",
+   "Gives managed apps the configuration and secrets an administrator provisioned, such as passwords, certificates and identities."
+  ],
+  [
+   "Its man page calls it the managed apps daemon. It runs in two forms: a daemon as root and an agent as the logged-in user. Its job matches Apple's ManagedApp framework, which lets apps read settings and credentials sent by a device management service. The link to that framework is inferred from the man page wording and the process's own frameworks, because the Apple web pages checked do not name managedappsd.",
+   "It runs as a root daemon and as an agent for the logged-in user. Its link to Apple's ManagedApp framework is inferred from its man page wording and its own frameworks, because the Apple web pages checked do not name managedappsd."
+  ],
+  [
+   "Apple opened the ManagedApp framework to Mac apps with macOS 27. It was available earlier on iOS 18.4, iPadOS 18.4 and visionOS 2.4. The managedappsd man page is dated December 3, 2025. No source found says which macOS version first included the process.",
+   "Apple opened the ManagedApp framework to Mac apps with macOS 27, after iOS 18.4, iPadOS 18.4 and visionOS 2.4. The man page is dated December 3, 2025; no source found says which macOS version first included the process."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. No source found says which servers it contacts.",
+   "It is entitled to make outgoing connections, but no source found says to which servers."
+  ],
+  [
+   "Watch its log while you open the affected managed app: log stream --predicate 'senderImagePath contains \"managedappsd\"'",
+   "Watch its log while you open the affected app: log stream --predicate 'senderImagePath contains \"managedappsd\"'"
+  ],
+  [
+   "Changes nothing on the Mac. Log output can include details about managed apps, so review it before you share it.",
+   "Changes nothing, but review the log for managed app details before sharing it."
+  ],
+  [
+   "If a managed app ignores its settings, look in the device's log for a configuration decoding error. Compare the property list on the management server with the app developer's specification.",
+   "If a managed app ignores its settings, check the device's log for a configuration decoding error, and compare the management server's property list with the app developer's specification."
+  ],
+  [
+   "Reading the log changes nothing. A corrected configuration affects every device that receives it, so test it on one Mac first.",
+   "Reading the log changes nothing. A corrected configuration affects every device that receives it, so test on one Mac first."
+  ],
+  [
+   "Managed apps that ask for administrator-provisioned settings would probably not receive them.",
+   "Managed apps would probably not receive administrator-provisioned settings they ask for."
+  ],
+  [
+   "Managed apps that rely on provisioned passwords, certificates or identities would probably fail to sign in or authenticate with them.",
+   "Managed apps that rely on provisioned passwords, certificates or identities would probably fail to sign in or authenticate."
+  ],
+  [
+   "Supplies configuration data and credentials, such as certificates, to a managed app. This is a declarative configuration, not a classic profile payload.",
+   "Supplies configuration data and credentials, such as certificates, to a managed app through a declarative configuration, not a classic profile payload."
+  ],
+  [
+   "Supplies separate configuration data and credentials to extensions of a managed app.",
+   "Supplies separate configuration data and credentials to a managed app's extensions."
+  ]
+ ]
+}

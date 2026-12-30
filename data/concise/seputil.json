@@ -1,0 +1,17 @@
+{
+ "slug": "seputil",
+ "pairs": [
+  [
+   "Probably a helper that communicates with the Secure Enclave through its kernel driver. A launchd job named com.apple.prngseedd also runs it as root.",
+   "Probably a helper that talks to the Secure Enclave's kernel driver. The launchd job com.apple.prngseedd also runs it as root."
+  ],
+  [
+   "Its entitlements allow access to Apple's private Secure Enclave manager (applesepmanager) and to information about loaded kernel extensions. A developer working with iOS 16 and 17 virtual machines reports that the iOS tool of the same name asks the kernel to load the Secure Enclave firmware during startup, unless the boot loader has already put it into memory. No source found confirms that it does the same on a Mac. The job label suggests a link to random number seeding, but no source found explains what the job does.",
+   "Its entitlements cover Apple's private Secure Enclave manager (applesepmanager) and information about loaded kernel extensions. A developer working with iOS 16 and 17 virtual machines reports that the iOS tool of the same name asks the kernel to load the Secure Enclave firmware during startup, unless the boot loader already has; no source found confirms this on a Mac, or explains the job, whose label suggests a link to random number seeding."
+  ],
+  [
+   "Describes how seputil on iOS 16 and 17 requests the Secure Enclave firmware load. Closed unmerged; not tested on a guest.",
+   "Describes how seputil requests the firmware load on iOS 16 and 17. Closed unmerged; not tested on a guest."
+  ]
+ ]
+}

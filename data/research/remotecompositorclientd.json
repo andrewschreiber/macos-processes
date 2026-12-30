@@ -1,0 +1,36 @@
+{
+ "slug": "remotecompositorclientd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the Mac side of spatial rendering to Apple Vision Pro. It appears to help Mac apps show immersive content on a connected headset.",
+ "summary_basis": "inferred",
+ "role": "No Apple page or public report that names this process was found. It is a launchd agent that runs as the logged-in user and links Apple's CompositorServices and private RemoteCompositorServices frameworks. Its launchd job registers services for a remote compositor client and for a head-mounted display (hmd). Apple documents a matching feature, RemoteImmersiveSpace, which lets a Mac app present compositor content on a visionOS device that the user chooses, but Apple does not tie that feature to this process by name.",
+ "features": [
+  "Apple Vision Pro",
+  "Mac apps that open a RemoteImmersiveSpace"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a Mac app streams an immersive space to an Apple Vision Pro. No report of high resource use by this process was found.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mac apps would probably be unable to present immersive content on an Apple Vision Pro.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably the user's Apple Vision Pro, to send rendered content to it. This is inferred from entitlements for network client and server use, multicast, Wi-Fi peer-to-peer and video conferencing. No source documents its actual connections.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

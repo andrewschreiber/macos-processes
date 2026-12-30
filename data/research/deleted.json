@@ -1,0 +1,176 @@
+{
+ "slug": "deleted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks purgeable disk space and asks other services to clear their caches when a volume runs low. It is Apple's cache management daemon, despite the odd name.",
+ "summary_basis": "documented",
+ "role": "It listens for low-space events from the file system. It asks registered services how much they can give up, adds the figures together, and then tells selected services to purge. Purging runs in rounds of rising urgency, and Time Machine local snapshots were seen to go last in a macOS 13 test. A separate helper, deleted_helper, does the privileged part of the work.",
+ "features": [
+  "Purgeable space",
+  "Available space in Disk Utility",
+  "Time Machine local snapshots",
+  "App and system caches",
+  "macOS updates"
+ ],
+ "busy": [
+  {
+   "trigger": "The file system reports low space, and it asks its client services to purge.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "A large file copy needs more room than the volume has free.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/"
+  },
+  {
+   "trigger": "A macOS update is being installed. Purging is frequent then, even with ample free space.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/"
+  },
+  {
+   "trigger": "The Mac started in safe mode. After login it makes many passes through all its services, for 20 seconds or more in a macOS 13 test.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/05/03/safe-mode-caches-and-cachedelete/"
+  }
+ ],
+ "normal": "Short bursts fit its job. In a macOS 13 test, the check after a normal login took about 0.3 seconds. Purge rounds take a few seconds each. Its log entries are in the subsystem com.apple.cache_delete and show what each service offered and how much was purged.",
+ "fixes": [
+  {
+   "step": "If a copy fails although snapshots hold the space, delete the Time Machine local snapshots of that volume in Disk Utility.",
+   "risk": "You lose the restore points in those snapshots. Files that exist only there cannot be recovered.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/08/27/why-can-purging-snapshots-fail/"
+  },
+  {
+   "step": "To let macOS remove local snapshots, open System Settings > General > Time Machine > Options and set Backup Frequency to Manually. Wait a few minutes, then restore your old setting.",
+   "risk": "Automatic backups stop until you turn them on again. The local restore points are lost.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102154"
+  },
+  {
+   "step": "For developers: if the log shows CacheDeleteAppContainerCaches ending your background app, use SMAppService to set it up as a LaunchAgent that relaunches.",
+   "risk": "The app can still be ended at any time, so it must save its state.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/780456"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the automatic purging of caches when a volume runs low, so the disk can fill up sooner.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably up-to-date purgeable and available space figures in Disk Utility and in apps that use the same source.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/CacheDelete",
+   "note": "Property lists from Apple that define the services it can ask to purge. They are on the sealed system volume and cannot be modified.",
+   "source_url": "https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated September 10, 2013.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/",
+   "title": "Caches and purging in macOS Tahoe",
+   "site": "The Eclectic Light Company",
+   "date": "2026-09-02",
+   "adds": "Walks through log entries of a purge, with urgency levels and the figures each service reports.",
+   "quote": "deleted only manages the caching services listed in the property lists in /System/Library/CacheDelete.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/08/27/why-can-purging-snapshots-fail/",
+   "title": "Why can purging snapshots fail?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-27",
+   "adds": "Reproduces a failed copy on macOS 26 and shows why snapshot space was not freed.",
+   "quote": "The reason for this is that Time Machine CacheDelete fails to report purgeable space when it's available.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/11/25/what-space-is-purgeable-and-how-to-purge-it/",
+   "title": "What space is purgeable, and how to purge it?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-11-25",
+   "adds": "Explains what counts as purgeable and why users cannot start a purge directly.",
+   "quote": "When observed in the log, purging is performed by the deleted daemon in the subsystem com.apple.cache_delete.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/780456",
+   "title": "Unexpected Termination on macOS under Low Disk Space (CacheDeleteAppContainerCaches)",
+   "site": "Apple Developer Forums",
+   "date": "2025-04",
+   "adds": "An Apple engineer explains why cache purging can end a background app and how to handle it.",
+   "quote": "in theory, CacheDelete should not be terminating your app",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/",
+   "title": "Ventura space management: what gets purged and how?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-04-19",
+   "adds": "Shows the order of purging in the log, from volume caches to snapshots.",
+   "quote": "CacheDelete was unable to satisfy the purge request for volume: /Volumes/TestVolume1",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/05/03/safe-mode-caches-and-cachedelete/",
+   "title": "Safe mode, caches and CacheDelete",
+   "site": "The Eclectic Light Company",
+   "date": "2023-05-03",
+   "adds": "Compares what it does after a normal login and after a safe mode login.",
+   "quote": "multiple passes through all the services whose caches it manages",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/",
+   "title": "Where does macOS get its volume free space figures from?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-04-27",
+   "adds": "Explains why Finder and Disk Utility can show different free space.",
+   "quote": "derive purgeable and available space from CacheDelete’s latest figures",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

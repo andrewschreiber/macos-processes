@@ -1,0 +1,161 @@
+{
+ "slug": "coresymbolicationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the system cache of debug symbol information for OS libraries, so tools can turn code addresses into readable function names.",
+ "summary_basis": "documented",
+ "role": "It runs as root and is part of the private CoreSymbolication framework. An Apple engineer describes it as a system-wide daemon that shares symbol lookups between all processes that need them. Developer reports say ReportCrash asks it for symbols when an app crashes. Apple's symbolscache command line tool views and changes its cache.",
+ "features": [
+  "Crash reports",
+  "Instruments",
+  "symbolscache command",
+  "System Data in Storage settings"
+ ],
+ "busy": [
+  {
+   "trigger": "A newly built executable crashes. In one project's tests on macOS 26, the first crash of each new executable added about 63 MiB to the cache. Repeat crashes of the same file added nothing.",
+   "basis": "reported",
+   "source_url": "https://github.com/oven-sh/bun/pull/49830"
+  },
+  {
+   "trigger": "A test that crashes on purpose runs on every new build. One project saw the cache reach 168 GB in about ten weeks on a build Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/getcmdr/cmdr/issues/2205"
+  },
+  {
+   "trigger": "Test runs on freshly built binaries. One user on a macOS 27.3 beta saw the cache grow to 9.4 GB in about 5 hours, with disk write reports for the daemon. The author calls the link to xctest a strong hint, not proof.",
+   "basis": "reported",
+   "source_url": "https://github.com/adriancmurray/symcache-prune"
+  }
+ ],
+ "normal": "Run symbolscache status to see the cache size. In one project's tests, repeat crashes of the same file added nothing. Steady growth of a gigabyte or more a day was seen on build Macs where new executables kept crashing.",
+ "fixes": [
+  {
+   "step": "Check the size first with: symbolscache status. It needs no root access. Storage settings count this cache only as System Data.",
+   "risk": "None known. It only reports.",
+   "basis": "reported",
+   "source_url": "https://github.com/oven-sh/bun/pull/49830"
+  },
+  {
+   "step": "Remove cached entries with Apple's tool: sudo symbolscache delete, then sudo symbolscache compact. In one project's tests, delete alone left about half of the bytes, and compact removed the rest.",
+   "risk": "Later Instruments recordings take longer, because symbols must be found again. Without root, delete removes only the entries of the current user.",
+   "basis": "reported",
+   "source_url": "https://github.com/oven-sh/bun/pull/49830"
+  },
+  {
+   "step": "Find the executable that keeps crashing in /Library/Logs/DiagnosticReports and stop the repeated crash. One project traced its cache growth to a single test this way.",
+   "risk": "None for the system. If you change a test, check that it still tests what it should.",
+   "basis": "reported",
+   "source_url": "https://github.com/getcmdr/cmdr/issues/2205"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Tools that share its symbol cache, such as Instruments, would probably have to find symbols again, or show addresses without names.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/Caches/com.apple.coresymbolicationd/data",
+   "note": "The symbol cache, mostly this one file. Only root can read the folder, so normal disk tools may not show it. Reports of more than 100 GB exist on build Macs.",
+   "source_url": "https://github.com/getcmdr/cmdr/issues/2205"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "One developer team found a CacheDelete definition for this cache on macOS 14.8.9 and 15.7, but none on macOS 26. CacheDelete is the system service that frees purgeable space.",
+ "cves": [
+  {
+   "id": "CVE-2026-28918",
+   "component": "CoreSymbolication",
+   "impact": "Parsing a maliciously crafted file may lead to an unexpected app termination.",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ae/127115"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/oven-sh/bun/pull/49830",
+   "title": "ci(macos): remove the symbol cache of coresymbolicationd in the nightly of a bare agent",
+   "site": "GitHub (oven-sh/bun)",
+   "date": "2026-12-12",
+   "adds": "Measured cache sizes per host, growth per crash, and what each symbolscache command removes.",
+   "quote": "The symbol cache of `coresymbolicationd` is 112 to 155 GiB on the six bare macOS agents",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/getcmdr/cmdr/issues/2205",
+   "title": "A test that crashes on purpose fills the disk with macOS's symbol cache, about 16 GB a week on the CI Mac",
+   "site": "GitHub (getcmdr/cmdr)",
+   "date": "2026-12-22",
+   "adds": "Shows how one team traced the growth to a single crashing test.",
+   "quote": "appears to store the symbols of the whole cmdr_lib test binary in a cache it never trims",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/652737",
+   "title": "How do I remove symbols completely from the system?",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "An Apple engineer explains the shared cache and how to remove the entries of one app.",
+   "quote": "Symbols are being cached by the coresymbolicationd system-wide daemon",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/adriancmurray/symcache-prune",
+   "title": "symcache-prune",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Growth figures from a macOS 27.3 beta Mac, with a clear list of what the author did not verify.",
+   "quote": "the cache went from 0 to 9.4 GB in about 5 hours and later reached 39 GB",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/danwright32/claude-config/pull/648",
+   "title": "Name the macOS symbol cache in the low disk warning and the disk-full skill",
+   "site": "GitHub",
+   "date": "2026-10-04",
+   "adds": "Another report of a full disk, with a 194 GB cache that normal checks could not see.",
+   "quote": "The cause was macOS's symbol cache, `/System/Library/Caches/com.apple.coresymbolicationd`, at 194 GB.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=291979",
+   "title": "[Mac EWS] Add a step to prune com.apple.coresymbolicationd caches.",
+   "site": "WebKit Bugzilla",
+   "date": "2025-04-23",
+   "adds": "The WebKit project had the same full disk problem on its test machines.",
+   "quote": "[Mac EWS] Add a step to prune com.apple.coresymbolicationd caches.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

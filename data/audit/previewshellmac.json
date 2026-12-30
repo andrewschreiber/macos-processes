@@ -1,0 +1,35 @@
+{
+ "slug": "previewshellmac",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One developer saw it hold more than 10 GB of memory, even after quitting Xcode. The post gives no confirmed cause.",
+   "url": "https://x.com/tualatrix/status/1919600701380145654",
+   "verdict": "unreachable",
+   "why": "x.com returned HTTP 402 Payment Required, so the post text was not retrieved and the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Post by 图拉鼎 (tualatrix) on PreviewShellMac memory use\" (2025) is about this process (score 2/2). First-hand report, in Chinese, of very high memory use that continued after Xcode was closed. Quote: PreviewShellMac 这个进程占了 10GB+内存",
+   "url": "https://x.com/tualatrix/status/1919600701380145654",
+   "verdict": "unreachable",
+   "why": "x.com returned HTTP 402 Payment Required, so the quote, author, date and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,97 @@
+{
+ "slug": "diagnostics-reporter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Asks the user to send feedback and diagnostic logs to Apple after a kernel panic or certain serious crashes. Its manual page says it prompts on seed and internal builds.",
+ "summary_basis": "documented",
+ "role": "launchd starts this app in the user's session when a log is waiting in one of two folders under /var/db. One folder holds panic logs. The other holds what the manual page calls ALE crash logs. In one reported case, the item there was a link to a WindowServer crash report. The manual page is dated February 2021 and says the app will not prompt more than twice a day.",
+ "features": [
+  "Kernel panic reports",
+  "Crash reports",
+  "Feedback to Apple on beta (seed) versions of macOS"
+ ],
+ "busy": [
+  {
+   "trigger": "A panic log is present in /var/db/PanicReporter, or an ALE crash log is present in /var/db/DiagnosticsReporter.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html"
+  },
+  {
+   "trigger": "A broken symbolic link stays in /var/db/DiagnosticsReporter. The folder is never empty, so launchd starts the app again about every 10 seconds.",
+   "basis": "reported",
+   "source_url": "https://dreness.com/blog/archives/602700"
+  }
+ ],
+ "normal": "It should start only when a panic or crash log is waiting, and prompt at most twice a day. Starting and exiting every 10 seconds is a fault that one user traced to a broken link.",
+ "fixes": [
+  {
+   "step": "If it starts every 10 seconds, list /var/db/DiagnosticsReporter in Terminal. Check whether current.ale.crash is a symbolic link to a report that no longer exists. One user deleted that broken link and the restarts stopped.",
+   "risk": "Deleting needs administrator rights. If the link still points to a real report, removing it can lose the pending prompt for that crash. Confirm that the target is missing first.",
+   "basis": "reported",
+   "source_url": "https://dreness.com/blog/archives/602700"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The prompt to send feedback and diagnostic logs after a panic or serious crash would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/PanicReporter/",
+   "note": "Panic logs. A log here makes the app start.",
+   "source_url": "https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html"
+  },
+  {
+   "path": "/var/db/DiagnosticsReporter/",
+   "note": "ALE crash logs. A log here makes the app start.",
+   "source_url": "https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html"
+  },
+  {
+   "path": "/var/db/DiagnosticsReporter/current.ale.crash",
+   "note": "Seen by one user in 2023 as a symbolic link to a WindowServer report in /Library/Logs/DiagnosticReports.",
+   "source_url": "https://dreness.com/blog/archives/602700"
+  },
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.DiagnosticsReporter.plist",
+   "note": "The launchd job. In 2023 it listed the two /var/db folders as queue directories.",
+   "source_url": "https://dreness.com/blog/archives/602700"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://dreness.com/blog/archives/602700",
+   "title": "Quiesce",
+   "site": "dreness.com",
+   "date": "2023-10-09",
+   "adds": "Traces a 10-second restart loop to a broken link, with commands, log errors and the launchd job contents.",
+   "quote": "After doing this, no more Diagnostics Reporter spawning and immediately dying every 10 seconds.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html",
+   "title": "Diagnostics Reporter(8)",
+   "site": "keith.github.io",
+   "date": "2021-02-06",
+   "adds": "Copy of Apple's manual page, with the launch conditions and the limit of two prompts a day.",
+   "quote": "It is responsible for prompting the users to submit feedback and diagnostic logs on seed and internal builds.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

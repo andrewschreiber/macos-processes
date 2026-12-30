@@ -1,0 +1,62 @@
+{
+ "slug": "media-indexer",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Indexes the media in your music library for Siri, so Siri can quickly find artists, genres, composers, playlists and podcasts.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private AssistantServices framework. It has no launchd job of its own. It runs in the app sandbox, with entitlements for the Music folder, and it links Apple's iTunesLibrary framework. The description of its job comes from a Heise list of macOS Sierra processes, not from Apple.",
+ "features": [
+  "Siri",
+  "Music",
+  "Podcasts"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably building or updating its index of the media library. A large library would mean more work.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "One user on macOS Mojave reported high CPU use for minutes at a time, several times an hour. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250170530"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Siri may be slower or less able to find artists, playlists and other items in the local media library.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.siri.media-indexer/Data",
+   "note": "Sandbox container that holds its index files, as reported for macOS Sierra.",
+   "source_url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=3"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in macOS Sierra, where Heise listed it at the same path. We found no source for when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=3",
+   "title": "Die Systemprozesse von macOS Sierra",
+   "site": "heise.de",
+   "date": null,
+   "adds": "German reference list of macOS Sierra processes. It gives this process's job, index folder and path.",
+   "quote": "Indexiert für Siri Medieninhalt aus iTunes und ermöglicht Siri damit den schnellen Zugriff auf Interpreten, Genres, Komponisten, Wiedergabelisten und Podcasts.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

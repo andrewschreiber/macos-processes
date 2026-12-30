@@ -1,0 +1,35 @@
+{
+ "slug": "lockoutagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/folders/<random>/<random>/0/com.apple.lockoutagent/Enable: Per-user file. In a 2022 log, the process removed it when Screen Time was not enabled.",
+   "url": "https://github.com/MacPass/MacPass/issues/1292",
+   "verdict": "supported",
+   "why": "The pasted log, dated 2022-08-05, says \"Ended lifecycle by removing /var/folders/.../0/com.apple.lockoutagent/Enable\" and also reports \"ScreenTime is not enabled\" before exiting.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Deployment · Issue #1292 · MacPass/MacPass\" (2024-02-04) is about this process (score 1/2). Shows log output from a manual run. The issue is off topic for MacPass and closed without an answer. Quote: lockoutagent[53266:1170859] ScreenTime is not enabled",
+   "url": "https://github.com/MacPass/MacPass/issues/1292",
+   "verdict": "supported",
+   "why": "The issue, opened 2024-02-04, contains a terminal log from running /System/Library/CoreServices/lockoutagent by hand, including the message \"ScreenTime is not enabled\". The maintainer asked if it related to MacPass, got no reply, and closed it for lack of follow-up. The author's closing note is about managing an iPhone, so the process is not the stated topic.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

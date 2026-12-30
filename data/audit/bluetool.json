@@ -1,0 +1,113 @@
+{
+ "slug": "bluetool",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "bluetoothd asks it to run its built-in boot script, which includes a check for chip firmware.",
+   "url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12",
+   "verdict": "supported",
+   "why": "The page says bluetoothd sends an XPC message to BlueTool to run its internal script, and its logs show the boot script and a firmware check.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On a computer with a non-Apple Bluetooth chip, the script fails, bluetoothd quits, launchd restarts it, and the cycle repeats. Reported in 2021.",
+   "url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12",
+   "verdict": "supported",
+   "why": "The page says BlueTool returns 10 on non-native chipsets, bluetoothd terminates, launchd restarts it and the cycle continues. Logs are from June 2021.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Bluetooth can stay off with no address. This was reported on a non-Apple PC running macOS 27.3, where the stock BlueTool exited with an error.",
+   "url": "https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35",
+   "verdict": "supported",
+   "why": "The page reports Address: NULL / State: Off with the stock BlueTool exiting with code 1, on a Lenovo Yoga Slim 7x running macOS 27.3.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "bluetoothd can quit and restart repeatedly when BlueTool's boot script fails. This was reported in 2021 on unsupported Bluetooth chips.",
+   "url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12",
+   "verdict": "supported",
+   "why": "The page describes bluetoothd terminating after the boot script fails with result 10, then being restarted by launchd in a loop, on non-native chipsets in 2021.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Add BlueToolFixup by dhinakg, Pull Request #12, acidanthera/BrcmPatchRAM\" (2021-06-12) is about this process (score 2/2). Explains with logs how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail. Quote: another daemon used for updating firmware",
+   "url": "https://github.com/acidanthera/BrcmPatchRAM/pull/12",
+   "verdict": "supported",
+   "why": "The quote is on the page, the date matches, and the technical notes explain with logs how bluetoothd and BlueTool interact and why non-native chips fail.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Analysis of the iOS Bluetooth Stack: BlueTool\" (2015-12-27) is about this process (score 2/2). Detailed study of the iOS 8.4 version: its commands, service messages and hardware access. Quote: primarily responsible for acting as a bridge between the rest of the Bluetooth stack and the hardware",
+   "url": "https://www.lightbulbone.com/posts/2015/12/bluetool/",
+   "verdict": "supported",
+   "why": "The quote, title and date match. The article studies BlueTool on iOS 8.4, including commands, XPC messages and the UART link.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"starlte Bluetooth in iOS: BlueTool and bluetoothd on the kernel's com.apple.uart.bluetooth\" (2026-11-03) is about this process (score 2/2). Describes how the iOS 16.5 version selects its scripts and reaches the chip. Quote: its scripts are chosen by ProductHash, chip and module maker unless ReleaseType is Vendor/Internal",
+   "url": "https://github.com/Scion-Project/hakios-starlte/pull/44",
+   "verdict": "supported",
+   "why": "The quote is in the commit message. The page covers how BlueTool on iOS 16.5 picks its scripts and reaches the chip through a kernel control.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"fix(tools,docs): support macOS builds for bluetool/absentd and document post-install setup\" (2026-12-20) is about this process (score 1/2). Shows the stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese. Quote: Address: NULL / State: Off（原版 BlueTool exit 1）",
+   "url": "https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35",
+   "verdict": "supported",
+   "why": "The before and after table holds the quoted text, and the page gives macOS 27.3 on a Lenovo PC. BlueTool is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "memoryslotnotification",
+ "pairs": [
+  [
+   "Shows the macOS notification about memory installed in the wrong slots, known as \"Memory Modules Misconfigured\", on the Mac Pro (2019) and systems that identify as one.",
+   "Shows the \"Memory Modules Misconfigured\" notification about memory in the wrong slots on the Mac Pro (2019) and systems identifying as one."
+  ],
+  [
+   "It is a per-user launchd agent that starts at login. Apple says macOS notifies Mac Pro (2019) owners when memory modules should move to other slots for best performance, but does not name this process. The developers of RestrictEvents, a third-party kernel extension, tie that notification to this file. Its ExpansionSlotSupport framework and notification entitlements fit that role.",
+   "This per-user launchd agent starts at login. Apple describes the notification without naming this process; the developers of RestrictEvents, a third-party kernel extension, tie it to this file, and its ExpansionSlotSupport framework and notification entitlements fit."
+  ],
+  [
+   "On a real Mac Pro (2019), the notification means macOS recommends other slots for the installed modules. On a virtual machine that identifies as MacPro7,1, one VM project calls the warning cosmetic.",
+   "On a real Mac Pro (2019), macOS recommends other slots for best performance. On a virtual machine that identifies as MacPro7,1, one VM project calls the warning cosmetic."
+  ],
+  [
+   "On a Mac Pro (2019), move the memory modules to the slots that macOS recommends. Apple says a 6 or 12 module configuration gives maximum performance.",
+   "On a Mac Pro (2019), move the modules to the slots macOS recommends. Apple says 6 or 12 modules give maximum performance."
+  ],
+  [
+   "This is hardware work. Apple says you cannot mix R-DIMMs and LR-DIMMs, and LR-DIMMs of mixed capacities stop the computer from starting up.",
+   "Hardware work. Apple says you cannot mix R-DIMMs and LR-DIMMs, and LR-DIMMs of mixed capacities prevent startup."
+  ],
+  [
+   "In a VMware virtual machine that identifies as MacPro7,1, check that the VM configuration also sets a board-id for that model. One user reported that the message stopped after adding it.",
+   "In a VMware VM that identifies as MacPro7,1, check that the configuration also sets that model's board-id. One user reported that adding it stopped the message."
+  ],
+  [
+   "One user's result on ESX 9.1 with a Sequoia guest. Changing the identity of a VM can affect services tied to that identity.",
+   "One user's result on ESX 9.1 with a Sequoia guest. Changing a VM's identity can affect services tied to it."
+  ],
+  [
+   "New notifications about memory slot configuration do not appear. A VM project that blocks this process says notifications already delivered stay until cleared.",
+   "New memory slot notifications do not appear. A VM project that blocks this process says delivered ones stay until cleared."
+  ],
+  [
+   "Apple's slot layouts, supported module types, and how to check memory status.",
+   "Apple's slot layouts, supported module types, and memory status check."
+  ],
+  [
+   "Names this file's full path and the preference domain that holds the memory badge count.",
+   "Gives this file's full path and the preference domain holding the memory badge count."
+  ],
+  [
+   "The FAQ explains why Proxmox VMs that identify as MacPro7,1 show the warning.",
+   "The FAQ explains why Proxmox VMs identifying as MacPro7,1 show the warning."
+  ],
+  [
+   "Shows screenshots of the notification and the matching About This Mac error on non-Apple hardware.",
+   "Screenshots of the notification and the matching About This Mac error on non-Apple hardware."
+  ]
+ ]
+}

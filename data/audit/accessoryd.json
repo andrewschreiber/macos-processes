@@ -1,0 +1,61 @@
+{
+ "slug": "accessoryd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On iOS, a developer found that CoreAccessories could not open its transport server when this job was disabled, so accessory identification could not start. This was not tested on a Mac.",
+   "url": "https://github.com/tiann/iDroid/pull/2707",
+   "verdict": "supported",
+   "why": "The PR says the base disabled com.apple.accessoryd, that CoreAccessories 'cannot open its transport server', and that the connection fails 'before identification can start'. The test was iOS 27.2.1 run by iDroid on a Xiaomi Android phone, not on Apple hardware. No Mac test is mentioned.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-132467, CoreAccessories, An app may be able to cause unexpected system termination or corrupt process memory. Apple names the component, not accessoryd itself., fixed in macOS Golden Gate 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The macOS Golden Gate 27.3 page lists CVE-2026-132467 under CoreAccessories with the same impact text. The entry names the component, not accessoryd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"location: let iOS use connected GPS accessories alongside Android location\" (2026-12-16) is about this process (score 1/2). Shows on iOS how accessoryd's Mach services are needed before an iAP2 accessory can be identified. Quote: A virtual iAP2 receiver needs accessoryd even without a USB device.",
+   "url": "https://github.com/tiann/iDroid/pull/2707",
+   "verdict": "supported",
+   "why": "The quote is in the commit message, which also says that with the Mach services pruned the connection fails before identification can start. The PR is mainly about GPS location, and accessoryd is one of its subjects. The iOS system ran on an Android phone through iDroid.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"EASession(accessory:forProtocol:) always returns nil — MFI accessory iAP2\" (2026-04) is about this process (score 0/2). An accessory developer uses the accessoryd-packets log from a sysdiagnose to debug a failed session. Quote: We captured a sysdiagnose on-device and analysed the accessoryd-packets log.",
+   "url": "https://developer.apple.com/forums/thread/819144",
+   "verdict": "supported",
+   "why": "The quote is in the original post, and the description is fair. The process appears only in the log name accessoryd-packets. The forum shows the post date as March 2026, not the listed 2026-04.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

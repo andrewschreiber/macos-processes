@@ -1,0 +1,41 @@
+{
+ "slug": "kuncd",
+ "pairs": [
+  [
+   "Shows notices and alerts on behalf of code running in the kernel, such as kernel extensions. It also starts user-space helper tools when the kernel asks.",
+   "Shows notices and alerts for kernel code, such as kernel extensions, and starts user-space helper tools at the kernel's request."
+  ],
+  [
+   "This is the Kernel User Notification Center daemon. It runs as root, and launchd starts it on demand when a request arrives from the kernel. Apple's published kernel source has the other side: functions that send notices, alerts and execute requests to a user-level daemon. Apple's man page calls it an unsupported command whose behavior may change without notice.",
+   "The Kernel User Notification Center daemon runs as root and is started on demand by launchd. Apple's man page calls it an unsupported command whose behavior may change without notice."
+  ],
+  [
+   "The man page says kuncd was introduced in Mac OS X 10.3.",
+   "The man page says it was introduced in Mac OS X 10.3."
+  ],
+  [
+   "It is normal for it to appear briefly and then go away. The man page says it starts when the kernel sends a request and exits 15 seconds after the last request is processed.",
+   "It normally appears briefly: the man page says it starts on a kernel request and exits 15 seconds after the last one is processed."
+  ],
+  [
+   "Software in the kernel asks to show a notice or alert, or to run a helper tool. The request makes launchd start the daemon.",
+   "Kernel software asks to show a notice or alert, or to run a helper tool."
+  ],
+  [
+   "Notices and alerts that kernel code sends through this daemon would probably not appear.",
+   "Notices and alerts from kernel code would probably not appear."
+  ],
+  [
+   "Helper tools that the kernel asks this daemon to run would probably not start.",
+   "Helper tools that the kernel asks it to run would probably not start."
+  ],
+  [
+   "After a SIGTERM, the man page says the daemon unregisters from launchd and does not run again until it is reregistered.",
+   "The man page says that after a SIGTERM it unregisters from launchd and does not run again until reregistered."
+  ],
+  [
+   "Apple's kernel source for the calls that send notices, alerts and execute requests to the user-level daemon.",
+   "Apple's kernel source for the calls that send notices, alerts and execute requests to the daemon."
+  ]
+ ]
+}

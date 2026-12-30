@@ -1,0 +1,29 @@
+{
+ "slug": "servicespaymentangel",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Supports payment screens for Apple Media Services on macOS. Its man page calls it the \"Apple Media Services payment UI angel.\"",
+ "summary_basis": "documented",
+ "role": "launchd manages it as an angel, and it runs as the logged-in user. The man page says it takes no arguments and that users should not launch it manually. It runs in the app sandbox and links Apple's AppleMediaServices and JetEngine frameworks. Apple does not say which apps or purchase steps call it.",
+ "features": [
+  "Apple Media Services payments"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the payment screens that Apple Media Services shows. No source says which purchases would be affected.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 27.2.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

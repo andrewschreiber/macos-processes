@@ -1,0 +1,85 @@
+{
+ "slug": "sharedfilelistd",
+ "pairs": [
+  [
+   "Keeps the lists of recent and favorite items on a Mac: Recent Items in the Apple menu, Open Recent in apps, and part of the Finder sidebar.",
+   "Keeps lists of recent and favorite items: Recent Items in the Apple menu, Open Recent in apps, and part of the Finder sidebar."
+  ],
+  [
+   "It manages lists of documents, applications and volumes, and stores them as files in the user's Library folder. launchd defines both a per-user agent and a root daemon, so two copies can be present. Its entitlements cover the protected storage for these lists and adding security scope to bookmarks. The man page points to sfltool as the related command.",
+   "The lists also cover volumes, and its entitlements include access to their protected storage and adding security scope to bookmarks. The man page points to sfltool as the related command."
+  ],
+  [
+   "A 2017 article describes it in macOS Sierra, when the lists used the .sfl extension. A script for macOS 10.13 uses .sfl2, and a user found .sfl3 on macOS Sequoia. The man page is dated May 10, 2018.",
+   "The lists used the .sfl extension in macOS Sierra (2017 article), .sfl2 in a script for macOS 10.13, and .sfl3 on macOS Sequoia, as one user found. The man page is dated May 10, 2018."
+  ],
+  [
+   "Finder hangs with this process near 100% CPU, mostly when an Open or Save dialog was used with a network share. One user's report.",
+   "One user reported Finder hangs with this process near 100% CPU, mostly after using an Open or Save dialog with a network share."
+  ],
+  [
+   "Finder freezes for about 30 seconds at login on High Sierra while this process is above 100% CPU, then its CPU use drops.",
+   "Finder freezes for about 30 seconds at login on High Sierra, with this process above 100% CPU until its use drops."
+  ],
+  [
+   "If Recent Items stay empty or stop updating, run: killall sharedfilelistd. launchd starts it again.",
+   "If Recent Items stay empty or stop updating, run: killall sharedfilelistd. launchd restarts it."
+  ],
+  [
+   "It may not repair the list files, so the fault can return. The article that describes this prefers a full restart of the Mac.",
+   "It may not repair the list files, so the fault can return. The source article prefers a full restart of the Mac."
+  ],
+  [
+   "If one app keeps showing old recent files, quit the app, delete only that app's list file in the com.apple.sharedfilelist folder, then run: killall sharedfilelistd.",
+   "If one app keeps showing old recent files, quit it, delete only its list file in the com.apple.sharedfilelist folder, then run: killall sharedfilelistd."
+  ],
+  [
+   "That app loses its recent documents list. Without the killall step, the file was reported to come back. Do not delete the whole folder, which also holds other lists.",
+   "That app loses its recent documents list. Without killall, the file reportedly came back. Do not delete the whole folder, which holds other lists."
+  ],
+  [
+   "The entries in the Recent Items menu are removed.",
+   "Removes the Recent Items entries."
+  ],
+  [
+   "To change how many items are kept, open System Settings > Menu Bar and set the number next to \"Recent documents, applications, and servers\".",
+   "To change how many items are kept, set the number next to \"Recent documents, applications, and servers\" in System Settings > Menu Bar."
+  ],
+  [
+   "A lower number means that older entries are no longer listed.",
+   "A lower number drops older entries."
+  ],
+  [
+   "Recent Items in the Apple menu and Open Recent in apps would probably stop updating or appear empty.",
+   "Recent Items and Open Recent would probably stop updating or appear empty."
+  ],
+  [
+   "The parts of the Finder sidebar that it stores would probably not load or save changes.",
+   "Its parts of the Finder sidebar would probably not load or save changes."
+  ],
+  [
+   "The stored lists, as named in the man page. They can reveal which files and servers a user opened.",
+   "The stored lists, as named in the man page, which can reveal the files and servers a user opened."
+  ],
+  [
+   "Recent documents, one list per app. In macOS Sierra the records had no dates and could be very old, because a list is only maintained when its app is open.",
+   "Recent documents, one list per app. In macOS Sierra, records had no dates and could be very old, because a list is only maintained while its app is open."
+  ],
+  [
+   "The launchd job for the per-user agent. System Integrity Protection guards it.",
+   "The per-user agent's launchd job, guarded by System Integrity Protection."
+  ],
+  [
+   "Explains how the lists are updated and trimmed, how to find their log entries, and one case of failure.",
+   "How lists are updated and trimmed, how to find their log entries, and one failure case."
+  ],
+  [
+   "A report of high CPU use at startup on Catalina, narrowed down to one user account.",
+   "Report of high CPU use at startup on Catalina, narrowed to one user account."
+  ],
+  [
+   "A report that links Finder hangs to Open and Save dialogs on network shares.",
+   "Report linking Finder hangs to Open and Save dialogs on network shares."
+  ]
+ ]
+}

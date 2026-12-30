@@ -1,0 +1,81 @@
+{
+ "slug": "itunescloudd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles the cloud side of Apple's Music app: the synced music library, subscription status and reports of what was played.",
+ "summary_basis": "inferred",
+ "role": "It is a launch agent inside Apple's private iTunesCloud framework and runs as the logged-in user. Its launchd job registers services named for music subscription status, library authorization tokens, play activity and in-app messages. It also registers for Apple push notifications and for messages through Apple's device-to-device messaging system (IDS). Apple has no man page for it, and no Apple description of it was found.",
+ "features": [
+  "Music app",
+  "Apple Music subscription",
+  "Sync Library",
+  "iTunes Match"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a music library sync, for example after Sync Library is turned on or a large library changes.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably an Apple push notification or a message from another of the user's devices. Its launchd job has services for both.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Open Music and look at the bottom of the sidebar for Updating Cloud Library. If it is there, a library sync is still running, which may explain activity in this process.",
+   "risk": "None. This is only a check.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/HT204925"
+  },
+  {
+   "step": "If you do not need your music library on other devices, turn off Sync Library in Music > Settings > General. This may reduce its work, but it is not known to stop the process.",
+   "risk": "Your library no longer syncs with your other devices. Songs that exist only in the cloud may become unavailable on this Mac, so back up the library first.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/HT204925"
+  }
+ ],
+ "setting": "Music > Settings > General > Sync Library. This turns off library syncing, not the whole process.",
+ "breaks": [
+  {
+   "what": "Probably Sync Library: cloud library changes would not reach this Mac or leave it.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably Apple Music subscription checks and play activity reports, because its launchd job provides services with those names.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's media services for the cloud music library and subscription status, and uses Apple push notifications. No list of its hosts from Apple was found.",
+ "mdm": [
+  {
+   "key": "allowMusicService (com.apple.applicationaccess)",
+   "effect": "If false, the system disables the Music service and the Music app reverts to classic mode. macOS 10.12 and later. Apple does not say whether this stops itunescloudd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "One user blocked many Apple services, this one included, and noticed no critical loss. No effect specific to it is given.",
+   "quote": "itunescloudd com.apple.itunescloudd /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

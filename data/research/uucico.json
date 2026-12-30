@@ -1,0 +1,150 @@
+{
+ "slug": "uucico",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Transfers files and remote command requests between computers over UUCP, an old Unix-to-Unix copy system. Its background service is off by default in macOS.",
+ "summary_basis": "documented",
+ "role": "It handles requests queued by the uucp and uux commands. In master mode it calls a remote system, and in slave mode, the default, it accepts a call. When it ends, it normally starts uuxqt, which runs the work orders that arrived. Apple's published launchd job is marked disabled; when enabled, launchd listens on the uucp service port and starts uucico with a login prompt.",
+ "features": [
+  "uucp command",
+  "uux command",
+  "uuxqt"
+ ],
+ "busy": [
+  {
+   "trigger": "Someone or a script ran uucp or uux without the -r option, which starts uucico to transfer the queued work.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "A crontab entry starts it periodically to call other systems.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "The com.apple.uucp job was enabled and another system connected to the uucp service port.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/uucp/main/com.apple.uucp.plist"
+  },
+  {
+   "trigger": "It was started with -e or --loop, which keeps it running and in control of a port until it is killed.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "The UUCP service is disabled at startup by default. If uucico runs on a Mac where nobody set up UUCP, find out what started it: a uucp or uux command, a cron entry, or an enabled com.apple.uucp job.",
+ "fixes": [
+  {
+   "step": "If you do not use UUCP but the service is active, run: sudo launchctl bootout system/com.apple.uucp, then sudo launchctl disable system/com.apple.uucp.",
+   "risk": "Other systems can no longer start UUCP sessions with this Mac through launchd. A restart may be needed.",
+   "basis": "reported",
+   "source_url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277089"
+  },
+  {
+   "step": "If calls started by uucp or uuto fail, queue the work with -r, then run uucico as the _uucp user.",
+   "risk": "Queued files wait until uucico is run. This was reported on macOS Catalina and may differ on newer versions.",
+   "basis": "reported",
+   "source_url": "https://groups.google.com/g/comp.mail.uucp/c/7Y6wXnbESoE"
+  },
+  {
+   "step": "If uucico refuses to retry after a failed call, use uucico -S with the system name to call it without the required wait.",
+   "risk": "It skips the configured retry delay, so repeated use can keep calling a system that is not answering.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "setting": "sudo launchctl disable system/com.apple.uucp (this is already the default state)",
+ "breaks": [
+  {
+   "what": "Files and commands queued by uucp and uux stay in the queue and are not sent.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Other systems cannot deliver UUCP files or work orders to this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/etc/uucp",
+   "note": "Configuration folder. Apple's build installs the passwd, port and sys files here.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/uucp/main/Makefile"
+  },
+  {
+   "path": "/private/var/spool/uucp",
+   "note": "Spool folder for UUCP work, owned by the _uucp user.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/uucp/main/Makefile"
+  },
+  {
+   "path": "/private/var/log/uucp",
+   "note": "Log folder, owned by the _uucp user.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/uucp/main/Makefile"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.uucp.plist",
+   "note": "The launchd job. Apple's published copy is marked disabled.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/uucp/main/Makefile"
+  }
+ ],
+ "network": "It connects to the remote UUCP systems that an administrator configured. If the com.apple.uucp job is enabled, launchd accepts incoming connections on the uucp service port and hands them to uucico.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277089",
+   "title": "The macOS system must disable Unix-to-Unix Copy Protocol (UUCP) service",
+   "site": "STIG Viewer",
+   "date": "2026",
+   "adds": "Gives audit commands that check whether the UUCP service is enabled or running on macOS 26, with the compliance reason.",
+   "quote": "Note: UUCP service is disabled at startup by default with macOS.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://classiccmp.org/pipermail/cctech/2020-July/044809.html",
+   "title": "UUCP on macOS / *BSD",
+   "site": "classiccmp.org cctech list",
+   "date": "2020-07-01",
+   "adds": "Explains the launchd route for a UUCP node and a protection problem with the configuration files in macOS 10.14 and 10.15.",
+   "quote": "you'll want to enable the com.apple.uucp service, which will ensure uucico is run for you by the system",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://classiccmp.org/pipermail/cctech/2020-June/044746.html",
+   "title": "UUCP on macOS / *BSD",
+   "site": "classiccmp.org cctech list",
+   "date": "2020-06-28",
+   "adds": "First-hand report of failed UUCP calls over SSH on a Mac, with a comparison of binary permissions against Linux.",
+   "quote": "I'm working on adding a macOS X system to my micro UUCP network and running into some problems.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/uucp",
+   "title": "apple-oss-distributions/uucp",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Apple's published source for the UUCP tools, including the launchd job and default configuration files.",
+   "quote": "com.apple.uucp.plist",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

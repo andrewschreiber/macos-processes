@@ -1,0 +1,17 @@
+{
+ "slug": "appplaceholdersyncd",
+ "pairs": [
+  [
+   "Syncs basic app information between your devices so that your Mac can show the icons of apps installed on your other devices.",
+   "Syncs basic app information between your devices so your Mac can show icons of apps installed on the others."
+  ],
+  [
+   "Apple's man page says it syncs a minimally sized \"placeholder\" for each app, not the app itself. The placeholder holds enough information to register the app with LaunchServices and to draw its icon. It runs as a launchd agent for the logged-in user and starts at load. Its entitlements show that it is a data provider for Apple's private replicator system.",
+   "Apple's man page says it syncs a minimally sized \"placeholder\" for each app, not the app itself, with enough information to register it with LaunchServices and draw its icon. It is a launchd agent for the logged-in user, starts at load, and its entitlements show it is a data provider for Apple's private replicator system."
+  ],
+  [
+   "Icons of apps installed on your other devices may be missing or out of date, because this agent supplies the data for them.",
+   "Icons of apps on your other devices may be missing or out of date."
+  ]
+ ]
+}

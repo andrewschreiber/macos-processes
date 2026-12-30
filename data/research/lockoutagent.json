@@ -1,0 +1,43 @@
+{
+ "slug": "lockoutagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps enforce Screen Time and managed app restrictions in the user's session, by checking which apps policy allows. Apple does not describe it publicly.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. Its entitlements cover Screen Time, Screen Time settings, managed settings and device management policy. In a 2022 log from a manual run, it requested policy for a list of app bundle IDs, reported that Screen Time was not enabled, and exited. One entitlement also names a Screen Time agent role in SkyLight, so it probably takes part in blocking app windows, but no source confirms this.",
+ "features": [
+  "Screen Time"
+ ],
+ "busy": [],
+ "normal": "In one 2022 log from a manual run with Screen Time off, it wrote \\\"ScreenTime is not enabled\\\" and exited about one second after its first message. A short run like that matches the only published log.",
+ "fixes": [],
+ "setting": "System Settings > Screen Time > App & Website Activity (off). This turns off Screen Time tracking, downtime and app limits. No source confirms that it stops lockoutagent from starting.",
+ "breaks": [],
+ "files": [
+  {
+   "path": "/var/folders/<random>/<random>/0/com.apple.lockoutagent/Enable",
+   "note": "Per-user file. In a 2022 log, the process removed it when Screen Time was not enabled.",
+   "source_url": "https://github.com/MacPass/MacPass/issues/1292"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Present since at least macOS 10.15 Catalina: a list of launchd services generated on that version includes com.apple.lockoutagent.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/MacPass/MacPass/issues/1292",
+   "title": "Deployment · Issue #1292 · MacPass/MacPass",
+   "site": "GitHub",
+   "date": "2024-02-04",
+   "adds": "Shows log output from a manual run. The issue is off topic for MacPass and closed without an answer.",
+   "quote": "lockoutagent[53266:1170859] ScreenTime is not enabled",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

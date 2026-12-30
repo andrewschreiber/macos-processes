@@ -1,0 +1,65 @@
+{
+ "slug": "com.apple.bkagentservice",
+ "pairs": [
+  [
+   "Background helper for Apple Books. Its container holds the Books library on disk, and Books shows its errors when a book fails to open.",
+   "Background helper for Apple Books. Its container holds the Books library, and Books shows its errors when a book fails to open."
+  ],
+  [
+   "It is an XPC service inside Apple's private BookKit framework, and it runs in the app sandbox. Its entitlements cover iCloud containers, the book store part of CommerceKit, and FairPlay (fpsd). This suggests that it handles purchased books, book downloads and iCloud storage for Books. Apple does not document the process.",
+   "This sandboxed XPC service in Apple's private BookKit framework has entitlements for iCloud containers, the book store part of CommerceKit, and FairPlay (fpsd), which suggests that it handles purchases, downloads and iCloud storage for Books. Apple does not document it."
+  ],
+  [
+   "It is at least as old as OS X El Capitan: a user reported it running on 10.11.6. When it first appeared is not known.",
+   "A user reported it running on OS X El Capitan 10.11.6; when it first appeared is not known."
+  ],
+  [
+   "Probably iCloud and Apple's book store, judging by its entitlements. No source found lists the hosts that it contacts.",
+   "Probably iCloud and Apple's book store, judging by its entitlements; no source found lists the hosts."
+  ],
+  [
+   "Signing out of a user account. One user on OS X 10.11.6 saw it pass 100% CPU after each sign-out. It sometimes stopped after a few minutes. No cause was confirmed.",
+   "One user on OS X 10.11.6 saw it pass 100% CPU after each sign-out from a user account, sometimes stopping after a few minutes. No cause was confirmed."
+  ],
+  [
+   "The folder sits inside the Books library. Keep the moved files until your books open, and do not touch the Books folder next to it.",
+   "Keep the moved files until your books open, and do not touch the Books folder next to Updates."
+  ],
+  [
+   "If the error stays: quit Books, select com.apple.BKAgentService in Activity Monitor, quit it, then open Books again.",
+   "If the error stays: quit Books, quit com.apple.BKAgentService in Activity Monitor, then reopen Books."
+  ],
+  [
+   "Quitting it may interrupt a book download or sync that is in progress.",
+   "May interrupt a book download or sync."
+  ],
+  [
+   "Opening books in Apple Books would probably fail, because Books reports this service's errors when a book does not open.",
+   "Opening books in Apple Books would probably fail."
+  ],
+  [
+   "Book files and Books.plist. Changing, renaming or deleting items here in Finder may break the Books library.",
+   "Book files and Books.plist. Changing, renaming or deleting items here may break the Books library."
+  ],
+  [
+   "Files left here have been linked to error 8 when opening books.",
+   "Files left here have been linked to error 8."
+  ],
+  [
+   "Full steps for error 8 when books do not open.",
+   "Full steps for error 8."
+  ],
+  [
+   "High CPU after sign-out, with a log line about the com.apple.bird service. No confirmed fix.",
+   "High CPU after sign-out, with a log line about com.apple.bird. No confirmed fix."
+  ],
+  [
+   "How to archive and restore the Books containers, and why the username and Books version must match.",
+   "How to archive and restore the Books containers, and why username and Books version must match."
+  ],
+  [
+   "Shows how to find book files in the container, with a warning about changing them.",
+   "How to find book files in the container, with a warning about changing them."
+  ]
+ ]
+}

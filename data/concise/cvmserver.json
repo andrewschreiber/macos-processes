@@ -1,0 +1,45 @@
+{
+ "slug": "cvmserver",
+ "pairs": [
+  [
+   "Compiles OpenGL shaders into native code when an app draws OpenGL on the CPU instead of the graphics chip. It is a system daemon that runs as root.",
+   "Root system daemon that compiles OpenGL shaders into native code when an app draws OpenGL on the CPU."
+  ],
+  [
+   "Apple's man page calls it the Core Virtual Machine Server and says only that it handles generic task execution in a slave process. Researchers at Theori describe the practical job: a program hands over shader compilation and gets the compiled code back as executable memory pages. Its entitlements allow just-in-time code, which fits that job. Trend Micro also names the OpenCL framework as a frequent client.",
+   "Apple's man page says only that the Core Virtual Machine Server handles generic task execution in a slave process. Theori researchers say it returns compiled code as executable memory pages, which fits its just-in-time entitlements, and Trend Micro names the OpenCL framework as a frequent client."
+  ],
+  [
+   "The man page says CVMServer first appeared in Mac OS X 10.6. In February 2021, WebKit removed web content processes' access to its Mach service when the GPU Process is enabled.",
+   "It first appeared in Mac OS X 10.6, per the man page. In February 2021, WebKit removed web content processes' access to its Mach service when the GPU Process is enabled."
+  ],
+  [
+   "A program renders OpenGL shaders on the CPU and sends them to CVMServer to compile.",
+   "A program renders OpenGL shaders on the CPU and has CVMServer compile them."
+  ],
+  [
+   "For repeated CVMServer crash reports on macOS 11 with an M1 Mac, turn off the screen saver. Some users said the crashes stopped; another said the screen saver was not involved.",
+   "For repeated CVMServer crash reports on macOS 11 with an M1 Mac, turn off the screen saver. Some users said this stopped the crashes; another said it was not involved."
+  ],
+  [
+   "You lose the screen saver. Keep the display sleep and lock settings on so the Mac still locks. This is not a confirmed fix.",
+   "Not a confirmed fix. No screen saver; keep display sleep and lock settings on so the Mac still locks."
+  ],
+  [
+   "Programs that render OpenGL shaders on the CPU would probably fail to compile them.",
+   "Programs would probably fail to compile OpenGL shaders rendered on the CPU."
+  ],
+  [
+   "Ties CVE-2021-30832 to the CVMServer daemon and gives the disclosure dates.",
+   "Ties CVE-2021-30832 to CVMServer and gives the disclosure dates."
+  ],
+  [
+   "Ties CVE-2021-30724 to the CVMServer daemon and explains the type of flaw.",
+   "Ties CVE-2021-30724 to CVMServer and explains the flaw type."
+  ],
+  [
+   "Shows when WebKit cut web content processes off from this service.",
+   "Dates WebKit's cutoff of web content processes."
+  ]
+ ]
+}

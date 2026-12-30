@@ -1,0 +1,109 @@
+{
+ "slug": "softwareupdated-mobilesoftwareupdate",
+ "pairs": [
+  [
+   "Apple's macOS Software Update daemon. This copy lives in the MobileSoftwareUpdate framework and probably handles the preparation and installation of system updates.",
+   "Apple's Software Update daemon; this copy, in the MobileSoftwareUpdate framework, probably prepares and installs system updates."
+  ],
+  [
+   "macOS has two programs named softwareupdated. The other one is inside Software Update.app in CoreServices, and most articles and logs do not say which one they mean. This copy starts at load, runs as the _softwareupdate user and offers the service com.apple.mobile.softwareupdated. Its entitlements cover the Update volume, APFS space allocation, trust caches and system NVRAM, which fits work on system updates. Apple's man page calls softwareupdated the main daemon responsible for running software updates.",
+   "The other softwareupdated is inside Software Update.app in CoreServices, and most articles and logs do not say which one they mean. This copy starts at load, runs as _softwareupdate, offers the service com.apple.mobile.softwareupdated, and has entitlements for the Update volume, APFS space allocation, trust caches and system NVRAM."
+  ],
+  [
+   "The iOS and tvOS update daemon has the same name and also runs from the Support folder of MobileSoftwareUpdate.framework, according to the *OS Internals book site. No source found says when this copy came to macOS.",
+   "The iOS and tvOS update daemon has the same name and framework Support folder, according to the *OS Internals book site. No source found says when this copy came to macOS."
+  ],
+  [
+   "High CPU from softwareupdated or related processes, together with disk activity, is a sign that an update is still being prepared, even if the progress bar does not move. This was reported for the macOS 26.4 update.",
+   "High CPU from softwareupdated or related processes, with disk activity, is a sign that an update is still being prepared, as reported for macOS 26.4."
+  ],
+  [
+   "System Settings > General > Software Update > Info button next to Automatic Updates. These switches control automatic download and installation. No source found says that they stop the daemon.",
+   "System Settings > General > Software Update > Info button next to Automatic Updates. No source found says that these switches stop the daemon."
+  ],
+  [
+   "It has the network client entitlement. For macOS updates in general, Apple lists hosts such as gdmf.apple.com and mesu.apple.com (catalogs), gs.apple.com (updates) and updates.cdn-apple.com (downloads). No source found says which of them this copy contacts itself.",
+   "It has the network client entitlement. For macOS updates in general, Apple lists hosts such as gdmf.apple.com and mesu.apple.com (catalogs), gs.apple.com (updates) and updates.cdn-apple.com (downloads); no source found says which this copy contacts."
+  ],
+  [
+   "Verifying and preparing a downloaded macOS update. In the macOS 26.4 update, this went on for about 12 minutes while the progress bar seemed frozen.",
+   "Verifying and preparing a downloaded macOS update, which took about 12 minutes for macOS 26.4 while the progress bar seemed frozen."
+  ],
+  [
+   "Clean-up after an update. A log from a macOS 26 update shows softwareupdated starting a few minutes after the reboot to finish the sequence. The source does not say which copy.",
+   "Clean-up after an update. A macOS 26 update log shows softwareupdated, copy not specified, starting a few minutes after the reboot to finish the sequence."
+  ],
+  [
+   "If an update seems frozen during preparation, look in Activity Monitor for CPU and disk activity from softwareupdated or related processes. If you see it, let the update finish.",
+   "If an update seems frozen during preparation, let it finish if Activity Monitor shows CPU and disk activity from softwareupdated or related processes."
+  ],
+  [
+   "If an update fails to install, run softwareupdate -ia --include-config-data in Terminal to see the error messages.",
+   "If an update fails to install, run softwareupdate -ia --include-config-data in Terminal to see the errors."
+  ],
+  [
+   "This is not a read-only check. It installs all available updates.",
+   "Not read-only: it installs all available updates."
+  ],
+  [
+   "If updates are not found and your network uses a Content Caching server, check that server and restart it if it is not working properly.",
+   "If updates are not found and your network uses a Content Caching server, check it and restart it if it is not working properly."
+  ],
+  [
+   "Other devices lose the cache while the server restarts.",
+   "Other devices lose the cache during the restart."
+  ],
+  [
+   "Preparing and installing macOS updates would probably fail, so the Mac would miss security fixes.",
+   "macOS updates would probably fail to prepare and install, so the Mac would miss security fixes."
+  ],
+  [
+   "Destination of macOS update downloads, seen in a macOS 26 update log.",
+   "Destination of macOS update downloads, per a macOS 26 update log."
+  ],
+  [
+   "Update volume. A macOS 26 update log shows its contents in use during preparation.",
+   "Update volume, in use during preparation in a macOS 26 update log."
+  ],
+  [
+   "Download, InstallOSUpdates and InstallSecurityUpdates can each be Allowed, AlwaysOn or AlwaysOff. They control automatic download and installation, not the daemon itself.",
+   "Download, InstallOSUpdates and InstallSecurityUpdates can each be Allowed, AlwaysOn or AlwaysOff. They do not control the daemon itself."
+  ],
+  [
+   "MajorPeriodInDays, MinorPeriodInDays and SystemPeriodInDays delay when upgrades, updates and non-OS updates are shown, by 1 to 90 days.",
+   "MajorPeriodInDays, MinorPeriodInDays and SystemPeriodInDays delay showing upgrades, updates and non-OS updates by 1 to 90 days."
+  ],
+  [
+   "If false, only administrators can perform updates and upgrades. The default is true.",
+   "If false, only administrators can update or upgrade. The default is true."
+  ],
+  [
+   "Explains why the progress bar stalls while preparation continues, and why to wait.",
+   "Explains why the progress bar stalls during preparation and why to wait."
+  ],
+  [
+   "Log-based timeline of a full update, with the space it needs and the part played by UpdateBrainService.",
+   "Log-based timeline of a full update, with the space needed and the role of UpdateBrainService."
+  ],
+  [
+   "Shows how to read the state machine entries that softwareupdated writes to the unified log.",
+   "Shows how to read softwareupdated's state machine entries in the unified log."
+  ],
+  [
+   "Covers the update catalog, the role of mobileassetd and the stages behind the progress bar.",
+   "Covers the update catalog, mobileassetd's role and the stages behind the progress bar."
+  ],
+  [
+   "Names both softwareupdated copies among the processes blocked in Little Snitch, and shows the resulting Software Update error.",
+   "Names both softwareupdated copies among processes blocked in Little Snitch and shows the resulting error."
+  ],
+  [
+   "Describes the macOS daemon in Software Update.app, the iOS daemon in the MobileSoftwareUpdate framework, and the UpdateBrain asset.",
+   "Describes the macOS daemon in Software Update.app, the iOS daemon in MobileSoftwareUpdate, and the UpdateBrain asset."
+  ],
+  [
+   "Step-by-step help for updates that are not found or do not install.",
+   "Steps for updates that are not found or do not install."
+  ]
+ ]
+}

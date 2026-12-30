@@ -1,0 +1,149 @@
+{
+ "slug": "usbsmartcardreaderd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's built-in driver for USB smart card readers. It lets macOS and apps talk to CCID readers and to security keys that act as smart cards.",
+ "summary_basis": "reported",
+ "role": "It is a CryptoTokenKit slot driver that launchd runs as root. An Apple engineer says Apple's CCID driver uses the IOUSBHost framework to talk to the device. One developer found that it claims every CCID interface as soon as a reader is plugged in, so other programs cannot open that interface directly. macOS also ships an older open source CCID driver, which can be selected instead.",
+ "features": [
+  "USB smart card readers",
+  "Smart card login",
+  "YubiKey PIV and OpenPGP smart card functions",
+  "Apps that use CryptoTokenKit or PC/SC"
+ ],
+ "busy": [
+  {
+   "trigger": "A USB smart card reader, or a security key with a smart card interface, is plugged in. launchd then starts the daemon.",
+   "basis": "reported",
+   "source_url": "https://github.com/alc6/ccid-rs"
+  }
+ ],
+ "normal": "One developer's tests on macOS 27.2 found that launchd starts it only when a CCID interface appears. Seeing it after you plug in a reader or a YubiKey fits that behavior.",
+ "fixes": [
+  {
+   "step": "If a reader or card fails with Apple's driver, switch to the bundled open source driver: sudo defaults write /Library/Preferences/com.apple.security.smartcard useIFDCCID -bool yes. Unplug the reader, restart, then plug it in again.",
+   "risk": "Changes the reader driver for the whole Mac. The bundled version was reported as 1.5.1, unchanged since Sonoma. To go back, set the key to no, restart and replug the reader.",
+   "basis": "reported",
+   "source_url": "https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue"
+  },
+  {
+   "step": "If you need Secure PIN Entry on a pinpad reader, use the open source CCID driver instead of Apple's. Its author recommends this for macOS 27.",
+   "risk": "Affects every reader on the Mac, so test smart card login and signing before you rely on it.",
+   "basis": "reported",
+   "source_url": "https://blog.apdu.fr/posts/2026/09/macos-golden-gate-and-smart-cards-status/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "While it is stopped, CCID readers have no smart card support in macOS. CryptoTokenKit and PC/SC apps, smart card login and YubiKey PIV stop working until it returns.",
+   "basis": "reported",
+   "source_url": "https://github.com/alc6/ccid-rs"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.security.smartcard.plist",
+   "note": "Holds the useIFDCCID key that selects the driver. If the key does not exist, Apple's driver is used, except on macOS 14.1, where the default was reported as reversed.",
+   "source_url": "https://blog.apdu.fr/posts/2023/11/apple-own-ccid-driver-in-sonoma/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The CCID driver's author reports that Apple's driver was present but off by default in macOS 13. It became the default in 14.0 and was off again in 14.1. He reports it as the default in macOS 26 and 27.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://blog.apdu.fr/posts/2023/11/apple-own-ccid-driver-in-sonoma/",
+   "title": "Apple's own CCID driver in Sonoma",
+   "site": "blog.apdu.fr",
+   "date": "2023-11-13",
+   "adds": "The author of the open source driver compares both drivers and shows how to check, switch and log them.",
+   "quote": "In this version the Apple CCID driver is no more enabled by default and my CCID driver is enabled instead.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://blog.apdu.fr/posts/2026/09/macos-golden-gate-and-smart-cards-status/",
+   "title": "macOS Golden Gate and smart cards status",
+   "site": "blog.apdu.fr",
+   "date": "2026-09-30",
+   "adds": "Status on macOS 27, including a retest of the SCardControl() problem.",
+   "quote": "The Apple CCID driver is used by default.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/alc6/ccid-rs",
+   "title": "alc6/ccid-rs: Pure-Rust host driver for USB CCID smart-card readers",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Tests on macOS 27.2 of how the daemon starts, claims readers and responds to being stopped.",
+   "quote": "claims every CCID interface as soon as a reader is plugged in",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/803636",
+   "title": "Use CCID interface instead of CryptoTokenKit API",
+   "site": "Apple Developer Forums",
+   "date": "2025-10",
+   "adds": "An Apple engineer explains which API the driver uses and how a developer can reach a reader directly.",
+   "quote": "Apple's CCID driver (/System/Library/CryptoTokenKit/usbsmartcardreaderd.slotd) seems to support all the PC_TO_RDR and RDR_TO_PC messages",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://blog.apdu.fr/posts/2025/10/macos-tahoe-and-smart-cards-status/",
+   "title": "macOS Tahoe and smart cards status",
+   "site": "blog.apdu.fr",
+   "date": "2025-10-02",
+   "adds": "Status on macOS 26, with a pointer to the list of bugs found since Sonoma.",
+   "quote": "The Apple CCID driver is enabled by default (as expected).",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://twocanoes.com/knowledge-base/smart-utility-macos-support-for-usb-c-readers",
+   "title": "Smart Utility MacOS support for USB-C Readers",
+   "site": "Twocanoes",
+   "date": "2024-11-14",
+   "adds": "Covers CAC cards not recognized in a Feitian USB-C reader, and the vendor driver used as a workaround.",
+   "quote": "This is due to a timing issue between the macOS driver, the reader, and the smart card.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/732091",
+   "title": "MacOS 14 (Sonoma) Smart Card Reader Non-functional",
+   "site": "Apple Developer Forums",
+   "date": "2023-06",
+   "adds": "Many user reports of readers failing on macOS 14.0, with the models and drivers that worked for them.",
+   "quote": "some card readers that stop functioning on macOS 14.0 due to the built in driver not being compatible",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

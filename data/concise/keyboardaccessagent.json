@@ -1,0 +1,45 @@
+{
+ "slug": "keyboardaccessagent",
+ "pairs": [
+  [
+   "Probably runs Full Keyboard Access, the accessibility feature that lets you operate the Mac with the keyboard instead of a mouse or trackpad.",
+   "Probably runs Full Keyboard Access, the accessibility feature for operating the Mac with the keyboard instead of a mouse or trackpad."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. A copy of its man page from macOS 10.15 says only that it \"Controls Keyboard Access\"; macOS 27.3 has no man page for it. It links Apple's ScreenReader and ScreenReaderCore frameworks and holds private accessibility and keyboard event entitlements, which fits a tool that reads the screen and reacts to keys. The link to Full Keyboard Access is an inference, because no Apple page that we found names this process.",
+   "This launchd agent runs as the logged-in user, links Apple's ScreenReader and ScreenReaderCore frameworks, and holds private accessibility and keyboard event entitlements. The link to Full Keyboard Access is an inference: no Apple page that we found names the process, its macOS 10.15 man page says only \"Controls Keyboard Access\", and macOS 27.3 has no man page for it."
+  ],
+  [
+   "It was already present in macOS 10.15 Catalina, where a generated list of launchd services includes it with a man page.",
+   "Already present in macOS 10.15 Catalina, where a generated list of launchd services includes it."
+  ],
+  [
+   "System Settings > Accessibility > Keyboard > Full Keyboard Access. This turns the feature off. Whether the process then exits is not confirmed.",
+   "System Settings > Accessibility > Keyboard > Full Keyboard Access turns the feature off; whether the process then exits is not confirmed."
+  ],
+  [
+   "Its entitlements allow Apple push notifications and iCloud services. What it uses them for is not documented.",
+   "Its entitlements allow Apple push notifications and iCloud services, for undocumented purposes."
+  ],
+  [
+   "If a focus highlight appears around items on the screen, check Full Keyboard Access in System Settings > Accessibility > Keyboard and turn it off if you do not use it.",
+   "If a focus highlight appears around screen items and you do not use Full Keyboard Access, turn it off in System Settings > Accessibility > Keyboard."
+  ],
+  [
+   "People who use the keyboard instead of a mouse or trackpad lose that way to navigate the Mac.",
+   "People who rely on the keyboard lose that way to navigate."
+  ],
+  [
+   "To restore the default Full Keyboard Access shortcuts, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults.",
+   "To restore the default shortcuts, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults."
+  ],
+  [
+   "Your custom shortcuts are reset, and shortcuts for advanced commands are removed.",
+   "Resets custom shortcuts and removes those for advanced commands."
+  ],
+  [
+   "Preserves the short man page text for this agent from macOS 10.15, next to entries for other launchd services.",
+   "Preserves this agent's macOS 10.15 man page text, alongside other launchd services."
+  ]
+ ]
+}

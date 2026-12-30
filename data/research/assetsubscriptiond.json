@@ -1,0 +1,74 @@
+{
+ "slug": "assetsubscriptiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts downloads of the files macOS needs for its current configuration. Its service name and entitlements link it to Siri and generative AI model files.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root and offers one service, com.apple.siri.uaf.subscription.service. It links Apple's private UnifiedAssetFramework. A third-party developer who read its database found subscription rows for Apple's model catalog, such as one for image generation in English. This suggests that other parts of macOS subscribe to the assets they need and this daemon tracks the requests.",
+ "features": [
+  "Apple Intelligence",
+  "Siri"
+ ],
+ "busy": [
+  {
+   "trigger": "The current system configuration requires files that are not on the Mac yet, so it initiates their download.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably during and shortly after a macOS update. Apple says new Apple Intelligence models are downloaded and older ones removed then, but does not name this process.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-qa/121115"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably new or updated model files for Siri and Apple Intelligence would not be requested, so features that need them could stay unavailable.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/assetsubscriptiond/UAFAssetSubscriptions.db",
+   "note": "Database of asset subscriptions, including Apple's model catalog rows. A developer reports that any user could read it on macOS 27.0.",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/387"
+  }
+ ],
+ "network": "Its man page says it initiates downloads of required files, and it has the network client entitlement. No source found names the servers it contacts, or says whether it transfers the files itself.",
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 16.0, the number used before that release was named macOS 26. A developer reports that macOS 27.3 beta 1 began to refuse service connections from apps not signed by Apple.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jithin-sabu/purge-app/pull/418",
+   "title": "fix: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them (#343)",
+   "site": "GitHub",
+   "date": "2026-11-19",
+   "adds": "Quotes log lines and describes the caller signing requirement reported in macOS 27.3 beta 1. Uses private Apple services.",
+   "quote": "`assetsubscriptiond` now puts an `anchor apple` requirement on `com.apple.siri.uaf.subscription.service`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jithin-sabu/purge-app/issues/387",
+   "title": "Keep Apple Intelligence removal working across macOS versions",
+   "site": "GitHub",
+   "date": "2026-11-16",
+   "adds": "Shows where the subscription database is and what its model catalog rows look like on macOS 27.0.",
+   "quote": "/private/var/db/assetsubscriptiond/UAFAssetSubscriptions.db",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

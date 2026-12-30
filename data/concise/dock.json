@@ -1,0 +1,77 @@
+{
+ "slug": "dock",
+ "pairs": [
+  [
+   "Provides the Dock, the bar of app, folder and window icons on the desktop. It also hosts Mission Control and takes part in switching between Spaces.",
+   "Provides the bar of app, folder and window icons, hosts Mission Control and takes part in switching between Spaces."
+  ],
+  [
+   "Apple's man page says only that Dock provides the Dock interface and that users should not run it manually. launchd starts it as the logged-in user and keeps it alive, so it comes back after it quits. Its job also registers services named for Spaces, full screen, the desktop picture, downloads, Launchpad and Sidecar, so its work probably goes well beyond the icon bar. Its entitlements include private access to the window system, wallpaper and screen capture.",
+   "Apple's man page says users should not run it manually; launchd starts it as the logged-in user and restarts it after it quits. Its job also registers services named for full screen, the desktop picture, downloads, Launchpad and Sidecar, so its work probably goes well beyond the icon bar, and its entitlements include private access to the window system, wallpaper and screen capture."
+  ],
+  [
+   "If Mission Control shows graphical glitches or Spaces are assigned wrongly, run \"killall Dock\" in Terminal. The Dock and Mission Control start again on their own.",
+   "If Mission Control shows graphical glitches or Spaces are assigned wrongly, run \"killall Dock\" in Terminal; both restart on their own."
+  ],
+  [
+   "The Dock and Mission Control are gone until the process is back. Some readers said the fix did not work for them.",
+   "The Dock and Mission Control are gone until the restart. Some readers said it did not work."
+  ],
+  [
+   "If the Dock stops responding each time you connect or disconnect a display, remove network (SMB) shares from the Dock.",
+   "If the Dock stops responding whenever you connect or disconnect a display, remove network (SMB) shares from it."
+  ],
+  [
+   "You lose the Dock shortcuts to those shares. This comes from one user's report, not a confirmed cause.",
+   "You lose those Dock shortcuts. One user's report, not a confirmed cause."
+  ],
+  [
+   "The Dock itself is not available.",
+   "The Dock is unavailable."
+  ],
+  [
+   "Mission Control is not available, because it runs as part of the Dock.",
+   "Mission Control is unavailable."
+  ],
+  [
+   "Switching between Spaces probably fails or does not redraw windows correctly.",
+   "Switching Spaces probably fails or does not redraw windows correctly."
+  ],
+  [
+   "Per-user preferences. Controls which apps appear in the Dock.",
+   "Per-user preferences, including which apps appear."
+  ],
+  [
+   "Apple's list of Dock changes that a macOS update can apply.",
+   "Apple's list of Dock changes a macOS update can apply."
+  ],
+  [
+   "Optional modified copy placed by an admin. Used when a profile sets AllowDockFixupOverride.",
+   "Optional modified copy from an admin, used when a profile sets AllowDockFixupOverride."
+  ],
+  [
+   "If true, disables changes to the Dock.",
+   "If true, blocks Dock changes."
+  ],
+  [
+   "If true, the Dock uses only the static-apps and static-others lists and ignores the persistent lists.",
+   "If true, the Dock uses only static-apps and static-others and ignores the persistent lists."
+  ],
+  [
+   "If true, uses the fixup file in /Library/Preferences for new or migrated users at login. It has no effect on existing users. Device channel only.",
+   "If true, uses the fixup file in /Library/Preferences at login for new or migrated users, not existing ones. Device channel only."
+  ],
+  [
+   "A developer's tests of how the Dock tracks Spaces on one display and on several. Apple has not confirmed the cause.",
+   "A developer's tests of how the Dock tracks Spaces on one or several displays. Apple has not confirmed the cause."
+  ],
+  [
+   "Apple's archived steps for admins who want to keep Dock contents unchanged through macOS updates.",
+   "Apple's archived admin steps for keeping Dock contents unchanged through macOS updates."
+  ],
+  [
+   "Explains why restarting the Dock also restarts Mission Control, and which glitches it can clear.",
+   "Why restarting the Dock also restarts Mission Control, and which glitches it can clear."
+  ]
+ ]
+}

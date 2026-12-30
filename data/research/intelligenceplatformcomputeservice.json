@@ -1,0 +1,80 @@
+{
+ "slug": "intelligenceplatformcomputeservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs background computing jobs for Apple's Intelligence Platform, the system that builds a private, on-device knowledge graph about the user.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside the private IntelligencePlatformCompute framework, and it has no man page or launchd job of its own. Its entitlements cover contacts, email, significant locations, Spotlight search, photo analysis, Biome event streams and the Neural Engine. Apple's man page for the related daemon intelligenceplatformd describes a general purpose knowledge graph that other system components can query. No Apple page found explains how this service divides the work with that daemon.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Heavy disk writes after an update to macOS 15.0 and 15.0.1. One Mac mini M2 owner reported it happening twice. No cause was found in the text available.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For repeated \"quit unexpectedly\" alerts, one user on macOS 14.1 said that ending the process seemed to help.",
+   "risk": "This is one user's report. It interrupts any work in progress, does not address the cause, and the alerts may return.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255240268"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "~/Library/IntelligencePlatform",
+   "note": "Folder of Intelligence Platform databases. A forum commenter saw this process with databases open there. Other Apple daemons also use the folder.",
+   "source_url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559"
+  }
+ ],
+ "network": "Its entitlements allow outgoing network connections. Which servers it contacts, and why, is not documented.",
+ "mdm": [],
+ "history": "Users reported it by name on macOS 14.1 Sonoma, before Apple Intelligence was released for the Mac. The version that introduced it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559",
+   "title": "After update to Sequoia excessive write to SSD from one process",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user report of heavy disk writes, with a reply that lists the databases the process had open.",
+   "quote": "process called IntelligencePlatformComputeService writes excessive data",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://origin-discussions2-us-dr-prz.apple.com/en/thread/256210722",
+   "title": "How to disable `IntelligencePlatformComputeService.xpc` in Sonoma 14.7",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Community replies on whether the service can be turned off by itself.",
+   "quote": "There is no supported or safe way to “disable IntelligencePlatformComputeService.xpc” individually.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255240268",
+   "title": "IntelligencePlatformComputeService App quit unexpectedly error",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of repeated crash alerts after an upgrade to Sonoma 14.1.",
+   "quote": "IntelligencePlatformComputeService App quit unexpectedly error",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "imautomatichistorydeletionagent",
+ "pairs": [
+  [
+   "Probably removes old Messages conversations and attachments when the \"Keep messages\" setting is not Forever. No Apple page that names this process was found.",
+   "Probably removes old Messages conversations and attachments when \"Keep messages\" is not Forever. No Apple page naming it was found."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, from the private framework IMDPersistence. Its entitlements give it access to the Messages database and to protected Messages storage. Apple documents that Messages can remove conversations automatically after a set time, but does not say which process does it. The link to that setting is inferred from the name and the entitlements.",
+   "It is a launchd agent from the private framework IMDPersistence, runs as the logged-in user, and has entitlements for the Messages database and protected Messages storage. The link to the \"Keep messages\" setting is inferred from its name and entitlements."
+  ],
+  [
+   "The launchd job name appears in an iOS Simulator log from January 2016. The inframac service list records it on macOS as present in 15.8.2 or earlier.",
+   "The job name appears in an iOS Simulator log from January 2016; the inframac service list records it on macOS in 15.8.2 or earlier."
+  ],
+  [
+   "Messages > Settings > General > Keep messages: Forever. This turns off automatic removal of conversations. That it also leaves this process with no work is inferred.",
+   "Messages > Settings > General > Keep messages: Forever turns off automatic removal of conversations. That this leaves the process with no work is inferred."
+  ],
+  [
+   "Probably when a shorter \"Keep messages\" period is chosen and there is a large backlog of old conversations and attachments to remove.",
+   "Probably when a shorter \"Keep messages\" period is chosen and many old conversations and attachments must be removed."
+  ],
+  [
+   "If old messages disappear, open Messages > Settings > General and set \"Keep messages\" to Forever. Apple says any other option removes conversations automatically after the chosen period.",
+   "If old messages disappear, set Messages > Settings > General > \"Keep messages\" to Forever. Apple says any other option removes conversations automatically after the chosen period."
+  ],
+  [
+   "Conversations and attachments are then no longer removed automatically. Deleted items can be recovered from View > Recently Deleted for up to 30 days.",
+   "Conversations and attachments are no longer removed automatically. Deleted items are recoverable from View > Recently Deleted for up to 30 days."
+  ],
+  [
+   "Probably the automatic removal of old conversations, so messages could stay longer than the \"Keep messages\" period.",
+   "Probably automatic removal, so messages could outlast the \"Keep messages\" period."
+  ],
+  [
+   "The Messages database and attachments of the user. That this process works on them is inferred from its Messages database and storage entitlements.",
+   "The user's Messages database and attachments; that this process works on them is inferred from its entitlements."
+  ],
+  [
+   "Lists how the job starts, its macOS versions, and the general rule on stopping macOS services while SIP is on.",
+   "Lists how the job starts, its macOS versions, and the general rule on stopping services while SIP is on."
+  ],
+  [
+   "Raw log of the simulator's copy of this job failing to start about every 10 seconds. No explanation or fix.",
+   "Raw log of the simulator's copy failing to start about every 10 seconds, with no explanation or fix."
+  ]
+ ]
+}

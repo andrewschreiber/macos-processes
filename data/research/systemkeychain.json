@@ -1,0 +1,91 @@
+{
+ "slug": "systemkeychain",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates the System keychain, lets one keychain unlock another, and tests that macOS can unlock the System keychain without a password.",
+ "summary_basis": "documented",
+ "role": "The System keychain is the file /Library/Keychains/System.keychain, and the system handles its unlocking. In an older Apple source release, the launchd job starts this tool with the -d option when something connects to its socket. In that mode it runs /usr/libexec/security-checksystem, writes a marker file, and exits when idle. Current macOS may differ in these details.",
+ "features": [
+  "System keychain",
+  "Keychain Access"
+ ],
+ "busy": [],
+ "normal": "In Apple's older source, the background job is short-lived: it exits after a 30-second check finds no new requests. By that design, a brief appearance as root is expected.",
+ "fixes": [
+  {
+   "step": "To check automatic unlocking, run: sudo systemkeychain -v -t. The -t option tests unlocking the system keychain, and -v prints details.",
+   "risk": "In Apple's older source, the test locks the keychain and then unlocks it. If automatic unlocking is broken, a passphrase prompt may appear and the keychain may stay locked.",
+   "basis": "documented",
+   "source_url": "https://unix.com/man-page/mojave/8/systemkeychain/"
+  },
+  {
+   "step": "If System keychain items vanish after a restart, look in /Library/Keychains for renamed System.keychain files with a date suffix. Copy them elsewhere before you change anything.",
+   "risk": "Copies can hold secrets, so protect them. One admin reported that putting the old files back did not stop the problem.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the check that the System keychain exists and can be unlocked. Without a working System keychain, system services could not read the secrets stored in it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Keychains/System.keychain",
+   "note": "The default keychain that the tool creates, tests, or changes.",
+   "source_url": "https://unix.com/man-page/mojave/8/systemkeychain/"
+  },
+  {
+   "path": "/var/db/SystemKey",
+   "note": "Unlock key for the System keychain. The tool writes it when it creates the keychain. Treat it as a secret.",
+   "source_url": "https://www.oreilly.com/library/view/mac-os-x/0596009437/re249.html"
+  },
+  {
+   "path": "/var/run/systemkeychaincheck.socket",
+   "note": "Socket that starts the launchd job, as seen in an older Apple source release.",
+   "source_url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/com.apple.systemkeychain.plist"
+  },
+  {
+   "path": "/var/run/systemkeychaincheck.done",
+   "note": "Marker file that the background mode writes, as seen in an older Apple source release.",
+   "source_url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says that the command appeared in Mac OS 10.2.0.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp",
+   "title": "security_systemkeychain/src/systemkeychain.cpp",
+   "site": "GitHub (Apple-FOSS-Mirror)",
+   "date": null,
+   "adds": "Mirror of older Apple source. Shows each option, the background mode, and the exact log messages.",
+   "quote": "System unlock is NOT working",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353",
+   "title": "System keychain is renamed and all contents deleted after reboot",
+   "site": "Jamf Nation",
+   "date": "2016-12-09",
+   "adds": "Admins describe a System keychain replaced at every restart, with the log line. No fix except re-imaging.",
+   "quote": "Recreating System.keychain because it cannot unlock; see /usr/libexec/security-checksystem",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "accessibilityuiserver",
+ "pairs": [
+  [
+   "Probably shows interface elements for macOS accessibility features and runs some of their background work. An Apple engineer's forum reply ties its microphone use to Vocal Shortcuts.",
+   "Probably shows interface elements for macOS accessibility features and runs some background work. An Apple engineer ties its microphone use to Vocal Shortcuts."
+  ],
+  [
+   "It is an Apple app bundle in CoreServices that links SwiftUI, AppKit and Apple's private accessibility frameworks. Its entitlements cover sound recognition, name recognition, Personal Voice, system audio taps and speech services. This suggests that it serves several accessibility features, but an entitlement does not prove that a feature is in use. No Apple page found describes its full role.",
+   "This Apple app bundle in CoreServices links SwiftUI, AppKit and private accessibility frameworks, and has entitlements for sound recognition, name recognition, Personal Voice, system audio taps and speech services. That suggests it serves several features but does not prove they are in use, and no Apple page found describes its full role."
+  ],
+  [
+   "A forum post from September 2024 reports it on macOS Sequoia 15.0. In October 2025 a macOS Tahoe user reported the message \"Accessibility UI Server has no window\" at every boot. When it first appeared on the Mac is not known.",
+   "A September 2024 forum post reports it on macOS Sequoia 15.0. In October 2025 a macOS Tahoe user reported \"Accessibility UI Server has no window\" at every boot. Its first appearance on the Mac is not known."
+  ],
+  [
+   "An orange dot next to the Control Center icon is expected while Vocal Shortcuts listens. Apple says the audio is processed on the device. Microphone use that continues with Vocal Shortcuts off matches a bug report from macOS Sequoia 15.0.",
+   "An orange dot next to the Control Center icon is expected while Vocal Shortcuts listens; Apple says audio is processed on the device. Microphone use with Vocal Shortcuts off matches a bug report from macOS Sequoia 15.0."
+  ],
+  [
+   "System Settings > Accessibility > Speech > Vocal Shortcuts. This turns off Vocal Shortcuts only, not the whole process.",
+   "System Settings > Accessibility > Speech > Vocal Shortcuts turns off only that feature, not the whole process."
+  ],
+  [
+   "Vocal Shortcuts is on, so it keeps the microphone in use to listen for phrases. An Apple engineer made this link in a thread about an iOS 18 beta.",
+   "Vocal Shortcuts is on and keeps the microphone in use to listen for phrases, according to an Apple engineer in an iOS 18 beta thread."
+  ],
+  [
+   "One user on macOS Sequoia 15.0 said the microphone use came back at each boot, even with the option off and no shortcut set up.",
+   "One macOS Sequoia 15.0 user said microphone use returned at each boot, even with the option off and no shortcut set up."
+  ],
+  [
+   "If it holds the microphone, turn off Vocal Shortcuts in System Settings > Accessibility > Speech > Vocal Shortcuts. An Apple engineer suggested turning the feature off for the same symptom on an iOS 18 beta.",
+   "If it holds the microphone, turn off System Settings > Accessibility > Speech > Vocal Shortcuts, as an Apple engineer suggested for the same symptom on an iOS 18 beta."
+  ],
+  [
+   "Your spoken shortcuts stop working until you turn it on again. One Sequoia 15.0 user said the problem returned at boot with the option off.",
+   "Spoken shortcuts stop working. One Sequoia 15.0 user said the problem returned at boot."
+  ],
+  [
+   "If there is no off switch, create one vocal shortcut. The switch then appears and you can turn the feature off. Users reported this in a thread about an iOS 18 beta.",
+   "If there is no off switch, create one vocal shortcut to make it appear, then turn the feature off, as users reported in an iOS 18 beta thread."
+  ],
+  [
+   "The feature listens through the microphone until you turn it off.",
+   "The microphone listens until you turn it off."
+  ],
+  [
+   "Vocal Shortcuts would probably stop responding, because its microphone use runs through this process.",
+   "Vocal Shortcuts would probably stop responding, because it uses the microphone through this process."
+  ],
+  [
+   "VoiceOver users compare notes on an empty window announced after login on Tahoe.",
+   "VoiceOver users discuss an empty window announced after login on Tahoe."
+  ],
+  [
+   "A second, separate report of the Tahoe startup message, with four replies.",
+   "A separate report of the Tahoe startup message, with four replies."
+  ]
+ ]
+}

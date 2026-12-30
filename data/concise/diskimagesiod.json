@@ -1,0 +1,65 @@
+{
+ "slug": "diskimagesiod",
+ "pairs": [
+  [
+   "Handles reading and writing for attached disk images, such as an opened .dmg file. It is part of Apple's DiskImages2 framework.",
+   "Reads and writes attached disk images, such as an opened .dmg file, as part of Apple's DiskImages2 framework."
+  ],
+  [
+   "Apple's man page says it manages attached disk images and that users should not run it manually. launchd defines three jobs for it. Two run as the _diskimagesiod account, and the third (com.apple.diskimagesiod.spb) runs as root. A 2022 test by Howard Oakley found that an older process, diskimages-helper, sometimes did the disk image writing instead.",
+   "Apple's man page says users should not run it manually. launchd defines three jobs for it: two run as the _diskimagesiod account, and the third (com.apple.diskimagesiod.spb) runs as root."
+  ],
+  [
+   "It has the network client entitlement and links CFNetwork, so it is allowed to make outgoing connections. No source found says what it connects to.",
+   "Its network client entitlement allows outgoing connections, and it links CFNetwork. No source found says what it connects to."
+  ],
+  [
+   "Time Machine backups. A user on macOS 15.5 who backed up to a sparse bundle on a Time Capsule saw over 750% CPU for a while. The cause was not confirmed.",
+   "Time Machine backups. A macOS 15.5 user backing up to a sparse bundle on a Time Capsule saw over 750% CPU for a while; the cause was not confirmed."
+  ],
+  [
+   "Xcode simulators. A developer on macOS 14.5 reported more than 30 diskimagesiod processes while running tests on iOS 17 simulators.",
+   "Xcode simulators. A developer on macOS 14.5 reported more than 30 processes while running tests on iOS 17 simulators."
+  ],
+  [
+   "Run \"hdiutil info\" in Terminal to list the attached disk images. This shows which images could be behind the activity.",
+   "Run \"hdiutil info\" in Terminal to list the attached disk images that could be behind the activity."
+  ],
+  [
+   "None. The command only displays information.",
+   "None; it only displays information."
+  ],
+  [
+   "Detach an image you no longer need by running \"hdiutil detach\" with its device name.",
+   "Detach an unneeded image with \"hdiutil detach\" and its device name."
+  ],
+  [
+   "This unmounts the image's volumes. The -force option ignores open files on them.",
+   "Unmounts the image's volumes; -force ignores open files on them."
+  ],
+  [
+   "Disk images that it serves would probably fail to attach, or stop responding if already attached.",
+   "Disk images it serves would probably fail to attach, or stop responding if already attached."
+  ],
+  [
+   "Time Machine backups stored in a sparse bundle would probably fail, because that disk image must be mounted on the Mac.",
+   "Time Machine backups to a sparse bundle would probably fail, because that image must be mounted on the Mac."
+  ],
+  [
+   "Follows CPU use across several Time Machine backups to a Time Capsule. Posters suspect the Time Capsule but do not prove it.",
+   "Follows CPU use across several Time Machine backups to a Time Capsule, which posters suspect but do not prove is the cause."
+  ],
+  [
+   "Measures disk image write speeds on Macs and describes how diskimagesiod and diskimages-helper differ in threads and CPU use.",
+   "Measures disk image write speeds and compares threads and CPU use of diskimagesiod and diskimages-helper."
+  ],
+  [
+   "Shows log lines from a CI run where the simulator's disk image daemon ejects a disk and diskimagesiod then shuts down.",
+   "Shows CI log lines where the simulator's disk image daemon ejects a disk and diskimagesiod then shuts down."
+  ],
+  [
+   "Collects Time Machine problems in macOS 15, with one report of high diskimagesiod CPU use on an M1 Max MacBook Pro.",
+   "Collects macOS 15 Time Machine problems, with one report of high diskimagesiod CPU use on an M1 Max MacBook Pro."
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "pah_extension",
+ "pairs": [
+  [
+   "Extension inside Apple's PressAndHold input method, which shows the menu of accented letters when you hold down a letter key.",
+   "Extension inside Apple's PressAndHold input method, which shows the accent menu when you hold down a letter key."
+  ],
+  [
+   "It is an app extension inside PressAndHold.app, in the system Input Methods folder. A 2015 how-to, later updated, places the lists of accent choices for each keyboard inside this extension from macOS Sierra on. It is sandboxed, and it links Apple's InputMethodKit and TextInput frameworks. No Apple page that describes the process by name was found.",
+   "It is sandboxed and links Apple's InputMethodKit and TextInput frameworks. No Apple page that describes the process by name was found."
+  ],
+  [
+   "defaults write -g ApplePressAndHoldEnabled -bool false, then log out and back in. This turns the accent menu off. Third-party guides describe it and say that System Settings has no switch for it.",
+   "defaults write -g ApplePressAndHoldEnabled -bool false, then log out and back in, turns the accent menu off. Third-party guides say System Settings has no switch for it."
+  ],
+  [
+   "If you want held letters to repeat, run: defaults write -g ApplePressAndHoldEnabled -bool false. Then log out and back in.",
+   "To make held letters repeat, run: defaults write -g ApplePressAndHoldEnabled -bool false. Then log out and back in."
+  ],
+  [
+   "To change only one app, write ApplePressAndHoldEnabled as false to that app's bundle ID instead of the global domain, then quit and reopen the app.",
+   "To change one app, write ApplePressAndHoldEnabled as false to its bundle ID instead of the global domain, then quit and reopen it."
+  ],
+  [
+   "That app loses the accent menu. Other apps keep the global setting.",
+   "Only that app loses the accent menu."
+  ],
+  [
+   "Letters that have accent choices stop repeating when held.",
+   "Held letters with accent choices stop repeating."
+  ],
+  [
+   "Probably the accent menu does not appear when you hold a letter key.",
+   "Probably no accent menu when you hold a letter key."
+  ],
+  [
+   "Held the accent lists for each keyboard as of macOS Sierra. A 2024 commenter could not find those files in Ventura. The location in macOS 27 is not confirmed.",
+   "Held each keyboard's accent lists as of macOS Sierra. A 2024 commenter could not find them in Ventura, and the location in macOS 27 is not confirmed."
+  ],
+  [
+   "Shows where the accent lists were stored in older macOS versions. Comments cover later versions that made the files read-only.",
+   "Shows where older macOS versions stored the accent lists. Comments cover later versions that made the files read-only."
+  ],
+  [
+   "Apple's instructions for the accent menu. It notes that accent marks are not available in all apps.",
+   "Apple's accent menu instructions, noting that accent marks are not available in all apps."
+  ],
+  [
+   "Explains the choice between accents and key repeat, and why the change needs a new login.",
+   "Explains accents versus key repeat, and why the change needs a new login."
+  ]
+ ]
+}

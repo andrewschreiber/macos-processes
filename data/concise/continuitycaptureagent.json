@@ -1,0 +1,77 @@
+{
+ "slug": "continuitycaptureagent",
+ "pairs": [
+  [
+   "Finds your iPhone and offers it to Mac apps as a camera, for the Continuity Camera feature.",
+   "Finds your iPhone and offers it to Mac apps as a camera for Continuity Camera."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Logs posted by a user on macOS 27 show it detecting a nearby iPhone, then deciding whether to publish it as a camera. Its frameworks include CoreMediaIO, Apple's camera device layer, and Rapport. Its launchd job also registers a service for Continuity Camera notifications.",
+   "This launchd agent runs as the logged-in user, uses frameworks including CoreMediaIO (Apple's camera device layer) and Rapport, and registers a service for Continuity Camera notifications. Logs posted by a macOS 27 user show it detecting a nearby iPhone, then deciding whether to publish it."
+  ],
+  [
+   "Apple lists macOS Ventura 13 as the minimum for using an iPhone as a webcam. A GitHub report from December 2022 already names this process on a macOS 13.1 beta.",
+   "Apple requires at least macOS Ventura 13 to use an iPhone as a webcam. A December 2022 GitHub report names this process on a macOS 13.1 beta."
+  ],
+  [
+   "Probably connects directly to your nearby iPhone to receive video and audio. Its entitlements cover network client and server use, multicast and Wi-Fi access. A user reports that blocking its incoming connections in the firewall broke Continuity Camera.",
+   "Probably receives video and audio directly from your nearby iPhone. Its entitlements cover network client and server use, multicast and Wi-Fi access. A user reports that blocking its incoming connections in the firewall broke Continuity Camera."
+  ],
+  [
+   "An app such as Photo Booth uses the camera. One user on a macOS 13.1 beta, on a Mac with an unsupported GPU, said the agent kept running after Photo Booth closed.",
+   "An app such as Photo Booth uses the camera. One macOS 13.1 beta user with an unsupported GPU said the agent kept running after Photo Booth closed."
+  ],
+  [
+   "Continuity Camera is turned on. One author saw a sudden rise in CPU use that dropped after turning the feature off.",
+   "Continuity Camera is on. One author saw a sudden CPU rise that dropped after turning it off."
+  ],
+  [
+   "If the iPhone camera shows a black screen or does not connect, open System Settings > Network > Firewall > Options. Set ContinuityCaptureAgent to Allow incoming connections.",
+   "If the iPhone camera shows a black screen or does not connect, set ContinuityCaptureAgent to Allow incoming connections in System Settings > Network > Firewall > Options."
+  ],
+  [
+   "The firewall then lets other devices on the network reach this process.",
+   "Lets other devices on the network reach this process."
+  ],
+  [
+   "Ends any current AirPlay or Sidecar session.",
+   "Ends current AirPlay or Sidecar sessions."
+  ],
+  [
+   "If the agent stays busy and you do not use the feature, try turning off Continuity Camera. One author saw CPU use drop quickly after doing so.",
+   "If the agent stays busy and you do not use Continuity Camera, try turning it off."
+  ],
+  [
+   "You can no longer use the iPhone as a camera for the Mac while the feature is off.",
+   "The Mac cannot use the iPhone as a camera while it is off."
+  ],
+  [
+   "On a Mac mini where the iPhone is missing from camera lists, try connecting a USB webcam. One macOS 27 user saw the iPhone appear only then.",
+   "If a Mac mini does not list the iPhone as a camera, try connecting a USB webcam. One macOS 27 user saw the iPhone appear only then."
+  ],
+  [
+   "It is a workaround from one user. The iPhone disappeared again when the webcam was unplugged.",
+   "One user's workaround; the iPhone disappeared again when the webcam was unplugged."
+  ],
+  [
+   "Using an iPhone as a camera or microphone in Mac apps probably stops working.",
+   "Using an iPhone as a Mac camera or microphone probably stops working."
+  ],
+  [
+   "Desk View from the iPhone probably stops working, because it needs the iPhone set up as a webcam.",
+   "Desk View probably stops working, because it needs the iPhone as a webcam."
+  ],
+  [
+   "Shows the agent's log lines and which launchctl commands were tried. No replies yet.",
+   "Shows the agent's log lines and the launchctl commands tried. No replies yet."
+  ],
+  [
+   "A user traces a black screen to the firewall entry for this process.",
+   "A user traces a black screen to this process's firewall entry."
+  ],
+  [
+   "Apple's full requirements and steps for the feature. It does not name the process.",
+   "Apple's full requirements and steps, without naming the process."
+  ]
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "colorsyncd",
+ "pairs": [
+  [
+   "Background daemon that provides services for ColorSync, the macOS framework that manages color profiles for displays and other devices.",
+   "Background daemon for ColorSync, the macOS framework that manages color profiles for displays and other devices."
+  ],
+  [
+   "launchd runs it as root, and it answers requests on the Mach service com.apple.colorsyncd. Its man page says it has no configuration options and should not be run manually. Developers have seen it busy together with two related processes, colorsync.displayservices and colorsync.useragent. Apple does not document how the work is split between them.",
+   "launchd runs it as root for the Mach service com.apple.colorsyncd; its man page says it has no configuration options and should not be run manually. Developers have seen it busy together with colorsync.displayservices and colorsync.useragent, but Apple does not document how they split the work."
+  ],
+  [
+   "The man page is dated November 17, 2014. The page also appears in a macOS Mojave man page archive.",
+   "The man page is dated November 17, 2014, and also appears in a macOS Mojave archive."
+  ],
+  [
+   "In developer reports, the ColorSync processes dropped to 0% CPU once stale display entries were removed. Hours of steady use, or display profiles rewritten about every minute, matched the reported problems.",
+   "In developer reports, the ColorSync processes dropped to 0% CPU once stale display entries were removed. Hours of steady use, or profiles rewritten about every minute, matched the reported problems."
+  ],
+  [
+   "An app or test tool creates virtual displays with a new serial number each time. macOS keeps a device entry and a profile for each one, and the list grows.",
+   "An app or test tool creates virtual displays with a new serial number each time, and macOS keeps a device entry and profile for each."
+  ],
+  [
+   "Hundreds of old display entries are registered. One Mac on macOS 27.3.1 had 389, and listing them took 14 seconds.",
+   "Hundreds of old display entries are registered. One Mac on macOS 27.3.1 had 389, which took 14 seconds to list."
+  ],
+  [
+   "A monitor is switched off but still plugged in over HDMI. On one macOS 26 Mac mini this started a loop that kept rewriting display profiles.",
+   "A monitor is switched off but still plugged in over HDMI. On one macOS 26 Mac mini this started a loop of display profile rewrites."
+  ],
+  [
+   "Look in /Library/ColorSync/Profiles/Displays for many profiles from virtual displays. If one app made them, update it or report that its display serial number changes on each launch.",
+   "Look in /Library/ColorSync/Profiles/Displays for many virtual display profiles. If one app made them, update it or report that its display serial number changes on each launch."
+  ],
+  [
+   "Looking changes nothing. A fixed app stops adding entries but does not remove the old ones.",
+   "Looking changes nothing. A fixed app does not remove old entries."
+  ],
+  [
+   "If a connected monitor stays switched off, turn it on or unplug it. For a Mac without a monitor, the author suggests an HDMI dummy plug.",
+   "Turn on or unplug a connected monitor that stays switched off. For a Mac without a monitor, the author suggests an HDMI dummy plug."
+  ],
+  [
+   "This is meant to prevent the loop. In the report, turning the monitor back on did not end a loop that was already running.",
+   "Meant as prevention: in the report, turning the monitor back on did not end a running loop."
+  ],
+  [
+   "For developers: remove stale virtual displays with ColorSyncUnregisterDevice, run as root. Without root the call reports success but removes nothing.",
+   "For developers: remove stale virtual displays with ColorSyncUnregisterDevice as root. Without root the call reports success but removes nothing."
+  ],
+  [
+   "Removing the wrong device drops the registration of a real display. Target only entries that your own tool created.",
+   "The wrong device unregisters a real display. Target only entries your own tool created."
+  ],
+  [
+   "Last resort from one report: delete /Library/Caches/ColorSync/com.apple.colorsync.devices, then force the three ColorSync processes to restart. The file was rebuilt much smaller.",
+   "Last resort from one report: delete /Library/Caches/ColorSync/com.apple.colorsync.devices, then force the three ColorSync processes to restart."
+  ],
+  [
+   "Probably the registration of new displays and the lookup of their color profiles.",
+   "Probably new display registration and color profile lookup."
+  ],
+  [
+   "Holds an .icc profile for each display that macOS has seen. Files stay after a display is gone.",
+   "Holds an .icc profile for each display macOS has seen, even after the display is gone."
+  ],
+  [
+   "ColorSync's registry of displays, according to one developer. It shrank from 86 KB to 1.2 KB after a rebuild.",
+   "ColorSync's display registry, according to one developer. It shrank from 86 KB to 1.2 KB after a rebuild."
+  ],
+  [
+   "Measures all three ColorSync processes, samples the hot path, and traces the load to changing display serial numbers.",
+   "Measures all three ColorSync processes, samples the hot path, and traces the load to changing serial numbers."
+  ],
+  [
+   "Before and after figures on macOS 27.3.1, plus the detail that removing entries needs root.",
+   "Before and after figures on macOS 27.3.1, and the root requirement for removing entries."
+  ],
+  [
+   "Explains a ColorSync loop started by a powered-off HDMI monitor, and how deleting the display registry ended it.",
+   "Explains the loop started by a powered-off HDMI monitor, and how deleting the display registry ended it."
+  ],
+  [
+   "Short account of 215 stale devices, backed-up WindowServer threads, and the serial number change. The fix was not run.",
+   "Covers 215 stale devices, backed-up WindowServer threads, and the serial number change. The fix was not run."
+  ],
+  [
+   "Shows that deleting .icc files does not remove the device entries, and how fixed serial slots avoid the buildup.",
+   "Shows that deleting .icc files leaves the device entries, and how fixed serial slots avoid the buildup."
+  ]
+ ]
+}

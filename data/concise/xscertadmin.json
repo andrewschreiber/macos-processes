@@ -1,0 +1,41 @@
+{
+ "slug": "xscertadmin",
+ "pairs": [
+  [
+   "Manages certificate revocation lists on a Mac that runs an Open Directory server. Administrators can list the revocation lists or add a certificate to them.",
+   "Lists certificate revocation lists, and adds certificates to them, on a Mac that runs an Open Directory server."
+  ],
+  [
+   "It is a command-line tool that also has a launchd job, which runs as root. The add command revokes a certificate by user or record name, by a file of names, or by issuer and serial number, with an optional reason code. A related daemon, xscertd, signs certificate requests and distributes the revocation lists over the SCEP protocol. The man page does not say what the launchd job does or when it runs.",
+   "This command-line tool also has a launchd job that runs as root; the man page does not say what the job does or when it runs. The add command revokes a certificate by user or record name, by a file of names, or by issuer and serial number, with an optional reason code, while a related daemon, xscertd, signs certificate requests and distributes the lists over SCEP."
+  ],
+  [
+   "The man page included with macOS 27.3 is dated March 11, 2011. An archived Apple article lists the tool for macOS Server 5.3 and earlier.",
+   "The macOS 27.3 man page is dated March 11, 2011. An archived Apple article lists the tool for macOS Server 5.3 and earlier."
+  ],
+  [
+   "One published log shows slapconfig calling xscertadmin with reason code 5 (cessationOfOperation) while an Open Directory server was being removed. It then unloaded the com.apple.xscertadmin job. In that context, both events are part of the removal.",
+   "In one published log of an Open Directory server's removal, slapconfig calls xscertadmin with reason code 5 (cessationOfOperation), then unloads the com.apple.xscertadmin job. Both events are part of the removal."
+  ],
+  [
+   "On macOS Server 5.3 or earlier, if logs show getCACerts messages, open the private keys of the ROOT_CA_IDENTITY and INT_CA_IDENTITY certificates in Keychain Access. Check that Access Control lists /usr/sbin/xscertadmin and the other tools Apple names.",
+   "On macOS Server 5.3 or earlier, if logs show getCACerts messages, check in Keychain Access that Access Control for the ROOT_CA_IDENTITY and INT_CA_IDENTITY private keys lists /usr/sbin/xscertadmin and the other tools Apple names."
+  ],
+  [
+   "This changes which programs can use the server's certificate private keys. Add only the paths that Apple lists. The Apple article is archived, and its procedure ends with a server reboot.",
+   "Changes which programs can use the server's certificate private keys. Add only the paths Apple lists. The archived procedure ends with a server reboot."
+  ],
+  [
+   "Probably the listing and updating of certificate revocation lists on an Open Directory server. A Mac that does not host one probably does not depend on it.",
+   "Probably listing and updating revocation lists on an Open Directory server. A Mac that does not host one probably does not depend on it."
+  ],
+  [
+   "Full Apple steps for checking which server tools may use the certificate private keys.",
+   "Apple's full steps for checking which server tools may use the private keys."
+  ],
+  [
+   "Shows a 2024 slapconfig log where xscertadmin is called and its launchd job is unloaded.",
+   "A 2024 slapconfig log of the xscertadmin call and job unload."
+  ]
+ ]
+}

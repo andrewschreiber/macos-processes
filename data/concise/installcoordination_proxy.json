@@ -1,0 +1,33 @@
+{
+ "slug": "installcoordination_proxy",
+ "pairs": [
+  [
+   "Lets another device or a connected host query app install records, and send app installs, over Apple's RemoteXPC connection.",
+   "Lets another device or connected host query app install records and send app installs over Apple's RemoteXPC."
+  ],
+  [
+   "It is part of Apple's private InstallCoordination framework and runs as the _installcoordinationd user. The developer of pymobiledevice3 reports that its remote service returns an app's LaunchServices install record, including the install path and a persistent identifier. The same developer says the binary is shared with iOS, but the macOS version identifies apps by path instead of bundle ID. Its entitlements also cover uninstalling apps, though no source found describes when a Mac uses it.",
+   "Part of Apple's private InstallCoordination framework, it runs as _installcoordinationd, and its entitlements also cover uninstalling apps, though no source found describes when a Mac uses it. The developer of pymobiledevice3 reports that it returns an app's LaunchServices install record, including install path and a persistent identifier, and that the binary is shared with iOS, but the macOS version identifies apps by path instead of bundle ID."
+  ],
+  [
+   "On iOS, the service is offered to a connected host over RemoteXPC as com.apple.remote.installcoordination_proxy. A published iOS 18 beta service list shows that callers need the entitlement com.apple.private.InstallCoordinationRemote. No source found describes its connections on a Mac.",
+   "On iOS, it is offered to a connected host as com.apple.remote.installcoordination_proxy; an iOS 18 beta service list shows callers need the entitlement com.apple.private.InstallCoordinationRemote. No source found describes its connections on a Mac."
+  ],
+  [
+   "Probably a remote app install: the app payload is streamed to this service through a separate file transfer.",
+   "Probably a remote app install, with the app payload streamed through a separate file transfer."
+  ],
+  [
+   "Probably remote app installs and install record queries that go through this service.",
+   "Probably remote app installs and install record queries."
+  ],
+  [
+   "Describes the service's requests and replies, and how the macOS and iOS versions differ.",
+   "Describes the service's requests and replies, and macOS and iOS differences."
+  ],
+  [
+   "Explains RemoteXPC and lists this service, with its required entitlement, in an iOS 18 beta handshake.",
+   "Explains RemoteXPC and lists this service and its required entitlement in an iOS 18 beta handshake."
+  ]
+ ]
+}

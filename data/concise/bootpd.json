@@ -1,0 +1,121 @@
+{
+ "slug": "bootpd",
+ "pairs": [
+  [
+   "Apple's built-in DHCP and BOOTP server. It hands out IP addresses to devices that use Internet Sharing and to virtual machines on the Mac's shared network.",
+   "Apple's built-in DHCP and BOOTP server, which gives IP addresses to Internet Sharing devices and shared-network virtual machines."
+  ],
+  [
+   "launchd normally starts bootpd when a request arrives. It exits after 5 idle minutes. DHCP and BOOTP are off by default and are enabled through /etc/bootpd.plist or command-line options. It can also relay requests to another DHCP server. It is a server, so it is not what gets this Mac its own address from a router.",
+   "DHCP and BOOTP are off by default and are enabled through /etc/bootpd.plist or command-line options. It does not get this Mac its own address from a router."
+  ],
+  [
+   "Users report that macOS 26 moved the shared virtual machine network to 192.168.2.0/24, and that manual changes to /etc/bootpd.plist were reverted after a reboot.",
+   "Users report that macOS 26 moved the shared VM network to 192.168.2.0/24 and that manual /etc/bootpd.plist changes were reverted after a reboot."
+  ],
+  [
+   "It is normal for bootpd to appear when a client asks for an address and to exit after 5 idle minutes. Multipass says only launchd and bootpd should hold UDP port 67. Check with: sudo lsof -iUDP:67 -n -P",
+   "bootpd normally appears when a client asks for an address and exits after 5 idle minutes. Multipass says only launchd and bootpd should hold UDP port 67. Check with: sudo lsof -iUDP:67 -n -P"
+  ],
+  [
+   "System Settings > General > Sharing > Internet Sharing. Virtual machine apps can still use the sharing service in the background when this switch looks off.",
+   "System Settings > General > Sharing > Internet Sharing. VM apps can still use the sharing service when this switch looks off."
+  ],
+  [
+   "Answers DHCP requests on UDP port 67 from clients on the interfaces it serves, such as virtual machines and Internet Sharing devices. If set up as a relay, it forwards requests to the configured server.",
+   "Answers DHCP requests on UDP port 67 from clients on the interfaces it serves. If set up as a relay, it forwards them to the configured DHCP server."
+  ],
+  [
+   "Clients ask for or renew addresses. launchd starts bootpd for a request, and it logs the request and the reply.",
+   "Clients ask for or renew addresses; launchd starts bootpd, which logs each request and reply."
+  ],
+  [
+   "Many short-lived virtual machines are created. Each one takes a lease, and Tart's documentation says about 253 VMs a day can use up the address pool.",
+   "Many short-lived VMs each take a lease. Tart's documentation says about 253 VMs a day can use up the address pool."
+  ],
+  [
+   "If virtual machines get no address, open the macOS firewall options and check that \"Block all incoming connections\" is off. Also allow bootpd in any per-app firewall such as Little Snitch.",
+   "If VMs get no address, check that \"Block all incoming connections\" is off in the macOS firewall options, and allow bootpd in any per-app firewall such as Little Snitch."
+  ],
+  [
+   "Other services on the Mac can then accept incoming connections, subject to the remaining firewall rules.",
+   "Other services can then accept incoming connections, subject to remaining firewall rules."
+  ],
+  [
+   "If the firewall still blocks it, add /usr/libexec/bootpd with socketfilterfw --add, then run socketfilterfw --unblock on the same path. Both need sudo.",
+   "If the firewall still blocks it, run socketfilterfw --add and then --unblock on /usr/libexec/bootpd, both with sudo."
+  ],
+  [
+   "Allows incoming connections to a root service. Some Lima users confirmed it, as late as macOS 14.0. Another user got a path error on macOS 14.0.",
+   "Allows incoming connections to a root service. Some Lima users confirmed it, as late as macOS 14.0; another got a path error on 14.0."
+  ],
+  [
+   "If many short-lived VMs use up the pool, set DHCPLeaseTimeSecs to 600 in the bootpd dictionary of /Library/Preferences/SystemConfiguration/com.apple.InternetSharing.default.plist. Tart's FAQ has the full command.",
+   "If short-lived VMs use up the pool, set DHCPLeaseTimeSecs to 600 in the bootpd dictionary of /Library/Preferences/SystemConfiguration/com.apple.InternetSharing.default.plist. Tart's FAQ has the full command."
+  ],
+  [
+   "The change persists across reboots. Clients must renew their leases more often. The command writes the bootpd dictionary, so note any existing values first.",
+   "Persists across reboots, and clients must renew more often. The command writes the bootpd dictionary, so note existing values first."
+  ],
+  [
+   "If the shorter lease time does not help, remove the old lease database with: sudo rm /var/db/dhcpd_leases. Tart says it is created again on the next VM run.",
+   "If that does not help, remove the lease database with: sudo rm /var/db/dhcpd_leases. Tart says it is created again on the next VM run."
+  ],
+  [
+   "bootpd loses its record of addresses in use. Running clients could get a changed or conflicting address, so stop the VMs first.",
+   "bootpd loses its record of addresses in use. Running clients could get a changed or conflicting address, so stop VMs first."
+  ],
+  [
+   "Virtual machines on the shared network get no IP address, so they may fail to start or cannot be reached.",
+   "Shared-network VMs get no IP address, so they may fail to start or be unreachable."
+  ],
+  [
+   "Devices that join the Mac's Internet Sharing network probably get no automatic IP address.",
+   "Internet Sharing devices probably get no automatic IP address."
+  ],
+  [
+   "Database of dynamic address leases.",
+   "Dynamic address leases."
+  ],
+  [
+   "Static bindings of IP addresses to hardware addresses.",
+   "Static IP-to-hardware address bindings."
+  ],
+  [
+   "In the Restrictions payload, macOS 14 or later. When false, users cannot change the Internet Sharing setting in System Settings. It locks the setting and does not control bootpd directly.",
+   "Restrictions payload, macOS 14 or later. When false, users cannot change the Internet Sharing setting; it does not control bootpd directly."
+  ],
+  [
+   "Long thread on VMs without an address, with the firewall workaround and reports from macOS 12 to 14.",
+   "Long thread on VMs without an address, with the firewall workaround and macOS 12 to 14 reports."
+  ],
+  [
+   "Dated outages on a VM build host where bootpd stopped answering, with log findings and recovery steps.",
+   "Dated outages on a VM build host where bootpd stopped answering, with logs and recovery steps."
+  ],
+  [
+   "Step-by-step checks for VMs without an address, including port conflicts, firewalls and DNS.",
+   "Checks for VMs without an address, including port conflicts, firewalls and DNS."
+  ],
+  [
+   "Covers the macOS 26 subnet change, conflicts with VPNs and local networks, and a QEMU address range workaround.",
+   "macOS 26 subnet change, VPN and local network conflicts, and a QEMU address range workaround."
+  ],
+  [
+   "Explains why minikube dropped its automatic firewall fix for bootpd.",
+   "Why minikube dropped its automatic bootpd firewall fix."
+  ],
+  [
+   "How to choose the VM address range in UTM, with an update for macOS 26.4.",
+   "Choosing the VM address range in UTM, updated for macOS 26.4."
+  ],
+  [
+   "Full command for shortening DHCP leases on hosts that run many short-lived VMs.",
+   "Full command for shortening DHCP leases."
+  ],
+  [
+   "Web copy of Apple's man page with every configuration key, including subnets, lease times and MAC address filters.",
+   "Apple's man page with every configuration key, including subnets, lease times and MAC address filters."
+  ]
+ ]
+}

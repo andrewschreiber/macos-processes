@@ -1,0 +1,48 @@
+{
+ "slug": "ampsystemplayeragent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when an app uses the system music player to read or control playback in the Music app.",
+   "url": "https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller.md",
+   "verdict": "supported",
+   "why": "The page says the system music player employs the built-in Music app, takes on its current state, and offers playback controls. The claim is worded as an inference (Probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apps that play music through the system music player would probably lose control of the Music app.",
+   "url": "https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller.md",
+   "verdict": "supported",
+   "why": "The page says the system music player controls the Music app's state on behalf of other apps. Losing that control is a reasonable inference and is worded as one (would probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"launchctl.pc\" (null) is about this process (score 0/2). Shows an older launchd job for the agent, including its Adaptive process type and EnablePressuredExit setting. Quote: \"/System/Library/LaunchAgents/com.apple.AMPSystemPlayerAgent.plist\"",
+   "url": "https://www.real-world-systems.com/docs/launchctl.pc.html",
+   "verdict": "supported",
+   "why": "The page is a large dump of launchd jobs. It holds the quoted plist path, with ProcessType Adaptive and EnablePressuredExit true in this agent's entry. The agent is only one entry among many, so the score of 0 is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

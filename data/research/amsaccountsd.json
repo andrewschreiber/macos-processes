@@ -1,0 +1,74 @@
+{
+ "slug": "amsaccountsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably looks after the signed-in user's Apple media account, the one used for the App Store and other Apple media services, and keeps its state in sync.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private AppleMediaServices framework. It runs as the logged-in user and starts at load, so it can be present before any store app is opened. Its entitlements cover Apple accounts, in-app purchase information, payment cards, push notifications and CloudKit. Apple has no man page for it, and its exact duties are not publicly documented.",
+ "features": [
+  "App Store",
+  "Apple media account sign-in",
+  "In-app purchases"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably wakes when Apple sends it a push message. Its launchd job registers Mach services for Apple Push Notification service.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably works when a media account changes or syncs with another device. Its launchd job has a wake service named for account sync.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably media account sign-in, account updates and purchase features in Apple's store apps. No source we found tested this.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "One user blocked network access for a long list of daemons, including this one, and saw no critical loss at that time. The effect of blocking this one alone was not reported.",
+   "basis": "reported",
+   "source_url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223"
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements and launchd job point to Apple Push Notification service and CloudKit. It probably also contacts Apple's account and store servers. No source we found lists its host names.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/content/attachment/1ff4a256-5429-43ba-8ae2-3955d284fa48",
+   "title": "Crash report for amsaccountsd in a simulator (forum attachment)",
+   "site": "Apple Developer Forums",
+   "date": "2025-10-02",
+   "adds": "Raw report from macOS 15.7.1. The Simulator's copy was killed after it did not exit in time.",
+   "quote": "\"procName\" : \"amsaccountsd\"",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "A user's firewall list of blocked Apple daemons that includes this one, with a general note on the effect.",
+   "quote": "com.apple.amsaccountsd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

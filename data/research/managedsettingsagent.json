@@ -1,0 +1,29 @@
+{
+ "slug": "managedsettingsagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Stores the managed settings currently in effect for the logged-in user and notifies other software when those settings change.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user and ships inside Apple's ManagedSettings framework. Apple describes that framework as a way for apps, with the user's permission, to restrict settings and features such as media, app purchases and passcode settings. Its entitlements also cover reading device configuration data and access to the protected storage class of remotemanagementd. That suggests a link to device management, but no source found confirms how the two work together.",
+ "features": [
+  "Apps that set restrictions through Apple's Managed Settings framework"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, changes to managed settings would not be saved, and software that relies on them would not be told about changes.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

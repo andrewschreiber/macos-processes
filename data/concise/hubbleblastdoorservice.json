@@ -1,0 +1,13 @@
+{
+ "slug": "hubbleblastdoorservice",
+ "pairs": [
+  [
+   "Probably a sandboxed helper that parses untrusted data for Messages, as part of Apple's BlastDoor protection. No source found explains what its Hubble part handles.",
+   "Probably a sandboxed helper that parses untrusted Messages data for Apple's BlastDoor protection. No source found explains its Hubble part."
+  ],
+  [
+   "It is an XPC service inside Apple's private MessagesBlastDoorSupport framework, and it links the BlastDoor framework. Apple says BlastDoor isolates, parses, transcodes and validates untrusted data arriving in Messages, Apple Identity Services and other vectors, but its page does not name this service. The entitlements include hardened process and hardened heap settings, and ones whose names indicate that PDF and in-memory fonts are disabled in Core Graphics. That fits a process built to handle hostile input, but its exact job is not publicly documented.",
+   "This XPC service in Apple's private MessagesBlastDoorSupport framework links the BlastDoor framework, which Apple says isolates, parses, transcodes and validates untrusted data arriving in Messages, Apple Identity Services and other vectors, without naming this service. Its entitlements include hardened process and hardened heap settings, and ones whose names indicate that PDF and in-memory fonts are disabled in Core Graphics."
+  ]
+ ]
+}

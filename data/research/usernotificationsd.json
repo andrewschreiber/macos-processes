@@ -1,0 +1,95 @@
+{
+ "slug": "usernotificationsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user background service behind the UserNotifications framework. It appears to handle app notification requests and notification settings for usernoted and other system parts.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and is part of Apple's private UserNotificationsCore framework. Its launchd job registers services for notification settings, alert coordination, listeners and subscribers. In a bug report from macOS 27.2.1, usernoted was waiting on the settings service that this process hosts. It is a separate process from usernoted, which many older articles describe.",
+ "features": [
+  "Notifications in System Settings",
+  "Notification Center",
+  "App notification banners and alerts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an app freezes while it posts notifications, take a sample of the app, usernoted and usernotificationsd in Activity Monitor. In one macOS 27.2.1 case, usernoted was stuck and usernotificationsd was idle.",
+   "risk": "Sampling changes nothing. Sample files can contain app names and file paths, so check them before you share them.",
+   "basis": "reported",
+   "source_url": "https://github.com/anthropics/claude-code/issues/113437"
+  },
+  {
+   "step": "In that same case, the reporter ended the system contactsd, usernoted and usernotificationsd together to clear the freeze. Restarting usernoted alone held for only about 10 minutes.",
+   "risk": "This is one person's workaround, not Apple advice. Notifications and contact lookups are interrupted, and alerts that arrive meanwhile may be missed.",
+   "basis": "reported",
+   "source_url": "https://github.com/anthropics/claude-code/issues/113437"
+  }
+ ],
+ "setting": "No switch for the process itself is known. To stop one app's notifications: System Settings > Notifications > select the app > turn off Allow notifications.",
+ "breaks": [
+  {
+   "what": "In a simulator started for automated tests, unloading the com.apple.usernotificationsd job stopped every notification banner until the next boot. This was not tested on a Mac desktop.",
+   "basis": "reported",
+   "source_url": "https://github.com/water-rs/apple-backend/pull/251"
+  },
+  {
+   "what": "Apps that call the notification framework on their main thread can freeze if this process stalls. This was reported on an iOS 27.0 simulator.",
+   "basis": "reported",
+   "source_url": "https://github.com/expo/exact/issues/2525"
+  }
+ ],
+ "files": [],
+ "network": "No observed connections are documented. Its entitlements suggest that it can use Apple's push notification service and Apple's device-to-device messaging (IDS), probably for remote notifications and notifications shared between devices.",
+ "mdm": [
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > NotificationsEnabled",
+   "effect": "Allows or blocks notifications for the app named in BundleIdentifier. It controls the app's notifications, not whether this process runs. Available from macOS 10.15.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/notifications.md"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/anthropics/claude-code/issues/113437",
+   "title": "Claude Desktop 18.21953.0 (macOS 27.2): main thread still deadlocks on synchronous UNUserNotificationCenter XPC",
+   "site": "GitHub",
+   "date": "2026-12-02",
+   "adds": "Samples and logs show how usernoted, usernotificationsd and contactsd interact when notifications hang.",
+   "quote": "Its own service queue was blocked in a synchronous call to `usernotificationsd` (the `com.apple.usernotifications.settings-vendor` service), and `usernotificationsd` was idle.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/expo/exact/issues/2525",
+   "title": "Apple: @exact/notifications calls UNUserNotificationCenter on the main thread, so a stalled usernotificationsd freezes the app",
+   "site": "GitHub",
+   "date": "2026-12-01",
+   "adds": "For developers: why blocking notification calls freeze an app, with a reproduction on an iOS 27.0 simulator.",
+   "quote": "a synchronous XPC round trip to `usernotificationsd` with no timeout",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/water-rs/apple-backend/pull/251",
+   "title": "ci(e2e): stop the simulator delivering notifications during captures",
+   "site": "GitHub",
+   "date": "2026-09-18",
+   "adds": "Shows the effect of unloading the job in a disposable test simulator.",
+   "quote": "Booting out com.apple.usernotificationsd after bootstatus stops every banner for that boot, at each site that boots a simulator.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

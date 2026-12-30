@@ -1,0 +1,45 @@
+{
+ "slug": "sirittsd",
+ "pairs": [
+  [
+   "Produces Siri's spoken voice. It is the text-to-speech daemon that Siri uses, and it also handles Siri voice downloads.",
+   "The text-to-speech daemon that produces Siri's spoken voice and handles Siri voice downloads."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.sirittsd. The developer of better-say reports that programs can reach it through Apple's private SiriTTSService framework to speak text and download voices. Rogue Amoeba lists it as one of two sources of Siri audio on macOS 14 and later. Its entitlements also cover network access, Apple's model catalog and model inference, but no source found explains how it uses them.",
+   "This launchd agent runs for the logged-in user and offers the Mach service com.apple.sirittsd, which the better-say developer reports programs can reach through Apple's private SiriTTSService framework. Its entitlements also cover Apple's model catalog and model inference, but no source found explains how it uses them."
+  ],
+  [
+   "Rogue Amoeba lists com.apple.sirittsd as a source of Siri audio on macOS 14 and later. For macOS 12 and earlier it lists com.apple.speech.speechsynthesisd instead. This does not show when the process first appeared.",
+   "Rogue Amoeba lists com.apple.sirittsd as one of two sources of Siri audio on macOS 14 and later, and com.apple.speech.speechsynthesisd for macOS 12 and earlier. This does not show when the process first appeared."
+  ],
+  [
+   "Siri or another client asks it to speak text.",
+   "Siri or another client asks it to speak."
+  ],
+  [
+   "A Siri voice is downloading. The better-say developer gives about 250 to 300 MB for a named voice.",
+   "A Siri voice is downloading, about 250 to 300 MB for a named voice per the better-say developer."
+  ],
+  [
+   "Siri's spoken replies would probably be silent, because Siri uses this daemon for speech.",
+   "Siri's spoken replies would probably be silent."
+  ],
+  [
+   "On iOS 27.2.1, not macOS, a project that runs iOS on Android phones found Speak Selection silent while this service was disabled. The effect on a Mac is not confirmed.",
+   "On iOS 27.2.1, not macOS, a project that runs iOS on Android phones found Speak Selection silent with this service disabled. The effect on a Mac is not confirmed."
+  ],
+  [
+   "Explains how a command-line tool uses the daemon for Siri voices, and the limits of that private interface.",
+   "Explains how a command-line tool uses the daemon for Siri voices, and that private interface's limits."
+  ],
+  [
+   "Shows which processes play Siri and other system speech on each macOS version, for audio capture.",
+   "Shows which processes play Siri and other system speech on each macOS version."
+  ],
+  [
+   "Tests speech with the service disabled and enabled. This is an iOS guest on Android, not a Mac.",
+   "Tests speech with the service disabled and enabled, in an iOS guest on Android, not a Mac."
+  ]
+ ]
+}

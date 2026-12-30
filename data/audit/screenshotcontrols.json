@@ -1,0 +1,22 @@
+{
+ "slug": "screenshotcontrols",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"10 Tips To Customize Control Center On Your Mac\" (2025-10-15) is about this process (score 0/2). Shows how to add Screenshot buttons and set their capture area, destination, timer and pointer. Does not name the process. Quote: Here you can have a simple button that starts a screenshot, but you can also do Custom Capture and Custom Recording.",
+   "url": "https://macmost.com/10-tips-to-customize-control-center-on-your-mac.html",
+   "verdict": "supported",
+   "why": "The page, dated 2025-10-15 and covering macOS Tahoe, contains the exact quote. One of its ten tips covers adding Screenshot, Custom Capture and Custom Recording buttons and setting capture type, save destination, timer and pointer. The passages returned do not name the process, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

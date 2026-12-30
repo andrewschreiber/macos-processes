@@ -1,0 +1,22 @@
+{
+ "slug": "screentimesettingsdeviceactivitymonitorextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably runs when a Screen Time schedule starts or ends, or when app or website use reaches a set limit.",
+   "url": "https://developer.apple.com/videos/play/wwdc2021/10123/",
+   "verdict": "supported",
+   "why": "The page says a Device Activity monitor extension is called when a schedule starts and ends, and when app or web usage reaches a threshold. The claim applies this to the process and is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

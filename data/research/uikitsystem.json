@@ -1,0 +1,89 @@
+{
+ "slug": "uikitsystem",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background app that supports Mac Catalyst apps and iPhone or iPad apps on a Mac. It bridges the iOS services they use to macOS.",
+ "summary_basis": "reported",
+ "role": "The Eclectic Light Company reports that Catalyst apps depend on this process together with RunningBoard, FrontBoard, FuseBoard and BaseBoard. Its launchd job is an agent that runs as the logged-in user. The job registers Mach services with names for hosted keyboard management, a status bar server and FrontBoard system app services. Its entitlements include launching apps, ending them and reading process state.",
+ "features": [
+  "Mac Catalyst apps",
+  "iPhone and iPad apps on Macs with Apple silicon"
+ ],
+ "busy": [
+  {
+   "trigger": "A Catalyst app opens. The process was seen to start on demand at that point in macOS Catalina.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/"
+  }
+ ],
+ "normal": "In macOS Catalina, it was reported to start when a Catalyst app runs and to quit a little while after the last one closes. Seeing it come and go with these apps fits that pattern. Newer versions may differ.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mac Catalyst apps would probably fail to open or work correctly, because they are reported to depend on it.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "First appeared in macOS Mojave (10.14), according to The Eclectic Light Company.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/",
+   "title": "All aboard for Catalyst: how macOS runs iPadOS apps",
+   "site": "The Eclectic Light Company",
+   "date": "2019-11-28",
+   "adds": "Describes when the process starts and quits, and the subsystems that work inside it.",
+   "quote": "Catalyst apps depend on two new processes, UIKitSystem and runningboardd.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/04/21/how-macos-manages-ios-apps-runningboard-comes-of-age/",
+   "title": "How macOS manages iOS apps: RunningBoard comes of age",
+   "site": "The Eclectic Light Company",
+   "date": "2021-04-21",
+   "adds": "Extends the picture from Catalyst apps to iOS apps, using Big Sur 11.2.3.",
+   "quote": "UIKitSystem, which first appeared in Mojave, is a background app",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/",
+   "title": "What does RunningBoard do? 2 Managed apps",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-15",
+   "adds": "A more recent comparison of how regular, Catalyst and iPadOS apps are launched and managed.",
+   "quote": "with some additional overhead resulting from their UIKitSystem and -board service support.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2021/04/26/how-macos-launches-an-ios-app/",
+   "title": "How macOS launches an iOS app",
+   "site": "The Eclectic Light Company",
+   "date": "2021-04-26",
+   "adds": "Follows an iOS app launch on an M1 Mac and shows how FrontBoard tracks this process.",
+   "quote": "which is managed by FrontBoard as an FBApplicationProcess, and UIKitSystem app which is an FBProcess",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

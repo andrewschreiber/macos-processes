@@ -1,0 +1,76 @@
+{
+ "slug": "voicebankingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service for Personal Voice, the accessibility feature that makes a synthetic copy of your voice. It appears to manage stored voices, training requests and iCloud sharing.",
+ "summary_basis": "inferred",
+ "role": "It is a per-user launchd agent inside Apple's private TextToSpeechVoiceBankingSupport framework. Its Mach services include a voice banking store and a notification delegate. Its entitlements cover Personal Voice, iCloud, push notifications, privacy permissions and the Siri text-to-speech training agent. This suggests that it coordinates the work and that a separate agent may do the training, but no Apple page found describes the process by name.",
+ "features": [
+  "Personal Voice (System Settings > Accessibility > Speech)",
+  "Live Speech",
+  "Third-party speech apps allowed to use a Personal Voice"
+ ],
+ "busy": [
+  {
+   "trigger": "A new Personal Voice is being prepared. Apple says the voice is tuned overnight on the device while it is charging, locked and on Wi-Fi. This process probably coordinates that work.",
+   "basis": "inferred",
+   "source_url": "https://machinelearning.apple.com/research/personal-voice"
+  },
+  {
+   "trigger": "Personal Voices are syncing through iCloud because Share across devices is on.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl4b5f02ec/mac"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a new Personal Voice does not finish preparing, leave the device charging, locked and connected to Wi-Fi overnight. Apple's research page describes training under these conditions.",
+   "risk": "No data risk known. Apple describes the conditions for the feature in general, not as a fix for this process.",
+   "basis": "inferred",
+   "source_url": "https://machinelearning.apple.com/research/personal-voice"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Creating, managing or sharing a Personal Voice would probably fail. Live Speech and allowed apps might not be able to use one.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow iCloud (CloudKit and key-value storage) and Apple push notifications. This fits Share across devices, which Apple says stores Personal Voices in iCloud with end-to-end encryption. Exact hosts are not known.",
+ "mdm": [],
+ "history": "Apple introduced Personal Voice in May 2023 and lists macOS Sonoma 14 as the oldest version in its Mac guide. No source found says when this process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://machinelearning.apple.com/research/personal-voice",
+   "title": "Personal Voice research article",
+   "site": "Apple Machine Learning Research",
+   "date": "2023-12-18",
+   "adds": "Apple explains the speech models, the on-device training and when that training runs. It does not name the process.",
+   "quote": "To clone the target speaker's voice, we fine-tuned the acoustic model with on-device training.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions-kr-prz.apple.com/thread/256210720",
+   "title": "More information on TextToSpeechVoiceBanking background process",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user asks what this process is. Seen only as a search result, which showed no answer.",
+   "quote": "More information on TextToSpeechVoiceBanking background process",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

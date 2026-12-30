@@ -1,0 +1,29 @@
+{
+ "slug": "clocksyncd",
+ "pairs": [
+  [
+   "Manages clock and timing sources on the Mac and connects apps to them, for time synchronization features such as the Precision Time Protocol (PTP) and USB SSAM.",
+   "Manages the Mac's clock and timing sources and connects apps to them, for features such as Precision Time Protocol (PTP) and USB SSAM."
+  ],
+  [
+   "It is a system daemon that runs as root. Launchd starts it on demand, and Apple's man page says not to launch it manually. It offers three Mach services under com.apple.timesync, including one for PTP management. It links Apple's private TimeSync framework.",
+   "Launchd starts it as root, and Apple's man page says not to launch it manually. It links Apple's private TimeSync framework and offers three Mach services under com.apple.timesync, including one for PTP management."
+  ],
+  [
+   "Apple's man page says it is launched automatically on demand. Its presence, or its absence when nothing needs it, is therefore not a fault in itself.",
+   "Apple's man page says it launches automatically on demand, so neither its presence nor its absence when unneeded is in itself a fault."
+  ],
+  [
+   "Its man page names the Precision Time Protocol, which synchronizes clocks between devices over a network. It also holds a private entitlement for reserved network ports. No source found lists its actual ports or peers.",
+   "PTP synchronizes clocks between devices over a network. It holds a private entitlement for reserved network ports, but no source found lists its actual ports or peers."
+  ],
+  [
+   "Probably apps and system features that get PTP or other shared clock timing through this daemon would lose that synchronization.",
+   "Apps and system features that get PTP or other shared clock timing through it would probably lose that synchronization."
+  ],
+  [
+   "Online copy of Apple's man page, for readers without a Mac at hand.",
+   "Online copy of Apple's man page."
+  ]
+ ]
+}

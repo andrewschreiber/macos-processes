@@ -1,0 +1,21 @@
+{
+ "slug": "nfstorageserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a small helper that stores data for Apple's private near field (NFC and Secure Element) software. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside the private NearFieldPrivateServices framework, so another process starts it on request. It has no launchd job of its own. Its signing identifier contains \"stockholm\", which The Apple Wiki gives as Apple's internal name for the Secure Element chip used for NFC and Apple Pay. What it stores, and which process calls it, is not known. Nothing found links it to NFS, the network file system.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

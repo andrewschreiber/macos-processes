@@ -1,0 +1,48 @@
+{
+ "slug": "imageplaygroundd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you do not use image creation, block it in Screen Time: Content & Privacy Restrictions > Siri > Image Creation > Blocked. No source confirms that this stops the process. Risk: Image creation features such as Image Playground become unavailable. You must first turn on Content & Privacy Restrictions, which can also enforce other limits.",
+   "url": "https://support.apple.com/guide/mac-help/change-siri-restrictions-settings-screen-z25xrnykpuln/mac",
+   "verdict": "overstated",
+   "why": "The page supports the path: Screen Time > Content & Privacy Restrictions > Siri, with an Allowed or Blocked menu for each listed capability, and it names Image Creation as one of the capabilities that can be limited. It does not mention Image Playground, does not say that Content & Privacy Restrictions must be turned on first, and does not say that doing so can enforce other limits. The risk text goes beyond the page.",
+   "fix": "If you do not use image creation, block it in Screen Time: Content & Privacy Restrictions > Siri > Image Creation > Blocked. No source confirms that this stops the process.",
+   "risk": "Siri's Image Creation capability is blocked. This may also affect Image Playground, but the page does not say so.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "AllowImagePlayground (com.apple.configuration.intelligence.settings): If false, disables Image Playground. This is a declarative configuration for supervised Macs with macOS 26.4 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/intelligence.settings.yaml",
+   "verdict": "supported",
+   "why": "The file lists macOS introduced 26.4 with supervised as the allowed enrollment, and the AllowImagePlayground key says that false disables Image Playground.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "allowImagePlayground (com.apple.applicationaccess): If false, prohibits the use of image generation. Introduced in macOS 15.0 and deprecated in 26.4 in favor of the declarative configuration.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key says that false prohibits the use of image generation. It lists macOS introduced 15.0 and deprecated 26.4, and points to the declarative com.apple.configuration.intelligence.settings configuration.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

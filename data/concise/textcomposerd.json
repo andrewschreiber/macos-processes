@@ -1,0 +1,25 @@
+{
+ "slug": "textcomposerd",
+ "pairs": [
+  [
+   "Apple's background service for generative text features. Its man page says it powers generative experiences such as text composition on the Mac.",
+   "Apple background service that, per its man page, powers generative experiences such as text composition on the Mac."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, not as a system-wide daemon. It offers two Mach services, one for text composition and one for external text composition. Its entitlements let it request model inference, use the model catalog and access generative model assets. Apple's man page does not name the apps or features that call it.",
+   "It runs as a launchd agent for the logged-in user and offers two Mach services, for text composition and external text composition. Its entitlements let it request model inference, use the model catalog and access generative model assets."
+  ],
+  [
+   "Its entitlements allow both outgoing and incoming network connections. No source found says which servers it contacts or why.",
+   "Its entitlements allow outgoing and incoming connections, but no source found says which servers it contacts or why."
+  ],
+  [
+   "Probably when an app asks for generated or rewritten text, because the process is entitled to request model inference.",
+   "Probably when an app asks for generated or rewritten text, given its model inference entitlement."
+  ],
+  [
+   "Probably generative text composition in apps that depend on its Mach services. Apple does not list which features those are.",
+   "Probably generative text composition in apps that depend on its Mach services; Apple does not list which features or apps."
+  ]
+ ]
+}

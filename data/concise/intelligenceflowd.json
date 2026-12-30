@@ -1,0 +1,61 @@
+{
+ "slug": "intelligenceflowd",
+ "pairs": [
+  [
+   "Manages sessions, communication and state between apps and Apple's intelligence services. An independent analysis of a macOS 27 beta found that it runs the planning loop behind the new Siri.",
+   "Manages sessions and state between apps and Apple's intelligence services; one macOS 27 beta analysis found it runs new Siri's planning loop."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. In a macOS 27 beta analysis, assistantd brokers the Siri session, intelligenceflowd plans the request and picks tools, and siriappintentsd carries out the app actions. The same analysis saw it connect to intelligencecontextd, which supplies on-screen and personal context. Its entitlements cover Contacts, HealthKit, HomeKit, calls and location history, so broad access to personal data is part of its design.",
+   "A launchd agent running as the logged-in user, it plans requests and picks tools between assistantd, which brokers the Siri session, and siriappintentsd, which carries out app actions, per a macOS 27 beta analysis that also saw it connect to intelligencecontextd for on-screen and personal context. Its entitlements cover Contacts, HealthKit, HomeKit, calls and location history, so broad access to personal data is by design."
+  ],
+  [
+   "The man page is dated June 10, 2024. One analyst reports that the macOS 26.5 SDK already had stubs for intelligenceflowd, and saw it running the new Siri's planning loop in a macOS 27 beta in June 2026.",
+   "The man page is dated June 10, 2024. One analyst reports stubs for it in the macOS 26.5 SDK and saw it running Siri's planning loop in a macOS 27 beta in June 2026."
+  ],
+  [
+   "One user saw it log \\\"Operation not permitted\\\" again and again, with a high restart count, while Siri was failing. That user did not find it to be the cause, so these messages alone do not prove a fault.",
+   "One user saw repeated \"Operation not permitted\" logs and a high restart count while Siri was failing, but did not find it to be the cause, so these messages alone do not prove a fault."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. This turns off Siri. No source confirms that it stops the process.",
+   "System Settings > Siri > Turn Off Siri. No source confirms that this stops the process."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. No source that we read lists the servers it contacts.",
+   "It has the entitlement for outgoing connections, but no source we read lists its servers."
+  ],
+  [
+   "Probably a Siri AI request. The planner can take several turns and tool calls to finish one request.",
+   "Probably a Siri AI request, which can take several planning turns and tool calls."
+  ],
+  [
+   "If the trouble started with Siri AI, turn Siri off in System Settings > Siri, then turn it on again and select Use Siri Classic. No source confirms that this quiets intelligenceflowd.",
+   "If the trouble started with Siri AI, turn Siri off and on again in System Settings > Siri, then select Use Siri Classic. No source confirms that this quiets the process."
+  ],
+  [
+   "You lose the Siri AI version of the assistant until you switch back.",
+   "No Siri AI until you switch back."
+  ],
+  [
+   "Probably Siri AI requests, because the planning loop runs in this process.",
+   "Probably Siri AI requests."
+  ],
+  [
+   "Group container name, not a full path. A macOS 27 beta analysis found the ToolRetrieval search index for tools and a sibling EnumRetrieval index here.",
+   "Group container name, not a full path. A macOS 27 beta analysis found the ToolRetrieval tool search index and a sibling EnumRetrieval index here."
+  ],
+  [
+   "If false, the system disables Siri. Apple lists it for macOS 14.0 and later, deprecated in 26.4 in favor of com.apple.configuration.siri.settings. Apple does not say whether it stops this process.",
+   "False disables Siri. For macOS 14.0 and later, deprecated in 26.4 in favor of com.apple.configuration.siri.settings. Apple does not say whether it stops this process."
+  ],
+  [
+   "Traces a Siri request through assistantd, intelligenceflowd and siriappintentsd, with captured connections and strings from a beta build.",
+   "Traces a Siri request through the three processes, with captured connections and strings from a beta build."
+  ],
+  [
+   "Shows why repeated intelligenceflowd errors in the log were not treated as the cause of a Siri failure.",
+   "Shows why repeated log errors were not treated as the cause of a Siri failure."
+  ]
+ ]
+}

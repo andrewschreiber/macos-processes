@@ -1,0 +1,25 @@
+{
+ "slug": "perfpowerservicesextended",
+ "pairs": [
+  [
+   "Manages structured log archives that let macOS retrieve system power and performance data. It is a background daemon that launchd starts as root.",
+   "Root daemon that manages structured log archives from which macOS retrieves system power and performance data."
+  ],
+  [
+   "Its launchd job keeps it alive, so macOS starts it again if it exits. The job provides the Mach service com.apple.powerlogd.XPCService.xpc. It links Apple's private PowerlogCore and PowerlogLiteOperators frameworks. Apple's man page says it works only as a launchd job and should not be run from the command line. It is a separate program from PerfPowerServices, and Apple's man page does not explain how they divide the work.",
+   "launchd keeps it alive and restarts it if it exits; its job provides the Mach service com.apple.powerlogd.XPCService.xpc and it links Apple's private PowerlogCore and PowerlogLiteOperators frameworks. Apple's man page says it works only as a launchd job, should not be run from the command line, and does not explain how it divides the work with the separate program PerfPowerServices."
+  ],
+  [
+   "Battery usage history may be missing. One project that runs macOS on a tablet tells users to enable both this job and PerfPowerServices again to bring it back. It does not say which job matters.",
+   "Battery usage history may be missing. One project that runs macOS on a tablet says to re-enable both this job and PerfPowerServices to restore it, without saying which matters."
+  ],
+  [
+   "Explains an SMC loop in the sibling PerfPowerServices. Names the Extended job only in a command to restore battery history.",
+   "Explains an SMC loop in PerfPowerServices; names the Extended job only in a command to restore battery history."
+  ],
+  [
+   "Online copy of Apple's man page from macOS Mojave.",
+   "Apple's man page from macOS Mojave."
+  ]
+ ]
+}

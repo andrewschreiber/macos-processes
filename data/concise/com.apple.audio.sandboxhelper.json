@@ -1,0 +1,45 @@
+{
+ "slug": "com.apple.audio.sandboxhelper",
+ "pairs": [
+  [
+   "Probably handles the case where a sandboxed app, such as GarageBand, wants to load an Audio Unit plug-in that is not marked sandbox safe, and remembers the user's approval.",
+   "Probably handles sandboxed apps, such as GarageBand, loading Audio Units not marked sandbox safe, and remembers the user's approval."
+  ],
+  [
+   "It is an XPC service inside Apple's AudioToolbox framework, and it holds a private entitlement named for managing sandboxes. Apple's technical note TN2247 says the system shows a dialog when a sandboxed host with a special entitlement opens an audio component that is not sandbox safe. If the user agrees, the system disables that host's sandbox. Apple's note does not name this process, but users report that the preference domain with the same name holds these approvals.",
+   "This XPC service in Apple's AudioToolbox framework holds a private entitlement named for managing sandboxes. Apple's technical note TN2247, which does not name this process, says the system shows a dialog when a sandboxed host with a special entitlement opens such a component, and disables that host's sandbox if the user agrees."
+  ],
+  [
+   "The preference domain with this name was already in use on OS X Mavericks in October 2013. In January 2021 a WebKit bug proposed denying web content processes access to the service, except by extension when media runs there.",
+   "The preference domain with this name was in use on OS X Mavericks by October 2013. A January 2021 WebKit bug proposed denying web content processes access to the service, except by extension when media runs there."
+  ],
+  [
+   "To undo an earlier choice to lower an app's security settings for plug-ins, run in Terminal: defaults delete com.apple.audio.SandboxHelper",
+   "To undo a choice to lower an app's security settings for plug-ins, run in Terminal: defaults delete com.apple.audio.SandboxHelper"
+  ],
+  [
+   "It likely clears the choice for every app, so prompts can return. The reports are from 2013. A 2022 Monterey user who tried a variant limited to GarageBand reported no success.",
+   "Likely clears the choice for every app, so prompts can return. Reports are from 2013; a 2022 Monterey user reported no success with a GarageBand-only variant."
+  ],
+  [
+   "Sandboxed audio apps might be unable to ask for approval to load Audio Units that are not sandbox safe.",
+   "Sandboxed audio apps might be unable to ask for approval to load such Audio Units."
+  ],
+  [
+   "Gives the reset command for sandbox bypass choices. The poster says it came from Apple.",
+   "Gives the reset command, which the poster says came from Apple."
+  ],
+  [
+   "Shows how WebKit limits web content access to this service.",
+   "Shows how WebKit limits web content access."
+  ],
+  [
+   "The earlier WebKit change, with developer discussion of the sandbox rule for this service.",
+   "The earlier WebKit change, with developer discussion of the sandbox rule."
+  ],
+  [
+   "A Firefox developer saw a sandbox denial for this service and found nothing broken.",
+   "A Firefox developer saw a sandbox denial and found nothing broken."
+  ]
+ ]
+}

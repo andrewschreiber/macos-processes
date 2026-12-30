@@ -1,0 +1,112 @@
+{
+ "slug": "dataaccessd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Syncs calendar data between your Mac and calendar servers in the background.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. Apple's man page says it has no configuration options and that users should not run it manually. CalDAV server operators see it by name, because its requests carry dataaccessd in the user agent. It also registers Mach services whose names end in aps, and it holds an entitlement for push connections, so it can probably react to push notifications.",
+ "features": [
+  "Calendar app",
+  "Calendar accounts in Internet Accounts",
+  "CalDAV calendars"
+ ],
+ "busy": [
+  {
+   "trigger": "An Apple Community thread reports extremely high CPU use by dataaccessd together with exchangesyncd, the Exchange sync process.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254851476"
+  },
+  {
+   "trigger": "A CalDAV server that leaves out some account addresses can cause repeated requests. One report on macOS 27.2.1 counted 10 PROPFIND requests per refresh, and 1 after a server update.",
+   "basis": "reported",
+   "source_url": "https://support.stalw.art/t/caldav-apple-calendar-ios-macos-sends-nx-propfind-dav-pal-and-nx-report-sync-collection-per-refresh-due-to-principal-ctag-responses/2892"
+  },
+  {
+   "trigger": "The first sync of a new account, or a full resync of large calendars, probably causes a burst of network and disk work.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "One developer's logs showed a Google CalDAV account refreshing about every 16 to 20 minutes. When an app asked for extra refreshes, the process ran one, delayed one by 5 minutes and dropped the rest. Log lines that say a request is deferred or not forwarded fit that pattern.",
+ "fixes": [
+  {
+   "step": "Find the account involved: in System Settings > Internet Accounts, turn off Calendars for one account at a time and see if the activity stops.",
+   "risk": "Turning a feature off can remove that account's data from your apps. Apple says the data may come back when you turn it on again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/change-internet-accounts-settings-on-mac-mh35705/mac"
+  },
+  {
+   "step": "If you run a Stalwart mail server and see repeated PROPFIND requests, update it to 1.3.1 or later. Then turn the CalDAV account off and on again on each Mac.",
+   "risk": "Calendars from that account can disappear from the Mac until it syncs again.",
+   "basis": "reported",
+   "source_url": "https://support.stalw.art/t/caldav-apple-calendar-ios-macos-sends-nx-propfind-dav-pal-and-nx-report-sync-collection-per-refresh-due-to-principal-ctag-responses/2892"
+  },
+  {
+   "step": "If only an Exchange calendar is stuck, look at exchangesyncd instead. One user reports that ending dataaccessd did not help, but ending exchangesyncd did.",
+   "risk": "Ending exchangesyncd interrupts any Exchange sync in progress. The report comes from one user.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/perryraskin/cf85f8d13faef68cbd26e2c6ca305307"
+  }
+ ],
+ "setting": "System Settings > Internet Accounts > select the account > turn off Calendars. This works per account. No single switch for the whole process is known.",
+ "breaks": [
+  {
+   "what": "Calendar changes would probably stop moving between this Mac and calendar servers, in both directions.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It connects to the calendar servers of the accounts set up on the Mac to sync events. A server log shows it sending CalDAV requests (PROPFIND and REPORT) with a user agent such as macOS/27.2.1 (26B131) dataaccessd.",
+ "mdm": [
+  {
+   "key": "com.apple.caldav.account",
+   "effect": "Sets up a CalDAV calendar account for the user on a managed Mac, with host name, port, user name and SSL options. It adds an account to sync and does not turn the process off.",
+   "source_url": "https://support.apple.com/guide/deployment/calendar-payload-settings-depd57d3a18/web"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.stalw.art/t/caldav-apple-calendar-ios-macos-sends-nx-propfind-dav-pal-and-nx-report-sync-collection-per-refresh-due-to-principal-ctag-responses/2892",
+   "title": "CalDAV: Apple Calendar (iOS/macOS) sends N× PROPFIND /dav/pal/ and N× REPORT sync-collection per refresh due to principal/ctag responses",
+   "site": "Stalwart Support",
+   "date": "2026-12-15",
+   "adds": "Request captures that explain the repeated CalDAV traffic, with a server fix confirmed on macOS 27.3.",
+   "quote": "Apple Calendar on macOS (macOS/27.2.1 (26B131) dataaccessd) and iOS (iOS/27.2.1 (24B156) dataaccessd)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/stut/donotmissit/pull/15",
+   "title": "Ask macOS to sync calendars every minute",
+   "site": "GitHub",
+   "date": "2026-11-10",
+   "adds": "Shows how refresh requests are throttled per account, with a log command to watch it. The change was not merged.",
+   "quote": "dataaccessd throttles these (non-user) requests per account",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/perryraskin/cf85f8d13faef68cbd26e2c6ca305307",
+   "title": "macOS Calendar not syncing with Outlook/Exchange (stuck on old events): fix for the wedged exchangesyncd daemon",
+   "site": "GitHub Gist",
+   "date": "2026-07-17",
+   "adds": "Helps tell a stuck Exchange calendar from a dataaccessd problem. One user's account, without logs.",
+   "quote": "this daemon handles CalDAV/IMAP/other account types, not Exchange ActiveSync",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

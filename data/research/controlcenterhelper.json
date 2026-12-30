@@ -1,0 +1,36 @@
+{
+ "slug": "controlcenterhelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper service inside Control Center that supports its Wi-Fi controls and its camera video controls. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service stored inside ControlCenter.app, signed as com.apple.controlcenter.helper. It has private Wi-Fi entitlements for joining networks, and one for receiving frames from Apple's camera capture framework. It also links Apple's Wi-Fi, camera, Portrait, Image Playground and photo picker frameworks. This suggests Wi-Fi joining and video previews or background choices, but no source confirms the exact split of work with Control Center.",
+ "features": [
+  "Control Center",
+  "Wi-Fi menu",
+  "Camera video effects"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably joining Wi-Fi networks from Control Center or the Wi-Fi menu, because the process has private Wi-Fi join entitlements.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Possibly camera previews or video effect choices in Control Center, because the process can receive camera capture frames.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

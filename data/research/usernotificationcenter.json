@@ -1,0 +1,116 @@
+{
+ "slug": "usernotificationcenter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the simple system alert windows that background processes ask for, including privacy prompts such as an app asking to access your Desktop folder.",
+ "summary_basis": "inferred",
+ "role": "Apple's CFUserNotification interface lets processes without their own windows show a dialog with a message, text fields and up to three buttons. Unified log excerpts from macOS 27.2 show this process opening a Desktop folder access dialog, and the privacy daemon tccd then logging a CFUserNotification response. It has two launchd agents that offer the same Mach service. One has LoginWindow in its name and is kept alive. This is a different program from NotificationCenter, which has a similar name.",
+ "features": [
+  "Privacy permission prompts (Desktop folder, Photos, local network)",
+  "App crash alerts (\"quit unexpectedly\")",
+  "Alerts shown by background processes"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a dialog stays up, read it and answer it first. In one macOS 27.2 report, command-line processes that hung behind an unanswered Desktop folder prompt continued within a second of the click.",
+   "risk": "Your answer is a real privacy decision. Allow gives the named program access, and Don't Allow blocks it.",
+   "basis": "reported",
+   "source_url": "https://github.com/anthropics/claude-code/issues/107839"
+  },
+  {
+   "step": "If the buttons of a dialog do nothing, quit UserNotificationCenter in Activity Monitor or run: killall UserNotificationCenter. Users report that this clears the stuck dialog.",
+   "risk": "The dialog closes without your answer, and other open alerts may close too. The app may not get the access it asked for. One user had to repeat the command four times.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/672"
+  },
+  {
+   "step": "If an app does not ask again after its stuck prompt was cleared, reset that one permission with tccutil reset, the service name and the app's bundle ID. One developer did this for a Photos prompt.",
+   "risk": "The app loses its saved answer for that service and must ask again. Without a bundle ID, the command resets the service for all apps.",
+   "basis": "reported",
+   "source_url": "https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Alerts and privacy prompts that background processes request would probably not appear, so the programs that wait for an answer could stall or be refused.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The process dates back to at least 2007. In February 2007, CERT/CC described a flaw in it (CVE-2007-0023) that could give local users elevated privileges. Apple fixed it in Security Update 2007-002.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/anthropics/claude-code/issues/107839",
+   "title": "[BUG] macOS: headless print-mode CLI requests Desktop access at startup; one unanswered prompt blocks every new Claude Code process",
+   "site": "GitHub",
+   "date": "2026-11-06",
+   "adds": "Log timeline on macOS 27.2 of a prompt, the tccd response and the processes that waited for it.",
+   "quote": "16:09:08 `UserNotificationCenter` opened a dialog: \"python3.11\" would like to access files in your Desktop folder.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/672",
+   "title": "Dummy mirroring: unable to click macOS notifications / cannot right-click-on-desktop ability when running installers",
+   "site": "GitHub",
+   "date": "2022-06-01",
+   "adds": "Two users on macOS 12.4 describe permission dialogs with dead buttons, with tccd log lines.",
+   "quote": "I ended up having to run `pkill UserNotificationCenter` four times",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/trycua/cua/pull/7338",
+   "title": "fix(cua-driver): refuse input to macOS security and consent prompts",
+   "site": "GitHub",
+   "date": "2026-11-11",
+   "adds": "Shows which processes own system prompts on macOS 26, and that this one also shows crash alerts.",
+   "quote": "UserNotificationCenter windows count only when they ask for consent.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189",
+   "title": "Mac: the Photos question is asked once per launch, so a second one can't get stuck on screen",
+   "site": "GitHub",
+   "date": "2026-10-14",
+   "adds": "A developer explains how a repeated Photos request left a stuck prompt, and how it was cleared.",
+   "quote": "Restarting UserNotificationCenter cleared it",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://kb.cert.org/vuls/id/315856",
+   "title": "VU#315856: Apple UserNotificationCenter privilege escalation vulnerability",
+   "site": "CERT/CC",
+   "date": "2007-02-19",
+   "adds": "The advisory for the 2007 flaw in this process, of historical interest only.",
+   "quote": "Apple's UserNotificationCenter contains a vulnerability that may allow local users to gain elevated privileges.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

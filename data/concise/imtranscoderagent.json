@@ -1,0 +1,33 @@
+{
+ "slug": "imtranscoderagent",
+ "pairs": [
+  [
+   "Probably prepares and converts photos, audio and other attachments for Messages, in a helper process separate from the Messages app.",
+   "Probably prepares and converts photos, audio and other attachments for Messages, outside the Messages app."
+  ],
+  [
+   "It is an XPC service inside Apple's private IMTranscoding framework. It links ImageIO, and its entitlements cover AMR audio encoding and decoding and access to protected Messages storage. Google Project Zero described it on iOS in 2021 as the process that handled received files with a .gif extension, outside the BlastDoor sandbox. Apple told Project Zero that this GIF code was removed from it in iOS 15.0.",
+   "This XPC service in Apple's private IMTranscoding framework links ImageIO and has entitlements for AMR audio encoding and decoding and protected Messages storage. Google Project Zero reported in 2021 that on iOS it handled received files with a .gif extension, outside the BlastDoor sandbox."
+  ],
+  [
+   "On iOS, Apple limited the image formats it could reach in 14.8.1 and removed its GIF code in 15.0, according to Google Project Zero. No source found gives the matching macOS versions.",
+   "On iOS, Apple limited its image formats in 14.8.1 and removed its GIF code in 15.0, according to Google Project Zero. No source found gives the matching macOS versions."
+  ],
+  [
+   "Attachments that need conversion would probably fail to send or prepare in Messages.",
+   "Messages attachments that need conversion would probably fail to send or prepare."
+  ],
+  [
+   "Explains what the process did with received GIF files on iOS and how Apple changed it.",
+   "Explains how it handled received GIF files on iOS and what Apple changed."
+  ],
+  [
+   "Original report linking crashes of this process to malicious attachments, with the affected Mac versions.",
+   "Original report linking its crashes to malicious attachments, with affected Mac versions."
+  ],
+  [
+   "Background on the process's sandbox on iOS and how attackers got out of it.",
+   "Covers its iOS sandbox and how attackers escaped it."
+  ]
+ ]
+}

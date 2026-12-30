@@ -1,0 +1,102 @@
+{
+ "slug": "cfnetworkagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs proxy auto-configuration (PAC) scripts for apps that use Apple's networking code. Apple's man page calls it the network compatibility daemon.",
+ "summary_basis": "reported",
+ "role": "The man page says it probes networks for compatibility with system networking mechanisms, and that users should not run it manually. A 2017 WebKit bug report says it processes PAC JavaScript files on behalf of apps that use NSURLSession. On macOS 27.3 it links JavaScriptCore, Apple's JavaScript engine, which fits that role. It runs as root from a launchd daemon job.",
+ "features": [
+  "Automatic proxy configuration (PAC file)",
+  "Auto proxy discovery",
+  "Network settings, Proxies"
+ ],
+ "busy": [
+  {
+   "trigger": "The PAC file's server name cannot be found. A 2021 log from macOS 10.13.6 shows repeated \"PAC Fetch failed\" messages from this process, with new fetch attempts seconds apart.",
+   "basis": "reported",
+   "source_url": "https://community.roonlabs.com/t/software-crashing/151516/1"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the log shows \"PAC Fetch failed\", open the Proxies settings of the network service in use. Check that the automatic proxy configuration URL is correct and reachable.",
+   "risk": "Checking changes nothing. A wrong URL can break web access on networks that need the proxy.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp2591"
+  },
+  {
+   "step": "If your network does not use a proxy, turn off Automatic proxy configuration and Auto proxy discovery for that network service.",
+   "risk": "On a work or school network that needs a proxy, sites and apps may stop connecting. Ask the network administrator first.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp2591"
+  }
+ ],
+ "setting": "System Settings > Network > (network service) > Details > Proxies: Auto proxy discovery and Automatic proxy configuration. These control automatic proxies. No switch for the process itself is known.",
+ "breaks": [
+  {
+   "what": "Network loads may fail on networks that rely on a PAC file. WebKit had this problem in some enterprise and education environments when its sandbox blocked access to this process.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=174320"
+  }
+ ],
+ "files": [],
+ "network": "It connects to the server that hosts the configured PAC file to download it. A 2021 user log shows these fetches, and their failures, under this process name.",
+ "mdm": [
+  {
+   "key": "ProxyAutoConfigEnable (com.apple.SystemConfiguration)",
+   "effect": "Turns on automatic proxy configuration. It controls the PAC feature, not the process directly.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.SystemConfiguration.yaml"
+  },
+  {
+   "key": "ProxyAutoConfigURLString (com.apple.SystemConfiguration)",
+   "effect": "Sets the automatic proxy configuration URL.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.SystemConfiguration.yaml"
+  },
+  {
+   "key": "ProxyPACURL (com.apple.proxy.http.global)",
+   "effect": "Sets the URL of the PAC file for a global HTTP proxy. From macOS 10.15, only http:// and https:// URLs are allowed.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.proxy.http.global.yaml"
+  }
+ ],
+ "history": "The man page is dated October 25, 2016. In July 2017 WebKit changed its network process sandbox to allow access to this daemon.",
+ "cves": [
+  {
+   "id": "CVE-2021-30966",
+   "component": "CFNetwork Proxies",
+   "impact": "User traffic might unexpectedly be leaked to a proxy server despite PAC configurations. Apple's entry does not name this process.",
+   "fixed_in": "macOS Monterey 12.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/102874"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=174320",
+   "title": "[WK2][macOS] Allow access to com.apple.cfnetwork.cfnetworkagent in the Network Process",
+   "site": "WebKit Bugzilla",
+   "date": "2017-07-10",
+   "adds": "States what the process does and includes the WebKit sandbox patch that allowed access to it.",
+   "quote": "The CFNetworkAgent processes Proxy Automatic Configuration (PAC) JavaScript files on behalf of NSURLSession clients.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.roonlabs.com/t/software-crashing/151516/1",
+   "title": "Software Crashing",
+   "site": "Roon Labs Community",
+   "date": "2021-03-21",
+   "adds": "Shows real log lines from this process when a PAC file cannot be fetched. The thread is about an app crash.",
+   "quote": "PAC Fetch failed with error [NSURLErrorDomain:-1003]",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

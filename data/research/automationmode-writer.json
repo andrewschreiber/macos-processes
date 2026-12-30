@@ -1,0 +1,141 @@
+{
+ "slug": "automationmode-writer",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Turns the macOS UI automation mode on or off for clients that are authorized and entitled to ask for it.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and offers two Mach services, one named reader and one named writer. Apple's man page calls it the daemon entitled to enable or disable UI automation. It links the LocalAuthentication framework, and it probably takes part in the authentication check before Automation Mode starts. The related command line tool automationmodetool sets whether that authentication is required.",
+ "features": [
+  "Xcode UI tests (XCTest, XCUITest)",
+  "Automation Mode",
+  "automationmodetool"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably runs when a UI test starts and a test tool asks to enable Automation Mode.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run automationmodetool with no arguments. It reports whether Automation Mode is enabled and whether this Mac requires user authentication to enable it.",
+   "risk": "None known. With no arguments it only reports status and exits.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html"
+  },
+  {
+   "step": "On a dedicated test or CI Mac that keeps asking for a password before UI tests, run: sudo automationmodetool enable-automationmode-without-authentication",
+   "risk": "Removes a security prompt, so UI automation can start without a user approving it. Needs an administrator. Keep it off personal Macs.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html"
+  },
+  {
+   "step": "To require authentication again, run: sudo automationmodetool disable-automationmode-without-authentication",
+   "risk": "The password prompt returns, and unattended UI tests can stall or time out on it.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html"
+  },
+  {
+   "step": "If tests on a connected iPhone or iPad still time out while enabling automation mode, look for a passcode prompt on the device. The Mac command did not stop that prompt for one user.",
+   "risk": "Removing the device passcode avoids the prompt but lowers the security of the device.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/707040"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "UI tests that need Automation Mode would probably fail to start, because this daemon is what enables it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated January 6, 2021. A developer reported the UI automation password prompt on macOS 12 Monterey and said macOS 11 Big Sur did not have it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/automationmodetool.1.html",
+   "title": "automationmodetool(1) man page",
+   "site": "keith.github.io",
+   "date": "2021-03-18",
+   "adds": "Mirror of Apple's manual for the tool that sets whether Automation Mode needs authentication.",
+   "quote": "automationmodetool can be used to configure a device such that Automation Mode for UI testing can be enabled without user authentication.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://jaemyeong.com/en/blog/xcode-ui-automation-automationmodetool/",
+   "title": "Xcode UI tests and what automationmodetool does and does not cover",
+   "site": "jaemyeong.com",
+   "date": "2026-10-04",
+   "adds": "Separates Automation Mode authentication from privacy permissions. Status output checked on macOS 27.0.1.",
+   "quote": "DOES NOT REQUIRE user authentication to enable Automation Mode.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/693850",
+   "title": "testmanagerd constantly requests password to enable UI Automation on macOS Monterey",
+   "site": "Apple Developer Forums",
+   "date": "2021-11",
+   "adds": "Describes the repeated prompt on a CI Mac and the command that stopped it for the poster.",
+   "quote": "The failure disappears if we enable UIAutomation for testmanagerd by providing password",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/707040",
+   "title": "WebDriverAgent constantly requests password to enable UI Automation on macOS Monterey",
+   "site": "Apple Developer Forums",
+   "date": "2022-06",
+   "adds": "An Apple engineer explains why the prompt on a connected device exists and cannot be automated.",
+   "quote": "Timed out while enabling automation mode.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/793307",
+   "title": "XCTest UI Tests Trigger Password Prompt on macOS Sequoia – How to Disable in CI?",
+   "site": "Apple Developer Forums",
+   "date": "2025-07",
+   "adds": "Shows the same prompt and the same fix on macOS Sequoia with Jenkins.",
+   "quote": "before each UI test, the system displays a popup asking for a password to allow XCTest to enable UI automation.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 0
+  },
+  {
+   "url": "https://support.bitrise.io/en/articles/9676606-enabling-ui-automation-for-macos-tests",
+   "title": "Enabling UI automation for macOS tests",
+   "site": "Bitrise Support",
+   "date": "2025-12-16",
+   "adds": "Short CI recipe for the automation mode timeout error.",
+   "quote": "Timed out while enabling automation mode",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

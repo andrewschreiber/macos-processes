@@ -1,0 +1,45 @@
+{
+ "slug": "worldclockwidget",
+ "pairs": [
+  [
+   "Probably draws the Clock app's world clock widgets, which show the time in chosen cities on the desktop or in Notification Center.",
+   "Probably draws the Clock app's world clock widgets on the desktop or in Notification Center."
+  ],
+  [
+   "It is a widget extension stored inside Clock.app, and it uses Apple's WidgetKit and SwiftUI frameworks. It runs in the app sandbox. It has no launchd job of its own. A private entitlement refers to mobiletimerd, the background service that the Clock app uses for timers.",
+   "This sandboxed widget extension inside Clock.app uses WidgetKit and SwiftUI and has no launchd job of its own. A private entitlement refers to mobiletimerd, the background service Clock uses for timers."
+  ],
+  [
+   "System Settings > Desktop & Dock > Widgets > Show Widgets turns widgets on or off for the desktop and Stage Manager. It covers all widgets, not only Clock. Widgets in Notification Center are removed one by one.",
+   "System Settings > Desktop & Dock > Widgets > Show Widgets turns all widgets, not only Clock, on or off for the desktop and Stage Manager. Notification Center widgets are removed one by one."
+  ],
+  [
+   "Its sandbox entitlements allow outgoing network connections. No source found says what it connects to or why.",
+   "Its sandbox entitlements allow outgoing connections, but no source found says to what or why."
+  ],
+  [
+   "If a clock widget shows the wrong city, Control-click it, choose Edit \"Clock\", click the city name, then choose another location.",
+   "If a clock widget shows the wrong city, Control-click it, choose Edit \"Clock\", click the city name, then choose another."
+  ],
+  [
+   "Changes only which city that widget shows.",
+   "Changes only that widget's city."
+  ],
+  [
+   "If you do not want a clock widget in Notification Center, Control-click it and choose Remove Widget. For one on the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "To remove a clock widget from Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "The widget disappears. You must add it again if you want it back.",
+   "The widget is gone until you add it again."
+  ],
+  [
+   "Clock widgets that show city times would probably stop updating or appear blank.",
+   "World clock widgets would probably stop updating or appear blank."
+  ],
+  [
+   "Apple's steps for adding cities, changing a widget's city, and reordering cities in a World Clock widget.",
+   "Apple's steps for adding, changing, and reordering cities in a World Clock widget."
+  ]
+ ]
+}

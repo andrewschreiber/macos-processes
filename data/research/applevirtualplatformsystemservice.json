@@ -1,0 +1,21 @@
+{
+ "slug": "applevirtualplatformsystemservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper for macOS running as a virtual machine on Apple's Virtualization framework. No public source describes its exact job.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private AppleVirtualPlatform framework. It has no launchd job of its own and no man page. The link to virtual machines is inferred from the framework name and from a similarly named Apple daemon, AppleVirtualPlatformHIDBridge, whose man page says it manages virtual input devices in a macOS guest. It is not known whether this service also runs on a physical Mac.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

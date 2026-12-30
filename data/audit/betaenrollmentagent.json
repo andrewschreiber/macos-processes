@@ -1,0 +1,48 @@
+{
+ "slug": "betaenrollmentagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.softwareupdate.settings: Beta.ProgramEnrollment: Allowed lets users enroll with their own account. AlwaysOn limits them to programs the organization supplies. AlwaysOff blocks enrollment and removes any existing one. Requires a supervised Mac.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "overstated",
+   "why": "Allowed, AlwaysOff and the supervision requirement match. For AlwaysOn, the page says only that users can take part without signing in and are offered all programs in OfferPrograms. It does not say that users are limited to those programs.",
+   "fix": "Allowed lets users enroll with their own account. AlwaysOn offers the organization's listed programs without sign-in. AlwaysOff blocks enrollment and removes any existing one. Requires a supervised Mac.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.softwareupdate.settings: Beta.OfferPrograms: Lists beta programs, each with an organization token, that users may choose to join. It also works on unsupervised devices.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "supported",
+   "why": "The page says OfferPrograms is an array of programs, each with a Description and an organization Token, that users can manually enroll in. It is the only Beta key usable on unsupervised devices.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.configuration.softwareupdate.settings: Beta.RequireProgram: Enrolls the Mac in one beta program automatically when ProgramEnrollment is AlwaysOn. Requires a supervised Mac.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "supported",
+   "why": "The page says devices enroll automatically when ProgramEnrollment is AlwaysOn and RequireProgram defines the program. RequireProgram holds a single program, and only OfferPrograms works on unsupervised devices.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

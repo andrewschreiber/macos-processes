@@ -1,0 +1,21 @@
+{
+ "slug": "appleidsetupd",
+ "pairs": [
+  [
+   "Probably helps set up, repair and migrate Apple Account sign-in on the Mac, including exchanges with nearby Apple devices. Apple does not describe it publicly.",
+   "Probably helps set up, repair and migrate Apple Account sign-in, including exchanges with nearby Apple devices; Apple does not describe it publicly."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It offers separate Mach services with setup, repair and agemigration in their names. Its entitlements cover Apple Account authentication, device pairing, Family Sharing, Screen Time settings and user notifications. No public source found explains how it uses them.",
+   "This launchd agent runs as the logged-in user and offers separate Mach services with setup, repair and agemigration in their names. Its entitlements cover Apple Account authentication, device pairing, Family Sharing, Screen Time settings and user notifications, but no public source found explains how it uses them."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, Apple push connections, Apple's IDS messaging and system Bluetooth access. The exact servers it contacts are not documented.",
+   "Its entitlements allow outgoing connections, Apple push, Apple's IDS messaging and system Bluetooth access; the exact servers are not documented."
+  ],
+  [
+   "Apple Account setup and account repair steps that call its services would probably fail or stall. No source confirms which screens depend on it.",
+   "Apple Account setup and repair steps that call its services would probably fail or stall; no source confirms which screens depend on it."
+  ]
+ ]
+}

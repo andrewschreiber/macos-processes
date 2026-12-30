@@ -1,0 +1,105 @@
+{
+ "slug": "stickersd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the stickers you create and the ones you used recently. It serves apps that use Apple's Stickers API and does background maintenance.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user, not as root. Its Mach services cover the sticker API, recent stickers, push messages and Spotlight. One service is named StarmojiIndexerService, and the entitlements allow Apple's on-device model catalog and model inference. Apple's man page does not explain those two parts.",
+ "features": [
+  "Stickers in Messages",
+  "Live Stickers made from photos",
+  "Recently used stickers"
+ ],
+ "busy": [
+  {
+   "trigger": "Background maintenance tasks. The man page mentions them but does not say what they are or when they run.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably iCloud sync of stickers, because the process has CloudKit entitlements and a push service.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably search indexing of stickers, because it offers a Spotlight service and an indexer service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If stickers imported with the third-party tool StickerHack do not show up, quit and reopen Messages. The tool's author gives this as an alternative to restarting stickersd.",
+   "risk": "Low. Messages closes for a moment. This is the tool author's advice, not Apple's.",
+   "basis": "reported",
+   "source_url": "https://github.com/AdamEXu/StickerHack"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably saved and recently used stickers in Messages and in other apps that use the Stickers API.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Stickers/stickers.stickerdb",
+   "note": "Sticker database, as found by one user on macOS 15.1.1.",
+   "source_url": "https://github.com/AdamEXu/StickerHack/issues/2"
+  },
+  {
+   "path": "~/Library/Group Containers/com.apple.stickersd.group/Stickers/stickers.stickerdb",
+   "note": "Sticker database path that the StickerHack tool expects. Its author tested on macOS 15.7.6. Why the two paths differ is not known.",
+   "source_url": "https://github.com/AdamEXu/StickerHack/issues/2"
+  }
+ ],
+ "network": "Probably Apple's iCloud and push notification servers, to sync stickers between devices. This is inferred from its CloudKit and push entitlements and its push service. The author of StickerHack also reports that stickers sync across devices on the same account.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/764980",
+   "title": "Stickers broken on iOS 18 / iPhone…",
+   "site": "Apple Developer Forums",
+   "date": "2024-09",
+   "adds": "iPhone case with stickersd logs of a corrupt sticker database. One user fixed it by restoring a backup onto final iOS 18.0.",
+   "quote": "stickersd error: (11) Fatal error. The database at /private/var/mobile/Library/Stickers/stickers.stickerdb is corrupted.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/AdamEXu/StickerHack/issues/2",
+   "title": "Two bugs on macOS 15.1.1 · Issue #2 · AdamEXu/StickerHack",
+   "site": "GitHub",
+   "date": "2026-09-28",
+   "adds": "Compares two database locations and a schema difference between macOS 15 releases.",
+   "quote": "~/Library/Group Containers/com.apple.stickersd.group/Stickers/stickers.stickerdb",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/AdamEXu/StickerHack",
+   "title": "AdamEXu/StickerHack",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Third-party sticker import tool. Explains why stickersd restarts after each import. The author calls it not yet reliable.",
+   "quote": "After importing each sticker, we restart `stickersd`",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "mlruntimed",
+ "pairs": [
+  [
+   "Probably runs machine learning evaluation tasks on the Mac for Apple's own features. Apple has no man page for it, and no public description was found.",
+   "Probably runs machine learning evaluation tasks for Apple's own features; no man page or public description was found."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.mlruntime.xpc. It links Apple's private MLRuntime, DistributedEvaluation and Trial frameworks. Its entitlements name Photos analysis, speech model training, Siri inference, Biome data and differential privacy services. They show what it may access, not what it does on a given Mac.",
+   "This per-user launchd agent offers the Mach service com.apple.mlruntime.xpc and links Apple's private MLRuntime, DistributedEvaluation and Trial frameworks. Its entitlements name Photos analysis, speech model training, Siri inference, Biome data and differential privacy services, which shows what it may access, not what it does."
+  ]
+ ]
+}

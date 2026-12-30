@@ -1,0 +1,41 @@
+{
+ "slug": "kadmind",
+ "pairs": [
+  [
+   "The Kerberos administration server. It listens for requests to change the Kerberos database, such as adding accounts or changing keys, and carries them out if permissions allow.",
+   "The Kerberos administration server. It handles requests to change the Kerberos database, such as adding accounts, if permissions allow."
+  ],
+  [
+   "It is part of Heimdal, the Kerberos implementation included in macOS. The man page says it should run only on the master server of a Kerberos realm, not on slaves. Rights to add, delete, modify or list principals come from an access control file. A separate daemon, kpasswdd, handles the Kerberos password changing protocol.",
+   "Part of Heimdal, the Kerberos implementation in macOS, it should run only on a realm's master server, not on slaves, per the man page. A separate daemon, kpasswdd, handles the Kerberos password changing protocol."
+  ],
+  [
+   "In Apple's published source, launchd keeps this job running only while the file /Library/Preferences/edu.mit.Kerberos.kadmind.launchd exists. Under that rule, a Mac without the file would not normally have kadmind running. This was not checked on macOS 27.3.",
+   "In Apple's published source, launchd keeps it running only while /Library/Preferences/edu.mit.Kerberos.kadmind.launchd exists, so a Mac without that file would not normally run it. This was not checked on macOS 27.3."
+  ],
+  [
+   "Listens on port 749 by default for Kerberos administration requests. The --ports option can add others. Apple's published sandbox profile allows inbound traffic on port 749 and also allows outbound TCP and UDP.",
+   "Listens on port 749 by default; the --ports option can add others. Apple's published sandbox profile allows inbound traffic on port 749 and outbound TCP and UDP."
+  ],
+  [
+   "Remote changes to the Kerberos database on this Mac, such as adding or modifying principals with kadmin, would fail.",
+   "Remote changes to this Mac's Kerberos database, such as adding or modifying principals with kadmin, would fail."
+  ],
+  [
+   "In Apple's published launchd job, the job is kept alive while this file exists.",
+   "Apple's published launchd job keeps kadmind alive while this file exists."
+  ],
+  [
+   "Apple's launchd job, showing the file condition that keeps kadmind running.",
+   "Apple's launchd job, with the file condition."
+  ],
+  [
+   "Apple's sandbox profile: the files, services and ports kadmind may use. Useful for comparing with telemetry.",
+   "Apple's sandbox profile: the files, services and ports kadmind may use, for comparing with telemetry."
+  ],
+  [
+   "Source code of the server, including how it picks its port and enters its sandbox.",
+   "Server source code, including port selection and sandbox entry."
+  ]
+ ]
+}

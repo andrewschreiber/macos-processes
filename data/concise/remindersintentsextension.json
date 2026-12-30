@@ -1,0 +1,21 @@
+{
+ "slug": "remindersintentsextension",
+ "pairs": [
+  [
+   "Probably handles Reminders requests that come from Siri and Shortcuts, so the system can work with reminders without the full Reminders app.",
+   "Probably handles Reminders requests from Siri and Shortcuts without the full Reminders app."
+  ],
+  [
+   "It is an app extension inside Apple's Reminders app, and it links the Intents framework. Apple's developer documentation says SiriKit loads an app's Intents extension to handle the intents it supports. Its entitlements include one for remindd, the Reminders background service, and one to invalidate timelines, which probably lets it refresh widgets. No Apple page that describes this specific extension was found.",
+   "This extension inside Apple's Reminders app links the Intents framework, and Apple's developer documentation says SiriKit loads an app's Intents extension to handle the intents it supports. Its entitlements cover remindd, the Reminders background service, and invalidating timelines, which probably lets it refresh widgets; no Apple page describing this specific extension was found."
+  ],
+  [
+   "Its sandbox entitlements allow outgoing network connections. Which servers it contacts, if any, is not known.",
+   "Its sandbox entitlements allow outgoing connections; which servers it contacts, if any, is not known."
+  ],
+  [
+   "Siri requests and Shortcuts actions that rely on this extension to work with Reminders would probably fail.",
+   "Siri requests and Shortcuts actions that rely on it would probably fail."
+  ]
+ ]
+}

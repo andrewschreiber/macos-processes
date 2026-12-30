@@ -1,0 +1,21 @@
+{
+ "slug": "guidedbrowsingd",
+ "pairs": [
+  [
+   "Handles requests to start a Guided Browsing session in Safari. Apple does not say in the man page what Guided Browsing is.",
+   "Brokers requests to start a Guided Browsing session in Safari; Apple's man page does not say what that is."
+  ],
+  [
+   "Apple's man page calls it the launch agent that brokers requests to start a Guided Browsing session. It has no configuration options, and Apple says users should not run it manually. It runs as the logged-in user and other processes can reach it through the Mach service com.apple.guidedbrowsingd. Its entitlements include access to Safari's protected storage and a private permission to create template apps through Launch Services, but no source explains how it uses them.",
+   "This launch agent runs as the logged-in user, has no configuration options, should not be run manually according to Apple, and is reachable through the Mach service com.apple.guidedbrowsingd. Its entitlements include access to Safari's protected storage and a private permission to create template apps through Launch Services, but no source explains their use."
+  ],
+  [
+   "The man page in macOS 27.3 is dated 01/08/2025. No source found says which macOS version first included the process.",
+   "The macOS 27.3 man page is dated 01/08/2025; no source found says which macOS version introduced the process."
+  ],
+  [
+   "Guided Browsing sessions in Safari probably cannot start, because this agent brokers those requests.",
+   "Guided Browsing sessions in Safari probably cannot start."
+  ]
+ ]
+}

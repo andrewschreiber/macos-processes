@@ -1,0 +1,57 @@
+{
+ "slug": "imtransferagent",
+ "pairs": [
+  [
+   "Downloads and decrypts photos and other attachments for iMessage. It also takes part in sending them from the Mac.",
+   "Downloads and decrypts photos and other attachments for iMessage, and takes part in sending them from the Mac."
+  ],
+  [
+   "Connects to iCloud servers to transfer iMessage attachments. Apple says attachments are encrypted before upload to iCloud. A Mac user reported that it needs outgoing port 443 (HTTPS).",
+   "Transfers iMessage attachments to and from iCloud servers; Apple says they are encrypted before upload. A Mac user reported that it needs outgoing port 443 (HTTPS)."
+  ],
+  [
+   "Receiving an iMessage that has an attachment. The process downloads and decrypts the file.",
+   "Receiving an iMessage that has an attachment."
+  ],
+  [
+   "Sending photos or files in Messages. The attachment is uploaded to iCloud, so large files probably mean longer network use.",
+   "Sending photos or files in Messages; large files probably mean longer network use."
+  ],
+  [
+   "If pictures do not send or arrive, check whether a firewall such as Little Snitch blocks IMTransferAgent. Allow its outgoing connections to port 443. One user could send images and PDFs again after this, but had also deleted the local Messages folder.",
+   "If pictures do not send or arrive, check whether a firewall such as Little Snitch blocks IMTransferAgent, and allow its outgoing connections to port 443. One user could then send images and PDFs again, but had also deleted the local Messages folder."
+  ],
+  [
+   "The process can then reach the internet through your firewall. Limit the rule to this process and port. Do not delete the Messages folder as a first step, because it holds local message history.",
+   "Opens your firewall to this process, so limit the rule to it and the port. Do not delete the Messages folder as a first step: it holds local message history."
+  ],
+  [
+   "Sending pictures and PDFs in Messages failed for a user whose firewall blocked this process.",
+   "Sending pictures and PDFs in Messages failed for a user whose firewall blocked it."
+  ],
+  [
+   "Incoming iMessage attachments would probably not download, because this process fetches them.",
+   "Incoming iMessage attachments would probably not download."
+  ],
+  [
+   "Third-party documentation lists this folder as a default allowed location for Messages attachments. That this process writes them here is an inference from its role.",
+   "Third-party documentation lists this folder as a default allowed location for Messages attachments; that this process writes them here is inferred from its role."
+  ],
+  [
+   "Shows where the process sits in the iMessage pipeline, next to imagent, apsd and BlastDoor. Covers iOS.",
+   "Shows its place in the iOS iMessage pipeline, next to imagent, apsd and BlastDoor."
+  ],
+  [
+   "For defenders: how IMTransferAgent records in an iPhone backup helped date the arrival of malicious attachments.",
+   "For defenders: how its records in an iPhone backup helped date the arrival of malicious attachments."
+  ],
+  [
+   "A user traces failed picture sending to a firewall that blocked this process.",
+   "A user traces failed picture sending to a firewall block."
+  ],
+  [
+   "A user sees that the process does not start when pictures come in or go out.",
+   "A user sees that it does not start when pictures come in or go out."
+  ]
+ ]
+}

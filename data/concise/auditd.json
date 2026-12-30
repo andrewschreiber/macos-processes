@@ -1,0 +1,97 @@
+{
+ "slug": "auditd",
+ "pairs": [
+  [
+   "Manages the log files of the old macOS security audit system (OpenBSM). Apple deprecated that system in macOS 11 and has disabled it since macOS 14.",
+   "Manages log files of the old security audit system (OpenBSM), deprecated in macOS 11 and disabled since macOS 14."
+  ],
+  [
+   "The daemon answers requests from the audit command and notifications from the kernel. It manages the audit log files and the locations where they are stored. Its launchd job runs as root. Apple says the audit system will be removed in a future macOS version, and tells developers to use the EndpointSecurity API instead.",
+   "It answers requests from the audit command and notifications from the kernel, and its launchd job runs as root. Apple says a future macOS version will remove the audit system, and tells developers to use the EndpointSecurity API instead."
+  ],
+  [
+   "McAfee Research created the OpenBSM code for Apple in 2004. The audit system was deprecated in macOS 11 and disabled in macOS 14. The macOS 27.3 manual still says that it can be turned back on.",
+   "McAfee Research created the OpenBSM code for Apple in 2004. The macOS 27.3 manual still says that auditing can be turned back on."
+  ],
+  [
+   "Auditing is disabled by default since macOS 14. If new audit logs appear in /var/audit on a later version, check whether an admin or a compliance script turned auditing back on.",
+   "If new audit logs appear in /var/audit on macOS 14 or later, check whether an admin or a compliance script turned auditing back on."
+  ],
+  [
+   "Auditing is already off by default since macOS 14. If it was turned back on, sudo audit -t stops auditing and closes the log files.",
+   "If auditing was turned back on, sudo audit -t stops it and closes the log files."
+  ],
+  [
+   "Auditing was turned back on, and audit_control selects many event classes. More recorded events probably mean more work and more disk writes.",
+   "Auditing was turned back on, and audit_control selects many event classes, which probably means more work and disk writes."
+  ],
+  [
+   "Log files use more disk space over time if audit_control has no expire-after value, because they then never expire.",
+   "Without an expire-after value in audit_control, logs never expire and use more disk space over time."
+  ],
+  [
+   "If /var/audit grows too large, set expire-after in /etc/security/audit_control, then run sudo audit -s to reload the file. sudo audit -e removes logs that already meet the expiration rule.",
+   "If /var/audit grows too large, set expire-after in /etc/security/audit_control, then run sudo audit -s to reload it. sudo audit -e removes logs that already meet the rule."
+  ],
+  [
+   "Expired audit logs are removed. Check your retention rules and export the logs you need first.",
+   "Expired logs are removed; check retention rules and export the logs you need first."
+  ],
+  [
+   "If too many events are recorded, reduce the event classes in the flags and naflags lines of audit_control.",
+   "If too many events are recorded, reduce the classes in the flags and naflags lines of audit_control."
+  ],
+  [
+   "Events in the removed classes are no longer recorded. This may break a compliance rule or leave a gap in an investigation.",
+   "Removed classes are no longer recorded, which may break a compliance rule or leave an investigation gap."
+  ],
+  [
+   "If you need auditing on macOS 14 or later, copy /etc/security/audit_control.example to /etc/security/audit_control, run sudo launchctl enable system/com.apple.auditd, and restart the Mac.",
+   "To use auditing on macOS 14 or later, copy /etc/security/audit_control.example to /etc/security/audit_control, run sudo launchctl enable system/com.apple.auditd, and restart."
+  ],
+  [
+   "You depend on a deprecated system that Apple says it will remove. Audit logs also start to use disk space.",
+   "You depend on a system that Apple says it will remove, and logs use disk space."
+  ],
+  [
+   "Check the policy line in audit_control for the ahlt flag. The manual recommends cnt without ahlt, unless you want the Mac to halt when it cannot audit.",
+   "Check the policy line in audit_control for ahlt. The manual recommends cnt without ahlt, unless you want the Mac to halt when it cannot audit."
+  ],
+  [
+   "With cnt, processes continue to run even when events are not audited, so records can be missing.",
+   "With cnt, processes continue even when events are not audited, so records can be missing."
+  ],
+  [
+   "Checks that require security auditing, such as the DISA STIG rule for macOS 15, will probably fail.",
+   "Checks that require auditing, such as the DISA STIG rule for macOS 15, will probably fail."
+  ],
+  [
+   "Default directory for audit log files.",
+   "Default audit log directory."
+  ],
+  [
+   "Main configuration: event classes, log directory, file size, expiration and policy.",
+   "Sets event classes, log directory, file size, expiration and policy."
+  ],
+  [
+   "Also holds the other audit configuration files: audit_class, audit_event and audit_warn.",
+   "Also holds audit_class, audit_event and audit_warn."
+  ],
+  [
+   "Apple explains which newer Endpoint Security events replace the audit trail, including login and authentication events.",
+   "Apple explains which Endpoint Security events replace the audit trail, including login and authentication events."
+  ],
+  [
+   "Copy of Apple's manual page with every configuration line, policy flag and default value.",
+   "Copy of Apple's manual page with every configuration line, policy flag and default."
+  ],
+  [
+   "Shows why the CIS benchmark for macOS 14 still asks for this deprecated service.",
+   "Shows why the CIS benchmark for macOS 14 still asks for this service."
+  ],
+  [
+   "Announces osquery 5 and briefly compares OpenBSM, the legacy audit framework, with EndpointSecurity.",
+   "Announces osquery 5 and briefly compares OpenBSM with EndpointSecurity."
+  ]
+ ]
+}

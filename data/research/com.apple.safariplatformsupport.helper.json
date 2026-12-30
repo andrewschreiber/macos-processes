@@ -1,0 +1,158 @@
+{
+ "slug": "com.apple.safariplatformsupport.helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helps macOS offer AutoFill in apps, such as one-time codes and passwords. macOS starts it on demand for an app when a text field is used.",
+ "summary_basis": "reported",
+ "role": "App developers report that it appears in Activity Monitor as \"AutoFill (app name)\", with a separate copy for each app. launchd starts it, so it is not a child process of the app. It is an XPC service inside Apple's private SafariPlatformSupport framework. Its entitlements cover keychain groups, passkey AutoFill, Safari history and password breach checks, which fits password work, but Apple does not describe the process publicly.",
+ "features": [
+  "AutoFill in apps",
+  "One-time verification codes",
+  "Passwords and passkeys"
+ ],
+ "busy": [
+  {
+   "trigger": "A text field gets focus in an app on macOS 26 or later. This starts a helper for that app, with its own memory and threads.",
+   "basis": "reported",
+   "source_url": "https://github.com/your-moon/tern/issues/82"
+  },
+  {
+   "trigger": "Helpers stay behind after their app quits and add up over repeated launches. One report on macOS 26.2 measured about 43 MB for a helper.",
+   "basis": "reported",
+   "source_url": "https://github.com/caitlynmeeks/darkride-interface/issues/29"
+  },
+  {
+   "trigger": "The AutoFill completion list service ends and restarts in a loop. In one macOS 26.5 report, the CPU load was in the app's main thread.",
+   "basis": "reported",
+   "source_url": "https://github.com/manaflow-ai/cmux/issues/5946"
+  }
+ ],
+ "normal": "Reports describe one helper per app, started when a text field is used. Copies that remain after the app quits are a reported macOS 26 problem, seen with several apps.",
+ "fixes": [
+  {
+   "step": "For app developers: set NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac to true in the app's Info.plist. The Rover developers say macOS then no longer starts this helper for their app.",
+   "risk": "Only fields explicitly marked as one-time code fields get code AutoFill in that app.",
+   "basis": "reported",
+   "source_url": "https://github.com/roverlab/rover/releases/tag/v1.0.11"
+  },
+  {
+   "step": "For one affected app: start it with the argument -NSAutoFillHeuristicsEnabled NO. One report on macOS 26.2 says this prevents the helper.",
+   "risk": "AutoFill is off in that app, including passwords on its sign-in screen.",
+   "basis": "reported",
+   "source_url": "https://github.com/caitlynmeeks/darkride-interface/issues/29"
+  }
+ ],
+ "setting": "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This controls password AutoFill. No source confirms that it stops the helper from starting.",
+ "breaks": [
+  {
+   "what": "Probably AutoFill suggestions for one-time codes and saved passwords in the app that the helper serves.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowPasswordAutoFill (com.apple.applicationaccess)",
+   "effect": "If false, turns off prompts to use saved passwords in Safari and apps, and strong password suggestions. macOS 10.14 or later. Apple does not say whether it stops this helper.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Developers report per-app AutoFill helpers from macOS 26, which extended AutoFill of codes from Messages and Mail to all Mac apps. No source found says when the process itself first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/kovidgoyal/kitty/issues/9299",
+   "title": "[macOS] Process 'AutoFill' did not close when Kitty quitted",
+   "site": "GitHub",
+   "date": "2025-12-17",
+   "adds": "The kitty developer tests what does and does not stop the helper, and lists other affected apps.",
+   "quote": "The AutoFill process is launched by launchd so it not even a child of the kitty process",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/caitlynmeeks/darkride-interface/issues/29",
+   "title": "macOS: each client launch leaves VideoToolbox and AutoFill helper processes running after quit",
+   "site": "GitHub",
+   "date": "2026-10-25",
+   "adds": "Measures the leftover helpers on macOS 26.2 and tests a launch argument that prevents them.",
+   "quote": "It also stays behind after the client quits.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/your-moon/tern/issues/82",
+   "title": "macos: opt out of one-time-code AutoFill, which starts an extra helper process",
+   "site": "GitHub",
+   "date": "2026-10-14",
+   "adds": "Shows how to see the helper in Activity Monitor and how an app opts out.",
+   "quote": "In Activity Monitor, search \"AutoFill\": an \"AutoFill (tern)\" process appears.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/stablyai/orca/issues/49007",
+   "title": "[Bug]: macOS 27: window freezes for good after an AutoFill exception in NSAutoFillHeuristicController; process left suspended",
+   "site": "GitHub",
+   "date": "2026-11-25",
+   "adds": "Stack analysis of an app freeze in AutoFill code on macOS 27, where ending the helper did not help.",
+   "quote": "Killing the AutoFill helpers (`SafariPlatformSupport.Helper`, `AuthenticationServicesAgent`) does not release it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/manaflow-ai/cmux/issues/5946",
+   "title": "cmux NIGHTLY 0.64.14: ~100% CPU from Safari autofill completion-list view-service crash/respawn loop on main thread (SPSafariPlatformSupport)",
+   "site": "GitHub",
+   "date": "2026-06-12",
+   "adds": "Samples of a CPU loop in an app on macOS 26.5 while the AutoFill view service kept ending.",
+   "quote": "the service fails to come up and keeps terminating",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/roverlab/rover/releases/tag/v1.0.11",
+   "title": "Release v1.0.11",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Release note in Chinese that says when macOS starts the helper and how the app avoided it.",
+   "quote": "因此 macOS 不再为 Rover 启动 `com.apple.SafariPlatformSupport.Helper`",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 0
+  },
+  {
+   "url": "https://mjtsai.com/blog/2025/08/01/nsautofillrequirestextcontenttypeforonetimecodeonmac/",
+   "title": "NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac",
+   "site": "Michael Tsai",
+   "date": "2025-08-01",
+   "adds": "Background on the macOS 26 code AutoFill change and the developer opt-out key. Does not name the helper.",
+   "quote": "Security Code AutoFill of delivered codes (via Messages and Mail) to all Mac apps",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

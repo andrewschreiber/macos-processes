@@ -1,0 +1,17 @@
+{
+ "slug": "com.apple.colorsyncxpcagent",
+ "pairs": [
+  [
+   "Probably a helper of ColorSync, Apple's color management system. It appears to do some color work in a separate process. Its exact task is not documented.",
+   "Probably a helper of ColorSync, Apple's color management system, that appears to do some color work; its exact task is undocumented."
+  ],
+  [
+   "The executable is an XPC service inside Apple's ColorSync framework. Apple describes ColorSync as the color management engine on its platforms, and most apps use it automatically through Core Graphics and Core Image. No Apple page found describes this helper or says which ColorSync tasks it handles. It has no launchd job of its own and no entitlements.",
+   "This XPC service inside the ColorSync framework has no launchd job of its own and no entitlements. Most apps use ColorSync automatically through Core Graphics and Core Image, but no Apple page found describes this helper."
+  ],
+  [
+   "It is not new. A process listing posted to GitHub in September 2018 already shows it running under a user account. The release that introduced it is not known.",
+   "A process listing posted to GitHub in September 2018 already shows it running under a user account; the release that introduced it is not known."
+  ]
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "slug": "systemuiserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Presents status items at the upper right of the menu bar. It also appears to take part in screenshots.",
+ "summary_basis": "documented",
+ "role": "It runs as an agent for the logged-in user, and launchd keeps it alive. On current macOS it shares the menu bar with Control Center, which draws some of the status items. Its launchd job registers a screen capture service, and its entitlements include system screen recording without a prompt. That fits the common advice to restart it after changing screenshot settings.",
+ "features": [
+  "Menu bar status items",
+  "Screenshots"
+ ],
+ "busy": [
+  {
+   "trigger": "Menus opening, status items updating, or a screenshot being taken.",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/systemuiserver-mac"
+  },
+  {
+   "trigger": "Memory that keeps growing. A 2015 article names a leak in an app or background process that uses the menu bar as the likely cause.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2015/08/18/qa-no-system-memory/"
+  }
+ ],
+ "normal": "On one Mac with macOS 27.0.1, it used about 17 seconds of processor time in more than 29 days. Steady CPU use with no menu or screenshot activity would be unusual by that measure.",
+ "fixes": [
+  {
+   "step": "If the right side of the menu bar is frozen, run: killall SystemUIServer. launchd starts it again.",
+   "risk": "The menu bar blanks for a moment. If a leak or a faulty menu bar app is the cause, the problem can return.",
+   "basis": "reported",
+   "source_url": "https://www.ribbonmac.com/guides/systemuiserver-mac"
+  },
+  {
+   "step": "If a screenshot setting changed with defaults write com.apple.screencapture has no effect, run: killall SystemUIServer.",
+   "risk": "The menu bar blanks for a moment. The changed setting stays until you change it back.",
+   "basis": "reported",
+   "source_url": "https://flaviocopes.com/remove-shadow-macos-screenshots"
+  },
+  {
+   "step": "If its memory keeps growing, start the Mac in safe mode and compare. If the growth stops, suspect third-party software that uses the menu bar.",
+   "risk": "Third-party startup items do not load in safe mode, so some apps will not work until you restart normally.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2015/08/18/qa-no-system-memory/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The status items that it presents in the menu bar.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Probably parts of the screenshot feature, because its launchd job registers the service com.apple.systemuiserver.screencapture.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/CoreServices/Menu Extras",
+   "note": "Apple's own menu extras. This is part of the system, not user data.",
+   "source_url": "https://en.wikipedia.org/wiki/Menu_extra"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.systemuiserver (MediaManagementAllowedMedia): mount-controls",
+   "effect": "Controls volume mounting. Apple lists the payload for macOS 10.7 to 11.0 and marks it deprecated as of macOS 11.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/mediamanagementallowedmedia.md"
+  },
+  {
+   "key": "com.apple.systemuiserver (MediaManagementAllowedMedia): unmount-controls",
+   "effect": "Controls volume unmounting. Same payload, deprecated as of macOS 11.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/mediamanagementallowedmedia.md"
+  },
+  {
+   "key": "com.apple.systemuiserver (MediaManagementAllowedMedia): logout-eject",
+   "effect": "Lists volumes to eject when the user logs out. Same payload, deprecated as of macOS 11.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/mediamanagementallowedmedia.md"
+  }
+ ],
+ "history": "Older macOS versions showed the screen sharing indicator in SystemUIServer. A 2026 article reports that Control Center draws it on current Macs. Apple deprecated the media management payload com.apple.systemuiserver as of macOS 11.",
+ "cves": [],
+ "attack": [
+  {
+   "id": "T1548.006",
+   "relation": "detection source",
+   "sentence": "Unauthorized modification of TCC.db followed by elevated process execution under a trusted parent (e.g., Finder, SystemUIServer) or via launchctl environment override.",
+   "url": "https://attack.mitre.org/techniques/T1548/006/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://www.ribbonmac.com/guides/systemuiserver-mac",
+   "title": "What Is SystemUIServer on Mac? The Menu Bar Process",
+   "site": "ribbonmac.com",
+   "date": "2026-11-29",
+   "adds": "Measurements from one Mac with macOS 27.0.1, and the split with Control Center. The site sells a window manager.",
+   "quote": "17.01 seconds of processor time across 29 days and 14 hours",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2015/08/18/qa-no-system-memory/",
+   "title": "Q&A: No system memory",
+   "site": "eclecticlight.co",
+   "date": "2015-08-18",
+   "adds": "Explains how a leak in menu bar software can show up as SystemUIServer memory use. Old, but specific.",
+   "quote": "SystemUIServer sometimes runs my iMac out of memory. Why?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.idownloadblog.com/2015/02/24/restart-frozen-menu-bar-extras-mac/",
+   "title": "How to restart and fix frozen top menu bar on Mac",
+   "site": "idownloadblog.com",
+   "date": "2026-09-10",
+   "adds": "Shows the Activity Monitor and Terminal ways to restart a frozen menu bar.",
+   "quote": "killing it will cause the menu bar to restart",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://flaviocopes.com/remove-shadow-macos-screenshots",
+   "title": "How to remove the shadow from window screenshots in macOS",
+   "site": "flaviocopes.com",
+   "date": "2026-08-07",
+   "adds": "Explains why a screenshot setting needs a restart of this process, and how to undo the setting.",
+   "quote": "restarts the process that handles this system UI, so the new setting applies right away",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

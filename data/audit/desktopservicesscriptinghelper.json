@@ -1,0 +1,22 @@
+{
+ "slug": "desktopservicesscriptinghelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[BUG] Uninstalling an app moves a protected system QuickLook container into Trash, making it permanently undeletable\" (2026-10-26) is about this process (score 1/2). Log lines show the helper denied when it tries to delete a protected Quick Look cache in the Trash. Quote: kernel[0] (Sandbox) System Policy: DesktopServicesScriptingHelper(2425) deny(1) file-write-unlink",
+   "url": "https://github.com/alienator88/Pearcleaner/issues/616",
+   "verdict": "supported",
+   "why": "The issue, opened 2026-10-26, quotes this kernel log line. It shows DesktopServicesScriptingHelper(2425) denied file-write-unlink on com.apple.QuickLook.thumbnailcache in the Trash. The issue is mainly about Pearcleaner and the stuck container, so the process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

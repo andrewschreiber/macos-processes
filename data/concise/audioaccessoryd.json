@@ -1,0 +1,89 @@
+{
+ "slug": "audioaccessoryd",
+ "pairs": [
+  [
+   "Handles AirPods and other audio accessories for the logged-in user, including automatic switching of AirPods between a Mac and an iPhone.",
+   "Handles AirPods and other audio accessories for the logged-in user, including automatic switching between a Mac and an iPhone."
+  ],
+  [
+   "It is a per-user launchd agent that starts at login and is kept alive. Logs published by users show it scoring what each device plays, then deciding whether the Mac or the iPhone owns the AirPods. One developer reports that it also sends a notification when AirPods trigger a mute action. Its signing identifier, launchd job name and CloudKit entitlements suggest that it also shares Bluetooth pairings through iCloud.",
+   "Logs published by users show it scoring what each device plays to decide which owns the AirPods. Its signing identifier, launchd job name and CloudKit entitlements suggest that it also shares Bluetooth pairings through iCloud."
+  ],
+  [
+   "One copy per logged-in user is expected, because it is a per-user agent. A log line that says \\\"audioaccessoryd died\\\" on a Mac with no logged-in user can come from the audiomxd retry loop, not from a crash.",
+   "One copy per logged-in user is expected, started at login and kept alive by launchd. With no logged-in user, \"audioaccessoryd died\" in the log can come from the audiomxd retry loop, not a crash."
+  ],
+  [
+   "Its entitlements and Mach services point to Apple Push Notification service and iCloud (CloudKit), probably to share pairing data between the user's devices. No source that lists its actual connections was found.",
+   "Its entitlements and Mach services point to Apple Push Notification service and iCloud (CloudKit), probably to share pairing data between devices. No source listing its actual connections was found."
+  ],
+  [
+   "AirPods are connected to a Mac and an iPhone, and it keeps comparing which device should own them. One user on a macOS 27.0 beta counted 773 routing log lines in 15 minutes on an idle Mac.",
+   "AirPods are connected to a Mac and an iPhone, and it keeps comparing which should own them. One user on a macOS 27.0 beta counted 773 routing log lines in 15 minutes on an idle Mac."
+  ],
+  [
+   "Two users are logged in at once. On one Intel iMac with macOS 15.8.3, the two copies kept displacing each other's connection, which kept coreaudiod busy.",
+   "Two users are logged in at once. On one Intel iMac with macOS 15.8.3, the two copies kept displacing each other's connection, keeping coreaudiod busy."
+  ],
+  [
+   "No user is logged in, so this agent is not running. audiomxd then retries the connection to it without a pause, and audiomxd and configd use the CPU. Reported on macOS 27.3.",
+   "No user is logged in, so this agent is not running, and audiomxd retries the connection without a pause. audiomxd and configd use the CPU. Reported on macOS 27.3."
+  ],
+  [
+   "The AirPods no longer switch to this Mac automatically.",
+   "No automatic switching to this Mac."
+  ],
+  [
+   "On a headless Mac where audiomxd and configd loop and the log says \"audioaccessoryd died\", log in at the console, then lock the screen instead of logging out.",
+   "If audiomxd and configd loop on a headless Mac and the log says \"audioaccessoryd died\", log in at the console, then lock the screen instead of logging out."
+  ],
+  [
+   "A user session stays open on the Mac. One user confirmed the effect over about 20 seconds only.",
+   "A user session stays open. One user confirmed the effect, over about 20 seconds only."
+  ],
+  [
+   "Audio on the AirPods stops for a moment. This is one user's workaround on macOS 27.0 beta, and it does not remove the cause.",
+   "AirPods audio stops briefly. One user's workaround on macOS 27.0 beta; does not remove the cause."
+  ],
+  [
+   "audiomxd cannot deliver its Bluetooth audio routing updates. On some macOS versions it then retries without a pause and uses a lot of CPU.",
+   "audiomxd cannot deliver its Bluetooth audio routing updates, and on some macOS versions retries without a pause, using a lot of CPU."
+  ],
+  [
+   "Automatic switching of AirPods between this Mac and other Apple devices probably stops, because this process makes that decision.",
+   "Automatic switching of AirPods between this Mac and other Apple devices probably stops."
+  ],
+  [
+   "Logs, stack and tested workarounds for the loop on Macs with no logged-in user.",
+   "Logs, stack and tested workarounds for the loop with no logged-in user."
+  ],
+  [
+   "Timed tests that show which Mac sounds take AirPods from a playing iPhone.",
+   "Timed tests of which Mac sounds take AirPods from a playing iPhone."
+  ],
+  [
+   "Measurements of two user sessions whose copies compete and keep coreaudiod busy.",
+   "Measurements of two user sessions whose copies compete."
+  ],
+  [
+   "Shows in logs what the Connect to This Mac setting changes.",
+   "Logs of what the Connect to This Mac setting changes."
+  ],
+  [
+   "Routing logs and a log command for AirPods that connect without sound output.",
+   "Routing logs and a log command for AirPods that connect without sound."
+  ],
+  [
+   "Explains the earlier form of the loop, which the author says macOS 26.6.1 fixed.",
+   "Explains the earlier loop, which the author says macOS 26.6.1 fixed."
+  ],
+  [
+   "Log timeline of macOS moving the sound output to AirPods twice within seconds.",
+   "Log timeline of macOS moving sound output to AirPods twice within seconds."
+  ],
+  [
+   "Describes the mute notification that this process sends for AirPods.",
+   "Describes the AirPods mute notification."
+  ]
+ ]
+}

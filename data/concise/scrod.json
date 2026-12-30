@@ -1,0 +1,37 @@
+{
+ "slug": "scrod",
+ "pairs": [
+  [
+   "Part of VoiceOver, the Mac's built-in screen reader. Probably handles VoiceOver's output, such as speech and braille.",
+   "Part of VoiceOver, the Mac's built-in screen reader, probably handling its output, such as speech and braille."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers a Mach service named com.apple.scrod. Security reports tie that service to VoiceOver and the private ScreenReader framework. The output role is inferred from its location in ScreenReaderOutput.framework and from its Bluetooth, braille translation and audio entitlements. Apple has no man page for it.",
+   "It is a launchd agent for the logged-in user and offers the Mach service com.apple.scrod, which security reports tie to VoiceOver and the private ScreenReader framework. The output role is inferred from its location in ScreenReaderOutput.framework and its Bluetooth, braille translation and audio entitlements; Apple has no man page for it."
+  ],
+  [
+   "The process was already present in 2015, according to a post on an Apple developer mailing list. Security reports say macOS 26.2 tightened which programs its service trusts: a client now needs a specific private Apple entitlement.",
+   "It was already present in 2015, according to a post on an Apple developer mailing list. Security reports say its service has required clients to hold a specific private Apple entitlement since macOS 26.2."
+  ],
+  [
+   "A 2015 post on Apple's accessibility developer list says scrod showed up in the process list only while VoiceOver was running. That is old and was not confirmed for current macOS.",
+   "A 2015 post on Apple's accessibility developer list says scrod ran only while VoiceOver was on; this was not confirmed for current macOS."
+  ],
+  [
+   "System Settings > Accessibility > VoiceOver turns VoiceOver on or off. Command-F5 does the same.",
+   "System Settings > Accessibility > VoiceOver, or Command-F5, turns VoiceOver on or off."
+  ],
+  [
+   "Probably VoiceOver output, such as speech or a connected braille display. People who rely on VoiceOver could lose access to the Mac.",
+   "Probably VoiceOver output, such as speech or a connected braille display. People who rely on it could lose access to the Mac."
+  ],
+  [
+   "Explains the privacy bypass through the scrod service and how macOS 26.2 fixed it.",
+   "Explains the privacy bypass through scrod and the macOS 26.2 fix."
+  ],
+  [
+   "A security advisory that covers the same flaw and the change to entitlement and audit token checks.",
+   "Security advisory on the same flaw and the change to entitlement and audit token checks."
+  ]
+ ]
+}

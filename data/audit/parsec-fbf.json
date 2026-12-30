@@ -1,0 +1,74 @@
+{
+ "slug": "parsec-fbf",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A periodic flush and upload of Siri Search analytics data.",
+   "url": "https://www.unix.com/man-page/mojave/8/parsec-fbf",
+   "verdict": "supported",
+   "why": "The man page says parsec-fbf is responsible for periodic flush and upload of Siri Search analytics data.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On macOS 10.15.2, a background task named com.apple.parsec-fbf.flush was reported to keep some Macs from idle sleep.",
+   "url": "https://www.insanelymac.com/forum/topic/342000-parsec-fbf-agent-prevents-idle-sleep-automatic-on-macos-catalina-10152/",
+   "verdict": "supported",
+   "why": "The first post reports that idle sleep fails on 10.15.2, on genuine Macs and Hackintoshes, and shows a BackgroundTask named com.apple.parsec-fbf.flush.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Mac does not go to sleep when idle, run pmset -g assertions in Terminal. Look for com.apple.parsec-fbf.flush in the list. Risk: None. The command only shows what is holding the Mac awake.",
+   "url": "https://www.insanelymac.com/forum/topic/342000-parsec-fbf-agent-prevents-idle-sleep-automatic-on-macos-catalina-10152/",
+   "verdict": "supported",
+   "why": "The post gives pmset -g assertions as the check and says that com.apple.parsec-fbf.flush in the output may mean the agent is preventing idle sleep. The command only lists assertions.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"parsec-fbf agent prevents Idle Sleep (automatic) on macOS Catalina 10.15.2\" (2020-01-03) is about this process (score 2/2). Shows how to spot the flush task blocking idle sleep. Hackintosh forum; its workaround disables the agent. Quote: BackgroundTask named: \"com.apple.parsec-fbf.flush\"",
+   "url": "https://www.insanelymac.com/forum/topic/342000-parsec-fbf-agent-prevents-idle-sleep-automatic-on-macos-catalina-10152/",
+   "verdict": "supported",
+   "why": "The title, date (January 3, 2020) and quote match. The thread is about this agent, and its workaround unloads the launch agent.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"parsec-fbf\" (null) is about this process (score 2/2). Lists the same process on iOS, where it runs as the mobile user. Quote: parsec-fbf is responsible for periodic flush and upload of Siri Search analytics data.",
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/parsec-fbf/",
+   "verdict": "supported",
+   "why": "The page is an entry for parsec-fbf in the iOS section, holds the quote, and lists runs_as as mobile. It shows no date.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

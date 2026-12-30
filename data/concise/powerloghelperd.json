@@ -1,0 +1,25 @@
+{
+ "slug": "powerloghelperd",
+ "pairs": [
+  [
+   "Supports the battery usage display in System Settings, which the man page still calls System Preferences.",
+   "Supports the battery usage display in System Settings (System Preferences in the man page)."
+  ],
+  [
+   "It is a root daemon that launchd manages, and its man page says not to run it from the command line. Its launchd job offers one Mach service, com.apple.powerlogHelperd.XPCService.xpc. It links Apple's private PowerlogCore and PerfPowerMetricMonitor frameworks. Its entitlements cover many hardware and system areas, such as Bluetooth, display and extended battery data, so it probably helps gather or prepare power data.",
+   "A root daemon managed by launchd, not to be run from the command line, it offers the Mach service com.apple.powerlogHelperd.XPCService.xpc and links Apple's private PowerlogCore and PerfPowerMetricMonitor frameworks. Its entitlements cover many areas, such as Bluetooth, display and extended battery data, so it probably helps gather or prepare power data."
+  ],
+  [
+   "The man page is dated February 7, 2020. A process with the same name was already reported on iOS 13.2.2 in November 2019.",
+   "The man page is dated February 7, 2020, but a process with this name was reported on iOS 13.2.2 in November 2019."
+  ],
+  [
+   "The battery usage charts in System Settings would probably be missing or fail to load.",
+   "Battery usage charts in System Settings would probably be missing or fail to load."
+  ],
+  [
+   "Jailbroken iPhones only. Shows the link between this process, its memory limit and a Battery page that does not load.",
+   "Jailbroken iPhones only: links this process and its memory limit to a Battery page that does not load."
+  ]
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "slug": "smbd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's SMB file server. It answers requests from other computers that open folders this Mac shares through File Sharing.",
+ "summary_basis": "documented",
+ "role": "smbd is the server side of SMB on macOS. Connecting from this Mac to another server uses separate client components. launchd normally starts it as root, and it listens on TCP port 445. Cisco Talos describes the server as proprietary Apple code called SmbX, not Samba, so advice about Samba's smbd on Linux or a NAS often does not apply.",
+ "features": [
+  "File Sharing in System Settings > General > Sharing",
+  "Shared folders opened from Windows PCs and other Macs",
+  "Shared folder used as a Time Machine backup destination"
+ ],
+ "busy": [
+  {
+   "trigger": "Other computers read, write or list files in this Mac's shared folders.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Another Mac backs up to a folder that this Mac shares as a Time Machine backup destination.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not share files from this Mac, turn off File Sharing in System Settings > General > Sharing.",
+   "risk": "Other computers can no longer open this Mac's shared folders. Backups from other Macs to a shared folder here will fail.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac"
+  },
+  {
+   "step": "In File Sharing, click the Info button. Remove shared folders you do not need, and limit the users for the rest.",
+   "risk": "People and devices that relied on a removed folder or account lose access.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac"
+  },
+  {
+   "step": "To make smbd re-read its configuration, send it the SIGHUP signal, as its man page describes.",
+   "risk": "Needs administrator rights. The man page does not say how open connections are affected.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "setting": "System Settings > General > Sharing > File Sharing",
+ "breaks": [
+  {
+   "what": "Other computers cannot open this Mac's shared folders over SMB.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Other Macs cannot use a shared folder on this Mac for Time Machine backups over SMB.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.smb.server.plist",
+   "note": "Main configuration for the SMB stack. System services update it. The man page says not to edit it by hand.",
+   "source_url": null
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.smbd.plist",
+   "note": "The launchd job file for the service.",
+   "source_url": null
+  }
+ ],
+ "network": "Accepts incoming SMB connections from client computers, normally on TCP port 445. The -ports option can change the port and is typically only for debugging.",
+ "mdm": [
+  {
+   "key": "allowFileSharingModification",
+   "effect": "Restrictions payload (com.apple.applicationaccess), macOS 14 and later. If false, users cannot change the File Sharing setting. It does not itself turn File Sharing off.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page says smbd first appeared in Mac OS X 10.7. Cisco Talos says Apple wrote its own server, SmbX, after a Samba license change made Samba unsuitable for OS X.",
+ "cves": [
+  {
+   "id": "CVE-2025-24260",
+   "component": "smbx",
+   "impact": "An attacker in a privileged position may be able to perform a denial-of-service",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2021-30712",
+   "component": "smbx",
+   "impact": "A remote attacker may be able to cause unexpected application termination or arbitrary code execution",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103131"
+  },
+  {
+   "id": "CVE-2021-30717",
+   "component": "smbx",
+   "impact": "An attacker in a privileged network position may be able to execute arbitrary code",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103131"
+  },
+  {
+   "id": "CVE-2021-30721",
+   "component": "smbx",
+   "impact": "An attacker in a privileged network position may be able to leak sensitive user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103131"
+  },
+  {
+   "id": "CVE-2021-30722",
+   "component": "smbx",
+   "impact": "An attacker in a privileged network position may be able to leak sensitive user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103131"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://blog.talosintelligence.com/vuln-spotlight-smb-mac-deep-dive/",
+   "title": "Vulnerability Spotlight: A deep dive into macOS SMB server",
+   "site": "Cisco Talos",
+   "date": "2021-06-02",
+   "adds": "Explains how Apple's own SMB server is built and lists seven flaws found in it.",
+   "quote": "The main server binary lives in /usr/sbin/smbd and can be started either through launchd or manually.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

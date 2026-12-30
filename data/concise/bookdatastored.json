@@ -1,0 +1,49 @@
+{
+ "slug": "bookdatastored",
+ "pairs": [
+  [
+   "It is a launchd agent that ships inside Apple's private BookDataStore framework. It normally runs as the logged-in user, but one macOS 13.0 crash report shows it under user ID 248, probably a system account. It offers a Mach service named com.apple.iBooks.BookDataStoreService, which other Books components probably use to reach it. Its entitlements cover iCloud containers, CloudKit and push notifications, so it probably also handles sync changes that arrive from other devices. Apple publishes no man page for it.",
+   "This launchd agent ships in Apple's private BookDataStore framework and offers the Mach service com.apple.iBooks.BookDataStoreService, which other Books components probably use to reach it. It normally runs as the logged-in user, but one macOS 13.0 crash report shows user ID 248, probably a system account."
+  ],
+  [
+   "In Books, choose Books > Settings > General and deselect Home and \"Collections, bookmarks, and highlights\". This controls syncing of those items. No source says that it stops the process.",
+   "In Books > Settings > General, deselect Home and \"Collections, bookmarks, and highlights\" to stop syncing those items. No source says that this stops the process."
+  ],
+  [
+   "Probably connects to Apple's iCloud (CloudKit) and push notification servers to sync Books data. This is inferred from its entitlements and its com.apple.aps.bookdatastored service.",
+   "Probably connects to Apple's iCloud (CloudKit) and push notification servers, judging by its entitlements and its com.apple.aps.bookdatastored service."
+  ],
+  [
+   "If Books data does not sync, open System Settings, click your name, then iCloud, then Drive. Turn on Sync this Mac, click See All, and turn on Books.",
+   "If Books data does not sync, open System Settings > your name > iCloud > Drive, turn on Sync this Mac, click See All, and turn on Books."
+  ],
+  [
+   "Books content then syncs through iCloud and uses iCloud storage.",
+   "Books content syncs through iCloud and uses iCloud storage."
+  ],
+  [
+   "In Books, choose Books > Settings > General, then select Home and \"Collections, bookmarks and highlights\".",
+   "In Books > Settings > General, select Home and \"Collections, bookmarks and highlights\"."
+  ],
+  [
+   "Books content, such as collections, bookmarks and highlights, then syncs with your other devices through iCloud.",
+   "Books content then syncs with your other devices through iCloud."
+  ],
+  [
+   "Probably syncing of Books reading history, collections, bookmarks and highlights between this Mac and other devices.",
+   "Probably syncing of Books reading history, collections, bookmarks and highlights with other devices."
+  ],
+  [
+   "Books reading history. The author says that Books and bookdatastored can keep this history in memory.",
+   "Books reading history, which the author says Books and bookdatastored can keep in memory."
+  ],
+  [
+   "Report of a crash loop on Ventura, with a backtrace. Also seen in the first 13.1 beta.",
+   "Ventura crash loop report with a backtrace, also seen in the first 13.1 beta."
+  ],
+  [
+   "Crash report for the watchOS Simulator's own copy of the process, not the macOS one. No fix given.",
+   "Crash report for the watchOS Simulator's copy, not the macOS one, with no fix."
+  ]
+ ]
+}

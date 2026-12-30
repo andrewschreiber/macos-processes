@@ -1,0 +1,65 @@
+{
+ "slug": "donotdisturbd",
+ "pairs": [
+  [
+   "Manages the system Do Not Disturb mode and its configuration. On current macOS, that feature is part of Focus.",
+   "Manages Do Not Disturb and its configuration, part of Focus on current macOS."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, from the private DoNotDisturbServer framework. Its Mach services cover app configuration, availability and a sync engine, so it probably answers other processes that ask about Focus and keeps Focus in step across devices. Its entitlements include location, app launch and app intents access. These probably support Focus schedules and Focus filters.",
+   "A launchd agent from the private DoNotDisturbServer framework, run as the logged-in user, it probably also answers other processes that ask about Focus. Its entitlements include location, app launch and app intents access, probably for Focus schedules and filters."
+  ],
+  [
+   "Its man page is dated November 12, 2020. Users reported high CPU from it in the macOS 12 betas in June 2021, and one poster suspected the then new Focus feature.",
+   "Its man page is dated November 12, 2020. Users reported high CPU in the macOS 12 betas in June 2021, and one poster suspected the then new Focus feature."
+  ],
+  [
+   "System Settings > Focus > Share across devices turns off Focus syncing with your other devices. It is on by default. System Settings > Focus > Focus status turns off status sharing with contacts. Neither is documented to stop the process.",
+   "In System Settings > Focus, Share across devices (on by default) controls syncing with your other devices, and Focus status controls sharing with contacts. Turning off either is not documented to stop the process."
+  ],
+  [
+   "Probably uses Apple push notifications, iCloud (CloudKit) and Apple's device messaging service (IDS) to sync Focus and share Focus status. This is inferred from its entitlements and Mach service names. No specific hosts are confirmed.",
+   "Probably uses Apple push notifications, iCloud (CloudKit) and Apple's device messaging service (IDS) to sync Focus and share its status, inferred from entitlements and Mach service names. No specific hosts are confirmed."
+  ],
+  [
+   "Users reported about 85 to 100% CPU on macOS 12 betas and macOS 13.0, with the process relaunching after a kill. The thread has no confirmed cause and no Apple reply.",
+   "Users reported about 85 to 100% CPU on macOS 12 betas and macOS 13.0, with relaunches after a kill. The thread has no confirmed cause or Apple reply."
+  ],
+  [
+   "One user's 2023 diagnostic report logs high CPU use by donotdisturbd three times. The user also says it takes up memory. No cause is given.",
+   "One user's 2023 diagnostic report logs high CPU use three times, and the user says it takes up memory. No cause is given."
+  ],
+  [
+   "Probably does short bursts of work when a Focus turns on or off, a schedule starts, or a change syncs from another device.",
+   "Probably works in short bursts when a Focus turns on or off, a schedule starts, or another device syncs a change."
+  ],
+  [
+   "Do Not Disturb and other Focus modes probably stop turning on, turning off or following their schedules.",
+   "Focus modes, including Do Not Disturb, probably stop turning on or off or following schedules."
+  ],
+  [
+   "Focus syncing between devices and Focus status sharing probably stop working on this Mac.",
+   "Focus syncing and status sharing probably stop working on this Mac."
+  ],
+  [
+   "Records a Focus that was turned on manually. Reading it can require Full Disk Access. That this daemon maintains it is inferred.",
+   "Records a manually turned on Focus. Reading it can require Full Disk Access. The link to this daemon is inferred."
+  ],
+  [
+   "Holds the defined Focus modes and their trigger schedules. That this daemon maintains it is inferred.",
+   "Holds Focus modes and their trigger schedules. The link to this daemon is inferred."
+  ],
+  [
+   "Several users report the same high CPU, from the macOS 12 betas to macOS 13.0. No fix is posted.",
+   "Several users report high CPU, from the macOS 12 betas to macOS 13.0, with no fix posted."
+  ],
+  [
+   "A full system report from a Mac with memory complaints and logged high CPU events for this process.",
+   "Full system report from a Mac with memory complaints and logged high CPU events for this process."
+  ],
+  [
+   "Shows how the Focus data files are laid out. Comments cover Full Disk Access and mixed results on macOS 26.",
+   "Shows the layout of the Focus data files. Comments cover Full Disk Access and mixed results on macOS 26."
+  ]
+ ]
+}

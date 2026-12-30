@@ -1,0 +1,115 @@
+{
+ "slug": "kcm",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Holds Kerberos tickets in memory for the users of the Mac, so apps can sign in to network services without asking for a password each time.",
+ "summary_basis": "documented",
+ "role": "kcm is the credential cache daemon of Heimdal, the Kerberos software built into macOS. It runs as root, and other programs reach it through the Mach service org.h5l.kcm. It checks the user ID on each operation to decide who may use a ticket. Its man page says it renews tickets for as long as the Kerberos server's policy permits.",
+ "features": [
+  "Kerberos single sign-on",
+  "Active Directory accounts on a Mac",
+  "Ticket Viewer",
+  "klist and kinit commands"
+ ],
+ "busy": [],
+ "normal": "A simple check is the klist command, which should answer promptly. In a 2021 Mojave bug, users reported that klist itself hung on Macs bound to Active Directory.",
+ "fixes": [
+  {
+   "step": "Only for macOS 10.14 Mojave with Kerberos hangs after Security Update 2021-004: install Security Update 2021-005. An admin on the Jamf forum reported that it seemed to fix the hang.",
+   "risk": "This rests on one user's report. If you edited files in /etc/pam.d as a workaround, check them after the update.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/kerberos-sso-hanging-with-mojave-security-update-2021-004-24070"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Programs that use the default Kerberos cache would probably not find or store tickets, so Kerberos single sign-on would fail.",
+   "basis": "inferred",
+   "source_url": "https://web.mit.edu/kerberos/krb5-1.22/doc/basic/ccache_def.html"
+  },
+  {
+   "what": "When kcm stopped responding in the 2021 Mojave bug, programs that contacted it hung.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/mojave-security-update-2021-004.2297615"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/krb5.conf",
+   "note": "Kerberos configuration file. The man page names it as the place to set KCM as the default cache. It may not exist on every Mac.",
+   "source_url": null
+  }
+ ],
+ "network": "Local programs reach it over a Mach service, not the network. The man page says it renews tickets, which would involve the organization's Kerberos server (KDC).",
+ "mdm": [],
+ "history": "MIT's Kerberos documentation says macOS 10.7 and later include a KCM daemon as part of the system.",
+ "cves": [
+  {
+   "id": "CVE-2021-30683",
+   "component": "Heimdal",
+   "impact": "A malicious application could execute arbitrary code leading to compromise of user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  },
+  {
+   "id": "CVE-2021-30710",
+   "component": "Heimdal",
+   "impact": "A malicious application may cause a denial of service or potentially disclose memory contents",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  },
+  {
+   "id": "CVE-2021-30697",
+   "component": "Heimdal",
+   "impact": "A local user may be able to leak sensitive user information",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103131"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://web.mit.edu/kerberos/krb5-1.22/doc/basic/ccache_def.html",
+   "title": "Credential cache",
+   "site": "MIT Kerberos Documentation",
+   "date": null,
+   "adds": "Compares the Kerberos cache types and explains how MIT Kerberos works with the macOS daemon.",
+   "quote": "macOS 10.7 and higher provides a KCM daemon as part of the operating system",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/mojave-security-update-2021-004.2297615",
+   "title": "Mojave Security Update 2021-004",
+   "site": "MacRumors Forums",
+   "date": "2021",
+   "adds": "Users trace the Mojave Kerberos hangs to kcm and compare workarounds.",
+   "quote": "any program that attempts to interact with KCM hangs indefinitely",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/kerberos-sso-hanging-with-mojave-security-update-2021-004-24070",
+   "title": "Kerberos/SSO hanging with Mojave Security Update 2021-004",
+   "site": "Jamf Nation",
+   "date": "2021-05-26",
+   "adds": "Mac admins describe the same hang on managed Macs and report when it went away.",
+   "quote": "pkill kcm",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

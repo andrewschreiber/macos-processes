@@ -1,0 +1,32 @@
+{
+ "slug": "wifimacsettingsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the helper that offers Wi-Fi settings as actions to system features such as Shortcuts, Siri and Spotlight. No public description of it was found.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension in the system ExtensionKit folder, not a launchd job. It links Apple's AppIntents framework, which apps use to offer actions to the system. Its signing identifier places it with the Wi-Fi settings extension. It runs in the App Sandbox, and its entitlements let it credit its actions to another bundle, probably Wi-Fi settings.",
+ "features": [
+  "Wi-Fi settings",
+  "Shortcuts",
+  "Siri",
+  "Spotlight"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Wi-Fi settings actions in Shortcuts, Siri or Spotlight would probably fail. The Wi-Fi connection itself probably does not depend on this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

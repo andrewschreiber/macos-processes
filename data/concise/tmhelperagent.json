@@ -1,0 +1,21 @@
+{
+ "slug": "tmhelperagent",
+ "pairs": [
+  [
+   "Probably shows Time Machine notifications to the logged-in user, on behalf of the backup system.",
+   "Probably shows Time Machine notifications to the logged-in user."
+  ],
+  [
+   "It is a launchd agent that runs in the user's session, not as root. It offers a Mach service named com.apple.TMHelperAgent.DeliverNotification, which other processes can use to reach it. It holds a private Notification Center entitlement and links the Time Machine and DiskArbitration frameworks. Apple has no man page for it, so its exact duties are not confirmed.",
+   "This launchd agent runs in the user's session, not as root, offers the Mach service com.apple.TMHelperAgent.DeliverNotification, holds a private Notification Center entitlement, and links the Time Machine and DiskArbitration frameworks. Apple has no man page for it, so its exact duties are not confirmed."
+  ],
+  [
+   "A list of macOS launch agents posted in June 2019 already includes com.apple.TMHelperAgent. It also lists a second job, com.apple.TMHelperAgent.SetupOffer, which is not among the jobs recorded for macOS 27.3. Source: https://pastebin.com/CLaEYyHx",
+   "A June 2019 list of macOS launch agents includes com.apple.TMHelperAgent and a second job, com.apple.TMHelperAgent.SetupOffer, which is not among those recorded for macOS 27.3. Source: https://pastebin.com/CLaEYyHx"
+  ],
+  [
+   "Time Machine notifications would probably not appear for the logged-in user.",
+   "Time Machine notifications would probably not appear."
+  ]
+ ]
+}

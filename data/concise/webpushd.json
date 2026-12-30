@@ -1,0 +1,81 @@
+{
+ "slug": "webpushd",
+ "pairs": [
+  [
+   "Handles Web Push for Safari. It registers websites with Apple's push service, receives their push messages, and wakes the right app to process them.",
+   "Registers websites with Apple's push service for Safari, receives their push messages, and wakes the right app to process them."
+  ],
+  [
+   "webpushd is part of WebKit and runs as a launch agent for the logged-in user. It turns subscription requests from web pages into subscriptions with the Apple Push Notification service. Safari does not need to be running for a push message to arrive. WebKit source code shows that it keeps its records in a database in its own app group container.",
+   "Part of WebKit, it runs as a launch agent for the logged-in user."
+  ],
+  [
+   "Apple introduced it in macOS Ventura (13), with Safari 16, to support Web Push.",
+   "Introduced in macOS Ventura (13), with Safari 16."
+  ],
+  [
+   "It is normal for webpushd to work while Safari is closed, because Apple designed push delivery that way.",
+   "By Apple's design, webpushd works even while Safari is closed."
+  ],
+  [
+   "Safari > Settings > Websites > Notifications: set listed websites to Deny, and deselect \"Allow websites to ask for permission to send notifications\". This controls website notifications, not the process itself.",
+   "Safari > Settings > Websites > Notifications: set listed websites to Deny, and deselect \"Allow websites to ask for permission to send notifications\". This does not control the process itself."
+  ],
+  [
+   "Uses the Apple Push Notification service to create subscriptions and receive pushes. Websites send their messages to push endpoints on subdomains of push.apple.com, not directly to the Mac.",
+   "Uses the Apple Push Notification service. Websites send messages to push endpoints on subdomains of push.apple.com, not directly to the Mac."
+  ],
+  [
+   "A subscribed website sends a push message. webpushd receives it and wakes the app that must handle it.",
+   "A subscribed website sends a push message."
+  ],
+  [
+   "A web page in Safari asks for a push subscription, which webpushd registers with Apple's push service.",
+   "A web page in Safari asks for a push subscription."
+  ],
+  [
+   "To stop one website, open System Settings > Notifications, click the website under Application Notifications, then turn off Allow Notifications.",
+   "To stop one website, open System Settings > Notifications, click it under Application Notifications, then turn off Allow Notifications."
+  ],
+  [
+   "You no longer get notifications from that website. It stays in the list until you deny it in Safari settings.",
+   "No more notifications from that website, which stays listed until you deny it in Safari settings."
+  ],
+  [
+   "If one website's notifications stopped, visit it in Safari and subscribe again. Apple revokes a subscription when pushes repeatedly show no notification.",
+   "If one website's notifications stopped, visit it in Safari and subscribe again. Apple revokes subscriptions when pushes repeatedly show no notification."
+  ],
+  [
+   "The subscription can be revoked again until the website shows a notification for every push.",
+   "Can be revoked again until the website shows a notification for every push."
+  ],
+  [
+   "Push messages from websites probably do not reach Safari, because incoming pushes are delivered to webpushd first.",
+   "Website push messages probably do not reach Safari, because webpushd receives them first."
+  ],
+  [
+   "Older location. On a Mac, webpushd moves the database from here to the group container if no newer one exists.",
+   "Older location. On a Mac, webpushd moves the database to the group container if no newer one exists there."
+  ],
+  [
+   "The WebKit team's announcement, with rules that websites must follow to keep a push subscription.",
+   "The WebKit team's announcement, with rules websites must follow to keep a subscription."
+  ],
+  [
+   "Shows log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes.",
+   "Log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes."
+  ],
+  [
+   "Explains how the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed.",
+   "How the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed."
+  ],
+  [
+   "Names the crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it.",
+   "The crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it."
+  ],
+  [
+   "States which operations the Mac sandbox should allow, useful to defenders who judge its behavior.",
+   "Operations the Mac sandbox should allow, useful to defenders who judge its behavior."
+  ]
+ ]
+}

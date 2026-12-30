@@ -1,0 +1,113 @@
+{
+ "slug": "unmountassistantagent",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A disk cannot be ejected because a process is using it, so the agent shows its dialog.",
+   "url": "https://www.unix.com/man_page/mojave/8/unmountassistantagent/",
+   "verdict": "supported",
+   "why": "The man page says the agent displays a dialog telling the user which process is preventing a disk eject.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Quit the app that is using the disk, or close its documents on that disk. Then eject again. Risk: Unsaved changes can be lost if you quit without saving.",
+   "url": "https://support.apple.com/guide/mac-help/eject-a-disk-mac-app-mh27076/mac",
+   "verdict": "overstated",
+   "why": "The page supports both steps: quit the apps using the disk, or close documents on it, then eject again. It says nothing about unsaved changes or any other risk.",
+   "fix": "Quit the app that is using the disk, or close its documents on that disk. Then eject again.",
+   "risk": "Apple's page names no risk, but unsaved changes may be lost if you quit without saving.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If another user account is using the disk, log that user out, then eject again. Risk: Unsaved work in that user's session can be lost.",
+   "url": "https://support.apple.com/guide/mac-help/eject-a-disk-user-mac-mh27077/mac",
+   "verdict": "overstated",
+   "why": "The page supports the step: log out the users who are using the disk, then eject again. It says nothing about unsaved work or any other risk.",
+   "fix": "If another user account is using the disk, log that user out, then eject again.",
+   "risk": "Apple's page names no risk, but unsaved work in that user's session may be lost.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "If the dialog does not name the blocker, run sudo lsof /Volumes/NAME in Terminal, with your volume's name. It lists open files and the commands that hold them. Risk: Listing files changes nothing. Force quitting a listed process blindly can stop something your Mac needs.",
+   "url": "https://eclecticlight.co/2025/01/24/what-to-do-when-macos-wont-let-you-unmount-a-volume/",
+   "verdict": "supported",
+   "why": "The article gives sudo lsof /Volumes/myVol for when macOS does not name the program, explains the command and path columns, and warns against blindly killing processes the Mac needs.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 3,
+   "basis": "reported",
+   "claim": "If Spotlight's mds_stores or mdworker is the blocker on a backup disk, add that volume to Spotlight's privacy list. Risk: Spotlight no longer indexes that volume, so searches will not find its files.",
+   "url": "https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed",
+   "verdict": "overstated",
+   "why": "The page supports adding the backup volume to the Privacy table when mds_stores or mdworker blocks it. It implies that indexing stops and says the change is reversible, but it does not say that searches will miss files.",
+   "fix": "If Spotlight's mds_stores or mdworker is the blocker on a backup disk, add that volume to Spotlight's privacy list.",
+   "risk": "Spotlight stops indexing that volume. You can undo this by removing the volume from the list.",
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Why can't I eject the destination volume after the backup task has completed?\" (2021-04-21) is about this process (score 1/2). Shows how to find this agent's messages in Console, and lists common blockers of backup disks. Quote: to search for messages from the UnmountAssistantAgent application.",
+   "url": "https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The page explains how to search Console for UnmountAssistantAgent messages and lists common blockers. The quote comes from its El Capitan and earlier section.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What to do when macOS won't let you unmount a volume\" (2025-01-24) is about this process (score 1/2). Covers the eject failure message without naming the agent, and explains how to read lsof output. Quote: one or more programs may be using it",
+   "url": "https://eclecticlight.co/2025/01/24/what-to-do-when-macos-wont-let-you-unmount-a-volume/",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The article never names the agent, as the description says, and it covers the eject failure dialog and lsof output in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to be sure a drive has ejected from a Mac\" (2017-01-23) is about this process (score 1/2). Suggests searching Console for this agent, and warns that Force Eject can leave files unreadable. Quote: UnmountAssistantAgent",
+   "url": "https://www.macworld.com/article/229449/how-to-be-sure-a-drive-has-ejected-from-a-mac.html",
+   "verdict": "supported",
+   "why": "The title and date match. The article tells readers to search Console for UnmountAssistantAgent, and warns that Force Eject can leave some files unreadable.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

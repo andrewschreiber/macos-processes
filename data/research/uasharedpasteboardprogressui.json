@@ -1,0 +1,83 @@
+{
+ "slug": "uasharedpasteboardprogressui",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the progress display on your Mac while Universal Clipboard transfers copied content between your Apple devices.",
+ "summary_basis": "documented",
+ "role": "It is a user interface helper for useractivityd, which calls on it when a transfer is in progress. It runs as a launchd agent for the logged-in user and offers one Mach service. Its man page describes only the progress display. Universal Clipboard itself relies on Handoff to move the content.",
+ "features": [
+  "Universal Clipboard",
+  "Handoff",
+  "Copy and paste between Apple devices"
+ ],
+ "busy": [
+  {
+   "trigger": "A Universal Clipboard transfer is in progress and useractivityd asks for the progress display.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/UASharedPasteboardProgressUI"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If content copied on an iPhone with iOS 27 stops reaching the Mac, restart the iPhone. Users in an Apple developer forum thread say this restores Universal Clipboard.",
+   "risk": "The iPhone is unavailable while it restarts. The problem can come back.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/845422"
+  },
+  {
+   "step": "Check the Universal Clipboard requirements: devices near each other, the same Apple Account, and Bluetooth, Wi-Fi and Handoff turned on for each device.",
+   "risk": "Turning Handoff on also enables its other features, not only copy and paste.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102430"
+  }
+ ],
+ "setting": "System Settings > General > AirDrop & Continuity > Allow Handoff between this Mac and your iCloud devices. Turning it off stops Handoff as well as copy and paste between devices.",
+ "breaks": [
+  {
+   "what": "Probably the progress display for Universal Clipboard transfers would not appear. Whether the paste itself would still finish is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowActivityContinuation",
+   "effect": "In the com.apple.applicationaccess payload, false disables activity continuation (Handoff), which Universal Clipboard needs.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": "The man page is dated October 25, 2016. The page shipped with macOS 27.3 still carries that date.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/845422",
+   "title": "Universal Clipboard iPhone to Mac stops working until iPhone restart (FB24740548)",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Compares logs of working and failed Universal Clipboard transfers. It covers the feature and does not name this helper.",
+   "quote": "[PBOARD] Received pboard available advertisement",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/topic/show?tid=25675&fid=2",
+   "title": "Intel and M1 Macs restart/shutdown hanging",
+   "site": "Jamf Nation",
+   "date": "2021-11-04",
+   "adds": "Shows a launchd log warning that names this agent. The author later traced the hangs to other causes.",
+   "quote": "com.apple.coreservices.UASharedPasteboardProgressUI): Unknown key for Boolean: DrainMessagesAfterFailedInit",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

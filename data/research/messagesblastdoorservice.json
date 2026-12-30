@@ -1,0 +1,155 @@
+{
+ "slug": "messagesblastdoorservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Opens and checks untrusted incoming iMessage content inside a tight sandbox, before the rest of macOS handles it. It is part of Apple's BlastDoor protection for Messages.",
+ "summary_basis": "documented",
+ "role": "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data from Messages, Apple Identity Services and other sources, to help stop attacks that need no user action. Google Project Zero found on macOS 11.1 that the imagent process sends incoming message data to this service over XPC. The service is mostly written in Swift, and some parsing still uses older Objective-C and C code. Its entitlements on macOS 27.3 also turn on hardened process protections and disable PDF handling in Core Graphics.",
+ "features": [
+  "Messages",
+  "iMessage",
+  "Link previews in Messages"
+ ],
+ "busy": [
+  {
+   "trigger": "Incoming messages, attachments and link previews that need parsing.",
+   "basis": "inferred",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  },
+  {
+   "trigger": "Some users on macOS Monterey reported lasting high CPU and energy use. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/m1-air-messagesblastdoorservice-high-cpu-energy-usage.2322301/"
+  },
+  {
+   "trigger": "A user on macOS Monterey 12.5 reported very high memory use. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254113239"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it keeps using a lot of CPU or memory, quit the Messages app. One user said this was the only way to make the process go away.",
+   "risk": "The Messages window closes until you open the app again. This is one user's workaround, not a confirmed fix.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253929352"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New iMessages, attachments or link previews may fail to appear, because their content is parsed here first.",
+   "basis": "inferred",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  }
+ ],
+ "files": [],
+ "network": "Its sandbox denied outbound network access when Google Project Zero examined it on macOS 11.1. It received message data from imagent over XPC. This was not rechecked on macOS 27.",
+ "mdm": [],
+ "history": "Apple says BlastDoor is included in macOS 11, iOS 14 and later. Google Project Zero described it publicly in January 2021. It also found that launchd doubled the wait between restarts after each crash of the service, which slows repeated attack attempts.",
+ "cves": [
+  {
+   "id": "CVE-2023-41064",
+   "component": "ImageIO",
+   "impact": "Processing a maliciously crafted image may lead to arbitrary code execution. Apple is aware of a report that this issue may have been actively exploited.",
+   "fixed_in": "macOS Ventura 13.5.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ca/106362"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "title": "A Look at iMessage in iOS 14",
+   "site": "Google Project Zero",
+   "date": "2021-01",
+   "adds": "Detailed study of the service, its data flow, sandbox and crash throttling, done mostly on a Mac with macOS 11.1.",
+   "quote": "tightly sandboxed \"BlastDoor\" service which is now responsible for almost all parsing of untrusted data in iMessages",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/security/blastdoor-for-messages-and-ids-secd3c881cee/web",
+   "title": "BlastDoor for Messages and IDS",
+   "site": "Apple Platform Security",
+   "date": "2024-05-07",
+   "adds": "Apple's own explanation, including separate BlastDoor instances for known and unknown senders.",
+   "quote": "Devices with iOS 14, iPadOS 14, macOS 11, watchOS 7, or later include a security feature called BlastDoor.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://securitylab.amnesty.org/latest/2023/12/pegasus-zero-click-exploit-threatens-journalists-in-india/",
+   "title": "Forensic appendix: Pegasus zero-click exploit threatens journalists in India",
+   "site": "Amnesty International Security Lab",
+   "date": "2023-12",
+   "adds": "For defenders: shows how repeated crashes of this service were evidence of an attack on an iPhone.",
+   "quote": "This resulted in numerous crashes in the MessagesBlastDoorService service as each pkpass file was parsed",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://citizenlab.ca/research/nso-groups-pegasus-spyware-returns-in-2022/",
+   "title": "Triple Threat: NSO Group's Pegasus Spyware Returns in 2022 with a Trio of iOS 15 and iOS 16 Zero-Click Exploit Chains",
+   "site": "The Citizen Lab",
+   "date": null,
+   "adds": "Links crashes of this process to attacks on iPhones, and covers what Lockdown Mode did.",
+   "quote": "Processing these images caused crashes in the MessagesBlastDoorService process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://tidbits.com/2021/02/04/blastdoor-hardens-imessage-against-malware-assaults/",
+   "title": "BlastDoor Hardens iMessage Against Malware Assaults",
+   "site": "TidBITS",
+   "date": "2021-02-04",
+   "adds": "Plain-language explanation of why Apple split message handling into sandboxed steps.",
+   "quote": "quietly updated some key components of message handling in iOS/iPadOS 14 and macOS 11 Big Sur",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/m1-air-messagesblastdoorservice-high-cpu-energy-usage.2322301/",
+   "title": "M1 Air MessagesBlastDoorService High CPU/Energy Usage",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Mac users compare high CPU and energy use on Monterey and the workarounds they tried.",
+   "quote": "M1 Air MessagesBlastDoorService High CPU/Energy Usage",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254113239",
+   "title": "MessagesBlastDoorService process using massive memory",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User report of high memory use on a MacBook Pro with macOS Monterey 12.5.",
+   "quote": "MessagesBlastDoorService process using massive memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

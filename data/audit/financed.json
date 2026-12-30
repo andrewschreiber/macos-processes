@@ -1,0 +1,48 @@
+{
+ "slug": "financed",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A merchant sends an update for a tracked order. A developer's iPhone logs show financed receiving the push message. The same behavior on a Mac is not confirmed.",
+   "url": "https://developer.apple.com/forums/topics/app-and-system-services/app-and-system-services-apple-pay?page=2",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums page returned HTTP 429 on all three attempts, so the claim could not be compared with the page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Wallet Orders updates arrive hours late even though the push reaches the device\" (2026) is about this process (score 1/2). Forum list with the post (thread 854555). Timed iPhone logs show financed receiving an order push without fetching the order. Quote: At .905, financed logs receipt in both its Push and Orders handlers for our exact Order Type.",
+   "url": "https://developer.apple.com/forums/topics/app-and-system-services/app-and-system-services-apple-pay?page=2",
+   "verdict": "unreachable",
+   "why": "The forum list page returned HTTP 429 on all three attempts, and thread 854555 returned the same error on both attempts. The quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"financed(8) - macOS 13.6.5 Manual Pages\" (null) is about this process (score 2/2). Online copy of Apple's man page, which shows that the process was already in macOS 13. Quote: financed supports passd in managing Apple Pay and Wallet operations. It cannot be used directly by the user.",
+   "url": "https://man.freebsd.org/cgi/man.cgi?query=financed&sektion=8&manpath=macOS+13.6.5",
+   "verdict": "supported",
+   "why": "The page is the financed(8) man page from the macOS 13.6.5 set. It names the process 'Apple Pay & Wallet daemon' and holds the quoted text: it supports passd in managing Apple Pay and Wallet operations and cannot be used directly by the user.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

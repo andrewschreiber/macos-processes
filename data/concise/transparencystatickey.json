@@ -1,0 +1,29 @@
+{
+ "slug": "transparencystatickey",
+ "pairs": [
+  [
+   "Handles the pinning setup flow for Messages. This is probably the part of iMessage Contact Key Verification where two people compare codes and save each other's key.",
+   "Handles pinning setup for Messages, probably the part of iMessage Contact Key Verification where two people compare codes and save keys."
+  ],
+  [
+   "Apple's man page calls it the transparency static key pinning daemon and says it is not meant to be invoked directly. It runs as a launchd agent for the logged-in user. Its launchd job registers Mach services for Apple's identity service (IDS) and for account key pinning. No Apple page found names it together with Contact Key Verification, so that link is inferred from the man page, the service names and the Transparency framework.",
+   "Apple's man page calls it the transparency static key pinning daemon, not meant to be invoked directly; it runs as a launchd agent for the logged-in user. No Apple page found names it together with Contact Key Verification, so that link is inferred from the man page, its Mach service names (for IDS and account key pinning) and the Transparency framework."
+  ],
+  [
+   "System Settings > your name > Contact Key Verification > Verification in iMessage. This controls the feature the process probably serves. No source says that turning it off stops the process.",
+   "System Settings > your name > Contact Key Verification > Verification in iMessage controls the feature it probably serves. No source says that turning it off stops the process."
+  ],
+  [
+   "Probably uses Apple's identity service (IDS) and push notification service to exchange pinning messages. Its entitlements allow IDS messaging, push connections and outgoing network connections. No source lists the servers it contacts.",
+   "Probably exchanges pinning messages through Apple's identity service (IDS) and push notification service. Its entitlements allow both, plus outgoing network connections. No source lists the servers it contacts."
+  ],
+  [
+   "Probably wakes when an IDS message about account key pinning arrives. One of its launchd Mach services is named for that wake.",
+   "Probably wakes when an IDS message about account key pinning arrives, as one of its launchd Mach services is named for that."
+  ],
+  [
+   "Probably the live code comparison used to verify a contact in Messages. No source describes what happens when this process does not run.",
+   "Probably the live code comparison for verifying a contact in Messages. No source describes what happens without this process."
+  ]
+ ]
+}

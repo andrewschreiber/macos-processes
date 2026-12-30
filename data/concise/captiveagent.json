@@ -1,0 +1,65 @@
+{
+ "slug": "captiveagent",
+ "pairs": [
+  [
+   "Checks whether a network your Mac joins has a captive portal, the web login page used by hotels, cafes and airports. It can also log in to and out of the portal.",
+   "Checks whether a network has a captive portal, the web login page of hotels, cafes and airports, and can log in or out."
+  ],
+  [
+   "Short runs around network changes match the published observations. One author counted 19 launches in 29 days on one Mac with macOS 27.0.1, and found that launchd starts it only on demand.",
+   "Published observations show short runs around network changes. One author counted 19 on-demand launches by launchd in 29 days on one Mac with macOS 27.0.1."
+  ],
+  [
+   "It sends HTTP requests to detect a portal and may use HTTPS to log in or out. Published guides name captive.apple.com as the test host. Mullvad also lists netcts.cdn-apple.com for the macOS check.",
+   "It detects portals over HTTP and may use HTTPS to log in or out. Published guides name captive.apple.com as the test host; Mullvad also lists netcts.cdn-apple.com."
+  ],
+  [
+   "The Mac joins a network and macOS needs to know whether it has a login page.",
+   "The Mac joins a network and macOS checks for a login page."
+  ],
+  [
+   "It logs in to or out of a web portal over HTTPS.",
+   "It logs in to or out of a portal over HTTPS."
+  ],
+  [
+   "If the login page does not appear and you use an outbound firewall such as Little Snitch, allow connections for /usr/libexec/captiveagent.",
+   "If the login page does not appear, allow connections for /usr/libexec/captiveagent in any outbound firewall, such as Little Snitch."
+  ],
+  [
+   "The process can then contact any host without asking you.",
+   "It can then contact any host without asking."
+  ],
+  [
+   "Check firewall block lists for the macOS portal check. One user found that a Little Snitch block list stopped a portal from loading.",
+   "Check firewall block lists for the macOS portal check; one user found that a Little Snitch list stopped a portal from loading."
+  ],
+  [
+   "Turning off a whole block list also unblocks its other entries. Allow only the portal check if you can.",
+   "Turning off a whole list unblocks its other entries; allow only the portal check if you can."
+  ],
+  [
+   "macOS may not recognize a login network, and the login window may not open.",
+   "macOS may not recognize a login network or open the login window."
+  ],
+  [
+   "If the check's traffic is blocked, the network can take longer to become usable. Mullvad says macOS waits for the check to finish or time out before it publishes a default route.",
+   "If the check is blocked, the network can take longer to become usable. Mullvad says macOS publishes a default route only after the check finishes or times out."
+  ],
+  [
+   "In the Global HTTP Proxy payload, lets the device bypass the proxy to show the login page of a captive network. It does not turn detection off.",
+   "In the Global HTTP Proxy payload, lets the device bypass the proxy to show a captive network's login page. It does not turn detection off."
+  ],
+  [
+   "Measurements from one Mac on macOS 27.0.1, with launch counts and the split between daemon and login window.",
+   "Launch counts from one Mac on macOS 27.0.1, and the split between daemon and login window."
+  ],
+  [
+   "Covers its network traffic, the newer Captive Portal API and the effects of blocking it.",
+   "Covers its traffic, the newer Captive Portal API and the effects of blocking it."
+  ],
+  [
+   "Shows a Little Snitch and VPN setup that still lets portal logins work.",
+   "Shows a Little Snitch and VPN setup that still allows portal logins."
+  ]
+ ]
+}

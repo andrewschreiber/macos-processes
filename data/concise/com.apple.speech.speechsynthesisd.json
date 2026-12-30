@@ -1,0 +1,57 @@
+{
+ "slug": "com.apple.speech.speechsynthesisd",
+ "pairs": [
+  [
+   "Turns text into speech for apps and macOS features. It takes speech requests from several clients and loads the voices that speak them.",
+   "Turns text into speech for apps and macOS features, loading the voices that speak it."
+  ],
+  [
+   "Apple's man page calls it the centralized text-to-speech process. It loads synthesizer bundles and voices from the system, local and user Speech folders, and it serves the Carbon speech API and NSSpeechSynthesizer. On macOS 27.3 it has two launchd agents, one for arm64 and one for x86_64, and both run as the logged-in user. Its entitlements turn off library validation, so it can load code that Apple did not sign, which fits its support for add-on synthesizers.",
+   "Apple's man page calls it the centralized text-to-speech process. On macOS 27.3 it has two launchd agents, arm64 and x86_64, both run as the logged-in user, and its entitlements turn off library validation, so it can load add-on synthesizers that Apple did not sign."
+  ],
+  [
+   "Rogue Amoeba reports that this process played all text-to-speech audio on macOS 12 and earlier. On macOS 13, spoken text came from the app itself. On macOS 14, some apps used their own process and others used a system process.",
+   "Rogue Amoeba reports that this process played all text-to-speech audio on macOS 12 and earlier. On macOS 13 the app itself played it, and on macOS 14 some apps used their own process and others a system process."
+  ],
+  [
+   "No single switch is known. The spoken features are set one by one in System Settings > Accessibility > Read & Speak. VoiceOver is turned on or off with Command-F5.",
+   "No single switch is known. Set each spoken feature in System Settings > Accessibility > Read & Speak, and turn VoiceOver on or off with Command-F5."
+  ],
+  [
+   "If the Mac speaks when you do not expect it, VoiceOver may be on. Press Command-F5 to turn it off.",
+   "If the Mac speaks unexpectedly, VoiceOver may be on; press Command-F5 to turn it off."
+  ],
+  [
+   "People who depend on the VoiceOver screen reader lose spoken access to the Mac until it is turned on again.",
+   "People who depend on VoiceOver lose spoken access until it is back on."
+  ],
+  [
+   "Apps that speak through the Carbon speech API or NSSpeechSynthesizer would probably lose speech.",
+   "Apps using the Carbon speech API or NSSpeechSynthesizer would probably lose speech."
+  ],
+  [
+   "Speech from VoiceOver, Siri and built-in speech features could fail, because the man page lists them as major clients.",
+   "Speech from VoiceOver, Siri and built-in features could fail; the man page lists them as major clients."
+  ],
+  [
+   "Apple's synthesizer bundles (Synthesizers) and voices (Voices), as listed in the man page.",
+   "Apple's synthesizer bundles (Synthesizers) and voices (Voices), per the man page."
+  ],
+  [
+   "Synthesizers and voices installed for all users. The process loads bundles from here.",
+   "Synthesizers and voices for all users, loaded by the process."
+  ],
+  [
+   "Voices installed for one user.",
+   "One user's voices."
+  ],
+  [
+   "Explains the 2017 library loading flaw in this service, with the disclosure timeline and credits.",
+   "Explains this service's 2017 library loading flaw, with disclosure timeline and credits."
+  ],
+  [
+   "Lists which processes play spoken audio on each macOS version up to 15, useful for audio capture.",
+   "Lists which processes play spoken audio on each macOS version up to 15, for audio capture."
+  ]
+ ]
+}

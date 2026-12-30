@@ -1,0 +1,140 @@
+{
+ "slug": "cursoruiviewservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reported to draw the small indicators at the text cursor, such as the Caps Lock badge and the input language bubble. It is part of macOS, not the Cursor code editor.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private TextInputUIMacHelper framework. A developer's log shows an app connecting to it and creating a remote view controller, so the indicator is drawn outside the app that you type in. No Apple page that describes this process was found. The description comes from users and developers.",
+ "features": [
+  "Caps Lock indicator at the text cursor",
+  "Input source (keyboard language) indicator",
+  "Text cursor in text fields"
+ ],
+ "busy": [
+  {
+   "trigger": "Memory growth on Apple silicon. One developer blames XPC transactions that never finish, and reproduced it on three Macs with macOS Tahoe 26.5.1. Apple has not confirmed this cause.",
+   "basis": "reported",
+   "source_url": "https://cheerchen.me/en/posts/macos-cursoruiviewservice-hang-fix-and-why/"
+  },
+  {
+   "trigger": "Automatic input source switching by a tool such as Keyboard Maestro. One user on macOS 15.5 saw the hangs stop after turning off that switching.",
+   "basis": "reported",
+   "source_url": "https://forum.keyboardmaestro.com/t/is-keyboard-maestro-related-to-macos-cursoruiviewservice-not-responding-problem/40955"
+  }
+ ],
+ "normal": "One developer saw about 30 MB of memory in normal use. The problem case was more than 500 MB, \\\"Not Responding\\\" in Activity Monitor, and a log line \\\"why is this taking so long?\\\" about once per second.",
+ "fixes": [
+  {
+   "step": "If a tool such as Keyboard Maestro switches your input source automatically, turn off that switching and see if the hangs stop.",
+   "risk": "You must switch the input source yourself. This rests on one user's report.",
+   "basis": "reported",
+   "source_url": "https://forum.keyboardmaestro.com/t/is-keyboard-maestro-related-to-macos-cursoruiviewservice-not-responding-problem/40955"
+  },
+  {
+   "step": "Turn off the redesigned text cursor, then restart: sudo defaults write /Library/Preferences/FeatureFlags/Domain/UIKit.plist redesigned_text_cursor -dict-add Enabled -bool NO",
+   "risk": "Apple does not support this flag. The Caps Lock indicator at the cursor goes away, and other indicators return to the older style. A macOS update can reset or ignore it. To undo, use YES and restart.",
+   "basis": "reported",
+   "source_url": "https://macmost.com/turning-off-the-caps-lock-and-other-text-cursor-indicators-on-your-mac.html"
+  },
+  {
+   "step": "Save your work, then force quit the hung process in Activity Monitor. This gives short-term relief only.",
+   "risk": "One developer warns that killing an active instance can occasionally freeze the interface and force a reboot. The problem can come back.",
+   "basis": "reported",
+   "source_url": "https://cheerchen.me/en/posts/macos-cursoruiviewservice-hang-fix-and-why/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Caps Lock and input source indicators at the text cursor probably do not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The text cursor indicators arrived with macOS Sonoma (14). Users have reported hangs of this process since then, and one developer still reproduced the problem on macOS Tahoe 26.5.1.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cheerchen.me/en/posts/macos-cursoruiviewservice-hang-fix-and-why/",
+   "title": "Does Every Apple Silicon MacBook Suffer from This Memory Leak? The Pitfalls of macOS CursorUIViewService",
+   "site": "cheerchen.me",
+   "date": "2026-07-04",
+   "adds": "Shows log lines, a check command and a detailed theory of the leak, tested on Tahoe.",
+   "quote": "XPC transaction memory leak in `CursorUIViewService` on Apple Silicon",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.keyboardmaestro.com/t/is-keyboard-maestro-related-to-macos-cursoruiviewservice-not-responding-problem/40955",
+   "title": "Is Keyboard Maestro related to macos cursoruiviewservice not responding problem?",
+   "site": "forum.keyboardmaestro.com",
+   "date": "2025-06-16",
+   "adds": "Links the hangs to automatic input source switching, with a follow-up after ten days.",
+   "quote": "the cursoruiviewservice process frequently hangs, in activity monitor, it show not responding.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/juev/lists/issues/307",
+   "title": "macOS: an empty frosted panel of the system cursor accessory flashes under the caret once per launch",
+   "site": "github.com",
+   "date": "2026-10-16",
+   "adds": "A developer's logs show how an app connects to the service and which window appears.",
+   "quote": "activate: Create CursorUIViewService: TUINSRemoteViewController",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://trybondi.app/blog/cursoruiviewservice-mac/",
+   "title": "What is CursorUIViewService on Mac?",
+   "site": "trybondi.app",
+   "date": "2026-11-30",
+   "adds": "Reports 6.66 GB of memory on one Mac and separates the process from the Cursor editor.",
+   "quote": "What is CursorUIViewService on Mac?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macmost.com/turning-off-the-caps-lock-and-other-text-cursor-indicators-on-your-mac.html",
+   "title": "Turning Off the Caps Lock and Other Text Cursor Indicators on Your Mac",
+   "site": "macmost.com",
+   "date": "2024-06-28",
+   "adds": "Explains the unsupported flag, how to undo it and what changes. It covers the feature, not the process name.",
+   "quote": "Turning Off the Caps Lock and Other Text Cursor Indicators on Your Mac",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forum.cursor.com/t/cursoruiviewservice-always-running/126789",
+   "title": "CursorUIViewService always running",
+   "site": "forum.cursor.com",
+   "date": "2025-08-07",
+   "adds": "Shows the common mix-up with the Cursor code editor.",
+   "quote": "It looks like CursorUIViewService is an Apple's system service and isn't related to Cursor.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

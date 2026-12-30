@@ -1,0 +1,17 @@
+{
+ "slug": "clockangel",
+ "pairs": [
+  [
+   "Probably presents alarms and timers from the Clock app on screen, as system banners and Live Activities, for the logged-in user.",
+   "Probably shows Clock app alarms and timers as system banners and Live Activities for the logged-in user."
+  ],
+  [
+   "It is an Apple app bundle in CoreServices that launchd runs as an \"angel\" job for the logged-in user, with the Mach service com.apple.ClockAngel.mach. It links the MobileTimer frameworks and has private entitlements for the mobile timer service and AlarmKit. Other entitlements let it post banners and request Live Activities, which suggests that it handles display more than timekeeping. No Apple description of this process was found.",
+   "This Apple app bundle in CoreServices is run by launchd as an \"angel\" job with the Mach service com.apple.ClockAngel.mach, links the MobileTimer frameworks, and has private entitlements for the mobile timer service and AlarmKit. Its banner and Live Activity entitlements suggest that it handles display more than timekeeping, but no Apple description was found."
+  ],
+  [
+   "Alarm and timer banners or Live Activities may not appear. This follows from its entitlements and has not been tested.",
+   "Alarm and timer banners or Live Activities may not appear (inferred from entitlements, not tested)."
+  ]
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "slug": "findmylocateagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles location sharing with people in Find My, including friend relationships and location alerts. Apple's man page only calls it a user agent for the Find My subsystem.",
+ "summary_basis": "inferred",
+ "role": "Its launchd job offers separate services named for friendship, location, fences and settings. It also registers for push notifications and for Apple's device messaging service under Find My Friends (fmf) and Find My Device (fmd) names. It links the CloudKit, Contacts and CoreLocation frameworks. Apple does not document how it divides work with other Find My processes such as searchpartyd.",
+ "features": [
+  "Find My app",
+  "Share My Location",
+  "Find My location notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Find My cannot be turned on or used, move com.apple.findmy.findmylocateagent.plist from ~/Library/Preferences to another folder, then restart the Mac. iDownloadBlog says macOS creates the file again.",
+   "risk": "Apple does not document what this file stores, so some Find My preferences may be lost. Keep the moved copy as a backup.",
+   "basis": "reported",
+   "source_url": "https://www.idownloadblog.com/?p=1049309"
+  }
+ ],
+ "setting": "Find My app > People > Me > turn off Share My Location. This stops sharing your location with everyone. Apple does not say that it stops this process.",
+ "breaks": [
+  {
+   "what": "Probably location sharing with friends and family in Find My, and location notifications about people.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.findmy.findmylocateagent.plist",
+   "note": "Preference file of the agent. It is reported to be created again after a restart if it is removed.",
+   "source_url": "https://www.idownloadblog.com/?p=1049309"
+  },
+  {
+   "path": "/System/Library/Preferences/Logging/Subsystems/com.apple.findmy.findmylocateagent.plist",
+   "note": "Unified logging configuration for the agent's subsystem, com.apple.findmy.findmylocateagent, as listed for macOS 15.4.1.",
+   "source_url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/"
+  }
+ ],
+ "network": "Its entitlements and launchd job point to Apple push notifications, Apple's device messaging service (IDS) and iCloud through CloudKit. The purpose is probably to exchange sharing requests and locations. No source found lists its hosts.",
+ "mdm": [
+  {
+   "key": "allowFindMyFriends (com.apple.applicationaccess)",
+   "effect": "If false, disables Find My Friends in the Find My app. Available on macOS 10.15 and later. Apple does not say whether the process still runs.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "A May 2025 post on Der Flounder lists its logging subsystem in macOS 15.4.1, so the name was in use by then. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/lythka/hao-patcher/issues/49",
+   "title": "Find My: a location agent crashes",
+   "site": "GitHub",
+   "date": "2026-11-14",
+   "adds": "Crash analysis on a patched older Mac. The cause was the patcher's code translation, not a general macOS bug.",
+   "quote": "Find My: a location agent crashes",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.idownloadblog.com/?p=1049309",
+   "title": "What to do if you can't turn on or use Find My on Mac",
+   "site": "iDownloadBlog",
+   "date": "2025-09-04",
+   "adds": "Walks through Find My troubleshooting, including the step that resets this agent's preference file.",
+   "quote": "com.apple.findmy.findmylocateagent.plist",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "title": "Accessing subsystem logging configurations used by the macOS unified logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-05-05",
+   "adds": "Lists logging subsystems, including this agent's, for admins who want to filter the unified log.",
+   "quote": "com.apple.findmy.findmylocateagent",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

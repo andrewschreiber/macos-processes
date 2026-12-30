@@ -1,0 +1,89 @@
+{
+ "slug": "perfpowerservices",
+ "pairs": [
+  [
+   "Manages the structured log archives that hold the Mac's power and performance data, so that the data can be retrieved later.",
+   "Manages the structured log archives of the Mac's power and performance data for later retrieval."
+  ],
+  [
+   "It is a system daemon that launchd starts as root and keeps alive. Its Mach services carry the powerlog name, and it uses Apple's PowerlogCore framework. Users who traced its activity tie it to the PowerLog databases in /private/var/db/powerlog. A profile of a 2025 bug showed it reading hardware sensor keys from the SMC.",
+   "launchd starts this daemon as root and keeps it alive; its Mach services carry the powerlog name, and it uses Apple's PowerlogCore framework. Users who traced its activity tie it to the PowerLog databases in /private/var/db/powerlog."
+  ],
+  [
+   "The man page was already in macOS 10.14 Mojave. It carries the date March 26, 2018, and the macOS 27.3 page still has that date.",
+   "The man page, already in macOS 10.14 Mojave, is dated March 26, 2018, and still is in macOS 27.3."
+  ],
+  [
+   "One user who had long spikes saw it stay below 1% CPU after the trigger was gone, with only occasional brief bursts while it trimmed its database. In the reported problem cases, high CPU lasted for minutes and came back, or a database file kept growing.",
+   "One user with long spikes saw it stay below 1% CPU once the trigger was gone, with occasional brief bursts while it trimmed its database. In reported problem cases, high CPU lasted for minutes and came back, or a database file kept growing."
+  ],
+  [
+   "A background task database that grows without limit. On one Mac with a macOS 27 developer beta it reached 34 GB, with this process at 51% CPU. Two App Store tasks were rerunning nonstop.",
+   "A background task database that grows without limit. On one Mac with a macOS 27 developer beta, it reached 34 GB with this process at 51% CPU, while two App Store tasks reran nonstop."
+  ],
+  [
+   "A large BatteryLife database. One user on macOS 15.7.3 saw spikes to 77% CPU with a 255 MB database, and suspected a trim and archive loop. The AlDente team could not reproduce it.",
+   "A large BatteryLife database. One user on macOS 15.7.3 saw spikes to 77% CPU at 255 MB and suspected a trim and archive loop; the AlDente team could not reproduce it."
+  ],
+  [
+   "On non-Apple hardware and some VMs with macOS 15.4 or later, VirtualSMC returned wrong errors for missing SMC keys. The process kept listing the keys again and used about 70% CPU.",
+   "On non-Apple hardware and some VMs with macOS 15.4 or later, VirtualSMC returned wrong errors for missing SMC keys, so the process kept relisting them at about 70% CPU."
+  ],
+  [
+   "If dasd is also stuck at high CPU on macOS 27, back up CurrentBackgroundProcessingDB.BGSQL, delete it with its -wal and -shm files, then restart at once.",
+   "If dasd is also stuck at high CPU on macOS 27, back up CurrentBackgroundProcessingDB.BGSQL, delete it with its -wal and -shm files, and restart at once."
+  ],
+  [
+   "This deletes a system file that is in use. A wrong path can delete the wrong system file. Make a full backup first. The article says the cause is unknown, and it does not name PerfPowerServices.",
+   "Deletes a system file in use, and a wrong path can delete the wrong one. Make a full backup first. The article calls the cause unknown and does not name PerfPowerServices."
+  ],
+  [
+   "If you use a battery charge limiter such as AlDente, quit it and watch for some minutes whether the CPU use of PerfPowerServices drops.",
+   "Quit any battery charge limiter such as AlDente and watch for some minutes whether CPU use drops."
+  ],
+  [
+   "The charge limit may not be enforced while the app is closed. The link rests on one user's report, and the developer could not reproduce it.",
+   "The charge limit may not be enforced meanwhile. The link rests on one user's report, which the developer could not reproduce."
+  ],
+  [
+   "On a VM or non-Apple hardware that uses VirtualSMC, update to a build that includes commit 03ff310, which corrects the error code for missing SMC keys.",
+   "On a VM or non-Apple hardware with VirtualSMC, update to a build that includes commit 03ff310, which corrects the error code for missing SMC keys."
+  ],
+  [
+   "Two later VM users still had problems with version 1.3.6. One said the VM got stuck at boot after a related change to its SMC device setting. This does not apply to Apple hardware.",
+   "Not for Apple hardware. Two later VM users still had problems with version 1.3.6; one said the VM got stuck at boot after a related change to its SMC device setting."
+  ],
+  [
+   "New power and performance records would probably stop being added to the PowerLog archives, so tools that read them would show gaps.",
+   "New records would probably stop being added to the PowerLog archives, leaving gaps in tools that read them."
+  ],
+  [
+   "Current power log, a SQLite database. It includes battery data such as the cycle count.",
+   "Current power log (SQLite), including battery data such as the cycle count."
+  ],
+  [
+   "Records of background tasks. This is the file that grew to 34 GB in one macOS 27 beta report.",
+   "Records of background tasks; grew to 34 GB in one macOS 27 beta report."
+  ],
+  [
+   "Another database in the same telemetry folder. The source lists its -wal file and does not explain its contents.",
+   "Another telemetry database. The source lists its -wal file but does not explain its contents."
+  ],
+  [
+   "Has archive sizes by day, before and after tests, and the developer's failed attempt to reproduce it.",
+   "Archive sizes by day, before and after tests, and the developer's failed attempt to reproduce it."
+  ],
+  [
+   "Shows how to find which background tasks fill the database, with row counts and write rates.",
+   "How to find which background tasks fill the database, with row counts and write rates."
+  ],
+  [
+   "The forum thread where several users of non-Apple hardware compared logs before the VirtualSMC fix.",
+   "Forum thread where several users of non-Apple hardware compared logs before the VirtualSMC fix."
+  ],
+  [
+   "An introduction in German for Mac users. The author found little information on the cause of high CPU use.",
+   "German introduction for Mac users; the author found little on the cause of high CPU use."
+  ]
+ ]
+}

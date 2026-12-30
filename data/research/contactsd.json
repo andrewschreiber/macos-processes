@@ -1,0 +1,126 @@
+{
+ "slug": "contactsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the contacts database on your Mac. It serves contact data to apps that use Apple's Contacts API and does background maintenance.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent inside Contacts.framework and runs as the logged-in user. Its launchd job offers services for contact storage, contact providers and account caching. Its entitlements include access to all accounts, Spotlight internals and privacy (TCC) checks. Apple's man page says it is not meant to be started by hand.",
+ "features": [
+  "Contacts app",
+  "Third-party apps that ask for access to your contacts",
+  "Internet Accounts with Contacts turned on (iCloud, Google, Exchange, CardDAV)"
+ ],
+ "busy": [
+  {
+   "trigger": "An Office 365 (Exchange) account with Contacts sync. A developer reported a lasting CPU loop in contactsd and AddressBookManager on macOS 26.1.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/809986"
+  },
+  {
+   "trigger": "A very large address book. One user with 9,779 entries reported high CPU use and a Contacts app that hangs.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e"
+  },
+  {
+   "trigger": "Contact lists that sync with an account. Users reported very high CPU and memory use after they upgraded to macOS Ventura.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254322136?page=2"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Find the account that causes the load. In Contacts, choose Contacts > Accounts, select one account and turn off Contacts. Watch contactsd in Activity Monitor, then repeat with the next account.",
+   "risk": "Contacts from that account are not available on this Mac while the switch is off. Check first that they exist on the server.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254322136?page=2"
+  },
+  {
+   "step": "If an Exchange account is the cause, turn off only Contacts for that account in Internet Accounts, and leave its other services on.",
+   "risk": "Exchange contacts no longer appear in Contacts or in apps that read contacts through macOS.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "setting": "System Settings > Internet Accounts > select an account > Contacts. This stops contacts for that account only. It does not turn off contactsd.",
+ "breaks": [
+  {
+   "what": "Apps that use the Contacts API would probably fail to read or save contacts, because contactsd provides that function.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Background maintenance of the contacts database would probably stop.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/AddressBook",
+   "note": "Local contacts database. The main file has a version number in its name, such as AddressBook-v22.abcddb.",
+   "source_url": "https://appleinsider.com/inside/macos/tips/how-to-back-up-your-macs-contacts-in-macos"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.carddav.account",
+   "effect": "This payload sets up a CardDAV Contacts account for a macOS user. It adds a contacts source and does not turn contactsd on or off.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/carddav.md"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-64734",
+   "component": "Contacts",
+   "impact": "Processing a maliciously crafted contact may leak sensitive data",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128071"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/809986",
+   "title": "Contacts Framework CPU Loop (M1 Max / Exchange)",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A developer's report of a CPU loop tied to an Office 365 account on macOS 26.1.",
+   "quote": "Affected Processes: contactsd, AddressBookManager",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254322136",
+   "title": "contactsd causing high CPU and memory usage",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A long thread about the load after the Ventura upgrade, with users' tests of account sync.",
+   "quote": "contactsd causing high CPU and memory usage",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e",
+   "title": "Script that pauses contactsd while Contacts is in front",
+   "site": "GitHub Gist",
+   "date": "2022-11-18",
+   "adds": "Describes the effect of a very large address book. The script freezes the process, so treat it as background reading.",
+   "quote": "For some reason, contactsd consumes a lot of CPU when running against my (large, 9,779 entry) addressbook.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

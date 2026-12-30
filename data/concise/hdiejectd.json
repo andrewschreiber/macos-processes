@@ -1,0 +1,41 @@
+{
+ "slug": "hdiejectd",
+ "pairs": [
+  [
+   "Manages disk images attached to the Mac and arbitrates how they are attached and ejected. It starts on demand and exits soon after the last image is gone.",
+   "Manages attaching and ejecting of disk images. It starts on demand and exits soon after the last image is gone."
+  ],
+  [
+   "It is a launchd daemon that runs as root and belongs to Apple's private DiskImages framework. It offers XPC services, and a process must be able to reach them to mount a disk image, according to an Apple engineer. The man page says it has no configuration options and that users should not run it manually.",
+   "It is a launchd daemon that runs as root and belongs to Apple's private DiskImages framework. The man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "It is not new: a forum user found files named hdiejectd on a Mac in June 2007. A 2011 forensics thread mentions a hdiejectd.log file on Mac OS X 10.6.",
+   "A forum user found files named hdiejectd on a Mac in June 2007. A 2011 forensics thread mentions a hdiejectd.log file on Mac OS X 10.6."
+  ],
+  [
+   "It is normal to see it while a disk image is attached. The man page says it exits automatically a short time after no disk images remain attached.",
+   "It normally runs while a disk image is attached and, per the man page, exits automatically shortly after none remain."
+  ],
+  [
+   "Listing changes nothing. Ejecting makes the files on that image unavailable, so save and close them first.",
+   "Listing changes nothing. Ejecting makes the image's files unavailable, so save and close them first."
+  ],
+  [
+   "Mounting disk images can fail. An Apple engineer says a process that mounts an image must be able to communicate with the XPC services of hdiejectd.",
+   "Mounting disk images can fail, since an Apple engineer says the mounting process must be able to reach hdiejectd's XPC services."
+  ],
+  [
+   "Describes the DMG format and the helper processes that older OS X versions used to mount images.",
+   "Describes the DMG format and the helper processes older OS X versions used to mount images."
+  ],
+  [
+   "A real app explains why its Quick Look extension needs access to this daemon's service.",
+   "A real app explains why its Quick Look extension needs this daemon's service."
+  ],
+  [
+   "Mentions a hdiejectd.log file on Mac OS X 10.6 as a possible forensic source. Historical only.",
+   "Mentions hdiejectd.log on Mac OS X 10.6 as a possible forensic source. Historical only."
+  ]
+ ]
+}

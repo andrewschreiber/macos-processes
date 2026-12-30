@@ -1,0 +1,101 @@
+{
+ "slug": "imdpersistenceagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles access to the Messages database on the Mac. Messages and its helper processes rely on it to read and store conversations.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private IMDPersistence framework. A developer who took the framework apart describes a split: Messages shows the interface, imagent handles work such as unread counts, and this process talks to the database. Its entitlements cover protected Messages storage, Contacts, Spotlight, notifications and Screen Time. That suggests it also shares message data with those features, but no source found confirms the details.",
+ "features": [
+  "Messages",
+  "iMessage",
+  "Messages in iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Messages in iCloud is syncing a large history. One user saw this process, imagent and cloudd busy together after upgrading to Sonoma, and said the sync took more than a week.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444"
+  },
+  {
+   "trigger": "Messages in iCloud is on and the Mac has many messages. A bug report on macOS 15.6.1 says the process then writes to chat.db often.",
+   "basis": "reported",
+   "source_url": "https://github.com/openclaw/imsg/issues/126"
+  }
+ ],
+ "normal": "Heavy work after a major macOS update or after turning on Messages in iCloud can be the first sync. Apple says messages may take some time to appear on each device. One user reported more than a week.",
+ "fixes": [
+  {
+   "step": "If the load began after an upgrade or after turning on Messages in iCloud, let the sync finish. Keep the Mac awake and online, and check whether older messages keep appearing.",
+   "risk": "No data risk. The load can last for days, and it may not end if the sync is stuck.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444"
+  },
+  {
+   "step": "Turn off Messages in iCloud on this Mac: Messages > Settings > iMessage, open the iCloud sync settings, deselect Enable Messages in iCloud, then choose Disable This Device. A Sonoma user said this stopped the load.",
+   "risk": "This Mac stops syncing messages and deletions with your other devices. Do not choose Disable All unless you want sync off on every device.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444"
+  }
+ ],
+ "setting": "Messages > Settings > iMessage > Enable Messages in iCloud. This turns off sync, which is linked to heavy load. It does not turn off the process.",
+ "breaks": [
+  {
+   "what": "Messages would probably be unable to load or save conversations, because this process handles its database access.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Messages/chat.db",
+   "note": "The SQLite database of Messages conversations that this process reads and writes. It holds private message content.",
+   "source_url": "https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge",
+   "title": "Why my macOS Messages badge lied to me (and the one-line fix)",
+   "site": "Vox Silva",
+   "date": "2026-04-30",
+   "adds": "Explains how Messages, imagent and this process divide the work, and traces a wrong unread badge.",
+   "quote": "IMDPersistenceAgent which directly talks to the database",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444",
+   "title": "Messages in the Cloud eats my M1 MBP (Sonoma)",
+   "site": "TidBITS Talk",
+   "date": "2023-11-17",
+   "adds": "Users compare long Messages in iCloud syncs after moving to Sonoma, and what they tried.",
+   "quote": "IMDPersistenceAgent, imagent and cloudd run constantly at 35 - 105 %CPU.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/openclaw/imsg/issues/126",
+   "title": "watch/rpc silently stops detecting new messages after WAL checkpoint (sidecar rotation) on busy chat.db",
+   "site": "GitHub",
+   "date": "2026-05-25",
+   "adds": "Useful to developers who watch chat.db for changes while iCloud sync is on.",
+   "quote": "iCloud Messages sync on (so IMDPersistenceAgent writes to chat.db frequently)",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

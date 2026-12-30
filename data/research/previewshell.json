@@ -1,0 +1,70 @@
+{
+ "slug": "previewshell",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the macOS host for Xcode Previews. It appears to launch and manage the processes that draw live SwiftUI and other interface previews in the Xcode canvas.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, from the job com.apple.previewshellapp. Its Mach service names refer to pipes between a host, a shell and an agent, which suggests that it passes messages between Xcode and the preview processes. Its entitlements let it launch and terminate other processes, and one is a RunningBoard assertion named for Xcode Previews. Apple has no man page for it, so its exact duties are not confirmed.",
+ "features": [
+  "Xcode Previews",
+  "Xcode canvas",
+  "SwiftUI previews"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Xcode loads or refreshes a preview in the canvas.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Xcode shows \"PreviewShell quit unexpectedly\" and the canvas stays broken, run: xcrun simctl --set previews shutdown all. Then reload the preview. An Apple engineer gave this step for Xcode 16.",
+   "risk": "It shuts down all simulators in the previews device set, so running previews stop. It acts on simulators and may not help with previews that run directly on the Mac.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/762993"
+  },
+  {
+   "step": "Quit Xcode and open it again. The Apple engineer in the thread confirmed that this also works around the broken canvas.",
+   "risk": "Running builds, debug sessions and previews stop. The crash can come back.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/762993"
+  },
+  {
+   "step": "In Xcode, turn on Editor > Canvas > Use Legacy Previews Execution. One developer said this stopped the crashes in Xcode 16.",
+   "risk": "Previews use the older execution method. This is one person's result, and the option may differ in newer Xcode versions.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/762993"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Xcode Previews that run on the Mac would probably fail to load or update in the canvas.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/762993",
+   "title": "PreviewShell crashes and breaks the preview canvas",
+   "site": "Apple Developer Forums",
+   "date": "2024-08",
+   "adds": "An Apple engineer confirms a known issue in Xcode 16, and developers compare workarounds. The macOS version is not stated.",
+   "quote": "Since the first beta of Xcode 16, randomly when editing a SwiftUI view a crash report opens with the message \"PreviewShell quit unexpectedly.\"",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

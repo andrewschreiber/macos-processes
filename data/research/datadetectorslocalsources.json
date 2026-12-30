@@ -1,0 +1,56 @@
+{
+ "slug": "datadetectorslocalsources",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the private, per-user content that Data Detectors can draw on. Data Detectors is the macOS feature that finds dates, locations and phone numbers in text.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the \"DataDetectors user source content manager\" and says it should not be run directly. A separate tool, DataDetectorsSourceAccess, controls access to the content it manages. It runs as a sandboxed launchd agent for the logged-in user. Its entitlements allow access to Contacts and Calendar data, so it probably builds its content from them, but the man page does not say so.",
+ "features": [
+  "Data Detectors (Edit > Substitutions > Data Detectors)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, Data Detectors would lose updates to its private user content. The visible effect in apps is not documented.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated June 16, 2016. An online copy comes from Mac OS X 10.12.3, so the tool has existed since at least that version.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.manpagez.com/man/8/DataDetectorsLocalSources/",
+   "title": "DataDetectorsLocalSources(8) man page",
+   "site": "manpagez.com",
+   "date": "2016-06-16",
+   "adds": "Online copy of Apple's man page, from Mac OS X 10.12.3.",
+   "quote": "controls the content of the private user source of DataDetectors",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://www.manpagez.com/man/8/DataDetectorsSourceAccess/",
+   "title": "DataDetectorsSourceAccess(8) man page",
+   "site": "manpagez.com",
+   "date": "2016-06-16",
+   "adds": "Describes the companion tool that controls access to the content this process manages.",
+   "quote": "The DataDetectorsSourceAccess command manages and controls access to the content of dynamic sources",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

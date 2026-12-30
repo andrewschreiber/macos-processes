@@ -1,0 +1,49 @@
+{
+ "slug": "intents_helper",
+ "pairs": [
+  [
+   "Probably does background work for Apple's Intents framework, such as finding the app extensions that offer actions to Siri and Shortcuts.",
+   "Probably does background work for Apple's Intents framework, such as finding app extensions that offer actions to Siri and Shortcuts."
+  ],
+  [
+   "It is an XPC service stored inside Intents.framework, and no launchd job for it was found. Its entitlements cover intent extension discovery, access to the app registration (Launch Services) database, and Siri knowledge and context services. It also has read access to a service named appprotectiond. Apple does not appear to document this helper by name.",
+   "This XPC service inside Intents.framework has no launchd job that was found, and Apple does not appear to document it by name. Its entitlements cover intent extension discovery, the app registration (Launch Services) database, Siri knowledge and context services, and read access to a service named appprotectiond."
+  ],
+  [
+   "macOS Sonoma 14 fixed a path handling flaw in Intents, CVE-2023-42961. Apple added the entry to its security notes on April 7, 2025. The researcher Apple credits wrote that the flaw was in intents_helper.",
+   "macOS Sonoma 14 fixed a path handling flaw in Intents, CVE-2023-42961, which Apple added to its security notes on April 7, 2025. The researcher Apple credits wrote that it was in intents_helper."
+  ],
+  [
+   "The Shortcuts app is running. Users reported high CPU use by intents_helper together with lsd, one of them on macOS 13.5.1.",
+   "The Shortcuts app is running. Users reported high CPU use together with lsd, one of them on macOS 13.5.1."
+  ],
+  [
+   "Old Adobe Flash files left in the Incompatible Software folder. One user linked these to the high CPU use. The cause is not confirmed.",
+   "Old Adobe Flash files in the Incompatible Software folder, according to one user. The cause is not confirmed."
+  ],
+  [
+   "Quit the Shortcuts app and see if intents_helper and lsd calm down. One user said both processes went away after this and did not return when Shortcuts was reopened.",
+   "Quit the Shortcuts app. One user said intents_helper and lsd both went away and did not return when Shortcuts was reopened."
+  ],
+  [
+   "A shortcut that is running may stop before it finishes. The user said the result could be a coincidence.",
+   "A running shortcut may stop before it finishes. The user said the result could be a coincidence."
+  ],
+  [
+   "This is one user's report. The user deleted the files with sudo rm, which cannot be undone and can destroy other data if the path is wrong. Back up first.",
+   "One user's report. They used sudo rm, which cannot be undone and can destroy other data if the path is wrong. Back up first."
+  ],
+  [
+   "Siri and Shortcuts may fail to find or show actions that apps offer through the Intents framework.",
+   "Siri and Shortcuts may fail to find or show actions that apps offer through Intents."
+  ],
+  [
+   "A macOS 13.5.1 user ties high CPU use to Shortcuts and describes removing old Flash files.",
+   "A macOS 13.5.1 user ties high CPU use to Shortcuts and describes removing Flash files."
+  ],
+  [
+   "An earlier report of the same problem, where quitting Shortcuts seemed to help one user.",
+   "An earlier report where quitting Shortcuts seemed to help one user."
+  ]
+ ]
+}

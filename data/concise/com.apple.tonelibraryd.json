@@ -1,0 +1,13 @@
+{
+ "slug": "com.apple.tonelibraryd",
+ "pairs": [
+  [
+   "Probably manages the ringtone and alert tone choices that apps such as FaceTime use. Apple does not document it.",
+   "Probably manages ringtone and alert tone choices for apps such as FaceTime. Apple does not document it."
+  ],
+  [
+   "Choosing or looking up ringtones, for example in FaceTime settings, would probably fail or fall back to a default. No source confirms this.",
+   "Choosing or looking up ringtones, for example in FaceTime settings, would probably fail or use a default. No source confirms this."
+  ]
+ ]
+}

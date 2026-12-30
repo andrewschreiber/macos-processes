@@ -1,0 +1,35 @@
+{
+ "slug": "datadetectorslocalsources",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DataDetectorsLocalSources(8) man page\" (2016-06-16) is about this process (score 2/2). Online copy of Apple's man page, from Mac OS X 10.12.3. Quote: controls the content of the private user source of DataDetectors",
+   "url": "https://www.manpagez.com/man/8/DataDetectorsLocalSources/",
+   "verdict": "supported",
+   "why": "The page is the man page for this process, dated June 16, 2016, and generated for Mac OS X 10.12.3. The quoted wording appears in the DESCRIPTION.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"DataDetectorsSourceAccess(8) man page\" (2016-06-16) is about this process (score 1/2). Describes the companion tool that controls access to the content this process manages. Quote: The DataDetectorsSourceAccess command manages and controls access to the content of dynamic sources",
+   "url": "https://www.manpagez.com/man/8/DataDetectorsSourceAccess/",
+   "verdict": "overstated",
+   "why": "The quote and date match, but the page never mentions DataDetectorsLocalSources or its private user source. It only speaks of dynamic sources for DataDetectors clients. The link between the two tools comes from the other man page.",
+   "fix": "Man page for a related Data Detectors tool that controls access to dynamic sources, from Mac OS X 10.12.3.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

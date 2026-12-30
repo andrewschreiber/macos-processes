@@ -1,0 +1,109 @@
+{
+ "slug": "poweruiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages battery charging on the Mac. Developers of battery tools report that it applies the macOS charge limit.",
+ "summary_basis": "reported",
+ "role": "It is a root daemon started by launchd. It offers a Mach service named com.apple.powerui.smartChargeManager, and its entitlements cover battery charging and power source control. User logs show it accepting charge limit requests and deciding when to ignore the limit during battery calibration. Its service names also cover notifications for smart charging and Low Power Mode, so it probably handles those alerts.",
+ "features": [
+  "Charge Limit",
+  "Optimized Battery Charging",
+  "Battery settings",
+  "Low Power Mode notifications"
+ ],
+ "busy": [],
+ "normal": "An occasional charge to 100% is normal, even with a charge limit set. Apple says this keeps the battery's charge estimates accurate. Stopping within a few percentage points of the limit is also normal.",
+ "fixes": [
+  {
+   "step": "If charging is on hold or stops at the limit and you need a full battery, choose Charge to Full Now from the battery status menu.",
+   "risk": "The battery spends more time at full charge, which the feature is meant to reduce.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102338"
+  },
+  {
+   "step": "If the Mac stays at 100% for over an hour despite a limit, unplug the power adapter and connect it again. Developers of AlDente suggest this when macOS is calibrating the battery.",
+   "risk": "It is an interim workaround. macOS can start the calibration again, and some replacement batteries repeat it.",
+   "basis": "reported",
+   "source_url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846"
+  }
+ ],
+ "setting": "System Settings > Battery > info button next to Charging (or Battery Health): turn off Optimized Battery Charging, or set Charge Limit to 100%. This controls the features, not the process itself.",
+ "breaks": [
+  {
+   "what": "Probably Optimized Battery Charging and changes to the charge limit, because the process provides the smart charging service.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably the notifications about smart charging and Low Power Mode, because its launchd job registers the services for them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "com.apple.smartcharging.topoffprotection (preference domain)",
+   "note": "Reported to hold the charge limit value that PowerUIAgent reads. The source gives no file path.",
+   "source_url": "https://github.com/tyldra/chargectl"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Apple says Optimized Battery Charging needs macOS Big Sur 11 or later. Charge Limit needs macOS Tahoe 26.4 or later and Apple silicon. No source found says when the process itself first appeared on the Mac.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846",
+   "title": "macOS battery calibration overrides the charge limit (Issue #1846)",
+   "site": "GitHub",
+   "date": "2026-10-07",
+   "adds": "Explains, with logs from several users, why macOS can charge to 100% despite a limit.",
+   "quote": "PowerUIAgent reports optimized charge limit: 100, MCL target: 100%, chargingOverrideAllowed: 0",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1886",
+   "title": "Pro 1.40.3 / macOS 27.3: limit lost after shutting down unplugged",
+   "site": "GitHub",
+   "date": "2026-12-21",
+   "adds": "Timestamped logs show a third-party app setting and clearing the macOS limit on 27.3.",
+   "quote": "PowerUIAgent: Client requests MCL limit: 100",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/cpibia/Soglia",
+   "title": "Soglia: menu bar app built on the macOS charge limit",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Developer notes on how the process and battery firmware share the work of holding the limit.",
+   "quote": "enforced by PowerUIAgent and the SMC firmware",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/tyldra/chargectl",
+   "title": "chargectl: Battery charge limiter for Mac",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Describes how a third-party tool talks to the process, and warns that these private interfaces can change.",
+   "quote": "Chargectl relies on private macOS interfaces: PowerUI, PowerUIAgent's preferences and SMC keys.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

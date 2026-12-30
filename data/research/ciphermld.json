@@ -1,0 +1,103 @@
+{
+ "slug": "ciphermld",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs private lookups for the system: it supports Private Information Retrieval (PIR) and Private Encrypted Compute (PEC), which query a server without revealing the question to it.",
+ "summary_basis": "documented",
+ "role": "It is a per-user launchd agent that uses Apple's CipherML framework, and its man page says users should not launch it by hand. User-posted logs show it fetching tokens for a URL filter app on the Mac and querying the status of Live Caller ID Lookup on iOS. Apple says Enhanced Visual Search in Photos also uses encrypted lookups, but no source found names ciphermld as the process behind it.",
+ "features": [
+  "URL filters from apps such as AdGuard Mini",
+  "Live Caller ID Lookup (seen in iOS logs)"
+ ],
+ "busy": [
+  {
+   "trigger": "An app with a URL filter is turned on. A user log shows ciphermld trying to prefetch tokens for AdGuard Mini.",
+   "basis": "reported",
+   "source_url": "https://github.com/apple/pir-service-example/issues/186"
+  },
+  {
+   "trigger": "Probably many page loads while a URL filter is on. Apple says a URL that matches the on-device prefilter leads to an encrypted query to the filter's server.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2025/234/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably URL filters that need a PIR server lookup. If the filter cannot decide, its fail closed setting determines whether URLs are blocked or allowed.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/deployment/depcbacfcb0e/web"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.ciphermld/",
+   "note": "Cache folder named in the iOS 18 entitlements of ciphermld. Not confirmed on macOS, where the daemon also has its own container.",
+   "source_url": "https://newosxbook.com/ent.php?osVer=iOS18&exec=ciphermld"
+  }
+ ],
+ "network": "It has the network client entitlement. For URL filters, Apple says encrypted queries go to the filter provider's PIR server through an Oblivious HTTP relay hosted by Apple. User logs show ciphermld failing to prefetch tokens for such a filter.",
+ "mdm": [
+  {
+   "key": "Enable URL filter (Web content filter configuration, name as shown in Apple's deployment guide)",
+   "effect": "Turns on URL request filtering by the operating system. This is a feature that uses PIR lookups, not a switch for ciphermld itself.",
+   "source_url": "https://support.apple.com/guide/deployment/depcbacfcb0e/web"
+  },
+  {
+   "key": "Private information retrieval server settings (URL filter parameters)",
+   "effect": "Sets the PIR server URL and the Privacy Pass issuer URL that the URL filter uses.",
+   "source_url": "https://support.apple.com/guide/deployment/depcbacfcb0e/web"
+  },
+  {
+   "key": "URL filter fail closed (URL filter parameters)",
+   "effect": "When on, URLs are blocked if the filter cannot decide, for example when the PIR server cannot be reached. When off, they are allowed.",
+   "source_url": "https://support.apple.com/guide/deployment/depcbacfcb0e/web"
+  }
+ ],
+ "history": "The man page, dated February 9, 2023, says ciphermld first appeared in macOS 14.0. The same page is also in a published set of macOS 13.6.5 manual pages.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple/pir-service-example/issues/186",
+   "title": "Any user error if I'm getting a `serverSetupIncomplete` result? Issue #186",
+   "site": "GitHub",
+   "date": "2026-10-20",
+   "adds": "Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld log output. No fix given.",
+   "quote": "Failed to prefetch tokens for group 'com.adguard.safari.AdGuard': Error Domain=NSURLErrorDomain Code=-1009",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/apple/pir-service-example/issues/162",
+   "title": "Live Caller ID Lookup: privacy proxy not provisioned for production bundle id, Issue #162",
+   "site": "GitHub",
+   "date": "2026-08-25",
+   "adds": "For developers: explains why ciphermld logs an offline error on iOS until Apple finishes onboarding the app.",
+   "quote": "ciphermld(CipherML) <Error>: queryStatus(for:options:) threw an error:",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://machinelearning.apple.com/research/homomorphic-encryption",
+   "title": "Combining Machine Learning and Homomorphic Encryption in the Apple Ecosystem",
+   "site": "Apple Machine Learning Research",
+   "date": "2024-10-24",
+   "adds": "Apple explains the private lookup technology and the features that use it. It does not name ciphermld.",
+   "quote": "Enhanced Visual Search for photos, which allows a user to search their photo library for specific locations",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

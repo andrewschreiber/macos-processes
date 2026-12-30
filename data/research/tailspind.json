@@ -1,0 +1,94 @@
+{
+ "slug": "tailspind",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon for Apple's tailspin tool, which continuously samples process callstacks and selected kernel events so that recent system activity can be saved for diagnosis.",
+ "summary_basis": "documented",
+ "role": "The tailspin tool configures sampling into the kernel trace buffer. A saved file covers roughly the 20 seconds before the save. launchd runs tailspind as root, and Apple's man page says it should be used only by tailspin(1), not started by hand. Saved files can be viewed with ktrace, spindump or fs_usage.",
+ "features": [
+  "tailspin command line tool",
+  "Shift-Control-Option-Command-Comma shortcut that saves a tailspin file when tailspin is enabled"
+ ],
+ "busy": [
+  {
+   "trigger": "Constant CPU use together with spindump, at least one core each, in one user's report on the macOS 10.14 beta. The report gives no cause.",
+   "basis": "reported",
+   "source_url": "https://github.com/lionheart/openradar-mirror/issues/20195"
+  },
+  {
+   "trigger": "Probably saving a tailspin file and adding symbols to it, since tailspin does both and the daemon has a symbolication entitlement.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run tailspin info in Terminal to see the current configuration. If collection is on and you do not need it, turn it off with sudo tailspin disable.",
+   "risk": "The setting persists across reboots and upgrade installs. Recent activity is then not recorded for later diagnosis of hangs. No source confirms that this cures high CPU use.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/tailspin.1.html"
+  },
+  {
+   "step": "If someone changed the sampling periods, filter or buffer size, run sudo tailspin reset to return to the system default.",
+   "risk": "Removes all custom tailspin configuration.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/tailspin.1.html"
+  }
+ ],
+ "setting": "sudo tailspin disable (turn it back on with sudo tailspin enable)",
+ "breaks": [
+  {
+   "what": "Probably the tailspin tool's functions, such as saving recent trace data, because tailspind is its helper daemon.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/tailspin.1.html",
+   "title": "tailspin(1) General Commands Manual",
+   "site": "keith.github.io",
+   "date": "2016-06-22",
+   "adds": "Mirror of Apple's man page with every tailspin subcommand, sampling option and filter setting.",
+   "quote": "The tailspind daemon is a helper daemon for the tailspin feature and should not be run manually.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/lionheart/openradar-mirror/issues/20195",
+   "title": "42803599: spindump and tailspind run constantly and eat up all CPU",
+   "site": "github.com",
+   "date": "2018-08-01",
+   "adds": "Copy of a bug report to Apple about constant CPU use on the macOS 10.14 beta. No cause given.",
+   "quote": "spindump and tailspind both consume at least one core, running constantly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.adobe.com/t5/lightroom-classic-discussions/idle-lightroom-classic-high-cpu-usage-mac/td-p/9761077",
+   "title": "Idle Lightroom Classic - high CPU usage Mac",
+   "site": "community.adobe.com",
+   "date": "2018-03-11",
+   "adds": "One user blames spindump and tailspind for idle Lightroom load. The original poster did not see the same.",
+   "quote": "Check activity monitor to see if spindump and tailspind also have high CPU usage.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

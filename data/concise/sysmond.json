@@ -1,0 +1,73 @@
+{
+ "slug": "sysmond",
+ "pairs": [
+  [
+   "Collects information about running processes, such as CPU and memory use, and passes it to Activity Monitor.",
+   "Collects data on running processes, such as CPU and memory use, for Activity Monitor."
+  ],
+  [
+   "Apple's man page calls it the system monitor daemon and says not to run it directly. launchd runs it as root. Developers who examined Activity Monitor report that the app requests data from sysmond through a private library, libsysmon.dylib. One of them found that only programs with Apple's restricted com.apple.sysmond.client entitlement can connect.",
+   "Apple's man page says not to run it directly; launchd runs it as root. Developers who examined Activity Monitor report that it requests data through a private library, libsysmon.dylib, and one found that only programs with Apple's restricted com.apple.sysmond.client entitlement can connect."
+  ],
+  [
+   "The man page is dated May 11, 2010. OS X Yosemite 10.10.2 and Security Update 2015-001 fixed a flaw in sysmond that let a local app gain root privileges.",
+   "The man page is dated May 11, 2010. OS X Yosemite 10.10.2 and Security Update 2015-001 fixed a flaw that let a local app gain root privileges."
+  ],
+  [
+   "Reports describe CPU use that rises while Activity Monitor is open and drops after you leave the Memory tab or quit the app. Load that continues with Activity Monitor closed does not fit that pattern.",
+   "Reports describe CPU use that rises while Activity Monitor is open and drops after you leave the Memory tab or quit. Load that continues with the app closed does not fit."
+  ],
+  [
+   "Activity Monitor is open, including when it is used as a live monitor in the Dock.",
+   "Activity Monitor is open, even just as a live monitor in the Dock."
+  ],
+  [
+   "The Memory tab of Activity Monitor is in use, or you just switched from it to the CPU tab.",
+   "Activity Monitor's Memory tab is in use, or you just switched from it to the CPU tab."
+  ],
+  [
+   "Activity Monitor is set to a short update interval, so sysmond samples processes more often.",
+   "Activity Monitor is set to a short update interval."
+  ],
+  [
+   "In Activity Monitor, set a longer update interval so that sysmond samples processes less often.",
+   "Set a longer update interval in Activity Monitor."
+  ],
+  [
+   "Figures refresh less often, so short spikes are easier to miss.",
+   "Short spikes are easier to miss."
+  ],
+  [
+   "Switch Activity Monitor from the Memory tab to another tab, then give the CPU use time to drop.",
+   "Switch from Activity Monitor's Memory tab to another tab, then give CPU use time to drop."
+  ],
+  [
+   "You lose the live memory view while you are on another tab.",
+   "No live memory view meanwhile."
+  ],
+  [
+   "Quit Activity Monitor and any other system monitoring app.",
+   "Quit Activity Monitor and other system monitoring apps."
+  ],
+  [
+   "Live monitoring stops until you open the app again.",
+   "No live monitoring until reopened."
+  ],
+  [
+   "Activity Monitor would probably show missing or stale process figures, because it gets them from sysmond.",
+   "Activity Monitor would probably show missing or stale process figures."
+  ],
+  [
+   "Shows how Activity Monitor gets its memory figures and why other programs cannot query sysmond.",
+   "How Activity Monitor gets memory figures and why other programs cannot query sysmond."
+  ],
+  [
+   "Describes the CPU spike linked to the Memory tab and how to reduce it.",
+   "The CPU spike linked to the Memory tab and how to reduce it."
+  ],
+  [
+   "Developers discuss the private library behind Activity Monitor and other ways to read CPU use per process.",
+   "Developers discuss Activity Monitor's private library and other ways to read CPU use per process."
+  ]
+ ]
+}

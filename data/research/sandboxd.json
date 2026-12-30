@@ -1,0 +1,177 @@
+{
+ "slug": "sandboxd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon for the macOS Sandbox kernel extension. It reports sandbox violations to the system log and passes privacy approval requests to TCC, the system behind app permission prompts.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that sandboxd performs services on behalf of the Sandbox kernel extension. When an app is denied an action, sandboxd may write a violation report with a backtrace of the code that tried it. When an app opens a protected location, the kernel extension asks sandboxd for approval, and sandboxd asks tccd. It runs as root and starts when launchd loads its job.",
+ "features": [
+  "App Sandbox",
+  "Privacy & Security permission prompts",
+  "Protected folders such as Desktop, Documents and Downloads",
+  "Sandbox violation messages in Console"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or system process causes many sandbox denials. WebKit developers noted that common, harmless denials cost CPU time in sandboxd because it builds violation reports.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=243261"
+  },
+  {
+   "trigger": "MATLAB on macOS Big Sur. Several users reported high CPU use by sandboxd or spindump together with a slow or frozen MATLAB.",
+   "basis": "reported",
+   "source_url": "https://au.mathworks.com/matlabcentral/answers/863575-matlab-and-sandbox-process-peak-cpu-usage-in-macos-big-sur"
+  },
+  {
+   "trigger": "One user saw sandboxd use nearly a full CPU core while Illustrator and Photoshop froze, in June 2022. The cause was not established.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/questions-652/random-hang-freeze-sandboxd-hogging-my-cpu-95-100-795873"
+  }
+ ],
+ "normal": "Violation messages alone do not prove a fault. WebKit developers describe some denials as common and harmless. A denial that repeats whenever one app misbehaves points to that app.",
+ "fixes": [
+  {
+   "step": "Find the app behind the denials. In Console, search for type:error, subsystem:com.apple.sandbox.reporting and category:violation, click Start Streaming, then reproduce the problem. Each message names the process and the denied action.",
+   "risk": "Viewing the log changes nothing. Messages can include file paths and user IDs, so check them before you share them.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/security/discovering-and-diagnosing-app-sandbox-violations.md"
+  },
+  {
+   "step": "If you develop the app named in the message, add the missing App Sandbox capability, move the work to a separate helper, or remove the code that needs it.",
+   "risk": "Each added capability widens what the app can reach if it is compromised.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/security/discovering-and-diagnosing-app-sandbox-violations.md"
+  },
+  {
+   "step": "If the Mac still runs Big Sur, consider a newer macOS. One Adobe user reported a fix after moving to Monterey, and one MATLAB user after moving to Ventura 13.1 with R2022b.",
+   "risk": "Older apps may not run on the newer system. Another MATLAB user still had freezes on Monterey 12.6.3.",
+   "basis": "reported",
+   "source_url": "https://au.mathworks.com/matlabcentral/answers/863575-matlab-and-sandbox-process-peak-cpu-usage-in-macos-big-sur"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Detailed sandbox violation reports would probably be missing from the log, which makes denied actions harder to diagnose.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Access to protected folders would probably fail or stall when it needs a privacy check, because the kernel extension sends those requests through sandboxd.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page that ships with macOS 27.3 is still dated July 29, 2008.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/04/20/privacy-how-locations-are-protected/",
+   "title": "Privacy: How locations are protected",
+   "site": "The Eclectic Light Company",
+   "date": "2026-04-20",
+   "adds": "Follows a protected folder request through sandboxd and TCC, including the order of the checks.",
+   "quote": "If it does, then sandboxd is advised and the call to list the directory proceeds.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://bdash.net.nz/posts/tcc-and-the-platform-sandbox-policy/",
+   "title": "TCC and the platform sandbox policy",
+   "site": "bdash.net.nz",
+   "date": "2024-12-01",
+   "adds": "Explains how the kernel extension triggers privacy prompts through sandboxd and tccd.",
+   "quote": "This triggers an up-call from the Sandbox kernel extension to the sandboxd user-space helper",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/tutorials/data/documentation/security/discovering-and-diagnosing-app-sandbox-violations.md",
+   "title": "Discovering and diagnosing App Sandbox violations",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple's steps for finding and reading violation reports, with a full sample report.",
+   "quote": "subsystem:com.apple.sandbox.reporting",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/04/07/privacy-protected-folders/",
+   "title": "Privacy: protected folders",
+   "site": "The Eclectic Light Company",
+   "date": "2026-04-07",
+   "adds": "Describes how folder privacy works in macOS Tahoe 26.4 and where sandboxd fits.",
+   "quote": "that triggers sandboxd to ask TCC if it has been approved for such access.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=243261",
+   "title": "Make some iokit-get-properties sandbox violations quieter",
+   "site": "WebKit Bugzilla",
+   "date": "2022-07-27",
+   "adds": "Developers tie sandboxd CPU use to violation reporting and silence harmless denials in WebKit.",
+   "quote": "cause CPU usage for violation reporting in sandboxd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://au.mathworks.com/matlabcentral/answers/863575-matlab-and-sandbox-process-peak-cpu-usage-in-macos-big-sur",
+   "title": "Matlab and 'sandbox' process Peak CPU Usage in macOS Big Sur",
+   "site": "MATLAB Answers",
+   "date": "2021-06-23",
+   "adds": "Many MATLAB users compare workarounds with mixed results. Avoid the script that stores a sudo password.",
+   "quote": "Matlab and 'sandbox' process Peak CPU Usage in macOS Big Sur",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://bdash.net.nz/posts/sandboxing-on-macos/",
+   "title": "Sandboxing on macOS",
+   "site": "bdash.net.nz",
+   "date": "2024-11-27",
+   "adds": "Background on how the macOS sandbox works, with violation reports as one part.",
+   "quote": "sandboxd (a userspace helper) may generate a violation report that includes a backtrace",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.adobe.com/questions-652/random-hang-freeze-sandboxd-hogging-my-cpu-95-100-795873",
+   "title": "Random hang / freeze: sandboxd hogging my CPU 95-100%",
+   "site": "Adobe Community",
+   "date": "2022-06-01",
+   "adds": "One user's Illustrator and Photoshop freezes, which ended after an upgrade to Monterey.",
+   "quote": "'sandboxd' was hogging the CPU from 93 to sometimes 100%.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

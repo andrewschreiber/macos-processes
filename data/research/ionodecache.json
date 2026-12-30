@@ -1,0 +1,86 @@
+{
+ "slug": "ionodecache",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps an on-disk cache of device memory mappings that can help find the cause of a system crash.",
+ "summary_basis": "documented",
+ "role": "Apple's manual page calls it the IOKit node caching daemon. IOKit is the macOS framework for devices and drivers. launchd starts it as root when the job loads, and the manual page says it is not meant to be invoked directly.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "On macOS Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7676338"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If FlexiHub or USB Network Gate is installed, update it, or uninstall it from inside the app. Sierra users reported that the load ended after removal. Moving the app to the Trash left its daemon and kernel extensions behind.",
+   "risk": "USB devices shared through that software stop being available. The reports are from 2016 and may not apply to current macOS.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7676338"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The cache of device memory mappings would probably go stale or be missing, which could make some system crashes harder to diagnose.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/ionodecache.json",
+   "note": "Cached device tree, as reported by a macOS Sierra user in 2016. Not confirmed on current macOS.",
+   "source_url": "https://discussions.apple.com/thread/7676338"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Users reported it on macOS 10.12 Sierra in 2016. The macOS Mojave manual page has the same description as the current one and the same date, May 10, 2017.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/7676338",
+   "title": "ionodecache: CPU >100% on Sierra",
+   "site": "Apple Community",
+   "date": "2016",
+   "adds": "Users trace the high CPU use to USB sharing software and compare what ended it.",
+   "quote": "ionodecache: CPU >100% on Sierra",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.isay.ro/how-to-fix-ionodecache-hogging-cpu-and-memory-on-macos-sierra/",
+   "title": "How-to: fix ionodecache hogging CPU and memory on macOS Sierra.",
+   "site": "isay.ro",
+   "date": "2016-09-26",
+   "adds": "One user's account of removing USB Network Gate by hand. It deletes system-level files, so read it with care.",
+   "quote": "How-to: fix ionodecache hogging CPU and memory on macOS Sierra.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/ionodecache-cpu-100-and-fans-boosting.1999663/",
+   "title": "ionodecache CPU >100% and fans boosting",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Another Sierra-era report of the same symptom, with constant fan noise. No cause is established.",
+   "quote": "ionodecache CPU >100% and fans boosting",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

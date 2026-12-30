@@ -1,0 +1,35 @@
+{
+ "slug": "misagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"misagent.h File Reference\" (null) is about this process (score 2/2). Lists the operations that the iOS service of the same name accepts. It does not cover the macOS daemon. Quote: Manage provisioning profiles.",
+   "url": "https://libimobiledevice.org/docs/libimobiledevice/latest/misagent_8h.html",
+   "verdict": "supported",
+   "why": "The page documents the misagent service (com.apple.misagent), contains the quote 'Manage provisioning profiles.', and lists install, copy, copy_all and remove. It mentions only iOS versions, not macOS, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"pymobiledevice3/services/misagent.py\" (null) is about this process (score 2/2). Client code for the iOS service, with its service names and its install, remove and list calls. Quote: SERVICE_NAME = \"com.apple.misagent\"",
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/misagent.py",
+   "verdict": "supported",
+   "why": "The file defines MisagentService with SERVICE_NAME = \"com.apple.misagent\" and RSD_SERVICE_NAME, plus install, remove and copy_all methods. The quote and description match. It does not mention macOS.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

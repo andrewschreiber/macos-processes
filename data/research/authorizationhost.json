@@ -1,0 +1,89 @@
+{
+ "slug": "authorizationhost",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Part of Authorization Services in macOS. It performs the privileged tasks needed when the system checks whether a login, unlock or administrator request is allowed.",
+ "summary_basis": "documented",
+ "role": "It runs as root from the launchd job com.apple.security.authhost. Apple describes two hosts for authorization plug-ins: one that can talk to the user, and one with root privileges for privileged operations. The path, job and man page suggest that authorizationhost is the root one. Its entitlements also cover smart cards, FileVault, Platform SSO and reading the bootstrap token, so it probably takes part in those sign-in methods.",
+ "features": [
+  "Login window",
+  "Lock screen and screen saver unlock",
+  "Administrator password prompts",
+  "Authorization plug-ins from login and identity tools"
+ ],
+ "busy": [
+  {
+   "trigger": "Unlocking the screen. A user's log shows it starting and running the built-in reset-password and authenticate steps.",
+   "basis": "reported",
+   "source_url": "https://github.com/OpenSC/OpenSC/issues/2347"
+  },
+  {
+   "trigger": "A policy that lists a mechanism marked privileged. The authorization engine loads that plug-in in the host that runs as root.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Login, unlock and administrator approvals that depend on a privileged mechanism would probably fail or stall, because all mechanisms in a policy must approve.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Security/SecurityAgentPlugins",
+   "note": "Install location for third-party authorization plug-ins. This is a shared system folder, not private data of this process.",
+   "source_url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "In July 2020 a plug-in developer reported that, starting with macOS 10.15, authorizationhost uses an XPC helper. An Apple engineer replied that this helper runs all third-party authorization plug-in code.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/653609",
+   "title": "Keychain item ACL issue for authorizationhost",
+   "site": "Apple Developer Forums",
+   "date": "2020-07",
+   "adds": "An Apple engineer explains the helper that runs third-party plug-ins and why sharing keychain items with it is hard.",
+   "quote": "starting from 10.15 authorizationhost uses xpc helper to access system keychain items",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md",
+   "title": "Extending authorization services with plug-ins",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple's explanation of the two plug-in hosts, privileged mechanisms, and how an authorization decision is made.",
+   "quote": "One that runs with root privileges to perform privileged operations.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/OpenSC/OpenSC/issues/2347",
+   "title": "Weird macOS lock screen appears after installing OpenSC, uninstalling does not remove it.",
+   "site": "GitHub",
+   "date": "2021-05-26",
+   "adds": "Shows authorizationhost log lines during a screen unlock. One user's workaround was a new user account.",
+   "quote": "AuthorizationHost start: com.apple.security.authhost",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

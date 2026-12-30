@@ -1,0 +1,47 @@
+{
+ "slug": "appledepthd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages depth estimation resources for macOS. It works on demand, for example to download additional resources that depth estimation needs.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and offers one Mach service, com.apple.appledepthd. Its man page says it takes no arguments and that users should not launch it manually. It links Apple's AppleDepthCore and UnifiedAssetFramework frameworks. Apple's man page does not say which apps or features use it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Downloading additional resources for depth estimation, on demand.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/appledepthd"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably on-demand downloads of depth estimation resources. Features that need those resources may then not work fully.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "The man page says it handles tasks like downloading additional resources for depth estimation. It does not name the servers, or say whether this process makes the connections itself.",
+ "mdm": [],
+ "history": "First appeared in macOS 27.1, according to its man page.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://manp.gs/mac/8/appledepthd",
+   "title": "appledepthd(8) man page",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Online copy of Apple's man page, for readers without a Mac on macOS 27.1 or later.",
+   "quote": "facilitates on-demand depth estimation management activities, like downloading additional resources.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "inboxupdaterd",
+ "pairs": [
+  [
+   "Probably handles software updates for Macs that are still sealed in their retail box. Apple does not document it.",
+   "Probably handles software updates for Macs still sealed in their retail box. Apple does not document it."
+  ],
+  [
+   "It is an Apple daemon that runs as root, and launchd keeps it alive. That means its presence alone does not show that an update is in progress. It links Apple's MobileInBoxUpdate and OSUpdate frameworks, and its entitlements cover software update, restart, Wi-Fi, Bluetooth and NFC. No public source found for this entry names the process, so its exact job on a Mac already in use is not known.",
+   "This Apple daemon runs as root and launchd keeps it alive, so its presence alone does not show that an update is in progress. It links Apple's MobileInBoxUpdate and OSUpdate frameworks, its entitlements also cover software update, restart and NFC, and its exact job on a Mac already in use is not known."
+  ],
+  [
+   "It is not known when this daemon first appeared. In July 2025, Macworld reported that code in macOS 26 beta 3 suggested a sealed-box update system for Macs. That report does not name this process.",
+   "Its first appearance is not known. In July 2025, Macworld reported that code in macOS 26 beta 3 suggested a sealed-box update system for Macs, without naming this process."
+  ],
+  [
+   "No observed connections are documented. Its entitlements and frameworks suggest that it can use Wi-Fi, peer-to-peer Wi-Fi, multicast, Bluetooth and CloudKit. When it uses them is not known.",
+   "No observed connections are documented. Its entitlements and frameworks suggest that it can use Wi-Fi, peer-to-peer Wi-Fi, multicast, Bluetooth and CloudKit, but when is not known."
+  ]
+ ]
+}

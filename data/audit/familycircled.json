@@ -1,0 +1,74 @@
+{
+ "slug": "familycircled",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Its local copy of the Family Sharing data is missing or out of date, so it contacts Apple to refresh it.",
+   "url": "https://bytetally.app/en/process/familycircled/",
+   "verdict": "supported",
+   "why": "The page says the agent connects when its Family Sharing cache is missing or stale.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If you no longer want Family Sharing, open System Settings > Family, click your name, then click Stop Using Family Sharing. No source confirms that this stops the process itself. Risk: You immediately lose access to purchases and services shared by the family. If you are the organizer, the whole group is disbanded. Children and some teens cannot simply leave.",
+   "url": "https://support.apple.com/102652",
+   "verdict": "supported",
+   "why": "The page gives these Mac steps for a member. It says purchase sharing stops immediately, shared services are lost, an organizer disbands the group, and children and some teens face limits on leaving. The organizer's button is labeled Stop, a minor difference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2024-40795, Family Sharing, An app may be able to read sensitive location information., fixed in macOS Sonoma 14.6, names-component",
+   "url": "https://support.apple.com/120911",
+   "verdict": "supported",
+   "why": "The macOS Sonoma 14.6 page lists CVE-2024-40795 under Family Sharing with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"com.apple.familycircled - inframac\" (null) is about this process (score 2/2). Gives launchd session details and one memory observation from a server on macOS 27.2.1. Quote: On a server under macOS 27.2.1, with SIP on, it held 25 MB, in the sessions of 2 accounts.",
+   "url": "https://inframac.run/services/com.apple.familycircled",
+   "verdict": "supported",
+   "why": "The page is dedicated to com.apple.familycircled, lists the LoginWindow and Aqua sessions, and contains the quoted sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"familycircled on macOS: Network Use and Safety\" (2026-08-08) is about this process (score 2/2). Covers its network use in more detail. The author sells a network monitor and cites no outside sources. Quote: familycircled is an Apple background agent that maintains Family Sharing membership, invitations, cached metadata",
+   "url": "https://bytetally.app/en/process/familycircled/",
+   "verdict": "overstated",
+   "why": "The page is about this process, the date and quote match, and it links to no outside sources. But it offers the network monitor as a free download, so saying the author sells it is not supported.",
+   "fix": "Covers its network use in more detail. The publisher offers its own network monitor app and cites no outside sources.",
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

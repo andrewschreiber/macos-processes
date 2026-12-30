@@ -1,0 +1,48 @@
+{
+ "slug": "siriknowledged",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If LockDown Browser reports that siriknowledged is running, open Activity Monitor, choose View > All Processes, select siriknowledged, click the X button and choose Force Quit. Risk: Siri requests in progress may fail. The process can start again, because launchd manages it.",
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600",
+   "verdict": "overstated",
+   "why": "The page gives these steps: Activity Monitor, View menu, All Processes, highlight siriknowledged, circle x, Force Quit. It offers them if the prompt still appears after its other steps. It states no risk and does not say that the process can restart, so the risk is the writer's inference and should be worded that way.",
+   "fix": "If LockDown Browser still reports siriknowledged after you try its kill button, open Activity Monitor, choose View > All Processes, select siriknowledged, click the X button and choose Force Quit.",
+   "risk": "The source names no risk. Siri requests in progress may fail, and launchd may start the process again.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Siri detected as running on Mac\" (2026-04-23) is about this process (score 1/2). Shows the LockDown Browser prompt that names this process and the steps a university help desk gives students. Quote: If the student still gets a prompt about \"siriknowledged\", they can follow the steps as seen in this screen capture",
+   "url": "https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600",
+   "verdict": "overstated",
+   "why": "The title, date and quote match. The page mentions a prompt about siriknowledged and gives the Force Quit steps, but its text does not confirm that it shows that prompt. The screen capture is an external link. The main subject is Siri being detected by LockDown Browser.",
+   "fix": "University help desk steps for when LockDown Browser detects Siri on a Mac, including how to force quit siriknowledged.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"siriknowledged crashing anyone seen this\" (null) is about this process (score 2/2). An old user report of repeated crashes on High Sierra, with no confirmed cause found. Quote: siriknowledged quit unexpectedly",
+   "url": "https://forums.macrumors.com/threads/siriknowledged-crashing-anyone-seen-this.2051122",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on two attempts, with and without a trailing slash, so the quote, macOS version and lack of a confirmed cause could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "airplayreceiverwidgetextension",
+ "pairs": [
+  [
+   "Probably draws the widget or Live Activity for Apple's AirPlay Receiver app, which shows content that other devices stream to this Mac.",
+   "Probably draws the widget or Live Activity for Apple's AirPlay Receiver app, which shows content streamed to this Mac."
+  ],
+  [
+   "It is an app extension inside AirPlay Receiver.app, not a launchd job. It links WidgetKit, ActivityKit, SwiftUI and AppIntents, which fits a small status view with controls, but no source found describes what it shows. Its only listed entitlement is the App Sandbox. Press reports first found the parent app unfinished in the macOS 27.3 beta, then available in the release candidate. It can show AirPlay content in a window or full screen.",
+   "This sandboxed app extension inside AirPlay Receiver.app, not a launchd job, links WidgetKit, ActivityKit, SwiftUI and AppIntents, which fits a small status view with controls, but no source found describes what it shows. Its only listed entitlement is the App Sandbox, and the parent app can show content in a window or full screen."
+  ],
+  [
+   "The parent AirPlay Receiver app was reported in the macOS 27.3 beta in November 2026. Consomac reported it was still in the 27.3 release candidate in December, but not accessible to users. Neither report mentions this extension.",
+   "The parent app was reported in the macOS 27.3 beta in November 2026 and, by Consomac, in the December release candidate, but not accessible to users. Neither report mentions this extension."
+  ],
+  [
+   "System Settings > General > AirDrop & Continuity > AirPlay Receiver. This turns off AirPlay streaming to this Mac. No source confirms that it also stops this extension.",
+   "System Settings > General > AirDrop & Continuity > AirPlay Receiver turns off AirPlay streaming to this Mac. No source confirms that it also stops this extension."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false disables incoming AirPlay requests. Available from macOS 12.3. It controls the AirPlay feature. Apple does not mention this extension.",
+   "In the com.apple.applicationaccess payload, false disables incoming AirPlay requests (macOS 12.3 and later). Apple does not mention this extension."
+  ],
+  [
+   "Describes the parent app's window, Dock icon and About box, as seen in a video clip.",
+   "Describes the parent app's window, Dock icon and About box from a video clip."
+  ]
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "slug": "tftpd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If you do not need TFTP, stop the service and keep it off: sudo launchctl bootout system/com.apple.tftpd, then sudo launchctl disable system/com.apple.tftpd. The security guide says a restart may be needed. Risk: Devices that fetch files from this Mac over TFTP can no longer do so.",
+   "url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108",
+   "verdict": "supported",
+   "why": "The fix text gives both launchctl commands for system/com.apple.tftpd and says a restart may be needed. The risk follows from turning the service off.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If a client cannot read a file, check that the file is in the served directory and is publicly readable. tftpd refuses other files. Risk: Anyone who can reach the Mac over the network can then read that file without a password.",
+   "url": "https://leancrew.com/all-this/man/man8/tftpd.html",
+   "verdict": "supported",
+   "why": "The man page limits access to publicly readable files and to the directories given as arguments. TFTP needs no login.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "If a client cannot upload, check that the target file already exists and is publicly writable. Without the -w option, tftpd does not create new files. Risk: Any host that can reach the service can overwrite a publicly writable file.",
+   "url": "https://leancrew.com/all-this/man/man8/tftpd.html",
+   "verdict": "overstated",
+   "why": "Writes are allowed only to existing, publicly writable files, but the man page lists two options that allow new files: -w and -W. The claim names only -w.",
+   "fix": "If a client cannot upload, check that the target file already exists and is publicly writable. Without -w or -W, tftpd does not create new files.",
+   "risk": "Any host that can reach the service can overwrite a publicly writable file.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/tftp.plist: The launchd job. Its program arguments set the options and the directories that may be served.",
+   "url": "https://leancrew.com/all-this/man/man8/tftpd.html",
+   "verdict": "supported",
+   "why": "The man page says tftpd should be run by launchd using this plist, and that directories can be passed as server program arguments in it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/private/tftpboot: The directory that the built-in service serves files from, according to several setup guides.",
+   "url": "https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers",
+   "verdict": "supported",
+   "why": "The cited page says files are served from /private/tftpboot. The two other setup guides opened say the same.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"The macOS system must disable Trivial File Transfer Protocol (TFTP) service\" (2026-02-11) is about this process (score 2/2). Security baseline rule for macOS 26, with a full check script and the commands to turn the service off. Quote: Note: TFTP service is disabled at startup by default.",
+   "url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108",
+   "verdict": "supported",
+   "why": "The page is the macOS 26 rule on disabling TFTP. It has the quoted note, a check script and the two commands.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How to enable tftpd or tftp service on OS X\" (2016-07-07) is about this process (score 2/2). Walks through turning the service on, testing it with a local file and stopping it, on OS X 10.11.5. Quote: Knowing OS X is BSD-based, I assume tftpd or tftp service is baked in.",
+   "url": "https://jackalltrade.blogspot.com/2016/07/how-to-enable-tftpd-or-tftp-service-on.html",
+   "verdict": "supported",
+   "why": "The quote matches. The post is dated July 7, 2016, uses OS X 10.11.5, and covers starting, testing with localhost and unloading the service.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Using the Built-In macOS FTP, TFTP, SFTP, and HTTP Servers\" (2016-10-21) is about this process (score 1/2). Short commands to start and stop the TFTP server, next to the other file servers of that era. Quote: sudo launchctl start com.apple.tftpd",
+   "url": "https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers",
+   "verdict": "supported",
+   "why": "The post is dated October 21, 2016. It gives the quoted start command and a stop command, next to FTP, SFTP and HTTP sections.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 9,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Enabling tftpd on Mac OS X Snow Leopard\" (2009-07-08) is about this process (score 2/2). Older guide that separates turning the service on once from turning it on at every boot. Quote: put your tftp files into /private/tftpboot folder",
+   "url": "https://keremerkan.dev/posts/enabling-tftpd-on-macos-x-snow-leopard",
+   "verdict": "supported",
+   "why": "The quote matches and the date is 2009-07-08. The post separates load -F for one use from load -w for every boot.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 10,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"TFTPD(8) System Manager's Manual\" (null) is about this process (score 2/2). Web copy of the man page, with every option, the supported RFCs and the file size limits. Quote: Log all requests using syslog(3) with the facility of LOG_FTP.",
+   "url": "https://leancrew.com/all-this/man/man8/tftpd.html",
+   "verdict": "supported",
+   "why": "The page is the tftpd(8) man page. It has the quoted -l text, the options, the supported RFCs and the file size limits.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [
+  "Role: \"it creates new files only with the -w option\" is wrong. The man page says the -W option also allows new files, and adds a date and sequence number to the file name."
+ ],
+ "summary_fix": null,
+ "role_fix": "launchd starts it from /System/Library/LaunchDaemons/tftp.plist, and Apple's man page says not to start it by hand. TFTP has no login, so the server only hands out publicly readable files. It can write to existing files that are publicly writable, and it creates new files only with the -w or -W option. With the -s option it starts as root, locks itself into one directory, then switches to the user \"nobody\" unless another user is set."
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "corecaptured",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The Wi-Fi driver hits an error and resets. One OS X 10.11 log shows a capture with the reason \"reinit:2-PSM_WD\".",
+   "url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f",
+   "verdict": "supported",
+   "why": "The El Capitan log shows a watchdog reset of the Wi-Fi link, then corecaptured receiving a capture notice with reason = reinit:2-PSM_WD and copying files.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Someone starts a manual CoreCapture dump.",
+   "url": "https://ar5iv.arxiv.org/html/1808.07353",
+   "verdict": "supported",
+   "why": "The manual says a dump can be triggered manually and shows a manual_dump command for macOS. It does not name the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Look in /Library/Logs/CrashReporter/CoreCapture for recent captures. Compare their times and reasons with your Wi-Fi drops to find the underlying Wi-Fi fault. Risk: Reading is harmless. The files can hold details about your network and hardware, so review them before you share them.",
+   "url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f",
+   "verdict": "overstated",
+   "why": "The log shows the folder and captures with times and reasons in their names, but the page gives no such fix. The step is the writer's inference and is worded as certain to find the fault.",
+   "fix": "Look in /Library/Logs/CrashReporter/CoreCapture for recent captures. Comparing their times and reasons with your Wi-Fi drops may help point to the underlying fault.",
+   "risk": "Reading is harmless. The files may hold details about your network and hardware, so review them before you share them.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Logs/CrashReporter/CoreCapture: Capture output on macOS. The 2018 manual lists driver logs, firmware logs, state snapshots and a Metadata folder.",
+   "url": "https://ar5iv.arxiv.org/html/1808.07353",
+   "verdict": "supported",
+   "why": "The manual says macOS capture files are saved to this folder, and it lists driver logs, firmware logs, state snapshots and a Metadata folder.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-28181, CoreCapture, An app may be able to execute arbitrary code with kernel privileges, fixed in macOS Ventura 13.3, names-component",
+   "url": "https://support.apple.com/en-us/120945",
+   "verdict": "supported",
+   "why": "The macOS Ventura 13.3 page lists CVE-2023-28181 under CoreCapture with the same impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2020-9949, CoreCapture, An application may be able to execute arbitrary code with kernel privileges, fixed in macOS Big Sur 11.0.1, names-component",
+   "url": "https://support.apple.com/en-us/102846",
+   "verdict": "supported",
+   "why": "The macOS Big Sur 11.0.1 page lists CVE-2020-9949 under CoreCapture with the same impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"User Manual for the Apple CoreCapture Framework\" (2018) is about this process (score 1/2). Explains how captures are triggered and what each log file contains. It covers the framework, not the daemon by name. Quote: On demand or in case of driver errors CoreCapture creates a folder with log files and dumps of internal hardware state",
+   "url": "https://ar5iv.arxiv.org/html/1808.07353",
+   "verdict": "supported",
+   "why": "The quote is on the page. The manual covers CoreCapture triggers and log files in depth, and the description says that the daemon is not named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"spontaneous wifi failure os x.txt\" (2016-06-25) is about this process (score 1/2). Shows a full log of the daemon working during a Broadcom Wi-Fi driver reset. No fix is given. Quote: corecaptured[31835]: CCFile::captureLog Received Capture notice id: 1466851618.972272, reason = reinit:2-PSM_WD",
+   "url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f",
+   "verdict": "supported",
+   "why": "The quoted notice is in the log, which shows many corecaptured lines around a Broadcom Wi-Fi reset. Neither the post nor its comments give a fix.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,163 @@
+{
+ "slug": "fskitd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages mounting of file systems that run in user space through Apple's FSKit, and passes requests from the kernel to the programs that serve those volumes.",
+ "summary_basis": "documented",
+ "role": "The man page says fskitd manages the FSKit mount life cycle and coordinates with other daemons. It translates requests from the kernel's LIFS file system for the user space servers behind each volume. launchd starts it when a volume is requested or an existing one is detected. FSKit modules are app extensions, from Apple or from other developers, and FSKit links them to Disk Arbitration and the mount command.",
+ "features": [
+  "External drives and cards in exFAT or MS-DOS (FAT) format",
+  "File System Extensions in System Settings",
+  "Third-party file systems built on FSKit, such as macFUSE with its FSKit backend",
+  "The mount command"
+ ],
+ "busy": [
+  {
+   "trigger": "A volume is requested, or a previously created volume is detected. launchd starts fskitd at that point.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably heavy file activity on a volume served by FSKit, because fskitd translates kernel requests for the user space file system.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a third-party file system is reported as not enabled, turn on its entry in System Settings > General > Login Items & Extensions > File System Extensions.",
+   "risk": "This lets that developer's extension serve volumes on your Mac. Turn on only extensions you installed and trust.",
+   "basis": "reported",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1232"
+  },
+  {
+   "step": "If an installed extension is not found, update to macOS 26.5 or later. Apple says fskitd should stay in sync with the LaunchServices database better from that version.",
+   "risk": "It may not be enough. Users still reported missing modules on macOS 26.6.2 and 27.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/831396"
+  },
+  {
+   "step": "If macFUSE mounts through FSKit fail on macOS 15.7.8, use the macFUSE kernel backend or a newer macOS. The reporter's mounts worked on macOS 27.2.1.",
+   "risk": "The kernel backend relies on a third-party kernel extension. A major macOS upgrade can affect other software.",
+   "basis": "reported",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1242"
+  },
+  {
+   "step": "As a temporary measure for failed macFUSE mounts, users ran: sudo killall fskitd. Eject all external and FSKit volumes first.",
+   "risk": "It may interrupt mounted FSKit volumes and lose unsaved writes. A macFUSE maintainer called it by no means a good solution.",
+   "basis": "reported",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1132"
+  }
+ ],
+ "setting": "System Settings > General > Login Items & Extensions > File System Extensions turns individual third-party file system extensions on or off. It does not turn off fskitd itself.",
+ "breaks": [
+  {
+   "what": "FSKit volumes would probably not mount, because fskitd manages their mount life cycle.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "exFAT and FAT drives would probably be affected, because recent macOS versions implement these formats with FSKit.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/"
+  },
+  {
+   "what": "Third-party file systems that use FSKit, such as macFUSE with its FSKit backend, would probably fail to mount.",
+   "basis": "inferred",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1132"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.fskit.settings/enabledModules.plist",
+   "note": "Per-user list of enabled FSKit modules, according to a user in a macFUSE issue.",
+   "source_url": "https://github.com/macfuse/macfuse/issues/1132"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 1, 2021. The Eclectic Light Company says FSKit first appeared as a private framework in macOS 14.0. Apple lists the public FSKit framework as available from macOS 15.4.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/831396",
+   "title": "AppEx lifecycle improvements",
+   "site": "Apple Developer Forums",
+   "date": "2026-06",
+   "adds": "An Apple engineer confirms work on the sync between fskitd and LaunchServices in macOS 26.5.",
+   "quote": "fskitd should do a better job of staying in sync with the LaunchServices database.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/macfuse/macfuse/issues/1192",
+   "title": "FSKit backend: fskitd does not report macfuse-local module on macOS 26.6.2 and 27.0 beta (extension registered and enabled)",
+   "site": "GitHub",
+   "date": "2026-08-23",
+   "adds": "Logs and many user reports about an enabled module that fskitd does not list, with the fixes they tried.",
+   "quote": "fskitd completes its module enumeration without any error or rejection",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/macfuse/macfuse/issues/1242",
+   "title": "FSKit local mounts fail on macOS 15.7.8: fskitd rejects mountVolume call from /sbin/mount (MountError Code=4)",
+   "site": "GitHub",
+   "date": "2026-12-06",
+   "adds": "Shows the log error, and the macFUSE maintainer attributes it to a bug in macOS 15.7.8.",
+   "quote": "fskitd rejects mountVolume call from /sbin/mount (MountError Code=4)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/856011",
+   "title": "FSKit External-Volume Mount Fails During Removable Volumes TCC Authorization",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "Detailed privacy permission logs for a failed fskitd mount, with an Apple engineer's advice on testing Terminal's access.",
+   "quote": "sandboxd requests kTCCServiceSystemPolicyRemovableVolumes on behalf of root /usr/libexec/fskitd.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/macfuse/macfuse/issues/1132",
+   "title": "\"File system named macfuse not found\" with -obackend=fskit",
+   "site": "GitHub",
+   "date": "2025-12-10",
+   "adds": "Long thread with fskitd logs, maintainer comments and a tip for extension switches that do not respond.",
+   "quote": "sudo killall fskitd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/842736",
+   "title": "Ten FSKit issues found building a network file system module (all filed with minimal repros)",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "For developers: explains one case where every later mount fails with Resource busy.",
+   "quote": "fskitd logs 'Can't start new task, resource state is 5'",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "cryptexd",
+ "pairs": [
+  [
+   "Manages cryptexes, the sealed disk images that hold Safari, WebKit and other replaceable parts of macOS.",
+   "Manages cryptexes, sealed disk images that hold Safari, WebKit and other replaceable parts of macOS."
+  ],
+  [
+   "Apple's man page says only that cryptexd manages cryptexes. A cryptex is a cryptographically sealed disk image with its own file system, which macOS grafts into the file system instead of mounting it as a normal volume. Apple keeps content that Background Security Improvements can patch in cryptexes on the Preboot volume. The daemon's entitlements cover grafting disk images, loading and unloading trust caches, and access to Preboot.",
+   "macOS grafts a cryptex, which has its own file system, into the file system instead of mounting it as a normal volume. The daemon's entitlements cover grafting disk images, loading and unloading trust caches, and access to Preboot, where Apple keeps the cryptexes that Background Security Improvements can patch."
+  ],
+  [
+   "Cryptexes first appeared on Apple's Security Research Device, a customized iPhone. macOS began to use them in late versions of Monterey, and Ventura moved Safari and the dyld caches into them. The cryptexd man page is dated October 19, 2018.",
+   "Cryptexes first appeared on Apple's Security Research Device, a customized iPhone. They came to macOS in late versions of Monterey, and Ventura moved Safari and the dyld caches into them. The man page is dated October 19, 2018."
+  ],
+  [
+   "Probably when a Background Security Improvement is installed or removed, because that changes the contents of the system cryptexes.",
+   "Probably when a Background Security Improvement is installed or removed, which changes the system cryptexes."
+  ],
+  [
+   "Probably installing and removing Background Security Improvements, which work by changing cryptexes. No source describes a Mac running without cryptexd.",
+   "Probably installing and removing Background Security Improvements. No source describes a Mac running without cryptexd."
+  ],
+  [
+   "Disk images and related files of the system cryptexes, as found in macOS Ventura.",
+   "Disk images and related files of the system cryptexes, as found in Ventura."
+  ],
+  [
+   "Symbolic links through which macOS reaches cryptex content on the Preboot volume.",
+   "Symbolic links to cryptex content on the Preboot volume."
+  ],
+  [
+   "A declarative setting, not a switch for cryptexd. AlwaysOn or AlwaysOff fixes automatic installation of Background Security Improvements so that users cannot change it.",
+   "A declarative setting, not a switch for cryptexd. AlwaysOn or AlwaysOff locks automatic installation of Background Security Improvements against user changes."
+  ],
+  [
+   "A declarative setting. False stops users from installing Background Security Improvements manually.",
+   "Declarative. False stops users from installing Background Security Improvements manually."
+  ],
+  [
+   "A declarative setting. False stops users from removing installed Background Security Improvements.",
+   "Declarative. False stops users from removing installed Background Security Improvements."
+  ],
+  [
+   "Lists the cryptexes that macOS 26.2 loads, including 28 extra ones for Apple Intelligence.",
+   "Lists the cryptexes macOS 26.2 loads, including 28 extra ones for Apple Intelligence."
+  ],
+  [
+   "Shows log entries for cryptex grafting and explains the volumes named Creedence and Revival.",
+   "Shows log entries for grafting and explains the volumes named Creedence and Revival."
+  ],
+  [
+   "Gives cryptex paths on disk and the time at which they load during startup.",
+   "Gives cryptex paths on disk and when they load during startup."
+  ],
+  [
+   "Explains where cryptexes came from and what each disk image held in macOS 13.0.1.",
+   "Explains the origin of cryptexes and what each disk image held in macOS 13.0.1."
+  ]
+ ]
+}

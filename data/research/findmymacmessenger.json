@@ -1,0 +1,44 @@
+{
+ "slug": "findmymacmessenger",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the on-screen messages and alerts of Find My Mac, such as the alert that appears when you play a sound on a lost Mac.",
+ "summary_basis": "inferred",
+ "role": "It is a small app inside Apple's private FindMyMac framework. launchd defines it twice under one label: as an agent for the logged-in user and as a daemon that runs as root. Other processes can reach it through the Mach service com.apple.findmymacmessenger. It links AppKit and SkyLight, which fits a program that draws on the screen, but no Apple document found describes its job.",
+ "features": [
+  "Find My Mac",
+  "Find My"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > your name > iCloud > See All (or Show More Apps) > Find My Mac. This turns off all of Find My Mac and also disables Activation Lock. It asks for your Apple Account password.",
+ "breaks": [
+  {
+   "what": "Probably the Find My Mac alerts and messages on this Mac's screen. No source found confirms which ones depend on this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is not new. A public script repository keeps a copy of its launchd daemon file in a folder for OS X 10.8, and a list of OS X 10.10 launchd jobs shows the same program path.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/rustymyers/scripts/blob/master/shell/sysBuilder/10.8/LaunchDaemons/com.apple.findmymacmessenger.plist",
+   "title": "com.apple.findmymacmessenger.plist (sysBuilder 10.8)",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Copy of the older launchd daemon file, with its Mach service and one-second throttle interval.",
+   "quote": "com.apple.findmymacmessenger",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

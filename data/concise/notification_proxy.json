@@ -1,0 +1,37 @@
+{
+ "slug": "notification_proxy",
+ "pairs": [
+  [
+   "Lets a remote Mac that is paired with this Mac read and post system notifications here. These are notify(3) messages between programs, not the banners in Notification Center.",
+   "Lets a paired remote Mac read and post notify(3) messages between programs here, not Notification Center banners."
+  ],
+  [
+   "launchd starts it when a trusted remote Mac asks to connect to the service. Trust requires that this Mac has explicitly paired with the remote Mac. A trusted Mac can also read and write the 64-bit state value that the notify server keeps for a notification name. While this Mac is still in setup, an untrusted remote Mac can also read and write notifications, but it gets no access to state values.",
+   "A trusted Mac, one this Mac has explicitly paired with, can also read and write the 64-bit state value the notify server keeps for a notification name. An untrusted Mac gets no access to state values, even during setup."
+  ],
+  [
+   "Per its man page, it starts when a trusted remote Mac requests a connection. During device setup, an untrusted remote Mac can use it too. After setup, trust is required.",
+   "Per its man page, it starts when a trusted remote Mac requests a connection; during device setup, an untrusted one can also read and write notifications."
+  ],
+  [
+   "It serves connections from a remote Mac over RemoteXPC or the lockdown transport. On-demand reads of a single state value work only over RemoteXPC, because the lockdown transport has no reply channel.",
+   "Serves a remote Mac over RemoteXPC or the lockdown transport, which has no reply channel and so cannot do on-demand reads of a single state value."
+  ],
+  [
+   "A trusted remote Mac requests a connection to the service, which makes launchd start the daemon.",
+   "A trusted remote Mac requests a connection, so launchd starts the daemon."
+  ],
+  [
+   "A paired remote Mac probably cannot observe or post notifications on this Mac, or read and write their state values, through this service.",
+   "A paired remote Mac probably cannot observe or post notifications here, or read and write their state values, through this service."
+  ],
+  [
+   "Shows libimobiledevice client calls to start a notification proxy service and to observe and post notifications. Does not mention Macs.",
+   "Shows libimobiledevice calls to start a notification proxy service and observe and post notifications; does not mention Macs."
+  ],
+  [
+   "iPhone RemoteXPC handshakes: the iOS 17 beta lists only the insecure notification proxy, the iOS 18 beta also the regular one.",
+   "iPhone RemoteXPC handshakes: iOS 17 beta lists only the insecure notification proxy, iOS 18 beta also the regular one."
+  ]
+ ]
+}

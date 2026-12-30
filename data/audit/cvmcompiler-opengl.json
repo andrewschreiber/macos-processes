@@ -1,0 +1,100 @@
+{
+ "slug": "cvmcompiler-opengl",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app uses an OpenGL operation that falls back from the GPU to software rendering. A SideFX staff member gave this explanation for Houdini in 2016.",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "supported",
+   "why": "A SideFX staff member wrote on Jan. 11, 2016 that CVMCompiler running means OpenGL is dropping to software rendering for some GL operation.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One user traced a spike of CVMCompiler to Firefox Nightly on Mac OS X 10.7.1 in 2011. The bug was closed without a confirmed cause.",
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "verdict": "supported",
+   "why": "The reporter on OS X 10.7.1 said Nightly caused CVMCompiler to spike, in September 2011. The bug was closed as RESOLVED INCOMPLETE with no confirmed cause.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you develop the app, run it under an OpenGL profiler with a break on software fallback. This shows which call leaves the GPU. Risk: The app runs slower and pauses during the test. The advice is from 2016, and the tool may not work on current macOS.",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "overstated",
+   "why": "The post says to run Houdini under the GL profiler with 'Break on: Software Fallback' and try to figure out what made the driver unhappy. It does not promise to show the exact call, and it does not say that the app runs slower or pauses.",
+   "fix": "If you develop the app, run it under an OpenGL profiler with a break on software fallback. This may help you find the cause.",
+   "risk": "The advice is from 2016, and the tool may not work on current macOS.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2021-30724, CVMS, A local attacker may be able to elevate their privileges. Apple does not name CVMCompiler. Trend Micro says CVMCompiler had the same issue as CVMServer and was also fixed., fixed in macOS Big Sur 11.4, names-component",
+   "url": "https://support.apple.com/HT212529",
+   "verdict": "supported",
+   "why": "Apple's macOS Big Sur 11.4 page lists CVE-2021-30724 under CVMS with this exact impact and does not name CVMCompiler. The Trend Micro article says CVMCompiler had the same issue and was also fixed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SideFX forum thread on Houdini 15 running slowly with CVMCompiler\" (2016-01-11) is about this process (score 1/2). A vendor's staff member explains why the process appears and how to find the OpenGL call behind it. Quote: The CVMCompiler process running means that OpenGL is dropping to software rendering for some GL operation",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "overstated",
+   "why": "The quote and date match. The staff member only suggests a profiler to try to figure out the cause. He does not explain how to find the exact OpenGL call.",
+   "fix": "A vendor's staff member explains why the process appears and suggests an OpenGL profiler to look for the cause.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"687810 - CVMCompiler consumes high CPU usage, Nightly freezes.\" (2011) is about this process (score 2/2). Shows console log lines that tie a CPU spike to one app. Closed as incomplete. Quote: Looking at Activity Monitor, CVMCompiler was running at 70-80% CPU.",
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "verdict": "overstated",
+   "why": "The quote and the incomplete status match. The console lines are all Firefox search messages, some with the typed text 'cvmcompiler'. They show no CPU data and do not tie the spike to the app. Only the reporter's statement does.",
+   "fix": "A user reports that Firefox Nightly froze and made CVMCompiler use high CPU on Mac OS X 10.7.1. Closed as incomplete.",
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"CVE-2021-30724: CVMServer Vulnerability in macOS and iOS\" (2021-06) is about this process (score 1/2). Security research on the parent service that says CVMCompiler had the same flaw and was fixed. Quote: the binary CVMCompiler has the same issue, which has also been fixed",
+   "url": "https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html",
+   "verdict": "supported",
+   "why": "The June 3, 2021 article is about CVMServer and says the CVMCompiler binary has the same issue, which has also been fixed.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "teslad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches a Mac's Automated Device Enrollment settings from Apple, which tell a Mac owned by an organization which management service to use.",
+ "summary_basis": "inferred",
+ "role": "It runs as a root launchd daemon, and its signing identifier is com.apple.devicemanagementclient.cloudconfigd. It links Apple's device enrollment, MDM client, device identity and push libraries. One of its Mach services has a name that points to push messages about device enrollment. A search excerpt of an Apple Developer Forums thread shows teslad on an iPad logging a cloud configuration error during enrollment, which fits this role. No Apple description of the Mac daemon was found.",
+ "features": [
+  "Automated Device Enrollment",
+  "Apple Business and Apple School Manager",
+  "Device management (MDM)",
+  "Setup Assistant"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably active when a Mac checks for its enrollment settings, for example during setup.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably woken by an Apple push message about device enrollment. launchd registers a push Mach service for it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If automated enrollment fails, check that the network allows iprofiles.apple.com on TCP port 443. Apple lists this host for enrollment profiles. Its link to teslad is inferred.",
+   "risk": "Low. Changing firewall or proxy rules affects other devices on the same network.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/101555"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Automated Device Enrollment would probably fail to get its settings, so a Mac owned by an organization might not enroll in management during setup.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably contacts Apple's device enrollment servers and receives Apple push messages. Apple lists iprofiles.apple.com, TCP port 443, as the host for enrollment profiles, but does not name teslad. The exact hosts it uses are not confirmed.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/786660",
+   "title": "Apple iPad Air device failing to enroll through ABM with \"failed to retrieve configuration\" error",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Shows a teslad cloud configuration error from an iPad, not a Mac, during a failed enrollment.",
+   "quote": "Error Domain=MCCloudConfigurationErrorDomain Code=34004 \"The cloud configuration server is unavailable or busy.\"",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

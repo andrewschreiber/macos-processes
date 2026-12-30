@@ -1,0 +1,73 @@
+{
+ "slug": "fskit_agent",
+ "pairs": [
+  [
+   "Per-user helper for FSKit, Apple's system for file systems that run as app extensions. It tells fskitd which file system modules are available and enabled, and launches them on request.",
+   "Per-user helper for FSKit, Apple's system for file systems as app extensions. It reports available and enabled modules to fskitd and launches them."
+  ],
+  [
+   "The man page is dated March 7, 2024. Apple lists the public FSKit framework as available from macOS 15.4. An Apple engineer said macOS 26.5 improved how fskitd stays in sync with the LaunchServices database.",
+   "The man page is dated March 7, 2024. Apple lists public FSKit as available from macOS 15.4. An Apple engineer said macOS 26.5 improved how fskitd stays in sync with the LaunchServices database."
+  ],
+  [
+   "System Settings > General > Login Items & Extensions > File System Extensions. This turns individual modules on or off for the current user. It does not turn off the agent.",
+   "System Settings > General > Login Items & Extensions > File System Extensions turns individual modules on or off for the current user, not the agent."
+  ],
+  [
+   "fskitd asks it to list the user's file system modules or to launch one, for example when a volume is mounted.",
+   "fskitd asks it to list or launch modules, for example when a volume is mounted."
+  ],
+  [
+   "If a file system extension switch stays off and ignores clicks, open Login Items & Extensions in System Settings, switch to the By Category view, and turn it on under File System Extensions.",
+   "If a file system extension switch stays off and ignores clicks, open Login Items & Extensions in System Settings, switch to By Category, and turn it on under File System Extensions."
+  ],
+  [
+   "Turning it on lets that third-party module handle volumes for your user account. Enable only modules you trust.",
+   "The third-party module can handle volumes for your account. Enable only modules you trust."
+  ],
+  [
+   "If a third-party volume stops mounting after its app was updated, check that the app's module is still on under File System Extensions. One developer saw the agent drop a module during an update.",
+   "If a third-party volume stops mounting after an app update, check that its module is still on under File System Extensions. One developer saw the agent drop a module during an update."
+  ],
+  [
+   "Checking changes nothing. Turning the module on lets it handle volumes for your account again.",
+   "Checking changes nothing. Turning the module on lets it handle your volumes again."
+  ],
+  [
+   "If a module works for one user but not another, log in as the other user and enable it there too. Enablement is per user.",
+   "If a module works for only one user, log in as the other user and enable it there too."
+  ],
+  [
+   "The module then becomes active for that account as well.",
+   "The module becomes active for that account too."
+  ],
+  [
+   "fskitd would not get this user's list of available and enabled modules, and could not have modules launched through the agent. Volumes that need a third-party FSKit module would probably not mount.",
+   "fskitd could not get this user's module list or launch modules through the agent. Volumes that need a third-party FSKit module would probably not mount."
+  ],
+  [
+   "The launchd job, as listed in the man page.",
+   "The launchd job, per the man page."
+  ],
+  [
+   "Updated when this user enables a file system module, according to a developer on Apple's forums. An Apple engineer calls such files implementation details.",
+   "Updated when this user enables a module, according to a developer on Apple's forums. An Apple engineer calls such files implementation details."
+  ],
+  [
+   "Maintainer explains with logs why the switch fails in one view and works in By Category.",
+   "Maintainer shows with logs why the switch fails in one view but works in By Category."
+  ],
+  [
+   "Apple engineer explains why modules are enabled per user. The poster names the settings file, which the engineer advises against relying on.",
+   "Apple engineer explains per-user enablement and advises against relying on the settings file the poster names."
+  ],
+  [
+   "Apple staff answer on stale extension registrations, per-user state and mounting as root.",
+   "Apple staff on stale extension registrations, per-user state and mounting as root."
+  ],
+  [
+   "One user's theory about stale enablement state. The maintainer recommends the normal enablement flow instead of the script.",
+   "One user's theory about stale enablement state. The maintainer recommends the normal enablement flow over the script."
+  ]
+ ]
+}

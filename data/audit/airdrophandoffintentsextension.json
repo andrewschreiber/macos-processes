@@ -1,0 +1,22 @@
+{
+ "slug": "airdrophandoffintentsextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Change AirDrop & Continuity settings on Mac\" (null) is about this process (score 0/2). Apple explains each setting in the pane this extension appears to serve. It does not name the process. Quote: Allow nearby Apple devices to stream content to this Mac with AirPlay.",
+   "url": "https://support.apple.com/guide/mac-help/mchl6a407f99/mac",
+   "verdict": "supported",
+   "why": "The page opened with the stated title. The quote appears verbatim under AirPlay Receiver. The page explains the Handoff, AirDrop and AirPlay Receiver settings one by one. It never names the process, and the description says so and hedges the connection with 'appears to serve'.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

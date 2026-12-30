@@ -1,0 +1,73 @@
+{
+ "slug": "menubaragent",
+ "pairs": [
+  [
+   "Provides the menu bar on the Mac. On macOS 27 it draws the whole bar as one window, including the icons of other apps.",
+   "Provides the Mac menu bar. On macOS 27 it draws the whole bar, including other apps' icons, as one window."
+  ],
+  [
+   "Apple's man page calls it a system service that provides menu bar functionality, and says users should not run it manually. launchd starts it for each logged-in user and keeps it alive. Developers of menu bar tools report that each display has one menu bar window owned by this process, where older versions had one window per status item. Its entitlements and frameworks for ActivityKit suggest that it also handles Live Activities, but no source found confirms that.",
+   "Apple's man page says users should not run it manually; launchd starts it for each logged-in user and keeps it alive. Its entitlements and ActivityKit frameworks suggest that it also handles Live Activities, but no source found confirms that."
+  ],
+  [
+   "One tester on the 27.0 betas saw it stay close to idle when no menu bar app was updating its icon, and rise when one was. Use that stays high after you quit all menu bar apps does not fit that pattern.",
+   "One tester on the 27.0 betas saw it stay close to idle unless a menu bar app was updating its icon. Use that stays high after you quit all menu bar apps does not fit that pattern."
+  ],
+  [
+   "A menu bar app that animates or updates its icon often. In one test, quitting the animated app Alcove took this process from about 22% CPU to almost zero.",
+   "A menu bar app that animates or updates its icon often, such as Alcove in one test."
+  ],
+  [
+   "A menu bar item that keeps changing its width. One developer measured about 30 ms or more of CPU time for each width change.",
+   "A menu bar item that keeps changing its width. One developer measured about 30 ms or more of CPU time per change."
+  ],
+  [
+   "A hang on a 27.0 beta (26A5378j), where status item updates from CodexBar appeared to put the main thread in an endless layout loop.",
+   "A hang on a 27.0 beta (26A5378j), where CodexBar status item updates appeared to cause an endless layout loop on the main thread."
+  ],
+  [
+   "Quit any animated menu bar app, then check this process again. In one test, quitting Alcove took it from about 22% CPU to almost zero.",
+   "Quit any animated menu bar app, then check again. In one test, quitting Alcove cut CPU use from about 22% to almost zero."
+  ],
+  [
+   "The features of each app stop until you open it again.",
+   "Each app's features stop until you reopen it."
+  ],
+  [
+   "You see less detail in the menu bar.",
+   "Less detail in the menu bar."
+  ],
+  [
+   "If it hangs, quit the app that triggers it, then run: killall MenuBarAgent. One user reported more normal behavior after this on a 27.0 beta.",
+   "If it hangs, quit the app that triggers it, then run: killall MenuBarAgent. One user reported more normal behavior afterward on a 27.0 beta."
+  ],
+  [
+   "The menu bar probably disappears for a moment. The problem can return if the same app runs again.",
+   "The menu bar probably disappears briefly. The problem can return if the same app runs again."
+  ],
+  [
+   "The menu bar and the icons in it, until launchd starts the process again.",
+   "The menu bar and its icons, until launchd restarts the process."
+  ],
+  [
+   "Apps that add a menu bar icon can block at launch while this process hangs, as seen on a 27.0 beta.",
+   "Apps that add a menu bar icon can block at launch while it hangs, as seen on a 27.0 beta."
+  ],
+  [
+   "Two testers compare results. Explains the difference from macOS 26 and the effect of an animated app.",
+   "Two testers compare results, the difference from macOS 26 and the effect of an animated app."
+  ],
+  [
+   "For developers: how the menu bar window changed and how a tool can list items through accessibility.",
+   "For developers: the menu bar window change and how a tool can list items through accessibility."
+  ],
+  [
+   "Tests whether the spacing of system icons can change on macOS 27. The two testers disagree.",
+   "Two testers disagree on whether system icon spacing can change on macOS 27."
+  ],
+  [
+   "Explains why some system controls vanish when the Ice app hides items on macOS 27.",
+   "Why some system controls vanish when the Ice app hides items on macOS 27."
+  ]
+ ]
+}

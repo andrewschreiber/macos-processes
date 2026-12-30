@@ -1,0 +1,45 @@
+{
+ "slug": "asktod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent for Apple's Ask To feature, which lets a user under parental controls ask a parent for an exception.",
+ "summary_basis": "reported",
+ "role": "The Apple Internals glossary lists com.apple.asktod as the launchd service of the Ask To feature, together with AskTo.framework. It runs as a launchd agent for the logged-in user. Its entitlements cover Family Sharing data, Screen Time requests, Apple's IDS messaging service and inserting messages into Messages. That suggests it carries requests and answers between a child's and a parent's devices, but no Apple page found describes the process itself.",
+ "features": [
+  "Screen Time",
+  "Family Sharing",
+  "Messages"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably a child's requests to a parent for an exception, and the parent's answers, would not be handled on this Mac.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv"
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple's IDS messaging service, to exchange requests and answers between family members. This is inferred from its network client and IDS messaging entitlements. No source found lists its actual connections.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "title": "Apple Internals glossary (internals.tsv)",
+   "site": "github.com/mroi/apple-internals",
+   "date": null,
+   "adds": "One-line glossary entry that ties the launchd service to the Ask To feature and AskTo.framework.",
+   "quote": "parental-controlled user can ask parent for exceptions; launchd service: com.apple.asktod; AskTo.framework",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "screentimesettingsdeviceactivitymonitorextension",
+ "pairs": [
+  [
+   "Probably the Screen Time helper that macOS starts when a Screen Time schedule begins or ends, or when a usage limit is reached.",
+   "Probably the helper macOS starts when a Screen Time schedule begins or ends, or a usage limit is reached."
+  ],
+  [
+   "It is an app extension inside Apple's private ScreenTimeSettingsFoundation framework, and it links the DeviceActivity framework. Apple describes Device Activity monitor extensions as code the system calls at the start and end of a scheduled time window, or when usage reaches a threshold. This extension has private entitlements for applying managed settings, for usage tracking and for notifications. That suggests it applies Screen Time restrictions and may post alerts, but no Apple page found describes this process by name.",
+   "This app extension in Apple's private ScreenTimeSettingsFoundation framework links the DeviceActivity framework and has private entitlements for applying managed settings, usage tracking and notifications. That suggests it applies Screen Time restrictions and may post alerts, but no Apple page found describes it by name."
+  ],
+  [
+   "System Settings > Screen Time > App & Website Activity turns off Screen Time. For a child in Family Sharing, choose the child, then open Manage Screen Time to find it. This also ends usage tracking, downtime and app limits.",
+   "System Settings > Screen Time > App & Website Activity turns off Screen Time, including usage tracking, downtime and app limits. For a child in Family Sharing, choose the child, then open Manage Screen Time."
+  ],
+  [
+   "Probably runs when a Screen Time schedule starts or ends, or when app or website use reaches a set limit.",
+   "Probably when a schedule starts or ends, or app or website use reaches a limit."
+  ],
+  [
+   "Screen Time schedules and usage limits might not take effect, or might not lift, at the right time.",
+   "Schedules and usage limits might not take effect or lift on time."
+  ]
+ ]
+}

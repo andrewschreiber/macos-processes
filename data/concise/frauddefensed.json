@@ -1,0 +1,49 @@
+{
+ "slug": "frauddefensed",
+ "pairs": [
+  [
+   "Probably checks incoming messages for spam and fraud on the Mac, looks up senders, and sends junk reports to Apple. Apple does not document it.",
+   "Probably checks incoming messages for spam and fraud, looks up senders, and sends junk reports to Apple. Undocumented by Apple."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers a Mach service to other processes. Text strings in the binary, published in a sandbox report, refer to spam classification, sender lookup, message signature matching and junk reports. The same strings name com.apple.messages and settings for iMessage, SMS and RCS. Its code belongs to an Apple project called TrustKit, which should not be confused with the open source certificate pinning library of the same name.",
+   "This launchd agent runs as the logged-in user, offers a Mach service, and has binary strings, published in a sandbox report, that name com.apple.messages and settings for iMessage, SMS and RCS. Its code belongs to an Apple project called TrustKit, unrelated to the open source certificate pinning library of that name."
+  ],
+  [
+   "A reply in an Apple Community thread says the process was new with macOS Tahoe (macOS 26). Apple has not confirmed this.",
+   "A reply in an Apple Community thread says it was new with macOS Tahoe (macOS 26); Apple has not confirmed this."
+  ],
+  [
+   "Messages > Filter button at the top of the sidebar > Manage Filtering > \"Filter spam\". Apple documents this switch for spam filtering in Messages. No source confirms that it stops this process.",
+   "Messages > Filter button at the top of the sidebar > Manage Filtering > \"Filter spam\". Apple documents this switch for Messages, but no source confirms that it stops this process."
+  ],
+  [
+   "It has the network client and iCloud services entitlements. Strings in the binary point to three uses: fetching spam signatures from CloudKit, looking up senders through CipherML, and uploading junk, not junk and unknown reports. The host names are not known.",
+   "It has the network client and iCloud services entitlements. Binary strings point to fetching spam signatures from CloudKit, looking up senders through CipherML, and uploading junk, not junk and unknown reports. The host names are not known."
+  ],
+  [
+   "One user saw it use more than 90% CPU for about 20 minutes on a MacBook Pro. No cause was found.",
+   "One user saw over 90% CPU for about 20 minutes on a MacBook Pro; no cause was found."
+  ],
+  [
+   "Probably when it updates its local cache of spam signatures from CloudKit. The binary contains strings for a background task that does this.",
+   "Probably when a background task, named in the binary's strings, updates its local cache of spam signatures from CloudKit."
+  ],
+  [
+   "Probably when it runs its spam model or compares a message with its signature list.",
+   "Probably when it runs its spam model or compares a message with its signatures."
+  ],
+  [
+   "Probably spam detection in Messages and the sending of junk reports. No source has tested this.",
+   "Probably spam detection in Messages and sending junk reports; no source has tested this."
+  ],
+  [
+   "Database with a CKSignatures table, a local cache of spam signatures. The name comes from strings in the binary. The full folder path is not known.",
+   "Local cache of spam signatures, with a CKSignatures table. The name comes from binary strings; the full folder path is not known."
+  ],
+  [
+   "User report of high CPU use, with replies that call the process legitimate. No cause is given.",
+   "User report of high CPU use, without a cause; replies call the process legitimate."
+  ]
+ ]
+}

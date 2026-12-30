@@ -1,0 +1,89 @@
+{
+ "slug": "mobile_obliterator",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the root daemon that wipes a Mac when someone uses Erase All Content and Settings or sends a remote erase command.",
+ "summary_basis": "inferred",
+ "role": "On iOS 7, a reverse-engineering article identified the binary with this name and path as the one behind remote device wipe. No Apple page found names the Mac version, so its exact role on macOS is inferred. Its entitlements cover destroying a storage key, NVMe sanitize, APFS snapshot revert and boot policy, which fits an erase that makes data unreadable and keeps macOS installed. launchd offers it as the Mach service com.apple.mobile.obliteration, so its presence alone does not show that an erase was requested.",
+ "features": [
+  "Erase All Content and Settings",
+  "Erase Assistant",
+  "Remote erase by device management"
+ ],
+ "busy": [
+  {
+   "trigger": "An erase of the Mac is under way, started from System Settings or by a remote erase command.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a remote erase fails on a Mac with Apple silicon, check that the device management service holds a bootstrap token for it. Apple lists this as a requirement.",
+   "risk": "Checking changes nothing. A new erase command that succeeds destroys all user data on the Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep0a819891e/web"
+  },
+  {
+   "step": "If the erase says other volumes need to be erased, check for a Windows partition and remove it with Boot Camp Assistant first.",
+   "risk": "Removing the partition deletes Windows and all files on it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102664"
+  },
+  {
+   "step": "Before a remote erase, set ObliterationBehavior to DoNotObliterate if you do not want a fallback that also removes macOS.",
+   "risk": "If the preflight check fails, the Mac reports an error and is not erased, so its data stays on it.",
+   "basis": "documented",
+   "source_url": "https://github.com/apple/device-management/blob/release/mdm/commands/device.erase.yaml"
+  }
+ ],
+ "setting": "No user switch found. On managed Macs, the restriction allowEraseContentAndSettings set to false blocks Erase All Content and Settings. It is not known to stop the daemon itself.",
+ "breaks": [
+  {
+   "what": "Erase All Content and Settings and remote erase would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowEraseContentAndSettings",
+   "effect": "Restriction in com.apple.applicationaccess, available for macOS 12.0 and later. Set to false, it prevents Erase All Content and Settings.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The binary was already part of iOS by 2013, when an article described its rewrite to use XPC in iOS 7. Erase All Content and Settings came to the Mac with macOS 12. No source found says when this daemon first shipped in macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/articles/EveningWithMobileObliterator.html",
+   "title": "A (long) evening with Mobile_Obliterator",
+   "site": "newosxbook.com",
+   "date": "2013-12-31",
+   "adds": "Reverse engineering of the iOS 7 version: how launchd starts it, its XPC service and the entitlement it checks.",
+   "quote": "it is launchd which starts mobile_obliterator",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://theiphonewiki.com/wiki/Mobile_obliterator",
+   "title": "Mobile obliterator",
+   "site": "The iPhone Wiki",
+   "date": null,
+   "adds": "Short iOS reference entry that ties it to remote wipe. The wiki is no longer updated.",
+   "quote": "This is the module responsible for the remote wipe feature, and/or \"Erase All Content and Settings\"",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

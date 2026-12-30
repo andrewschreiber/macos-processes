@@ -1,0 +1,77 @@
+{
+ "slug": "live-captions",
+ "pairs": [
+  [
+   "Runs the Live Captions accessibility feature, which turns speech in Mac audio or from the microphone into on-screen text in real time.",
+   "Turns speech in Mac audio or from the microphone into on-screen text in real time, as an accessibility feature."
+  ],
+  [
+   "It is an app inside a private accessibility framework, started by a launchd agent as the logged-in user. Its entitlements cover microphone input and system-wide audio taps, which fits the two sources that Apple offers: Computer Audio and Microphone. Apple says the audio is processed on the device. The feature is available only on Macs with Apple silicon, and not in all languages or regions.",
+   "It is an app inside a private accessibility framework, started by a launchd agent as the logged-in user, with entitlements for microphone input and system-wide audio taps. It is available only on Macs with Apple silicon, and not in all languages or regions."
+  ],
+  [
+   "Apple announced Live Captions for iPhone, iPad and Mac in May 2022. Apple's macOS 13 user guide lists it as a beta.",
+   "Apple announced it for iPhone, iPad and Mac in May 2022, and its macOS 13 user guide lists it as a beta."
+  ],
+  [
+   "The captions window hides itself when no audio is detected, so a window that disappears during silence is expected.",
+   "The captions window hides itself when no audio is detected."
+  ],
+  [
+   "The first time Live Captions is turned on, language data is downloaded and an internet connection is required. Apple says that audio is processed on the device.",
+   "Turning it on for the first time downloads language data and requires an internet connection. Apple says that audio is processed on the device."
+  ],
+  [
+   "Captions are being made from speech. Apple says that Live Captions uses additional power.",
+   "Speech is being captioned, which Apple says uses additional power."
+  ],
+  [
+   "Live Captions is turned on for the first time. Language data is then downloaded to the Mac. Apple does not say which process does the download.",
+   "Language data downloads when Live Captions is first turned on. Apple does not say which process downloads it."
+  ],
+  [
+   "To pause captions, click the Live Captions icon in the menu bar and choose Stop Live Captions. The wording is from Apple's macOS 13 guide.",
+   "To pause captions, click the Live Captions icon in the menu bar and choose Stop Live Captions (wording from Apple's macOS 13 guide)."
+  ],
+  [
+   "Audio from other apps is no longer captioned.",
+   "Other apps are no longer captioned."
+  ],
+  [
+   "If the captions window is only a gray box while DisplayLink Manager is in use, stop screen sharing in DisplayLink Manager. One user on macOS 15.3.1 said captions then came back.",
+   "If the captions window is only a gray box while DisplayLink Manager is in use, stop screen sharing there. One user on macOS 15.3.1 said this brought captions back."
+  ],
+  [
+   "Displays that depend on DisplayLink Manager will probably go dark while it is stopped.",
+   "Displays that depend on DisplayLink Manager will probably go dark meanwhile."
+  ],
+  [
+   "Real-time captions of Mac audio and microphone speech stop.",
+   "Real-time captions of Mac audio and microphone speech."
+  ],
+  [
+   "Live Captions output to a braille display used with VoiceOver stops.",
+   "Live Captions output to a braille display used with VoiceOver."
+  ],
+  [
+   "Two users describe a gray captions box, one with a docking station and one with DisplayLink Manager, on macOS 14.0 and 15.3.1.",
+   "Two users report a gray captions box, one with a docking station and one with DisplayLink Manager, on macOS 14.0 and 15.3.1."
+  ],
+  [
+   "Apple's steps for using captions, with the hardware and language limits.",
+   "Apple's steps, with hardware and language limits."
+  ],
+  [
+   "Lists every Live Captions setting, including font, colors, language and the FaceTime-only option.",
+   "Lists every setting, including font, colors, language and the FaceTime-only option."
+  ],
+  [
+   "Explains how to read captions on a braille display and switch the audio source.",
+   "Reading captions on a braille display and switching the audio source."
+  ],
+  [
+   "The original announcement, with the first languages and supported hardware.",
+   "The original announcement, with first languages and supported hardware."
+  ]
+ ]
+}

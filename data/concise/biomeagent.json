@@ -1,0 +1,53 @@
+{
+ "slug": "biomeagent",
+ "pairs": [
+  [
+   "Handles real-time events for Biome, the macOS system that records app and user activity in streams. It passes those events to other parts of macOS that subscribe to them.",
+   "Passes real-time events from Biome, which records app and user activity in streams, to subscribing parts of macOS."
+  ],
+  [
+   "Apple's man page calls it the \"Biome operation graph execution launch agent\" and says it accepts downstream subscriptions for real time event processing. It runs as the logged-in user. Its launchd job also registers services named for Apple's Intelligence Platform, and its entitlements cover the Biome, Intelligence Platform and Siri data stores. The man page points to two related processes, biomed and biomesyncd.",
+   "Apple's man page calls this per-user agent the \"Biome operation graph execution launch agent\" and points to two related processes, biomed and biomesyncd. Its launchd job also registers services named for Apple's Intelligence Platform, and its entitlements cover the Biome, Intelligence Platform and Siri data stores."
+  ],
+  [
+   "One third-party guide says short bursts during scheduled work are expected. It says hours of continuous high CPU are not typical, and that high use for days or repeated crashes are worth reporting to Apple.",
+   "One third-party guide expects short bursts during scheduled work, but not hours of continuous high CPU. It suggests reporting high use for days or repeated crashes to Apple."
+  ],
+  [
+   "Scheduled view updates. One review of its launchd job lists runs every 2 hours, every 4 hours, daily and weekly.",
+   "Scheduled view updates: every 2 hours, every 4 hours, daily and weekly, per one review of its launchd job."
+  ],
+  [
+   "None expected. The command only reads information.",
+   "None expected; read-only."
+  ],
+  [
+   "If it stays stuck at high CPU, select BiomeAgent in Activity Monitor and quit it. One user reported that this lowered its CPU use.",
+   "If it stays stuck at high CPU, quit it in Activity Monitor. One user reported that this lowered its CPU use."
+  ],
+  [
+   "Work in progress is interrupted. launchd starts it again when it is needed, so the load can return.",
+   "Interrupts work in progress. launchd restarts it when needed, so the load can return."
+  ],
+  [
+   "Probably real-time Biome events stop reaching the parts of macOS that subscribe through this agent. No source found lists the visible effects.",
+   "Probably real-time Biome events stop reaching subscribers. No source found lists the visible effects."
+  ],
+  [
+   "Biome's data for the user, shared with other Biome processes. A 2022 article gives a typical size of around 150 MB.",
+   "The user's Biome data, shared with other Biome processes. A 2022 article gives a typical size of around 150 MB."
+  ],
+  [
+   "Event streams. On macOS 26, researchers found one here, App.MenuItem, that logs the menu items a user selects.",
+   "Event streams. On macOS 26, researchers found one, App.MenuItem, that logs the menu items a user selects."
+  ],
+  [
+   "SQLite database in the sync folder. A developer forum post describes rows by stream, site and day.",
+   "SQLite sync database. A developer forum post describes rows by stream, site and day."
+  ],
+  [
+   "Maps the Biome executables, launchd jobs, folders and stream names, as seen in Monterey.",
+   "Maps Biome executables, launchd jobs, folders and stream names in Monterey."
+  ]
+ ]
+}

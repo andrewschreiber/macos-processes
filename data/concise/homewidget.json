@@ -1,0 +1,33 @@
+{
+ "slug": "homewidget",
+ "pairs": [
+  [
+   "Probably runs the Home app's widgets, which show and control smart home accessories from the desktop or Notification Center.",
+   "Probably runs the Home app's widgets for viewing and controlling smart home accessories."
+  ],
+  [
+   "It is an app extension inside Apple's Home app, and it runs as its own process. It links WidgetKit, HomeKit, AppIntents and HomeWidgetIntents, and its signing identifier ends in \"Interactive\". That fits widgets with controls you can click. Apple's guide says Home widgets work without opening the Home app, but it does not name this process.",
+   "This app extension inside Apple's Home app links WidgetKit, HomeKit, AppIntents and HomeWidgetIntents, and its signing identifier ends in \"Interactive\", which fits widgets with clickable controls. Apple's guide to Home widgets does not name this process."
+  ],
+  [
+   "If you do not use Home widgets, remove them. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click the widget and choose Remove Widget.",
+   "Remove Home widgets you do not use. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click the widget and choose Remove Widget."
+  ],
+  [
+   "You lose quick access to accessories from that widget. Apple does not say whether this stops the HomeWidget process.",
+   "You lose that widget's quick access to accessories. Apple does not say whether this stops HomeWidget."
+  ],
+  [
+   "Home widgets on the desktop and in Notification Center would probably stop updating or responding to clicks.",
+   "Home widgets on the desktop and in Notification Center would probably stop updating or responding."
+  ],
+  [
+   "Apple's steps for adding Home widgets to the desktop and Notification Center, to monitor and control accessories without opening Home.",
+   "Apple's steps for adding Home widgets to the desktop and Notification Center, which work without opening Home."
+  ],
+  [
+   "A user reports that the Mac Home widget lost HomePod and TV controls after macOS 15.1.",
+   "A user reports the Mac Home widget lost HomePod and TV controls after macOS 15.1."
+  ]
+ ]
+}

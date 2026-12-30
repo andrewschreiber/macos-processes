@@ -1,0 +1,25 @@
+{
+ "slug": "rapportuiagent",
+ "pairs": [
+  [
+   "Probably shows the windows and prompts for Rapport, Apple's private framework for communication between nearby devices, such as when devices are paired.",
+   "Probably shows windows and prompts for Rapport, Apple's private framework for communication between nearby devices, such as during pairing."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.RapportUIAgent. It links AppKit and the RapportUI framework, which suggests that it can show an interface. Its entitlements cover reading, writing and removing pairing records, being a Rapport client, and device discovery and sessions in Apple's Sharing system. No Apple description of it was found.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.RapportUIAgent, and links AppKit and RapportUI, which suggests it can show an interface. Its entitlements cover reading, writing and removing pairing records, being a Rapport client, and device discovery and sessions in Apple's Sharing system; no Apple description was found."
+  ],
+  [
+   "It was already present in macOS 10.15 Catalina: a list of launchd jobs generated on that version includes com.apple.RapportUIAgent. When it first appeared is not known.",
+   "A list of launchd jobs generated on macOS 10.15 Catalina includes it; when it first appeared is not known."
+  ],
+  [
+   "Probably the prompts or windows that Rapport shows for device pairing. No source confirms which features depend on it.",
+   "Probably Rapport's device pairing prompts or windows; no source confirms which features depend on it."
+  ],
+  [
+   "Shows that the launchd job already existed in macOS 10.15. It does not explain what the process does.",
+   "Shows that the launchd job existed in macOS 10.15, but not what it does."
+  ]
+ ]
+}

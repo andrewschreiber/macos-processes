@@ -1,0 +1,89 @@
+{
+ "slug": "familycircled",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent for Apple's Family Sharing. It keeps track of your family group, its members and its invitations for the Mac.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent inside Apple's private FamilyCircle framework. Its launchd job offers services for family data, notifications, settings, sharing and age ranges. Its entitlements cover Apple Account access, CloudKit, Screen Time settings and managed settings. Apple publishes no man page for it.",
+ "features": [
+  "Family Sharing",
+  "System Settings > Family"
+ ],
+ "busy": [
+  {
+   "trigger": "Its local copy of the Family Sharing data is missing or out of date, so it contacts Apple to refresh it.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/familycircled/"
+  },
+  {
+   "trigger": "Probably a push notification about a change in the family group. Its launchd job registers push services for its CloudKit data.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you no longer want Family Sharing, open System Settings > Family, click your name, then click Stop Using Family Sharing. No source confirms that this stops the process itself.",
+   "risk": "You immediately lose access to purchases and services shared by the family. If you are the organizer, the whole group is disbanded. Children and some teens cannot simply leave.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102652"
+  }
+ ],
+ "setting": "System Settings > Family > your name > Stop Using Family Sharing. This leaves the family group. It is not a switch for the process.",
+ "breaks": [
+  {
+   "what": "Probably Family settings and family invitations, and any app or service that asks this agent for family member data.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably age range requests that go through its com.apple.family.ageRange.xpc service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its launchd job registers Apple push services for private and shared FamilyCircle CloudKit data, so it uses Apple Push Notification service and iCloud. One third-party page also lists setup.icloud.com for family account data.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2024-40795",
+   "component": "Family Sharing",
+   "impact": "An app may be able to read sensitive location information.",
+   "fixed_in": "macOS Sonoma 14.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120911"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://inframac.run/services/com.apple.familycircled",
+   "title": "com.apple.familycircled - inframac",
+   "site": "inframac.run",
+   "date": null,
+   "adds": "Gives launchd session details and one memory observation from a server on macOS 27.2.1.",
+   "quote": "On a server under macOS 27.2.1, with SIP on, it held 25 MB, in the sessions of 2 accounts.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bytetally.app/en/process/familycircled/",
+   "title": "familycircled on macOS: Network Use and Safety",
+   "site": "bytetally.app",
+   "date": "2026-08-08",
+   "adds": "Covers its network use in more detail. The author sells a network monitor and cites no outside sources.",
+   "quote": "familycircled is an Apple background agent that maintains Family Sharing membership, invitations, cached metadata",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

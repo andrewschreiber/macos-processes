@@ -1,0 +1,35 @@
+{
+ "slug": "appledepthd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Downloading additional resources for depth estimation, on demand.",
+   "url": "https://manp.gs/mac/8/appledepthd",
+   "verdict": "supported",
+   "why": "The man page says it facilitates on-demand depth estimation management activities, like downloading additional resources.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"appledepthd(8) man page\" (null) is about this process (score 2/2). Online copy of Apple's man page, for readers without a Mac on macOS 27.1 or later. Quote: facilitates on-demand depth estimation management activities, like downloading additional resources.",
+   "url": "https://manp.gs/mac/8/appledepthd",
+   "verdict": "supported",
+   "why": "The page is the appledepthd(8) man page. The quote matches its DESCRIPTION, and HISTORY says it first appeared in macOS 27.1.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

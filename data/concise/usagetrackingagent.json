@@ -1,0 +1,37 @@
+{
+ "slug": "usagetrackingagent",
+ "pairs": [
+  [
+   "Monitors and reports the limits set by Screen Time, according to its man page.",
+   "Monitors and reports Screen Time limits, according to its man page."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private UsageTracking framework. It links the DeviceActivity and ManagedSettings frameworks, which belong to Apple's Screen Time technology. Its entitlements also cover Biome, CloudKit, push notifications and Apple's device messaging service, so it probably reads local activity records and exchanges usage data with the user's other devices. ScreenTimeAgent is a separate process, and many reports of high CPU use concern that one.",
+   "This per-user launchd agent sits inside Apple's private UsageTracking framework, links DeviceActivity and ManagedSettings, and has entitlements that also cover Biome, so it probably reads local activity records. ScreenTimeAgent is a separate process, and many reports of high CPU use concern that one."
+  ],
+  [
+   "Probably connects to iCloud (CloudKit), Apple's push notification service and Apple's device messaging service (IDS) to exchange usage data between a user's devices. This is inferred from its entitlements and Mach services.",
+   "Probably connects to iCloud (CloudKit), Apple's push notification service and Apple's device messaging service (IDS) to exchange usage data between a user's devices, judging by its entitlements and Mach services."
+  ],
+  [
+   "If you do not use Screen Time, open System Settings > Screen Time > Manage Screen Time and turn off App & Website Activity.",
+   "If you do not use Screen Time, turn off App & Website Activity in System Settings > Screen Time > Manage Screen Time."
+  ],
+  [
+   "The Mac stops tracking usage for Screen Time, so expect to lose usage reports and limits that depend on it. Apple does not say whether this stops the process itself.",
+   "Expect to lose usage reports and limits that depend on tracking. Apple does not say whether this stops the process."
+  ],
+  [
+   "Apps that use the DeviceActivity framework may miss usage threshold events. A developer reported this on iOS 17.4 and later when the agent was killed for memory use. It is not confirmed on macOS.",
+   "Apps using DeviceActivity may miss usage threshold events, as a developer reported on iOS 17.4 and later when the agent was killed for memory use; not confirmed on macOS."
+  ],
+  [
+   "Sandbox container of the agent. One guide lists it on a Mac running Sequoia but does not describe its contents.",
+   "The agent's sandbox container, listed by one guide on a Mac running Sequoia without describing its contents."
+  ],
+  [
+   "iOS logs show the agent killed for memory use. An Apple engineer says the issue is known and has no recommended workaround.",
+   "iOS logs show the agent killed for memory use; an Apple engineer says the issue is known, with no recommended workaround."
+  ]
+ ]
+}

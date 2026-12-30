@@ -1,0 +1,77 @@
+{
+ "slug": "siri",
+ "pairs": [
+  [
+   "The Siri app on the Mac. It runs in the background so you can call Siri. On macOS 27, users report that it also draws the Spotlight search window.",
+   "The Siri app, running in the background so you can call Siri. On macOS 27, users report it also draws Spotlight."
+  ],
+  [
+   "launchd starts it as the agent com.apple.Siri.agent for the logged-in user and keeps it alive. The job offers Mach services for Siri activation and invocation. Its frameworks cover the Siri interface and result snippets, and its entitlements include microphone and Bluetooth access. On macOS 27 with Siri AI, Apple lets you ask Siri from Spotlight with Command-Space, which fits user reports that this process now shows the Spotlight interface.",
+   "launchd keeps it running as the agent com.apple.Siri.agent for the logged-in user, with Mach services for Siri activation and invocation, frameworks for the Siri interface and result snippets, and entitlements including microphone and Bluetooth access. On macOS 27 with Siri AI, Apple lets you ask Siri from Spotlight with Command-Space, which fits the user reports."
+  ],
+  [
+   "Apple brought Siri to the Mac with macOS Sierra in September 2016. On macOS 27, users report that the process that shows the Spotlight interface is now named Siri. It was named Spotlight before.",
+   "Siri came to the Mac with macOS Sierra in September 2016. On macOS 27, users report that the process showing the Spotlight interface is now named Siri instead of Spotlight."
+  ],
+  [
+   "On macOS 27, users report that the process keeps running after Siri is turned off. Its presence alone is therefore not a sign of a problem. The genuine file is /System/Library/CoreServices/Siri.app/Contents/MacOS/Siri, with the signing identifier com.apple.Siri.",
+   "On macOS 27, users report that it keeps running after Siri is turned off, so its presence alone is not a sign of a problem. The genuine file is /System/Library/CoreServices/Siri.app/Contents/MacOS/Siri, with the signing identifier com.apple.Siri."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri. This turns off the assistant. On macOS 27, users report that the process still runs.",
+   "System Settings > Siri > Turn Off Siri turns off the assistant, but users report that the process still runs on macOS 27."
+  ],
+  [
+   "Apple says that Siri needs an internet connection and may send certain data to Apple to process requests. No source found shows which of these connections this process makes itself.",
+   "Apple says Siri needs an internet connection and may send certain data to Apple to process requests. No source found shows which connections this process makes itself."
+  ],
+  [
+   "To stop using Siri, open System Settings > Siri and click Turn Off Siri.",
+   "To stop using Siri, click Turn Off Siri in System Settings > Siri."
+  ],
+  [
+   "Siri stops answering, and you may have to set it up again later. Users of macOS 27 report that the process itself keeps running.",
+   "Siri stops answering and may need setup again later. On macOS 27, users report that the process keeps running."
+  ],
+  [
+   "To leave Siri AI but keep Siri, open System Settings > Siri and click Turn Off Siri. Then click Turn On Siri and select Use Siri Classic.",
+   "To leave Siri AI but keep Siri, click Turn Off Siri in System Settings > Siri, then click Turn On Siri and select Use Siri Classic."
+  ],
+  [
+   "You lose the Siri AI features, such as asking Siri from Spotlight. Apple does not say that this lowers the resource use of the process.",
+   "You lose Siri AI features, such as asking Siri from Spotlight. Apple does not say this lowers the process's resource use."
+  ],
+  [
+   "The Spotlight interface on macOS 27. A user who killed the process saw the Spotlight item in the menu bar flash.",
+   "The Spotlight interface on macOS 27. A user who killed the process saw the Spotlight menu bar item flash."
+  ],
+  [
+   "Probably the Siri window and calling Siri from the menu bar, the keyboard or by voice, because this job owns the Siri activation and invocation services.",
+   "Probably the Siri window and calling Siri from the menu bar, keyboard or by voice, because this job owns those services."
+  ],
+  [
+   "If false, disables Siri. Declarative configuration, macOS 26.4 and later.",
+   "If false, disables Siri. Declarative, macOS 26.4 and later."
+  ],
+  [
+   "If false, disables the features of Siri that are specific to Siri AI. macOS 27.0 and later.",
+   "If false, disables Siri AI features. macOS 27.0 and later."
+  ],
+  [
+   "If false, disables Siri. macOS 14.0 and later. Deprecated in 26.4 in favor of the declarative Siri settings.",
+   "If false, disables Siri. macOS 14.0 and later; deprecated in 26.4 for the declarative Siri settings."
+  ],
+  [
+   "Users compare what happens after Siri is turned off, blocked in Screen Time, or killed.",
+   "Users compare turning Siri off, blocking it in Screen Time, and killing it."
+  ],
+  [
+   "A plain-language article on why the process stays after Siri is turned off.",
+   "Explains in plain language why the process stays after Siri is turned off."
+  ],
+  [
+   "Lists the helper executables related to Siri, such as SiriNCService. It does not state a macOS version.",
+   "Lists Siri helper executables, such as SiriNCService, without stating a macOS version."
+  ]
+ ]
+}

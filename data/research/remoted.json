@@ -1,0 +1,94 @@
+{
+ "slug": "remoted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Discovers remote devices and services for macOS. It is the Remote Service Discovery daemon, and it holds connections to devices such as a paired iPhone.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root and keeps it alive. According to the pymobiledevice3 project, local processes register services with it for clients on other devices, and can ask it to look for newly connected devices. When it finds a device, it opens a RemoteXPC connection and gets the list of services the device offers. Its Mach service names and entitlements also refer to CoreDevice and virtualization, but no source found explains the virtualization part.",
+ "features": [
+  "Xcode and devicectl with a physical iPhone or iPad",
+  "iPhone and iPad pairing for development"
+ ],
+ "busy": [
+  {
+   "trigger": "Another tool on the Mac opens its own service discovery connection to the same iPhone. The device drops the connection from remoted, and remoted reconnects about a second later, over and over.",
+   "basis": "reported",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/1995"
+  }
+ ],
+ "normal": "One MacRumors user saw it send and receive small packets every few seconds with sharing turned off. A reply called it a standard part of macOS. Another user saw no network activity from it on an older Mac.",
+ "fixes": [
+  {
+   "step": "If devicectl shows incomplete information for a connected iPhone after you used pymobiledevice3, run: sudo pkill -9 remoted. launchd starts it again and it reconnects to the device.",
+   "risk": "It drops the current device connections, so a debug session or a file transfer to a device can fail.",
+   "basis": "reported",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md"
+  },
+  {
+   "step": "If you use pymobiledevice3, update to a version that includes pull request 1995. It stops the tool from competing with remoted for the device connection.",
+   "risk": "The userspace tunnel becomes the default on macOS. The web inspector check then returns unknown unless you use --native.",
+   "basis": "reported",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/1995"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "When remoted loses its connection to an iPhone and stops reconnecting, devicectl has incomplete device information until remoted restarts.",
+   "basis": "reported",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/1995"
+  },
+  {
+   "what": "Discovery of remote devices and services by other macOS processes probably stops.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Connects to the service discovery endpoint of Apple devices that it finds, to get their list of services. The pymobiledevice3 project reports that it browses with Bonjour and that the device port is 58783. With newer iPhones the connection can run through a tunnel.",
+ "mdm": [],
+ "history": "The man page is dated August 26, 2019. The pymobiledevice3 project reports that from iOS 17, developer services that once went through lockdownd are reached through remoted.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1995",
+   "title": "Stop competing with remoted for the device's RSD connection",
+   "site": "GitHub",
+   "date": "2026-09-30",
+   "adds": "Explains, with test results, why the iPhone connection of remoted drops and why devicectl then loses device details.",
+   "quote": "After a few rounds remoted stops redialing",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "title": "RemoteXPC notes in pymobiledevice3",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes the protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17.",
+   "quote": "Each Apple device runs a daemon named `remoted`.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/cameroncooke/AXe/issues/91",
+   "title": "Physical device: \"CoreDevice service directory port was not found\" when netstat hides sockets and `log show` takes >8 s",
+   "site": "GitHub",
+   "date": "2026-11-12",
+   "adds": "Shows how the TCP connection from remoted to a device tunnel looks in netstat on macOS 27.2.1.",
+   "quote": "The service directory port is the remote port of remoted's ESTABLISHED connection to that address",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

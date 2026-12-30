@@ -1,0 +1,118 @@
+{
+ "slug": "tmp_cleaner",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks the /tmp folder every day and removes old content that has not been modified recently.",
+ "summary_basis": "documented",
+ "role": "It is a root daemon started by the launchd job com.apple.tmp_cleaner. Apple's man page says it takes no arguments and that users should not launch it manually. Developers who examined it report that it deletes regular files whose access, modification and change times are all more than three days old. They also report that it leaves sockets in place and removes directories that have been empty for three days.",
+ "features": [
+  "The /tmp folder",
+  "Developer tools and background servers that keep lock, PID or config files in /tmp"
+ ],
+ "busy": [
+  {
+   "trigger": "The daily check of /tmp for old content.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "The daily run is reported to start at midnight, or at the next wake if the Mac was asleep then.",
+   "basis": "reported",
+   "source_url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289"
+  },
+  {
+   "trigger": "A very large number of files in /tmp probably makes the daily check take longer.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "A short run once a day fits its documented job. Developers report runs at midnight, or just after wake if the Mac was asleep at midnight.",
+ "fixes": [
+  {
+   "step": "If files you need vanish from /tmp, store them in a permanent folder. One project moved its regular files to its state folder and left only sockets in /tmp.",
+   "risk": "Programs that expect the old path must be reconfigured. Files outside /tmp are not removed by this cleaner.",
+   "basis": "reported",
+   "source_url": "https://github.com/muruhq/muru/issues/948"
+  },
+  {
+   "step": "If you develop a long-running program that must keep files in /tmp, refresh their timestamps regularly. One project does this every 60 seconds through the open file descriptor.",
+   "risk": "If the program stops refreshing them, the files can age out and be deleted. Holding a lock on a file does not protect it.",
+   "basis": "reported",
+   "source_url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Old files in /tmp would probably pile up, because this daily cleanup would not happen.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/tmp",
+   "note": "The folder it cleans. It is shared by many programs and does not hold data belonging to tmp_cleaner itself.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says tmp_cleaner first appeared in macOS 14.0. In 2017 an Apple engineer described /tmp cleanup as part of the older periodic scripts. Heise reports that Apple removed the periodic tool in macOS 15.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/cachix/devenv/issues/3316",
+   "title": "macOS: background process manager becomes unreachable after 3 days, because tmp_cleaner deletes its pid and config files in /tmp",
+   "site": "GitHub",
+   "date": "2026-10-24",
+   "adds": "Shows the cleanup rule on macOS 27.0.1 and how a background tool fails when its files are deleted.",
+   "quote": "It deletes every regular file under /tmp whose atime, mtime, and ctime are all older than 3 days",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/DeusData/codebase-memory-mcp/pull/2289",
+   "title": "fix(daemon): keep held runtime files fresh and exit when one is lost",
+   "site": "GitHub",
+   "date": "2026-09-21",
+   "adds": "Explains why locked files still get deleted, and gives a merged fix with timing evidence.",
+   "quote": "daily at midnight, or on the next wake if the machine was asleep",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/muruhq/muru/issues/948",
+   "title": "Only sockets under /tmp: macOS's nightly cleaner deletes an instance's registry entry and run files after three days",
+   "site": "GitHub",
+   "date": "2026-11-26",
+   "adds": "Traces lost files to a midnight run and explains the choice to keep only sockets in /tmp.",
+   "quote": "macOS runs /usr/libexec/tmp_cleaner from the launchd job com.apple.tmp_cleaner every day at 00:00",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.joshmedeski.com/posts/understanding-temporary-files-on-macos/",
+   "title": "Understanding Temporary Files on macOS",
+   "site": "joshmedeski.com",
+   "date": null,
+   "adds": "Reads the launchd job's settings and puts the cleaner in the wider context of temporary files on macOS.",
+   "quote": "a launchd daemon called com.apple.tmp_cleaner",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

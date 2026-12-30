@@ -1,0 +1,48 @@
+{
+ "slug": "spotlightknowledged.importer",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What to do with a hot Mac\" (2026-06-26) is about this process (score 0/2). In the comments, a user reports high CPU from the sibling updater, and Howard Oakley explains the updater's role. Quote: spotlightknowledged.updater is responsible for updating the 'knowledge' used for enhancements to Spotlight search.",
+   "url": "https://eclecticlight.co/2026/06/26/what-to-do-with-a-hot-mac/",
+   "verdict": "supported",
+   "why": "The comments hold RalphB's report of high CPU from spotlightknowledged.updater and hoakley's reply with the exact quote. The page never names the importer; the description correctly presents the updater as a sibling.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Can you disable Spotlight and Siri in macOS Tahoe?\" (2026-01-16) is about this process (score 0/2). Tests turning Spotlight off with mdutil and finds the parent spotlightknowledged process still listed. It does not name the importer. Quote: mds, Spotlight and spotlightknowledged are still present in the list of processes.",
+   "url": "https://eclecticlight.co/2026/01/16/can-you-disable-spotlight-and-siri-in-macos-tahoe/",
+   "verdict": "supported",
+   "why": "The article tests mdutil commands and says that mds, Spotlight and spotlightknowledged are still present in the list of processes. The importer does not appear, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"What is spotlightknowledged? Spotlight, explained\" (2026-10-22) is about this process (score 1/2). Covers the parent process and its daily tasks. Lists the importer's launchd file but does not explain it. Quote: /System/Library/LaunchAgents/com.apple.spotlightknowledged.importer.plist",
+   "url": "https://plumby.app/processes/spotlightknowledged",
+   "verdict": "supported",
+   "why": "The page covers the parent spotlightknowledged and its daily scheduled tasks. It lists the importer's launchd plist only as a source and does not explain the importer, as the description says. That is a mere mention, so the score should be 0, not 1.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

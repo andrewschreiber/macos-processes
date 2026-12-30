@@ -1,0 +1,203 @@
+{
+ "slug": "scopedbookmarkagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates and resolves security-scoped bookmarks, which let sandboxed apps reopen files and folders you already gave them access to.",
+ "summary_basis": "documented",
+ "role": "It runs as an agent for the logged-in user, outside the App Sandbox. When an app asks for a security-scoped bookmark, the agent adds a cookie derived from a secret key that belongs to the user. When the app resolves the bookmark later, the agent checks the cookie and issues a new sandbox extension for the file. Apps reach it over the Mach service com.apple.scopedbookmarksagent.xpc.",
+ "features": [
+  "App Sandbox file access",
+  "Open and save panels in some apps",
+  "Apps that remember chosen files and folders",
+  "Login keychain prompts"
+ ],
+ "busy": [
+  {
+   "trigger": "It cannot read its keychain key. On macOS 26.7, one report shows it logging errSecInteractionNotAllowed and retrying every 60 seconds.",
+   "basis": "reported",
+   "source_url": "https://github.com/electron/electron/issues/54736"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "On macOS 15.0 or 15.0.1, if apps fail with \"Failed to retrieve app-scope key\", update macOS. Apple's engineer says the bug was fully resolved in 15.2, 14.7.3 and 13.7.3.",
+   "risk": "Later updates moved the key to another keychain. Some users who went to 13.7.5 or 14.7.5 found that old bookmarks no longer resolved.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/764435?page=2"
+  },
+  {
+   "step": "If the agent hangs on an affected version, log out and back in. An Apple engineer gives this as the remedy for users.",
+   "risk": "Logging out closes all apps, so save your work first. The hang can return until macOS is updated.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/765433"
+  },
+  {
+   "step": "Quit the affected app, quit ScopedBookmarkAgent in Activity Monitor, then open the app again. This was reported for the macOS 15.0 hang.",
+   "risk": "The relief is temporary. Other apps that are creating or resolving bookmarks at that moment can fail.",
+   "basis": "reported",
+   "source_url": "https://blog.eternalstorms.at/2024/10/09/psa-a-bug-in-macos-15-sequoia-is-causing-issues-in-yoink-transloader-and-other-devs-apps/"
+  },
+  {
+   "step": "If an app lost access to its files after an update, choose the file or folder again in that app so that it can make a new bookmark.",
+   "risk": "You must repeat this for each lost item. It does not repair the old bookmarks.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/779247"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps cannot create or resolve security-scoped bookmarks, so they can lose saved access to files and folders.",
+   "basis": "inferred",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/bookmarks.html"
+  },
+  {
+   "what": "Apps that store files as security-scoped bookmarks can stop accepting files. Yoink did this when the agent hung on macOS 15.0.",
+   "basis": "reported",
+   "source_url": "https://blog.eternalstorms.at/2024/10/09/psa-a-bug-in-macos-15-sequoia-is-causing-issues-in-yoink-transloader-and-other-devs-apps/"
+  },
+  {
+   "what": "An app can freeze after you click Open in a file panel if it waits for an agent that does not answer. This was reported for an Electron app.",
+   "basis": "reported",
+   "source_url": "https://github.com/electron/electron/issues/54737"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Keychains/[UUID]/keychain-2.db",
+   "note": "Data protection keychain. It has held the agent's secret key since macOS 15.4, 14.7.5 and 13.7.5. It also holds other keychain items.",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/bookmarks.html"
+  },
+  {
+   "path": "Login keychain item: com.apple.scopedbookmarksagent.xpc",
+   "note": "Where the secret key was stored before March 2025.",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/bookmarks.html"
+  },
+  {
+   "path": "Login keychain item: com.apple.scopedbookmarksagent.xpc.encrypted",
+   "note": "An encrypted copy of the key, seen on newer versions. The source does not know why it exists.",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/bookmarks.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "macOS 15.0 had a bug that could hang the agent if it started while the keychain was locked. Security updates in March 2025 moved its key from the login keychain to the data protection keychain.",
+ "cves": [
+  {
+   "id": "CVE-2025-31191",
+   "component": "CoreServices",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/779247",
+   "title": "Security scoped bookmarks not valid anymore in macOS 14.7.5 / 13.7.5",
+   "site": "Apple Developer Forums",
+   "date": "2025-04",
+   "adds": "An Apple engineer explains the key move, the self-repair logic and why old bookmarks can break.",
+   "quote": "The issues we had with bookmarks in the 14.7.x range were basically caused by issue with ScopedBookmarkAgent accessing the keys",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://mothersruin.com/software/Archaeology/reverse/bookmarks.html",
+   "title": "Bookmarks reverse engineering article",
+   "site": "mothersruin.com",
+   "date": null,
+   "adds": "Detailed account of bookmark contents, the scope cookie, sandbox extensions and key storage.",
+   "quote": "The ScopedBookmarkAgent creates a normal bookmark for the URL, but also calculates a security scope cookie",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape",
+   "title": "Analyzing CVE-2025-31191: A macOS security-scoped bookmarks-based sandbox escape",
+   "site": "Microsoft Security Blog",
+   "date": "2025-05-01",
+   "adds": "The finder's analysis of the flaw, with the Defender alert name for defenders.",
+   "quote": "A new un-sandboxed process called ScopedBookmarkAgent was introduced, which can perform two important tasks",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/764435?page=2",
+   "title": "Creating file bookmarks doesn't work anymore on macOS 15 Sequoia",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "An Apple engineer gives the cause of the hang and the builds that contain the full fix.",
+   "quote": "What you're hitting is bug in \"ScopedBookmarksAgent\" which can cause it hang",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/electron/electron/issues/54737",
+   "title": "[Bug]: macOS showOpenDialog can hang the app after Open even without securityScopedBookmarks",
+   "site": "GitHub",
+   "date": "2026-10-07",
+   "adds": "Stack samples from macOS 26.7 show an app frozen while it waits for the agent.",
+   "quote": "the user's `ScopedBookmarkAgent` kept logging `errSecInteractionNotAllowed`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/765433",
+   "title": "[macOS Sequoia] Sudden surge of \"failed to retrieve app-scope key\" logs and failed URL security scoping",
+   "site": "Apple Developer Forums",
+   "date": "2024-10",
+   "adds": "Shows the exact error text that apps got, with Apple's accepted answer.",
+   "quote": "If you're hitting it regularly during development, you can resolve the issue by killing ScopedBookmarksAgent",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://blog.eternalstorms.at/2024/10/09/psa-a-bug-in-macos-15-sequoia-is-causing-issues-in-yoink-transloader-and-other-devs-apps/",
+   "title": "PSA: A bug in macOS 15 Sequoia is Causing Issues in Yoink, Transloader, and Other Dev's Apps",
+   "site": "Eternal Storms Software Blog",
+   "date": "2024-10-09",
+   "adds": "Describes the symptoms and workaround for app users, from an affected developer.",
+   "quote": "Using Activity Monitor.app, quit the ScopedBookmarkAgent process.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://groups.google.com/g/de.comp.sys.mac.misc/c/YRYRusuzJL0",
+   "title": "ScopedBookmarkAgent wants to use the \"login\" keychain",
+   "site": "Google Groups (de.comp.sys.mac.misc)",
+   "date": "2015-06-14",
+   "adds": "Old German thread on repeated keychain prompts in Preview on Mavericks. No lasting fix was found.",
+   "quote": "ScopedBookmarkAgent wants to use the \"login\" keychain",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

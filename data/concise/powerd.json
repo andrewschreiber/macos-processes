@@ -1,0 +1,85 @@
+{
+ "slug": "powerd",
+ "pairs": [
+  [
+   "Manages the Mac's energy preferences. It is involved in sleep, scheduled wake events, battery status and power modes.",
+   "Manages energy preferences and is involved in sleep, scheduled wake events, battery status and power modes."
+  ],
+  [
+   "Apple's man page calls powerd the daemon that manages Energy Preferences. launchd runs it as root and keeps it alive. Its Mach services cover power management control and Low Power Mode. In the output of pmset, powerd can appear as the process that prevents sleep while the display is on, even when another app is what keeps the display awake.",
+   "launchd runs it as root and keeps it alive, and its Mach services cover power management control and Low Power Mode. In pmset output, powerd can appear as the process preventing sleep while the display is on, even when another app keeps the display awake."
+  ],
+  [
+   "Seeing \\\"sleep prevented by powerd\\\" while the display is on is not a fault by itself. If the display never sleeps, run pmset -g assertions and look for the app that holds the display awake.",
+   "\"Sleep prevented by powerd\" while the display is on is not a fault by itself. If the display never sleeps, run pmset -g assertions to find the app responsible."
+  ],
+  [
+   "A connected UPS. One 2020 log study found that UPS polling, which involves powerd, continues while the Mac sleeps.",
+   "A connected UPS. One 2020 log study found that UPS polling, which involves powerd, continues during sleep."
+  ],
+  [
+   "If the Mac will not sleep, run pmset -g assertions. Find the app that prevents display sleep and quit that app, not powerd.",
+   "If the Mac will not sleep, run pmset -g assertions and quit the app that prevents display sleep, not powerd."
+  ],
+  [
+   "Quitting the app ends its current work, such as a call, playback or a download.",
+   "Ends the app's current work, such as a call, playback or a download."
+  ],
+  [
+   "Removes all scheduled power events, including ones you or an app need.",
+   "Removes all scheduled power events, including needed ones."
+  ],
+  [
+   "Cancels your repeating sleep, shutdown, wake and power on events. Note them first so that you can set them again.",
+   "Cancels repeating sleep, shutdown, wake and power on events, so note them first."
+  ],
+  [
+   "Energy preferences, such as sleep timers and power modes, would probably not be applied or updated.",
+   "Sleep timers, power modes and other energy preferences would probably not be applied or updated."
+  ],
+  [
+   "Apps and tools that use its power management services would probably lose contact with them until launchd starts it again.",
+   "Apps and tools using its power management services would probably lose contact until launchd restarts it."
+  ],
+  [
+   "System-wide energy settings. Both pmset and System Settings change this file.",
+   "System-wide energy settings, changed by both pmset and System Settings."
+  ],
+  [
+   "Scheduled power on and off events, stored separately from the energy settings.",
+   "Scheduled power on and off events."
+  ],
+  [
+   "Sets Energy Saver options for desktop Macs, such as the system, display and disk sleep timers.",
+   "Sets Energy Saver options for desktop Macs, such as system, display and disk sleep timers."
+  ],
+  [
+   "Sets Energy Saver options for laptops on battery. A matching key, com.apple.EnergySaver.portable.ACPower, covers AC power.",
+   "Sets Energy Saver options for laptops on battery; com.apple.EnergySaver.portable.ACPower covers AC power."
+  ],
+  [
+   "Sets the schedule for turning the Mac on or off.",
+   "Schedules turning the Mac on or off."
+  ],
+  [
+   "Thread about constant powerd CPU use, with a Console log and user workarounds such as clearing scheduled power events.",
+   "Thread about constant CPU use, with a Console log and user workarounds."
+  ],
+  [
+   "Traces a sleep block that names powerd back to a stuck assertion in the Phone app.",
+   "Traces a sleep block naming powerd to a stuck assertion in the Phone app."
+  ],
+  [
+   "Ties CVE-2020-10007 to the powerd daemon, which Apple's advisory lists only as Power Management.",
+   "Ties CVE-2020-10007 to powerd, which Apple's advisory lists only as Power Management."
+  ],
+  [
+   "Shows log entries from powerd and ioupsd on a sleeping Mac with a UPS.",
+   "Shows powerd and ioupsd log entries on a sleeping Mac with a UPS."
+  ],
+  [
+   "Short introduction for general readers. Its troubleshooting advice is old and generic.",
+   "Short general introduction with old, generic troubleshooting advice."
+  ]
+ ]
+}

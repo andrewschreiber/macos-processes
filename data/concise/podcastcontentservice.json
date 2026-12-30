@@ -1,0 +1,29 @@
+{
+ "slug": "podcastcontentservice",
+ "pairs": [
+  [
+   "Probably a background helper for the Podcasts app that handles podcast content. One user reports that it downloads episodes and ads. Apple does not document it.",
+   "Probably a background helper for podcast content in the Podcasts app; one user reports it downloads episodes and ads."
+  ],
+  [
+   "It is an XPC service inside Apple's private PodcastServices framework. It links the PodcastsFoundation, iTunesLibrary, CoreData and AVFoundation frameworks, and it has an entitlement for Apple's media library service. A MacRumors user on macOS Sonoma reported that it starts when Podcasts opens and keeps running after the app quits. Apple has no man page for it, so its exact duties are not confirmed.",
+   "This XPC service in Apple's private PodcastServices framework links PodcastsFoundation, iTunesLibrary, CoreData and AVFoundation, and has an entitlement for Apple's media library service. Apple does not document it and has no man page for it, so its exact duties are not confirmed."
+  ],
+  [
+   "One user on macOS Sonoma saw it start with the Podcasts app and stay running after the app quit. By that report, its presence with Podcasts closed is not unusual in itself.",
+   "One MacRumors user on macOS Sonoma reported that it starts with Podcasts and keeps running after the app quits, so by that report its presence alone is not unusual."
+  ],
+  [
+   "Podcast downloads. A MacRumors user believed this process does the downloading for the Podcasts app, in a thread about ads downloaded while the app was not in use.",
+   "Podcast downloads, which a MacRumors user believed this process handles, in a thread about ads downloaded while the app was not in use."
+  ],
+  [
+   "If it seems busy with downloads, open Podcasts > Settings > General and turn off automatic downloads in the Automatically Download menu. That this reduces the work of this process is an inference.",
+   "If it seems busy with downloads, turn off automatic downloads in Podcasts > Settings > General, in the Automatically Download menu. That this reduces its work is an inference."
+  ],
+  [
+   "New episodes of followed shows no longer download by themselves, so they are not ready for offline listening.",
+   "New episodes of followed shows no longer download automatically for offline listening."
+  ]
+ ]
+}

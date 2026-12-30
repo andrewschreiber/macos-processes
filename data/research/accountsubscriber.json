@@ -1,0 +1,75 @@
+{
+ "slug": "accountsubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably sets up and updates the Mail, Calendar, Contacts and Exchange accounts that an organization assigns to a Mac through declarative device management.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements include a remote management subscriber right and access to all accounts, and it links the Accounts, AddressBook and ExchangeWebServices frameworks. That fits the account configurations in Apple's declarative device management, but no Apple page found names this process. Its persona entitlements suggest that it can work with separate user contexts, such as managed and personal data.",
+ "features": [
+  "Device management (MDM)",
+  "Managed Exchange accounts",
+  "Managed Calendar accounts",
+  "Managed Contacts accounts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Accounts assigned by declarative device management would probably not be added, updated or removed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.account.exchange",
+   "effect": "Declaration that configures an Exchange account, on macOS 13 and later. The link to this process is inferred.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/accountexchange.md"
+  },
+  {
+   "key": "com.apple.configuration.account.caldav",
+   "effect": "Declaration that configures a Calendar account, on macOS 13 and later. The link to this process is inferred.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/accountcaldav.md"
+  },
+  {
+   "key": "com.apple.configuration.account.carddav",
+   "effect": "Declaration that configures a Contacts account, on macOS 13 and later. The link to this process is inferred.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/accountcarddav.md"
+  }
+ ],
+ "history": "An Apple Community thread from December 2022 already discusses this process on a Mac. No source found says which macOS version introduced it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/254473419",
+   "title": "AccountScubcriber Process and User _ rmd",
+   "site": "Apple Community",
+   "date": "2022-12-17",
+   "adds": "A user asks about the process and the _rmd user. A reply says both are part of macOS.",
+   "quote": "AccountSubscriber is part of macOS, as is the _rmd user.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/auto-mobile-oss/simee/issues/199",
+   "title": "ios: a data-driven slim profile: measure which daemons cost a clone's settle and disable the safe ones",
+   "site": "GitHub",
+   "date": "2026-11-28",
+   "adds": "iOS 27.2 test measurements, not macOS. Lists it as a remotemanagementd subscriber and records its CPU time after boot.",
+   "quote": "The remotemanagementd subscribers that were running: AccountSubscriber 2.0",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

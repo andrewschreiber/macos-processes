@@ -1,0 +1,38 @@
+{
+ "slug": "autofillpanelservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the system AutoFill panel, which offers saved passwords, contact details and payment cards for text fields in apps.",
+ "summary_basis": "inferred",
+ "role": "It is an app bundle inside Apple's private AutoFillUI framework. A launchd agent, com.apple.AutoFillPanel, runs it as the logged-in user and offers the Mach service com.apple.rti-autofill. Its entitlements cover contacts, payment cards, keychain groups, authentication and a private AutoFill panel right, so access to that kind of data fits its apparent job. No Apple page or public report that names this process was found.",
+ "features": [
+  "AutoFill in app text fields",
+  "Saved passwords and passkeys",
+  "Contact AutoFill",
+  "Payment card AutoFill"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This turns off password and passkey AutoFill. No source confirms that it stops this process or turns off contact and card AutoFill.",
+ "breaks": [
+  {
+   "what": "The AutoFill panel for passwords, contacts or cards in app text fields would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowPasswordAutoFill (com.apple.applicationaccess)",
+   "effect": "If false, turns off prompts to use saved passwords in Safari or apps, and strong password suggestions. Does not block contact and card AutoFill in Safari. Apple does not name this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

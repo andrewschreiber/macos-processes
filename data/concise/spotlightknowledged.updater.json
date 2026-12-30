@@ -1,0 +1,37 @@
+{
+ "slug": "spotlightknowledged.updater",
+ "pairs": [
+  [
+   "Updates the \"knowledge\" that macOS uses for enhancements to Spotlight search. It runs in the background as the logged-in user.",
+   "Updates the \"knowledge\" macOS uses for Spotlight search enhancements, running in the background as the logged-in user."
+  ],
+  [
+   "Its launchd job is a per-user agent. The job also registers the Mach service com.apple.spotlightknowledged, so other processes that look up that name reach this job. A second service name and an entitlement refer to CacheDelete, so it probably takes part in macOS's clearing of purgeable data. Its entitlements also cover Spotlight storage, Core Spotlight search and Apple's private intelligence platform, but Apple does not publicly explain how it uses them.",
+   "A second service name and an entitlement of its per-user launchd agent refer to CacheDelete, so it probably takes part in clearing purgeable data. Its entitlements also cover Spotlight storage, Core Spotlight search and Apple's private intelligence platform, but Apple does not publicly explain their use."
+  ],
+  [
+   "Scheduled Spotlight knowledge work. Howard Oakley lists several parts of com.apple.spotlightknowledged among Core Spotlight background services, some of which are not allowed on battery. He does not name the updater there.",
+   "Scheduled Spotlight knowledge work. Howard Oakley lists parts of com.apple.spotlightknowledged, but not the updater by name, among Core Spotlight background services, some not allowed on battery."
+  ],
+  [
+   "Unexplained activity on macOS Tahoe. One M1 MacBook Pro user saw about 40% CPU, and briefly 89%. No cause was found.",
+   "Unexplained activity on macOS Tahoe: one M1 MacBook Pro user saw about 40% CPU, briefly 89%, with no cause found."
+  ],
+  [
+   "Processes that look up the Mach service com.apple.spotlightknowledged would probably fail to connect, because this job registers that name.",
+   "Processes that look up the Mach service com.apple.spotlightknowledged, which this job registers, would probably fail to connect."
+  ],
+  [
+   "The knowledge data behind Spotlight's search enhancements would probably stop being updated.",
+   "Spotlight's knowledge data would probably stop being updated."
+  ],
+  [
+   "The comments hold a user's high CPU report and Howard Oakley's reply on what the process does.",
+   "Comments include a user's high CPU report and Howard Oakley's reply on what the process does."
+  ],
+  [
+   "Tests how far Spotlight can be turned off, and finds the related spotlightknowledged process still listed afterward.",
+   "Tests how far Spotlight can be turned off; the related spotlightknowledged process is still listed afterward."
+  ]
+ ]
+}

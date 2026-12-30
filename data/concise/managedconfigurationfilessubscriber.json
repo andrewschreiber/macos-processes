@@ -1,0 +1,65 @@
+{
+ "slug": "managedconfigurationfilessubscriber",
+ "pairs": [
+  [
+   "Probably applies two kinds of settings that an organization sends to a managed Mac: configuration files for built-in services such as sshd and sudo, and managed background tasks.",
+   "Probably applies an organization's configuration files for services such as sshd and sudo, and its background tasks, to a managed Mac."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework, and its entitlements mark it as a remote management subscriber. Strings in a copy of the binary analyzed in 2025 name the declaration models for service configuration files and for background tasks. Its entitlements also cover ManagedConfigurationFiles storage and background task management. Apple documents both declaration types for supervised Macs, but no Apple page found names this process.",
+   "An XPC service in Apple's private RemoteManagement framework, its entitlements mark it as a remote management subscriber and cover ManagedConfigurationFiles storage and background task management. Strings in a binary analyzed in 2025 name both declaration models, but no Apple page found names this process."
+  ],
+  [
+   "Apple lists the service configuration files declaration from macOS 14.0 and the background tasks declaration from macOS 15.0. No source found says when this process first appeared.",
+   "Apple lists the service configuration files declaration from macOS 14.0 and background tasks from macOS 15.0. No source found says when this process first appeared."
+  ],
+  [
+   "Probably when a service configuration files declaration is applied or updated. Apple says the device then downloads a zip archive and expands it into a service-specific location.",
+   "Probably when a service configuration files declaration is applied or updated: Apple says the device downloads a zip archive and expands it into a service-specific location."
+  ],
+  [
+   "Probably when a background tasks declaration changes. Apple says the device then kills and restarts the running tasks associated with it.",
+   "Probably when a background tasks declaration changes: Apple says the device kills and restarts the associated running tasks."
+  ],
+  [
+   "If a managed service file has no effect, have the MDM admin check the service identifier and the zip layout. SimpleMDM says a wrong one can still show as installed but not work.",
+   "If a managed service file has no effect, have the MDM admin check the service identifier and zip layout. SimpleMDM says a wrong one can show as installed but not work."
+  ],
+  [
+   "The managed files take precedence over the built-in settings. A wrong file may change how sshd, sudo or PAM behaves.",
+   "Managed files override built-in settings; a wrong one may change how sshd, sudo or PAM behaves."
+  ],
+  [
+   "Probably, new or changed service configuration files from the MDM server would not be applied or removed.",
+   "Probably, service configuration files from the MDM server would not be applied, updated or removed."
+  ],
+  [
+   "Probably, managed background tasks from the MDM server would not be installed or updated.",
+   "Probably, managed background tasks would not be installed or updated."
+  ],
+  [
+   "Deployed service configuration files, under a path that ends in the service identifier. SimpleMDM calls the location tamper-proof.",
+   "Deployed service configuration files, in a path ending in the service identifier. SimpleMDM calls it tamper-proof."
+  ],
+  [
+   "Declaration, not a profile key. Delivers managed configuration files for a service, named by ServiceType, from a zip archive. Needs macOS 14 or later and supervision.",
+   "Declaration, not a profile key. Delivers a zip archive of configuration files for the service named by ServiceType. Needs macOS 14 or later and supervision."
+  ],
+  [
+   "Declaration, not a profile key. Delivers executables, launchd configuration files or both for managed background tasks. Needs macOS 15 or later and supervision.",
+   "Declaration, not a profile key. Delivers executables, launchd configuration files or both. Needs macOS 15 or later and supervision."
+  ],
+  [
+   "Shows how admins can extend managed files to third-party tools, with storage path, permissions and caveats.",
+   "Extending managed files to third-party tools, with storage path, permissions and caveats."
+  ],
+  [
+   "Walks through building the zip, choosing the service identifier and checking the declaration on the Mac.",
+   "Building the zip, choosing the service identifier and checking the declaration on the Mac."
+  ],
+  [
+   "Sandbox report on a copy of this binary, with a clean verdict and extracted strings.",
+   "Sandbox report on a copy of this binary: clean verdict and extracted strings."
+  ]
+ ]
+}

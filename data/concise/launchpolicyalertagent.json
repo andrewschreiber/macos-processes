@@ -1,0 +1,73 @@
+{
+ "slug": "launchpolicyalertagent",
+ "pairs": [
+  [
+   "Shows the alert that tells you your organization has blocked an app or binary on a managed Mac.",
+   "Shows the alert that your organization has blocked an app or binary on a managed Mac."
+  ],
+  [
+   "It is the messenger, not the part that blocks. In published logs from a macOS 27 test, managedeventsd denied the launch and sent the alert to this agent, which displayed it in the user's session. Apple documents the feature and its alert, but the Apple pages checked do not name this process. Its entitlements also give it access to background task management data, and no source found explains why.",
+   "Apple documents the feature and its alert, but the Apple pages checked do not name this process. Its entitlements also give it access to background task management data, and no source found explains why."
+  ],
+  [
+   "Apple lists the app settings configuration behind these alerts as available from macOS 27.0. No source found says when this process itself first appeared.",
+   "Apple lists the app settings configuration behind these alerts as available from macOS 27.0; no source found says when this process first appeared."
+  ],
+  [
+   "A user opens an app or binary that the organization's policy denies, and the agent has an alert to show.",
+   "A user opens an app or binary that the organization's policy denies."
+  ],
+  [
+   "If an app you need is blocked, ask the administrator to review the policy. In an allow list, the missing binary needs a rule with its Team ID or CDHash. A deny rule wins over an allow rule.",
+   "If an app you need is blocked, ask the administrator to review the policy. An allow list needs a rule with the binary's Team ID or CDHash, and a deny rule wins over an allow rule."
+  ],
+  [
+   "A broad rule, such as a whole Team ID, allows more software than the one app.",
+   "A broad rule, such as a whole Team ID, allows more software."
+  ],
+  [
+   "To find what was blocked, an administrator can search the unified log with log show for the category LaunchPolicy and the word DENIED. Each line gives the process ID and binary path.",
+   "To find what was blocked, an administrator can search the unified log with log show for the category LaunchPolicy and the word DENIED, which gives the process ID and binary path."
+  ],
+  [
+   "Reading the log changes nothing, but the output can reveal which software the user runs.",
+   "Changes nothing, but the output can reveal which software the user runs."
+  ],
+  [
+   "If a new policy blocks too much, the administrator can remove its assignment in the device management service and sync the Mac.",
+   "If a new policy blocks too much, the administrator can unassign it in the device management service and sync the Mac."
+  ],
+  [
+   "The Mac loses that app control policy until a corrected one is assigned.",
+   "No app control from that policy until a corrected one is assigned."
+  ],
+  [
+   "The alert about a blocked app would probably not appear. The block itself would probably still apply, because managedeventsd makes that decision.",
+   "The alert would probably not appear, but the block would probably still apply, because managedeventsd makes that decision."
+  ],
+  [
+   "Stops listed binaries from launching and quits them if they are running. The user sees an alert. Needs a supervised Mac with macOS 27.",
+   "Stops listed binaries from launching, quits running ones, and alerts the user. Needs a supervised Mac with macOS 27."
+  ],
+  [
+   "Lets only listed binaries and essential system binaries run. Others are stopped from launching and quit if they are running.",
+   "Lets only listed and essential system binaries run; others are stopped from launching and quit if running."
+  ],
+  [
+   "Automatically allows managed apps when AllowedBinaries is also set. It does not change the policy when used alone.",
+   "Automatically allows managed apps when AllowedBinaries is also set; has no effect alone."
+  ],
+  [
+   "Names this process in real logs and traces a block from policy decision to alert.",
+   "Names this process in real logs and traces a block from decision to alert."
+  ],
+  [
+   "Apple's explanation of the decision steps and the built-in core policy. It does not name this process.",
+   "Apple's explanation of the decision steps and built-in core policy, without naming this process."
+  ],
+  [
+   "Shows how to write rules and read signing details with codesign. It does not name this process.",
+   "Shows how to write rules and read signing details with codesign, without naming this process."
+  ]
+ ]
+}

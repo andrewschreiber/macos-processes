@@ -1,0 +1,74 @@
+{
+ "slug": "seedusaged",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Feedback Assistant opens at first login on Macs made from a deployment image, build the image on a Mac that runs the public release, not a beta. An administrator reported this for OS X Yosemite. Risk: The image must be built again. The report is from 2014 and may not match current macOS.",
+   "url": "https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/",
+   "verdict": "supported",
+   "why": "The October 2014 post says the problem can be avoided by building the 14A389 release image on a 14A389 machine, after the author's image was built on a Mac running a beta. The author rests this on a couple of tests and notes that others did not see the issue on Developer Preview builds. The claim is worded as one administrator's report.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchAgents/com.apple.appleseed.seedusaged.plist: Launch agent that starts the process.",
+   "url": "https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/",
+   "verdict": "supported",
+   "why": "The post gives /System/Library/LaunchAgents/com.apple.appleseed.seedusaged.plist as the LaunchAgent that starts the seedusaged helper inside Feedback Assistant.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/System/Library/LaunchAgents/com.apple.appleseed.seedusaged.postinstall.plist: Second launch agent, listed on macOS 10.15.",
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26?permalink_comment_id=4419893",
+   "verdict": "supported",
+   "why": "The gist, auto-generated on macOS 10.15, lists com.apple.appleseed.seedusaged.postinstall with this exact path in its LaunchAgents section, next to the main seedusaged agent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Yosemite deployment images and (Beta) Feedback Assistant\" (2014-10-17) is about this process (score 1/2). Traces an unexpected Feedback Assistant launch at login to this agent and names the preference key it sets. Quote: this app gets launched by a LaunchAgent at",
+   "url": "https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/",
+   "verdict": "supported",
+   "why": "The page has the quoted phrase, traces the unexpected launch to the seedusaged LaunchAgent, and names the Autolaunched key that is set on first launch. Title and date match. The process is one part of a wider post on deployment images.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"OS X Beta Seed Program\" (2014-04-25) is about this process (score 0/2). Early look at the beta seed program setup. The author leaves the purpose of seedusaged open. Quote: /System/Library/CoreServices/Feedback Assistant.app/Contents/Library/LaunchServices/seedusaged",
+   "url": "https://pikeralpha.wordpress.com/2014/04/25/os-x-beta-seed-program/",
+   "verdict": "supported",
+   "why": "The April 25, 2014 post contains the quoted path and says that what this daemon does is TBD at a later time. It mentions the process only once.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "reportcrash",
+ "pairs": [
+  [
+   "Creates crash reports. When an app or background process crashes, macOS starts ReportCrash to analyze it and save a report to disk.",
+   "Analyzes crashes of apps and background processes and saves a report to disk."
+  ],
+  [
+   "launchd starts it when a crash is detected. One copy runs as the logged-in user and handles that user's apps. A second copy runs as root and handles daemons and other privileged processes. If one process has too many saved reports, the older ones are removed to save disk space.",
+   "launchd runs one copy as the logged-in user for that user's apps and another as root for daemons and other privileged processes. If one process has too many saved reports, the older ones are removed to save disk space."
+  ],
+  [
+   "It is started when a crash is detected, so a short run after a crash is expected. If it keeps coming back, another process is probably crashing repeatedly. The newest reports in the DiagnosticReports folders name that process.",
+   "A short run after a crash is expected. If it keeps coming back, another process is probably crashing repeatedly; the newest reports in the DiagnosticReports folders name it."
+  ],
+  [
+   "The man page gives: launchctl unload -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist, and with sudo, the same for /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist. Use load to undo. The page dates from 2007, and we have not confirmed the commands on current macOS.",
+   "The 2007 man page gives: launchctl unload -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist, and with sudo, the same for /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist. Use load to undo. We have not confirmed the commands on current macOS."
+  ],
+  [
+   "The man page says a separate process, SubmitDiagInfo, sends crash reports to Apple. We found no source that describes network connections made by ReportCrash itself.",
+   "The man page says a separate process, SubmitDiagInfo, sends crash reports to Apple. We found no source describing network connections by ReportCrash itself."
+  ],
+  [
+   "An app or background process crashes. ReportCrash then analyzes it and writes a report.",
+   "An app or background process crashes."
+  ],
+  [
+   "A process crashes, starts again and crashes again, so ReportCrash keeps being started.",
+   "A process keeps crashing and restarting, so ReportCrash keeps being started."
+  ],
+  [
+   "The iOS 26.1 Simulator in Xcode 26.1. One user reported 60 to 160% CPU. Another suspected that the process that loads the simulator's background image was crashing repeatedly.",
+   "The iOS 26.1 Simulator in Xcode 26.1. One user reported 60 to 160% CPU; another suspected repeated crashes of the process that loads the simulator's background image."
+  ],
+  [
+   "Open Console, select Crash Reports, and look for a process name that repeats. Update, repair or remove the software that owns that process.",
+   "In Console, select Crash Reports and look for a process name that repeats. Update, repair or remove the software that owns it."
+  ],
+  [
+   "Reading reports changes nothing. Removing the software also removes its features.",
+   "Removing the software also removes its features."
+  ],
+  [
+   "For the iOS 26.1 Simulator case, try the current build of the simulator runtime. A commenter said a resubmitted runtime resolved the MercuryPosterExtension issue.",
+   "For the iOS 26.1 Simulator, try the current simulator runtime build. A commenter said a resubmitted runtime resolved the MercuryPosterExtension issue."
+  ],
+  [
+   "The report comes from one person and does not mention ReportCrash, so it may not lower the load.",
+   "May not lower the load: the report is from one person and does not mention ReportCrash."
+  ],
+  [
+   "New crash reports are not saved to disk, so developers lose reports that help them diagnose crashes.",
+   "New crash reports are not saved, so developers lose help in diagnosing crashes."
+  ],
+  [
+   "The dialog that says an app quit unexpectedly, and offers to reopen it or send a report to Apple, may not appear.",
+   "The dialog that says an app quit unexpectedly and offers to reopen it or send a report to Apple may not appear."
+  ],
+  [
+   "Security teams lose crash reports as evidence when they investigate a Mac.",
+   "Security teams lose crash reports as evidence."
+  ],
+  [
+   "Crash reports for apps and other processes of the logged-in user.",
+   "Crash reports for the logged-in user's processes."
+  ],
+  [
+   "Crash reports for daemons and privileged processes. Only admin users can read them.",
+   "Crash reports for daemons and privileged processes, readable only by admin users."
+  ],
+  [
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. The key's description does not say that it stops ReportCrash from saving reports locally.",
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. The key's description does not say it stops ReportCrash from saving reports locally."
+  ],
+  [
+   "Shows how ReportCrash and Problem Reporter fit together, and how to get notifications instead of dialogs.",
+   "Shows how ReportCrash and Problem Reporter fit together and how to get notifications instead of dialogs."
+  ]
+ ]
+}

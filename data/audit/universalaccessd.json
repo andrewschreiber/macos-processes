@@ -1,0 +1,113 @@
+{
+ "slug": "universalaccessd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On macOS Sonoma, bringing another window to the front or switching apps set off CPU bursts of a few seconds. The author saw it get worse in 14.4.",
+   "url": "https://eclecticlight.co/2024/03/19/is-there-a-problem-in-sonomas-universalaccessd/",
+   "verdict": "supported",
+   "why": "The article says CPU goes over 100% for a few seconds when another window is brought to the front, and it also tested app switching in Stage Manager. In the comments the author says it became significantly worse with 14.4.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Custom pointer size and color settings were linked to memory growth by a user in a thread from the Monterey period.",
+   "url": "https://forums.macrumors.com/threads/universalaccessd-high-memory-usage.2319150",
+   "verdict": "unreachable",
+   "why": "The forum returned HTTP 403 on two attempts, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Repeated zooming in and out of the screen was reported to make its memory use grow.",
+   "url": "https://forums.macrumors.com/threads/universalaccessd-high-memory-usage.2319150",
+   "verdict": "unreachable",
+   "why": "The forum returned HTTP 403 on two attempts, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If its memory keeps growing and you use a custom pointer, go to System Settings > Accessibility > Display. Set the pointer size to normal and reset the pointer colors. Then log out and back in. Risk: You lose your custom pointer, which may be harder to see. The evidence is one user's report from the Monterey period, so it may not help on newer versions.",
+   "url": "https://forums.macrumors.com/threads/universalaccessd-high-memory-usage.2319150",
+   "verdict": "unreachable",
+   "why": "The forum returned HTTP 403 on two attempts, so neither the steps nor the user report could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.universalaccess: closeViewHotkeysEnabled: Turns on the keyboard shortcuts for Zoom. It configures the feature, not the process itself.",
+   "url": "https://atlc-prod-rno.apple.com/story/250015089",
+   "verdict": "supported",
+   "why": "The Apple page lists closeViewHotkeysEnabled in the com.apple.universalaccess payload for macOS: if true, it enables \"Use keyboard shortcuts\" in the Zoom options.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.universalaccess: mouseDriverCursorSize: Sets the pointer size. It configures the feature, not the process itself.",
+   "url": "https://atlc-prod-rno.apple.com/story/250015089",
+   "verdict": "supported",
+   "why": "The Apple page lists mouseDriverCursorSize for Mac as \"The size of the cursor.\"",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.universalaccess: stickyKey: Turns on Sticky Keys. It configures the feature, not the process itself.",
+   "url": "https://atlc-prod-rno.apple.com/story/250015089",
+   "verdict": "supported",
+   "why": "The Apple page lists stickyKey for Mac: if true, it enables Sticky Keys in the Keyboard options.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Is there a problem in Sonoma's universalaccessd?\" (2024-03-19) is about this process (score 2/2). Shows the log messages that come with the CPU bursts. Readers add reports from other Macs. No confirmed fix. Quote: These occur in barrages of tens of thousands but only when universalaccessd is taking high CPU %.",
+   "url": "https://eclecticlight.co/2024/03/19/is-there-a-problem-in-sonomas-universalaccessd/",
+   "verdict": "supported",
+   "why": "The article is about this process, contains the quoted sentence and shows the log messages. Readers report the same on other Macs, and the author says the problem does not seem to go away.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

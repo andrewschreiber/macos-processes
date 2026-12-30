@@ -1,0 +1,57 @@
+{
+ "slug": "axvisualsupportagent",
+ "pairs": [
+  [
+   "Accessibility agent that reportedly owns the macOS 27.3 menu bar icon for apps controlling other apps. It probably also supports visual and spoken accessibility features.",
+   "Accessibility agent that reportedly owns the macOS 27.3 menu bar icon for apps controlling other apps."
+  ],
+  [
+   "User reports of this process go back to macOS Catalina. Apple says macOS 27.3 added the lasting indicator for System & App Protection Override, which third-party developers tie to this agent.",
+   "User reports go back to macOS Catalina. Apple says macOS 27.3 added the lasting indicator for System & App Protection Override, which third-party developers tie to this agent."
+  ],
+  [
+   "On macOS 27.3, a lasting indicator is expected while apps actively use System & App Protection Override access. Apple says this includes apps granted access by device management.",
+   "On macOS 27.3, a lasting indicator is expected while apps, including those Apple says are granted access by device management, actively use System & App Protection Override."
+  ],
+  [
+   "A MacBook Air M2 owner reported about 1 GB of memory used by this process. No cause was confirmed.",
+   "One MacBook Air M2 owner reported about 1 GB of memory use, with no confirmed cause."
+  ],
+  [
+   "A user on macOS Catalina reported memory use that grew slowly over about a week of uptime. The user linked it to the zoom keyboard shortcuts setting.",
+   "One macOS Catalina user reported memory growing slowly over about a week of uptime and linked it to the zoom keyboard shortcuts setting."
+  ],
+  [
+   "It can send accessibility text queries to other apps. Logs on macOS 26.6.2 show such a query timing out as an Electron app crashed.",
+   "It can send accessibility text queries to other apps; macOS 26.6.2 logs show one timing out as an Electron app crashed."
+  ],
+  [
+   "To review which apps can control other apps, open System Settings > Privacy & Security > System & App Protection Override. Remove any app that should not have this access.",
+   "In System Settings > Privacy & Security > System & App Protection Override, remove any app that should not control other apps."
+  ],
+  [
+   "Apple warns that an app might not work as expected after you remove its access.",
+   "Apple warns that the app might not work as expected."
+  ],
+  [
+   "If memory keeps growing, check whether \"Use keyboard shortcuts to zoom\" is on in the Accessibility zoom settings, and test with it off. One Catalina user linked this setting to the process.",
+   "If memory keeps growing, test with \"Use keyboard shortcuts to zoom\" off in the Accessibility zoom settings."
+  ],
+  [
+   "The menu bar indicator for apps that use System & App Protection Override would probably not appear, so you could miss that one app is controlling another.",
+   "The System & App Protection Override indicator would probably not appear, so you could miss one app controlling another."
+  ],
+  [
+   "Keyboard shortcuts for spoken text may stop working. The launchd job provides a Mach service named com.apple.speech.synthesis.SpeakingHotKeyPort.",
+   "Keyboard shortcuts for spoken text may stop working, as the launchd job provides the Mach service com.apple.speech.synthesis.SpeakingHotKeyPort."
+  ],
+  [
+   "Log lines show the agent querying text in an Electron app as it crashed. The root cause was not established.",
+   "Logs show the agent querying text in an Electron app as it crashed; the root cause was not established."
+  ],
+  [
+   "An EtreCheck report lists five crashes of the agent in September 2025. No fix for them is given.",
+   "An EtreCheck report lists five crashes of the agent in September 2025, with no fix given."
+  ]
+ ]
+}

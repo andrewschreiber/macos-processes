@@ -1,0 +1,33 @@
+{
+ "slug": "generativeexperiencessafetyinferenceprovider",
+ "pairs": [
+  [
+   "Probably runs the safety models that check requests to Apple Intelligence, and perhaps the results, for harmful or sensitive content.",
+   "Probably runs the safety models that check Apple Intelligence requests, and perhaps results, for harmful or sensitive content."
+  ],
+  [
+   "It is a system extension built on ExtensionFoundation, not a launchd job of its own. It links Apple's private ModelManagerServices and GenerativeExperiencesRuntime frameworks, and its entitlements cover the model catalog and generative model assets. Apple documents guardrails that check both the prompt and the output of its on-device models, but the page does not name the process that does this work. An independent analysis of macOS 27.0.1 describes a separate safety process with a text safety classifier and an image guard, without giving this process name.",
+   "It is an ExtensionFoundation system extension, not a launchd job, that links Apple's private ModelManagerServices and GenerativeExperiencesRuntime frameworks and has entitlements for the model catalog and generative model assets. An independent analysis of macOS 27.0.1 describes a separate safety process with a text safety classifier and an image guard, without giving this process name."
+  ],
+  [
+   "It predates macOS 27. A third-party code repository with data current to June 28, 2025 already names this extension at the same path.",
+   "It predates macOS 27: a third-party code repository with data current to June 28, 2025 names it at the same path."
+  ],
+  [
+   "One author measured about 675 MiB for the on-device safety process shortly after a long request, on an M3 Max with macOS 27.0.1. The article does not give the process name, so the match to this process is likely but not confirmed.",
+   "One author measured about 675 MiB for the on-device safety process shortly after a long request, on an M3 Max with macOS 27.0.1. The article does not name the process, so the match is likely but not confirmed."
+  ],
+  [
+   "Probably when an app or system feature sends a request to an on-device Apple model, because Apple's guardrails check the prompt and the output.",
+   "Probably when an app or system feature sends a request to an on-device Apple model."
+  ],
+  [
+   "Probably on-device Apple Intelligence requests that need a guardrail check. How they behave without this process is not known.",
+   "Probably on-device Apple Intelligence requests that need a guardrail check; how they behave without it is not known."
+  ],
+  [
+   "Measures the memory of the safety process and describes its two models, using system logs and Apple's own tools.",
+   "Measures the safety process's memory and describes its two models, using system logs and Apple's own tools."
+  ]
+ ]
+}

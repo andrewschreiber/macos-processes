@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.sbd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A Secure Backup run. The Eclectic Light Company cites Apple for a once-daily schedule, and saw a run start shortly after login on a Mac.",
+   "url": "https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/",
+   "verdict": "overstated",
+   "why": "The page says Apple states Secure Backup is run once daily, but the author saw the run shortly after starting the Mac up, not after login.",
+   "fix": "A Secure Backup run. The Eclectic Light Company cites Apple for a once-daily schedule, and saw a run shortly after a Mac started up.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Very high memory use, reported in an old MacRumors thread as a memory leak. It is not known whether current macOS versions are affected.",
+   "url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on two attempts, so the content could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If its memory use keeps growing, turn off iCloud Keychain in System Settings. One user in an old MacRumors thread said this ended the problem. Risk: Passwords and passkeys stop syncing on this Mac, and you lose access to shared password groups. Passwords stay stored locally. Check them in the Passwords app first.",
+   "url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on two attempts, so the reported fix could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably updates to this Mac's iCloud Keychain escrow record, which could affect recovery of the keychain if you lose all your devices.",
+   "url": "https://support.apple.com/guide/security/secure-icloud-keychain-recovery-secdeb202947/web",
+   "verdict": "supported",
+   "why": "The page describes the iCloud escrow record as the encrypted keychain copy used for recovery and calls keychain recovery a safety net against data loss. It names no process, but the claim is worded as an inference (probably, could).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCloudKeychainSync: In the com.apple.applicationaccess payload, false turns off iCloud Keychain sync. Available since macOS 10.12. Apple does not say whether it stops this process.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The YAML has allowCloudKeychainSync, introduced in macOS 10.12, and says that false disables iCloud Keychain synchronization. The key's entry, as read, mentions no process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"iCloud Secure Backup comes to macOS\" (2021-03-10) is about this process (score 2/2). Lists the task names in its log, shows error messages, and debates in the comments what it backs up. Quote: I stumbled across what appeared at first to be a linked sub-system, SecureBackupDaemon (SBD).",
+   "url": "https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/",
+   "verdict": "supported",
+   "why": "The quote is present. The article covers SecureBackupDaemon and the com.apple.sbd binary, lists log task names and error messages, and the comments debate what it backs up.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"com.apple.sbd-Memory leak\" (null) is about this process (score 2/2). An old user report of heavy memory use, with iCloud Keychain named as the trigger. Quote: com.apple.sbd-Memory leak",
+   "url": "https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on two attempts, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

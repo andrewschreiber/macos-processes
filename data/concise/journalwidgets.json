@@ -1,0 +1,29 @@
+{
+ "slug": "journalwidgets",
+ "pairs": [
+  [
+   "Probably supplies the widgets of Apple's Journal app. It is an app extension stored inside Journal.app.",
+   "App extension inside Journal.app that probably supplies the widgets of Apple's Journal app."
+  ],
+  [
+   "The program is an extension in the PlugIns folder of Journal.app, and it links Apple's WidgetKit, SwiftUI and AppIntents frameworks. It runs in the app sandbox and has no launchd job of its own. Its app group entitlements suggest that it shares data with the Journal app. MacRumors described the Journal widgets in iOS 18 as a way to start an entry, see streaks and get writing prompts, but no source found describes the Mac widgets.",
+   "It sits in the app's PlugIns folder, links WidgetKit, SwiftUI and AppIntents, runs in the app sandbox without its own launchd job, and has app group entitlements that suggest it shares data with Journal. MacRumors described the iOS 18 Journal widgets as a way to start an entry, see streaks and get writing prompts, but no source found describes the Mac widgets."
+  ],
+  [
+   "The Journal app came to the Mac with macOS 26, according to 9to5Mac. No source found says when this widget extension first appeared on the Mac.",
+   "Journal came to the Mac with macOS 26, according to 9to5Mac, but no source found says when this extension first appeared there."
+  ],
+  [
+   "If you added a Journal widget, Control-click the wallpaper, choose Edit Widgets, then click the Remove button on that widget.",
+   "If you added a Journal widget, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose the widget and its settings until you add it again. No source confirms that this stops the process.",
+   "Loses the widget and its settings until you add it again; not confirmed to stop the process."
+  ],
+  [
+   "Journal widgets would probably stop updating or show no content.",
+   "Journal widgets would probably stop updating or appear empty."
+  ]
+ ]
+}

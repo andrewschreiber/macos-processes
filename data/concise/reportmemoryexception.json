@@ -1,0 +1,17 @@
+{
+ "slug": "reportmemoryexception",
+ "pairs": [
+  [
+   "Writes diagnostic logs about memory use when the system signals an event, such as a process going over its memory limit.",
+   "Writes diagnostic logs about memory use when the system signals an event, such as a process exceeding its memory limit."
+  ],
+  [
+   "It is a system daemon that only launchd should start. It runs as its own user, _reportmemoryexception, not as root. Its entitlements refer to system corpses (kernel snapshots of a process), graphics accelerator memory and IOSurface data, so it can probably include these in its analysis. It reports on the memory use of other processes, so its activity probably points to another process as the cause.",
+   "Only launchd should start this system daemon, which runs as its own user, _reportmemoryexception, not as root. Its entitlements refer to system corpses (kernel snapshots of a process), graphics accelerator memory and IOSurface data, so its analysis can probably include these."
+  ],
+  [
+   "The memory usage logs that it generates for events such as memory limit violations would probably be missing.",
+   "Its memory usage logs would probably be missing."
+  ]
+ ]
+}

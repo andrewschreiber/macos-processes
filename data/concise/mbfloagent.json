@@ -1,0 +1,33 @@
+{
+ "slug": "mbfloagent",
+ "pairs": [
+  [
+   "Helper for Setup Assistant. It runs Apple's First Login Optimization plug-ins as the user who is logging in.",
+   "Setup Assistant helper that runs Apple's First Login Optimization plug-ins as the user who is logging in."
+  ],
+  [
+   "It is a launch agent stored inside Setup Assistant.app, and it runs as the logged-in user. Apple's man page says it is not meant to be invoked directly. Its entitlements cover Photos library upgrades and write access for the photo library migration utility. This suggests that preparing a photo library is one of its tasks, but Apple's man page does not list the plug-ins.",
+   "This launch agent is stored inside Setup Assistant.app, and Apple's man page says it is not meant to be invoked directly. Its entitlements cover Photos library upgrades and write access for the photo library migration utility, which suggests it helps prepare photo libraries, but the man page does not list the plug-ins."
+  ],
+  [
+   "First Login Optimization plug-ins run for the user through Setup Assistant.",
+   "Setup Assistant runs First Login Optimization plug-ins for the user."
+  ],
+  [
+   "Probably the upgrade of an older photo library, because the process is entitled to allow Photos library upgrades.",
+   "Probably the upgrade of an older photo library, which its entitlements allow."
+  ],
+  [
+   "If iPhoto says the library is in use by mbfloagent and asks you to quit it, restart the Mac, then open the library again. One user in the OS X El Capitan era said this solved it.",
+   "If iPhoto says mbfloagent is using the library and asks you to quit it, restart the Mac, then reopen the library. One user in the OS X El Capitan era said this worked."
+  ],
+  [
+   "Probably the First Login Optimization plug-ins would not run for that user.",
+   "First Login Optimization plug-ins probably would not run for that user."
+  ],
+  [
+   "A user saw a permission prompt from mbfloagent after a Safari and Big Sur update. No definitive answer.",
+   "A user saw an mbfloagent permission prompt after a Safari and Big Sur update; no definitive answer."
+  ]
+ ]
+}

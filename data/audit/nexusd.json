@@ -1,0 +1,22 @@
+{
+ "slug": "nexusd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is nexusd on macOS?\" (null) is about this process (score 2/2). Short catalog entry that links the daemon to Apple TV and HomePod features, without showing evidence. Quote: Daemon that enables interaction between devices and processes for AppleTV and HomePod-related features.",
+   "url": "https://macosbin.com/bin/nexusd",
+   "verdict": "overstated",
+   "why": "The title, path and quote match, and the page is only about nexusd. But \"without showing evidence\" is not quite fair: the page labels its description \"source: man\", though it gives no further support for the Apple TV and HomePod link.",
+   "fix": "Short catalog entry that links the daemon to Apple TV and HomePod features. It gives only \"man\" as its source.",
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "fderecoveryagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Recovery key information could not be sent to Apple when the option to store the key with Apple was first selected, so it has to be sent later.",
+   "url": "https://www.unix.com/man-page/mojave/8/fderecoveryagent/",
+   "verdict": "supported",
+   "why": "The man page says it runs only when storing the recovery key with Apple was selected and the information could not be sent at that time.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/LaunchDaemons/com.apple.security.FDERecoveryAgent.plist: The launchd job that starts it. This is the only file its man page lists.",
+   "url": "https://www.unix.com/man-page/mojave/8/fderecoveryagent/",
+   "verdict": "supported",
+   "why": "The FILES section lists only this LaunchDaemons plist, which by its location is the launchd job for the agent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.security.FDERecoveryKeyEscrow: Encrypts the FileVault personal recovery key with the organization's certificate so the MDM server can collect it. Apple's page does not name this process or say how the payload affects it.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/fderecoverykeyescrow.md",
+   "verdict": "supported",
+   "why": "Apple's page gives this payload type, says the PRK is encrypted with the specified certificate and made available to the MDM server through SecurityInfo, and does not mention FDERecoveryAgent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fdesetup changes in macOS 10.13 (17A360a): Exit Code 136\" (2017-09-11) is about this process (score 0/2). Shows why admin scripts that reissue recovery keys unload and reload this job, with log output from macOS 10.13. Quote: /System/Library/LaunchDaemons/com.apple.security.FDERecoveryAgent.plist: Could not find specified service",
+   "url": "https://community.jamf.com/general-discussions-2/fdesetup-changes-in-macos-10-13-17a360a-exit-code-136-3806/index2.html",
+   "verdict": "overstated",
+   "why": "The title, date and quote match, but the page never explains why the job is unloaded. It only shows a script that unloads and reloads it, with a comment that fdesetup should do the reload automatically. The thread is about an fdesetup error.",
+   "fix": "Admin script for reissuing recovery keys that unloads and reloads this job, with log output from macOS 10.13.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

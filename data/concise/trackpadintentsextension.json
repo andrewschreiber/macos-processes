@@ -1,0 +1,13 @@
+{
+ "slug": "trackpadintentsextension",
+ "pairs": [
+  [
+   "Probably makes Trackpad settings available as system actions and controls, through Apple's App Intents framework.",
+   "Probably exposes Trackpad settings as system actions and controls through Apple's App Intents framework."
+  ],
+  [
+   "This is a sandboxed app extension that ships inside macOS. Its signing identifier is com.apple.settings-intents.trackpad, and it links the AppIntents, Settings and WidgetKit frameworks. This suggests that it lets other parts of the system read or change trackpad settings, but no Apple page found describes it. It has no launchd job of its own, so the system probably starts it on demand.",
+   "This sandboxed extension ships inside macOS, is signed as com.apple.settings-intents.trackpad, and links the AppIntents, Settings and WidgetKit frameworks, but no Apple page found describes it. It has no launchd job of its own, so the system probably starts it on demand."
+  ]
+ ]
+}

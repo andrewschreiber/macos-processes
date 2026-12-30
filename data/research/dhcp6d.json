@@ -1,0 +1,67 @@
+{
+ "slug": "dhcp6d",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A small DHCPv6 server used by Internet Sharing. It gives network settings, but not IPv6 addresses, to devices that share this Mac's connection.",
+ "summary_basis": "documented",
+ "role": "The server is stateless: Apple's source code handles only Information-Request messages and ignores other DHCPv6 message types. It replies with the options that the client asked for, if they are in its configuration file. DNS servers are one example of such an option. It answers only on the network interfaces that the configuration enables.",
+ "features": [
+  "Internet Sharing"
+ ],
+ "busy": [],
+ "normal": "Apple's published launchd job is marked disabled, runs as the user nobody, and is kept alive once loaded. The man page ties it to Internet Sharing, so check whether that feature is on if you see it.",
+ "fixes": [],
+ "setting": "System Settings > General > Sharing > Internet Sharing",
+ "breaks": [
+  {
+   "what": "Devices that use this Mac's shared connection would probably not get DNS servers or other options over DHCPv6.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.dhcp6d.plist",
+   "note": "Configuration: enabled interfaces, the options to hand out, and a verbose logging switch.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c"
+  },
+  {
+   "path": "/var/db/com.apple.dhcp6d.plist",
+   "note": "Stores the DUID, the identifier that the server sends in its replies.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c"
+  }
+ ],
+ "network": "It listens on the DHCPv6 server port and replies to clients on the enabled local interfaces. Apple's source for the server shows it answering client requests, not contacting an internet service.",
+ "mdm": [],
+ "history": "Apple's source file for the server says it was created on August 28, 2018. The man page is dated January 7, 2019.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/dhcp6d.tproj/DHCPv6Server.c",
+   "title": "DHCPv6Server.c",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's own code shows which requests it answers, its configuration keys, and its files.",
+   "quote": "we only handle stateless requests",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://tldr.dendron.so/notes/osx.dhcp6d.html",
+   "title": "dhcp6d",
+   "site": "tldr pages (Dendron)",
+   "date": "2024-12-19",
+   "adds": "Short command reference that says not to start it by hand.",
+   "quote": "Stateless DHCPv6 server.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

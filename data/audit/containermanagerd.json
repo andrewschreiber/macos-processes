@@ -1,0 +1,61 @@
+{
+ "slug": "containermanagerd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the first launch of a sandboxed app, because macOS creates the app's container at that point.",
+   "url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/",
+   "verdict": "supported",
+   "why": "The page says macOS automatically creates a Container the first time you run a sandboxed app. The claim says 'Probably', so the inference is marked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Containers: Containers of sandboxed apps. Each has a Data folder and a .com.apple.containermanagerd.metadata.plist file with its configuration. Deleting a container can destroy documents saved in it.",
+   "url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/",
+   "verdict": "supported",
+   "why": "The page describes the Data folder, says the metadata plist sets out the Container's configuration, and warns that removing containers can lose data. The loss of a saved document is stated in the comments.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Group Containers: Containers that can be shared by several apps. Listed in the man page.",
+   "url": "https://keith.github.io/xcode-man-pages/containermanagerd.8.html",
+   "verdict": "overstated",
+   "why": "The man page only lists the path in its FILES section. It does not say what the folder holds or that several apps can share it.",
+   "fix": "~/Library/Group Containers: Listed in the man page among the files of this process.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What are all those Containers?\" (2024-08-05) is about this process (score 1/2). Explains what containers hold, how Sonoma and Sequoia protect them, and why removing them by hand can lose data. Quote: The .com.apple.containermanagerd.metadata.plist file alongside Data sets out the configuration of the Container",
+   "url": "https://eclecticlight.co/2024/08/05/what-are-all-those-containers/",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the page covers container contents, the Sonoma and Sequoia protections, and the risk of data loss on removal. Containers are the feature this process runs; its name appears only in a file name.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,132 @@
+{
+ "slug": "ampdevicesagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages iPhones, iPads and iPods attached to the Mac, including syncing. Finder relies on it to sync and back up these devices.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the devices agent for managing iOS/iPod device syncing. It runs as a launchd agent for the logged-in user, not as root. It has no configuration options according to the man page, which also says that users should not run it manually. A 2019 article says it works alongside AMPDeviceDiscoveryAgent, which finds devices over Wi-Fi.",
+ "features": [
+  "Finder: iPhone, iPad and iPod in the sidebar",
+  "Syncing over USB or Wi-Fi",
+  "Local iPhone and iPad backups on the Mac",
+  "Keychain prompt for \"iOS Backup\""
+ ],
+ "busy": [
+  {
+   "trigger": "A device sync or local backup is running. Over Wi-Fi this can happen in the background without a cable.",
+   "basis": "reported",
+   "source_url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/"
+  },
+  {
+   "trigger": "A device set up for Wi-Fi syncing is plugged into power. Apple says it then syncs automatically over Wi-Fi.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102471"
+  }
+ ],
+ "normal": "One 2019 article says high CPU use is normal during a sync or backup and drops when that work ends. High use with no sync or backup in progress does not fit that pattern.",
+ "fixes": [
+  {
+   "step": "If background Wi-Fi syncs keep it busy, connect the device, select it in the Finder sidebar, click General, clear \"Show this [device] when on Wi-Fi\", then click Apply.",
+   "risk": "The device no longer syncs over Wi-Fi. You must connect a cable to sync with the Mac.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlada1d602"
+  },
+  {
+   "step": "If the \"iOS Backup\" keychain prompt keeps returning, check in Activity Monitor that the process is Apple's. Then enter your login password and choose Always Allow.",
+   "risk": "The process keeps access to that keychain item without asking again. Do not approve a prompt from a process at another path.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/ampdevicesagent-what-is-it/"
+  },
+  {
+   "step": "To stop automatic syncing when a device connects, run: defaults write com.apple.AMPDevicesAgent dontAutomaticallySyncIPods -bool true. Then log out and back in.",
+   "risk": "You must start syncs yourself. This was reported for Catalina, and we found no confirmation for current macOS. The published undo command, defaults delete com.apple.AMPDevicesAgent, removes all of the agent's preferences.",
+   "basis": "reported",
+   "source_url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/"
+  },
+  {
+   "step": "If the iPhone appears in Finder for a few seconds and then vanishes, quit AMPDevicesAgent in Activity Monitor and plug the iPhone in again.",
+   "risk": "Any running sync or backup is interrupted. The report is from one user on a Catalina beta.",
+   "basis": "reported",
+   "source_url": "https://github.com/ryanzzff/til/blob/master/mac/catalina-failed-to-sync-iphone-with-finder.md"
+  }
+ ],
+ "setting": "Wi-Fi syncing only: Finder > select the device > General > \\\"Show this [device] when on Wi-Fi\\\". We found no supported switch that turns the whole process off.",
+ "breaks": [
+  {
+   "what": "Syncing of iPhones, iPads and iPods with this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Local iPhone and iPad backups made through Finder.",
+   "basis": "inferred",
+   "source_url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/MobileSync/Backup/",
+   "note": "Local iPhone and iPad backups. Manage them in Finder with Manage Backups. Apple warns that a deleted backup cannot be recovered.",
+   "source_url": "https://support.apple.com/108809"
+  }
+ ],
+ "network": "Syncs with iPhones and iPads on the same Wi-Fi network when Wi-Fi syncing is on. We found no source that lists the internet servers it contacts.",
+ "mdm": [],
+ "history": "Reported as new in macOS Catalina (10.15), when device syncing moved from iTunes to Finder.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/",
+   "title": "AMPDevicesAgent explained",
+   "site": "georgegarside.com",
+   "date": "2019-12-13",
+   "adds": "Covers the keychain access list, sync settings and high CPU use, with reader comments. Written for Catalina.",
+   "quote": "a new background daemon in macOS Catalina responsible for synchronisation of iOS devices",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/ampdevicesagent-what-is-it/",
+   "title": "AMPDevicesAgent? What Is It?",
+   "site": "macreports.com",
+   "date": "2019-11-28",
+   "adds": "Shows the keychain prompt's wording and explains what each button does.",
+   "quote": "Basically, AMPDevicesAgent is a new device manager.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/ryanzzff/til/blob/master/mac/catalina-failed-to-sync-iphone-with-finder.md",
+   "title": "Catalina failed to sync iPhone with Finder",
+   "site": "github.com",
+   "date": null,
+   "adds": "Has log lines from a failed connection, useful to compare with your own logs.",
+   "quote": "AMPDevicesAgent client connection timed out waiting for device",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macmost.com/?p=30831",
+   "title": "Should I Allow the AMPDevices Agent Access?",
+   "site": "macmost.com",
+   "date": "2020-01-04",
+   "adds": "Short question and answer about whether to accept the \"iOS Backup\" keychain prompt.",
+   "quote": "I've been getting a prompt on my Mac to allow the AMPDevices Agent access to confidential information",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

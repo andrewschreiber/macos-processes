@@ -1,0 +1,53 @@
+{
+ "slug": "deleted_helper",
+ "pairs": [
+  [
+   "Deletes purgeable files on APFS volumes when macOS needs free space. It is the root helper of deleted, the CacheDelete daemon.",
+   "Root helper of deleted, the CacheDelete daemon, that deletes purgeable files on APFS volumes when macOS needs free space."
+  ],
+  [
+   "An Apple man page dated February 2019, mirrored online, calls it the APFS purge daemon. It waits for purge messages from the deleted daemon and is not meant to be started by hand. Eclectic Light reports that deleted also calls it to add up how much purgeable file data a volume holds. No man page for it was found on macOS 27.3.",
+   "Its man page calls it the APFS purge daemon; it waits for purge messages from deleted and is not meant to be started by hand. Eclectic Light reports that deleted also calls it to total a volume's purgeable file data."
+  ],
+  [
+   "The deleted daemon asks it to purge files because an operation, such as a large file copy, needs more free space.",
+   "The deleted daemon asks it to purge files because an operation, such as a large file copy, needs space."
+  ],
+  [
+   "Emptying the Trash in Finder makes deleted refresh its purgeable space totals, and it calls the helper to work them out.",
+   "Emptying the Trash in Finder makes deleted refresh its purgeable space totals, which the helper works out."
+  ],
+  [
+   "Installing a macOS update. Purging is frequent then, even with plenty of free space.",
+   "Installing a macOS update, when purging is frequent even with plenty of free space."
+  ],
+  [
+   "Probably, macOS could not purge APFS purgeable files on demand, so some operations could fail for lack of free space.",
+   "Probably, macOS could not purge APFS files on demand, so some operations could fail for lack of space."
+  ],
+  [
+   "Probably, the purgeable part of the free space figures would be wrong or missing, because deleted asks this helper for that total.",
+   "Probably, the purgeable part of free space figures would be wrong or missing."
+  ],
+  [
+   "Property lists that name the caching services the deleted daemon manages. Part of macOS, not data written by the helper.",
+   "Property lists naming the caching services deleted manages; part of macOS, not written by the helper."
+  ],
+  [
+   "Mirror of Apple's own short man page, which was not found on macOS 27.3.",
+   "Mirror of Apple's short man page, not found on macOS 27.3."
+  ],
+  [
+   "Shows log entries from a purge on macOS 26 and explains the urgency levels.",
+   "Shows log entries from a macOS 26 purge and explains urgency levels."
+  ],
+  [
+   "Tests purging on a volume and shows the helper's own log line with the result.",
+   "Tests purging on a volume and shows the helper's log line with the result."
+  ],
+  [
+   "Compares CacheDelete activity in Safe mode and in a normal startup.",
+   "Compares CacheDelete activity in Safe mode and normal startup."
+  ]
+ ]
+}

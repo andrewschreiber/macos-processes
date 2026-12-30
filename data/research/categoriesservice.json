@@ -1,0 +1,59 @@
+{
+ "slug": "categoriesservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably looks up which category an app belongs to, using Apple's media services, and supplies the answer to other parts of macOS.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private Categories framework, with the signing identifier com.apple.ctcategories.service. Its entitlements let it act as a network client, use Apple's private media services and map the Launch Services database, which records installed apps. No launchd job is known for it, so another process probably starts it on request. No Apple document found describes its purpose.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.ctcategories.service",
+   "note": "Cache folder named after the service's signing identifier. Users report finding it there.",
+   "source_url": "https://discussions.apple.com/thread/256127396"
+  },
+  {
+   "path": "~/Library/HTTPStorages/com.apple.ctcategories.service",
+   "note": "HTTP storage under the same identifier. A forum reply that lists the process's open files includes cache and HTTP storage paths.",
+   "source_url": "https://discussions.apple.com/thread/255643010"
+  }
+ ],
+ "network": "It has the network client entitlement and links AppleMediaServices, so it probably contacts Apple's media or App Store servers. No source found names the hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255643010",
+   "title": "weird file on mac",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A reply calls it a normal Apple process and lists the files it has open.",
+   "quote": "was looking at cache and i found a file called \"com.apple.ctcategories.service\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256127396",
+   "title": "Is it safe to delete 'com.apple.ctcategories.service' in ~/Library/Caches for storage optimization?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Discusses the service's cache folder. A reply says the process that made a cache will typically recreate it.",
+   "quote": "Is it safe to delete 'com.apple.ctcategories.service' in ~/Library/Caches for storage optimization?",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "slug": "triald",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent for Trial, an undocumented Apple service. It reportedly fetches experiments and updated machine learning data over CloudKit for features such as Siri and photo analysis.",
+ "summary_basis": "reported",
+ "role": "triald runs as the logged-in user and is started by launchd. Howard Oakley of The Eclectic Light Company studied its logs and concluded that Trial appears to deploy new and updated models outside normal macOS updates. Its entitlements cover CloudKit, push notifications and system experiment factors, which fits a service that receives settings from Apple. Apple has no man page for it, and what it sends back to Apple is not publicly known.",
+ "features": [
+  "Siri",
+  "Photos image analysis",
+  "Visual Look Up",
+  "Live Text",
+  "Spotlight and Safari search ranking"
+ ],
+ "busy": [
+  {
+   "trigger": "Daily maintenance in the small hours, seen at about 03:30 in 2022 log studies. It includes cleanup of the asset store in ~/Library/Trial.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/"
+  },
+  {
+   "trigger": "High CPU use reported on macOS Monterey, mainly around version 12.3. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/does-anyone-know-what-the-process-triald-actually-does/18556"
+  },
+  {
+   "trigger": "A very large number of small items in ~/Library/Trial. One lightly used Mac had over 300,000 items, many of them possibly symbolic links.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  }
+ ],
+ "normal": "Reports from 2022 describe quiet background work, with the main maintenance at night. Folder size varies widely between Macs, from a few megabytes to over 1 GB, and can shrink without user action.",
+ "fixes": [
+  {
+   "step": "If CPU use stays high, delete Siri and Dictation history in the Siri settings. One Monterey user said this ended the load, at least for a time.",
+   "risk": "Removes the Siri and Dictation history that Apple keeps for this device. The benefit rests on one report.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/does-anyone-know-what-the-process-triald-actually-does/18556"
+  },
+  {
+   "step": "Turn off Siri in System Settings. Some users saw less load, others saw no change.",
+   "risk": "Siri stops working. This does not turn triald off, and existing files in ~/Library/Trial may remain.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2022/06/19/triald-process-using-high-cpu-on-mac-whats-going-on"
+  },
+  {
+   "step": "If the many small files slow down backups, add ~/Library/Trial to the Time Machine exclusions.",
+   "risk": "The folder will be missing from backups. Oakley considers old experiment data of little use after a restore.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Updated models and experiment settings that arrive through Trial would probably stop reaching features such as Siri.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "One user who emptied and locked ~/Library/Trial said the Play Next feature in Music appeared to break.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Trial",
+   "note": "Root folder of the service. It comes back after deletion. In 2022 it was not in the standard Time Machine exclusions.",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  },
+  {
+   "path": "~/Library/Trial/v6/trialdb.db",
+   "note": "SQLite database of the service, as seen on macOS Monterey. The version folder may differ on newer systems.",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  },
+  {
+   "path": "~/Library/Trial/v6/AssetStore",
+   "note": "Store for downloaded assets, cleaned up by scheduled maintenance. Path as seen on macOS Monterey.",
+   "source_url": "https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/"
+  }
+ ],
+ "network": "Reported to use Apple's CloudKit to get experiments and apparently to upload data. Its entitlements also allow outgoing connections and Apple push notifications. No source found lists the exact hosts.",
+ "mdm": [],
+ "history": "Trial first appeared in macOS 11 Big Sur as version 1.0, build 174.4 in macOS 11.0.1. It had reached build 292.18 in macOS Monterey 12.3, when many users first noticed triald.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "title": "What is triald and why is it taking so much disk space?",
+   "site": "The Eclectic Light Company",
+   "date": "2022-03-31",
+   "adds": "First detailed study of the service, its folder and its schedule, with reader reports on folder size.",
+   "quote": "Trial is a new and hitherto undocumented service introduced in Big Sur",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/",
+   "title": "Digging deeper into Trial using Mints",
+   "site": "The Eclectic Light Company",
+   "date": "2022-04-04",
+   "adds": "Shows what Trial does in the unified log over 24 hours and which features call it.",
+   "quote": "Trial appears to be involved in all parts of macOS which benefit from ML",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/",
+   "title": "triald is all about Machine Learning",
+   "site": "The Eclectic Light Company",
+   "date": "2022-04-06",
+   "adds": "Explains why the author sees Trial as a way to deliver models, not to train them.",
+   "quote": "appears to be Apple's system for deploying new and updated models for use in Siri, Photos image analysis and recognition",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=30864613",
+   "title": "What is triald and why is it taking so much disk space?",
+   "site": "Hacker News",
+   "date": "2022",
+   "adds": "Users compare folder sizes and look inside the files, including on Macs with Siri turned off.",
+   "quote": "triald should have a man page explaining what it does",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://talk.tidbits.com/t/does-anyone-know-what-the-process-triald-actually-does/18556",
+   "title": "Does anyone know what the process triald actually does?",
+   "site": "TidBITS Talk",
+   "date": "2022-03-27",
+   "adds": "One user reports high CPU use that ended after deleting Siri and Dictation history.",
+   "quote": "the triald CPU use problem went away. For now.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2022/06/19/triald-process-using-high-cpu-on-mac-whats-going-on",
+   "title": "triald Process Using High CPU on Mac, What's Going On?",
+   "site": "OSXDaily",
+   "date": "2022-06-19",
+   "adds": "Collects workarounds, with reader comments on what did and did not help.",
+   "quote": "triald appears to be related to machine learning, Siri, and Siri Knowledge",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/04/03/last-week-on-my-mac-trial-ethics/",
+   "title": "Last Week on My Mac: Trial ethics",
+   "site": "The Eclectic Light Company",
+   "date": "2022-04-03",
+   "adds": "Discusses privacy and the lack of notice or consent for Trial.",
+   "quote": "The silent introduction of triald doesn't appear to conform to Apple's high ideals.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "slug": "symptomsd-distributed",
+ "pairs": [
+  [
+   "Provides services for Apple's private Symptom Framework, according to its man page. Apple does not say what those services are.",
+   "Provides services for Apple's private Symptom Framework, according to its man page, which does not specify them."
+  ]
+ ]
+}

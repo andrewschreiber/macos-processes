@@ -1,0 +1,48 @@
+{
+ "slug": "uarpd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when a connected accessory exchanges update data with the Mac.",
+   "url": "https://www.mzamat.io/blog/cve-2026-86924-bluetooth-uarp-heap-overflow/",
+   "verdict": "supported",
+   "why": "The researcher says uarpd processes update data from a connected Bluetooth accessory, and that the operation ran after the Mac connected and accepted the update data. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-86924, MobileAccessoryUpdater, Connecting a malicious accessory may cause unexpected system termination, fixed in macOS 26.7 and macOS 27, names-component",
+   "url": "https://support.apple.com/en-us/149042",
+   "verdict": "overstated",
+   "why": "The page holds the ID, the component MobileAccessoryUpdater and the exact impact. But it covers only macOS Tahoe 26.7 and does not state the macOS 27 fix. That fix is listed in the researcher's post, not here.",
+   "fix": "CVE-2026-86924, MobileAccessoryUpdater, Connecting a malicious accessory may cause unexpected system termination, fixed in macOS 26.7, names-component",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"CVE-2026-86924: A Bluetooth Heap Overflow in uarpd\" (2026-09-15) is about this process (score 2/2). The credited researcher explains the uarpd flaw, its limits and the fixed releases. Quote: On the Mac, it reached /usr/libexec/uarpd, the daemon responsible for processing that data.",
+   "url": "https://www.mzamat.io/blog/cve-2026-86924-bluetooth-uarp-heap-overflow/",
+   "verdict": "supported",
+   "why": "The post is by Matthew Zamat, whom Apple credits, and is dated September 15, 2026. It contains the quote, explains the uarpd overflow and its limits, and lists the fixed releases.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

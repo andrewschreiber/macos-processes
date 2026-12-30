@@ -1,0 +1,53 @@
+{
+ "slug": "ciphermld",
+ "pairs": [
+  [
+   "Runs private lookups for the system: it supports Private Information Retrieval (PIR) and Private Encrypted Compute (PEC), which query a server without revealing the question to it.",
+   "Runs Private Information Retrieval (PIR) and Private Encrypted Compute (PEC) lookups, which query a server without revealing the question to it."
+  ],
+  [
+   "It is a per-user launchd agent that uses Apple's CipherML framework, and its man page says users should not launch it by hand. User-posted error logs show it trying to fetch tokens for a URL filter app on the Mac and to query the status of Live Caller ID Lookup on iOS. Apple says Enhanced Visual Search in Photos also uses encrypted lookups, but no source found names ciphermld as the process behind it.",
+   "This per-user launchd agent uses Apple's CipherML framework, and its man page says users should not launch it by hand. Apple says Enhanced Visual Search in Photos also uses encrypted lookups, but no source found names ciphermld as the process behind it."
+  ],
+  [
+   "It has the network client entitlement. For URL filters, Apple says encrypted queries go to the filter provider's PIR server through an Oblivious HTTP relay hosted by Apple. User logs show ciphermld failing to prefetch tokens for such a filter.",
+   "It has the network client entitlement. Apple says encrypted URL filter queries reach the provider's PIR server through an Oblivious HTTP relay hosted by Apple."
+  ],
+  [
+   "Probably many page loads while a URL filter is on. Apple says a URL that matches the on-device prefilter leads to an encrypted query to the filter's server.",
+   "Probably many page loads with a URL filter on. Apple says a URL matching the on-device prefilter leads to an encrypted server query."
+  ],
+  [
+   "Probably URL filters that need a PIR server lookup. If the filter cannot decide, its fail closed setting determines whether URLs are blocked or allowed.",
+   "Probably URL filters that need a PIR server lookup; their fail closed setting determines whether undecided URLs are blocked or allowed."
+  ],
+  [
+   "Cache folder named in the iOS 18 entitlements of ciphermld. Not confirmed on macOS.",
+   "Cache folder named in ciphermld's iOS 18 entitlements; not confirmed on macOS."
+  ],
+  [
+   "Turns on URL request filtering by the operating system. This is a feature that uses PIR lookups, not a switch for ciphermld itself.",
+   "Turns on system URL request filtering, which uses PIR lookups; it is not a switch for ciphermld itself."
+  ],
+  [
+   "Sets the PIR server URL and the Privacy Pass issuer URL that the URL filter uses.",
+   "Sets the URL filter's PIR server URL and Privacy Pass issuer URL."
+  ],
+  [
+   "When on, URLs are blocked if the filter cannot decide, for example when the PIR server cannot be reached. When off, they are allowed.",
+   "When on, blocks URLs if the filter cannot decide, for example when the PIR server cannot be reached; when off, allows them."
+  ],
+  [
+   "Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld log output. No fix given.",
+   "Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld logs; no fix given."
+  ],
+  [
+   "For developers: explains why ciphermld logs an offline error on iOS until Apple finishes onboarding the app.",
+   "For developers: why ciphermld logs an offline error on iOS until Apple finishes onboarding the app."
+  ],
+  [
+   "Apple explains the private lookup technology and the features that use it. It does not name ciphermld.",
+   "Apple explains private lookups and the features that use them, without naming ciphermld."
+  ]
+ ]
+}

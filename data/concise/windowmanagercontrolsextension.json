@@ -1,0 +1,17 @@
+{
+ "slug": "windowmanagercontrolsextension",
+ "pairs": [
+  [
+   "Probably supplies window management controls, such as a Stage Manager switch, that macOS can show in Control Center or the menu bar.",
+   "Probably supplies window management controls, such as a Stage Manager switch, for Control Center or the menu bar."
+  ],
+  [
+   "It is an app extension inside Apple's WindowManager.app and links WidgetKit, SwiftUI and AppIntents, a set that fits system controls. It runs in the app sandbox. Private entitlements name the window manager and space management, so it can probably pass a user's choice on to WindowManager. No Apple page or independent article about this process was found, and exactly which controls it provides is not confirmed.",
+   "This sandboxed extension inside Apple's WindowManager.app links WidgetKit, SwiftUI and AppIntents, which fits system controls, and its private entitlements for the window manager and space management mean it can probably pass a user's choice to WindowManager. No Apple page or independent article about it was found, and exactly which controls it provides is not confirmed."
+  ],
+  [
+   "Window management controls in Control Center or the menu bar would probably be missing or stop responding.",
+   "Those controls would probably be missing or stop responding."
+  ]
+ ]
+}

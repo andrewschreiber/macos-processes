@@ -1,0 +1,29 @@
+{
+ "slug": "logd_helper",
+ "pairs": [
+  [
+   "Helper daemon for logd, the service that manages the macOS unified log. It performs various services for logd and is not meant to be run directly.",
+   "Helper daemon for logd, which manages the macOS unified log; not meant to be run directly."
+  ],
+  [
+   "Apple's man page says only that it performs \"various services\" for logd and does not list them. It runs as root from a launchd job and offers one Mach service, com.apple.logd_helper. Its entitlements let it read information about loaded kernel extensions and write to protected locations, including the Preboot volume. It also links CoreSymbolication, so it probably helps collect the data needed to turn stored log entries into readable text, but Apple does not confirm this.",
+   "Apple's man page says only that it performs \"various services\" for logd; it runs as root from a launchd job, offers the Mach service com.apple.logd_helper, and has entitlements to read loaded kernel extension information and write to protected locations, including the Preboot volume. It links CoreSymbolication, so it probably helps collect data for turning stored log entries into readable text, but Apple does not confirm this."
+  ],
+  [
+   "Seeing it all the time is normal. The Eclectic Light Company reports that logd and logd_helper are both present from shortly after startup until shutdown.",
+   "The Eclectic Light Company reports that logd and logd_helper are both present from shortly after startup until shutdown."
+  ],
+  [
+   "Shared cache strings used to rebuild log messages. It belongs to the logging system. A developer's note about iOS 27 links logd and logd_helper to the shared caches behind it; not confirmed for macOS.",
+   "Shared cache strings the logging system uses to rebuild log messages. A developer's note about iOS 27 links logd and logd_helper to the shared caches behind it; not confirmed for macOS."
+  ],
+  [
+   "Explains how logd maintains the log files, limits their size and removes old entries, and why to leave them alone.",
+   "How logd maintains log files, limits their size and removes old entries, and why to leave them alone."
+  ],
+  [
+   "Developer notes from December 2026 on iOS 27.3.1 under emulation, not macOS. They briefly mention logging daemons and shared caches.",
+   "Developer notes from December 2026 on iOS 27.3.1 under emulation, not macOS, briefly mentioning logging daemons and shared caches."
+  ]
+ ]
+}

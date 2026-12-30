@@ -1,0 +1,57 @@
+{
+ "slug": "contactsd",
+ "pairs": [
+  [
+   "Manages the contacts database on your Mac. It serves contact data to apps that use Apple's Contacts API and does background maintenance.",
+   "Manages the Mac's contacts database, serves it to apps through Apple's Contacts API and does background maintenance."
+  ],
+  [
+   "It is a launchd agent inside Contacts.framework and runs as the logged-in user. Its launchd job offers services for contact storage, contact providers and account caching. Its entitlements include access to all accounts, Spotlight internals and privacy (TCC) checks. Apple's man page says it is not meant to be started by hand.",
+   "A launchd agent inside Contacts.framework, it runs as the logged-in user, offers services for contact storage, contact providers and account caching, and has entitlements that include access to all accounts, Spotlight internals and privacy (TCC) checks. Apple's man page says it is not meant to be started by hand."
+  ],
+  [
+   "System Settings > Internet Accounts > select an account > Contacts. This stops contacts for that account only. It does not turn off contactsd.",
+   "System Settings > Internet Accounts > select an account > Contacts. This stops contacts for that account only, not contactsd."
+  ],
+  [
+   "A very large address book. One user with 9,779 entries reported high CPU use and a Contacts app that hangs.",
+   "A very large address book: one user with 9,779 entries reported high CPU use and a hanging Contacts app."
+  ],
+  [
+   "Contact lists that sync with an account. Users reported very high CPU and memory use after they upgraded to macOS Ventura.",
+   "Contact lists that sync with an account: users reported very high CPU and memory use after upgrading to macOS Ventura."
+  ],
+  [
+   "Find the account that causes the load. In Contacts, choose Contacts > Accounts, select one account and turn off Contacts. Watch contactsd in Activity Monitor, then repeat with the next account.",
+   "In Contacts, choose Contacts > Accounts, turn off Contacts for one account and watch contactsd in Activity Monitor. Repeat with each account to find the cause."
+  ],
+  [
+   "Contacts from that account are not available on this Mac while the switch is off. Check first that they exist on the server.",
+   "That account's contacts are unavailable on this Mac while off. Check first that they exist on the server."
+  ],
+  [
+   "If an Exchange account is the cause, turn off only Contacts for that account in Internet Accounts, and leave its other services on.",
+   "If an Exchange account is the cause, turn off only its Contacts in Internet Accounts and leave its other services on."
+  ],
+  [
+   "Apps that use the Contacts API would probably fail to read or save contacts, because contactsd provides that function.",
+   "Apps that use the Contacts API would probably fail to read or save contacts."
+  ],
+  [
+   "Background maintenance of the contacts database would probably stop.",
+   "Database maintenance would probably stop."
+  ],
+  [
+   "This payload sets up a CardDAV Contacts account for a macOS user.",
+   "Sets up a CardDAV Contacts account for a macOS user."
+  ],
+  [
+   "A developer's report of a CPU loop tied to an Office 365 account on macOS 26.1.",
+   "A developer's report of the Office 365 CPU loop on macOS 26.1."
+  ],
+  [
+   "A long thread about the load after the Ventura upgrade, with users' tests of account sync.",
+   "A long thread on the load after the Ventura upgrade, with users' account sync tests."
+  ]
+ ]
+}

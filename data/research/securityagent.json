@@ -1,0 +1,160 @@
+{
+ "slug": "securityagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the macOS dialogs that ask for a user name and password when an app or system task needs authorization, and handles what the user enters.",
+ "summary_basis": "documented",
+ "role": "SecurityAgent is the user interface part of Authorization Services. It runs apart from the requesting app, so the app can get authorization without seeing the user's credentials. On macOS 27.3 it has two launchd jobs: an agent for the logged-in user and a login daemon that runs as _securityagent. It can also host third-party authorization plug-ins, while plug-ins that run as root are hosted by authorizationhost.",
+ "features": [
+  "Administrator password dialogs",
+  "Authorization Services",
+  "Third-party authorization plug-ins"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or system task requests a right that needs the user to authenticate.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html"
+  },
+  {
+   "trigger": "On managed Macs with a custom authorization plug-in, mdmclient requests the com.apple.ServiceManagement.daemons.modify right and starts the plug-in chain.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  },
+  {
+   "trigger": "A root LaunchDaemon requests system.privilege.admin. SecurityAgent can then start even when no dialog appears.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  }
+ ],
+ "normal": "A dialog that asks for a user name and password when an app requests more privileges is its documented job. Developers report a different case on macOS 26: it takes keyboard focus while no window is visible.",
+ "fixes": [
+  {
+   "step": "If it takes focus with no window, look for a third-party authorization plug-in in /Library/Security/SecurityAgentPlugins. Ask its vendor for a version that avoids the problem.",
+   "risk": "Do not just delete the plug-in. Authorization rules may still refer to it, and login or admin prompts could then fail.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  },
+  {
+   "step": "For admins who maintain a custom rule: one developer advises putting is-root first in the rule list where it is needed, so system processes pass before the plug-in runs.",
+   "risk": "This changes who is authorized without a prompt. A wrong edit to the authorization database can weaken security or block authentication. Save the original rule and test first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112"
+  },
+  {
+   "step": "Retest the focus problem on macOS 26.6 or later. An Apple engineer said a bug report suggests improvements in the 26.6 beta.",
+   "risk": "The thread does not confirm a fix. Authorization plug-ins can break with macOS updates, so test yours before a wide rollout.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807112?page=2"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Authorization dialogs would not appear, so apps could not get privileges that need the user to authenticate.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html"
+  },
+  {
+   "what": "Third-party authorization plug-ins that show their own interface would not work.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/mac/technotes/tn2108/_index.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Security/SecurityAgentPlugins/",
+   "note": "Install location for third-party authorization plug-ins. Changes here deserve review, because plug-ins can take part in login.",
+   "source_url": "https://developer.apple.com/library/mac/technotes/tn2108/_index.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "In a 2008 Apple technical note, it was an app at /System/Library/CoreServices/SecurityAgent.app. In macOS 27.3 it is a bundle inside Security.framework.",
+ "cves": [
+  {
+   "id": "CVE-2026-112493",
+   "component": "SecurityAgent",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Golden Gate 27.2",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  },
+  {
+   "id": "CVE-2025-43193",
+   "component": "SecurityAgent",
+   "impact": "An app may be able to cause a denial-of-service",
+   "fixed_in": "macOS Sequoia 15.6",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/124149"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/807112",
+   "title": "SecurityAgent taking focus for plugin in macOS 26.1",
+   "site": "Apple Developer Forums",
+   "date": "2025-11",
+   "adds": "Traces the focus problem through logs, with bug numbers, workarounds and replies from an Apple engineer.",
+   "quote": "Some customers report that the SecurityAgent process takes window focus even though no UI or windows are displayed.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html",
+   "title": "Security Server and Security Agent",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Apple's explanation of why the password dialog runs in its own process.",
+   "quote": "The Security Agent is a separate process that provides the user interface for the Security Server in macOS (not iOS).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/library/mac/technotes/tn2108/_index.html",
+   "title": "Technical Note TN2108",
+   "site": "Apple Developer Documentation Archive",
+   "date": "2008-09-08",
+   "adds": "Old but official note on debugging plug-ins, and which process hosts them under which user.",
+   "quote": "On current systems an authorization plug-in is hosted by either SecurityAgent or authorizationhost.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/824458",
+   "title": "SFAuthorizationPluginView password field does not accept keyboard input until click on macOS Tahoe 26.4.1",
+   "site": "Apple Developer Forums",
+   "date": "2026-04",
+   "adds": "Covers a related keyboard focus regression in 26.4, with a bug number and a developer workaround from Apple.",
+   "quote": "any known changes in SecurityAgent / SFAuthorizationPluginView behavior",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.elastic.co/guide/en/security/current/authorization-plugin-modification.html",
+   "title": "Authorization Plugin Modification",
+   "site": "Elastic",
+   "date": null,
+   "adds": "Detection rule for defenders that watches the plug-in folder, with known legitimate exceptions.",
+   "quote": "/Library/Security/SecurityAgentPlugins/*",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

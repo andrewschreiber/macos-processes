@@ -1,0 +1,151 @@
+{
+ "slug": "pfctl",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Command-line tool that controls the macOS packet filter (PF). It loads firewall and address translation rules, turns PF on or off, and shows its status.",
+ "summary_basis": "documented",
+ "role": "pfctl passes rules and settings to the packet filter, which does the actual filtering of network traffic. A launchd job, com.apple.pfctl, runs it as root when the system starts. Administrators also run it by hand to load rules, manage named rule groups called anchors, or read status. Apple says macOS system services use PF internally, and that it is an advanced feature for users and site admins, not an API for shipping software.",
+ "features": [
+  "Packet filter (PF) firewall rules",
+  "Network address translation (NAT)",
+  "Internet Sharing",
+  "AirDrop",
+  "Application Firewall"
+ ],
+ "busy": [],
+ "normal": "One start as root at boot is expected, because Apple's launchd job loads it then. Later runs mean that something called the tool, such as an administrator, a script or other software.",
+ "fixes": [
+  {
+   "step": "If custom rules stop working after a macOS update, check that /etc/pf.conf still contains your anchor and load anchor lines. Add them back if the update restored Apple's stock file.",
+   "risk": "A mistake in this file can block traffic or stop the rules from loading. Reloading the main rules can also flush rules that macOS added at startup.",
+   "basis": "reported",
+   "source_url": "https://github.com/prvious/pv/issues/304"
+  },
+  {
+   "step": "If iCloud Private Relay became unavailable after you ran pfctl -E, release that enable reference with pfctl -X and its token. pfctl -s References lists the tokens.",
+   "risk": "If no other reference remains, PF turns off and your custom rules stop filtering. Releasing a token that belongs to another program can break that program.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/837608"
+  },
+  {
+   "step": "Load your own rules into a named anchor with pfctl -a, not by replacing the main ruleset with pfctl -f.",
+   "risk": "Rules in an anchor have no effect unless the main ruleset refers to that anchor.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/776914"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "PF rules cannot be loaded, changed or inspected from the command line.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Custom rules in /etc/pf.conf would probably not load at startup if the com.apple.pfctl job does not run.",
+   "basis": "inferred",
+   "source_url": "https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/pf.conf",
+   "note": "Main PF ruleset, loaded at startup. A macOS update can replace it with Apple's stock version, according to one report.",
+   "source_url": "https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X"
+  },
+  {
+   "path": "/etc/pf.anchors/com.apple",
+   "note": "Rule groups for Apple components.",
+   "source_url": "https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X"
+  },
+  {
+   "path": "/dev/pf",
+   "note": "The packet filter device that pfctl communicates with. It is not a stored data file.",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api.md"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.pfctl.plist",
+   "note": "Apple's launchd job that runs pfctl at startup.",
+   "source_url": "https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "PF came to the Mac in OS X 10.7 Lion. The older IPFW firewall was deprecated in that release and removed in OS X 10.10.",
+ "cves": [],
+ "attack": [
+  {
+   "id": "T1686",
+   "relation": "abused",
+   "sentence": "Detection of PF firewall rule modifications via pfctl, socketfilterfw, or defaults write to com.apple.alf.",
+   "url": "https://attack.mitre.org/techniques/T1686"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api.md",
+   "title": "TN3165: Packet Filter is not API",
+   "site": "developer.apple.com",
+   "date": "2024-02-27",
+   "adds": "Apple explains why products should not depend on PF, and lists supported replacements and features to test.",
+   "quote": "Packet Filter, oftened shorted to just PF or even pf, shows up in a number of places",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/prvious/pv/issues/304",
+   "title": "PV issue 304: macOS update removes the PF anchor reference from pf.conf",
+   "site": "github.com",
+   "date": "2026-07-29",
+   "adds": "Traces lost redirect rules to a macOS 26.5.2 update that replaced /etc/pf.conf.",
+   "quote": "can replace `/etc/pf.conf` with Apple's stock template",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X",
+   "title": "PF on Mac OS X",
+   "site": "manjusri.ucsc.edu",
+   "date": "2015-03-10",
+   "adds": "Explains enable references, tokens, Apple's anchors and the Application Firewall link. It is old, so check details.",
+   "quote": "The launchd configuration file for PF is",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/776914",
+   "title": "PF rules issue on MacOS 15",
+   "site": "developer.apple.com",
+   "date": "2025-03",
+   "adds": "Shows a test where a block all rule stopped traffic on macOS 14 but not on 15. No fix.",
+   "quote": "We are investigating a problem pf rules being ignored by some processes.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/837608",
+   "title": "Packet filter and iCloud private relay conflict",
+   "site": "developer.apple.com",
+   "date": "2026-07",
+   "adds": "Reports that enabling PF makes Private Relay unavailable on a macOS 27 beta. Apple's reply offers no fix.",
+   "quote": "if I enable PF (via `sudo pfctl -E`), the iCloud private relay becomes unavailable.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

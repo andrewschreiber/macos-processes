@@ -1,0 +1,17 @@
+{
+ "slug": "linkednotesuiservice",
+ "pairs": [
+  [
+   "Probably shows the small Quick Note thumbnail in the corner of the screen when you return to a webpage or app item that a note links to.",
+   "Probably shows the small Quick Note thumbnail in the screen corner when you return to a linked webpage or app item."
+  ],
+  [
+   "It is a sandboxed helper app inside Apple's PaperKit framework, started by launchd as an agent for the logged-in user. Its Mach service is com.apple.synapse.backlinkindicator, and it links Apple's Synapse framework. Its entitlements include a private one for Notes storage. No Apple document or article naming this process was found, so its link to the Quick Note thumbnail is an inference.",
+   "This sandboxed helper in Apple's PaperKit framework is a launchd agent for the logged-in user, with the Mach service com.apple.synapse.backlinkindicator, a link to Apple's Synapse framework and a private Notes storage entitlement. The Quick Note connection is an inference, as no Apple document or article naming this process was found."
+  ],
+  [
+   "Probably the Quick Note thumbnail that appears in the corner when you return to linked content.",
+   "Probably the Quick Note thumbnail for linked content."
+  ]
+ ]
+}

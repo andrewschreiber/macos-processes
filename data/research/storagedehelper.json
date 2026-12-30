@@ -1,0 +1,27 @@
+{
+ "slug": "storagedehelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon that gathers statistics about the Mac's internal storage device. It uses Apple's applessdstatistics to do this.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root under the job com.apple.storagede.helper, and other processes reach it through a Mach service of the same name. Its man page calls it a helper daemon for storage statistics. It links Apple's DiagnosticExtensions framework, so it probably supplies storage data for diagnostic reports, but Apple's man page does not say which process calls it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Statistics about the internal storage device that are gathered through this helper would probably be missing. No source describes the effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

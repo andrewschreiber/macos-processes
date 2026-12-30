@@ -1,0 +1,173 @@
+{
+ "slug": "apsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the Mac connected to the Apple Push Notification service (APNs), so that apps, Apple services and device management can reach it.",
+ "summary_basis": "documented",
+ "role": "launchd starts apsd as root at load and keeps it alive. It belongs to the ApplePushService framework, and its man page says it has no configuration options and should not be run by hand. Researchers who traced iMessage in 2021 found that messages pass from Messages through imagent and identityservicesd to apsd, which sends them over the network. On macOS 27, logs show apsd obtaining a device identity certificate before it connects to APNs.",
+ "features": [
+  "Push notifications from apps",
+  "Messages (iMessage)",
+  "Device management (MDM)",
+  "Apple Account sign-in",
+  "CloudKit change notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "A network that blocks TCP port 5223 or decrypts the traffic prevents a normal connection. Repeated connection attempts are a probable result.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/102266"
+  }
+ ],
+ "normal": "A lasting connection to Apple servers on TCP port 5223, or on 443 as fallback, is expected. Apple says devices need a persistent connection for push. In macOS 27 virtual machines, the log line \\\"failed to obtain a BAA cert\\\" from apsd marks a known failure.",
+ "fixes": [
+  {
+   "step": "If push or MDM enrollment fails in a macOS 27.0 to 27.2 virtual machine, update the guest to macOS 27.3. Apple lists the APNs fix for virtual machines there.",
+   "risk": "This is a full system update. Test the new image before you roll it out.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/148830"
+  },
+  {
+   "step": "On a managed network, allow outbound TCP 5223, with 443 as fallback, to 17.0.0.0/8. Proxies must pass the traffic without decrypting it.",
+   "risk": "It opens outbound access to all of Apple's address block. Apple also lists narrower ranges.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102266"
+  },
+  {
+   "step": "If pushes arrive late or are discarded as offline, try another network and turn off VPNs and proxies. Apple staff suggested this for a problem where apsd loses its connection.",
+   "risk": "Traffic is not protected by the VPN while it is off. One reporter had the problem without any VPN or proxy.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/803246"
+  },
+  {
+   "step": "To collect evidence, set APSWriteLogs to TRUE and APSLogLevel to 7 in /Library/Preferences/com.apple.apsd, then run sudo killall apsd. Filter Console on com.apple.apsd.",
+   "risk": "Push drops briefly when apsd restarts. Turn the extra logging off afterward. Apple wrote these steps for Profile Manager in macOS Server.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/102009"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Push notifications do not arrive, because devices need a persistent connection to APNs to receive them.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102266"
+  },
+  {
+   "what": "Device management cannot reach the Mac by push. In affected virtual machines the enrollment profile installed, but no other profiles followed.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/"
+  },
+  {
+   "what": "Apple Account sign-in in Xcode can fail. One report found apsd disabled in a VM image, and sign-in stuck waiting for a push token.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/tart/issues/1420"
+  },
+  {
+   "what": "iMessage probably stops sending, because its messages pass through apsd to the network.",
+   "basis": "inferred",
+   "source_url": "https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.apsd.plist",
+   "note": "Preferences domain where Apple's support steps set the debug logging keys APSWriteLogs and APSLogLevel.",
+   "source_url": "https://support.apple.com/en-au/102009"
+  }
+ ],
+ "network": "Connects to APNs at *.push.apple.com to receive pushes. Devices use TCP 5223, and TCP 443 during activation and as fallback. Researchers saw host names of the form number-courier.push.apple.com. Apple recommends allowing 17.0.0.0/8.",
+ "mdm": [],
+ "history": "The man page is dated February 10, 2009. In macOS 27.0 to 27.2, push did not work in virtual machines. Apple lists the fix in macOS 27.3.",
+ "cves": [
+  {
+   "id": "CVE-2024-44130",
+   "component": "APNs",
+   "impact": "An app with root privileges may be able to access private information.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/840500",
+   "title": "Unable to enrol macOS 27 beta VMs in to Jamf",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Full log chain of the VM push failure, replies from an Apple engineer, and user reports on each release.",
+   "quote": "apsd cannot generate its SEP-backed device identity key, so it never obtains a BAA cert, and the production APNs courier never connects.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2026/12/16/enrolling-macos-golden-gate-virtual-machines-with-mdm-servers-now-works-as-of-27-3-0/",
+   "title": "Enrolling macOS Golden Gate virtual machines with MDM servers now works as of 27.3.0",
+   "site": "Der Flounder",
+   "date": "2026-12-16",
+   "adds": "Shows apsd logs from a working 27.3 VM next to the earlier failure.",
+   "quote": "APSBAAClientIdentityProvider obtained BAA certs!",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/tart/issues/1420",
+   "title": "Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity",
+   "site": "GitHub",
+   "date": "2026-11-08",
+   "adds": "For image builders: separates a disabled apsd job from the macOS bug, with a comparison of two guest versions.",
+   "quote": "apsd disabled in image, and apsd can't get a BAA identity (errSecInteractionNotAllowed)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/803246",
+   "title": "Push notification MacOS \"discarded as device was offline\"",
+   "site": "Apple Developer Forums",
+   "date": "2025-10",
+   "adds": "Apple staff confirm a somewhat known issue where apsd cannot hold its connection on some networks.",
+   "quote": "there is a somewhat known issue with `apsd` not being able to sustain a persistent connection to APNs under certain network conditions/configurations",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/816350",
+   "title": "[Mac] CloudKit CKQuerySubscription silent push notifications not arriving",
+   "site": "Apple Developer Forums",
+   "date": "2026-02",
+   "adds": "Silent CloudKit pushes stall on Macs since Sonoma. An Apple engineer calls it most likely a bug.",
+   "quote": "If I `sudo killall apsd` (kill the push service daemon), the last push notification suddenly miraculously makes it through, by the way.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/",
+   "title": "Reverse Engineering iMessage: Leveraging the Hardware to Protect the Software",
+   "site": "NowSecure",
+   "date": "2021-01-27",
+   "adds": "Explains where apsd sits in the iMessage sending path and what its connection looks like.",
+   "quote": "we discover that the daemon `apsd` is responsible for sending messages through the network",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

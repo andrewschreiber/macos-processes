@@ -1,0 +1,61 @@
+{
+ "slug": "linkd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On an iPadOS 27.2.1 system modified to run on other hardware, Control widgets crashed while linkd and siriactionsd were disabled. This was not tested on a Mac.",
+   "url": "https://github.com/tiann/iDroid/pull/1113",
+   "verdict": "supported",
+   "why": "The pull request reports Control widget extensions trapping on every boot on a Galaxy Tab S11 running iPadOS 27.2.1 while siriactionsd and linkd were disabled, and no traps once both start on demand. The only test device listed is that tablet, not a Mac.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-28995, App Intents, A malicious app may be able to break out of its sandbox. Apple names the App Intents component, not linkd itself., fixed in macOS Tahoe 26.5, names-component",
+   "url": "https://support.apple.com/en-us/127115",
+   "verdict": "supported",
+   "why": "Apple's macOS Tahoe 26.5 page lists CVE-2026-28995 under App Intents with the impact 'A malicious app may be able to break out of its sandbox'. The page does not mention linkd, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Unable to find AppShortcutProvider\" (null) is about this process (score 1/2). Shows linkd log errors when an app's shortcuts do not appear on macOS Tahoe. Quote: linkd is somehow involved in the discovery process",
+   "url": "https://developer.apple.com/forums/thread/792640",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums page returned HTTP 429 on three attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"fwprep: siriactionsd and linkd on demand, so Control widgets make their intents\" (2026-12-12) is about this process (score 1/2). Traces Control widget crashes to disabled linkd and siriactionsd services, on modified iPadOS rather than macOS. Quote: Those services belong to com.apple.linkd and com.apple.siriactionsd.",
+   "url": "https://github.com/tiann/iDroid/pull/1113",
+   "verdict": "supported",
+   "why": "The title, the date (opened December 12, 2026) and the quote match. The page traces Control widget crashes to the disabled linkd and siriactionsd services on iPadOS running on a Galaxy tablet. linkd is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

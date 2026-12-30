@@ -1,0 +1,29 @@
+{
+ "slug": "nearbyd",
+ "pairs": [
+  [
+   "launchd runs nearbyd as a system daemon under the _nearbyd account and keeps it alive. Its Mach service names refer to Nearby Interaction, Apple's framework that gives apps the distance and direction of nearby devices. Apple's list of products with an Ultra Wideband chip names iPhone, Apple Watch, AirTag, HomePod and AirPods case models, but no Mac. Its presence on a Mac therefore does not show that the Mac has such a chip.",
+   "Its Mach service names refer to Nearby Interaction, Apple's framework that gives apps the distance and direction of nearby devices. Apple's list of products with an Ultra Wideband chip names iPhone, Apple Watch, AirTag, HomePod and AirPods case models, but no Mac, so its presence does not show that a Mac has one."
+  ],
+  [
+   "It is normal to see nearbyd running all the time as the user _nearbyd, from /usr/libexec/nearbyd. Its launchd job keeps it alive.",
+   "It normally runs all the time as the user _nearbyd, from /usr/libexec/nearbyd, kept alive by its launchd system daemon job."
+  ],
+  [
+   "Automatic detection and pairing of AirPods, AirDrop, and the search for AirTags are said to rely on it. The source gives no test on a Mac.",
+   "AirPods detection and automatic pairing, AirDrop, and the search for AirTags are said to rely on it; the source gives no test on a Mac."
+  ],
+  [
+   "Apps that use the Nearby Interaction framework would probably fail to start or keep a session, because nearbyd hosts the matching Mach services.",
+   "Apps using Nearby Interaction would probably fail to start or keep a session, because nearbyd hosts its Mach services."
+  ],
+  [
+   "Researchers explain how the daemon drives the U1 chip and takes part in AirDrop. The transcript does not mention macOS.",
+   "Researchers explain how it drives the U1 chip and takes part in AirDrop; the transcript does not mention macOS."
+  ],
+  [
+   "A German explainer for Mac users who noticed nearbyd in Activity Monitor.",
+   "A German explainer for Mac users who noticed it in Activity Monitor."
+  ]
+ ]
+}

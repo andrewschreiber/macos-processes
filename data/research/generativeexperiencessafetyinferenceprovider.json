@@ -1,0 +1,63 @@
+{
+ "slug": "generativeexperiencessafetyinferenceprovider",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs the safety models that check requests to Apple Intelligence, and perhaps the results, for harmful or sensitive content.",
+ "summary_basis": "inferred",
+ "role": "It is a system extension built on ExtensionFoundation, not a launchd job of its own. It links Apple's private ModelManagerServices and GenerativeExperiencesRuntime frameworks, and its entitlements cover the model catalog and generative model assets. Apple documents guardrails that check both the prompt and the output of its on-device models, but the page does not name the process that does this work. An independent analysis of macOS 27.0.1 describes a separate safety process with a text safety classifier and an image guard, without giving this process name.",
+ "features": [
+  "Apple Intelligence",
+  "Apps that use the Foundation Models framework"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app or system feature sends a request to an on-device Apple model, because Apple's guardrails check the prompt and the output.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/foundationmodels/improving-the-safety-of-generative-model-output.md"
+  }
+ ],
+ "normal": "One author measured about 675 MiB for the on-device safety process shortly after a long request, on an M3 Max with macOS 27.0.1. The article does not give the process name, so the match to this process is likely but not confirmed.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably on-device Apple Intelligence requests that need a guardrail check. How they behave without this process is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It predates macOS 27. A third-party code repository with data current to June 28, 2025 already names this extension at the same path.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.airealist.ai/p/exploring-apple-on-device-model",
+   "title": "Exploring Apple's On-Device Model: Twenty Billion Parameters in Flash",
+   "site": "The AI Realist",
+   "date": "2026-10-25",
+   "adds": "Measures the memory of the safety process and describes its two models, using system logs and Apple's own tools.",
+   "quote": "The safety process holds two 300-million-parameter models, a safety classifier and a guard for images",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/tutorials/data/documentation/foundationmodels/improving-the-safety-of-generative-model-output.md",
+   "title": "Improving the safety of generative model output",
+   "site": "Apple Developer Documentation",
+   "date": "2026",
+   "adds": "Apple explains guardrail checks, the errors apps receive, and how developers should handle them. It does not name this process.",
+   "quote": "the input prompt and the model output are both checked by a guardrail",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

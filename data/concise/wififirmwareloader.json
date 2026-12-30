@@ -1,0 +1,37 @@
+{
+ "slug": "wififirmwareloader",
+ "pairs": [
+  [
+   "Loads the Wi-Fi firmware, its settings (NVRAM) and the regulatory table into the Mac's Wi-Fi chip when the system starts.",
+   "Loads firmware, settings (NVRAM) and the regulatory table into the Mac's Wi-Fi chip at system startup."
+  ],
+  [
+   "Apple's man page describes it as a boot-time loader for the Wi-Fi chip. launchd starts it as root when the job loads and keeps it alive. Its entitlements allow it to open Wi-Fi driver interfaces in the kernel. It registers no Mach services in its launchd job.",
+   "Its entitlements allow it to open Wi-Fi driver interfaces in the kernel. Its launchd job registers no Mach services."
+  ],
+  [
+   "Its man page is dated April 19, 2017, and appears in a macOS Mojave man page collection. The macOS 27.3 man page keeps the same date and description.",
+   "Its man page, dated April 19, 2017, appears in a macOS Mojave collection and keeps the same date and description in macOS 27.3."
+  ],
+  [
+   "One copy running as root from /usr/libexec/wifiFirmwareLoader matches Apple's launchd job. The job is set to stay alive, so seeing it long after startup is expected.",
+   "One copy runs as root from /usr/libexec/wifiFirmwareLoader; launchd keeps it alive, so seeing it long after startup is expected."
+  ],
+  [
+   "System startup, when it reads the firmware, NVRAM and regulatory table and sends them to the Wi-Fi chip.",
+   "System startup, when it sends the files to the Wi-Fi chip."
+  ],
+  [
+   "Wi-Fi would probably not work after startup, because the chip would not receive its firmware from this loader.",
+   "Wi-Fi would probably not work after startup, because the chip would not receive its firmware."
+  ],
+  [
+   "Wi-Fi firmware directory on the system volume. Probably where this process reads its files.",
+   "Wi-Fi firmware on the system volume, probably read by this process."
+  ],
+  [
+   "Shows the log lines this process writes while loading firmware, including a failed load. The issue is unresolved.",
+   "Shows this process's log lines while loading firmware, including a failed load; unresolved."
+  ]
+ ]
+}

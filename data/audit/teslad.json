@@ -1,0 +1,35 @@
+{
+ "slug": "teslad",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If automated enrollment fails, check that the network allows iprofiles.apple.com on TCP port 443. Apple lists this host for enrollment profiles. Its link to teslad is inferred. Risk: Low. Changing firewall or proxy rules affects other devices on the same network.",
+   "url": "https://support.apple.com/en-us/101555",
+   "verdict": "supported",
+   "why": "Apple's page lists iprofiles.apple.com, TCP 443, for iOS, iPadOS, tvOS and macOS, as hosting enrollment profiles used when devices enroll through Device Enrollment. The page does not mention teslad, and the claim says that this link is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple iPad Air device failing to enroll through ABM with \"failed to retrieve configuration\" error\" (null) is about this process (score 0/2). Shows a teslad cloud configuration error from an iPad, not a Mac, during a failed enrollment. Quote: Error Domain=MCCloudConfigurationErrorDomain Code=34004 \"The cloud configuration server is unavailable or busy.\"",
+   "url": "https://developer.apple.com/forums/thread/786660",
+   "verdict": "supported",
+   "why": "The thread's central log line is from teslad and contains the quoted text exactly. The device is an iPad Air that failed to enroll through ABM, so the description is fair. The process is named only in that one log line, but its error is the subject of the thread.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

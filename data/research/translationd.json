@@ -1,0 +1,56 @@
+{
+ "slug": "translationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the background work for Apple's Translation features on the Mac. Apple's manual page describes it as the daemon that enables them.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent inside Apple's Translation framework and runs as the logged-in user. It offers two Mach services, com.apple.translation.text and com.apple.translationd, probably so that apps can request translations. Its entitlements cover the Neural Engine, model assets and outgoing network connections. That fits a service that can translate on the Mac and also contact servers.",
+ "features": [
+  "Translate command for selected text",
+  "Translation of webpages in Safari",
+  "Translation Languages in Language & Region settings",
+  "Third-party apps that use Apple's Translation framework"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app translates text on the Mac. Apple says its Translation API uses on-device machine learning models, and this process has Neural Engine and GPU entitlements.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2024/10117/"
+  },
+  {
+   "trigger": "Probably while translation languages download. Apple says downloads started from an app continue in the background, even after the user leaves that app.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2024/10117/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To remove downloaded languages you do not use, open System Settings > General > Language & Region > Translation Languages and click Remove next to each one.",
+   "risk": "Those languages no longer work offline until you download them again. Apps share the downloaded models, so other apps lose them too.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchldd8b3c15"
+  },
+  {
+   "step": "To process translations on the Mac even when it is online, download the languages you need in Translation Languages, then select On-Device Mode.",
+   "risk": "Apple says offline translations may be less accurate than those from its servers. Siri and Safari still process translations online.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchldd8b3c15"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the system Translate features, and translation in apps that use Apple's Translation framework.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably contacts Apple to translate text online and to download languages. Apple says translations can be processed on its servers unless On-Device Mode is selected, and that Siri and Safari always translate online. No source found lists the hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

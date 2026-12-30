@@ -1,0 +1,50 @@
+{
+ "slug": "authorizationpromptservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the prompts in which macOS asks whether an app may use protected data or features, on behalf of the privacy system (TCC).",
+ "summary_basis": "inferred",
+ "role": "Its launchd job runs as the logged-in user and offers one Mach service, com.apple.tcc.AuthorizationPromptService. Its entitlements cover managing TCC, loading icons for prompts, reading managed TCC settings and authorizing apps for location. A third-party developer who read strings in the system programs on macOS 27.2.1 lists it as the owner of the privacy service's own prompt window. The same list says that UserNotificationCenter shows the camera, microphone, screen and audio recording alerts, so this process may not draw every privacy prompt.",
+ "features": [
+  "App permission prompts",
+  "System Settings > Privacy & Security"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably some app permission prompts would not appear, so the app that asked could wait or go without access.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.TCC.configuration-profile-policy",
+   "effect": "Manages app privacy permissions on enrolled Macs. Apple's page describes the privacy settings and does not name this process.",
+   "source_url": "https://support.apple.com/guide/deployment/dep38df53c2a/web"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/TurtleByte-IN/flyhigh/pull/20",
+   "title": "Safety: refuse every macOS permission prompt, and tccutil as dangerous text",
+   "site": "GitHub",
+   "date": "2026-12-17",
+   "adds": "Lists which system process owns which kind of permission prompt. Read from program strings, not tested on real prompts.",
+   "quote": "The privacy service's own prompt window",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

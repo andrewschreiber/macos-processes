@@ -1,0 +1,37 @@
+{
+ "slug": "setregion",
+ "pairs": [
+  [
+   "Sets the disc region code of a DVD drive on behalf of the DVD Player app.",
+   "Sets a DVD drive's region code for the DVD Player app."
+  ],
+  [
+   "It is registered as a launchd daemon that runs as root and offers the Mach service com.apple.dvdplayback.setregion_service. Its man page says it has no command line interface, so it is not a tool to run by hand. Apple says a DVD plays only if its region code matches the drive's. The drive's code is set the first time a coded DVD is played.",
+   "This launchd daemon runs as root, offers the Mach service com.apple.dvdplayback.setregion_service and, per its man page, has no command line interface. Apple says a DVD plays only if its region code matches the drive's, which is set the first time a coded DVD is played."
+  ],
+  [
+   "The man page is dated December 5, 2006. A forum post from October 30, 2005 already mentions /usr/bin/setregion and its man page.",
+   "The man page is dated December 5, 2006, but a forum post from October 30, 2005 already mentions it and /usr/bin/setregion."
+  ],
+  [
+   "Probably runs when a coded DVD is first played in a drive, or when you agree to change the drive's region in DVD Player.",
+   "Probably runs when a drive first plays a coded DVD, or when you agree to change its region in DVD Player."
+  ],
+  [
+   "If a disc's region does not match the drive, insert the disc and choose the matching region when DVD Player asks.",
+   "If the regions do not match, insert the disc and choose its region when DVD Player asks."
+  ],
+  [
+   "A drive's region can be set only five times, including the original setting. The fifth change is permanent.",
+   "Only five region settings, including the original; the fifth change is permanent."
+  ],
+  [
+   "DVD Player probably could not set or change the region code of a DVD drive.",
+   "DVD Player probably could not set or change a drive's region code."
+  ],
+  [
+   "An early admin question about scripting the drive region. It got no solution.",
+   "An early, unsolved admin question about scripting the drive region."
+  ]
+ ]
+}

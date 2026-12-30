@@ -1,0 +1,37 @@
+{
+ "slug": "imklaunchagent",
+ "pairs": [
+  [
+   "Starts an input method when you select it, and blocks one that repeatedly quits unexpectedly within a short time.",
+   "Starts the input method you select, and blocks one that repeatedly quits unexpectedly within a short time."
+  ],
+  [
+   "It is part of InputMethodKit, the macOS framework for input methods. launchd runs it as an agent for the logged-in user and keeps it alive. Its man page says that it is invoked automatically, is not meant to be started another way, and must not be terminated.",
+   "Part of InputMethodKit, the macOS framework for input methods. Its man page says that it is invoked automatically, is not meant to be started another way, and must not be terminated."
+  ],
+  [
+   "launchd keeps this agent alive, so seeing it in every login session is expected. The Apple copy is inside /System/Library/Frameworks/InputMethodKit.framework and has the signing identifier com.apple.imklaunchagent.",
+   "launchd keeps this agent alive in every login session. The Apple copy is inside /System/Library/Frameworks/InputMethodKit.framework, with the signing identifier com.apple.imklaunchagent."
+  ],
+  [
+   "If an input method is grayed out after repeated crashes, log out and log back in. An input method developer reports that reinstalling or updating the input method did not clear the block.",
+   "If an input method is grayed out after repeated crashes, log out and back in. An input method developer reports that reinstalling or updating it did not clear the block."
+  ],
+  [
+   "Logging out closes your apps, so save your work first. The block can return if the input method keeps quitting.",
+   "Logging out closes your apps, so save first. The block can return if the crashes continue."
+  ],
+  [
+   "You cannot type with that input method until you add it again.",
+   "That input method is unavailable until you add it again."
+  ],
+  [
+   "Input methods that you select would probably not start, because this agent is what launches them.",
+   "Input methods that you select would probably not start."
+  ],
+  [
+   "Developer notes, in Chinese, on the crash limit: 11 deaths in 30 minutes, with tests on macOS 27.2.",
+   "Developer notes in Chinese on the crash limit: 11 deaths in 30 minutes, tested on macOS 27.2."
+  ]
+ ]
+}

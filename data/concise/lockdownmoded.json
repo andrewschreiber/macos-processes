@@ -1,0 +1,45 @@
+{
+ "slug": "lockdownmoded",
+ "pairs": [
+  [
+   "Background process of Lockdown Mode, Apple's optional protection against rare, highly targeted cyberattacks. It probably applies the change when you turn the mode on or off.",
+   "Background process of Lockdown Mode, Apple's optional protection against rare, highly targeted cyberattacks. Probably applies the change when you switch it."
+  ],
+  [
+   "Jamf Threat Labs identifies lockdownmoded as the background daemon of Apple's LockdownMode framework. On this Mac it is a launchd agent that runs as the logged-in user. Its entitlements cover setting the Lockdown Mode state in LocalAuthentication, writing NVRAM and requesting a reboot, which fits a mode that is switched on with a restart. One of its Mach services has a name that suggests messages between a user's own devices, but no source confirms this.",
+   "Jamf Threat Labs identifies it as the daemon of Apple's LockdownMode framework; on this Mac it is a launchd agent running as the logged-in user, with entitlements for setting the mode's state in LocalAuthentication, writing NVRAM and requesting a reboot. One Mach service name suggests messages between a user's own devices, but no source confirms this."
+  ],
+  [
+   "System Settings > Privacy & Security > Lockdown Mode > Turn Off, then Turn Off & Restart. This turns off the feature. No source says that the process then stops running.",
+   "System Settings > Privacy & Security > Lockdown Mode > Turn Off, then Turn Off & Restart. No source says that the process then stops running."
+  ],
+  [
+   "If the Turn Off button for Lockdown Mode is grayed out, log in with an administrator account and look again in System Settings > Privacy & Security.",
+   "If the Turn Off button is grayed out, log in with an administrator account and look again in System Settings > Privacy & Security."
+  ],
+  [
+   "Turning the mode off removes its protections.",
+   "Removes the mode's protections."
+  ],
+  [
+   "If a configuration profile will not install or the Mac will not enroll in device management, turn Lockdown Mode off, install the profile, then turn the mode on again.",
+   "If a configuration profile will not install or device management enrollment fails, turn Lockdown Mode off, install the profile, then turn it on again."
+  ],
+  [
+   "The Mac lacks Lockdown Mode protections until you turn the mode on again. Turning it on restarts the Mac.",
+   "No Lockdown Mode protections until you turn it on again, which restarts the Mac."
+  ],
+  [
+   "Turning Lockdown Mode on or off would probably fail. No source describes what happens to a mode that is already on.",
+   "Turning Lockdown Mode on or off would probably fail. No source describes the effect on a mode already on."
+  ],
+  [
+   "Names the daemon and explains how Lockdown Mode moved from user space into the kernel on iOS.",
+   "Names the daemon and explains Lockdown Mode's move from user space into the kernel on iOS."
+  ],
+  [
+   "Apple's full list of what the mode limits, and its rules for profiles and managed devices.",
+   "Apple's full list of the mode's limits, and its rules for profiles and managed devices."
+  ]
+ ]
+}

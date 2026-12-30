@@ -1,0 +1,62 @@
+{
+ "slug": "vncprivilegeproxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon for the Mac's built-in screen sharing server, which lets other computers view or control this Mac.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root under the job com.apple.RemoteDesktop.PrivilegeProxy, which offers a Mach service of the same name. The program sits inside AppleVNCServer.bundle in the system's RemoteManagement folder. Apple's man page says that the screen sharing server uses it and that it should not be run directly. Apple does not describe which tasks it performs.",
+ "features": [
+  "Screen Sharing",
+  "Remote Management"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If nobody needs to view or control this Mac remotely, turn off Screen Sharing in System Settings > General > Sharing.",
+   "risk": "Other computers on the network can no longer connect to this Mac's screen. On a Mac without a display, you may lose your only way in.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh11848"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Screen Sharing. Remote Management is a separate switch in the same place, and the two cannot be on at the same time.",
+ "breaks": [
+  {
+   "what": "Incoming screen sharing connections to this Mac would probably fail or work only in part, because the screen sharing server uses this helper.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is at least as old as macOS Mojave, whose manual has a page for it. That man page is dated April 8, 2017.",
+ "cves": [
+  {
+   "id": "CVE-2026-65400",
+   "component": "Screen Sharing",
+   "impact": "An attacker on the network may be able to authenticate to Screen Sharing without valid credentials. Apple names the component, not this process.",
+   "fixed_in": "macOS Tahoe 26.6.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/148170"
+  },
+  {
+   "id": "CVE-2026-43779",
+   "component": "Screen Sharing Server",
+   "impact": "An app may be able to intercept network connections intended for another process. Apple names the component, not this process.",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  },
+  {
+   "id": "CVE-2026-43777",
+   "component": "Screen Sharing Server",
+   "impact": "A remote attacker may be able to cause a denial of service. Apple names the component, not this process.",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

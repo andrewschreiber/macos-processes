@@ -1,0 +1,22 @@
+{
+ "slug": "kcproxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-132309, Keychain Access, A local attacker may gain access to Keychain items. Apple's entry names Keychain Access, not kcproxy., fixed in macOS Golden Gate 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "Apple's page for macOS Golden Gate 27.3 lists CVE-2026-132309 under Keychain Access with the impact 'A local attacker may gain access to Keychain items'. The page does not mention kcproxy, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

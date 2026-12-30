@@ -1,0 +1,44 @@
+{
+ "slug": "corekdld",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Supports Apple Pay and FairPlay, Apple's copy protection for media, in the background. Apple's manual says it is not meant to be started by hand.",
+ "summary_basis": "documented",
+ "role": "corekdld is the daemon of Apple's private CoreKDL framework, and launchd runs it as root. Its entitlements name a MobileAsset type called KextDenyList, so it probably reads a list of denied kernel extensions that Apple delivers as a system asset. The Asahi Linux project also reads KDL as \"kext deny list\" and lists a CoreKDL endpoint in the Secure Enclave. Apple does not publish how the list is used for Apple Pay or FairPlay.",
+ "features": [
+  "Apple Pay",
+  "FairPlay protected media"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple Pay and playback of FairPlay protected media may be affected, because the man page says the daemon supports both. No source describes the exact failure.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 12, 2019. No source found says which macOS version first included the daemon.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://asahilinux.org/docs/hw/soc/sep/",
+   "title": "Secure Enclave Processor (SEP)",
+   "site": "Asahi Linux Documentation",
+   "date": null,
+   "adds": "Lists the CoreKDL endpoint in the Secure Enclave and gives a reading of the name KDL. Does not name the daemon.",
+   "quote": "CoreKDL. KDL stands for kext deny list, relevant for FairPlay, maybe relevant for HDCP and Apple Pay.",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

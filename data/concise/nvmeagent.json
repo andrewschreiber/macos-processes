@@ -1,0 +1,21 @@
+{
+ "slug": "nvmeagent",
+ "pairs": [
+  [
+   "Lets macOS show notifications about NVMe devices, the type of solid state storage used in many Macs.",
+   "Lets macOS show notifications about NVMe devices, the solid state storage in many Macs."
+  ],
+  [
+   "launchd starts it as an agent for the logged-in user, and Apple's man page says it is not meant to be run directly. It holds one private entitlement, for system notifications. Apple documents an SSD alert titled \"Storage in This Mac Needs Service\", shown when the count of bad memory blocks rises. This agent is probably what shows that alert, but no source found names it.",
+   "launchd starts it as an agent for the logged-in user; Apple's man page says it is not meant to be run directly, and its one private entitlement is for system notifications. It probably shows Apple's documented SSD alert \"Storage in This Mac Needs Service\", which appears when the count of bad memory blocks rises, but no source found names it."
+  ],
+  [
+   "The man page says NVMeAgent first appeared in macOS 10.13.",
+   "First appeared in macOS 10.13, per the man page."
+  ],
+  [
+   "Notifications about NVMe devices would probably not appear, possibly including warnings about a failing SSD.",
+   "NVMe notifications would probably not appear, possibly including warnings about a failing SSD."
+  ]
+ ]
+}

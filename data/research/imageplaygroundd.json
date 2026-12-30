@@ -1,0 +1,64 @@
+{
+ "slug": "imageplaygroundd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Generates images in the background and gathers assets for Image Playground, Apple's image creation feature.",
+ "summary_basis": "documented",
+ "role": "Its man page says it serves the whole Image Playground application stack and is not meant to be run directly. It is a launchd agent inside the private SuggestedImage framework. One of its Mach services takes on-demand image requests, and another is tied to notifications for the Image Playground app. Its entitlements include access to Apple's model manager, the model catalog and the media analysis service.",
+ "features": [
+  "Image Playground",
+  "Apple Intelligence"
+ ],
+ "busy": [
+  {
+   "trigger": "Background image generation for Image Playground.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Gathering assets that Image Playground uses. The man page does not say what these assets are.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not use image creation, block it in Screen Time: Content & Privacy Restrictions > Siri > Image Creation > Blocked. No source confirms that this stops the process.",
+   "risk": "Image creation features such as Image Playground become unavailable. You must first turn on Content & Privacy Restrictions, which can also enforce other limits.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/change-siri-restrictions-settings-screen-z25xrnykpuln/mac"
+  }
+ ],
+ "setting": "System Settings > Screen Time > Content & Privacy Restrictions > Siri > Image Creation > Blocked (macOS 27; the options can vary by Siri version and region)",
+ "breaks": [
+  {
+   "what": "Probably background image generation and on-demand image requests for Image Playground.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably notifications that this process handles for the Image Playground app.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AllowImagePlayground (com.apple.configuration.intelligence.settings)",
+   "effect": "If false, disables Image Playground. This is a declarative configuration for supervised Macs with macOS 26.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/intelligence.settings.yaml"
+  },
+  {
+   "key": "allowImagePlayground (com.apple.applicationaccess)",
+   "effect": "If false, prohibits the use of image generation. Introduced in macOS 15.0 and deprecated in 26.4 in favor of the declarative configuration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "countryd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"iOS 16 can restrict features based on location\" (2023-04-25) is about this process (score 2/2). Early report on countryd in iOS code, its inputs, and its likely use for rules set by regulators. Quote: the new system internally called “countryd” was silently added with iOS 16.2",
+   "url": "https://9to5mac.com/2023/04/25/ios-16-restrict-features-based-on-location/",
+   "verdict": "supported",
+   "why": "The article is mainly about countryd. It holds the quoted text, lists GPS, Wi-Fi router country code and SIM data as inputs, and says the code points to restrictions set by government regulators.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How Apple checks whether an iPhone is eligible for sideloading\" (2024-01-25) is about this process (score 1/2). Lists the other signals iOS reportedly checks beside current country, such as billing address and region setting. Quote: \"countryd\" that combines multiple pieces of information to determine the region where the user is located.",
+   "url": "https://9to5mac.com/2024/01/25/apple-check-iphone-eligible-sideloading/",
+   "verdict": "supported",
+   "why": "The article describes countryd as combining several pieces of information to determine the user's region, and lists Apple ID billing address, current location, region setting and device class as signals. The end of the quote was confirmed only in paraphrase. countryd is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"countryd\" (2023-04-27) is about this process (score 2/2). Collects reactions from developers and writers to location-based feature limits. About iOS, not the Mac. Quote: the new system internally called “countryd” was silently added with iOS 16.2",
+   "url": "https://mjtsai.com/blog/2023/04/27/countryd/",
+   "verdict": "supported",
+   "why": "The post is titled countryd, contains the quoted text from 9to5Mac, and collects comments from Nick Heer, Josh Calvetti and a reader. It covers iOS and its text does not discuss macOS.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

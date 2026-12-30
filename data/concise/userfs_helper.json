@@ -1,0 +1,17 @@
+{
+ "slug": "userfs_helper",
+ "pairs": [
+  [
+   "Probably a root helper for Apple's private UserFS framework, which runs some file systems outside the kernel. It appears to handle access to disk devices for that framework.",
+   "Probably a root helper that handles disk device access for Apple's private UserFS framework, which runs some file systems outside the kernel."
+  ],
+  [
+   "launchd runs it as a root daemon, and other processes reach it through the Mach service com.apple.filesystems.userfs_helper. Its entitlements include access to disk devices, and it links IOKit. A 2022 look at macOS Ventura found FAT, exFAT and NTFS modules loaded by UVFSService, which userfsd starts, but that article does not mention this helper. No Apple description of userfs_helper was found.",
+   "launchd starts it, and other processes reach it through the Mach service com.apple.filesystems.userfs_helper; it has disk device entitlements and links IOKit. A 2022 look at macOS Ventura found FAT, exFAT and NTFS modules loaded by UVFSService, which userfsd starts, but no Apple description of userfs_helper was found."
+  ],
+  [
+   "Background on userfsd and UVFSService for FAT, exFAT and NTFS. It does not name userfs_helper.",
+   "Covers userfsd and UVFSService for FAT, exFAT and NTFS, but does not name userfs_helper."
+  ]
+ ]
+}

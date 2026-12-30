@@ -1,0 +1,17 @@
+{
+ "slug": "securemessagingagent",
+ "pairs": [
+  [
+   "Probably a background helper for Apple's private SecureMessaging framework. It appears to register with Apple services and receive push messages. Apple does not describe its exact job.",
+   "Probably a background helper for Apple's private SecureMessaging framework that appears to register with Apple services and receive push messages."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user. Its job offers three Mach services: a main one, one ending in \"aps\" and one ending in \"registration\". Its entitlements cover starting Apple push connections, making requests through Apple's identity service (IDS), and using keychain items. It runs in the app sandbox with hardened process protections. No public source found names the app or feature that uses it.",
+   "launchd runs it as a sandboxed, hardened agent for the logged-in user, with three Mach services: a main one, one ending in \"aps\" and one ending in \"registration\". Its entitlements also cover keychain items, and no public source found names the app or feature that uses it."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, Apple push connections and requests through Apple's identity service (IDS). The exact servers and the data it sends are not documented.",
+   "Its entitlements allow outgoing connections, Apple push connections and requests through Apple's identity service (IDS); the servers and data sent are not documented."
+  ]
+ ]
+}

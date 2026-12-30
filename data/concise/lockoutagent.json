@@ -1,0 +1,29 @@
+{
+ "slug": "lockoutagent",
+ "pairs": [
+  [
+   "Probably helps enforce Screen Time and managed app restrictions in the user's session, by checking which apps policy allows. Apple does not describe it publicly.",
+   "Probably helps enforce Screen Time and managed app restrictions by checking which apps policy allows. Apple does not describe it publicly."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its entitlements cover Screen Time, Screen Time settings, managed settings and device management policy. In a 2022 log from a manual run, it requested policy for a list of app bundle IDs, reported that Screen Time was not enabled, and exited. One entitlement also names a Screen Time agent role in SkyLight, so it probably takes part in blocking app windows, but no source confirms this.",
+   "This launchd agent has entitlements for Screen Time, Screen Time settings, managed settings and device management policy, and in a 2022 manual run it requested policy for a list of app bundle IDs. Another entitlement names a Screen Time agent role in SkyLight, so it probably takes part in blocking app windows, but no source confirms this."
+  ],
+  [
+   "Present since at least macOS 10.15 Catalina: a list of launchd services generated on that version includes com.apple.lockoutagent.",
+   "Present since at least macOS 10.15 Catalina, where a list of launchd services includes com.apple.lockoutagent."
+  ],
+  [
+   "In one 2022 log from a manual run with Screen Time off, it wrote \\\"ScreenTime is not enabled\\\" and exited about one second after its first message. A short run like that matches the only published log.",
+   "In the only published log, a 2022 manual run with Screen Time off, it wrote \\\"ScreenTime is not enabled\\\" and exited about one second after its first message."
+  ],
+  [
+   "System Settings > Screen Time > App & Website Activity (off). This turns off Screen Time tracking, downtime and app limits. No source confirms that it stops lockoutagent from starting.",
+   "System Settings > Screen Time > App & Website Activity (off) turns off Screen Time tracking, downtime and app limits. No source confirms that it stops lockoutagent from starting."
+  ],
+  [
+   "Per-user file. In a 2022 log, the process removed it when Screen Time was not enabled.",
+   "Per-user file, removed by the process in a 2022 log when Screen Time was not enabled."
+  ]
+ ]
+}

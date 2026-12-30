@@ -1,0 +1,76 @@
+{
+ "slug": "unknownsendersblastdoorservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the isolated BlastDoor instance that parses incoming message data from unknown senders, so that a malicious message cannot easily reach the rest of macOS.",
+ "summary_basis": "inferred",
+ "role": "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data arriving in Messages, Apple Identity Services and other vectors. Apple also says Messages keeps data from known and unknown senders in distinct BlastDoor instances, but it does not name this process. The file is an XPC service inside the MessagesBlastDoorSupport framework and links the BlastDoor framework. Its entitlements turn on hardened process protections and disable Core Graphics PDF support and in-memory fonts.",
+ "features": [
+  "Messages",
+  "iMessage"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably incoming messages from people the Mac does not treat as known senders, especially messages with content to decode.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Messages from unknown senders would probably not be processed or shown correctly.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple says BlastDoor is included in macOS 11 and later. No source found says when this separate process for unknown senders first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/security/blastdoor-for-messages-and-ids-secd3c881cee/web",
+   "title": "BlastDoor for Messages and IDS",
+   "site": "Apple Platform Security",
+   "date": "2024-05-07",
+   "adds": "Apple's own description of BlastDoor and of the split between known and unknown senders.",
+   "quote": "segmenting known versus unknown data into distinct BlastDoor instances",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "title": "A Look at iMessage in iOS 14",
+   "site": "Google Project Zero",
+   "date": "2021-01-28",
+   "adds": "Explains the original BlastDoor design, its sandbox and its crash throttling, studied on macOS 11.1. Does not mention unknown senders.",
+   "quote": "a new, tightly sandboxed \"BlastDoor\" service which is now responsible for almost all parsing of untrusted data in iMessages",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.iverify.com/blog/clipping-wings-our-analysis-of-a-pegasus-spyware-sample",
+   "title": "Clipping Wings: Our Analysis of a Pegasus Spyware Sample",
+   "site": "iVerify",
+   "date": "2024-03-25",
+   "adds": "For defenders: repeated crashes of the related MessagesBlastDoorService were treated as suspicious in a spyware case.",
+   "quote": "35 crashes of the MessagesBlastDoorService in less than 28 Minutes",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

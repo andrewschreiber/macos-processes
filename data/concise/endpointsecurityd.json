@@ -1,0 +1,81 @@
+{
+ "slug": "endpointsecurityd",
+ "pairs": [
+  [
+   "Manages the user space side of Apple's Endpoint Security subsystem. It starts security apps' Endpoint Security system extensions and watches the health of their clients.",
+   "Starts security apps' Endpoint Security system extensions and monitors the health of their clients."
+  ],
+  [
+   "Security products use the Endpoint Security framework to receive system events and, for some events, to allow or deny them. The man page says this daemon initializes and starts Endpoint Security system extensions, monitors client health, and acts as a watchdog when necessary. It runs as root from launchd and is separate from the EndpointSecurity kernel extension and from the security product itself. Its entitlements also let it read, modify and delete privacy permission (TCC) records.",
+   "The extensions receive system events and can allow or deny some of them. The daemon runs as root from launchd, is separate from the EndpointSecurity kernel extension, and has entitlements to read, modify and delete privacy permission (TCC) records."
+  ],
+  [
+   "Jonathan Levin's article on Endpoint Security in macOS 10.15 Catalina describes it as a new user mode daemon. Its man page is dated November 27, 2018.",
+   "Jonathan Levin's article describes it as a new user mode daemon in macOS 10.15 Catalina. Its man page is dated November 27, 2018."
+  ],
+  [
+   "No switch for the daemon itself was found. Individual extensions can be turned on or off in System Settings > General > Login Items & Extensions > Endpoint Security Extensions (Info button).",
+   "No switch for the daemon itself was found. Individual extensions can be switched in System Settings > General > Login Items & Extensions > Endpoint Security Extensions (Info button)."
+  ],
+  [
+   "Crash reports for a security app that say \"Namespace ENDPOINTSECURITY, Code 2\" mean its client missed a message deadline. The app's vendor probably has to fix this.",
+   "\"Namespace ENDPOINTSECURITY, Code 2\" in a security app's crash reports means its client missed a message deadline. The vendor probably has to fix this."
+  ],
+  [
+   "No risk to the Mac. Crash reports can contain app names and file paths.",
+   "None to the Mac. Crash reports can contain app names and file paths."
+  ],
+  [
+   "Switching off a security product's extension may show whether it is involved. Go to System Settings > General > Login Items & Extensions and click the Info button next to Endpoint Security Extensions.",
+   "Switching off a security product's extension in System Settings > General > Login Items & Extensions > Endpoint Security Extensions (Info button) may show whether it is involved."
+  ],
+  [
+   "That product probably stops monitoring system events through this extension while it is off. On a managed Mac, ask the administrator first.",
+   "The product probably stops monitoring system events through this extension. On a managed Mac, ask the administrator first."
+  ],
+  [
+   "Probably Endpoint Security system extensions from security products would not start, because this daemon initializes and starts them.",
+   "Security products' Endpoint Security system extensions would probably not start."
+  ],
+  [
+   "Probably the health monitoring and watchdog role for Endpoint Security clients would be missing.",
+   "Endpoint Security clients would probably lose health monitoring and the watchdog."
+  ],
+  [
+   "The launchd job that controls the daemon, as listed in its man page.",
+   "The daemon's launchd job, as listed in its man page."
+  ],
+  [
+   "In macOS 10.15, the launchd job's KeepAlive condition watched this path. Not confirmed for current versions.",
+   "Watched by the launchd job's KeepAlive condition in macOS 10.15. Not confirmed for current versions."
+  ],
+  [
+   "Maps team identifiers to the bundle identifiers of allowed system extensions. Since macOS 11.3, removing a payload that allows an active extension deactivates that extension.",
+   "Maps team identifiers to bundle identifiers of allowed system extensions. Since macOS 11.3, removing a payload that allows an active extension deactivates it."
+  ],
+  [
+   "Maps team identifiers to system extensions. Governs the extensions, not the daemon.",
+   "Maps team identifiers to system extensions, not the daemon."
+  ],
+  [
+   "Maps team identifiers to the bundle identifiers of extensions that are non-removable.",
+   "Maps team identifiers to bundle identifiers of non-removable extensions."
+  ],
+  [
+   "Shows how the daemon, kernel extension and client library talk to each other in macOS 10.15.",
+   "Shows how the daemon, kernel extension and client library communicate in macOS 10.15."
+  ],
+  [
+   "An Apple engineer explains deadline terminations of security clients around sleep and wake. It does not name the daemon.",
+   "An Apple engineer explains deadline terminations of security clients around sleep and wake, without naming the daemon."
+  ],
+  [
+   "An Apple engineer explains how an extension can deadlock itself at boot and be killed. It does not name the daemon.",
+   "An Apple engineer explains how an extension can deadlock itself at boot and be killed, without naming the daemon."
+  ],
+  [
+   "Short overview for defenders of how the libraries, daemon and kernel driver fit together.",
+   "Overview for defenders of how the libraries, daemon and kernel driver fit together."
+  ]
+ ]
+}

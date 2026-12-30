@@ -1,0 +1,89 @@
+{
+ "slug": "dasd",
+ "pairs": [
+  [
+   "Decides when macOS background jobs run, such as automatic backups and maintenance. It weighs each job against conditions such as heat, power and device activity.",
+   "Decides when macOS background jobs, such as automatic backups and maintenance, run, based on heat, power and device activity."
+  ],
+  [
+   "An Apple engineer gives its name as the Duet Activity Scheduler Daemon, or DAS. It keeps a list of submitted activities, rescores them often, and logs whether each one can proceed. A partner system, Centralized Task Scheduling (CTS), then starts the approved activity. Apps can submit work through Apple's NSBackgroundActivityScheduler API.",
+   "An Apple engineer calls it the Duet Activity Scheduler Daemon, or DAS; it often rescores submitted activities and logs whether each can proceed. Centralized Task Scheduling (CTS) then starts approved ones, and apps can submit work through Apple's NSBackgroundActivityScheduler API."
+  ],
+  [
+   "The scheduler reportedly first appeared in OS X 10.10 Yosemite. A bug in macOS 10.12 Sierra broke its scheduling after several days of running, and High Sierra fixed it. Users reported high CPU and memory use with macOS 27 in 2026.",
+   "It reportedly first appeared in OS X 10.10 Yosemite. A macOS 10.12 Sierra bug broke scheduling after several days of running; High Sierra fixed it. Users reported high CPU and memory use with macOS 27 in 2026."
+  ],
+  [
+   "It should not use many resources for long. If it does, look for another busy process, because a background task it manages may be the cause. On macOS 27, check appstoreagent first.",
+   "It should not use many resources for long. If it does, look for another busy process, as a task it manages may be the cause; on macOS 27, check appstoreagent first."
+  ],
+  [
+   "On macOS 27, an App Store task for Apple Arcade reportedly repeats many times per second. Both appstoreagent and dasd then use a lot of CPU. Apple has not confirmed the cause.",
+   "On macOS 27, an App Store task for Apple Arcade reportedly repeats many times per second, so appstoreagent and dasd use a lot of CPU. Apple has not confirmed the cause."
+  ],
+  [
+   "If scheduled jobs such as automatic backups stop, restart the Mac. This makes the scheduler rebuild its activity list. Do not kill the process instead.",
+   "If scheduled jobs such as automatic backups stop, restart the Mac to rebuild the activity list. Do not kill the process instead."
+  ],
+  [
+   "Unsaved work can be lost. The author of the source says killing the scheduler usually makes matters worse. A restart did not cure the macOS 27 CPU problem for one writer.",
+   "Unsaved work can be lost. The source's author says killing the scheduler usually makes matters worse. A restart did not cure one writer's macOS 27 CPU problem."
+  ],
+  [
+   "None to the system, as this only reads the log.",
+   "None to the system; only reads the log."
+  ],
+  [
+   "If appstoreagent is busy too on macOS 27, users set ArcadePayoutResetDate in com.apple.appstored to a date seven days ahead with defaults write, then run killall appstoreagent.",
+   "If appstoreagent is also busy on macOS 27, users set ArcadePayoutResetDate in com.apple.appstored to seven days ahead with defaults write, then run killall appstoreagent."
+  ],
+  [
+   "Deletes system files that are in use, with root rights. A mistyped path can remove the wrong file. Make a full backup first. This is not an Apple fix.",
+   "Deletes in-use system files with root rights; a mistyped path can remove the wrong file. Make a full backup first. Not an Apple fix."
+  ],
+  [
+   "XProtect Remediator scans may be held back for long periods while conditions are unsuitable.",
+   "XProtect Remediator scans may be held back for long periods in unsuitable conditions."
+  ],
+  [
+   "Apps that use NSBackgroundActivityScheduler would probably not get their deferred work started.",
+   "Apps using NSBackgroundActivityScheduler would probably not get deferred work started."
+  ],
+  [
+   "PowerLog database of background processing. One writer linked it to high dasd CPU use on macOS 27. It is not confirmed that dasd owns it.",
+   "PowerLog background processing database. One writer linked it to high dasd CPU use on macOS 27; dasd's ownership is not confirmed."
+  ],
+  [
+   "Follows the scheduler through startup in the log, with timings and a held-back Time Machine backup.",
+   "Follows startup in the log, with timings and a held-back Time Machine backup."
+  ],
+  [
+   "Full steps and backup commands for the PowerLog database workaround, plus what did not help.",
+   "Full steps and backup commands for the PowerLog workaround, plus what did not help."
+  ],
+  [
+   "Helps you tell launchd jobs from DAS jobs, and find why one did not run.",
+   "Helps you tell launchd jobs from DAS jobs and find why one did not run."
+  ],
+  [
+   "User thread on the overnight CPU problem in macOS 27.",
+   "User thread on the overnight macOS 27 CPU problem."
+  ],
+  [
+   "Several users compare very high dasd memory use on macOS 27 betas.",
+   "Several users compare very high memory use on macOS 27 betas."
+  ],
+  [
+   "Explains the path from submission to scoring to launch, and how to follow it in the log.",
+   "Explains submission, scoring and launch, and how to follow them in the log."
+  ],
+  [
+   "An Apple engineer names the daemon and explains how he traces an expired iOS task into its log.",
+   "An Apple engineer names the daemon and traces an expired iOS task into its log."
+  ],
+  [
+   "Shows how separate policy scores combine into one decision to run or wait.",
+   "Shows how policy scores combine into one decision to run or wait."
+  ]
+ ]
+}

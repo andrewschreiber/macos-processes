@@ -1,0 +1,101 @@
+{
+ "slug": "mediaanalysisd",
+ "pairs": [
+  [
+   "Analyzes images and videos on the Mac with machine learning. It recognizes text and objects for Live Text, Visual Look Up and Spotlight search, and does analysis work for Photos.",
+   "Analyzes images and videos with machine learning for Live Text, Visual Look Up, Spotlight search and Photos."
+  ],
+  [
+   "When an app opens an image, VisionKit sends requests to this service, which runs text and object recognition. On Apple silicon the models use the Neural Engine. It also extracts text from image files in the background so that Spotlight can find them. Its launchd job has separate services for Photos, HomeKit and an embedding store, and its entitlements cover the Photos library and HomeKit camera clips.",
+   "Apps reach it through VisionKit, and on Apple silicon its models use the Neural Engine. Its launchd job has separate services for Photos, HomeKit and an embedding store, and its entitlements cover the Photos library and HomeKit camera clips."
+  ],
+  [
+   "Users discussed it as early as macOS High Sierra. The Eclectic Light Company says that its image analysis and text extraction for Spotlight indexing came with macOS Sonoma.",
+   "Users discussed it as early as macOS High Sierra. The Eclectic Light Company says its image analysis and text extraction for Spotlight came with macOS Sonoma."
+  ],
+  [
+   "In one test on macOS 26.2, text extraction took about 0.25 seconds per file and ran in repeated sessions for about 6 minutes, then ended. The same files coming up again and again with errors, or a cache of many gigabytes, matches the problem reports.",
+   "In one test on macOS 26.2, text extraction took about 0.25 seconds per file, in repeated sessions for about 6 minutes. The same files recurring with errors, or a cache of many gigabytes, matches the problem reports."
+  ],
+  [
+   "No single switch is known. Live Text can be turned off in System Settings > General > Language & Region. Visual Look Up and a more limited image analysis still run after that.",
+   "No single switch is known. Live Text can be turned off in System Settings > General > Language & Region, but Visual Look Up and a more limited image analysis still run."
+  ],
+  [
+   "Visual Look Up connects to an Apple server under smoot.apple.com to identify objects. Live Text may also connect to Apple, possibly to update language files. A software firewall may show these connections under mediaanalysisd. Both points come from log analysis by a third party.",
+   "Visual Look Up connects to an Apple server under smoot.apple.com to identify objects, and Live Text may connect to Apple, possibly to update language files, according to third-party log analysis. A software firewall may show these connections under mediaanalysisd."
+  ],
+  [
+   "New image files. Spotlight indexing hands them over for text extraction, which can run repeatedly for minutes and take a long time with many files.",
+   "Text extraction from new image files for Spotlight, which can run repeatedly for minutes and take long with many files."
+  ],
+  [
+   "Opening an image in an app such as Preview, which starts Live Text and object recognition at high priority.",
+   "Opening an image in an app such as Preview, which starts text and object recognition at high priority."
+  ],
+  [
+   "If photo analysis slows the Mac, leave it connected to power overnight so that the analysis can finish.",
+   "If photo analysis slows the Mac, leave it connected to power overnight to let the analysis finish."
+  ],
+  [
+   "The source names no risk. It offers this as a suggestion and does not confirm that it worked.",
+   "None named by the source, which only suggests this and does not confirm that it worked."
+  ],
+  [
+   "If the cache is very large on macOS Sequoia, install the available macOS updates first. Some users said that 15.2 solved the growth.",
+   "If the cache is very large on macOS Sequoia, first install available macOS updates. Some users said 15.2 solved the growth."
+  ],
+  [
+   "Reports are mixed, so the cache may still grow after the update.",
+   "Reports are mixed, so the cache may still grow."
+  ],
+  [
+   "If the cache is still abnormally large, make a backup, then move the com.apple.mediaanalysisd folder inside ~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/ to the Trash.",
+   "If the cache is still abnormally large, make a backup, then move the com.apple.mediaanalysisd folder in ~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/ to the Trash."
+  ],
+  [
+   "Photos may repeat face and object analysis, which uses CPU again. The author's cache grew back by about 20 GB within weeks.",
+   "Photos may repeat face and object analysis, using CPU again. The author's cache regrew by about 20 GB within weeks."
+  ],
+  [
+   "Probably Live Text selection and Visual Look Up in images, because both send their requests to this service.",
+   "Probably Live Text selection and Visual Look Up in images."
+  ],
+  [
+   "Probably Spotlight results based on text or objects inside new images.",
+   "Probably Spotlight results based on text or objects in new images."
+  ],
+  [
+   "Cache folder. Users on macOS Sequoia reported that it grew to many gigabytes.",
+   "Cache folder, reported to grow to many gigabytes on macOS Sequoia."
+  ],
+  [
+   "Log timings on macOS 27.0.1 show when the process extracts text from new files.",
+   "Log timings of text extraction from new files on macOS 27.0.1."
+  ],
+  [
+   "Follows one image through the logs, from the first request to the network query.",
+   "Follows one image through the logs, from first request to network query."
+  ],
+  [
+   "Shows how long text extraction runs after startup on macOS 26.2, and at which priority.",
+   "Duration and priority of text extraction after startup on macOS 26.2."
+  ],
+  [
+   "Full steps and warnings for the oversized cache on macOS Sequoia.",
+   "Full steps and warnings for the oversized Sequoia cache."
+  ],
+  [
+   "Collects reports of storage and CPU problems, with reader comments up to macOS 26.1.",
+   "Reports of storage and CPU problems, with reader comments up to macOS 26.1."
+  ],
+  [
+   "A user on macOS 15.5 describes log errors from files that are analyzed again and again.",
+   "A user on macOS 15.5 describes log errors from repeatedly analyzed files."
+  ],
+  [
+   "Reader reports of slowdowns on macOS 26.5, without a confirmed cause.",
+   "Reader reports of slowdowns on macOS 26.5, cause not confirmed."
+  ]
+ ]
+}

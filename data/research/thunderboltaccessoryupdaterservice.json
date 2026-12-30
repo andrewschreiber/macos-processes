@@ -1,0 +1,44 @@
+{
+ "slug": "thunderboltaccessoryupdaterservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably installs firmware updates on Thunderbolt accessories. It is a helper inside Apple's private MobileAccessoryUpdater framework.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service, so another process starts it when needed. It has no launchd job of its own in the facts recorded here. Its entitlements cover Thunderbolt, USB-C, certain downloadable system assets and writing to NVRAM, which fits firmware update work. Apple has no man page for it, and we found no Apple page that names it or lists the accessories it handles.",
+ "features": [
+  "Thunderbolt accessories"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a firmware check or update for a connected Thunderbolt accessory.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably firmware updates that macOS delivers to Thunderbolt accessories. Which accessories depend on this service is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2024-54536",
+   "component": "MobileAccessoryUpdater",
+   "impact": "An app may be able to edit NVRAM variables. Apple names the parent component, not this service.",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "installerdiagwatcher",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably watches for problems with macOS installation or updates, as part of Apple's private InstallerDiagnostics framework. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root from the InstallerDiagnostics private framework. It links Apple's private RTCReporting and Seeding frameworks and holds an entitlement for rtcreportingd, so it probably can send reports to Apple and check beta enrollment. Those two uses are inferred from names, not confirmed. Its launchd job lists no Mach services.",
+ "features": [],
+ "busy": [],
+ "normal": "A public osquery rule that flags unexpected long-running root processes has this exact path on its allowlist: /System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher. The rule authors treat it there as expected. The same name at another path does not match that entry.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.InstallerDiagnostics.installerdiagwatcher.plist",
+   "note": "The launchd job file for this daemon, as listed in a 2023 blog post. It is configuration, not user data.",
+   "source_url": "https://dreness.com/blog/archives/602700"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/chainguard-dev/osquery-defense-kit/blob/main/detection/persistence/2-unexpected-uid0-daemon-macos.sql",
+   "title": "2-unexpected-uid0-daemon-macos.sql",
+   "site": "GitHub (chainguard-dev/osquery-defense-kit)",
+   "date": null,
+   "adds": "Detection rule for defenders that lists this path among expected long-running root processes on macOS.",
+   "quote": "'/System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher',",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

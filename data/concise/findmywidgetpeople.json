@@ -1,0 +1,37 @@
+{
+ "slug": "findmywidgetpeople",
+ "pairs": [
+  [
+   "Probably the widget extension inside the Find My app that supplies the People widget, which shows where friends who share their location are.",
+   "Probably the Find My app's extension for the People widget, which shows where friends who share their location are."
+  ],
+  [
+   "It is an app extension inside FindMy.app and links WidgetKit and SwiftUI. Its entitlements cover Find My friendship and location services, and access to contacts. It runs in the app sandbox. No launchd job is listed for it, and Apple does not describe this process by name in the pages checked.",
+   "It links WidgetKit and SwiftUI, runs in the app sandbox, and has entitlements for Find My friendship and location services and contacts. No launchd job is listed for it, and Apple does not describe it by name in the pages checked."
+  ],
+  [
+   "Apple says a widget extension is not continually active, even while its widget is on screen. Short periods of activity fit that design. This is general WidgetKit guidance, not a statement about this process.",
+   "Short periods of activity fit Apple's general WidgetKit guidance, which says a widget extension is not continually active, even while its widget is on screen."
+  ],
+  [
+   "No switch for this process alone was found. To hide all desktop widgets, go to System Settings > Desktop & Dock > Widgets and deselect the Show Widgets checkboxes.",
+   "No switch for this process alone was found. To hide all desktop widgets, deselect the Show Widgets checkboxes in System Settings > Desktop & Dock > Widgets."
+  ],
+  [
+   "The system asks the extension for new widget content. Apple says WidgetKit spreads widget reloads over the day within a budget.",
+   "The system asks for new widget content, which Apple says WidgetKit spreads over the day within a budget."
+  ],
+  [
+   "If this process misbehaves, remove the Find My People widget. In Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "If it misbehaves, remove the Find My People widget. In Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose the at-a-glance view of friends' locations until you add the widget again. Whether this stops the process has not been confirmed.",
+   "No at-a-glance view of friends' locations until you add the widget again. Not confirmed to stop the process."
+  ],
+  [
+   "The Find My People widget would probably stop getting new content.",
+   "The People widget would probably stop getting new content."
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "seserviced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Evil Never Sleeps: When Wireless Malware Stays On After Turning Off iPhones\" (2022) is about this process (score 0/2). iPhone research that observed seserviced in system logs, checking the state of ultra-wideband Express mode at a low-battery shutdown. Quote: the seserviced checking if UWB Express is active on battery-low shutdown when other LPM features are disabled.",
+   "url": "https://ar5iv.labs.arxiv.org/html/2205.06114",
+   "verdict": "supported",
+   "why": "Section 6.1.1 (System Log Analysis) names seserviced as the daemon for the SE and contains the quoted text about checking UWB Express at battery-low shutdown. The process is only mentioned twice.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 2/2). Lists the iOS 18 version's entitlements with values, including storage paths and key sharing topics. The macOS values may differ. Quote: com.apple.seserviced.contactlessCredential.settings",
+   "url": "https://newosxbook.com/ent.php?exec=seserviced&osVer=iOS18",
+   "verdict": "supported",
+   "why": "The page is the iOS 18 entitlement listing for seserviced. It shows values, storage paths, the com.apple.private.alloy.keysharing topic, and the quoted string as a shared-preference exception.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

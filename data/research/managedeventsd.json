@@ -1,0 +1,133 @@
+{
+ "slug": "managedeventsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Watches disk mounts and program launches, and allows or blocks them according to restriction policies set by an organization's device management.",
+ "summary_basis": "documented",
+ "role": "It is a root daemon that launchd keeps alive, and it uses Apple's Endpoint Security API. On macOS 27, one admin's logs show it blocking denied launches and quitting running programs that break a new policy. In the same tests, a separate process, LaunchPolicyAlertAgent, showed the user the alert. Apple documents this app control for supervised Macs only.",
+ "features": [
+  "Device management (MDM)",
+  "Allowed and denied apps and binaries (macOS 27)",
+  "External and network storage restrictions"
+ ],
+ "busy": [
+  {
+   "trigger": "A new or changed launch policy arrives. It clears its cache and checks all running processes against the rules.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "trigger": "Many programs start in a short time while a launch policy is active, such as during software builds. Each launch probably needs a decision.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "On a Mac with a launch policy, log lines such as \\\"Policy changed\\\", \\\"Beginning process sweep\\\" and \\\"DENIED exec\\\" are the policy at work. One admin found that \\\"Policy changed\\\" alone does not prove that new rules arrived.",
+ "fixes": [
+  {
+   "step": "If an app will not open or quits by itself, search the log for the subsystem com.apple.devicemanagementclient.managedeventsd, category LaunchPolicy. \"DENIED exec\" lines give the full path of the blocked program.",
+   "risk": "None. This only reads the log.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "step": "Admins: correct the rule for the blocked program in the app settings configuration, then sync the Mac.",
+   "risk": "Rules apply at once, with no report-only mode. An incomplete allow list quits working apps, and one malformed rule can make the Mac reject the whole profile.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  },
+  {
+   "step": "Admins: to roll back, remove the configuration's assignment in the management service and sync the Mac.",
+   "risk": "The Mac no longer enforces the app restrictions in that configuration.",
+   "basis": "reported",
+   "source_url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The organization's rules on which programs may run would probably not be enforced.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Managed limits on mounting disks would probably not be enforced.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.devicemanagementclient.managedeventsd.plist",
+   "note": "The launchd job, listed in the man page.",
+   "source_url": null
+  },
+  {
+   "path": "/private/var/db/ManagedConfigurationFiles/LaunchRestriction/",
+   "note": "Reported to hold launch_restrictions.plist, the launch policy it reads. From one researcher's post about a macOS 27.0 beta.",
+   "source_url": "https://x.com/rad9800/status/2083538542224191828?lang=en"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.DeniedBinaries",
+   "effect": "Blocks the listed programs and quits them if they are running. Supervised Macs with macOS 27. Apple says an Endpoint Security client enforces it but does not name this daemon.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  },
+  {
+   "key": "com.apple.configuration.app.settings: Allowed.AllowedBinaries",
+   "effect": "Lets only the listed programs and essential system programs run. Others are blocked or quit. AlwaysAllowManagedApps can add managed apps to the list.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md"
+  },
+  {
+   "key": "com.apple.configuration.diskmanagement.settings: Restrictions (ExternalStorage, NetworkStorage)",
+   "effect": "Restricts external and network storage on supervised Macs, macOS 15 or later. The link to this daemon is inferred from its man page, which covers mount restrictions.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/diskmanagementsettings.md"
+  }
+ ],
+ "history": "Its man page is dated January 11, 2024. A security researcher reported that it appeared substantially rewritten in a macOS 27.0 beta, with enforcement of launch restrictions.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "title": "WDAC for macOS? App Control on macOS 27 with Intune",
+   "site": "Intune - In Real Life",
+   "date": "2026-10-01",
+   "adds": "Tests of allow and deny rules on a real Mac, with this daemon's log lines and the mistakes to avoid.",
+   "quote": "managedeventsd enforces the rules, and LaunchPolicyAlertAgent shows the alert.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-mt/guide/deployment/dep001044b08/web",
+   "title": "Allow and deny apps and binaries on Apple devices",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's account of the decision process, the built-in core policy and the paths that are always allowed.",
+   "quote": "uses an Endpoint Security client to monitor running binaries and binary launches",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries",
+   "title": "Allowing and denying apps and binaries",
+   "site": "Apple Developer Documentation",
+   "date": "2026",
+   "adds": "How to write matching rules, with example configurations and codesign commands.",
+   "quote": "In macOS, the configuration uses an Endpoint Security client and can manage standalone binaries and binaries embedded in an app bundle.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

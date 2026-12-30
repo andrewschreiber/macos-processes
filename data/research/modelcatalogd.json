@@ -1,0 +1,114 @@
+{
+ "slug": "modelcatalogd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the system's catalog of AI models, adapters and tokenizers, so that other parts of macOS can find and use them.",
+ "summary_basis": "documented",
+ "role": "It runs as root as a launchd daemon and answers requests on the Mach service com.apple.modelcatalog.catalog. Its man page says that it stores base models and adapters. Its entitlements cover generative model assets and Apple Intelligence storage. Developer reports show that apps using Apple's Foundation Models framework can reach this service.",
+ "features": [
+  "Apple Intelligence",
+  "Apps that use the Foundation Models framework"
+ ],
+ "busy": [],
+ "normal": "In the 2025 betas, apps could log a sandbox error 159 for com.apple.modelcatalog.catalog. Apple staff called it a known issue in iOS 26 beta 2 and said to disregard it. An Apple engineer saw the same message on macOS 26 beta 2 while the sample app still worked.",
+ "fixes": [
+  {
+   "step": "To see which AI features the catalog reports as available, capture a sysdiagnose and open model_catalog_dump.txt in its logs/ModelCatalog folder.",
+   "risk": "This only diagnoses and repairs nothing. A sysdiagnose can contain private data, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Apple Intelligence features and apps that look up on-device models through the catalog service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.modelcatalog/",
+   "note": "Lock folder for the com.apple.modelcatalog asset set. One user on macOS 27.2.1 found it empty while the on-device model stayed at modelNotReady. No source says that modelcatalogd itself writes here.",
+   "source_url": "https://developer.apple.com/forums/thread/859067"
+  },
+  {
+   "path": "model_catalog_dump.txt (inside a sysdiagnose, logs/ModelCatalog)",
+   "note": "Text dump of the model catalog that lists feature availability. The command /usr/bin/modelcatalogdump creates it.",
+   "source_url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated June 6, 2022. Developers reported errors from its Mach service in the macOS 26 and iOS 26 betas in June 2025. No source found says which macOS version first included it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/789688",
+   "title": "Foundation model sandbox restriction error",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "Apple staff answer: the catalog connection error is a known beta issue and needs no extra entitlements.",
+   "quote": "The connection to service named com.apple.modelcatalog.catalog was invalidated: failed at lookup with error 159 - Sandbox restriction.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/859067",
+   "title": "macOS 27.2.1: Foundation Models stuck at modelNotReady and PCC requests hang (com.apple.modelcatalog asset set never activated",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "Detailed symptoms and log messages for a model asset set that never activates. No replies when checked.",
+   "quote": "Is there a supported way to get the system to re-activate the com.apple.modelcatalog asset set without reinstalling macOS?",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167",
+   "title": "IQ check: on-device vs PCC, reading the signals hidden on your Mac",
+   "site": "Jamf Nation Community",
+   "date": "2025-12-11",
+   "adds": "Shows admins how to read the catalog dump to see which Apple Intelligence features are available.",
+   "quote": "your Mac quietly generates a Model Catalog inside sysdiagnose that lists feature availability",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/789756",
+   "title": "macOS beta 2 -SwiftTranscriptionSampleApp not work",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "The same error on a Mac, with an Apple engineer's test and a user report that beta 3 worked.",
+   "quote": "The connection to service named com.apple.modelcatalog.catalog was invalidated: failed at lookup with error 159 - Sandbox restriction.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/beatlemike/Apple-Intelligence-Asset-Removal",
+   "title": "Apple-Intelligence-Asset-Removal",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Maps the asset set to the foundation models. The script removes models and relies on undocumented Apple interfaces.",
+   "quote": "Foundation models (the bulk of the size)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "apfsd",
+ "pairs": [
+  [
+   "The APFS volume management daemon. It controls volume encryption and decryption, automatic file defragmentation and other housekeeping on APFS volumes.",
+   "Manages APFS volumes: encryption and decryption, automatic file defragmentation and other housekeeping."
+  ],
+  [
+   "launchd starts apfsd as root when an APFS volume is detected. Its man page does not say what the other housekeeping duties are. Its entitlements cover APFS snapshots, reverting to a snapshot, encryption key cache eviction and restricted block devices.",
+   "launchd starts it as root when an APFS volume is detected. Its man page does not specify the other housekeeping, but its entitlements cover APFS snapshots, reverting to a snapshot, encryption key cache eviction and restricted block devices."
+  ],
+  [
+   "The apfsd man page is dated August 8, 2017. The copy published for macOS Mojave has the same description as the one in macOS 27.3.",
+   "The man page is dated August 8, 2017, and its description is the same in macOS Mojave and macOS 27.3."
+  ],
+  [
+   "For defragmentation only: diskutil apfs defragment <container or volume device> disable. This does not turn off apfsd or its other work.",
+   "For defragmentation only, not apfsd or its other work: diskutil apfs defragment <container or volume device> disable."
+  ],
+  [
+   "Automatic defragmentation of files on an APFS volume. One user on macOS 15.8 found the apfsd worker thread almost constantly in a defragmentation call.",
+   "Automatic file defragmentation. One user on macOS 15.8 found the apfsd worker thread almost constantly in a defragmentation call."
+  ],
+  [
+   "A backup app that works on a second drive. One user on macOS 15.8 saw high CPU use with each backup, and it ended when the drive was unmounted.",
+   "A backup app that works on a second drive. One user on macOS 15.8 saw high CPU use with each backup until the drive was unmounted."
+  ],
+  [
+   "Encrypting or decrypting an APFS volume. The apfsd man page gives it control of this work, and diskutil says it may proceed in the background.",
+   "Encrypting or decrypting an APFS volume, which diskutil says may proceed in the background."
+  ],
+  [
+   "If the load began with a second drive, let backups and copies finish, then unmount the drive and see if apfsd calms down.",
+   "If the load began with a second drive, let backups and copies finish, then unmount it and see if apfsd calms down."
+  ],
+  [
+   "Apps and backups that use the drive stop until you mount it again. Do not unplug it before it is unmounted.",
+   "Apps and backups cannot use the drive until you remount it. Do not unplug it before it is unmounted."
+  ],
+  [
+   "Check whether defragmentation is on for the volume: diskutil apfs defragment <volume device> status",
+   "Check whether defragmentation is on: diskutil apfs defragment <volume device> status"
+  ],
+  [
+   "If it is on and apfsd stays busy, turn it off for that volume: diskutil apfs defragment <volume device> disable",
+   "If it is on and apfsd stays busy, turn it off: diskutil apfs defragment <volume device> disable"
+  ],
+  [
+   "Files on that volume are no longer defragmented automatically. No source confirms that this cures high CPU use.",
+   "Ends automatic defragmentation on that volume. No source confirms that this cures high CPU use."
+  ],
+  [
+   "Encryption and decryption of APFS volumes would probably not start or would stall.",
+   "APFS encryption and decryption would probably not start or would stall."
+  ],
+  [
+   "Automatic defragmentation of APFS volumes would probably stop.",
+   "Automatic defragmentation would probably stop."
+  ],
+  [
+   "The launchd job that starts apfsd. It is the only file the man page lists.",
+   "The launchd job that starts apfsd, and the only file the man page lists."
+  ],
+  [
+   "Has a process sample that points to defragmentation, and a user who traced the load to a backup drive.",
+   "A process sample points to defragmentation, and a user traced the load to a backup drive."
+  ]
+ ]
+}

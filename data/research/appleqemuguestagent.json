@@ -1,0 +1,95 @@
+{
+ "slug": "appleqemuguestagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's guest agent for macOS running inside a virtual machine. It handles QMP commands and events, the message format used by the QEMU virtualization software.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root and keeps it alive. Apple's man page says it works only as a launchd job and should not be run from the command line. A third-party guest agent project reports that it uses the VirtIO console channel on hosts built on Apple's Virtualization framework. The same project says it does not launch in macOS guests under plain QEMU/KVM, such as Proxmox.",
+ "features": [
+  "macOS virtual machines",
+  "Apple Virtualization framework"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 10.14.1 beta in 2018, it could not open its serial port, exited, and was restarted by launchd about every second. This flooded the logs.",
+   "basis": "reported",
+   "source_url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "In a macOS virtual machine, host tools that send commands to Apple's guest agent would probably get no answer.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/log/guestagent.log",
+   "note": "Log file where users saw its version line and serial port errors on macOS 10.14.1 beta in 2018. Not confirmed for current macOS.",
+   "source_url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated June 12, 2018 and is listed with macOS 10.14 Mojave. Users reported the process in the 10.14.1 beta in October 2018.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/mav2287/mac-guest-agent",
+   "title": "mac-guest-agent: Native QEMU Guest Agent for macOS and OS X VMs",
+   "site": "github.com",
+   "date": null,
+   "adds": "Explains why Apple's agent does not launch under QEMU or Proxmox, and compares its commands with a third-party agent.",
+   "quote": "macOS Big Sur and newer ship Apple's own `AppleQEMUGuestAgent` (18 commands, no filesystem freeze).",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884",
+   "title": "AppleVirtUI errors in guestagent.log",
+   "site": "forums.docker.com",
+   "date": "2018-10-04",
+   "adds": "Shows the serial port error and the launchd restart messages side by side.",
+   "quote": "Error opening serial port: '/dev/tty.org.qemu.guest_agent.0' (No such file or directory)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/109460",
+   "title": "Mojave beta 10.14.1 weird console message",
+   "site": "developer.apple.com",
+   "date": "2018-10",
+   "adds": "Several users report the same log flood on the 10.14.1 beta. No Apple reply appears.",
+   "quote": "com.apple.xpc.launchd[1] (com.apple.AppleQEMUGuestAgent): Service only ran for 0 seconds. Pushing respawn out by 1 seconds.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/AppleQEMUGuestAgent.8.html",
+   "title": "AppleQEMUGuestAgent(8)",
+   "site": "keith.github.io",
+   "date": "2018-06-12",
+   "adds": "Web copy of Apple's man page.",
+   "quote": "The AppleQEMUGuestAgent daemon works only within the context of a launchd job and should not be run from the command line.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

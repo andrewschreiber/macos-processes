@@ -1,0 +1,61 @@
+{
+ "slug": "syncserver",
+ "pairs": [
+  [
+   "Runs the sync engine of Apple's old Sync Services framework. It merges records such as contacts and calendars between apps and devices on one Mac.",
+   "Runs the engine of Apple's old Sync Services framework, merging records such as contacts and calendars between apps and devices."
+  ],
+  [
+   "Apple's archived guide describes one sync engine and one truth database per user account. Clients such as apps and device sync tools push their changes to the engine and pull merged changes back. The engine resolves most conflicts and is the only process that opens the truth database directly. The guide does not use the name SyncServer, but this program sits inside the SyncServices framework and its launchd job offers the matching Mach service.",
+   "Apple's archived guide describes one engine and one truth database per user account, which only the engine opens directly; it resolves most conflicts. The guide does not name SyncServer, but the program sits inside the SyncServices framework and its launchd job offers the matching Mach service."
+  ],
+  [
+   "Finder > your device > Info: clear \\\"Sync contacts onto [device name]\\\" and \\\"Sync calendars onto [device name]\\\", then click Apply. This turns off that sync. Apple does not say that it stops SyncServer.",
+   "Finder > your device > Info: clear \\\"Sync contacts onto [device name]\\\" and \\\"Sync calendars onto [device name]\\\", then click Apply. Apple does not say that this stops SyncServer."
+  ],
+  [
+   "A client app or device starts a sync, and the engine merges the changes and works out what each client must pull.",
+   "An app or device starts a sync, and the engine merges the changes."
+  ],
+  [
+   "Trouble with the SyncServices folder on old Mac OS X. Macworld named a reset of that folder as a solution for high CPU use in 2008.",
+   "Trouble with the SyncServices folder on old Mac OS X. In 2008, Macworld named resetting it as a solution for high CPU use."
+  ],
+  [
+   "Contacts or calendars on the device are replaced with the copy on the Mac. Entries that exist only on the device can be lost. Apple does not tie this step to SyncServer by name.",
+   "Replaces the device's contacts or calendars with the Mac's copy; entries only on the device can be lost. Apple does not tie this step to SyncServer by name."
+  ],
+  [
+   "This is one report from 2020, and it gives no cause. The thread does not mention a backup, but make one before you reinstall.",
+   "One report from 2020, with no cause given. Make a backup first, though the thread does not mention one."
+  ],
+  [
+   "Probably data exchange between apps and tools that use the Sync Services framework, because clients are meant to sync only through the sync engine.",
+   "Probably data exchange between apps and tools that use Sync Services, because clients are meant to sync only through the engine."
+  ],
+  [
+   "Probably contacts and calendar sync between Finder and an iPhone or iPad. A user on macOS 12 posted SyncServer log lines while this sync was failing.",
+   "Probably contacts and calendar sync between Finder and an iPhone or iPad. A user on macOS 12 posted SyncServer log lines while this was failing."
+  ],
+  [
+   "Sync Services data folder on old Mac OS X, as described in 2008. Macworld warns not to simply delete it. Its use on current macOS is not confirmed.",
+   "Sync Services data folder on old Mac OS X, as of 2008. Macworld warns not to simply delete it. Its use on current macOS is not confirmed."
+  ],
+  [
+   "Apple's archived overview of the Sync Services engine, its sync modes, snapshots and conflict handling.",
+   "Apple's archived overview of the engine, sync modes, snapshots and conflict handling."
+  ],
+  [
+   "Explains the old reset of Sync Services and its side effect on MobileMe settings.",
+   "Explains the old Sync Services reset and its side effect on MobileMe settings."
+  ],
+  [
+   "One Mojave user saw this crash message at nearly every wake, until a macOS reinstall.",
+   "One Mojave user saw this crash at nearly every wake until a macOS reinstall."
+  ],
+  [
+   "Shows the timeout error from a failed reset. The thread ends without a fix.",
+   "Shows the timeout error from a failed reset, with no fix."
+  ]
+ ]
+}

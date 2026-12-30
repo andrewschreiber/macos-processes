@@ -1,0 +1,117 @@
+{
+ "slug": "printtool",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Performs privileged configuration work on the macOS printing system. It can also reset that system from the command line.",
+ "summary_basis": "documented",
+ "role": "It is part of the PrintCore framework. launchd has two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root. In a Mozilla bug report, code that asked for a native page format object made an app contact the agent. An admin on the Jamf forum reported in 2013 that the Reset Printing System command invokes printtool.",
+ "features": [
+  "Printers & Scanners settings",
+  "Reset Printing System",
+  "Printing from apps"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a prompt says printtool is trying to modify the printer settings, remove printers you no longer use in System Settings > Printers & Scanners.",
+   "risk": "You must add a removed printer again before you can print to it.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/"
+  },
+  {
+   "step": "If printing still fails after other fixes, open System Settings > Printers & Scanners, Control-click the printer list, and choose Reset Printing System.",
+   "risk": "Deletes all printers from the list, information about completed print jobs, and all printer presets. You must add the printers again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-mn/guide/mac-help/reset-printing-system-mac-solve-a-problem-mh14001/26/mac/26"
+  },
+  {
+   "step": "Admins can reset the printing system by running printtool with --reset from its full path. If a script fails to clear printers on macOS 13.1, update to 13.2, which worked for two admins.",
+   "risk": "Resets the printing system, so expect to add printers again. The -f option skips the confirmation prompt.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Resetting the printing system would probably fail, because printtool provides the reset command.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Printer setup changes that need elevated rights would probably fail, because the man page gives this job to printtool.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says printtool first appeared in Mac OS 10.4 and gained the reset command in Mac OS 10.14.",
+ "cves": [
+  {
+   "id": "CVE-2020-3915",
+   "component": "Printing",
+   "impact": "A malicious application may be able to overwrite arbitrary files",
+   "fixed_in": "macOS Catalina 10.15.4, Security Update 2020-002 Mojave, Security Update 2020-002 High Sierra",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103028"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html",
+   "title": "Programmatically \"reset printing system\" via command line",
+   "site": "Jamf Nation",
+   "date": "2013-10-18",
+   "adds": "Admins discuss scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved.",
+   "quote": "I was able to run the printtool command on my macOS 13.2 device both with sudo and without and did not receive any errors.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.zerodayinitiative.com/advisories/ZDI-20-587/",
+   "title": "Apple macOS printtool Daemon Improper Input Validation Privilege Escalation Vulnerability",
+   "site": "Zero Day Initiative",
+   "date": "2020-05-06",
+   "adds": "Ties CVE-2020-3915 to the printtool daemon and gives the cause and disclosure timeline.",
+   "quote": "The specific flaw exists within the printtool daemon.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1328975",
+   "title": "Mac e10s printing needs refactoring, causes sandbox violations to be logged",
+   "site": "Mozilla Bugzilla",
+   "date": null,
+   "adds": "Shows why a sandboxed browser process logs a denied lookup of the printtool agent, with a stack trace.",
+   "quote": "SandboxViolation: plugin-container(80445) deny(1) mach-lookup com.apple.printtool.agent",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/",
+   "title": "Printtool is Trying to Modify the Printer Settings",
+   "site": "macReports",
+   "date": "2022-04-06",
+   "adds": "Covers the recurring password prompt, including a user-permission cause that this entry does not detail.",
+   "quote": "Printtool is Trying to Modify the Printer Settings",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

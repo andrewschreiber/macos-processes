@@ -1,0 +1,13 @@
+{
+ "slug": "macincallservice",
+ "pairs": [
+  [
+   "Probably shows the Mac's interface for FaceTime and phone calls, such as the incoming call and active call screens. Apple does not document it.",
+   "Probably shows the Mac's FaceTime and phone call interface, such as incoming and active call screens. Apple does not document it."
+  ],
+  [
+   "This is an Apple app bundle in CoreServices, and no launchd job for it was found. It links Apple's private ConversationKit and FaceTimeMac frameworks plus UIKit, which suggests a call interface rather than a pure background daemon. Its entitlements cover call history, contacts, FaceTime messages, ringtones and call directory data. No public page that describes this process was found, so its exact split of work with FaceTime and callservicesd is not known.",
+   "This CoreServices app bundle, with no launchd job found, links UIKit and Apple's private ConversationKit and FaceTimeMac frameworks, which suggests a call interface rather than a pure background daemon. Its entitlements cover call history, contacts, FaceTime messages, ringtones and call directory data; no public page describing it was found, so its exact split of work with FaceTime and callservicesd is not known."
+  ]
+ ]
+}

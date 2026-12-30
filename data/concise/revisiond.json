@@ -1,0 +1,85 @@
+{
+ "slug": "revisiond",
+ "pairs": [
+  [
+   "Manages the saved versions of documents. These are the older copies you see when you choose File > Revert To > Browse All Versions in an app.",
+   "Manages the saved versions of documents that apps show under File > Revert To > Browse All Versions."
+  ],
+  [
+   "Apple's man page calls it the storage manager for document revisions created by applications and system services. It runs as root, starts at load and is kept alive by launchd. The versions sit in a hidden, protected database on each volume, separate from the documents. It also offers a cache-delete service, which suggests that macOS can ask it to free space.",
+   "It is started at load and kept alive by launchd, and keeps versions in a hidden, protected database on each volume, separate from the documents. It also offers a cache-delete service, which suggests that macOS can ask it to free space."
+  ],
+  [
+   "System support for document versions arrived with OS X 10.7 Lion in 2011. The revisiond man page is dated March 11, 2011. Since Big Sur, Time Machine excludes the version store from backups.",
+   "Document versions arrived with OS X 10.7 Lion in 2011; the man page is dated March 11, 2011. Since Big Sur, Time Machine excludes the version store from backups."
+  ],
+  [
+   "It is normal for it to run all the time as root. In Activity Monitor you may need View > All Processes to see it. A version store that grows very large is the most commonly reported problem.",
+   "It normally runs all the time as root; Activity Monitor may show it only with View > All Processes. The most commonly reported problem is a very large version store."
+  ],
+  [
+   "Apps save document versions. This happens every hour, more often during many changes, and when you open, save, duplicate, lock, rename or revert a document.",
+   "Apps save versions every hour, more often during many changes, and when you open, save, duplicate, lock, rename or revert a document."
+  ],
+  [
+   "Housekeeping of the version store runs after startup and may run again at intervals.",
+   "Version store housekeeping runs after startup and may repeat at intervals."
+  ],
+  [
+   "Large files with many saved versions make the store grow. In some cases it exceeds 100 GB.",
+   "Large files with many versions make the store grow, in some cases beyond 100 GB."
+  ],
+  [
+   "To remove one saved version, open the document, browse to that version, show the menu bar and choose File > Revert To > Delete This Version.",
+   "To remove one version, open the document, browse to that version, show the menu bar and choose File > Revert To > Delete This Version."
+  ],
+  [
+   "Treat it as permanent. Deleted versions are reported to be unrecoverable, and they are not in backups.",
+   "Treat as permanent: deleted versions are reported to be unrecoverable and are not in backups."
+  ],
+  [
+   "To drop all versions of a large document, duplicate it in the Finder, delete the original and rename the duplicate. Then restart so that housekeeping can reclaim the space.",
+   "To drop all versions of a large document, duplicate it in the Finder, delete the original, rename the duplicate, then restart so housekeeping can reclaim the space."
+  ],
+  [
+   "You lose every earlier version of that document. Check that the duplicate opens before you delete the original.",
+   "Loses every earlier version. Check that the duplicate opens before deleting the original."
+  ],
+  [
+   "This fixes only that rare deadlock. It does not shrink a large version store.",
+   "Fixes only that rare deadlock, not a large version store."
+  ],
+  [
+   "Browsing and restoring earlier versions of documents would probably fail, and apps could not store new versions.",
+   "Browsing and restoring earlier versions would probably fail, and apps could not store new ones."
+  ],
+  [
+   "If its database folder is missing, versions seem to work while the app is open but are not kept after it closes, one user reports.",
+   "If its database folder is missing, versions seem to work but are lost when the app closes, one user reports."
+  ],
+  [
+   "Database that lists the saved versions.",
+   "Lists the saved versions."
+  ],
+  [
+   "Chunk store that holds the version data. Its size depends partly on housekeeping.",
+   "Holds the version data; its size depends partly on housekeeping."
+  ],
+  [
+   "Property list that says whether the database state can be trusted.",
+   "Says whether the database state can be trusted."
+  ],
+  [
+   "Explains the folder layout, why it grows and how to remove versions of large documents.",
+   "Explains the folder layout, growth and removing versions of large documents."
+  ],
+  [
+   "Shows how to test versioning and compares ways to rebuild the database, with their risks.",
+   "Shows how to test versioning and compares ways to rebuild the database, with risks."
+  ],
+  [
+   "Traces document versions from Lion on, including changes for APFS, Time Machine and iCloud Drive.",
+   "Traces versions since Lion, including APFS, Time Machine and iCloud Drive changes."
+  ]
+ ]
+}

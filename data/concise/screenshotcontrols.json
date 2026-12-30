@@ -1,0 +1,21 @@
+{
+ "slug": "screenshotcontrols",
+ "pairs": [
+  [
+   "Probably supplies the Screenshot buttons that you can add to Control Center or the menu bar. It is an extension inside Apple's Screenshot app.",
+   "Extension in Apple's Screenshot app that probably supplies the Screenshot buttons for Control Center or the menu bar."
+  ],
+  [
+   "It is an app extension stored inside Screenshot.app, not a launchd job. It links WidgetKit, SwiftUI and AppIntents, which fits an extension that provides controls. It is sandboxed and holds a private Apple entitlement for screen capture. No Apple page or article that names this process was found.",
+   "It is not a launchd job; it links WidgetKit, SwiftUI and AppIntents, which fits an extension that provides controls. It is sandboxed, holds a private Apple entitlement for screen capture, and no Apple page or article naming it was found."
+  ],
+  [
+   "A MacMost tutorial from October 2025 shows Screenshot controls in Control Center on macOS Tahoe. It does not name this process, and no source found says when the process first appeared.",
+   "A MacMost tutorial from October 2025 shows Screenshot controls in Control Center on macOS Tahoe, but no source found says when this process first appeared."
+  ],
+  [
+   "The Screenshot, Custom Capture and Custom Recording buttons in Control Center or the menu bar would probably stop working.",
+   "The Screenshot, Custom Capture and Custom Recording buttons would probably stop working."
+  ]
+ ]
+}

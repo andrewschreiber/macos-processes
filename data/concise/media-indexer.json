@@ -1,0 +1,33 @@
+{
+ "slug": "media-indexer",
+ "pairs": [
+  [
+   "Indexes the media in your music library for Siri, so Siri can quickly find artists, genres, composers, playlists and podcasts.",
+   "Indexes your music library for Siri, so it can quickly find artists, genres, composers, playlists and podcasts."
+  ],
+  [
+   "It is an XPC service inside Apple's private AssistantServices framework. It has no launchd job of its own. It runs in the app sandbox, with entitlements for the Music folder, and it links Apple's iTunesLibrary framework. The description of its job comes from a Heise list of macOS Sierra processes, not from Apple.",
+   "This XPC service in Apple's private AssistantServices framework has no launchd job, runs in the app sandbox with Music folder entitlements, and links Apple's iTunesLibrary framework. The description of its job comes from Heise, not from Apple."
+  ],
+  [
+   "It was already present in macOS Sierra, where Heise listed it at the same path. We found no source for when it first appeared.",
+   "Heise listed it at the same path in macOS Sierra; we found no source for when it first appeared."
+  ],
+  [
+   "Probably building or updating its index of the media library. A large library would mean more work.",
+   "Probably building or updating its index, which would take more work for a large library."
+  ],
+  [
+   "Siri may be slower or less able to find artists, playlists and other items in the local media library.",
+   "Siri may be slower or less able to find items in the local media library."
+  ],
+  [
+   "Sandbox container that holds its index files, as reported for macOS Sierra.",
+   "Sandbox container for its index files, as reported for macOS Sierra."
+  ],
+  [
+   "German reference list of macOS Sierra processes. It gives this process's job, index folder and path.",
+   "German list of macOS Sierra processes, with this one's job, index folder and path."
+  ]
+ ]
+}

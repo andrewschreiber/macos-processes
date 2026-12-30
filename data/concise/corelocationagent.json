@@ -1,0 +1,61 @@
+{
+ "slug": "corelocationagent",
+ "pairs": [
+  [
+   "Shows the prompts that ask whether an app, daemon or widget may use your Mac's location.",
+   "Shows the prompts asking whether an app, daemon or widget may use your Mac's location."
+  ],
+  [
+   "The system service locationd launches it when a prompt is needed. It runs as the logged-in user, while locationd obtains the location data and manages access to it. Location permission is handled by locationd and not by TCC, the system behind most other privacy prompts.",
+   "It runs as the logged-in user, while locationd obtains the location data. Location permission is handled by locationd, not by TCC, the system behind most other privacy prompts."
+  ],
+  [
+   "Its man page is dated July 6, 2017 and was already in macOS Mojave. The app's build number changed in macOS 13.5, the update in which the Location Services list in System Settings lost its apps.",
+   "Its man page, dated July 6, 2017, was already in macOS Mojave. Its build number changed in macOS 13.5, the update in which the Location Services list lost its apps."
+  ],
+  [
+   "An app, daemon or widget asks for permission to use location, and locationd launches the agent to show the prompt.",
+   "An app, daemon or widget asks to use location, and locationd launches the agent."
+  ],
+  [
+   "To change an earlier answer to a prompt, open System Settings > Privacy & Security > Location Services and turn the app on or off.",
+   "To change an earlier answer, turn the app on or off in System Settings > Privacy & Security > Location Services."
+  ],
+  [
+   "An app that you turn off loses access to your location. macOS asks again the next time that app tries to use it.",
+   "An app you turn off loses location access, and macOS asks again when it next tries to use it."
+  ],
+  [
+   "If you develop an app with the hardened runtime and no prompt appears, check that it is signed with the com.apple.security.personal-information.location entitlement. In one reported case, locationd logged that it did not send the prompt request without it.",
+   "If your app uses the hardened runtime and no prompt appears, check that it is signed with the com.apple.security.personal-information.location entitlement. In one reported case, locationd logged that it did not send the prompt request without it."
+  ],
+  [
+   "The app must be signed again. This is one project's report, on macOS 26.5.2.",
+   "The app must be signed again. One project's report, on macOS 26.5.2."
+  ],
+  [
+   "Prompts for location access would probably not appear, so apps that have not been approved yet could not get permission that way.",
+   "Location prompts would probably not appear, so apps not yet approved could not get permission that way."
+  ],
+  [
+   "Property list of the apps and other software that could access location data. It belongs to locationd, not to this agent. Clearing the database would affect many system services, including Find My and Activation Lock.",
+   "Lists the apps and other software that could access location data. It belongs to locationd, and clearing it would affect many system services, including Find My and Activation Lock."
+  ],
+  [
+   "Explains how the agent, locationd and the clients.plist database fit together, and why tccutil does not apply.",
+   "Explains how the agent, locationd and clients.plist fit together, and why tccutil does not apply."
+  ],
+  [
+   "Shows the locationd log message for a prompt that never appeared, and the entitlement that was missing.",
+   "Shows the locationd log message for a prompt that never appeared, and the missing entitlement."
+  ],
+  [
+   "Covers the location controls in System Settings and the risk of clearing the locationd database.",
+   "Covers the location controls and the risk of clearing the locationd database."
+  ],
+  [
+   "Background on the macOS 13.5 bug that hid the list of apps with location access.",
+   "Covers the macOS 13.5 bug that hid the list of apps with location access."
+  ]
+ ]
+}

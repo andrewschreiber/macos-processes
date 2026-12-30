@@ -1,0 +1,85 @@
+{
+ "slug": "airplayxpchelper",
+ "pairs": [
+  [
+   "Finds AirPlay devices and runs the Mac's connections to them, for example when you mirror the screen or send audio to an Apple TV or speaker.",
+   "Finds AirPlay devices and runs the Mac's connections to them, such as screen mirroring or audio to an Apple TV or speaker."
+  ],
+  [
+   "It is a launchd daemon that runs as root. Its launchd job offers Core Media services for endpoints, route discovery and routing, which other processes can call. In logs from macOS 26, it finds receivers over Bluetooth LE, connects to them over the network, and activates or deactivates the AirPlay endpoint. In the same logs, a separate process, audiomxd, tracks the route and ends a session that does not finish activating.",
+   "This launchd daemon runs as root and offers other processes Core Media services for endpoints, route discovery and routing. In macOS 26 logs, it finds receivers over Bluetooth LE and activates or deactivates the AirPlay endpoint, while audiomxd tracks the route and ends sessions that do not finish activating."
+  ],
+  [
+   "User reports name this process as early as 2015, on OS X El Capitan. No source found says when it first appeared.",
+   "User reports name it as early as 2015, on OS X El Capitan; no source found says when it first appeared."
+  ],
+  [
+   "Short connections to port 7000 on a nearby AirPlay device fit normal discovery. The address can belong to another subnet: one user traced such attempts to neighbors' Apple TVs. That is a user's explanation, not Apple's.",
+   "Short connections to port 7000 on a nearby AirPlay device fit normal discovery, even on another subnet: one user, not Apple, traced such attempts to neighbors' Apple TVs."
+  ],
+  [
+   "It connects to AirPlay receivers, usually on TCP port 7000, to query them and to control a session. Users also saw attempts on port 5000. An Apple TV may need to connect back to the Mac on high ports to synchronize clocks.",
+   "Connects to AirPlay receivers, usually on TCP port 7000, to query them and control sessions; users also saw attempts on port 5000. An Apple TV may need to connect back on high ports to synchronize clocks."
+  ],
+  [
+   "An active AirPlay session. One user reported very high CPU use while streaming to an Apple TV after the upgrade to OS X El Capitan. The report is from 2015 and gives no cause.",
+   "An active AirPlay session. In 2015, one user reported very high CPU use, cause not given, while streaming to an Apple TV after upgrading to OS X El Capitan."
+  ],
+  [
+   "AirPlay devices nearby. The process contacts receivers it discovers, so network activity can appear when you are not using AirPlay.",
+   "Nearby AirPlay devices: it contacts receivers it discovers, so network activity can appear when you are not using AirPlay."
+  ],
+  [
+   "If mirroring or audio fails between VLANs, check the firewall between them. One admin fixed it by letting the Apple TV open connections back to the Mac's network on high ports.",
+   "If mirroring or audio fails between VLANs, check the firewall between them. One admin fixed it by letting the Apple TV connect back to the Mac's network on high ports."
+  ],
+  [
+   "This opens a range of ports from the Apple TV's network to the Mac's network. Limit the rule to the Apple TV's address.",
+   "Opens a range of ports to the Mac's network. Limit the rule to the Apple TV's address."
+  ],
+  [
+   "If Apple Music shows an error instead of playing to an AirPlay speaker, one article suggests quitting AirPlayXPCHelper in Activity Monitor. It starts again by itself.",
+   "If Apple Music shows an error instead of playing to an AirPlay speaker, one article suggests quitting AirPlayXPCHelper in Activity Monitor; it restarts by itself."
+  ],
+  [
+   "May need an administrator password. Any AirPlay session in progress will probably drop. The author says the fault comes back, and the cause stays unknown.",
+   "May need an administrator password. Will probably drop any AirPlay session. The author says the fault comes back, cause unknown."
+  ],
+  [
+   "If mirroring to a third-party receiver stops after about a minute, check that the receiver has AirPlay audio support turned on. Without it, macOS 26 timed out the session in one logged case.",
+   "If mirroring to a third-party receiver stops after about a minute, check that its AirPlay audio support is on. Without it, macOS 26 timed out the session in one logged case."
+  ],
+  [
+   "The receiver may then play the Mac's sound.",
+   "The receiver may play the Mac's sound."
+  ],
+  [
+   "Probably finding AirPlay devices, mirroring the screen and sending audio to AirPlay speakers.",
+   "Probably AirPlay device discovery, screen mirroring and audio to AirPlay speakers."
+  ],
+  [
+   "Limits AirPlay to the listed destination devices. If the list is empty, the Mac can connect to any device.",
+   "Limits AirPlay to the listed devices; an empty list allows any device."
+  ],
+  [
+   "Supplies passwords for password-protected AirPlay destinations, so fewer people need to know them.",
+   "Supplies passwords for protected AirPlay destinations, so fewer people need to know them."
+  ],
+  [
+   "Timestamped macOS 26 logs show how this process and audiomxd share a mirroring session, with a log command to reuse.",
+   "Timestamped macOS 26 logs of this process and audiomxd sharing a mirroring session, with a reusable log command."
+  ],
+  [
+   "Traces a logged error to a firewall between VLANs, using logs from both the Mac and the Apple TV.",
+   "Traces a logged error to a firewall between VLANs, using Mac and Apple TV logs."
+  ],
+  [
+   "Uses this process's logs to study slow mirroring. Applies to third-party Intel graphics drivers, not to Apple hardware.",
+   "Uses this process's logs to study slow mirroring with third-party Intel graphics drivers, not Apple hardware."
+  ],
+  [
+   "Packet capture of AirPlay audio sent to a Mac, with the ports used and what this process logs.",
+   "Packet capture of AirPlay audio sent to a Mac, with ports used and this process's log output."
+  ]
+ ]
+}

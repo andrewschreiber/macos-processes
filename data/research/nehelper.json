@@ -1,0 +1,84 @@
+{
+ "slug": "nehelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper daemon for Apple's Network Extension framework. It gives the saved Network Extension configuration to client programs and applies changes to it.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root, and it answers requests on the Mach services com.apple.nehelper and com.apple.networkd_privileged. Its entitlements let it write Network Extension configuration, use the system keychain, and work with network policies in the kernel. A user's log from macOS 26.6.2 also shows it logging local network access decisions for apps such as Google Chrome.",
+ "features": [
+  "VPN configurations",
+  "Content filters and other network extensions",
+  "Privacy & Security > Local Network"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an app is wrongly denied local network access on macOS 27.2 or later, open System Settings > Privacy & Security > Local Network, select the app and click the remove button. This resets its permission.",
+   "risk": "The saved choice is lost. The app has to ask for local network access again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.md"
+  },
+  {
+   "step": "If local network permissions misbehave on macOS 15.0, update to macOS 15.1 or later and test again. Apple says 15.1 fixed a number of these bugs.",
+   "risk": "This is a system update, so check that your VPN and filter apps support the new version first.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.md"
+  },
+  {
+   "step": "Do not expect ending nehelper to clear a wrong local network denial. One user on macOS 26.6.2 ended it and the denial stayed.",
+   "risk": "Ending it may interrupt programs that are reading or changing network extension settings.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/844209"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Programs that use the Network Extension framework probably cannot read or change their configuration, such as VPN or content filter settings.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.networkextension.plist",
+   "note": "Network Extension preferences file. A forum user reports that stale local network decisions persisted until it was deleted. Deleting it may also erase other network settings, such as VPN configurations.",
+   "source_url": "https://developer.apple.com/forums/thread/844209"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.vpn.managed",
+   "effect": "Payload that configures a VPN. It manages the VPN feature, not the nehelper process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/vpn.md"
+  },
+  {
+   "key": "com.apple.webcontent-filter",
+   "effect": "Payload that configures web content filters. It manages the filter feature, not the nehelper process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/webcontentfilter.md"
+  }
+ ],
+ "history": "The man page is dated March 3, 2017. Local network privacy, a feature in which users have seen nehelper log decisions, came to the Mac in macOS 15.",
+ "cves": [
+  {
+   "id": "CVE-2025-31218",
+   "component": "NetworkExtension",
+   "impact": "An app may be able to observe the hostnames of new network connections",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122716"
+  },
+  {
+   "id": "CVE-2025-30426",
+   "component": "NetworkExtension",
+   "impact": "An app may be able to enumerate a user's installed apps",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

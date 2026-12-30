@@ -1,0 +1,69 @@
+{
+ "slug": "dirhelper",
+ "pairs": [
+  [
+   "Creates special system directories that a user has no permission to create. It is also reported to delete old temporary files under /var/folders each day.",
+   "Creates special system directories that users lack permission to create, and reportedly deletes old temporary files under /var/folders daily."
+  ],
+  [
+   "Apple's man page describes a helper that launchd starts on demand with root privileges, and that exits after a period of inactivity. It should not be run by hand. Users who read its launchd file report a second job: a run at 03:35 with a file age limit of 3 days. Files in the per-user temporary folder that were not accessed in that time can be removed.",
+   "Apple's man page says launchd starts it with root privileges and that it should not be run by hand."
+  ],
+  [
+   "Its man page is dated November 1, 2006. An article first written in 2014 about Mac OS X 10.9 already describes the 3:35 AM run and the 3-day limit.",
+   "Its man page is dated November 1, 2006. An article first written in 2014 about Mac OS X 10.9 already describes the 3:35 AM run and 3-day limit."
+  ],
+  [
+   "The scheduled cleanup at 03:35, which removes old files from the per-user temporary folders.",
+   "The scheduled 03:35 cleanup of old per-user temporary files."
+  ],
+  [
+   "If files vanish from $TMPDIR after about three days, keep them in the app's own data folder instead. The Paseo project fixed its lost images this way.",
+   "If files vanish from $TMPDIR after about three days, keep them in the app's own data folder, as the Paseo project did to fix its lost images."
+  ],
+  [
+   "This cleanup no longer covers those files, so the app must delete old ones itself.",
+   "The app must delete old files itself."
+  ],
+  [
+   "For a command line tool that keeps long-lived work in $TMPDIR, start that tool with TMPDIR set to a durable folder.",
+   "If a command line tool keeps long-lived work in $TMPDIR, start it with TMPDIR set to a durable folder."
+  ],
+  [
+   "Everything the tool writes as temporary data goes there too, and it can pile up.",
+   "All the tool's temporary data goes there and can pile up."
+  ],
+  [
+   "For a Mac app packed with PyInstaller, avoid the --onefile option. That option unpacks the program into the temporary folder, where files can be removed while the app runs.",
+   "For a Mac app packed with PyInstaller, avoid --onefile, which unpacks the program into the temporary folder, where files can be removed while the app runs."
+  ],
+  [
+   "The app ships as a folder of files instead of one file.",
+   "The app ships as a folder, not one file."
+  ],
+  [
+   "Special directories that need root privileges to create would probably not be made for programs that ask for them.",
+   "Programs would probably not get the special directories that need root privileges to create."
+  ],
+  [
+   "Old files in the per-user temporary folders would probably pile up, because the daily cleanup would not run.",
+   "Old per-user temporary files would probably pile up without the daily cleanup."
+  ],
+  [
+   "Per-user temporary folders. Files not accessed in 3 days are reported to be deleted here.",
+   "Per-user temporary folders. Files not accessed in 3 days are reportedly deleted."
+  ],
+  [
+   "Shows the launchd schedule read from a real Mac, and how one app stopped losing files.",
+   "Shows the launchd schedule from a real Mac and how one app stopped losing files."
+  ],
+  [
+   "Explains the /var/folders layout and traces the cleanup to Apple's published source code.",
+   "Explains the /var/folders layout and traces the cleanup to Apple's published source."
+  ],
+  [
+   "Discusses why long-running one-file Python apps fail after days idle, with options for developers.",
+   "Discusses why one-file Python apps fail after days idle, with options for developers."
+  ]
+ ]
+}

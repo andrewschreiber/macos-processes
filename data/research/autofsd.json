@@ -1,0 +1,109 @@
+{
+ "slug": "autofsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps automounted network folders up to date. It runs the automount tool at startup and again when the network configuration changes.",
+ "summary_basis": "documented",
+ "role": "autofsd starts /usr/sbin/automount and waits for events that call for another run. Apple's published source shows that it listens for changes to Open Directory search nodes, changes to automounter records in the directory, and volume unmounts. It does not read the map files itself. The automount tool does that and sets up the mount points.",
+ "features": [
+  "Automounted network shares (autofs)",
+  "Automount maps in /etc/auto_master",
+  "Automount and mount records in Open Directory"
+ ],
+ "busy": [
+  {
+   "trigger": "The network configuration changes, so it runs automount again.",
+   "basis": "documented",
+   "source_url": "https://www.manpagez.com/man/8/autofsd/"
+  },
+  {
+   "trigger": "An Open Directory search node is removed or goes offline or online, or an automount record in the directory changes.",
+   "basis": "documented",
+   "source_url": "https://github.com/apple-oss-distributions/autofs/blob/main/autofsd/autofsd.c"
+  },
+  {
+   "trigger": "A volume is unmounted. It then runs automount without flushing the automounter caches.",
+   "basis": "documented",
+   "source_url": "https://github.com/apple-oss-distributions/autofs/blob/main/autofsd/autofsd.c"
+  }
+ ],
+ "normal": "Short runs of /usr/sbin/automount started by autofsd are expected at startup, after directory or network changes, and after a volume is unmounted. Apple's source shows this design.",
+ "fixes": [
+  {
+   "step": "If you edited /etc/auto_master or another map and nothing changed, run: sudo automount -vc. It applies the maps at once and prints what it does.",
+   "risk": "It flushes the automounter cache. It also tries to unmount top-level autofs mounts whose maps no longer exist.",
+   "basis": "documented",
+   "source_url": "https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Automount points would probably not be updated automatically after a network or directory change. Someone would have to run automount by hand.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/auto_master",
+   "note": "Master map that lists the automounted directories. Read by automount, which autofsd runs.",
+   "source_url": "https://www.manpagez.com/man/8/automount/"
+  },
+  {
+   "path": "/etc/autofs.conf",
+   "note": "Settings for automount and automountd, not for autofsd itself.",
+   "source_url": "https://www.manpagez.com/man/8/automount/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The autofsd man page is dated July 13, 2006.",
+ "cves": [
+  {
+   "id": "CVE-2026-84568",
+   "component": "autofs",
+   "impact": "An attacker with control of a network directory server may be able to execute arbitrary code with root privileges. Apple names the autofs component, not autofsd.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/149035"
+  },
+  {
+   "id": "CVE-2026-84570",
+   "component": "autofs",
+   "impact": "An app may be able to bypass Gatekeeper checks. Apple names the autofs component, not autofsd.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/149035"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/autofs/blob/main/autofsd/autofsd.c",
+   "title": "autofsd.c in Apple's autofs source",
+   "site": "github.com",
+   "date": null,
+   "adds": "Apple's own code shows which events trigger a run and which automount options are used.",
+   "quote": "Listen for changes to the OD search nodes; that will tell us if a search node was removed",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md",
+   "title": "Autofs: Automatically Mounting Network File Shares in Mac OS X (Markdown copy)",
+   "site": "github.com",
+   "date": "2009-06",
+   "adds": "Apple's 2009 paper on autofs maps, triggers and wildcards. It does not name autofsd.",
+   "quote": "Any changes made to the autofs configuration and maps can be applied immediately by running automount.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

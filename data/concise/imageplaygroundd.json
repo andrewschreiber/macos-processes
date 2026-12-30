@@ -1,0 +1,37 @@
+{
+ "slug": "imageplaygroundd",
+ "pairs": [
+  [
+   "Its man page says it serves the whole Image Playground application stack and is not meant to be run directly. It is a launchd agent inside the private SuggestedImage framework. One of its Mach services takes on-demand image requests, and another is tied to notifications for the Image Playground app. Its entitlements include access to Apple's model manager, the model catalog and the media analysis service.",
+   "Its man page says it serves the whole Image Playground application stack and is not meant to be run directly. This launchd agent in the private SuggestedImage framework has Mach services for on-demand image requests and app notifications, and entitlements including Apple's model manager, model catalog and media analysis service."
+  ],
+  [
+   "Background image generation for Image Playground.",
+   "Background image generation."
+  ],
+  [
+   "Gathering assets that Image Playground uses. The man page does not say what these assets are.",
+   "Gathering assets, which the man page does not specify."
+  ],
+  [
+   "Siri's Image Creation capability is blocked. This may also affect Image Playground, but the page does not say so.",
+   "Blocks Siri's Image Creation; may also affect Image Playground, but the page does not say so."
+  ],
+  [
+   "Probably background image generation and on-demand image requests for Image Playground.",
+   "Probably background and on-demand image generation for Image Playground."
+  ],
+  [
+   "Probably notifications that this process handles for the Image Playground app.",
+   "Probably its notifications for the Image Playground app."
+  ],
+  [
+   "If false, disables Image Playground. This is a declarative configuration for supervised Macs with macOS 26.4 or later.",
+   "If false, disables Image Playground. Declarative configuration for supervised Macs with macOS 26.4 or later."
+  ],
+  [
+   "If false, prohibits the use of image generation. Introduced in macOS 15.0 and deprecated in 26.4 in favor of the declarative configuration.",
+   "If false, prohibits image generation. Introduced in macOS 15.0, deprecated in 26.4 in favor of the declarative configuration."
+  ]
+ ]
+}

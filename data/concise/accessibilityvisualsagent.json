@@ -1,0 +1,17 @@
+{
+ "slug": "accessibilityvisualsagent",
+ "pairs": [
+  [
+   "Manages accessibility visuals for the logged-in user, according to its Apple man page. Apple does not say which visuals or which settings it covers.",
+   "Manages accessibility visuals for the logged-in user, per its Apple man page, which does not say which visuals or settings."
+  ],
+  [
+   "It is a launchd agent, so it runs as the logged-in user and not as root. It is an app bundle inside Apple's private AccessibilitySupport framework and offers one Mach service, com.apple.AccessibilityVisualsAgent, that other processes can contact. It links AppKit and QuartzCore and holds a private SkyLight accessibility entitlement, so it probably draws on screen. It is a different process from AXVisualSupportAgent, which has a similar name.",
+   "This launchd agent, an app bundle in Apple's private AccessibilitySupport framework, offers one Mach service, com.apple.AccessibilityVisualsAgent, and is distinct from the similarly named AXVisualSupportAgent. It links AppKit and QuartzCore and holds a private SkyLight accessibility entitlement, so it probably draws on screen."
+  ],
+  [
+   "Its man page is dated April 12, 2017. A public list of launchd man pages generated on macOS 10.15 Catalina already includes it.",
+   "Its man page is dated April 12, 2017, and a public list of launchd man pages generated on macOS 10.15 Catalina includes it."
+  ]
+ ]
+}

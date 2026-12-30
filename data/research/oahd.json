@@ -1,0 +1,168 @@
+{
+ "slug": "oahd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background service of Rosetta 2. It manages the translated copies of Intel code that let Intel apps run on a Mac with Apple silicon.",
+ "summary_basis": "reported",
+ "role": "When an Intel program starts, oahd checks its cache for an existing ahead-of-time (AOT) translation. If none exists, it runs oahd-helper to create one. The cache is protected by System Integrity Protection. Researchers and Mac admins describe these roles; Apple documents Rosetta itself, but no Apple description of oahd was found.",
+ "features": [
+  "Rosetta 2",
+  "Intel-based apps on Apple silicon",
+  "Open using Rosetta option in an app's Get Info window",
+  "Intel plug-ins and command-line tools"
+ ],
+ "busy": [
+  {
+   "trigger": "An Intel program starts and has no cached translation yet. oahd then runs oahd-helper to translate it.",
+   "basis": "reported",
+   "source_url": "https://ffri.github.io/ProjectChampollion/part1"
+  },
+  {
+   "trigger": "First launches of Intel programs after a macOS update. Mandiant found that system updates delete the old cache, so new translations are created.",
+   "basis": "reported",
+   "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/"
+  },
+  {
+   "trigger": "Use of apps not built for Apple silicon. One M1 user saw high CPU use in the related process oahd-helper.",
+   "basis": "reported",
+   "source_url": "https://gori.me/macosx/macos-tips/135485"
+  }
+ ],
+ "normal": "Translation work when an Intel app has no cached copy is expected. The log shows \\\"Aot lookup request\\\", then either \\\"Using cached aot\\\" or \\\"Translating image\\\" and \\\"Translation finished\\\".",
+ "fixes": [
+  {
+   "step": "Find Intel apps. On macOS 27 or later, open System Settings > General > About and view the Intel-based Apps details. Then install Apple silicon versions where they exist.",
+   "risk": "Older plug-ins or add-ons may not work with the new version. The list covers only recently used apps and apps in common locations.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ae/102527"
+  },
+  {
+   "step": "For a Universal app, select it in Finder, choose Get Info, and turn off \"Open using Rosetta\".",
+   "risk": "Intel-only plug-ins and add-ons will not load in that app.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ae/102527"
+  },
+  {
+   "step": "If Intel apps stopped opening after an upgrade to macOS 27, run softwareupdate --install-rosetta in Terminal. Upgrades before macOS 27.2 removed an existing Rosetta installation.",
+   "risk": "Intel programs can run on the Mac again, which some admins may not want.",
+   "basis": "reported",
+   "source_url": "https://www.macrumors.com/2026/10/27/macos-27-2-stops-removing-rosetta/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Intel-only apps and command-line tools would probably fail to start on Apple silicon, because new translations and cache lookups go through oahd.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Admin scripts that use pgrep oahd to test for Rosetta would report that it is not installed.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/oah/",
+   "note": "Cache of translated code, stored as .aot files. Owned by _oahd and protected by System Integrity Protection. Creation times can show when an Intel binary first ran.",
+   "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/"
+  },
+  {
+   "path": "/Library/Apple/usr/libexec/oah/",
+   "note": "Rosetta components. A test on macOS 27.2.1 found one entry before Rosetta was installed and five after.",
+   "source_url": "https://computingforgeeks.com/rosetta-2-apple-silicon/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowRosettaUsageAwareness",
+   "effect": "Restriction that can turn off the Rosetta usage awareness notification on macOS 26.4 or later. It does not control oahd or turn Rosetta off.",
+   "source_url": "https://support.apple.com/en-al/guide/deployment/dep739685973/web"
+  }
+ ],
+ "history": "Admins reported in July 2021 that, from macOS 11.5, looking for com.apple.oahd.plist no longer showed whether Rosetta was installed, so they checked for a running oahd instead. Apple says Rosetta is available through macOS 27. From macOS 28 it will support only certain older games.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/",
+   "title": "Rosetta 2 artifacts in macOS intrusions",
+   "site": "Google Cloud Blog (Mandiant)",
+   "date": "2025-03-03",
+   "adds": "Shows defenders how the oahd cache, file events and logs reveal past runs of Intel binaries.",
+   "quote": "the Rosetta 2 Daemon process (`oahd`) checks if an ahead-of-time (AOT) file already exists for the binary",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://ffri.github.io/ProjectChampollion/part1",
+   "title": "Project Champollion: Reverse-engineering Rosetta 2, part 1",
+   "site": "FFRI Security",
+   "date": "2021-02-19",
+   "adds": "Explains how oahd and oahd-helper divide the work and how cache folders are named.",
+   "quote": "The `oahd` is the management daemon for the AOT files.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/01/22/running-intel-code-on-your-m1-mac-rosetta-2-and-oah/",
+   "title": "Running Intel code on your M1 Mac: Rosetta 2 and OAH",
+   "site": "The Eclectic Light Company",
+   "date": "2021-01-22",
+   "adds": "Shows the log entries for a translation and its timing. Comments discuss the size of the cache.",
+   "quote": "It consists of a Launch Daemon, run by com.apple.oahd.plist, and its root helper, which provide the `oahd` service.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://computingforgeeks.com/rosetta-2-apple-silicon/",
+   "title": "Rosetta 2 on Apple silicon",
+   "site": "ComputingForGeeks",
+   "date": "2026-11-26",
+   "adds": "Tests on macOS 27.2.1 what is present before and after Rosetta is installed.",
+   "quote": "the Rosetta translation daemon",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078",
+   "title": "How to check if Rosetta2 is installed macOS 11.5",
+   "site": "Jamf Nation",
+   "date": "2021-07-26",
+   "adds": "Gives admins a script check for Rosetta that relies on the running process.",
+   "quote": "After macOS 11.5 we can no longer check for the com.apple.oahd.plist. Instead check if the oahd process is running.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/macos-26-tahoe-rosetta-2-issues-56360",
+   "title": "macOS 26 Tahoe Rosetta 2 issues",
+   "site": "Jamf Nation",
+   "date": "2025-09-23",
+   "adds": "Admins compare results from Rosetta install scripts on macOS 26. Reports about the license flag conflict.",
+   "quote": "if /usr/bin/pgrep oahd >/dev/null 2>&1; then",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

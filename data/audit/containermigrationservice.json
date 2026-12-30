@@ -1,0 +1,35 @@
+{
+ "slug": "containermigrationservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the first launch of an app that has just adopted App Sandbox and has existing files to move into its container.",
+   "url": "https://developer.apple.com/documentation/security/migrating-your-app-s-files-to-its-app-sandbox-container.md",
+   "verdict": "supported",
+   "why": "The page says macOS moves the files listed in the app's migration manifest to its container when someone first launches the app with the App Sandbox entitlement. The claim is worded as an inference (Probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Containers/<bundle ID>: The app's container, where macOS puts migrated files. Apple documents the folder but does not name this process.",
+   "url": "https://developer.apple.com/documentation/security/migrating-your-app-s-files-to-its-app-sandbox-container.md",
+   "verdict": "supported",
+   "why": "The page gives the container's location as ~/Library/Containers/<your app's bundle ID> and says macOS migrates files into the container. It names no process, as the claim states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

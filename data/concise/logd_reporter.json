@@ -1,0 +1,17 @@
+{
+ "slug": "logd_reporter",
+ "pairs": [
+  [
+   "A system daemon that periodically observes the behavior of logd, the daemon behind the macOS unified logging system.",
+   "A system daemon that periodically observes logd, the daemon behind macOS unified logging."
+  ],
+  [
+   "launchd runs it as root under the job com.apple.logd_reporter, and the job offers no Mach services. Apple's man page says it is only for system use and should not be invoked directly. It links Apple's private CoreAnalytics and DiagnosticRequest frameworks and holds a diagnostic pipeline entitlement. So it probably reports what it observes about logd to Apple's analytics and diagnostics systems, but the man page does not say this.",
+   "launchd runs it as root under the job com.apple.logd_reporter, which offers no Mach services; Apple's man page says it is only for system use and should not be invoked directly. It links the private CoreAnalytics and DiagnosticRequest frameworks and holds a diagnostic pipeline entitlement, so it probably reports its observations to Apple's analytics and diagnostics systems, but the man page does not say this."
+  ],
+  [
+   "Web copy of Apple's short man page, useful for citing or sharing.",
+   "Web copy of Apple's short man page."
+  ]
+ ]
+}

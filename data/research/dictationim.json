@@ -1,0 +1,94 @@
+{
+ "slug": "dictationim",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the on-screen part of system-wide Dictation in macOS. It also listens for recognized spoken commands and carries them out.",
+ "summary_basis": "documented",
+ "role": "DictationIM is built as an input method, the same kind of component that macOS uses for text entry. Its man page says it registers the spoken commands that fit the current state of the interface with the embedded speech recognition engine. The Input Method system mainly decides when it launches. Its launchd job is an agent, so it runs as the logged-in user.",
+ "features": [
+  "Dictation",
+  "Voice Control",
+  "Keyboard settings",
+  "Start Dictation in the Edit menu"
+ ],
+ "busy": [],
+ "normal": "One troubleshooting blog says the process can end after an idle period and start again for the next dictation. By that account, seeing it come and go is not a fault in itself.",
+ "fixes": [
+  {
+   "step": "If standard Dictation is unavailable, check whether Voice Control is on. Apple says you dictate with Voice Control while it is on, and standard Dictation is not available.",
+   "risk": "Turning Voice Control off removes spoken control of the Mac. Do not do this on a Mac whose user depends on it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh40584/mac"
+  },
+  {
+   "step": "If Dictation does not respond, check in Keyboard settings that it is on, and that the language, shortcut and microphone are correct.",
+   "risk": "Low. Changing the language or shortcut changes how Dictation starts and what it recognizes.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gb/guide/mac-help/-mchlc480652b/mac"
+  },
+  {
+   "step": "If Dictation stays stuck, one blog suggests ending this process in Terminal with: killall DictationIM",
+   "risk": "Dictation in progress stops, and Voice Control may be interrupted. This is one author's advice, not Apple's.",
+   "basis": "reported",
+   "source_url": "https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture"
+  }
+ ],
+ "setting": "System Settings > Keyboard > Dictation, then turn it off. This turns off Dictation. Voice Control is a separate feature.",
+ "breaks": [
+  {
+   "what": "The interface of system-wide Dictation, and the spoken commands that this process carries out.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/DictationIM"
+  },
+  {
+   "what": "Probably parts of Voice Control. The process uses the VoiceControl framework, has a Voice Control entitlement and offers a CommandAndControl service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple says Keyboard settings show whether general dictation is processed on the device or sent to Siri servers. No source found says whether DictationIM itself opens those connections.",
+ "mdm": [
+  {
+   "key": "allowDictation",
+   "effect": "In the com.apple.applicationaccess payload. If false, dictation input is not allowed. Available since macOS 10.13. Now deprecated in favor of the com.apple.configuration.keyboard.settings declaration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "forceOnDeviceOnlyDictation",
+   "effect": "In the com.apple.applicationaccess payload. If true, dictation cannot connect to Siri servers. Available since macOS 14.0. Deprecated in 26.4 in favor of the com.apple.configuration.intelligence.settings declaration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page that ships with macOS 27.3 is dated November 29, 2016. No source found says when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture",
+   "title": "Fixing Chronic macOS Dictation Failures Structurally: A Practical Runbook",
+   "site": "pochanglab.com",
+   "date": "2026-04-04",
+   "adds": "Describes how DictationIM, corespeechd and coreaudiod may lose sync, and an undocumented idle timeout setting.",
+   "quote": "DictationIM can terminate after idle periods, which increases cold-start risk and startup race conditions.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/celestinryf/notes-desktop/pull/210",
+   "title": "feat(mac): start the dictation built into macOS from Dictate",
+   "site": "github.com",
+   "date": "2026-12-11",
+   "adds": "Shows an app starting DictationIM through the startDictation: action, with a test on a macOS 26 virtual machine.",
+   "quote": "the call started macOS's dictation process DictationIM",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

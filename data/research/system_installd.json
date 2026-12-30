@@ -1,0 +1,137 @@
+{
+ "slug": "system_installd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Installs software packages for macOS in the background. Security researchers describe it as the daemon that handles packages signed by Apple, while installd handles third-party packages.",
+ "summary_basis": "reported",
+ "role": "It is a launchd daemon that runs as root and belongs to the private PackageKit framework. Apple's man page says the system uses it during package installation and that it should not be invoked manually. It holds the entitlement com.apple.rootless.install.heritable, which lets it and its child processes write to locations protected by System Integrity Protection (SIP). When a package contains install scripts, those scripts run as its children, so defenders may see shells below it in the process tree.",
+ "features": [
+  "Installation of Apple-signed packages",
+  "Apple system data and security updates delivered as packages"
+ ],
+ "busy": [
+  {
+   "trigger": "A package installation is in progress.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "An Apple-signed package runs its post-install scripts. The scripts run as child processes of this daemon.",
+   "basis": "reported",
+   "source_url": "https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/"
+  }
+ ],
+ "normal": "In /var/log/install.log, a completed install by this process has a \\\"Begin install\\\" line and a later \\\"End install\\\" line. A 2018 example shows it suspending Time Machine backups during the install.",
+ "fixes": [
+  {
+   "step": "Open /var/log/install.log in Console and find the system_installd lines. They name the package and show whether the install reached \"End install\".",
+   "risk": "None. This only reads a log.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Installation of Apple-signed packages would probably fail or wait, because this daemon handles them.",
+   "basis": "inferred",
+   "source_url": "https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/log/install.log",
+   "note": "Shared installer log. Lines from this process carry the name system_installd and the prefix PackageKit.",
+   "source_url": "https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated January 31, 2017. Researchers report that Apple's January 2022 fix for CVE-2022-22583 gave Apple-signed packages a restricted sandbox path instead of a random path in /tmp. Apple later added a list of package IDs whose scripts lose their SIP privileges, according to Iru.",
+ "cves": [
+  {
+   "id": "CVE-2022-22583",
+   "component": "PackageKit",
+   "impact": "An application may be able to access restricted files",
+   "fixed_in": "macOS Monterey 12.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/102848"
+  },
+  {
+   "id": "CVE-2021-30892",
+   "component": "zsh",
+   "impact": "A malicious application may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Monterey 12.0.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103236"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/",
+   "title": "Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection",
+   "site": "Microsoft Security Blog",
+   "date": "2021-10-28",
+   "adds": "Explains the daemon's SIP entitlement, how its child processes inherit it, and what Microsoft detects.",
+   "quote": "we came across the daemon system_installd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.iru.com/blog/finding-vulnerabilities-in-apple-packages",
+   "title": "Finding vulnerabilities in Apple packages",
+   "site": "Iru",
+   "date": "2025-09-09",
+   "adds": "Covers flaws in Apple's own packages and the lists Apple uses to limit their install scripts.",
+   "quote": "In macOS, two daemons handle package installer installation: installd and system_installd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.trendmicro.com/en/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html",
+   "title": "A Technical Analysis of CVE-2022-22583 and CVE-2022-32800",
+   "site": "Trend Micro",
+   "date": "2022-12-21",
+   "adds": "Shows how the daemon stores its install sandbox and how Apple's patch separated it from installd.",
+   "quote": "There is a bit of a confusion about how the “installd” service and the “system_installd” service operate.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html",
+   "title": "CVE-2019-8561: A Hard-to-Banish PackageKit Framework Vulnerability",
+   "site": "Trend Micro",
+   "date": "2022-11-11",
+   "adds": "Describes signature checks during an install and a PackageKit flaw that Apple addressed again in macOS 13.",
+   "quote": "system_installd is one of these entitled daemon services, and it is responsible for installing Apple-signed packages.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/",
+   "title": "How your Mac can download an old ‘security’ update by accident",
+   "site": "The Eclectic Light Company",
+   "date": "2018-01-17",
+   "adds": "Walks through real log lines from the daemon during an unexpected Apple package install.",
+   "quote": "22:27:00 system_installd[415]: PackageKit: ----- Begin install -----",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

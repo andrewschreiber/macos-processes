@@ -1,0 +1,41 @@
+{
+ "slug": "kpasswdd",
+ "pairs": [
+  [
+   "Kerberos 5 password changing server. It receives password change requests over the network and writes them to the Kerberos database on a Mac that acts as the master KDC.",
+   "Kerberos 5 password changing server that writes network password change requests to the Kerberos database on a master KDC."
+  ],
+  [
+   "It listens for password change requests from Kerberos clients. The man page gives UDP port 464 (service kpasswd) as the default. Apple's published source code opens a TCP listener on the same port too.",
+   "It listens for Kerberos clients on UDP port 464 (service kpasswd) by default, per the man page. Apple's published source also opens a TCP listener on that port."
+  ],
+  [
+   "Password change requests that arrive from Kerberos clients. The server processes each one as it arrives.",
+   "Password change requests from Kerberos clients, each processed as it arrives."
+  ],
+  [
+   "Clients of a KDC hosted on this Mac probably cannot change their Kerberos passwords through the kpasswd service. A Mac that is only a client of another KDC should not depend on it.",
+   "Clients of a KDC hosted on this Mac probably cannot change their Kerberos passwords through kpasswd. A Mac that is only a client of another KDC should not depend on it."
+  ],
+  [
+   "Log file that the same sandbox profile lets it write.",
+   "Log file, writable under the same sandbox profile."
+  ],
+  [
+   "The launchd job in Apple's published source ties keeping the process alive to the state of this path.",
+   "In Apple's published source, the launchd job ties keeping the process alive to this path's state."
+  ],
+  [
+   "Shows the messages it logs, such as client addresses and failed changes, and how it checks permission.",
+   "Shows its log messages, such as client addresses and failed changes, and how it checks permission."
+  ],
+  [
+   "The launchd job as Apple publishes it, with the path condition for keeping the process alive.",
+   "The launchd job as Apple publishes it, with the keep-alive path condition."
+  ],
+  [
+   "Lists the files, Mach services and network access that the published profile allows. Useful as a baseline for defenders.",
+   "Lists the files, Mach services and network access the published profile allows, a useful baseline for defenders."
+  ]
+ ]
+}

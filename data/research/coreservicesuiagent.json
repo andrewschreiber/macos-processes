@@ -1,0 +1,171 @@
+{
+ "slug": "coreservicesuiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows system dialogs for Launch Services and Gatekeeper, such as the check on a newly downloaded app, app launch errors and the prompt to change the default browser.",
+ "summary_basis": "reported",
+ "role": "It is a launchd agent that runs as the logged-in user. Other system frameworks send it messages through two Mach services, one for code evaluation and one for quarantine. A 2019 analysis of macOS 10.15.2 found that it coordinates quarantine malware checks, shows dialogs, and does some Launch Services work for sandboxed apps, such as opening other apps. The same analysis found that it passes the malware scan to the XProtect service.",
+ "features": [
+  "Gatekeeper",
+  "Verifying window for downloaded apps",
+  "Default browser confirmation",
+  "App launch error messages",
+  "Open Anyway in Privacy & Security"
+ ],
+ "busy": [
+  {
+   "trigger": "Checking a newly downloaded app or installer before it first opens.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/"
+  },
+  {
+   "trigger": "A check that stalls. OS X Daily suggests a damaged or incomplete download as the cause, and says the process can then use a lot of CPU for a long time.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/"
+  }
+ ],
+ "normal": "A verifying window for a newly downloaded app is normal. A window that stays stuck, with high CPU use for a long time, is not, according to OS X Daily.",
+ "fixes": [
+  {
+   "step": "If the verifying window is stuck, select CoreServicesUIAgent in Activity Monitor and force quit it.",
+   "risk": "It ends the check, and one reader notes that the app does not open afterward. Any other dialog the process is showing would probably close too.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/"
+  },
+  {
+   "step": "If the same file sticks again, delete it and download a new copy from the developer.",
+   "risk": "Low. You lose only the old download.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/"
+  },
+  {
+   "step": "If macOS blocks an app that you trust, open System Settings > Privacy & Security, scroll down and click Open Anyway.",
+   "risk": "The app is saved as an exception to your security settings. Apple warns that software that is not signed and notarized may expose your Mac to malware.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/102445"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Gatekeeper and quarantine dialogs for downloaded apps would probably not appear, so those apps may not open.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The confirmation to change the default browser would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Some sandboxed apps could probably not open other apps through Launch Services.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.coreservices.uiagent.plist",
+   "note": "The launchd job that defines the agent and its two Mach services. This is configuration, not user data.",
+   "source_url": "https://knight.sc/reverse%20engineering/2019/12/24/coreservicesuiagent-internals.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.systempolicy.control: EnableAssessment, AllowIdentifiedDevelopers",
+   "effect": "Configures the Gatekeeper policy for app assessments. It controls the policy behind the dialogs, not this process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systempolicycontrol.md"
+  },
+  {
+   "key": "com.apple.systempolicy.managed: DisableOverride",
+   "effect": "Configures whether the Finder contextual menu can bypass the system policy. It does not control this process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systempolicymanaged.md"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-65368",
+   "component": "CoreServicesUIAgent",
+   "impact": "A maliciously crafted disk image may bypass Gatekeeper checks",
+   "fixed_in": "macOS Sequoia 15.8.2",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/149523"
+  },
+  {
+   "id": "CVE-2026-65368",
+   "component": "CoreServicesUIAgent",
+   "impact": "A maliciously crafted disk image may bypass Gatekeeper checks",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-md/149035"
+  },
+  {
+   "id": "CVE-2025-43381",
+   "component": "CoreServicesUIAgent",
+   "impact": "A malicious app may be able to delete protected user data",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/125634"
+  },
+  {
+   "id": "CVE-2024-44295",
+   "component": "CoreServicesUIAgent",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-qa/121564"
+  },
+  {
+   "id": "CVE-2024-44295",
+   "component": "CoreServicesUIAgent",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sonoma 14.7.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-by/121570"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://knight.sc/reverse%20engineering/2019/12/24/coreservicesuiagent-internals.html",
+   "title": "CoreServicesUIAgent internals",
+   "site": "knight.sc",
+   "date": "2019-12-24",
+   "adds": "Lists each message handler, who calls it and which ones sandboxed apps may use, as of macOS 10.15.2.",
+   "quote": "Displaying dialogs is clearly the majority of what the launch agent does.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/",
+   "title": "How to Fix CoreServicesUIAgent Stuck Verifying on Mac",
+   "site": "OS X Daily",
+   "date": "2022-10-14",
+   "adds": "Steps for a stuck verifying window, with reader comments that confirm the force quit.",
+   "quote": "a task called CoreServicesUIAgent taking up a lot of system resources in Activity Monitor",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/wakamenori/agent-whiteboard/pull/21",
+   "title": "fix(cli): prefer standalone headless Chromium on macOS to avoid MDM default-browser prompt",
+   "site": "GitHub",
+   "date": "2026-12-25",
+   "adds": "Shows how a managed Chrome default browser policy can trigger repeated prompts during automation, and one way to avoid them.",
+   "quote": "zero `CoreServicesUIAgent` (`CSUIChangeDefaultHandlerHandler`) prompts",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

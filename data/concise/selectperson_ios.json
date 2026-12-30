@@ -1,0 +1,17 @@
+{
+ "slug": "selectperson_ios",
+ "pairs": [
+  [
+   "Probably the extension that lets you pick which person a Contacts widget shows. Apple does not document it.",
+   "Probably the extension for picking which person a Contacts widget shows; Apple does not document it."
+  ],
+  [
+   "It is an app extension inside PeopleViewService.app, a system app in CoreServices. A published list of macOS 26 extensions shows a widget extension, PeopleWidget-macOS, from the same app. This extension loads the Intents, WidgetKit, Contacts and PeopleUI frameworks, which fits a person picker for widget settings. Its entitlements cover Contacts data, Family Sharing data and the system store of activity knowledge, but do not show what it reads in practice.",
+   "It sits inside PeopleViewService.app, a system app in CoreServices, and loads the Intents, WidgetKit, Contacts and PeopleUI frameworks, which fits a person picker for widget settings. Its entitlements cover Contacts data, Family Sharing data and the system store of activity knowledge, but do not show what it reads in practice."
+  ],
+  [
+   "Choosing or changing the person shown in a Contacts widget would probably fail.",
+   "Choosing or changing a Contacts widget's person would probably fail."
+  ]
+ ]
+}

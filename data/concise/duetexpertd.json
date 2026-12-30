@@ -1,0 +1,85 @@
+{
+ "slug": "duetexpertd",
+ "pairs": [
+  [
+   "Predicts which apps and actions you may want next, and feeds suggestions and other personalized features in macOS.",
+   "Predicts which apps and actions you may want next, and feeds suggestions and other personalized macOS features."
+  ],
+  [
+   "Apple's man page says only that it \"powers personalized system experiences\" and has no configuration options. Its launchd job runs it as the logged-in user and registers services for app prediction, action prediction, notification categorization, Control Center and Settings actions. Its entitlements cover call history, visited locations, media devices and App Intents, which suggests that it draws on many kinds of activity.",
+   "Apple's man page says only that it \"powers personalized system experiences\" and has no configuration options. It runs as the logged-in user, and its entitlements cover call history, visited locations, media devices and App Intents, which suggests that it draws on many kinds of activity."
+  ],
+  [
+   "Short bursts of work that end are expected. One analysis says that sustained use of one or more full cores is not normal background behavior for it.",
+   "Expect short bursts of work that end. One analysis says sustained use of one or more full cores is not normal background behavior."
+  ],
+  [
+   "No single switch for the process is known. On macOS 27, the Suggestions option in Siri settings controls which apps can supply suggestions to apps, Search and widgets.",
+   "No single switch is known. On macOS 27, Suggestions in Siri settings controls which apps can supply suggestions to apps, Search and widgets."
+  ],
+  [
+   "Scheduled background work, including training of its prediction models. One analysis on macOS 26.4.1 counted 26 scheduled activities and 7 training tasks in its launchd job.",
+   "Scheduled background work, including model training. One analysis on macOS 26.4.1 counted 26 scheduled activities and 7 training tasks in its launchd job."
+  ],
+  [
+   "Apps being registered or removed, which happens when apps are installed or deleted. One test measured only a tiny CPU cost for each registration.",
+   "Installing or deleting apps, though one test measured only a tiny CPU cost per registration."
+  ],
+  [
+   "Device and context changes, such as Bluetooth, audio, charger, screen unlock and calendar events, can wake it.",
+   "Bluetooth, audio, charger, screen unlock, calendar and other device or context changes can wake it."
+  ],
+  [
+   "Some users report heavy CPU use. One blames a macOS 27.0.1 bug that low disk space triggers.",
+   "Some users report heavy CPU use; one blames a macOS 27.0.1 bug triggered by low disk space."
+  ],
+  [
+   "It changes nothing on the Mac. It records evidence and does not stop the CPU use.",
+   "Changes nothing; only records evidence and does not stop the CPU use."
+  ],
+  [
+   "Quit duetexpertd in Activity Monitor. macOS starts it again.",
+   "Quit it in Activity Monitor; macOS restarts it."
+  ],
+  [
+   "The article reports basically no ill effect, but the spike can come back. One macOS 27.3 user says it helps only for a while.",
+   "Basically no ill effect, the article reports, but the spike can return. One macOS 27.3 user says it helps only for a while."
+  ],
+  [
+   "In Siri settings, reduce the apps that are allowed under Suggestions.",
+   "In Siri settings, allow fewer apps under Suggestions."
+  ],
+  [
+   "Suggestions and content from those apps no longer appear in apps, Search and widgets. No source confirms that this lowers CPU use.",
+   "Those apps' suggestions and content disappear from apps, Search and widgets. No source confirms lower CPU use."
+  ],
+  [
+   "App and action predictions, because this process provides those services to the rest of the system.",
+   "App and action predictions, which it provides to the rest of the system."
+  ],
+  [
+   "Siri Suggestions and Spotlight recommendations become weaker or stop while it is suspended.",
+   "Siri Suggestions and Spotlight recommendations weaken or stop while it is suspended."
+  ],
+  [
+   "Its data folder. In one test, the du command failed there with \"Operation not permitted\".",
+   "Its data folder. In one test, du failed there with \"Operation not permitted\"."
+  ],
+  [
+   "The launchd job, with the events and schedules that wake the process.",
+   "The launchd job, with the events and schedules that wake it."
+  ],
+  [
+   "Lists the launchd triggers and measures CPU time over 22 days and log output over 23 hours on a Mac mini.",
+   "Lists launchd triggers and measures CPU time over 22 days and log output over 23 hours on a Mac mini."
+  ],
+  [
+   "Users describe heavy CPU use and discuss which priority such background work should have.",
+   "Users describe heavy CPU use and discuss what priority such work should have."
+  ],
+  [
+   "Explains the launchd job and how to ask launchd why the process started. The site sells a Mac monitoring app.",
+   "Explains the launchd job and how to ask launchd why it started. The site sells a Mac monitoring app."
+  ]
+ ]
+}

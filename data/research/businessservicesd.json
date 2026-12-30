@@ -1,0 +1,23 @@
+{
+ "slug": "businessservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches and stores details about businesses, such as those you chat with through Messages for Business. Apple does not document this process.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user, and its file sits inside Apple's private BusinessChatService framework. Its entitlements cover business metadata, CloudKit system services, Apple identity service (IDS) registration and scheduled background activity. That suggests it looks up business information for other system parts, but no source found confirms the exact job.",
+ "features": [
+  "Messages for Business (inferred from the framework name)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Probably connects to Apple's iCloud servers through CloudKit. This is inferred from its CloudKit entitlements and linked framework. No source found lists the hosts it uses.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

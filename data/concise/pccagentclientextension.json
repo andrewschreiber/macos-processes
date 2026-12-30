@@ -1,0 +1,33 @@
+{
+ "slug": "pccagentclientextension",
+ "pairs": [
+  [
+   "Probably the Mac-side client for PCC Agent, the part of Apple's Private Cloud Compute that runs multi-step Apple Intelligence workflows on Apple's servers.",
+   "Probably the Mac client for PCC Agent, the part of Apple's Private Cloud Compute that runs multi-step Apple Intelligence workflows."
+  ],
+  [
+   "It is an ExtensionKit extension with no launchd job of its own, so another process probably starts it on demand. Its entitlements cover sending and prefetching Private Cloud Compute requests, model inference and the model catalog. Apple's security guide describes PCC Agent as server software that runs workflows on proxy nodes and coordinates tool calls across nodes. No source found names this extension, so the link between the two is an inference from its name, entitlements and frameworks.",
+   "It is an ExtensionKit extension with no launchd job, so another process probably starts it on demand; its entitlements also cover model inference and the model catalog. Apple's security guide says PCC Agent runs on proxy nodes and coordinates tool calls across nodes, but no source found names this extension, so the link is inferred from its name, entitlements and frameworks."
+  ],
+  [
+   "Probably involved in requests to Apple's Private Cloud Compute, because it holds the entitlement for them. Whether it opens connections itself or hands requests to another process is not known.",
+   "Probably involved in Private Cloud Compute requests, as it holds the entitlement for them. Whether it opens connections itself or uses another process is not known."
+  ],
+  [
+   "Probably an Apple Intelligence request that is sent to Private Cloud Compute, or prepared ahead of time. Its entitlements cover both requests and prefetch requests.",
+   "Probably an Apple Intelligence request being sent to Private Cloud Compute or prefetched, as its entitlements cover both."
+  ],
+  [
+   "Probably Apple Intelligence requests that need the agent workflows of Private Cloud Compute. Which features use it is not documented.",
+   "Probably Apple Intelligence requests that need Private Cloud Compute agent workflows; which features use it is not documented."
+  ],
+  [
+   "Overview of Apple's Private Cloud Compute guide, with a one-line summary of the server-side PCC Agent. It does not name this extension.",
+   "Overview of Apple's Private Cloud Compute guide, with one line on the server-side PCC Agent. It does not name this extension."
+  ],
+  [
+   "Shows how to export a report of requests your Mac sent to Private Cloud Compute. It does not name this process.",
+   "Shows how to export a report of your Mac's requests to Private Cloud Compute. It does not name this process."
+  ]
+ ]
+}

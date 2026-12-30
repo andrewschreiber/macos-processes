@@ -1,0 +1,21 @@
+{
+ "slug": "aospushrelay",
+ "pairs": [
+  [
+   "Probably receives Apple push notifications for Apple Account or iCloud features and passes them to other parts of macOS. Apple does not document it.",
+   "Probably relays Apple push notifications for Apple Account or iCloud features to other parts of macOS; Apple does not document it."
+  ],
+  [
+   "It is a helper app inside Apple's private AOSKit framework. A launchd agent runs it as the logged-in user and registers Mach services for push, including separate \"dev\" and \"demo\" ones, and for a notifier. Its entitlements cover access to accounts and starting an Apple push connection. Some user-made lists of launchd jobs label it as part of Find My Mac, but they give no evidence for that.",
+   "This helper app in Apple's private AOSKit framework is run by a launchd agent as the logged-in user and registers Mach services for push, including separate \"dev\" and \"demo\" ones, and for a notifier. Its entitlements cover access to accounts and starting an Apple push connection; some user-made lists of launchd jobs label it part of Find My Mac, without evidence."
+  ],
+  [
+   "Its launchd agent is not new: a user-made list posted in June 2019 already includes com.apple.AOSPushRelay.plist. No source found says when it first appeared.",
+   "A user-made list posted in June 2019 already includes com.apple.AOSPushRelay.plist; no source found says when it first appeared."
+  ],
+  [
+   "Probably uses the Apple Push Notification service. This is inferred from its ApplePushService framework and its push connection entitlement. No source describes its actual traffic.",
+   "Probably uses the Apple Push Notification service, inferred from its ApplePushService framework and push connection entitlement; no source describes its actual traffic."
+  ]
+ ]
+}

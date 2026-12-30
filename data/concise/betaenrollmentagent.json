@@ -1,0 +1,45 @@
+{
+ "slug": "betaenrollmentagent",
+ "pairs": [
+  [
+   "Sets and reads the Mac's beta enrollment, meaning whether it is signed up for Apple's prerelease macOS updates and which beta program it follows.",
+   "Sets and reads whether the Mac is enrolled in Apple's prerelease macOS updates, and in which beta program."
+  ],
+  [
+   "Apple's man page calls it a background user agent for Seeding.framework, Apple's private framework for beta programs. launchd runs it as the logged-in user, and other software reaches it through the Mach service com.apple.seeding.client. Its entitlements cover Apple Account access, software update preferences and outgoing network connections. The man page says it has no configuration options and that users should not run it manually.",
+   "Apple's man page calls it a background user agent for the private Seeding.framework, with no configuration options and not to be run manually. launchd runs it as the logged-in user, other software reaches it through the Mach service com.apple.seeding.client, and its entitlements cover Apple Account access and software update preferences."
+  ],
+  [
+   "No source found says when this agent first appeared. Its man page is dated October 21, 2024. Mr. Macintosh reported in May 2023 that from macOS 13.4, the seedutil command can no longer enroll a Mac in betas, and that enrollment needs an Apple Account tied to a beta program.",
+   "No source found says when it first appeared; its man page is dated October 21, 2024. Mr. Macintosh reported in May 2023 that from macOS 13.4, seedutil can no longer enroll a Mac in betas, and enrollment needs an Apple Account tied to a beta program."
+  ],
+  [
+   "System Settings > General > Software Update > Beta Updates: Off. Apple says this option appears only if you are enrolled in the Apple Beta Software Program. It stops beta updates, but is not documented to stop this agent.",
+   "System Settings > General > Software Update > Beta Updates: Off. Apple says this appears only if you are enrolled in the Apple Beta Software Program. It stops beta updates, but is not documented to stop this agent."
+  ],
+  [
+   "Apple lists bpapi.apple.com on port 443 as the host that enrolls devices in beta updates (support.apple.com/en-us/101555). Apple does not name the process that connects to it. This agent has the network client entitlement, so it is a probable source of that traffic.",
+   "Apple lists bpapi.apple.com on port 443 as the host for beta enrollment (support.apple.com/en-us/101555) but does not name the process that connects. This agent is a probable source, as it has the network client entitlement."
+  ],
+  [
+   "Probably when Software Update settings check which beta programs are available, or when you change the Beta Updates choice.",
+   "Probably when Software Update settings check for available beta programs, or when you change Beta Updates."
+  ],
+  [
+   "Probably when a device management service offers, requires or removes a beta program on the Mac.",
+   "Probably when device management offers, requires or removes a beta program."
+  ],
+  [
+   "Probably the Mac could not read or change its beta enrollment, so the Beta Updates choice in Software Update may be missing or fail.",
+   "Probably the Mac could not read or change its beta enrollment, so Beta Updates may be missing or fail."
+  ],
+  [
+   "Lists beta programs, each with an organization token, that users may choose to join. It also works on unsupervised devices.",
+   "Lists beta programs, each with an organization token, that users may join, including on unsupervised devices."
+  ],
+  [
+   "Enrolls the Mac in one beta program automatically when ProgramEnrollment is AlwaysOn. Requires a supervised Mac.",
+   "Enrolls the Mac in one beta program automatically when ProgramEnrollment is AlwaysOn. Requires supervision."
+  ]
+ ]
+}

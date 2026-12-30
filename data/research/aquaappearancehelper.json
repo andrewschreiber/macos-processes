@@ -1,0 +1,103 @@
+{
+ "slug": "aquaappearancehelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps the macOS window system apply the light or dark appearance. It is a built-in part of macOS, known mainly for a false screen recording notice in macOS Sequoia.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed agent inside Apple's private SkyLight framework, and it runs as the logged-in user. launchd registers it under the Mach service com.apple.aquaappearancehelper. One of its private entitlements is named for suppressing the ScreenCaptureKit screen indicator, which suggests that it can capture screen content as part of its work. Apple does not publish a man page for it, and third-party sites link it to Light and Dark Mode.",
+ "features": [
+  "Light and Dark Mode",
+  "Screen recording indicator in the menu bar and Control Center"
+ ],
+ "busy": [],
+ "normal": "On macOS Sequoia, users saw a notice that this process was recording the screen, for example after wake or a change of appearance mode. One site says Apple Support told users that this is a known bug, not a security breach. We found no public statement from Apple.",
+ "fixes": [
+  {
+   "step": "If the screen recording notice appears on an early macOS Sequoia version, install the latest update in System Settings > General > Software Update. One writer did not see the notice on a 15.2 build.",
+   "risk": "No confirmed fix version was found, so the notice may return.",
+   "basis": "reported",
+   "source_url": "https://techissuestoday.com/aquaappearancehelper-recording-screen-on-your-mac/"
+  },
+  {
+   "step": "If the notice keeps coming back on macOS Sequoia, turn off Night Shift or avoid fullscreen mode in apps such as Chrome.",
+   "risk": "You lose the Night Shift color change or fullscreen video. The source calls these workarounds, not solutions.",
+   "basis": "reported",
+   "source_url": "https://techissuestoday.com/aquaappearancehelper-recording-screen-on-your-mac/"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "In late 2024, users of macOS Sequoia reported notices that this process was recording the screen. A December 2024 article said the author did not see the problem on a macOS 15.2 build.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://techissuestoday.com/aquaappearancehelper-recording-screen-on-your-mac/",
+   "title": "AquaAppearanceHelper recording screen on your Mac? Here's what's happening",
+   "site": "TechIssuesToday",
+   "date": "2024-12-03",
+   "adds": "Collects user reports, the answer attributed to Apple Support, and a check on a macOS 15.2 build.",
+   "quote": "this is a known bug in macOS Sequoia, not a security breach.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255827606",
+   "title": "AquaAppearanceHelper is recording the screen?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "The user thread that other articles cite about the screen recording notice.",
+   "quote": "AquaAppearanceHelper is recording the screen?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/aquaappearancehelper-is-recording-my-screen.2443598/",
+   "title": "\"AquaAppearanceHelper\" is recording my screen?!",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A second user discussion of the same notice on macOS Sequoia.",
+   "quote": "\"AquaAppearanceHelper\" is recording my screen?!",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255867264",
+   "title": "AquaApperanceHelper showing up on iMac control panel when logging in",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of the process appearing at login, not during video playback.",
+   "quote": "AquaApperanceHelper showing up on iMac control panel when logging in",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/aquaappearancehelper-is-recording-the-screen-what-does-it-mean/",
+   "title": "AquaAppearanceHelper is Recording the Screen, What Does It Mean?",
+   "site": "macReports",
+   "date": "2024-11-17",
+   "adds": "Explains the notice and where to review screen recording permissions.",
+   "quote": "a legitimate system process in macOS. It is not malware.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

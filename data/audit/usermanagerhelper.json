@@ -1,0 +1,22 @@
+{
+ "slug": "usermanagerhelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS man page entries for launchctl services\" (null) is about this process (score 0/2). Shows the launch agent and its plist path already present in macOS 10.15, with no man page. Quote: com.apple.usermanagerhelper | /System/Library/LaunchAgents/com.apple.usermanagerhelper.plist | False | None | None",
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26",
+   "verdict": "supported",
+   "why": "The gist, auto-generated on macOS 10.15 (Catalina), has the exact row for com.apple.usermanagerhelper with its LaunchAgents plist path, has_man_page False and no man page. It is one row in a long list, so the page only mentions the process.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

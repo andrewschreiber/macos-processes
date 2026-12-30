@@ -1,0 +1,76 @@
+{
+ "slug": "pfd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gives apps and system services a way to configure the kernel's network firewall and Internet Sharing. It runs in the background as root.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says launchd starts pfd and that it is not meant to be run by hand. A book chapter on macOS internals says clients use the private PacketFilter framework to send rule changes to the com.apple.pfd service. pfd then turns those messages into control calls to the kernel's Packet Filter (PF). The same chapter says the Network Link Conditioner daemon, nlcd, also sends its requests through pfd.",
+ "features": [
+  "Internet Sharing",
+  "Packet Filter (PF) firewall rules",
+  "Network Link Conditioner"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Internet Sharing would probably fail to set up its network rules, because pfd is the documented interface to that kernel subsystem.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man_page/mojave/8/pfd/"
+  },
+  {
+   "what": "Network Link Conditioner would probably fail to apply its limits, because its daemon is reported to send requests through pfd.",
+   "basis": "inferred",
+   "source_url": "https://newosxbook.com/bonus/vol1ch16.html"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated May 10, 2017. A copy from macOS Mojave is also online. No source found says when pfd first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/bonus/vol1ch16.html",
+   "title": "*OS Internals, Volume I, Chapter 16: Darwin Networking",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Explains how the private PacketFilter framework, pfd and the kernel fit together, and how nlcd uses pfd.",
+   "quote": "to communicate with pfd(8) through the com.apple.pfd service",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api.md",
+   "title": "TN3165: Packet Filter is not API",
+   "site": "developer.apple.com",
+   "date": "2024-02-27",
+   "adds": "Apple's advice on custom PF rules, which can clash with system services. It does not name pfd.",
+   "quote": "As an implementation detail of various system services built-in to macOS",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/656877",
+   "title": "Where is the source of PF anchor \"com.apple.internet-sharing/base_v4\"?",
+   "site": "developer.apple.com",
+   "date": "2020-08",
+   "adds": "Apple engineer confirms there is no API to control how Internet Sharing is loaded.",
+   "quote": "there is already a very large set of great tools (pfctl, pfd, InternetSharing…), I just need a documentation.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

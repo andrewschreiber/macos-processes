@@ -1,0 +1,70 @@
+{
+ "slug": "viewbridgeauxiliary",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper for ViewBridge, the private Apple framework that lets one process show its views inside another app's window.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service stored inside Apple's private ViewBridge framework. A 2016 reverse engineering article says an extension can vend its view through ViewBridge into a host app. No Apple description of this helper was found, so its exact share of that work is not known. Security tools have seen it register event taps, which are hooks that can observe input events.",
+ "features": [
+  "App extensions that show their interface inside another app"
+ ],
+ "busy": [],
+ "normal": "An event tap alert that names this process is not proof of a keylogger. ReiKey users reported repeated alerts for it, and Binalyze AIR filters it out as a common system process. Check that the path is inside /System/Library/PrivateFrameworks/ViewBridge.framework and that Apple signed the file.",
+ "fixes": [
+  {
+   "step": "If ReiKey keeps alerting on this process, turn on its preference to ignore Apple signed processes. The developer added it in version 1.1.0 after this report.",
+   "risk": "ReiKey then stays silent about event taps from every Apple signed process, not only this one.",
+   "basis": "reported",
+   "source_url": "https://github.com/objective-see/ReiKey/issues/5"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/objective-see/ReiKey/issues/5",
+   "title": "Reikey keeps detecting \"ViewBridgeAuxiliary\"",
+   "site": "GitHub",
+   "date": "2019-01-02",
+   "adds": "Shows why an event tap monitor flagged this process and how the tool's developer handled it.",
+   "quote": "if new instances `ViewBridgeAuxiliary` are being spawned and register an event tap, will still be detected.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://kb.binalyze.com/air/features/acquisition/supported-evidence/macos-collections-detail/event-taps",
+   "title": "Event Taps",
+   "site": "Binalyze Knowledge Base",
+   "date": null,
+   "adds": "Shows that a forensic collector leaves this process out of its event tap results.",
+   "quote": "It filters out common system processes (ViewBridgeAuxiliary, universalaccessd, AXVisualSupportAgent)",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/hiteacheryouare/veritas/pull/304",
+   "title": "Stop the ViewBridge crash in the window tests",
+   "site": "GitHub",
+   "date": "2026-12-29",
+   "adds": "For developers: a reproduced threading crash in the parent framework on macOS 27.3. It does not name this helper.",
+   "quote": "ViewBridge decides whether it is on the main thread by comparing `GetCurrentEventLoop()` with `GetMainEventLoop()`.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

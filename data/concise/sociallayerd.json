@@ -1,0 +1,53 @@
+{
+ "slug": "sociallayerd",
+ "pairs": [
+  [
+   "Draws private social details, such as contact names and photos, for display inside other apps, so those apps cannot read them.",
+   "Draws private social details, such as contact names and photos, inside other apps without letting those apps read them."
+  ],
+  [
+   "When an app shows social elements through SocialLayer.framework, sociallayerd generates those layers outside the app's address space. CoreAnimation then renders them together with the app's own layers. Apple describes the same design for Shared with You: the view with the names and avatars of who shared an item is drawn out of process. The process is a launchd agent that runs as the logged-in user, and its entitlements also cover Messages, contacts and iCloud sharing.",
+   "It generates the layers for SocialLayer.framework, and CoreAnimation renders them together with the app's own. It is a launchd agent that runs as the logged-in user, with entitlements that also cover Messages, contacts and iCloud sharing."
+  ],
+  [
+   "The man page says that sociallayerd first appeared in macOS 12.0 and iOS 15.0.",
+   "First appeared in macOS 12.0 and iOS 15.0, according to the man page."
+  ],
+  [
+   "Probably Apple services only. Its entitlements cover iCloud (CloudKit) containers and sharing, Apple push notifications, and Apple's identity and messaging service (IDS). No source found lists its actual connections.",
+   "Probably Apple services only. Its entitlements cover iCloud (CloudKit) containers and sharing, Apple push notifications, and Apple's identity and messaging service (IDS). No source found lists actual connections."
+  ],
+  [
+   "Probably when an app displays Shared with You items, because the names and avatars of the people who shared them are drawn outside the app.",
+   "Probably when an app displays Shared with You items, because the sharers' names and avatars are drawn outside the app."
+  ],
+  [
+   "If the Messages in iCloud option or the Sync Now button is missing, open the iCloud Drive options in your Apple account settings. Check that sociallayerd, imagent and IMTransferAgent are turned on. Reports date from the macOS 12 era, and newer versions may not list them.",
+   "If the Messages in iCloud option or the Sync Now button is missing, check that sociallayerd, imagent and IMTransferAgent are turned on in the iCloud Drive options of your Apple account settings. Reports date from the macOS 12 era, and newer versions may not list them."
+  ],
+  [
+   "Messages may start syncing with iCloud again on this Mac. This is a user report, not Apple guidance.",
+   "Messages may start syncing with iCloud again on this Mac. User report, not Apple guidance."
+  ],
+  [
+   "Shared content stops appearing in the Shared with You sections of those apps. No source says that this stops the process or its crashes.",
+   "Shared content disappears from those apps' Shared with You sections. No source says that this stops the process or its crashes."
+  ],
+  [
+   "Contact names and photos that apps show through SocialLayer.framework would probably be missing, because this process generates those layers.",
+   "Contact names and photos that apps show through SocialLayer.framework would probably be missing."
+  ],
+  [
+   "Shared with You labels that show who sent an item would probably not appear in apps, because Apple says they are drawn out of process.",
+   "Shared with You labels that show who sent an item would probably not appear, because Apple says they are drawn out of process."
+  ],
+  [
+   "Has a crash report from macOS 13.5.1 to compare with your own. The search excerpt showed no fix.",
+   "Has a macOS 13.5.1 crash report to compare with yours. The search excerpt showed no fix."
+  ],
+  [
+   "Apple explains the privacy design of Shared with You. It does not name sociallayerd.",
+   "Apple explains the privacy design of Shared with You, without naming sociallayerd."
+  ]
+ ]
+}

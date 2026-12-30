@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.mobilesoftwareupdate.cleanuppreparepathservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A large restore.log. At each boot it adds about 25 KB, then runs redaction patterns over the whole file. One tester measured 5 to 9 seconds of CPU time with a 1.7 MB log, in a macOS 27.2.1 guest on a phone.",
+   "url": "https://github.com/tiann/iDroid/pull/5643",
+   "verdict": "supported",
+   "why": "The PR gives about 25 KB added per boot, redaction regexes run over the whole file, and 4.9, 6.2 and 9.1 s of CPU with a 1.7 MB log, in a macOS 27.2.1 guest on a Galaxy Z Fold3.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For macOS VM images that never install their own updates: remove the old /System/Volumes/Data/MobileSoftwareUpdate/restore.log before macOS starts. The service writes a new one. In one test this cut its CPU time to 0.3 seconds per boot. Risk: You lose the update history in that log, which helps to diagnose failed updates. It was tested on one guest setup, not on a physical Mac. Time to the desktop did not measurably change.",
+   "url": "https://github.com/tiann/iDroid/pull/5643",
+   "verdict": "overstated",
+   "why": "The step, the 0.3 s result, the single guest setup and the unchanged time to desktop are on the page. The page does not say that the log helps to diagnose failed updates. It calls the log useless in this guest, because macOS there never installs its own updates.",
+   "fix": "For macOS VM images that never install their own updates: remove the old /System/Volumes/Data/MobileSoftwareUpdate/restore.log before macOS starts. The service writes a new one. In one test this cut its CPU time to 0.3 seconds per boot.",
+   "risk": "This deletes the existing log of system updates. It was tested on one guest setup, not on a physical Mac. Time to the desktop did not measurably change.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Volumes/Data/MobileSoftwareUpdate/restore.log: Update log. Reported to grow by about 25 KB at each boot, with nothing that shortens it.",
+   "url": "https://github.com/tiann/iDroid/pull/5643",
+   "verdict": "supported",
+   "why": "The PR gives this exact path, about 25 KB added per boot, and says nothing shortens the log. The code comment calls it the log of system updates.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/System/Volumes/Update/restore.log: Log on the Update volume, opened by CleanupPreparePath in a log excerpt posted in March 2024.",
+   "url": "https://developer.apple.com/forums/thread/748403",
+   "verdict": "unreachable",
+   "why": "The Apple forum returned only a browser security check on two tries, and HTTP 429 on a third. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fwprep: remove macOS's update log at every boot\" (2026-12-28) is about this process (score 2/2). Before and after CPU measurements, and an alternative fix that made things worse. Useful for people who build VM images. Quote: CleanupPreparePathService (MobileSoftwareUpdate) appends about 25 KB to",
+   "url": "https://github.com/tiann/iDroid/pull/5643",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The PR is about this service's log work, has CPU figures with and without the old log, and rejects an alternative (creating /Library/Logs/CrashReporter) as worse.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Update from MacOS 14.3 to 14.4 does not start\" (2024-03) is about this process (score 1/2). Shows its log lines during a stuck update. The high CPU there belongs to UpdateBrainService, a different process. Quote: CleanupPreparePath main() started setSystemTargetUUID will use / as the target",
+   "url": "https://developer.apple.com/forums/thread/748403",
+   "verdict": "unreachable",
+   "why": "The Apple forum returned only a browser security check on two tries, and HTTP 429 on a third. The quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Added: kernbypassd by ichitaso\" (2020-05-30) is about this process (score 0/2). Reports of 100% CPU use on jailbroken iPhones. It is not about macOS. Quote: the process called com.apple.MobileSoftwareUpdate.CleanupPreparePathService CPU usage to 100%",
+   "url": "https://github.com/akusio/KernBypass-Public/pull/11",
+   "verdict": "supported",
+   "why": "Two users reported this process at 100% CPU on May 30, 2020, in comments on a jailbreak tweak PR opened May 7, 2020. The quote matches, and the PR itself is about something else.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,38 @@
+{
+ "slug": "appleaccountd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles Apple Account features in the background, including account recovery contacts, Legacy Contacts and account notifications. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. Its registered services cover account, identity, custodian, inheritance and user notification requests. The custodian and inheritance services probably match the features Apple calls recovery contacts and Legacy Contacts. It is a different process from accountsd, which has a similar name and many more reports online.",
+ "features": [
+  "Apple Account in System Settings",
+  "Account recovery contacts",
+  "Legacy Contact",
+  "Family Sharing",
+  "iCloud"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Setting up or using account recovery contacts and Legacy Contacts on this Mac would probably fail, because the process registers the custodian and inheritance services.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Some Apple Account notifications would probably not appear, because the process registers a notification service for them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple servers only: its entitlements and frameworks cover Apple push notifications, CloudKit (iCloud) and IDS, Apple's identity and messaging service. No published list of its hosts was found.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

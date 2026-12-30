@@ -1,0 +1,35 @@
+{
+ "slug": "multiversed",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/MultiversePlugins: Folder listed next to this daemon in a third-party reference. The source does not say what it holds or whether macOS 27 still has it.",
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "verdict": "supported",
+   "why": "The Bridge entry ends with 'launchd service: com.apple.multiversed; /System/Library/MultiversePlugins' and gives no explanation of the folder.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Internals (internals.tsv)\" (null) is about this process (score 0/2). Short glossary entry that places the daemon with the T2 chip, bridgeOS and RemoteXPC. Quote: communication from macOS uses RemoteXPC; launchd service: com.apple.multiversed;",
+   "url": "https://raw.githubusercontent.com/mroi/apple-internals/main/internals.tsv",
+   "verdict": "supported",
+   "why": "The quote is in the Bridge entry, which covers the T2 chip, bridgeOS and RemoteXPC. The entry's subject is Bridge; it only names the daemon's launchd service.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

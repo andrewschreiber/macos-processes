@@ -1,0 +1,61 @@
+{
+ "slug": "unmountassistantagent",
+ "pairs": [
+  [
+   "Shows the dialog that tells you which process is preventing a disk from being ejected. It can offer to force eject the disk.",
+   "Shows the dialog naming the process that prevents a disk from being ejected, and can offer to force eject it."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, not as root. According to its man page, it offers a force eject when the user cannot quit the blocking process. It reports the blocker and is not normally the blocker itself. Its log messages can help identify what is holding a disk.",
+   "It is a launchd agent that runs as the logged-in user, not as root. According to its man page, it offers a force eject when the user cannot quit the blocking process, and it is not normally the blocker itself."
+  ],
+  [
+   "A disk cannot be ejected because a process is using it, so the agent shows its dialog.",
+   "A process is using a disk that you try to eject."
+  ],
+  [
+   "Quit the app that is using the disk, or close its documents on that disk. Then eject again.",
+   "Quit the app that is using the disk, or close its documents there, then eject again."
+  ],
+  [
+   "Apple's page names no risk, but unsaved changes may be lost if you quit without saving.",
+   "Apple's page names none, but unsaved changes may be lost."
+  ],
+  [
+   "If another user account is using the disk, log that user out, then eject again.",
+   "If another user account is using the disk, log it out, then eject again."
+  ],
+  [
+   "Apple's page names no risk, but unsaved work in that user's session may be lost.",
+   "Apple's page names none, but that user's unsaved work may be lost."
+  ],
+  [
+   "If the dialog does not name the blocker, run sudo lsof /Volumes/NAME in Terminal, with your volume's name. It lists open files and the commands that hold them.",
+   "If the dialog names no blocker, run sudo lsof /Volumes/NAME in Terminal, with your volume's name, to list open files and the commands holding them."
+  ],
+  [
+   "Listing files changes nothing. Force quitting a listed process blindly can stop something your Mac needs.",
+   "Listing changes nothing, but blindly force quitting a listed process can stop something your Mac needs."
+  ],
+  [
+   "If Spotlight's mds_stores or mdworker is the blocker on a backup disk, add that volume to Spotlight's privacy list.",
+   "If Spotlight's mds_stores or mdworker blocks a backup disk, add that volume to Spotlight's privacy list."
+  ],
+  [
+   "Spotlight stops indexing that volume. You can undo this by removing the volume from the list.",
+   "Spotlight stops indexing that volume until you remove it from the list."
+  ],
+  [
+   "The dialog that names the blocking process and offers a force eject would probably not appear.",
+   "The dialog naming the blocker and offering a force eject would probably not appear."
+  ],
+  [
+   "Shows how to find this agent's messages in Console, and lists common blockers of backup disks.",
+   "Shows how to find this agent's messages in Console, and lists common backup disk blockers."
+  ],
+  [
+   "Covers the eject failure message without naming the agent, and explains how to read lsof output.",
+   "Covers the eject failure message without naming the agent, and explains lsof output."
+  ]
+ ]
+}

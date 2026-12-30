@@ -1,0 +1,69 @@
+{
+ "slug": "dataaccessd",
+ "pairs": [
+  [
+   "Syncs calendar data between your Mac and calendar servers in the background.",
+   "Syncs calendar data between your Mac and calendar servers."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Apple's man page says it has no configuration options and that users should not run it manually. CalDAV server operators see it by name, because its requests carry dataaccessd in the user agent. It also registers Mach services whose names end in aps, and it holds an entitlement for push connections, so it can probably react to push notifications.",
+   "This launchd agent runs as the logged-in user; Apple's man page says it has no configuration options and users should not run it manually. It registers Mach services whose names end in aps and holds an entitlement for push connections, so it can probably react to push notifications."
+  ],
+  [
+   "One developer's logs showed a Google CalDAV account refreshing about every 16 to 20 minutes. When an app asked for extra refreshes, the process ran one, delayed one by 5 minutes and dropped the rest. Log lines that say a request is deferred or not forwarded fit that pattern.",
+   "One developer's logs showed a Google CalDAV account refreshing about every 16 to 20 minutes. When an app asked for extra refreshes, one ran, one was delayed by 5 minutes and the rest were dropped, which fits log lines saying a request is deferred or not forwarded."
+  ],
+  [
+   "System Settings > Internet Accounts > select the account > turn off Calendars. This works per account. No single switch for the whole process is known.",
+   "System Settings > Internet Accounts > select the account > turn off Calendars. This works per account; no switch for the whole process is known."
+  ],
+  [
+   "It connects to the calendar servers of the accounts set up on the Mac to sync events. A server log shows it sending CalDAV requests (PROPFIND and REPORT) with a user agent such as macOS/27.2.1 (26B131) dataaccessd.",
+   "It connects to the calendar servers of the Mac's accounts. A server log shows CalDAV requests (PROPFIND and REPORT) with a user agent such as macOS/27.2.1 (26B131) dataaccessd."
+  ],
+  [
+   "If a CalDAV server omits some account addresses, requests can repeat. One report counted 10 PROPFIND requests per refresh on macOS 27.2.1, and 1 on 27.3 after a server update.",
+   "Requests can repeat if a CalDAV server omits some account addresses. One report counted 10 PROPFIND requests per refresh on macOS 27.2.1, and 1 on 27.3 after a server update."
+  ],
+  [
+   "Find the account involved: in System Settings > Internet Accounts, turn off Calendars for one account at a time and see if the activity stops.",
+   "In System Settings > Internet Accounts, turn off Calendars for one account at a time and see if the activity stops."
+  ],
+  [
+   "Turning a feature off can remove that account's data from your apps. Apple says the data may come back when you turn it on again.",
+   "Can remove that account's data from your apps; Apple says it may come back when you turn the feature on again."
+  ],
+  [
+   "If you run a Stalwart mail server and see repeated PROPFIND requests, update it to 1.3.1 or later. Then turn the CalDAV account off and on again on each Mac.",
+   "If your Stalwart mail server gets repeated PROPFIND requests, update it to 1.3.1 or later, then turn the CalDAV account off and on again on each Mac."
+  ],
+  [
+   "The report names no risk. Calendars from that account may be missing until the Mac syncs again.",
+   "None named in the report; that account's calendars may be missing until the Mac syncs again."
+  ],
+  [
+   "If only an Exchange calendar is stuck, look at exchangesyncd instead. One user reports that ending dataaccessd did not help, but ending exchangesyncd did.",
+   "If only an Exchange calendar is stuck, look at exchangesyncd: one user reports that ending it helped, but ending dataaccessd did not."
+  ],
+  [
+   "Ending exchangesyncd interrupts any Exchange sync in progress. The report comes from one user.",
+   "Interrupts any Exchange sync in progress."
+  ],
+  [
+   "Sets up a CalDAV calendar account for the user on a managed Mac, with host name, port, user name and SSL options. It adds an account to sync and does not turn the process off.",
+   "Adds a CalDAV calendar account for the user on a managed Mac, with host name, port, user name and SSL options. It does not turn the process off."
+  ],
+  [
+   "Request captures that explain the repeated CalDAV traffic, with a server fix confirmed on macOS 27.3.",
+   "Request captures explaining the repeated CalDAV traffic, with a server fix confirmed on macOS 27.3."
+  ],
+  [
+   "Shows how refresh requests are throttled per account, with a log command to watch it. The change was not merged.",
+   "Shows per-account throttling of refresh requests, with a log command to watch it. The change was not merged."
+  ],
+  [
+   "About exchangesyncd. One user says ending dataaccessd did not fix a stuck Exchange calendar. No logs.",
+   "One user's report, without logs, that ending dataaccessd did not fix a stuck Exchange calendar."
+  ]
+ ]
+}

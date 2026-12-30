@@ -1,0 +1,48 @@
+{
+ "slug": "fontworker",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when fonts are installed or validated. Font Book checks each font as you install it, and the man page gives fontworker the job of font validation.",
+   "url": "https://support.apple.com/en-gw/guide/font-book/fntbk1000/mac",
+   "verdict": "supported",
+   "why": "The Apple page says Font Book automatically validates a font when you install it. The man page describes fontworker as handling font registration and validation. The page does not name fontworker, but the claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "In Font Book, select all fonts and choose the validate command in the File menu. Look for fonts with warnings or errors. This was suggested for high CPU use, but nobody in the thread confirmed that it helped. Risk: Validation only checks fonts. If you then click Remove Checked, the selected fonts are deleted, and documents that use them can look different. Keep a copy of the font files first.",
+   "url": "https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM",
+   "verdict": "supported",
+   "why": "A reply in the thread suggests opening Font Book, selecting all fonts and choosing File > Validate Fonts to find bad fonts. No outcome is posted. The Remove Checked risk is not in the thread, but Apple's Font Book guide (the source of claim 1) says that button deletes the selected fonts.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is 'fontworker' doing?\" (2014-02-24) is about this process (score 2/2). An old report of high CPU use that continued after a kill and a reboot. No cause was confirmed. Quote: around half the CPU time is being taken up by \"fontworker\".",
+   "url": "https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM",
+   "verdict": "supported",
+   "why": "The title, the date of Feb 24, 2014 and the quote match. The poster says a new instance appears after a kill and that rebooting does not seem to help. No cause is confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

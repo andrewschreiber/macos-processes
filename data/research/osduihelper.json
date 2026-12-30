@@ -1,0 +1,75 @@
+{
+ "slug": "osduihelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Draws on-screen graphics such as the volume and brightness overlays. On macOS 26 and later, Control Center reportedly draws the usual volume pop-up instead.",
+ "summary_basis": "documented",
+ "role": "It is the user interface helper of Apple's OSDFramework, and its man page says it is not meant to be run directly. launchd defines it as an agent for the logged-in user, reached through the Mach service com.apple.OSDUIHelper. The program still ships in macOS 27.3. One open source volume tool, whose author lists macOS 27 as tested, says it uses this helper to show the older square overlay.",
+ "features": [
+  "Volume overlay",
+  "Display brightness overlay"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On macOS 15 and earlier, the built-in volume and brightness overlays do not appear. A developer killed the process for this reason, to show his own overlays.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/804054"
+  },
+  {
+   "what": "Third-party tools that ask this helper to draw the square overlay probably cannot show it.",
+   "basis": "inferred",
+   "source_url": "https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 2, 2016. In October 2025 a developer reported that the process was no longer running on macOS 26 after the overlay redesign. A later article says Control Center draws the volume pop-up there.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/804054",
+   "title": "What is the new name of the OSDUIHelper process on macOS Tahoe?",
+   "site": "Apple Developer Forums",
+   "date": "2025-10",
+   "adds": "An Apple engineer explains why apps should not kill this process or rely on its name or behavior.",
+   "quote": "Till Sequoia I used to kill the OSDUIHelper process (which displays the default macOS Volume and Brightness control HUDs)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://egemertbalcik.com/notes/replace-volume-brightness-hud-mac/",
+   "title": "How to hide or replace the volume and brightness pop-up on a Mac (2026)",
+   "site": "egemertbalcik.com",
+   "date": "2026-11-03",
+   "adds": "Compares replacement overlay apps and explains why pausing this helper no longer hides the macOS 26 pop-up.",
+   "quote": "the volume pop-up is drawn by Control Center rather than by the old OSDUIHelper process",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md",
+   "title": "mac-hardware-volume-control README",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes how a tool still uses this helper on recent macOS, and why it cannot show the newer banner.",
+   "quote": "Uses the native com.apple.OSDUIHelper square bezel HUD.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

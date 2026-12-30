@@ -1,0 +1,87 @@
+{
+ "slug": "mobile_obliterator",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If a remote erase fails on a Mac with Apple silicon, check that the device management service holds a bootstrap token for it. Apple lists this as a requirement. Risk: Checking changes nothing. A new erase command that succeeds destroys all user data on the Mac.",
+   "url": "https://support.apple.com/guide/deployment/dep0a819891e/web",
+   "verdict": "supported",
+   "why": "The page lists a bootstrap token from the device management service as a requirement for Apple silicon Macs to be erased remotely. The risk is consistent with the page, which says the erase removes user data and additional volumes.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If the erase says other volumes need to be erased, check for a Windows partition and remove it with Boot Camp Assistant first. Risk: Removing the partition deletes Windows and all files on it.",
+   "url": "https://support.apple.com/102664",
+   "verdict": "supported",
+   "why": "The page says the message about other volumes may mean Boot Camp was used to install Windows, and says to use Boot Camp to remove Windows and its partition, with a link to the Boot Camp Assistant guide. The risk follows from removing that partition, though the page has no explicit warning about Windows files.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Before a remote erase, set ObliterationBehavior to DoNotObliterate if you do not want a fallback that also removes macOS. Risk: If the preflight check fails, the Mac reports an error and is not erased, so its data stays on it.",
+   "url": "https://github.com/apple/device-management/blob/release/mdm/commands/device.erase.yaml",
+   "verdict": "overstated",
+   "why": "The page supports DoNotObliterate and the Error status without an erase when preflight fails. It does not say that the fallback removes macOS. It only calls it obliteration, the macOS 11.x behavior. The page also says the Mac is not erased if preflight passes but the erase itself then fails.",
+   "fix": "Before a remote erase, set ObliterationBehavior to DoNotObliterate if you do not want the Mac to fall back to obliteration, the macOS 11 behavior.",
+   "risk": "If the preflight check or the erase itself fails, the Mac is not erased, so its data stays on it.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowEraseContentAndSettings: Restriction in com.apple.applicationaccess, available for macOS 12.0 and later. Set to false, it prevents Erase All Content and Settings.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key is listed with macOS introduced in 12.0, and the content says that false disables the Erase All Content and Settings option in the Reset UI.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"A (long) evening with Mobile_Obliterator\" (2013-12-31) is about this process (score 2/2). Reverse engineering of the iOS 7 version: how launchd starts it, its XPC service and the entitlement it checks. Quote: it is launchd which starts mobile_obliterator",
+   "url": "https://newosxbook.com/articles/EveningWithMobileObliterator.html",
+   "verdict": "supported",
+   "why": "The article, dated 12/31/13, is about /usr/libexec/mobile_obliterator as rewritten in iOS 7 to use XPC. It covers launchd starting it, the com.apple.mobile.obliteration service and the allow-obliterate-device entitlement. The quoted words are on the page.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mobile obliterator\" (null) is about this process (score 2/2). Short iOS reference entry that ties it to remote wipe. The wiki is no longer updated. Quote: This is the module responsible for the remote wipe feature, and/or \"Erase All Content and Settings\"",
+   "url": "https://theiphonewiki.com/wiki/Mobile_obliterator",
+   "verdict": "unreachable",
+   "why": "The page did not open. Two attempts at the cited address got no answer, and the www address returned HTTP 504.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

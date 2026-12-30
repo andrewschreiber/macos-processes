@@ -1,0 +1,22 @@
+{
+ "slug": "filesystemuiagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Notices about a full disk or an unresponsive file server may not appear.",
+   "url": "https://keith.github.io/xcode-man-pages/KernelEventAgent.8.html",
+   "verdict": "supported",
+   "why": "The man page says KernelEventAgent displays disk full and unresponsive file server messages for the kernel. The claim builds on that fact and is worded as an inference with 'may'. The page does not mention FileSystemUIAgent, which the entry's role text already states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

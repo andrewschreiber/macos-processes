@@ -1,0 +1,97 @@
+{
+ "slug": "automountd",
+ "pairs": [
+  [
+   "Mounts and unmounts network file systems on demand for autofs, the macOS automounter. It follows the automounter maps, such as those listed in /etc/auto_master.",
+   "Mounts and unmounts network file systems on demand for autofs, following automounter maps such as those in /etc/auto_master."
+  ],
+  [
+   "launchd starts this root daemon on demand. autofs asks it to mount or unmount a network file system, or to list the contents of an automounted directory. The maps can be local files or come from a directory service such as Open Directory. The related automount command sets up the trigger points and can tell automountd to flush its cached information.",
+   "It runs as root and also lists the contents of automounted directories for autofs. The related automount command sets up the trigger points."
+  ],
+  [
+   "An autofs white paper dated June 2009 describes autofs as a new way to mount network shares in Mac OS X 10.5 Leopard. The automountd man page is dated April 2007.",
+   "A June 2009 white paper describes autofs as new in Mac OS X 10.5 Leopard. The automountd man page is dated April 2007."
+  ],
+  [
+   "launchd starts it on demand, so it can appear when something touches an automounted path. An idle automounted share is unmounted after 1 hour by default, so a share that disappears when unused can be normal.",
+   "It can appear when something touches an automounted path. Idle shares are unmounted after 1 hour by default, so a disappearing unused share can be normal."
+  ],
+  [
+   "It mounts network file systems from the file servers named in the automounter maps, for example NFS or SMB servers. Maps can also come from a directory service.",
+   "It mounts from the file servers named in the maps, for example NFS or SMB. Maps can also come from a directory service such as Open Directory."
+  ],
+  [
+   "An app or user opens a path that an automounter map covers, so autofs asks for a mount or a directory listing.",
+   "An app or user opens a path that an automounter map covers."
+  ],
+  [
+   "An automounted file system has not been used for the timeout period, 1 hour by default, and is due to be unmounted.",
+   "An automounted file system reaches the idle timeout, 1 hour by default, and is due to be unmounted."
+  ],
+  [
+   "After you edit /etc/auto_master or another map, run: sudo automount -vc. It rereads the maps and tells automountd to flush its cached information.",
+   "After you edit /etc/auto_master or another map, run: sudo automount -vc. It rereads the maps and has automountd flush its cache."
+  ],
+  [
+   "It also tries to unmount top-level autofs mounts whose maps are no longer found.",
+   "Also tries to unmount top-level autofs mounts whose maps are gone."
+  ],
+  [
+   "If automounted shares stop working after a macOS update, check whether the update replaced /etc/auto_master. Add your entries again, then run: sudo automount -vc.",
+   "If shares stop working after a macOS update, check whether it replaced /etc/auto_master. Add your entries again, then run: sudo automount -vc."
+  ],
+  [
+   "A later macOS update can overwrite the file again.",
+   "A later update can overwrite it again."
+  ],
+  [
+   "To find out why a mount fails, set AUTOMOUNTD_VERBOSE=TRUE in /etc/autofs.conf. automountd then logs more detail about its actions.",
+   "To find out why a mount fails, set AUTOMOUNTD_VERBOSE=TRUE in /etc/autofs.conf for more detailed logs."
+  ],
+  [
+   "It adds log messages. Set it back when you are done.",
+   "More log messages; set it back afterward."
+  ],
+  [
+   "If idle shares unmount too soon, raise AUTOMOUNT_TIMEOUT in /etc/autofs.conf. The value is in seconds and the default is 3600.",
+   "If idle shares unmount too soon, raise AUTOMOUNT_TIMEOUT in /etc/autofs.conf (in seconds, default 3600)."
+  ],
+  [
+   "Shares defined in automounter maps would not mount when someone opens their path.",
+   "Shares defined in automounter maps would not mount when opened."
+  ],
+  [
+   "Network home folders that are mounted through autofs would not be available.",
+   "Network home folders mounted through autofs would not be available."
+  ],
+  [
+   "Settings for automountd and automount, such as timeout, logging and default mount options.",
+   "Settings such as timeout, logging and default mount options."
+  ],
+  [
+   "Master map. It lists the directories to automount and the map for each one.",
+   "Master map of directories to automount and the map for each."
+  ],
+  [
+   "Map for the entries under /home.",
+   "Map for entries under /home."
+  ],
+  [
+   "launchd job that starts the daemon on demand.",
+   "launchd job that starts it on demand."
+  ],
+  [
+   "Setup steps for SMB shares, with comments on mount paths, root-owned mounts and updates that replace auto_master.",
+   "SMB setup steps, with comments on mount paths, root-owned mounts and updates that replace auto_master."
+  ],
+  [
+   "Copy of a 2009 technical white paper on maps, timeouts and authentication. Old, but detailed.",
+   "2009 technical white paper on maps, timeouts and authentication. Old, but detailed."
+  ],
+  [
+   "Short introduction to the map files and to applying changes.",
+   "Short introduction to map files and applying changes."
+  ]
+ ]
+}

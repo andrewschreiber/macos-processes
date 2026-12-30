@@ -1,0 +1,61 @@
+{
+ "slug": "liquiddetectiond",
+ "pairs": [
+  [
+   "Checks the Mac's USB-C ports for liquid and collects liquid detection analytics from each port. Apple's name for it is Liquid Detection and Corrosion Mitigation Daemon.",
+   "Checks the Mac's USB-C ports for liquid and collects analytics. Apple's name: Liquid Detection and Corrosion Mitigation Daemon."
+  ],
+  [
+   "It is a system daemon that runs as root. Howard Oakley of The Eclectic Light Company ties it to the liquid alert on recent Mac laptops, and saw it check a port when a cable was connected. He reports that it runs on all Macs with macOS Sequoia, but only some recent laptops have the sensors. On a desktop Mac, its log said that LDCM is not supported on the device.",
+   "It runs as root, on all Macs with macOS Sequoia according to Howard Oakley of The Eclectic Light Company, but only some recent laptops have the sensors. He ties it to the liquid alert on recent Mac laptops."
+  ],
+  [
+   "First reported in macOS Sonoma 14.1, in 2023. Early reports said that it only collected analytics. Apple documents the user alert for supported laptops with macOS Sequoia or later.",
+   "First reported in macOS Sonoma 14.1, in 2023, as only collecting analytics. Apple documents the user alert for supported laptops with macOS Sequoia or later."
+  ],
+  [
+   "No direct connections are known. The Eclectic Light Company saw no attempt to reach a remote site during liquid checks on a MacBook Pro. The author could not rule out that results are sent later with other analytics data.",
+   "No direct connections are known. The Eclectic Light Company saw none during liquid checks on a MacBook Pro, but could not rule out that results are sent later with other analytics data."
+  ],
+  [
+   "The Mac is out of use while it dries. Do not use heat, compressed air, swabs or rice. Charging through a wet port can corrode the pins and cause permanent damage.",
+   "No Mac while it dries. Do not use heat, compressed air, swabs or rice. Charging through a wet port can corrode the pins and cause permanent damage."
+  ],
+  [
+   "If nothing is wet and the alert appears every time you connect a certain cable or accessory, contact its maker. If it is an Apple USB-C cable or accessory, contact Apple Support.",
+   "If nothing is wet and the alert appears every time you connect a certain cable or accessory, contact its maker, or Apple Support for an Apple USB-C product."
+  ],
+  [
+   "The cable or accessory might be damaged. First make sure that the Mac and the accessory are not wet.",
+   "The cable or accessory might be damaged. First make sure that it and the Mac are not wet."
+  ],
+  [
+   "Probably the liquid alert on supported laptops, so a wet USB-C port could go unnoticed.",
+   "Probably the liquid alert on supported laptops, so a wet port could go unnoticed."
+  ],
+  [
+   "Collection of liquid detection analytics from the USB-C ports.",
+   "Collection of liquid detection analytics."
+  ],
+  [
+   "Tests the claim that the daemon reports liquid damage to Apple, using logs from a laptop and a desktop Mac.",
+   "Tests the claim that the daemon reports liquid damage to Apple, using laptop and desktop logs."
+  ],
+  [
+   "Shows the log entries of a port check, with timing, and explains them alongside accessory security.",
+   "Shows and explains the log entries of a port check, with timing, alongside accessory security."
+  ],
+  [
+   "Apple's list of supported laptops and its drying steps. It covers the alert and does not name the daemon.",
+   "Apple's list of supported laptops and drying steps; it does not name the daemon."
+  ],
+  [
+   "The early report on the daemon, and the source of the disputed claim about repair eligibility.",
+   "The early report, and the source of the disputed claim about repair eligibility."
+  ],
+  [
+   "Quotes the first report, with a reader comment that argues for an electrical safety purpose.",
+   "Quotes the first report; a reader comment argues for an electrical safety purpose."
+  ]
+ ]
+}

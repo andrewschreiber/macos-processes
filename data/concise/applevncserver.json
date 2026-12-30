@@ -1,0 +1,37 @@
+{
+ "slug": "applevncserver",
+ "pairs": [
+  [
+   "Listens for VNC connections from clients. Its man page ties it to screen sharing requests that other people send to your Apple Account.",
+   "Listens for VNC connections; its man page ties it to screen sharing requests that others send to your Apple Account."
+  ],
+  [
+   "The man page says not to run it directly. It says to sign in to iCloud, so that others can ask to share your screen by entering your Apple Account in the Screen Sharing app. The launchd job com.apple.screensharing.MessagesAgent runs it as the logged-in user. Its entitlements cover screen capture without a prompt, screen control, Apple's identity service, push connections and video conferencing.",
+   "The man page says not to run it directly but to sign in to iCloud, so that others can enter your Apple Account in the Screen Sharing app. The launchd job com.apple.screensharing.MessagesAgent runs it as the logged-in user, with entitlements for screen capture without a prompt, screen control and video conferencing."
+  ],
+  [
+   "An Apple Community thread from 2008 already names the process. The man page in macOS 27.3 is dated November 2, 2016.",
+   "A 2008 Apple Community thread already names it. The macOS 27.3 man page is dated November 2, 2016."
+  ],
+  [
+   "System Settings > General > Sharing > Screen Sharing. Apple says other computers cannot connect while it is off. No source found says whether the process itself then stops.",
+   "System Settings > General > Sharing > Screen Sharing. Apple says other computers cannot connect while it is off; no source found says whether the process then stops."
+  ],
+  [
+   "The man page says it listens for VNC connections from clients. Its entitlements allow incoming and outgoing connections, Apple push connections and use of Apple's identity service. No source found lists the ports or servers that this process uses.",
+   "Its entitlements allow incoming and outgoing connections, Apple push connections and use of Apple's identity service. No source found lists its ports or servers."
+  ],
+  [
+   "An active screen sharing session. A 2008 Apple Community thread reports 90 to 100 percent processor use while a screen was shared. This is an old report and may not apply to current macOS.",
+   "An active screen sharing session. A 2008 Apple Community thread reports 90 to 100 percent processor use, which may not apply to current macOS."
+  ],
+  [
+   "People outside your contacts, or on the block list, can no longer send you a request.",
+   "People outside your contacts, or on the block list, can no longer send requests."
+  ],
+  [
+   "Probably screen sharing requests sent to your Apple Account, because the man page describes that use.",
+   "Probably screen sharing requests sent to your Apple Account, as the man page describes."
+  ]
+ ]
+}

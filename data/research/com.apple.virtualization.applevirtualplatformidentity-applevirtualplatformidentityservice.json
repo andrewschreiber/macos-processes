@@ -1,0 +1,107 @@
+{
+ "slug": "com.apple.virtualization.applevirtualplatformidentity-applevirtualplatformidentityservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably gives macOS virtual machines their own device identity. On a host Mac, it was logged requesting a client certificate while an app in a VM ran a DeviceCheck.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private AppleVirtualPlatform framework. Its entitlements cover device identifiers, attestation and the system keychain, and one is named GuestToHost. User reports show it in host logs, and show its signing identifier or an Apple Virtual Platform identity service in guest logs. Apple documents that a VM's identity is derived from the host's Secure Enclave, but does not name this process.",
+ "features": [
+  "macOS virtual machines on Apple silicon",
+  "Apple Account and iCloud sign-in inside a macOS VM",
+  "DeviceCheck in apps that run inside a macOS VM",
+  "VM apps such as Parallels Desktop, UTM and Tart"
+ ],
+ "busy": [
+  {
+   "trigger": "An app inside a macOS VM asks for a DeviceCheck token. A host log showed this process requesting a client certificate during such a request.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/49556"
+  },
+  {
+   "trigger": "Probably when a VM gets a new identity, for example after a move to another Mac or when a second clone starts beside the first. Apple documents the new identity, not this process's part in it.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.json"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If ChatGPT or Codex in a macOS VM fails with a DeviceCheck error, update that app. Two users said version 26.1209.41427 ended the error.",
+   "risk": "Low. It changes only the app, so it may not help other apps that use DeviceCheck.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/codex/issues/51667"
+  },
+  {
+   "step": "If a macOS 27.2 guest cannot get its attestation certificate (error -25308), test a guest on 27.3. One user saw 27.3 beta 2 work where 27.2.1 failed on the same host.",
+   "risk": "This is one person's test. They did not test Apple Account sign-in. Keep a copy of the VM before you update it.",
+   "basis": "reported",
+   "source_url": "https://github.com/openai/tart/issues/1420"
+  },
+  {
+   "step": "If iCloud does not work in a VM upgraded from macOS 14 or earlier, create a new VM from a macOS 15 or later restore image.",
+   "risk": "You must move your data from the old VM to the new one.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.json"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably DeviceCheck in apps inside a macOS VM, because the host requests a certificate through this process during the check.",
+   "basis": "inferred",
+   "source_url": "https://github.com/openai/codex/issues/49556"
+  },
+  {
+   "what": "Probably Apple Account and iCloud sign-in inside a macOS VM, which depend on the VM's identity.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.json"
+  }
+ ],
+ "files": [],
+ "network": "In one host log, mobileactivationd recorded this process's certificate request, and a request to Apple then succeeded. The report does not show that this process connects to the network itself.",
+ "mdm": [],
+ "history": "Apple added VM identities derived from the host's Secure Enclave, with iCloud support in VMs, in macOS 15. No source found says when this process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openai/codex/issues/49556",
+   "title": "[macOS VM] Fixed 1-second DeviceCheck timeout is too tight for virtualization overhead, preventing dot loading",
+   "site": "GitHub",
+   "date": "2026-09-30",
+   "adds": "Timeline of guest and host logs that shows when this process asks for a certificate.",
+   "quote": "client certification requested by `com.apple.Virtualization.AppleVirtualPlatformIdentity`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/51667",
+   "title": "[macOS VM] Codex messages blocked after updating to 26.1002.52244",
+   "site": "GitHub",
+   "date": "2026-10-07",
+   "adds": "Many users compare VM identity errors, keychain error -25308 and the app versions that ended the problem.",
+   "quote": "for its Apple Virtual Platform identity service.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openai/tart/issues/1420",
+   "title": "Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity (errSecInteractionNotAllowed)",
+   "site": "GitHub",
+   "date": "2026-11-08",
+   "adds": "Guest logs of failed VM attestation, and a test that compares 27.2.1 with 27.3 beta 2.",
+   "quote": "using cert issued by `Basic Attestation VM Sub CA1` (via `com.apple.AppleVirtualPlatform.IdentityService`)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

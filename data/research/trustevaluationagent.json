@@ -1,0 +1,159 @@
+{
+ "slug": "trustevaluationagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks whether certificates are trusted, on behalf of other processes. Apple's own OpenSSL and LibreSSL builds, used by tools such as the system curl, turn to it.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it provides services for evaluating trust in certificates for all processes on the system. It runs as an agent for the logged-in user and as a daemon under the account _trustevaluationagent. Published tests show the system curl first checks the root certificates in /etc/ssl/cert.pem. If that fails, it asks this service to check the certificate against the macOS trust store. It is a separate process from trustd.",
+ "features": [
+  "System curl (/usr/bin/curl)",
+  "Apple's Git over HTTPS",
+  "Certificate trust settings in Keychain Access",
+  "Homebrew sandboxed downloads"
+ ],
+ "busy": [
+  {
+   "trigger": "A command-line tool that uses Apple's LibreSSL meets a certificate whose root is not in /etc/ssl/cert.pem, so it asks this service.",
+   "basis": "reported",
+   "source_url": "https://github.com/NodeSpy/conductor/pull/221"
+  },
+  {
+   "trigger": "A trust evaluation may fetch certificates over the network.",
+   "basis": "reported",
+   "source_url": "https://github.com/Homebrew/brew/pull/24120"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If curl or Git fails with \"unable to get local issuer certificate\" only inside a sandbox, look in the sandbox log for a denied mach-lookup of com.apple.TrustEvaluationAgent. Developers fixed this by allowing that service in their sandbox profile.",
+   "risk": "One project reverted this change after review, because it could expose user certificate data outside the sandbox's file rules.",
+   "basis": "reported",
+   "source_url": "https://github.com/May-Agent/heel/pull/167"
+  },
+  {
+   "step": "To keep the service blocked in a sandbox, give the sandboxed tools a read-only export of Apple's system root certificates.",
+   "risk": "Certificate authorities that you added only to a keychain are probably not covered. The export also has to be kept current.",
+   "basis": "reported",
+   "source_url": "https://github.com/NicL9923/agent-interface/issues/516"
+  },
+  {
+   "step": "If curl must trust only the CA file you name, set OPENSSL_X509_TEA_DISABLE=1 for that one command. This skips the fallback to this service.",
+   "risk": "Sites that verify only through the macOS trust store will fail. The variable was described in 2011 and mentioned again in a 2024 comment, so test it on your macOS version.",
+   "basis": "reported",
+   "source_url": "https://daniel.haxx.se/blog/2011/11/05/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "When a sandbox blocks the service, the system curl fails with error 60 on sites whose root is not in /etc/ssl/cert.pem.",
+   "basis": "reported",
+   "source_url": "https://github.com/NicL9923/agent-interface/issues/516"
+  },
+  {
+   "what": "When a sandbox blocks the service, Git clones fail from servers whose certificate authority is trusted only in the keychain.",
+   "basis": "reported",
+   "source_url": "https://github.com/Homebrew/brew/pull/24120"
+  }
+ ],
+ "files": [],
+ "network": "A Homebrew change notes that trust evaluation can fetch certificates, so Homebrew allows the service only when network access is permitted. No source found lists the servers contacted.",
+ "mdm": [],
+ "history": "The Trust Evaluation Agent was already part of Apple's modified OpenSSL in November 2011, when curl's author described it. In reports from late 2026, curl built with Apple's LibreSSL still uses it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/NodeSpy/conductor/pull/221",
+   "title": "sandbox: an agent on macOS reaches the system trust store (TrustEvaluationAgent)",
+   "site": "GitHub",
+   "date": "2026-11-05",
+   "adds": "Shows the denied lookup, the curl error and before and after tests on macOS 27.2.",
+   "quote": "Seatbelt logged curl being denied mach-lookup com.apple.TrustEvaluationAgent.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Homebrew/brew/pull/24120",
+   "title": "sandbox: allow Keychain trust evaluation on macOS",
+   "site": "GitHub",
+   "date": "2026-09-29",
+   "adds": "Explains why Homebrew's sandbox broke Git clones with keychain-only CAs, and the merged fix.",
+   "quote": "adding only (global-name \"com.apple.TrustEvaluationAgent\") makes the clone succeed.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/NicL9923/agent-interface/issues/516",
+   "title": "Mac sandbox: HTTPS to sites whose root CA isn't in /etc/ssl/cert.pem fails with curl error 60",
+   "site": "GitHub",
+   "date": "2026-11-29",
+   "adds": "Gives the privacy argument against allowing the service in a sandbox, and another fix.",
+   "quote": "it falls back to the com.apple.TrustEvaluationAgent Mach service, and the sandbox denies that lookup.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://hynek.me/articles/apple-openssl-verification-surprises/",
+   "title": "Apple OpenSSL Verification Surprises",
+   "site": "hynek.me",
+   "date": "2014-03-03",
+   "adds": "Explains how the fallback can overrule an app's own certificate checks, including certificate pinning.",
+   "quote": "It gives failed verifications a second chance using the system keyring as trust store.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://daniel.haxx.se/blog/2024/03/08/the-apple-curl-security-incident-12604/",
+   "title": "the Apple curl security incident 12604",
+   "site": "daniel.haxx.se",
+   "date": "2024-03-08",
+   "adds": "Quotes Apple's reply that the fallback to the system trust store is intentional.",
+   "quote": "Apple's version of OpenSSL (LibreSSL) intentionally uses the built-in system trust store as a default source of trust.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/May-Agent/heel/pull/167",
+   "title": "fix(macos): allow the trust evaluation agent in the sandbox profile",
+   "site": "GitHub",
+   "date": "2026-11-03",
+   "adds": "Shows the exact sandbox log line to search for.",
+   "quote": "curl deny(1) mach-lookup com.apple.TrustEvaluationAgent",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://daniel.haxx.se/blog/2011/11/05/",
+   "title": "Apple's modified CA cert handling and curl",
+   "site": "daniel.haxx.se",
+   "date": "2011-11-05",
+   "adds": "Early description by curl's author, with the environment variable that skips the fallback.",
+   "quote": "if the \"normal\" x509 validation fails, and TrustEvaluationAgent (TEA) is enabled, it will attempt to use the TEA to validate the certificate.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

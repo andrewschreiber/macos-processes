@@ -1,0 +1,57 @@
+{
+ "slug": "appleeventsd",
+ "pairs": [
+  [
+   "Coordinates most Apple Events between apps. Apple Events are the messages that apps and scripts use to control or ask things of other apps.",
+   "Coordinates most Apple Events, the messages that apps and scripts use to control or query other apps."
+  ],
+  [
+   "launchd loads it as one system-wide daemon, and it runs under its own account, _appleevents. Apps reach it through the Mach service com.apple.coreservices.appleevents. After it restarts, it normally notifies all processes so that they can reconnect. It links Apple's TCC privacy framework and holds a TCC entitlement, so it probably takes part in the Automation permission check.",
+   "launchd loads it as one system-wide daemon under its own account, _appleevents, and apps reach it through the Mach service com.apple.coreservices.appleevents. After a restart it normally notifies all processes so they can reconnect, and it probably takes part in the Automation permission check, since it links Apple's TCC privacy framework and holds a TCC entitlement."
+  ],
+  [
+   "The man page says appleeventsd first appeared in Mac OS X 10.8.",
+   "First appeared in Mac OS X 10.8, according to its man page."
+  ],
+  [
+   "System Settings > Privacy & Security > Automation. This allows or blocks control of other apps for each listed app. It does not turn the daemon off.",
+   "System Settings > Privacy & Security > Automation allows or blocks control of other apps for each listed app. It does not turn the daemon off."
+  ],
+  [
+   "If Show in Finder stops working in several apps, log out and log in again. A 2012 report on OS X 10.8.2 says this helped when relaunching Finder did not.",
+   "If Show in Finder stops working in several apps, log out and back in. A 2012 report on OS X 10.8.2 says this helped when relaunching Finder did not."
+  ],
+  [
+   "Logging out closes all open apps. Save your work first. The report is old, and its author later said a system update fixed that bug.",
+   "Closes all open apps, so save first. The report is old, and its author later said a system update fixed the bug."
+  ],
+  [
+   "If Archive Utility stalls, quit appleeventsd in Activity Monitor or run: sudo killall appleeventsd. The daemon then reloads. Readers reported success up to macOS Mojave.",
+   "If Archive Utility stalls, quit appleeventsd in Activity Monitor or run: sudo killall appleeventsd. It then reloads. Readers reported success up to macOS Mojave."
+  ],
+  [
+   "It interrupts messages between all apps. One reader reported a Finder crash, and another a frozen system that needed a forced restart. Save your work first.",
+   "Interrupts messages between all apps, so save first. One reader reported a Finder crash, another a frozen system that needed a forced restart."
+  ],
+  [
+   "Most Apple Events between apps would probably fail or wait, including AppleScript commands sent to other apps.",
+   "Most Apple Events between apps, including AppleScript commands, would probably fail or wait."
+  ],
+  [
+   "Archive Utility could stall until the daemon was restarted, according to a 2013 article and its readers.",
+   "Archive Utility could stall until the daemon was restarted, per a 2013 article and its readers."
+  ],
+  [
+   "The launchd job that loads the daemon, listed in its man page. This is configuration, not user data.",
+   "The launchd job that loads the daemon, listed in its man page. It is not user data."
+  ],
+  [
+   "Allows specified apps to send a restricted Apple Event to another process. It controls the permission, not whether the daemon runs.",
+   "Allows specified apps to send a restricted Apple Event to another process. It does not control whether the daemon runs."
+  ],
+  [
+   "Describes the symptoms of a stuck daemon on 10.8.2, with follow-up comments through 2015.",
+   "Symptoms of a stuck daemon on 10.8.2, with comments through 2015."
+  ]
+ ]
+}

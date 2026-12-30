@@ -1,0 +1,100 @@
+{
+ "slug": "remoted",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Another tool on the Mac opens its own service discovery connection to the same iPhone. The device drops the connection from remoted, and remoted reconnects about a second later, over and over.",
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1995",
+   "verdict": "overstated",
+   "why": "The PR describes this for pymobiledevice3 handshakes that present remoted's own UUID, not for any tool's connection. remoted redials about a second later and evicts the tool's connection in turn, but after a few rounds it stops redialing, so it does not go on over and over.",
+   "fix": "pymobiledevice3 opens a discovery connection to the same iPhone with the identity of remoted. The device drops the connection from remoted, which reconnects about a second later. This can repeat for a few rounds.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If devicectl shows incomplete information for a connected iPhone after you used pymobiledevice3, run: sudo pkill -9 remoted. launchd starts it again and it reconnects to the device. Risk: It drops the current device connections, so a debug session or a file transfer to a device can fail.",
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "verdict": "overstated",
+   "why": "The page gives sudo pkill -9 remoted only as a way to force a reconnection, so that the tunnel details appear in the log. It does not mention devicectl, incomplete information, or launchd.",
+   "fix": "To force remoted to reconnect to a device, for example to see the tunnel details in the log, run: sudo pkill -9 remoted.",
+   "risk": "It probably drops the current device connections, so a debug session or a file transfer to a device may fail.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you use pymobiledevice3, update to a version that includes pull request 1995. It stops the tool from competing with remoted for the device connection. Risk: The userspace tunnel becomes the default on macOS. The web inspector check then returns unknown unless you use --native.",
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1995",
+   "verdict": "supported",
+   "why": "The PR is merged, is titled as stopping the competition with remoted, and makes the userspace tunnel the default on macOS. It says is_remote_web_inspector_enabled() returns None (unknown) unless you pass --native.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "When remoted loses its connection to an iPhone and stops reconnecting, devicectl has incomplete device information until remoted restarts.",
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1995",
+   "verdict": "supported",
+   "why": "The PR says that after a few rounds remoted stops redialing, which leaves devicectl with incomplete device information until remoted restarts.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Stop competing with remoted for the device's RSD connection\" (2026-09-30) is about this process (score 2/2). Explains, with test results, why the iPhone connection of remoted drops and why devicectl then loses device details. Quote: After a few rounds remoted stops redialing",
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1995",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The PR explains the eviction of remoted's connection, includes a test table, and covers the devicectl effect.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"RemoteXPC notes in pymobiledevice3\" (null) is about this process (score 1/2). Describes the protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17. Quote: Each Apple device runs a daemon named `remoted`.",
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "verdict": "supported",
+   "why": "The quote is on the page, which has a section on remoted and covers the protocol, pairing and trusted tunnel since iOS 17.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Physical device: \"CoreDevice service directory port was not found\" when netstat hides sockets and `log show` takes >8 s\" (2026-11-12) is about this process (score 1/2). Shows how the TCP connection from remoted to a device tunnel looks in netstat on macOS 27.2.1. Quote: The service directory port is the remote port of remoted's ESTABLISHED connection to that address",
+   "url": "https://github.com/cameroncooke/AXe/issues/91",
+   "verdict": "overstated",
+   "why": "Title, date and quote match, but the issue is mainly about netstat returning no TCP rows for some parent processes on macOS 27.2.1. The connection is listed from a normal shell, and the maintainer switched to nettop.",
+   "fix": "Explains how to find the remoted connection to a device tunnel, and why netstat can hide it on macOS 27.2.1.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

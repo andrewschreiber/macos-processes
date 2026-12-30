@@ -1,0 +1,59 @@
+{
+ "slug": "thermalmonitord",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably watches the Mac's temperature sensors and helps the system react to heat. Apple does not describe it in a man page.",
+ "summary_basis": "inferred",
+ "role": "It runs as root, and launchd keeps it alive. Its entitlements cover SMC sensors, hardware event monitoring, power notifications and system shutdown, which fits a thermal management role. It also links Apple's WatchdogClient framework. Crash logs from iPhones show a process of the same name reporting missing sensors to the system watchdog, but we found no source that confirms the same behavior on a Mac.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On an iPhone, the system watchdog forced a kernel panic after thermalmonitord did not check in for 180 seconds. The log listed a missing sensor. We found no confirmed Mac case.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/a16c90e6-ebb4-416e-b47d-ac6756b7d3de"
+  },
+  {
+   "what": "Temperature monitoring and the system's response to heat would probably suffer on a Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The name appears in an iPhone crash log from July 2020, on iOS 13.6. We found no source for when it first appeared in macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.ifixit.com/Wiki/iPhone_Kernel_Panics",
+   "title": "iPhone Kernel Panics",
+   "site": "iFixit",
+   "date": null,
+   "adds": "Explains thermalmonitord watchdog panics with and without a missing sensor. It covers iPhones, not Macs.",
+   "quote": "Springboard, logd, wifid or thermalmonitord (with no reference to a missing sensor) are common.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/content/attachment/a16c90e6-ebb4-416e-b47d-ac6756b7d3de",
+   "title": "iPhone panic log attached to an Apple Developer Forums post",
+   "site": "Apple Developer Forums",
+   "date": "2020-07-23",
+   "adds": "A full iPhone log of a thermalmonitord watchdog panic, useful to compare with your own panic report.",
+   "quote": "userspace watchdog timeout: no successful checkins from com.apple.thermalmonitord since load",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

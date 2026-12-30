@@ -1,0 +1,41 @@
+{
+ "slug": "accessoryupdaterd",
+ "pairs": [
+  [
+   "It is a system daemon inside Apple's private MobileAccessoryUpdater framework. launchd starts it at load under its own account, _accessoryupdater. One third-party review of its updater plugins also lists some Beats products, Apple displays, and some USB-C, Thunderbolt and Lightning accessories. Apple has no man page for it.",
+   "launchd starts this daemon, part of Apple's private MobileAccessoryUpdater framework, at load under its own account, _accessoryupdater. One third-party review of its updater plugins also lists some Beats products, Apple displays, and some USB-C, Thunderbolt and Lightning accessories; Apple has no man page for it."
+  ],
+  [
+   "It reportedly contacts Apple briefly for update metadata or to download firmware when an eligible device is connected. We found no published Apple list of the servers this process uses.",
+   "It reportedly contacts Apple briefly for update metadata or firmware when an eligible device is connected. We found no published Apple list of its servers."
+  ],
+  [
+   "Sustained CPU use with no disk or network activity. One user saw this on macOS 14.5 after upgrading from Ventura. No confirmed cause was found.",
+   "Sustained CPU use with no disk or network activity, seen by one user on macOS 14.5 after upgrading from Ventura; no confirmed cause was found."
+  ],
+  [
+   "Open Console and look for errors logged about the accessory update.",
+   "Look in Console for accessory update errors."
+  ],
+  [
+   "None from reading the log. It helps find the cause but does not fix it.",
+   "None; reading the log only helps find the cause."
+  ],
+  [
+   "If AirPods firmware is not updating, connect them to the Mac with Bluetooth and Wi-Fi on. Put them in the charging case, connect it to power, close the lid and wait at least 30 minutes.",
+   "If AirPods firmware is not updating, connect them to the Mac with Bluetooth and Wi-Fi on, then leave them in the charging case, on power with the lid closed, for at least 30 minutes."
+  ],
+  [
+   "You cannot use the AirPods while you wait.",
+   "AirPods are unusable while you wait."
+  ],
+  [
+   "Firmware checks and installs for supported accessories can be delayed or fail, so they may miss security and compatibility fixes.",
+   "Firmware updates for supported accessories can be delayed or fail, so they may miss security and compatibility fixes."
+  ],
+  [
+   "Lists accessory types found in its updater plugins. The page also promotes the vendor's network monitoring app.",
+   "Lists accessory types found in its updater plugins; also promotes the vendor's network monitoring app."
+  ]
+ ]
+}

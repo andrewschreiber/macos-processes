@@ -1,0 +1,45 @@
+{
+ "slug": "newstag",
+ "pairs": [
+  [
+   "Probably the extension of Apple's News app that supplies the News topic widget, which shows stories about a chosen subject on the desktop or in Notification Center.",
+   "Probably the Apple News extension behind the News topic widget, which shows stories on a chosen subject on the desktop or in Notification Center."
+  ],
+  [
+   "Its entitlements allow outgoing network connections and CloudKit access. It probably fetches News stories for the widget. No source found lists the servers it contacts.",
+   "Its entitlements allow outgoing connections and CloudKit access, probably to fetch News stories; no source found lists the servers."
+  ],
+  [
+   "The widget gallery may start it to show a live preview, even when no News widget is in use. This is a forum poster's suggestion.",
+   "The widget gallery may start it for a live preview, even with no News widget in use, a forum poster suggests."
+  ],
+  [
+   "It probably uses the network and some CPU when a News topic widget refreshes its stories.",
+   "It probably uses the network and some CPU when a News topic widget refreshes."
+  ],
+  [
+   "Remove News widgets from Notification Center: open it, Control-click the News widget, then choose Remove Widget. Whether this keeps NewsTag from running is not confirmed.",
+   "Open Notification Center, Control-click the News widget, then choose Remove Widget. Whether this keeps NewsTag from running is not confirmed."
+  ],
+  [
+   "You lose the headlines in that widget. You can add the widget again later.",
+   "You lose that widget's headlines until you add it again."
+  ],
+  [
+   "Remove News widgets from the desktop: Control-click the wallpaper, choose Edit Widgets, then click the Remove button on the News widget. The effect on NewsTag is not confirmed.",
+   "Control-click the wallpaper, choose Edit Widgets, then click the Remove button on the News widget. The effect on NewsTag is not confirmed."
+  ],
+  [
+   "You lose that widget and its topic choice. You can add it again later.",
+   "You lose that widget and its topic choice, but can add it again."
+  ],
+  [
+   "A user finds NewsTag and NewsToday2 in Activity Monitor, and others discuss why they run.",
+   "A user finds NewsTag and NewsToday2 in Activity Monitor; others discuss why they run."
+  ],
+  [
+   "Covers the sibling process NewsToday2 and widget removal. NewsTag appears only in a reader's question.",
+   "Covers sibling process NewsToday2 and widget removal; NewsTag appears only in a reader's question."
+  ]
+ ]
+}

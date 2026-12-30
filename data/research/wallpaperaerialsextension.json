@@ -1,0 +1,105 @@
+{
+ "slug": "wallpaperaerialsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Draws Apple's aerial video wallpapers, the moving landscape, cityscape, underwater and Earth scenes you can choose in Wallpaper settings.",
+ "summary_basis": "reported",
+ "role": "It is a sandboxed system extension, not a launchd job. A developer who watched its open files found that it plays the aerial video that is currently selected. Its entitlements allow outgoing network connections, location access and work with the system's cache cleanup. Apple has no man page for it.",
+ "features": [
+  "Aerial wallpapers",
+  "Aerial screen savers",
+  "System Settings > Wallpaper"
+ ],
+ "busy": [
+  {
+   "trigger": "An aerial wallpaper starts to move. Apple says aerials animate as you lock or unlock the Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp3013/mac"
+  },
+  {
+   "trigger": "Memory can grow in a separate process, VTDecoderXPCService, that decodes video for this extension. One user measured a 44 GB footprint there in November 2026.",
+   "basis": "reported",
+   "source_url": "https://github.com/kiskodzsek/marveen/pull/116"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings > Wallpaper. Also choose a screen saver that is not an aerial.",
+   "risk": "You lose the moving wallpaper and the matching screen saver. The one report behind this step also stopped the extension by hand, so the settings change alone is not proven.",
+   "basis": "inferred",
+   "source_url": "https://github.com/kiskodzsek/marveen/pull/116"
+  }
+ ],
+ "setting": "System Settings > Wallpaper: choose a picture or color that is not an aerial. By default the chosen aerial is also the screen saver, so check that setting too.",
+ "breaks": [
+  {
+   "what": "Aerial wallpapers would probably stop moving or not appear.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The aerial screen saver that matches the wallpaper would probably not play.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/com.apple.wallpaper/aerials/videos/",
+   "note": "Aerial video files, as reported on macOS 26. Not confirmed for macOS 27.",
+   "source_url": "https://blog.hloth.dev/tahoe-dynamic-video-wallpapers"
+  },
+  {
+   "path": "/Library/Application Support/com.apple.idleassetsd/Customer/",
+   "note": "Reported location of aerial videos on macOS 15 and earlier. Old files can remain after an upgrade.",
+   "source_url": "https://macplus.pro/wallpapervideoextension-high-cpu-macos-tahoe.html"
+  }
+ ],
+ "network": "It has the entitlement to make outgoing connections. Probably this is for downloading aerial videos or their catalog, but no source found names the servers or confirms that this process does the download.",
+ "mdm": [],
+ "history": "A September 2025 article about macOS 26 Tahoe already names it as the process that renders aerial wallpapers. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://blog.hloth.dev/tahoe-dynamic-video-wallpapers",
+   "title": "Tahoe dynamic video wallpapers",
+   "site": "blog.hloth.dev",
+   "date": "2025-09-17",
+   "adds": "Shows how the author identified the process and which video files it uses.",
+   "quote": "built-in WallpaperAerialsExtension is rendering the \"Aerial\" background (the video wallpaper itself).",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/kiskodzsek/marveen/pull/116",
+   "title": "fix(mem-relief): stop the macOS video-decoder leak, name large processes, swap bands in GB",
+   "site": "github.com",
+   "date": "2026-11-04",
+   "adds": "Timed memory and swap measurements that tie a growing video decoder to this extension.",
+   "quote": "its client was WallpaperAerialsExtension (the animated Aerial wallpaper)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://macplus.pro/wallpapervideoextension-high-cpu-macos-tahoe.html",
+   "title": "WallpaperVideoExtension High CPU on macOS 26 Tahoe",
+   "site": "macplus.pro",
+   "date": "2026-12-11",
+   "adds": "Compares it with WallpaperVideoExtension and covers leftover video folders. The site sells a wallpaper app.",
+   "quote": "WallpaperAerialsExtension handles Tahoe's aerials on macOS 26",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

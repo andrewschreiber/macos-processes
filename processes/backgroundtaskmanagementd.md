@@ -1,0 +1,136 @@
+---
+name: "backgroundtaskmanagementd"
+summary: "Tracks login items and background tasks, and applies the policy that decides whether each may run."
+summary_basis: documented
+path: "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd"
+kind: daemon
+launchd_labels: ["com.apple.backgroundtaskmanagementd"]
+macos_versions: ["13","14","15","26","27"]
+macos_versions_without: []
+runs_on: vm-and-bare-metal
+seen_on_mac: ["26","27"]
+seen_in_vm: ["26","27"]
+checked_on: "27.3 (26C62)"
+researched: 2026-12-30
+---
+
+# backgroundtaskmanagementd
+
+Tracks login items and background tasks, and applies the policy that decides whether each may run.
+
+| | |
+|---|---|
+| Kind | daemon |
+| Runs as | root |
+| Starts | On demand |
+| Connected with | System Settings \> General \> Login Items & Extensions, Background Items Added notifications, Apps that open at login, Launch agents and launch daemons installed by apps, Managed Login Items profiles (MDM) |
+| macOS versions | 13, 14, 15, 26, 27 |
+| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
+| Discuss | [GitHub issues about backgroundtaskmanagementd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backgroundtaskmanagementd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backgroundtaskmanagementd%3A%20&process=backgroundtaskmanagementd) |
+
+## What it does
+
+It also covers items installed with the ServiceManagement framework or by managed device profiles. A separate per-user agent, BackgroundTaskManagementAgent, handles the notifications that users see.
+
+**History.** The man page is dated December 14, 2021. SMAppService and the Managed Login Items payload need macOS 13 or later. macOS 14 added a declarative status report for background tasks. From macOS 26, users may be prompted when background tasks stay active after they quit the app.
+
+## Is this the real one?
+
+The genuine one is at this path, signed by Apple as `com.apple.backgroundtaskmanagementd`:
+
+```sh
+codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd && echo "signed by Apple"
+```
+
+## What it costs
+
+| Measurement | Result |
+|---|---|
+| Memory, idle desktop | 2.8 MB |
+| CPU time, idle desktop | 0 s in 30 minutes, 0.06 s in the first hour after startup |
+| Wakeups, idle desktop | 0 in 30 minutes |
+| Started by launchd | 1 time in the first hour |
+| Memory, login screen | 2.1 to 2.2 MB (4 runs) |
+
+From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
+
+## What happens without it
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+
+- Login can stall. Admins link failures of this daemon to a login screen that freezes, then shows a spinning beachball. ([reported](https://community.jamf.com/general-discussions-2/intermittent-login-issues-on-macos-15-1-1-34786/index3.html))
+- Apps set to open at login may not start, as one user reported along with high CPU use on macOS 26.4. ([reported](https://forums.macrumors.com/threads/problem-with-background-tasks-login-items-after-upgrade-to-macos-26-4.2480630/), not rechecked)
+- Security tools would probably stop getting Endpoint Security events about added launch items, which this daemon is entitled to submit. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Login Items & Extensions controls individual items. No supported switch for the whole system was found.
+
+## Why it gets busy
+
+- After an upgrade to macOS 26.4, one user saw very high CPU use, with a new spike at each attempt to remove a login item. ([reported](https://forums.macrumors.com/threads/problem-with-background-tasks-login-items-after-upgrade-to-macos-26-4.2480630/), not rechecked)
+- On an affected Mac, an admin at the login screen saw a log showing that the system ended the daemon for passing its memory limit. ([reported](https://community.jamf.com/general-discussions-2/intermittent-login-issues-on-macos-15-1-1-34786/index3.html))
+- A large database on Macs with many local users. Admins report that entries repeat for each user, so shared and lab Macs fill it quickly. ([reported](https://community.jamf.com/general-discussions-2/intermittent-login-issues-on-macos-15-1-1-34786/index4.html))
+
+**Normal or not?** This launchd daemon runs as root and is expected in a process list. Reported signs of trouble are a frozen login screen, or CPU spikes at each login item change.
+
+## What you can do
+
+- Run sfltool dumpbtm in Terminal and save the output, which lists login and background item status, including loaded management payload UUIDs. **Risk:** Read-only, but the output may show which software is installed, so check it before sharing. ([documented](https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web))
+- Run sfltool resetbtm in Terminal to reset login and background item data, then restart the Mac. **Risk:** Resets all items, not just one. Save a dump first, because you may need to add items again. ([documented](https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web))
+- If logins hang on a shared Mac, admins report that deleting the BackgroundItems .btm files from Recovery, or at boot before anyone logs in, restores login. **Risk:** Not an Apple procedure. Discards saved items and approvals. The problem can return, and files deleted while a user is logged in may be written back. ([reported](https://community.jamf.com/general-discussions-2/intermittent-login-issues-on-macos-15-1-1-34786/index3.html))
+
+## What it can reach
+
+- **Privacy:** Apple lets it use without asking you: all files (Full Disk Access).
+- **Entitlements:** 9, among them private user data (1), protected system storage (1), security controls (1). They show what it may do, not what it does.
+- **Mach services:** `com.apple.backgroundtaskmanagement`, `com.apple.backgroundtaskmanagement.registrar`, `com.apple.backgroundtaskmanagement.responses`, `com.apple.backgroundtaskmanagement.sfl`.
+
+<details><summary>All entitlements</summary>
+
+**Private user data:** `com.apple.private.tcc.allow`
+
+**Protected system storage:** `com.apple.private.security.storage.backgroundtaskmanagement`
+
+**Security controls:** `com.apple.private.endpoint-security.submit.btm`
+
+**Other:** `com.apple.private.backgroundtaskmanagement.notifications`, `com.apple.private.sharedfilelist.AllowRestrictedItemPropertyUpdates`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.job-manager-remove-any`, `com.apple.private.xpc.protected-services`, `com.apple.private.xpc.smappservice.update`
+
+</details>
+
+## Files
+
+- `/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v*.btm`: The item database, a serialized binary property list, shown as BackgroundItems-v8.btm in the 2023 slides. ([source](https://speakerdeck.com/patrickwardle/demystifying-and-bypassing-macoss-background-task-management))
+- `/var/db/backgroundtaskmanagement`: The data location in the man page. Reports from real Macs show the com.apple.backgroundtaskmanagement folder instead.
+- `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`: Apple's map of common helper apps and executables to their parent apps. ([source](https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web))
+- `/System/Library/LaunchDaemons/com.apple.backgroundtaskmanagementd.plist`: The daemon's launchd job, as listed in the man page.
+
+## Management profile keys
+
+- `com.apple.servicemanagement: Rules`: Automatically enables and allows items that match a rule. Needs macOS 13 or later and user-approved MDM. ([source](https://developer.apple.com/tutorials/data/documentation/devicemanagement/servicemanagementmanagedloginitems.md))
+- `com.apple.servicemanagement: Rules > RuleType`: Sets the match type: BundleIdentifier, BundleIdentifierPrefix, Label, LabelPrefix or TeamIdentifier. ([source](https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web))
+- `com.apple.servicemanagement: Rules > RuleValue`: The value to match, such as a bundle ID, launchd label or developer team ID. ([source](https://developer.apple.com/tutorials/data/documentation/devicemanagement/servicemanagementmanagedloginitems.md))
+
+## launchd jobs
+
+- `com.apple.backgroundtaskmanagementd` (daemon): `/System/Library/LaunchDaemons/com.apple.backgroundtaskmanagementd.plist`
+
+## Security history
+
+We found no Apple security entry that names it. There may be one.
+
+## Discussion elsewhere
+
+Best first, scored on focus, evidence, resolution, recency and what it adds.
+
+1. [Intermittent login issues on macOS 15.1.1](https://community.jamf.com/general-discussions-2/intermittent-login-issues-on-macos-15-1-1-34786/index3.html) (Jamf Nation Community, 2025-09-26, 10/10): Admins trace frozen logins to this daemon and its database, with logs and a workaround several confirm.
+2. [Manage login items and background tasks on Mac](https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web) (Apple Platform Deployment, 2025-12-17, 7/10): Apple's guide to managed login and background items, with rule types, sfltool commands and log filters.
+3. [Demystifying (& Bypassing) macOS's Background Task Management](https://speakerdeck.com/patrickwardle/demystifying-and-bypassing-macoss-background-task-management) (Speaker Deck, 2023-08-11, 7/10): Patrick Wardle's research on the daemon, agent, database and Endpoint Security events, including weaknesses found in 2023.
+4. [SMAppService: How to recover from broken LaunchDaemon registration in Login Items](https://developer.apple.com/forums/thread/707482) (Apple Developer Forums, 2022-06, 7/10): An Apple engineer explains why entries outlast a removed app and which logs to collect.
+5. [Manage Login and Background Items](https://eclecticlight.co/2025/12/03/manage-login-and-background-items/) (The Eclectic Light Company, 2025-12-03, 6/10): How to read a database dump and what a reset removes.
+
+## Not known yet
+
+- What it connects to
+
+## Discuss backgroundtaskmanagementd
+
+Seen it use too much CPU, or know what is missing here? [Open an issue about backgroundtaskmanagementd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backgroundtaskmanagementd%3A%20&process=backgroundtaskmanagementd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backgroundtaskmanagementd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/backgroundtaskmanagementd.md)

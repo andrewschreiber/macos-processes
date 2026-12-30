@@ -1,0 +1,29 @@
+{
+ "slug": "cameracaptured",
+ "pairs": [
+  [
+   "Probably runs Apple's camera capture pipeline in the background, between camera hardware and the apps that use it. Apple does not document it.",
+   "Probably runs Apple's camera capture pipeline between camera hardware and the apps using it. Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs under the role account _cmiodalassistants, not as root or the logged-in user. It links Apple's CMCapture and CoreMedia frameworks. Its entitlements cover camera hardware access, privacy permission (TCC) checks and publishing system status, which fits a service that handles camera sessions for other processes. A daemon with the same name also exists on iOS and iPadOS, where public crash reports mention it.",
+   "This launchd daemon runs under the role account _cmiodalassistants, links the CMCapture and CoreMedia frameworks, and has entitlements for camera hardware access, privacy permission (TCC) checks and publishing system status. A daemon with the same name exists on iOS and iPadOS, where public crash reports mention it."
+  ],
+  [
+   "Probably an app that is using the camera, because the daemon appears to handle capture sessions.",
+   "Probably an app using the camera, because the daemon appears to handle capture sessions."
+  ],
+  [
+   "On a virtualized iPadOS 26.6.2 guest, while the daemon crash-looped, the first process to touch the AVCapture defaults blocked waiting for it. This is not confirmed on macOS.",
+   "On a virtualized iPadOS 26.6.2 guest, the first process to touch the AVCapture defaults blocked while the daemon crash-looped. Not confirmed on macOS."
+  ],
+  [
+   "Traces a boot-time crash loop in virtualized iPadOS to the paravirtual Metal driver. Useful background for VM builders; not about macOS.",
+   "Traces a boot-time crash loop in virtualized iPadOS, not macOS, to the paravirtual Metal driver. Useful for VM builders."
+  ],
+  [
+   "A developer's iPhone report: when the daemon crashes, the app gets a media services reset error. Includes a workaround.",
+   "A developer's iPhone report that a daemon crash gives the app a media services reset error, with a workaround."
+  ]
+ ]
+}

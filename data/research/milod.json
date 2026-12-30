@@ -1,0 +1,91 @@
+{
+ "slug": "milod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides Apple's MicroLocation services for the logged-in user. Apple's manual page does not explain what MicroLocation is or which features use it.",
+ "summary_basis": "documented",
+ "role": "milod is a launchd agent that offers its service to other processes as com.apple.milod.xpc.service. Its entitlements cover Bluetooth, Wi-Fi details, Nearby Interaction, place inference and Core Routine locations of interest. That suggests it uses nearby wireless signals to work out where the Mac is on a small scale, but Apple does not confirm this. The manual page says it has no configuration and that users should not run it manually.",
+ "features": [],
+ "busy": [],
+ "normal": "Backup tools can report \"operation not permitted\" on milo.db, milo.db-wal or milo.db-shm. A restic maintainer says macOS itself returns this error. The message alone does not show that milod is broken.",
+ "fixes": [
+  {
+   "step": "If a third-party backup tool fails on milo.db files, try giving that tool Full Disk Access in System Settings > Privacy & Security. A restic maintainer says this might help. No user in that issue confirmed it.",
+   "risk": "The backup tool can then read almost all of your data, including Mail and Messages. Grant it only to a tool you trust.",
+   "basis": "reported",
+   "source_url": "https://github.com/restic/restic/issues/5178"
+  },
+  {
+   "step": "If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log. Exclude that folder with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts.",
+   "risk": "Time Machine no longer backs up milod's data. The exclusion is tied to that exact path, so it stops matching if the container folder changes.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/time-machine-error.2437741/page-8"
+  },
+  {
+   "step": "If Time Machine warns that some files were unavailable, let the next backup run while the Mac is unlocked. One macOS 15.2 user said that backup then completed.",
+   "risk": "No known risk to data. It is one user's observation, and the warning may return.",
+   "basis": "reported",
+   "source_url": "https://github.com/restic/restic/issues/5178"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "~/Library/Daemon Containers/<UUID>/Data/com.apple.milod/milo.db",
+   "note": "milod's database. The UUID differs between Macs. macOS can refuse other programs access to it.",
+   "source_url": "https://github.com/restic/restic/issues/5178"
+  },
+  {
+   "path": "~/Library/Daemon Containers/<UUID>/Data/com.apple.milod/milo.db-wal and milo.db-shm",
+   "note": "Companion files next to the database. Backup tools report the same \"operation not permitted\" error on them.",
+   "source_url": "https://github.com/kopia/kopia/issues/4746"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The manual page is dated October 31, 2024. User reports of backup errors on its files go back to at least macOS Sequoia 15.1.1, in December 2024.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/restic/restic/issues/5178",
+   "title": "Backing up home folder on macOS Sequoia throws \"operation not permitted\" and \"stale NFS file handle\" errors",
+   "site": "GitHub (restic)",
+   "date": "2024-12-14",
+   "adds": "Shows the exact errors on milod's files, a maintainer's explanation, and a similar report with Time Machine.",
+   "quote": "Data/com.apple.milod/milo.db: operation not permitted",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/does-this-file-exist-for-you-milod-service.2430197/",
+   "title": "Does this file exist for you? (\"milod\" service)",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Users discuss an Arq backup failure on milod's file and what they saw from milod in Console.",
+   "quote": "Arq backup is failing for me when trying to access",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/kopia/kopia/issues/4746",
+   "title": "Task succeeded but notification shows fatal error",
+   "site": "GitHub (kopia)",
+   "date": "2025-07-30",
+   "adds": "Shows the same access errors in another backup tool on macOS 15.5, where the backup task still succeeded.",
+   "quote": "Data/com.apple.milod/milo.db-wal: operation not permitted",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

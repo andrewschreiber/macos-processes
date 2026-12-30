@@ -1,0 +1,161 @@
+{
+ "slug": "newsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background agent for Apple News. It downloads News content in the background, and its job names point to feeds, the Today feed, links and analytics.",
+ "summary_basis": "reported",
+ "role": "It runs as the logged-in user, from Apple's private NewsDaemon framework. Its launchd job offers separate services for downloads, feeds, the Today feed, URL resolution and analytics. Its entitlements cover iCloud (CloudKit) storage, Apple push notifications and Live Activity sessions. Apple has no man page for it, so the split of work between newsd and the News app is not publicly described.",
+ "features": [
+  "Apple News app",
+  "Apple News+ issue downloads",
+  "News sync through iCloud",
+  "News Today feed"
+ ],
+ "busy": [
+  {
+   "trigger": "A download problem reported on macOS Big Sur: newsd fetched huge amounts of data in the background. No root cause was published.",
+   "basis": "reported",
+   "source_url": "https://9to5mac.com/2021/01/25/fix-apple-news-download-bug-macos-big-sur/"
+  },
+  {
+   "trigger": "Users also reported large newsd downloads on macOS Monterey.",
+   "basis": "reported",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/255277107"
+  },
+  {
+   "trigger": "Users also reported newsd filling the internet connection on macOS Ventura.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254704052"
+  },
+  {
+   "trigger": "Possibly automatic downloads of Apple News+ issues. Apple says these run only when News is open, the Mac is online and it is plugged in. The link to newsd is inferred from its download service.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-euro/guide/news/iphca74e7adb/7.1/mac"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off News in the iCloud settings of your Apple Account. Apple Support staff reportedly suggested this for the Big Sur download problem.",
+   "risk": "News on this Mac stops syncing with your other devices. macOS may ask whether to keep or delete the iCloud News data on the Mac. Some users said the downloads continued.",
+   "basis": "reported",
+   "source_url": "https://9to5mac.com/2021/01/25/fix-apple-news-download-bug-macos-big-sur/"
+  },
+  {
+   "step": "If you have Apple News+, deselect \"Automatically download issues\" in the News app settings.",
+   "risk": "New magazine issues are no longer ready to read offline. No source confirms that this cures heavy newsd traffic.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-euro/guide/news/iphca74e7adb/7.1/mac"
+  },
+  {
+   "step": "Block newsd in an outgoing firewall. One user with the Big Sur problem reported that LuLu worked after turning off iCloud sync did not.",
+   "risk": "News will probably stop getting new stories while the block is on.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252209292"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably background updates of News feeds and the Today feed.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably News downloads, and opening of Apple News links that need newsd to resolve them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably News push notifications and News Live Activities.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Reports from Big Sur tie its traffic to the hosts apple.news and c.apple.news. Its entitlements also allow Apple push notifications and iCloud (CloudKit).",
+ "mdm": [],
+ "history": "Heavy newsd downloads were in the press by January 2021, on macOS Big Sur. Later user reports name Monterey and Ventura. No source found says when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/252209292",
+   "title": "newsd process on Big Sur downloading MASSIVE amounts of traffic",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long thread with measured traffic, host names and mixed results for each workaround.",
+   "quote": "newsd process on Big Sur downloading MASSIVE amounts of traffic",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2021/01/25/fix-apple-news-download-bug-macos-big-sur/",
+   "title": "How to fix Apple News download bug on macOS Big Sur",
+   "site": "9to5Mac",
+   "date": "2021-01-25",
+   "adds": "Explains the Big Sur problem and gives the iCloud steps suggested by Apple Support staff.",
+   "quote": "an Apple News app process called newsd was downloading huge amounts of data in the background",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254704052",
+   "title": "Ventura newsd maxing out internet connection downloading large amounts of data",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Shows that users still reported heavy downloads on macOS Ventura.",
+   "quote": "Ventura newsd maxing out internet connection downloading large amounts of data",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/252539789",
+   "title": "newsd chewing through many megabytes of downloads per second",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user reports that downloads continued after News sync was off on every device.",
+   "quote": "newsd chewing through many megabytes of downloads per second",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions-jp-prz.apple.com/thread/255277107",
+   "title": "Monterey newsd process downloading huge amounts of data",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Report from macOS Monterey, where the process kept coming back and used up a data cap.",
+   "quote": "Monterey newsd process downloading huge amounts of data",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/newsd-process-writing-gbs-of-data.2280051",
+   "title": "newsd process writing gbs of data",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "User thread about heavy disk writes by newsd, not only network traffic.",
+   "quote": "newsd process writing gbs of data",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

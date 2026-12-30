@@ -1,0 +1,76 @@
+{
+ "slug": "dfrhud",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Accessibility helper for the MacBook Pro Touch Bar. Users tie it to Touch Bar zoom, which shows an enlarged copy of the Touch Bar on the main screen.",
+ "summary_basis": "reported",
+ "role": "DFRHUD is an app inside Apple's private UniversalAccess framework. launchd runs it as an agent for the logged-in user, under the job com.apple.accessibility.dfrhud. It holds a private entitlement for the Touch Bar display stream, which fits a tool that shows the Touch Bar's content on screen. Apple documents Touch Bar zoom, but no Apple page found names this process.",
+ "features": [
+  "Touch Bar zoom",
+  "Accessibility Zoom settings",
+  "Touch Bar on MacBook Pro"
+ ],
+ "busy": [
+  {
+   "trigger": "One user saw DFRHUD and TouchBarServer use a lot of CPU about 10 minutes after the Mac went idle with an external monitor connected.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251236040"
+  },
+  {
+   "trigger": "Several users saw very high memory use, for example 4.5 GB in one report. The cause is not known.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252448092"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off Touch Bar zoom in System Settings > Accessibility > Zoom. A user with high idle CPU reported that the Mac was cooling down afterward. Another user still saw 6 GB of memory in use after turning off Accessibility options.",
+   "risk": "You lose the enlarged on-screen view of the Touch Bar, which people with low vision may need.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251236040"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Zoom > Touch Bar zoom",
+ "breaks": [
+  {
+   "what": "Touch Bar zoom would probably not show its enlarged view on the main screen.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/251236040",
+   "title": "DFRHUD and TouchBarServer high CPU when idle",
+   "site": "Apple Community",
+   "date": "2020",
+   "adds": "Describes high CPU at idle with an external monitor, and the result of turning off Touch Bar zoom.",
+   "quote": "DFRHUD and TouchBarServer high CPU when idle",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/252448092",
+   "title": "DFRHUD process is using 4.5GB memory ?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Reports high memory use on a 2020 MacBook Pro.",
+   "quote": "DFRHUD process is using 4.5GB memory ?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

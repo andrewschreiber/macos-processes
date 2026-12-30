@@ -1,0 +1,25 @@
+{
+ "slug": "com.apple.notes.spotlightindexextension",
+ "pairs": [
+  [
+   "Probably the Notes app extension that rebuilds the Spotlight index of your notes when the system asks for it.",
+   "Probably the Notes extension that rebuilds the Spotlight index of your notes when the system asks."
+  ],
+  [
+   "It is an app extension inside Notes.app. It links CoreSpotlight and the Notes frameworks, and its entitlements include Notes storage and internal Core Spotlight access. Apple documents a type of extension that regenerates an app's Spotlight index when the app is not running. This process appears to be that type, but no source found names it.",
+   "It sits inside Notes.app, links CoreSpotlight and the Notes frameworks, and has entitlements for Notes storage and internal Core Spotlight access. It appears to be the extension type Apple documents for reindexing while an app is not running, but no source found names it."
+  ],
+  [
+   "Probably when the system asks Notes to regenerate a Spotlight index that is missing or needs updated data while Notes is not running. Apple describes this for reindexing extensions in general.",
+   "Probably when the system asks for a missing or outdated index to be regenerated while Notes is not running, as Apple describes for reindexing extensions in general."
+  ],
+  [
+   "Possibly after first setup or a software update. Apple says Spotlight indexing happens then and that the index covers notes, but does not name this process.",
+   "Possibly after first setup or a software update, when Apple says Spotlight indexes content including notes, without naming this process."
+  ],
+  [
+   "Notes could be missing or out of date in Spotlight results if the index needs a rebuild while Notes is not running.",
+   "Notes could be missing or outdated in Spotlight results if the index needs a rebuild while Notes is not running."
+  ]
+ ]
+}

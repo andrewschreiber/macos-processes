@@ -1,0 +1,113 @@
+{
+ "slug": "suhelperd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A Software Update or Command Line Tools download starts. The update service then asks suhelperd to create the download folder. The source shows activity, not high CPU use.",
+   "url": "https://github.com/tiann/iDroid/pull/4293",
+   "verdict": "supported",
+   "why": "The PR says softwareupdated asks com.apple.suhelperd to create the download folder, and covers both softwareupdate and Command Line Tools downloads. The claim itself notes that no high CPU use is shown.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For a trimmed macOS VM image where downloads fail with SUErrorDomain 209: look in install.log for \"Failed allocation of suhelperd proxy object\". If it is there, restore the com.apple.suhelperd launchd job so it can start on demand. Risk: The image again offers a root update service. Error 209 can have other causes, so check the log line first.",
+   "url": "https://github.com/tiann/iDroid/pull/4293",
+   "verdict": "supported",
+   "why": "The PR reports SUErrorDomain 209, the install.log line \"Failed allocation of suhelperd proxy object\", the job removed from launchd.plist, and a merged fix that keeps suhelperd on demand through its MachServices. The risk text is the writer's own caution, not a statement from the page, but nothing on the page contradicts it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Software Update downloads fail with SUErrorDomain 209, \"The update could not be verified\". Seen in macOS VM guests with the job removed.",
+   "url": "https://github.com/tiann/iDroid/pull/2913",
+   "verdict": "supported",
+   "why": "A commit message in the PR says that keeping the daemon pruned made every Command Line Tools download fail with SUErrorDomain 209, \"The update could not be verified.\" The setting is a macOS guest.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Command Line Tools requested by xcode-select --install or by the Homebrew installer do not install.",
+   "url": "https://github.com/tiann/iDroid/pull/4293",
+   "verdict": "supported",
+   "why": "The PR says the failure also blocked the Command Line Tools that xcode-select --install and Homebrew's installer request.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/log/install.log: suhelperd logs here when it starts. Failed connections to it from the update service also show up here.",
+   "url": "https://github.com/tiann/iDroid/pull/4293",
+   "verdict": "supported",
+   "why": "The PR says \"suhelperd starts (it logs in install.log)\" and that install.log showed the failed suhelperd proxy allocation. The page gives only the file name install.log, not the full /var/log path.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2022-22639, SoftwareUpdate, An application may be able to gain elevated privileges. Apple's entry does not name suhelperd. Trend Micro's analysis ties the flaw to it., fixed in macOS Monterey 12.3, names-component",
+   "url": "https://support.apple.com/en-us/HT213183",
+   "verdict": "supported",
+   "why": "Apple's macOS Monterey 12.3 page lists CVE-2022-22639 under SoftwareUpdate with the impact \"An application may be able to gain elevated privileges\". It does not mention suhelperd, as the claim says. The Trend Micro analysis ties the flaw to suhelperd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS: softwareupdate downloads again (suhelperd kept on demand)\" (2026-12-21) is about this process (score 2/2). Log lines, cause and merged fix for a VM guest where removing suhelperd broke every update download. Quote: softwareupdated asks com.apple.suhelperd to create the download folder",
+   "url": "https://github.com/tiann/iDroid/pull/4293",
+   "verdict": "supported",
+   "why": "Title and opening date match, and the PR was merged on 2026-12-22. The quote matches the description apart from code formatting. suhelperd is the main subject.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"kernel, fwprep, app: fix macOS Software Update and Command Line Tools install\" (2026-12-17) is about this process (score 1/2). Earlier, unmerged work on the same failure, with device tests on a macOS 27.2.1 guest. Quote: softwareupdated uses suhelperd (SUHelperProxy) to create its download directory and fetch packages.",
+   "url": "https://github.com/tiann/iDroid/pull/2913",
+   "verdict": "supported",
+   "why": "The title matches, the PR was closed without merging, and device tests used a macOS 27.2.1 guest. The quote appears in a commit message. suhelperd is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "printcenterwidgetextension.macos",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the print job status that Print Center shows outside its own window, as a widget or Live Activity.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Apple's Print Center app, the utility that shows printers and print jobs. It uses WidgetKit and ActivityKit, Apple's frameworks for widgets and Live Activities. It runs in the app sandbox and has an app group entitlement, which allows it to share data with related Apple code. No Apple page that describes this extension was found.",
+ "features": [
+  "Print Center",
+  "Printing"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a print job that starts, makes progress or finishes, because the displayed status then has to be redrawn.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Print status shown as a widget or Live Activity would probably be missing or out of date.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.tidbits.com/t/tahoe-print-center-perma-spams-menubar/33385",
+   "title": "Tahoe Print Center perma-spams menubar",
+   "site": "TidBITS Talk",
+   "date": "2026-05-01",
+   "adds": "Users compare a print icon that stays in the menu bar. The thread does not name this process.",
+   "quote": "the icon disappears on its own roughly 10-15 seconds after the print job finishes",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-mt/guide/mac-help/mchl33bd189d/27/mac/27",
+   "title": "Manage printers and print jobs with Print Center on Mac",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's guide to the parent app on macOS 27. It does not mention the extension.",
+   "quote": "Print Center opens automatically when you send a print job to your printer",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

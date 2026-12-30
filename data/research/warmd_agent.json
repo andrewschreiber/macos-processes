@@ -1,0 +1,50 @@
+{
+ "slug": "warmd_agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Per-user helper for warmd, the system daemon that controls caches used during startup and login. Apple's Mac OS X 10.6 manual says it sends file warming requests to warmd.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as an agent for the logged-in user, not as root. The specific description comes from Apple's 2009 manual page. The current manual page, dated 2013, only calls it a general helper tool with no options and says users should not run it manually. Its exact work in macOS 27 is not publicly described.",
+ "features": [
+  "Startup and login"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in Mac OS X 10.6, whose manual page said it sends file warming requests to warmd. By OS X 10.9 the manual page had been reduced to \"general helper tool\".",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "http://www.manpagez.com/man/8/warmd_agent/osx-10.6.php",
+   "title": "man page warmd_agent section 8 (Mac OS X 10.6)",
+   "site": "manpagez.com",
+   "date": "2009-09-17",
+   "adds": "Copy of the older Apple manual page, which states the purpose that the current page leaves out.",
+   "quote": "warmd_agent sends file warming requests to the warmd daemon.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/warm-daemon/td-p/204801",
+   "title": "warm daemon",
+   "site": "Jamf Nation",
+   "date": "2018-05-11",
+   "adds": "An admin asks about warmd. A reply describes how it waits for requests from warmd_agent around login.",
+   "quote": "While performing this work, warmd also listens for warming requests from its associated launch agent, warmd_agent.",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "slug": "notificationcenter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows notifications on the Mac and runs Notification Center, the panel with missed notifications and widgets that opens from the date and time in the menu bar.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as an agent for the logged-in user and keeps it alive, so it comes back after it quits. Its entitlements include widget rendering, Focus and Do Not Disturb state, and input for notification summaries. A separate daemon, usernoted, was seen working with the notification database. Apple's man page says that users should not run NotificationCenter manually.",
+ "features": [
+  "Notification Center",
+  "Notification banners and alerts",
+  "Desktop widgets",
+  "Focus and Do Not Disturb",
+  "System Settings > Notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "Widgets on the desktop. A user of macOS 26 reported high CPU use while desktop widgets were active.",
+   "basis": "reported",
+   "source_url": "https://discussions-jp-prz.apple.com/thread/256197376"
+  },
+  {
+   "trigger": "The widget extension of the third-party app Stats. A user on macOS 26.2 reported steady high CPU use in NotificationCenter, even with no Stats widgets added.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/2901"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Hide desktop widgets: open System Settings > Desktop & Dock > Widgets and clear the desktop checkbox next to Show Widgets. Then see if the CPU use drops.",
+   "risk": "Widgets no longer show on the desktop.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  },
+  {
+   "step": "If you use the Stats app, turn off its system widgets updates option, or quit Stats. Two users reported that one of these lowered the CPU use.",
+   "risk": "Stats widgets stop updating. If you quit Stats, its menu bar readings are gone too.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/2901"
+  },
+  {
+   "step": "If the panel is frozen, run killall NotificationCenter in Terminal. The process starts again by itself.",
+   "risk": "Banners and widgets may vanish for a moment. This does not remove the cause, so the freeze can return.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/"
+  }
+ ],
+ "setting": "No single switch for the whole process was found. Turn off notifications for each app in System Settings > Notifications. Hide desktop widgets in System Settings > Desktop & Dock > Widgets.",
+ "breaks": [
+  {
+   "what": "Notifications are probably not displayed on screen, because this is the service that displays them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The Notification Center panel probably does not open from the date and time in the menu bar.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Widgets on the desktop and in Notification Center probably disappear, because this process holds the widget rendering entitlement.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.usernoted/db2/db",
+   "note": "Notification database, reported at this path since macOS 15. It can hold the text of messages. Privacy prompts protect the folder. The folder name points to usernoted, not to this process.",
+   "source_url": "https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/"
+  },
+  {
+   "path": "/private/var/folders/.../com.apple.notificationcenter/db2/db",
+   "note": "Older location of the notification database, before macOS 15. A 2018 analysis found that usernoted accesses it.",
+   "source_url": "https://objective-see.org/blog/blog_0x2E.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > NotificationsEnabled",
+   "effect": "Turns notifications on or off for the app named in BundleIdentifier. macOS 10.15 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.notificationsettings.yaml"
+  },
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > ShowInNotificationCenter",
+   "effect": "Sets whether notifications from that app show in Notification Center.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.notificationsettings.yaml"
+  },
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > AlertType",
+   "effect": "Sets the alert style for that app: 0 for none, 1 for a temporary banner, 2 for a persistent banner.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.notificationsettings.yaml"
+  }
+ ],
+ "history": "macOS 15 moved the notification database from a temporary folder under /private/var/folders to a group container that privacy prompts protect.",
+ "cves": [
+  {
+   "id": "CVE-2025-43301",
+   "component": "Notification Center",
+   "impact": "An app may be able to access contact info related to notifications in Notification Center",
+   "fixed_in": "macOS Sequoia 15.7",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ie/125111"
+  },
+  {
+   "id": "CVE-2025-24142",
+   "component": "Notification Center",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122716"
+  },
+  {
+   "id": "CVE-2024-44292",
+   "component": "Notification Center",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/121564"
+  },
+  {
+   "id": "CVE-2024-44293",
+   "component": "Notification Center",
+   "impact": "A user may be able to view sensitive user information",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/121564"
+  },
+  {
+   "id": "CVE-2024-40838",
+   "component": "Notification Center",
+   "impact": "A malicious app may be able to access notifications from the user's device",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/exelban/stats/issues/2901",
+   "title": "WidgetsExtension causes high CPU in NotificationCenter even with no widgets configured",
+   "site": "GitHub",
+   "date": "2026-01-09",
+   "adds": "Process samples that show a layout loop, and a workaround from a second user.",
+   "quote": "causes NotificationCenter to consume 30-50% CPU continuously",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://envibagus.com/blog/fix-notification-center-macos",
+   "title": "Fix Broken Notification Center and Widgets on macOS Tahoe 26",
+   "site": "envibagus.com",
+   "date": "2026-02-26",
+   "adds": "One user's case of piled-up attachments and usernoted crashes. The steps permanently delete notification data and may reset widgets.",
+   "quote": "macOS never cleans up old notification attachments. The folder grows forever.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://objective-see.org/blog/blog_0x2E.html",
+   "title": "Objective-See blog: message contents in the notification database",
+   "site": "Objective-See",
+   "date": "2018-05-08",
+   "adds": "Shows how message text stays in the notification database, and which daemon accesses it.",
+   "quote": "appears to contain the notifications, including their contents",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/",
+   "title": "Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia",
+   "site": "9to5Mac",
+   "date": "2024-09-01",
+   "adds": "Explains what the database holds and how macOS 15 protects it.",
+   "quote": "macOS temporarily keeps a log of every notification received in a single plaintext database.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/",
+   "title": "What to Do if Notification Center Keeps Freezing or Won't Work on Mac",
+   "site": "macReports",
+   "date": "2021-05-27",
+   "adds": "Names third-party window and menu bar apps that users linked to freezes.",
+   "quote": "Find the “Notification Center” process under the Process Name list.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

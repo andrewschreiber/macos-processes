@@ -1,0 +1,85 @@
+{
+ "slug": "usernoted",
+ "pairs": [
+  [
+   "The Notification Center daemon. It runs in the background for each logged-in user and provides notification services to apps and the system.",
+   "The Notification Center daemon, which provides notification services to apps and the system for each logged-in user."
+  ],
+  [
+   "launchd starts it at login as a user agent and keeps it alive. Its launchd job registers the services for app notifications, remote (push) notifications, notification preferences and the Dock. Its entitlements also cover Do Not Disturb state, contacts and Apple push connections. Apple's man page says it has no options and that users should not run it manually.",
+   "launchd starts it at login as a user agent, and its job registers services for app and remote (push) notifications, notification preferences and the Dock. Its entitlements also cover Do Not Disturb state and contacts, and Apple's man page says it has no options and that users should not run it manually."
+  ],
+  [
+   "In macOS 15 Sequoia, Apple moved the notification database from the per-user temporary folder to a group container named group.com.apple.usernoted, which privacy controls protect. Security research from 2018 already shows usernoted using the older database.",
+   "macOS 15 Sequoia moved the notification database from the per-user temporary folder to the privacy-protected group container group.com.apple.usernoted. Security research from 2018 already shows usernoted using the older database."
+  ],
+  [
+   "One user's check: compare the process's total CPU time (ps -o time= -p PID) twice, 10 seconds apart. Almost no change means it is idle. In that report, a runaway usernoted became busy again within seconds of a restart, and a reboot did not help.",
+   "One user's check: compare total CPU time (ps -o time= -p PID) twice, 10 seconds apart; almost no change means idle. In that report, a runaway usernoted was busy again within seconds of a restart, and a reboot did not help."
+  ],
+  [
+   "Probably receives remote notifications through Apple Push Notification service. It has the entitlement to start push connections, links ApplePushService and registers a remote notification service. No source found lists the hosts it contacts itself.",
+   "Probably receives remote notifications through Apple Push Notification service: it has the entitlement to start push connections and links ApplePushService. No source found lists the hosts it contacts itself."
+  ],
+  [
+   "An app with repeating scheduled notifications but denied notification permission. On macOS 26, one user traced constant high CPU to a loop that computed the next delivery date for such notifications.",
+   "An app has repeating scheduled notifications but denied notification permission. On macOS 26, one user traced constant high CPU to a loop computing their next delivery date."
+  ],
+  [
+   "Find the app behind the load. Run: /usr/bin/log show --predicate 'process == \"usernoted\"' --info --last 5m. Look for one bundle ID that repeats heavily, especially with authorizationStatus: Denied.",
+   "Run: /usr/bin/log show --predicate 'process == \"usernoted\"' --info --last 5m. Look for one bundle ID that repeats heavily, especially with authorizationStatus: Denied."
+  ],
+  [
+   "Read-only. The output is long and can include normal Do Not Disturb entries, so a repeated app is a lead, not proof.",
+   "Read-only. Output is long and can include normal Do Not Disturb entries, so a repeated app is a lead, not proof."
+  ],
+  [
+   "Remove the app that repeats in the log. One user deleted the app at fault (Timelines), and usernoted dropped to idle at once, without a reboot or a database wipe.",
+   "Remove the app that repeats in the log. One user deleted Timelines, and usernoted went idle at once, without a reboot or a database wipe."
+  ],
+  [
+   "You lose the app and possibly its local data. Export or back up the data first.",
+   "Loses the app and possibly its local data; export or back up first."
+  ],
+  [
+   "App and system notifications would probably not be delivered or listed in Notification Center. launchd is set to keep the process alive, so it normally comes back after it quits.",
+   "Notifications would probably not be delivered or listed in Notification Center. launchd normally restarts the process after it quits."
+  ],
+  [
+   "Notification Center can freeze when usernoted is overloaded, according to a user on macOS 15.7.",
+   "Notification Center can freeze when usernoted is overloaded, according to one macOS 15.7 user."
+  ],
+  [
+   "SQLite database of notifications on macOS 15 and later. It can hold messages from apps such as iMessage and Slack. Privacy controls (TCC) protect the folder.",
+   "SQLite notification database on macOS 15 and later, protected by privacy controls (TCC). It can hold messages from apps such as iMessage and Slack."
+  ],
+  [
+   "Older location of the notification database, seen in 2018 research.",
+   "Older notification database location, seen in 2018 research."
+  ],
+  [
+   "Notification preferences: which apps are set up for notifications, and their alert style.",
+   "Lists which apps are set up for notifications, and their alert style."
+  ],
+  [
+   "Sets the alert style for the app. Apple's deployment guide lists the choices as None, Banner and Modal alert.",
+   "Sets the app's alert style: None, Banner or Modal alert, per Apple's deployment guide."
+  ],
+  [
+   "Explains why the notification database moved and what protects it now.",
+   "Explains why the database moved and what protects it now."
+  ],
+  [
+   "Describes the database tables, fields and timestamp format for forensic work.",
+   "Describes the database tables, fields and timestamp format for forensics."
+  ],
+  [
+   "Early research that shows usernoted opening the database and what notifications leave on disk.",
+   "Early research on usernoted opening the database and what notifications leave on disk."
+  ],
+  [
+   "Shows the error a developer gets when an app loses its connection to the user notification service. No replies.",
+   "Shows the error when an app loses its connection to the user notification service. No replies."
+  ]
+ ]
+}

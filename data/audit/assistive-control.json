@@ -1,0 +1,48 @@
+{
+ "slug": "assistive-control",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the Switch Control panel is on screen and nobody needs it, turn Switch Control off in its settings, or close the panel. Risk: A person who relies on switches loses that way of controlling the Mac.",
+   "url": "https://support.apple.com/guide/mac-help/mh43181/mac",
+   "verdict": "supported",
+   "why": "The page says: \"You can turn Switch Control off in Switch Control settings, or by closing the Switch Control panel.\" The risk is not stated on the page, but it follows directly from turning the feature off.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/com.apple.AssistiveControl/: Custom panels, stored as bundles with the .ascconfig extension. Reported on macOS Mojave in 2019, not confirmed for newer versions.",
+   "url": "https://nshipster.com/accessibility-keyboard/",
+   "verdict": "supported",
+   "why": "The page, published 2019-08-12, says that on macOS Mojave custom panels are found in ~/Library/Application Support/com.apple.AssistiveControl/ in bundles with a .ascconfig file extension.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS Accessibility Keyboard\" (2019-08-12) is about this process (score 1/2). Shows the custom panel file format, with example panels that run AppleScript. Quote: ~/Library/Application Support/com.apple.AssistiveControl/ directory in bundles with a .ascconfig file extension",
+   "url": "https://nshipster.com/accessibility-keyboard/",
+   "verdict": "supported",
+   "why": "The quote and date match. The article covers the Accessibility Keyboard in depth, explains the panel bundle format, and gives example buttons with AppleScript code. It mentions the process only through the folder path, and the description does not claim otherwise.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

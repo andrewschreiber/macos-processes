@@ -1,0 +1,85 @@
+{
+ "slug": "wifianalyticsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects Wi-Fi diagnostic data. Logs also show it judging connection health and asking the Mac to rejoin the Wi-Fi network after DNS trouble.",
+ "summary_basis": "reported",
+ "role": "It is a root daemon that launchd starts on demand. In user logs from February 2025, launchd spawned it after airportd opened a connection to its Mach service. In the same logs, a recovery engine inside it recommended \"Reassoc\" for DNS symptoms and then triggered a Wi-Fi reassociation. It links Apple's WiFiAnalytics, CoreAnalytics and Core ML frameworks, but no Apple document describing its purpose was found.",
+ "features": [
+  "Wi-Fi"
+ ],
+ "busy": [
+  {
+   "trigger": "airportd connects to its Mach service, and launchd starts it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/773863"
+  },
+  {
+   "trigger": "DNS trouble on the Wi-Fi link makes it check the connection and decide whether to reassociate.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/773873"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/root/Library/Application Support/com.apple.wifianalyticsd/WiFiNetworkStoreModel.sqlite",
+   "note": "Path from an iOS forensics list, not confirmed on macOS. A forensic parser reads network names and geotags with coordinates and BSSIDs from this store.",
+   "source_url": "https://github.com/RealityNet/iOS-Forensics-References/blob/main/README.md"
+  },
+  {
+   "path": "/root/Library/Application Support/com.apple.wifianalyticsd/DeviceAnalyticsModel.sqlite",
+   "note": "Path from the same iOS forensics list, not confirmed on macOS. The list does not describe its contents.",
+   "source_url": "https://github.com/RealityNet/iOS-Forensics-References/blob/main/README.md"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/773863",
+   "title": "[MacOS] regular disconnections in enterprise network",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "Logs show airportd starting it. The poster says killing and disabling it did not help. Apple's reply gives no cause.",
+   "quote": "Killing and disabling wifianalyticsd does not help - the process is being spawned by launchd on airportd request",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/773873",
+   "title": "MacOS regular wireless network disconnections",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "Duplicate post by the same author, with extra log lines showing the reassociation request itself.",
+   "quote": "SDNS: Recommendation - kSymptomsdDPSReassoc, triggering reassoc wiith reason ReassociateOnDNSSymptoms",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/abrignoni/iLEAPP/blob/main/scripts/artifacts/wifiNetworkStoreModel.py",
+   "title": "wifiNetworkStoreModel.py",
+   "site": "GitHub (iLEAPP)",
+   "date": "2026-12-21",
+   "adds": "For forensic examiners: which tables and fields the network store holds, and the limits of reading them.",
+   "quote": "*/Library/Application Support/com.apple.wifianalyticsd/WiFiNetworkStoreModel.sqlite*",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

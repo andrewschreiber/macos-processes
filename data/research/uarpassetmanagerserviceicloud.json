@@ -1,0 +1,27 @@
+{
+ "slug": "uarpassetmanagerserviceicloud",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches firmware update files for accessories from Apple's iCloud servers, on behalf of the UARPAssetManager framework.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private UARPAssetManager framework. An Apple patent describes UARP, the Universal Accessory Restore Protocol, as an application protocol for accessory firmware updates. This service links CloudKit and has iCloud and network client entitlements, which suggests that it handles the iCloud side of getting those files. No Apple page or independent write-up that names this process was found.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Accessory firmware updates that are delivered through iCloud would probably not be found or downloaded by this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's CloudKit servers to look for and download accessory firmware. This is inferred from its CloudKit framework link and its iCloud and network client entitlements. The exact hosts are not known.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

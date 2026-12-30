@@ -1,0 +1,65 @@
+{
+ "slug": "gamepolicyd",
+ "pairs": [
+  [
+   "Runs Game Mode on the Mac. It watches for running games and adjusts system resources so the game gets priority over background work.",
+   "Runs Game Mode, watching for running games and giving them priority over background work for system resources."
+  ],
+  [
+   "It is a launchd daemon that runs as root, and its man page says users should not launch it manually. A companion process, GamePolicyAgent, assists it and manages the user interface parts. A 2023 log analysis on macOS Sonoma found that it works with RunningBoard, which marks some services as critical to Game Mode and holds back other background services. Log excerpts from 2026 show it labeling an app as a game from the category or the LSSupportsGameMode key in the app's Info.plist.",
+   "This launchd daemon runs as root, should not be launched manually according to its man page, and is assisted by GamePolicyAgent, which manages the user interface parts. A 2023 log analysis on macOS Sonoma found that it works with RunningBoard, which marks some services as critical to Game Mode and holds back others, and 2026 log excerpts show it labeling an app as a game from the category or LSSupportsGameMode key in its Info.plist."
+  ],
+  [
+   "The man page says gamepolicyd first appeared in macOS 14.0. Game Mode on the Mac requires Apple silicon and macOS Sonoma 14 or later.",
+   "First appeared in macOS 14.0, according to its man page. Game Mode requires Apple silicon and macOS Sonoma 14 or later."
+  ],
+  [
+   "Per game only, while it is in full screen. macOS 26 or later: Command-Esc, then Settings in Game Overlay, then Game Mode. macOS 14 and 15: Game menu in the menu bar, then Turn Game Mode Off.",
+   "Per game, only in full screen. macOS 26 or later: Command-Esc, Settings in Game Overlay, Game Mode. macOS 14 and 15: Game menu in the menu bar, Turn Game Mode Off."
+  ],
+  [
+   "A game enters full screen, which turns Game Mode on. Quitting the game turns it off.",
+   "A game enters full screen, turning Game Mode on, or quits, turning it off."
+  ],
+  [
+   "An app that declares itself a game in its Info.plist comes to the front, even if it is only a tool. This was logged on macOS 27.2.",
+   "An app that declares itself a game in its Info.plist comes to the front, even if it is only a tool (logged on macOS 27.2)."
+  ],
+  [
+   "To turn Game Mode off for one game on macOS 26 or later, press Command-Esc in the full-screen game, click Settings in Game Overlay, then click Game Mode.",
+   "To turn Game Mode off for one game on macOS 26 or later, press Command-Esc in full screen, click Settings in Game Overlay, then Game Mode."
+  ],
+  [
+   "The game loses its CPU and GPU priority and the lower Bluetooth latency. Game Mode stays off for that game until you turn it on again.",
+   "The game loses CPU and GPU priority and lower Bluetooth latency until you turn Game Mode on again."
+  ],
+  [
+   "If you build an app that is wrongly treated as a game, use a non-game LSApplicationCategoryType and set LSSupportsGameMode to false in its Info.plist.",
+   "If your own app is wrongly treated as a game, set a non-game LSApplicationCategoryType and set LSSupportsGameMode to false in its Info.plist."
+  ],
+  [
+   "The app no longer gets Game Mode. The reporter notes that a Mac may remember the earlier game label, so Game Mode may need to be turned off once for the app.",
+   "The app loses Game Mode. The reporter notes that a Mac may remember the earlier label, so Game Mode may need to be turned off once for the app."
+  ],
+  [
+   "Game Mode would probably not turn on, so games would not get its CPU and GPU priority or its lower Bluetooth latency for controllers and AirPods.",
+   "Game Mode would probably not turn on, so games would lack CPU and GPU priority and lower Bluetooth latency for controllers and AirPods."
+  ],
+  [
+   "Traces crackling audio in Chrome to an app wrongly labeled as a game, with logs and the developer's fix.",
+   "Traces crackling Chrome audio to an app wrongly labeled as a game, with logs and the developer's fix."
+  ],
+  [
+   "Apple's requirements and its steps to turn Game Mode on or off in each macOS version.",
+   "Apple's requirements and steps to turn Game Mode on or off in each macOS version."
+  ],
+  [
+   "Logs show Game Mode paused behind a locked screen and on once the screen was unlocked.",
+   "Logs show Game Mode paused behind a locked screen and on after unlocking."
+  ],
+  [
+   "Explains how a developer detects Game Mode changes from the unified log.",
+   "Explains detecting Game Mode changes from the unified log."
+  ]
+ ]
+}

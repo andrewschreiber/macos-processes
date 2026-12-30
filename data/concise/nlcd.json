@@ -1,0 +1,45 @@
+{
+ "slug": "nlcd",
+ "pairs": [
+  [
+   "Background service for Network Link Conditioner, Apple's developer tool that makes a Mac's network slow or unreliable on purpose for testing.",
+   "Background service for Network Link Conditioner, Apple's developer tool that deliberately slows or degrades a Mac's network for testing."
+  ],
+  [
+   "nlcd runs as root and is started by launchd. It offers the Mach service com.apple.NetworkLinkConditioner. It links the PacketFilter framework and holds the com.apple.pf.allow entitlement, so it probably applies the limits through the macOS packet filter. Its man page says it has no configuration options and should not be run manually.",
+   "Started by launchd as root, it links the PacketFilter framework and holds the com.apple.pf.allow entitlement, so it probably applies the limits through the macOS packet filter. Its man page says it has no configuration options and should not be run manually."
+  ],
+  [
+   "System Settings > Network Link Conditioner > off. The pane is present only if it was installed from Additional Tools for Xcode.",
+   "System Settings > Network Link Conditioner > off. Present only if installed from Additional Tools for Xcode."
+  ],
+  [
+   "If the whole Mac has a slow or lossy network after testing, open the Network Link Conditioner pane in System Settings and turn its switch off.",
+   "If the whole Mac's network stays slow or lossy after testing, turn off Network Link Conditioner in System Settings."
+  ],
+  [
+   "Ends the simulated network condition, so any test in progress is no longer valid.",
+   "Invalidates any test in progress."
+  ],
+  [
+   "If the conditioner stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package. Apple fixed the macOS Sierra failure this way.",
+   "If it stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package, as Apple did to fix the macOS Sierra failure."
+  ],
+  [
+   "Replaces the installed pane. A newer package may not fix every failure.",
+   "Replaces the installed pane; may not fix every failure."
+  ],
+  [
+   "Network Link Conditioner would probably be unable to apply its simulated network conditions.",
+   "Network Link Conditioner probably could not apply its simulated conditions."
+  ],
+  [
+   "Apple support explains why the tool can break after a major macOS upgrade.",
+   "Apple support explains why major macOS upgrades can break the tool."
+  ],
+  [
+   "Shows where to get the Mac tool and compares it with a Simulator-only option.",
+   "Shows where to get the Mac tool and compares a Simulator-only option."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "homewidgetintentsextension",
+ "pairs": [
+  [
+   "This is an app extension that ships with macOS in the iOSSupport part of the system, and its signing identifier belongs to Apple's Home app. It links the App Intents framework and private Home frameworks, and it holds the HomeKit entitlement. That fits a helper that carries out widget actions and supplies widget settings, but no Apple page found describes the process by name. It has no launchd job of its own.",
+   "This app extension ships in the iOSSupport part of macOS, has a signing identifier belonging to Apple's Home app, links App Intents and private Home frameworks, and holds the HomeKit entitlement. That fits a helper that also supplies widget settings, but no Apple page found describes it by name, and it has no launchd job of its own."
+  ],
+  [
+   "Home widgets would probably stop responding to clicks or lose their configuration options. Whether other Home features depend on it is not known.",
+   "Home widgets would probably stop responding to clicks or lose their configuration options; effects on other Home features are not known."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "mobilerepaird",
+ "pairs": [
+  [
+   "Probably checks whether parts such as the battery, display and lid angle sensor are genuine and correctly repaired, and supports the parts and service notices on a Mac.",
+   "Probably checks whether parts such as the battery, display and lid angle sensor are genuine and correctly repaired."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and starts when its job loads. It links Apple's CoreRepairCore and CoreRepairKit frameworks, and its entitlements cover repair attestation, battery health state, follow-up items and user notifications. A developer who examined the launchd job reports that it matches Apple battery, display and lid angle sensor parts. No Apple page found names this process, so its link to Parts & Service is an inference.",
+   "This launchd agent runs as the logged-in user, starts when its job loads, links CoreRepairCore and CoreRepairKit, and has entitlements for repair attestation, battery health state, follow-up items and user notifications. A developer who examined the job reports that it matches Apple battery, display and lid angle sensor parts; no Apple page found names the process, so its link to Parts & Service is an inference."
+  ],
+  [
+   "Probably the notifications about unknown or unfinished parts after a repair. No source found has tested this on a Mac.",
+   "Probably notifications about unknown or unfinished parts after a repair; no source found has tested this on a Mac."
+  ],
+  [
+   "Crash analysis on build 26C62 in an unofficial project that runs macOS on PCs. It does not describe normal Macs.",
+   "Crash analysis on build 26C62 from an unofficial project that runs macOS on PCs, not normal Macs."
+  ],
+  [
+   "Explains part statuses, notifications and supported Macs for the probably related feature. It does not name the process.",
+   "Explains part statuses, notifications and supported Macs for the probably related feature, without naming the process."
+  ]
+ ]
+}

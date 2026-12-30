@@ -1,0 +1,41 @@
+{
+ "slug": "reversetemplated",
+ "pairs": [
+  [
+   "Analyzes content that suggestd passes to it, to help detect events for the Found in Apps feature.",
+   "Analyzes content from suggestd to help detect events for Found in Apps."
+  ],
+  [
+   "It is a helper to suggestd, not an app that you open. launchd runs it as an agent for the logged-in user, under the job com.apple.reversetemplated. The program is part of Apple's private CoreSuggestions framework.",
+   "launchd runs it as an agent for the logged-in user, under the job com.apple.reversetemplated. It is part of Apple's private CoreSuggestions framework."
+  ],
+  [
+   "Its man page is dated June 26, 2017. A copy from macOS Mojave has the same description as the one in macOS 27.3.",
+   "Its man page, dated June 26, 2017, has the same description in macOS Mojave and macOS 27.3."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. No source found says what it connects to or why.",
+   "Its entitlements allow outgoing connections, but no source found says to what or why."
+  ],
+  [
+   "Probably a large amount of new content for suggestd to pass on for event detection. No source found confirms a specific trigger for the high CPU use that users report.",
+   "Probably a large amount of new content from suggestd. No source found confirms a specific trigger for the high CPU use that users report."
+  ],
+  [
+   "Detection of events in app content, and so some suggested events in Calendar, would probably stop or become less complete.",
+   "Event detection in app content, and so some suggested events in Calendar, would probably stop or become less complete."
+  ],
+  [
+   "A user reports very high CPU use with no obvious app that triggers it.",
+   "A user reports very high CPU use with no obvious trigger app."
+  ],
+  [
+   "Another user report of high CPU use, on a MacBook.",
+   "Another user reports high CPU use on a MacBook."
+  ],
+  [
+   "An older thread about the process quitting, not about high CPU use.",
+   "An older thread about the process quitting, not high CPU use."
+  ]
+ ]
+}

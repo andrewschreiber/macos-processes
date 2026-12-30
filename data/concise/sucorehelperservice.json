@@ -1,0 +1,13 @@
+{
+ "slug": "sucorehelperservice",
+ "pairs": [
+  [
+   "Probably a helper for Apple's software update code. It is an XPC service inside the private SoftwareUpdateCore framework.",
+   "Probably a helper for Apple's software update code, an XPC service inside the private SoftwareUpdateCore framework."
+  ],
+  [
+   "It has no launchd job of its own, so it probably starts when a process that uses SoftwareUpdateCore asks for it. Its entitlements cover access to asset types, read access to stored OS eligibility data, and an Apple Intelligence availability service. This suggests that it looks up assets and feature eligibility for update code. No public source that describes its exact task was found.",
+   "It has no launchd job, so it probably starts on request from a process that uses SoftwareUpdateCore. Its entitlements (asset types, read access to stored OS eligibility data, an Apple Intelligence availability service) suggest that it looks up assets and feature eligibility, but no public source describing its exact task was found."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "com.apple.photos.imageconversionservice",
+ "pairs": [
+  [
+   "Probably converts photos between image formats in the background for the Photos app, for example making JPEG versions of HEIC pictures.",
+   "Probably converts images between formats in the background for Photos, for example HEIC pictures to JPEG."
+  ],
+  [
+   "It is an XPC service inside Apple's private MediaConversionService framework, and no launchd job was found for it. It runs in the app sandbox, with entitlements that cover Photos libraries. It links Apple's image frameworks, such as ImageIO, CoreImage and CMPhoto. A user on Apple's forum says it makes previews for the Media Browser in a more compatible format.",
+   "This sandboxed XPC service in Apple's private MediaConversionService framework has entitlements covering Photos libraries and links ImageIO, CoreImage and CMPhoto; no launchd job was found. A user on Apple's forum says it makes more compatible previews for the Media Browser."
+  ],
+  [
+   "Many photos were recently imported from an iPhone. A user on macOS Ventura 13.3.1 saw high CPU use after this.",
+   "Many photos were recently imported from an iPhone, as one user on macOS Ventura 13.3.1 saw."
+  ],
+  [
+   "A photo was edited in Photos. One user says the service starts after a single edit and can run for hours after Photos quits.",
+   "A photo was edited; one user says a single edit starts it and it can run for hours after Photos quits."
+  ],
+  [
+   "RAW images are in use. One user reports very high memory use that pushes the Mac into swap.",
+   "RAW images are in use; one user reports very high memory use that causes swapping."
+  ],
+  [
+   "macOS was upgraded. One user saw constant high CPU use afterward, together with photolibraryd and photoanalysisd.",
+   "macOS was upgraded; one user then saw constant high CPU use, also from photolibraryd and photoanalysisd."
+  ],
+  [
+   "Quit Photos. If memory use stays very high, force quit this process in Activity Monitor. One user does this when RAW images trigger the problem.",
+   "Quit Photos. If memory use stays very high, force quit this process in Activity Monitor, as one user does with RAW images."
+  ],
+  [
+   "A conversion in progress is probably lost. The work may start again later, so this may not last.",
+   "Probably loses the conversion in progress; the work may start again later."
+  ],
+  [
+   "Photos would probably be unable to make converted copies of images, such as JPEG versions of HEIC pictures.",
+   "Photos probably could not make converted copies, such as JPEG versions of HEIC pictures."
+  ],
+  [
+   "Temporary working folder. A user saw files appear here and vanish a second later, over and over. A forum reply advises looking only and deleting nothing.",
+   "Temporary working folder where a user saw files repeatedly appear and vanish a second later. A forum reply advises only looking and deleting nothing."
+  ],
+  [
+   "A Ventura 13.3.1 user describes high CPU use and constant changes in the temporary folder after an iPhone import.",
+   "A Ventura 13.3.1 user describes high CPU use and constant temporary folder changes after an iPhone import."
+  ],
+  [
+   "Users discuss its purpose, including JPEG versions of HEIC files made for the Media Browser.",
+   "Users discuss its purpose, including JPEGs made from HEIC files for the Media Browser."
+  ],
+  [
+   "Users compare heavy CPU use on a new MacBook Pro, including one case with iCloud Photos off.",
+   "Users compare heavy CPU use on a new MacBook Pro, one with iCloud Photos off."
+  ],
+  [
+   "Shows the service busy at the same time as two other Photos processes after an upgrade.",
+   "Shows it busy alongside two other Photos processes after an upgrade."
+  ]
+ ]
+}

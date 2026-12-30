@@ -1,0 +1,61 @@
+{
+ "slug": "promotedcontentd",
+ "pairs": [
+  [
+   "Probably fetches the ads Apple shows in its own apps, such as the App Store and News, and handles ad metrics and install attribution.",
+   "Probably fetches ads for Apple's own apps, such as the App Store and News, and handles ad metrics and install attribution."
+  ],
+  [
+   "It is an Apple launch agent that runs as the logged-in user. Its launchd job registers services named for promoted content, metrics, attribution, signing and an identifier manager. It links Apple's AdServices, AdCore and LimitAdTracking frameworks. Apple has no man page for it, so its exact duties are inferred from these names.",
+   "This Apple launch agent runs as the logged-in user and links the AdServices, AdCore and LimitAdTracking frameworks. It has no man page, so its duties are inferred from those names and its launchd services for promoted content, metrics, attribution, signing and an identifier manager."
+  ],
+  [
+   "It appears in a user's system log from a macOS 11 Big Sur beta, posted in August 2020. A Little Snitch user reported that its code identifier changed from com.apple.promotedcontentd to com.apple.ap.promotedcontentd around macOS 13.4.",
+   "It appears in a user's macOS 11 Big Sur beta log posted in August 2020. A Little Snitch user reported that its code identifier changed from com.apple.promotedcontentd to com.apple.ap.promotedcontentd around macOS 13.4."
+  ],
+  [
+   "System Settings > Privacy & Security > Apple Advertising > Personalized Ads. This turns off ad personalization only. Apple says it may not decrease the number of ads. No source found says that it stops the process.",
+   "System Settings > Privacy & Security > Apple Advertising > Personalized Ads turns off ad personalization only. Apple says it may not decrease the number of ads, and no source found says it stops the process."
+  ],
+  [
+   "Developers linked its crashes to blocked or failed connections to iadsdk.apple.com. Probably this is where it requests ads. A Little Snitch user on macOS 13.4 also reported a connection attempt to device-config.pcms.apple.com. No Apple page found explains either host.",
+   "It probably requests ads from iadsdk.apple.com; developers linked its crashes to blocked or failed connections there. A Little Snitch user on macOS 13.4 also reported a connection attempt to device-config.pcms.apple.com. No Apple page found explains either host."
+  ],
+  [
+   "Repeated crashes of the copy inside the Xcode iOS Simulator. Developers saw this on macOS 13.4.1 with Xcode 14.3.1. One tied each crash to a DNS blocker stopping iadsdk.apple.com.",
+   "Developers saw repeated crashes of the Xcode iOS Simulator copy on macOS 13.4.1 with Xcode 14.3.1. One tied each crash to a DNS blocker stopping iadsdk.apple.com."
+  ],
+  [
+   "Your blocker will no longer stop Apple ad requests to that host. The thread does not confirm that this ends the crashes.",
+   "Allows Apple ad requests to that host; the thread does not confirm that this ends the crashes."
+  ],
+  [
+   "One developer stopped the repeated crashes by adding a local DNS record that points iadsdk.apple.com to 127.0.0.1.",
+   "One developer stopped the crashes with a local DNS record pointing iadsdk.apple.com to 127.0.0.1."
+  ],
+  [
+   "Ad requests to that host fail on every device that uses that DNS server. Only one person reported success, and Apple did not comment.",
+   "Ad requests to that host fail on every device using that DNS server. Only one person reported success; Apple did not comment."
+  ],
+  [
+   "Ads in Apple's own apps, and the reporting of ad views and installs, would probably fail.",
+   "Ads in Apple's own apps and reporting of ad views and installs would probably fail."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system limits Apple personalized advertising. macOS 12 or later, not available with User Enrollment. Apple does not say that it stops this process.",
+   "In the com.apple.applicationaccess payload, false limits Apple personalized advertising. It requires macOS 12 or later and is not available with User Enrollment. Apple does not say it stops this process."
+  ],
+  [
+   "Shows the crash type, the path of the Simulator copy, and one developer's DNS workaround.",
+   "Shows the crash type, the Simulator copy's path, and one developer's DNS workaround."
+  ],
+  [
+   "Early log lines show the process failing sandbox setup and launchd restarting it on a Big Sur beta.",
+   "Big Sur beta log lines show the process failing sandbox setup and launchd restarting it."
+  ],
+  [
+   "Apple explains which apps show ads, what data it receives, and which settings apply. It does not name the process.",
+   "Apple explains which apps show ads, what data it receives, and which settings apply, without naming the process."
+  ]
+ ]
+}

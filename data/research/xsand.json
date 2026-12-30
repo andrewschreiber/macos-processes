@@ -1,0 +1,124 @@
+{
+ "slug": "xsand",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Xsan file system management daemon. It provides services for Xsan, Apple's file system for sharing storage volumes between Macs on a storage area network.",
+ "summary_basis": "documented",
+ "role": "The man page says xsand has no configuration options and that one should not run it manually. launchd runs it as root through the com.apple.xsan job and keeps it alive. The related admin tool is xsanctl, which creates and administers Xsan networks and mounts volumes. An old Apple article names xsand and fsmpm as the two processes to look for when an Xsan client does not work.",
+ "features": [
+  "Xsan shared volumes",
+  "Quantum StorNext volumes mounted on a Mac",
+  "The xsanctl command"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an Xsan volume did not mount at startup, an administrator can mount it with: xsanctl mount VolumeName. Apple's article covers El Capitan and Sierra.",
+   "risk": "This mounts the volume for now. It does not fix the cause of the failure at startup.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/HT205706"
+  },
+  {
+   "step": "On a client that does not connect, check in Terminal that the hidden file .auth_secret exists in /Library/Preferences/Xsan. Apple's archived article, for Lion and Mountain Lion, says to copy a missing file from a working client or controller, then restart.",
+   "risk": "The file is a SAN secret, so copy it only over a trusted path. The advice is old and may not match current macOS.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ae/101152"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Xsan and StorNext volumes: mounting and SAN management on this Mac would be affected. Ordinary local disks do not use Xsan.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/Xsan/fsnameservers",
+   "note": "Xsan configuration: the list of file system name server coordinators for the SAN. Apple's page does not say which process reads it.",
+   "source_url": "https://support.apple.com/HT205333"
+  },
+  {
+   "path": "/Library/Preferences/Xsan/.auth_secret",
+   "note": "Hidden Xsan authentication secret. Apple documents this location for Lion and Mountain Lion.",
+   "source_url": "https://support.apple.com/en-ae/101152"
+  }
+ ],
+ "network": "Apple describes the traffic for Xsan as a whole, not for xsand alone. Clients exchange metadata with metadata controllers over Ethernet and move file data over Fibre Channel. Distributed LAN Client connections carry data over Ethernet instead.",
+ "mdm": [
+  {
+   "key": "com.apple.xsan",
+   "effect": "Configures the Mac as an Xsan client, with keys such as sanName, sanConfigURLs, fsnameservers, sanAuthMethod and sharedSecret. A Mac can have only one of these payloads.",
+   "source_url": "https://support.apple.com/HT205333"
+  },
+  {
+   "key": "com.apple.xsan.preferences: onlyMount, denyMount",
+   "effect": "Sets which Xsan or StorNext volumes the client tries to mount automatically at startup. An administrator can still mount the others with xsanctl.",
+   "source_url": "https://support.apple.com/HT205333"
+  },
+  {
+   "key": "com.apple.xsan.preferences: useDLC, preferDLC, denyDLC",
+   "effect": "Controls whether StorNext volumes are mounted over Ethernet with Distributed LAN Client.",
+   "source_url": "https://support.apple.com/HT205333"
+  }
+ ],
+ "history": "An Apple article about OS X Lion already names xsand. Since macOS Big Sur, the Xsan command-line management tools are built into macOS and macOS Server is no longer needed. macOS Server 5.12 removed the Xsan interface.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-la/101025",
+   "title": "Xsan volume may not mount, fsmpm may not run after migrating from Mac OS X v10.6 to OS X Lion",
+   "site": "support.apple.com",
+   "date": "2023-08-10",
+   "adds": "Apple's archived article that names xsand and gives the steps to enable Xsan after a migration to Lion.",
+   "quote": "Look in Activity Monitor, all processes, then filter for fsmpm and or xsand.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-us/HT205706",
+   "title": "If your Xsan volume doesn't automatically mount at startup",
+   "site": "support.apple.com",
+   "date": "2023-10-19",
+   "adds": "Covers startup mount failures on El Capitan and Sierra, including a way to delay Xsan startup.",
+   "quote": "If your Xsan volume doesn't automatically mount at startup",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/HT205333",
+   "title": "About Xsan configuration profiles",
+   "site": "support.apple.com",
+   "date": "2023-10-19",
+   "adds": "Describes every key in the two Xsan payloads for admins who set up clients by profile.",
+   "quote": "An Xsan payload configures an Xsan client system.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-ca/101843",
+   "title": "About Xsan in macOS Server 5.11.1 and macOS Server 5.12",
+   "site": "support.apple.com",
+   "date": "2025-03-21",
+   "adds": "Explains the move from macOS Server to the built-in xsanctl tool, and StorNext 7 compatibility.",
+   "quote": "With the Xsan command-line management tools built into macOS Big Sur and later, you no longer need macOS Server",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

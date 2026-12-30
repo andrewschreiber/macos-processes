@@ -1,0 +1,22 @@
+{
+ "slug": "swtransparencyd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apple Intelligence requests that need Private Cloud Compute may fail, because the device must match a server's software to the public transparency log before it sends data.",
+   "url": "https://security.apple.com/blog/private-cloud-compute/",
+   "verdict": "supported",
+   "why": "The page says user devices will send data only to PCC nodes that can cryptographically attest to running publicly listed software, with measurements that match a release in the public transparency log. The claim is marked as inferred and says 'may fail'. The page does not name swtransparencyd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

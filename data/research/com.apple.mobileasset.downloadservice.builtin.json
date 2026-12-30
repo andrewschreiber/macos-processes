@@ -1,0 +1,124 @@
+{
+ "slug": "com.apple.mobileasset.downloadservice.builtin",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably does the downloading for mobileassetd, the macOS service that fetches system assets such as Apple Intelligence models, Siri voices and software update parts.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileAssetDaemon framework. Log excerpts from a macOS 27.3 update show it starting download tasks and reporting their progress. In that case nsurlsessiond made the network connections and retried them. Its entitlements cover the protected MobileAsset storage, and it links Apple's streaming unzip frameworks, so it probably also unpacks what it downloads.",
+ "features": [
+  "Software Update",
+  "Apple Intelligence",
+  "Siri voices"
+ ],
+ "busy": [
+  {
+   "trigger": "A macOS update is downloading. Apple Intelligence models can be staged as part of the update.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  },
+  {
+   "trigger": "A configuration profile points model downloads at a dead address. The service then logs a stalled download again and again while the system retries.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  },
+  {
+   "trigger": "A new Mac or a fresh macOS virtual machine is still fetching system assets, such as Siri text-to-speech data.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/830210"
+  }
+ ],
+ "normal": "In one reported case, repeated \\\"[Progress]: Stalled\\\" log lines from this service, with a Software Update total that did not move for over 31 minutes, meant a blocked download. After the block was removed, staging finished in about 15 minutes.",
+ "fixes": [
+  {
+   "step": "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove that profile in Device Management, restart the Mac, then update again. In one report, removal without the restart left the download stuck.",
+   "risk": "The blocked models can download again and take up disk space. On a managed Mac, ask the administrator before you remove a profile.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  },
+  {
+   "step": "If the block came from the RemoveMacAI tool, run \"removemacai revert\", restart, and update. Its developer says to run \"removemacai off\" again afterward.",
+   "risk": "The update can download the models that the tool had removed. They stay until you remove them again.",
+   "basis": "reported",
+   "source_url": "https://github.com/omlahore/RemoveMacAI/issues/109"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Downloads of models, voices and other assets that macOS features need, if its connections are blocked.",
+   "basis": "reported",
+   "source_url": "https://kilobat.app/guides/what-is-mobileassetd"
+  },
+  {
+   "what": "macOS updates can stall when the model downloads that they stage cannot reach their server.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/AssetsV2/",
+   "note": "Storage for downloaded system assets, in one folder per asset type. One example is com_apple_MobileAsset_UAF_Siri_TextToSpeech.",
+   "source_url": "https://developer.apple.com/forums/thread/830210"
+  }
+ ],
+ "network": "It starts downloads of system assets. In a macOS 27.3 report, nsurlsessiond made the actual connections. We found no Apple list of the servers for this service.",
+ "mdm": [],
+ "history": "A diagnostic report from October 4, 2026 shows it running as root on macOS 27.0.1. We found no source that says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/jithin-sabu/purge-app/issues/570",
+   "title": "Confirmed (#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB",
+   "site": "GitHub",
+   "date": "2026-12-16",
+   "adds": "Log timeline of a stalled macOS 27.3 update, with the cause and what got it moving again.",
+   "quote": "DownloadService.Builtin repeatedly logged [Progress]: Stalled",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/omlahore/RemoveMacAI/issues/109",
+   "title": "Software Update stalls on the blocked model downloads during a macOS update",
+   "site": "GitHub",
+   "date": "2026-10-26",
+   "adds": "Several users' logs of the same stall, with staging timeouts and the developer's workaround.",
+   "quote": "com.apple.MobileAsset.DownloadService.Builtin [Progress]: Stalled",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/830210",
+   "title": "`mobileassetd` network activity",
+   "site": "Apple Developer Forums",
+   "date": "2026-06",
+   "adds": "For VM image builders: an Apple engineer says there is no central way to wait for all downloads.",
+   "quote": "mobileassetd is basically just handling the requests it gets",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://kilobat.app/guides/what-is-mobileassetd",
+   "title": "What is mobileassetd on a Mac? Why it downloads gigabytes and whether to block it",
+   "site": "Kilobat",
+   "date": "2026-11-01",
+   "adds": "A network monitor vendor's view of what the parent service downloads and what blocking it stops.",
+   "quote": "A helper named com.apple.MobileAsset.DownloadService.Builtin does downloads for it.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

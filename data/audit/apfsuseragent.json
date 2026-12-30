@@ -1,0 +1,113 @@
+{
+ "slug": "apfsuseragent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A new APFS container appears, for example when an APFS disk is connected. The agent then checks it for encrypted volumes.",
+   "url": "https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html",
+   "verdict": "supported",
+   "why": "The man page says the agent monitors IOKit notifications for new APFS containers and shows an unlock dialog if one has an encrypted volume. The connected disk is only an illustration.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "For Volume Hash Mismatch, reinstall macOS on the volume named in the notification. The man page gives this as the fix. Risk: Takes time, and you should back up first. Several users in Apple's developer forum say the message came back after a reinstall.",
+   "url": "https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html",
+   "verdict": "overstated",
+   "why": "The man page says reinstalling macOS on this volume will fix its integrity. It does not mention users whose message came back, and the Apple forum thread could not be opened to confirm that.",
+   "fix": "For Volume Hash Mismatch, reinstall macOS on the affected volume. The man page gives this as the fix.",
+   "risk": "Takes time, and you should back up first.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If Volume Hash Mismatch returns after a reinstall, have the memory tested. Some users traced the message to faulty RAM, and it stopped when they removed or replaced the bad module. Risk: Not every case was RAM. Many Macs have soldered memory that cannot be swapped.",
+   "url": "https://developer.apple.com/forums/thread/684276",
+   "verdict": "unreachable",
+   "why": "The Apple forum URL returned only a security verification page ending in 'Invalid connection', and a retry returned HTTP 429. No posts could be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "For Incompatible Features, update to a newer version of macOS. This may allow the device to mount. Risk: The man page says only that it may help. An older Mac may not support the newer version.",
+   "url": "https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html",
+   "verdict": "supported",
+   "why": "The man page says: 'Updating to a newer version of macOS may allow the device to mount.'",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 3,
+   "basis": "reported",
+   "claim": "To stop the password prompt for one volume, run: defaults write com.apple.APFSUserAgent \"VOLUME-UUID\" -dict-add DontUnlockVolume \"2099-12-31 23:59:59\". Use the UUID that diskutil info shows for that volume. Risk: Only hides the dialog. The volume stays locked until something else unlocks it. A Nix user reported that this stopped the prompt but did not solve the login problem behind it.",
+   "url": "https://github.com/DeterminateSystems/nix-installer/issues/1732",
+   "verdict": "supported",
+   "why": "The issue gives this defaults command with DontUnlockVolume and the 2099 date, and takes the UUID from diskutil info. A commenter says it suppresses the prompt but does not solve the login issue.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.APFSUserAgent (defaults domain): Holds the mute settings. Each key is an action to mute and each value is the date to mute it until. View it with: defaults read com.apple.APFSUserAgent",
+   "url": "https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html",
+   "verdict": "supported",
+   "why": "The man page names the com.apple.APFSUserAgent domain, says the key is the action to mute and the value is the date to mute up to, and shows the defaults read command.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Volume Hash Mismatch\" (2021-07) is about this process (score 1/2). Long thread on the notification this agent shows, with cases traced to faulty RAM and reinstalls that did not help. Quote: I've started to get this 'Volume Hash Mismatch' in my notification center",
+   "url": "https://developer.apple.com/forums/thread/684276",
+   "verdict": "unreachable",
+   "why": "The Apple forum URL returned only a security verification page, and a retry returned HTTP 429. The date, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Potential fix for persistent \"Nix Store\" password prompt on macOS boot\" (2025-12-11) is about this process (score 2/2). Per-volume DontUnlockVolume command for Nix users. The explanation is AI-assisted, and a reply disputes that it is a real fix. Quote: APFSUserAgent aggressively attempts to unlock the Nix Store volume",
+   "url": "https://github.com/DeterminateSystems/nix-installer/issues/1732",
+   "verdict": "supported",
+   "why": "Title and date match. The quoted words appear in the issue, apart from code formatting. The author says an AI assistant interpreted the logs, and the one reply disputes that it is a valid solution.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

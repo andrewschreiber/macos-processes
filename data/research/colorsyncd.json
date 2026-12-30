@@ -1,0 +1,197 @@
+{
+ "slug": "colorsyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background daemon that provides services for ColorSync, the macOS framework that manages color profiles for displays and other devices.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root, and it answers requests on the Mach service com.apple.colorsyncd. Its man page says it has no configuration options and should not be run manually. Developers have seen it busy together with two related processes, colorsync.displayservices and colorsync.useragent. Apple does not document how the work is split between them.",
+ "features": [
+  "Display color profiles",
+  "ColorSync Utility",
+  "External and virtual displays"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or test tool creates virtual displays with a new serial number each time. macOS keeps a device entry and a profile for each one, and the list grows.",
+   "basis": "reported",
+   "source_url": "https://github.com/tielemans-dev/woven/pull/4855"
+  },
+  {
+   "trigger": "Hundreds of old display entries are registered. One Mac on macOS 27.3.1 had 389, and listing them took 14 seconds.",
+   "basis": "reported",
+   "source_url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112"
+  },
+  {
+   "trigger": "A monitor is switched off but still plugged in over HDMI. On one macOS 26 Mac mini this started a loop that kept rewriting display profiles.",
+   "basis": "reported",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362/files"
+  },
+  {
+   "trigger": "A second virtual screen connects in BetterDisplay. One user on macOS 26.3.1 saw a hang with high CPU use. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  }
+ ],
+ "normal": "In developer reports, the ColorSync processes dropped to 0% CPU once stale display entries were removed. Hours of steady use, or display profiles rewritten about every minute, matched the reported problems.",
+ "fixes": [
+  {
+   "step": "Look in /Library/ColorSync/Profiles/Displays for many profiles from virtual displays. If one app made them, update it or report that its display serial number changes on each launch.",
+   "risk": "Looking changes nothing. A fixed app stops adding entries but does not remove the old ones.",
+   "basis": "reported",
+   "source_url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod"
+  },
+  {
+   "step": "If a connected monitor stays switched off, turn it on or unplug it. For a Mac without a monitor, the author suggests an HDMI dummy plug.",
+   "risk": "This is meant to prevent the loop. In the report, turning the monitor back on did not end a loop that was already running.",
+   "basis": "reported",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362/files"
+  },
+  {
+   "step": "For developers: remove stale virtual displays with ColorSyncUnregisterDevice, run as root. Without root the call reports success but removes nothing.",
+   "risk": "Removing the wrong device drops the registration of a real display. Target only entries that your own tool created.",
+   "basis": "reported",
+   "source_url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112"
+  },
+  {
+   "step": "Last resort from one report: back up and delete /Library/Caches/ColorSync/com.apple.colorsync.devices, then force the three ColorSync processes to restart. The file was rebuilt much smaller.",
+   "risk": "One person's workaround, not an Apple procedure. It clears all registered display entries, so custom profile assignments may be lost.",
+   "basis": "reported",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362/files"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "One user who disabled it on macOS 26.3.1 said BetterDisplay fell back to a system default profile. The user suspected that apps that rely on ColorSync might have issues.",
+   "basis": "reported",
+   "source_url": "https://github.com/waydabber/BetterDisplay/discussions/5357"
+  },
+  {
+   "what": "Probably the registration of new displays and the lookup of their color profiles.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/ColorSync/Profiles/Displays/",
+   "note": "Holds an .icc profile for each display that macOS has seen. Files stay after a display is gone.",
+   "source_url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod"
+  },
+  {
+   "path": "/Library/Caches/ColorSync/com.apple.colorsync.devices",
+   "note": "ColorSync's registry of displays, according to one developer. It shrank from 86 KB to 1.2 KB after a rebuild.",
+   "source_url": "https://github.com/clintcan/macrdp/pull/362"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 17, 2014. The page also appears in a macOS Mojave man page archive.",
+ "cves": [
+  {
+   "id": "CVE-2022-26730",
+   "component": "ColorSync",
+   "impact": "Processing a maliciously crafted image may lead to arbitrary code execution",
+   "fixed_in": "macOS Ventura 13",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213488"
+  },
+  {
+   "id": "CVE-2021-30942",
+   "component": "ColorSync",
+   "impact": "Processing a maliciously crafted image may lead to arbitrary code execution",
+   "fixed_in": "macOS Monterey 12.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212978"
+  },
+  {
+   "id": "CVE-2021-30926",
+   "component": "ColorSync",
+   "impact": "Processing a maliciously crafted image may lead to arbitrary code execution",
+   "fixed_in": "macOS Monterey 12.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212978"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod",
+   "title": "The Mac got slower, and quitting the app didn't fix it",
+   "site": "DEV Community",
+   "date": "2026-09-01",
+   "adds": "Measures all three ColorSync processes, samples the hot path, and traces the load to changing display serial numbers.",
+   "quote": "They were not logging anything.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/AmrAbuElyazid/Hop-browser/issues/112",
+   "title": "UI test monitors pile up in macOS and slow the Mac down",
+   "site": "GitHub",
+   "date": "2026-12-26",
+   "adds": "Before and after figures on macOS 27.3.1, plus the detail that removing entries needs root.",
+   "quote": "`colorsync.displayservices` and `colorsyncd`",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/waydabber/BetterDisplay/discussions/5357",
+   "title": "ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent",
+   "site": "GitHub",
+   "date": "2026-04-27",
+   "adds": "User reports and maintainer replies on hangs with several virtual screens. The workaround disables ColorSync services.",
+   "quote": "BetterDisplay freezes / hangs and colorsyncd and colorsync.useragent show extremely high CPU usage.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/clintcan/macrdp/pull/362",
+   "title": "docs: a switched-off monitor can trap ColorSync in a loop that slows sessions",
+   "site": "GitHub",
+   "date": "2026-12-08",
+   "adds": "Explains a loop started by a powered-off HDMI monitor, with a log command to detect it.",
+   "quote": "a switched-off monitor can trap ColorSync in a loop that slows sessions",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/tielemans-dev/woven/pull/4855",
+   "title": "fix(tools): use a fixed serial for the stage virtual display",
+   "site": "GitHub",
+   "date": "2026-12-07",
+   "adds": "Short account of 215 stale devices, backed-up WindowServer threads, and the serial number change. The fix was not run.",
+   "quote": "pinned `colorsyncd` near 100% CPU",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/pluk-inc/markdown-preview/pull/759",
+   "title": "fix (tools): stop the headless test display from leaving a color profile behind on every run",
+   "site": "GitHub",
+   "date": "2026-12-02",
+   "adds": "Shows that deleting .icc files does not remove the device entries, and how fixed serial slots avoid the buildup.",
+   "quote": "Deleting the `.icc` files does not remove the entries.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

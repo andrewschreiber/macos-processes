@@ -1,0 +1,104 @@
+{
+ "slug": "storeuid",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows App Store windows on behalf of other apps, such as the prompt that asks you to rate an app. It is part of Apple's private CommerceKit framework.",
+ "summary_basis": "reported",
+ "role": "It runs as a launchd agent for the logged-in user. A Mac developer found that rating windows requested through StoreKit are presented by storeuid, not by the app that asks. Console output in a developer forum thread also shows it fetching a missing receipt for a sandbox app. Its entitlements cover App Store accounts and the installation of Mac App Store receipts.",
+ "features": [
+  "App Store",
+  "In-app ratings and reviews",
+  "App Store receipts"
+ ],
+ "busy": [
+  {
+   "trigger": "An app asks for a rating or review, and storeuid presents the window.",
+   "basis": "reported",
+   "source_url": "https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows"
+  },
+  {
+   "trigger": "A sandbox app under development has no receipt, and storeuid tries to fetch one.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/707259"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If rating prompts bother you, open the App Store app, choose App Store > Settings, and turn off In-App Ratings & Reviews.",
+   "risk": "Apps can no longer ask for your feedback this way. This does not turn off storeuid.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/app-store/change-app-store-settings-mchlp2257/mac"
+  },
+  {
+   "step": "For developers: if the rating window opens behind your app on macOS 14 or later, call NSApp.yieldActivation(toApplicationWithBundleIdentifier: \"com.apple.storeuid\") before you request the review.",
+   "risk": "It relies on the bundle identifier of a private Apple process, which Apple could change.",
+   "basis": "reported",
+   "source_url": "https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Rating and review windows that apps request would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "In August 2025 a developer reported that, after the update to macOS 15.6, window lists showed storeuid as having normal windows with nothing visible. The thread does not say whether this was fixed.",
+ "cves": [
+  {
+   "id": "CVE-2014-4499",
+   "component": "CommerceKit Framework",
+   "impact": "An attacker with access to a system may be able to recover Apple ID credentials. Apple's entry names the App Store process, not storeuid.",
+   "fixed_in": "OS X Yosemite 10.10.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103323"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows",
+   "title": "How to prevent background Mac App Store rating windows",
+   "site": "Furnace Creek Software",
+   "date": "2024-04-14",
+   "adds": "Explains why rating windows can open in the background since macOS Sonoma, with code that fixes it.",
+   "quote": "The App Store rating / review windows are presented by a different process called storeuid.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/795825",
+   "title": "storeuid Process Incorrectly Appearing as Frontmost Window",
+   "site": "Apple Developer Forums",
+   "date": "2025-08",
+   "adds": "Useful if a window manager or script picks up storeuid. Apple staff replied only with a request for a bug report.",
+   "quote": "Observe that storeuid appears in the results despite having no visible interface",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/707259",
+   "title": "In-app purchase fail to get receipts and macos says application damaged",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Console output from a failed receipt request, where macOS then reports the app as damaged.",
+   "quote": "Fetching missing receipt for sandbox app",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

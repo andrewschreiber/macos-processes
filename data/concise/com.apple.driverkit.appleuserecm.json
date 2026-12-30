@@ -1,0 +1,57 @@
+{
+ "slug": "com.apple.driverkit.appleuserecm",
+ "pairs": [
+  [
+   "Apple's generic driver for USB Ethernet adapters. It runs outside the kernel and connects many adapters and hubs, including Realtek models, to macOS networking.",
+   "Apple's generic driver for USB Ethernet adapters and hubs, including Realtek models. It runs outside the kernel."
+  ],
+  [
+   "It is a DriverKit extension that ships with macOS. Its entitlements cover USB access and the networking driver family. Users report that macOS picks it for adapters and hubs with Realtek RTL8153 or RTL8156 chips. An Apple engineer said he knows of no boot argument or sysctl that raises its 1500-byte MTU limit.",
+   "This DriverKit extension ships with macOS, and users report that macOS picks it for Realtek RTL8153 or RTL8156 chips. An Apple engineer said he knows of no boot argument or sysctl that raises its 1500-byte MTU limit."
+  ],
+  [
+   "One developer found a sign of a stuck driver after wake: ifconfig says the adapter is inactive with the cable plugged in, while its input counter in netstat keeps rising.",
+   "One developer found a sign of a stuck driver after wake: ifconfig shows the plugged-in adapter as inactive while its netstat input counter keeps rising."
+  ],
+  [
+   "Heavy network traffic through a USB Ethernet adapter. A commenter blames the cost of copying data between the kernel and user space.",
+   "Heavy USB Ethernet traffic; a commenter blames the cost of copying data between the kernel and user space."
+  ],
+  [
+   "If the link stays inactive after sleep, unplug the USB adapter or hub and plug it back in. Replugging only the network cable did not help in one developer's tests.",
+   "If the link stays inactive after sleep, replug the USB adapter or hub; replugging only the network cable did not help in one developer's tests."
+  ],
+  [
+   "Everything else on the same hub disconnects too. Eject external disks first.",
+   "Disconnects everything on the hub; eject external disks first."
+  ],
+  [
+   "Do not kill the driver process to bring the link back. One developer saw the link return at times, but kernel panics followed.",
+   "Do not kill the driver process to restore the link: for one developer it returned at times, but kernel panics followed."
+  ],
+  [
+   "Killing it was followed by panics that said AppleUserECM crashed too many times.",
+   "Panics saying AppleUserECM crashed too many times."
+  ],
+  [
+   "If speed is low, try an adapter that macOS runs with its NCM driver instead. One user reports full gigabit speed over NCM on an M1 MacBook.",
+   "If speed is low, try an adapter that macOS runs with its NCM driver; one user reports full gigabit speed that way on an M1 MacBook."
+  ],
+  [
+   "It costs money, and results vary. Other users report trouble with some NCM adapters too.",
+   "Costs money; other users report trouble with some NCM adapters too."
+  ],
+  [
+   "USB Ethernet adapters that rely on this driver would probably lose their network connection.",
+   "USB Ethernet adapters that rely on it would probably lose their network connection."
+  ],
+  [
+   "Explains the inactive link after sleep, lists which fixes failed, and offers a script that reconnects the adapter.",
+   "Explains the inactive link after sleep, lists failed fixes, and offers a script that reconnects the adapter."
+  ],
+  [
+   "An Apple engineer answers on the 1500-byte MTU limit and on getting entitlements for a custom driver.",
+   "An Apple engineer discusses the MTU limit and entitlements for a custom driver."
+  ]
+ ]
+}

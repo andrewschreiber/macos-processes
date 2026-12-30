@@ -1,0 +1,89 @@
+{
+ "slug": "peopled",
+ "pairs": [
+  [
+   "Works out which people to show in the Contacts widget and in people suggestions, drawing on contacts, calls and messages.",
+   "Picks which people to show in the Contacts widget and people suggestions, using contacts, calls and messages."
+  ],
+  [
+   "peopled is an Apple launch agent in the private People framework and runs as the logged-in user. One analysis of its launchd job says it does not load at login, but wakes on events such as missed calls, messages, Screen Time requests, and contact or calendar changes. Its entitlements cover contacts, call history, the Messages database, Find My and Screen Time. It also offers a Mach service with a Spotlight name, com.apple.corespotlight.daemon.people. No Apple description of it was found.",
+   "This Apple launch agent in the private People framework runs as the logged-in user and offers the Mach service com.apple.corespotlight.daemon.people; no Apple description was found. One analysis says it does not load at login but wakes on events such as missed calls, messages, Screen Time requests, and contact or calendar changes; its entitlements also cover Find My."
+  ],
+  [
+   "Reports of sustained high CPU use began with macOS Tahoe 26.4 in March 2026 and continued on 26.5. A September 2026 article found no mention of the issue in Apple's release notes for 26.4.1 through 26.6.2.",
+   "Reports of sustained high CPU use began with macOS Tahoe 26.4 in March 2026 and continued on 26.5. A September 2026 article found no mention of it in Apple's release notes for 26.4.1 through 26.6.2."
+  ],
+  [
+   "Short bursts after contacts change are reported as normal. Compare its total CPU time in two readings a minute apart. Steady growth, along with repeated CallHistoryDB denials in the log, points to a loop. Sandbox denials alone also appear on healthy Macs.",
+   "Short bursts after contacts change are reported as normal. Compare total CPU time a minute apart: steady growth plus repeated CallHistoryDB denials in the log points to a loop. Sandbox denials alone also appear on healthy Macs."
+  ],
+  [
+   "A Contacts widget on the desktop, in Notification Center or in Control Center. Users of macOS 26.4 and later linked it to high CPU use that did not stop.",
+   "A Contacts widget on the desktop, in Notification Center or in Control Center, which users of macOS 26.4 and later linked to nonstop high CPU use."
+  ],
+  [
+   "Repeated refused reads of the call history folder. Logs showed sandbox denials for CallHistoryDB. The retry loop is the author's inference, not confirmed by Apple.",
+   "Repeated refused reads of the call history folder, logged as sandbox denials for CallHistoryDB. The retry loop is the author's inference, not confirmed by Apple."
+  ],
+  [
+   "Changes to the Contacts database. These can cause short bursts of work.",
+   "Changes to the Contacts database, which can cause short bursts."
+  ],
+  [
+   "A contacts account that fails to sync, such as a Google account.",
+   "A contacts account, such as Google, that fails to sync."
+  ],
+  [
+   "A Shortcuts automation that uses the Contacts list. One user on macOS 26.4 reported this.",
+   "A Shortcuts automation that uses the Contacts list, reported by one user on macOS 26.4."
+  ],
+  [
+   "Remove every Contacts widget from the desktop, Notification Center and Control Center, then restart the Mac. Keep the widget gallery closed while you check the result.",
+   "Remove every Contacts widget from the desktop, Notification Center and Control Center, then restart the Mac. Keep the widget gallery closed while checking."
+  ],
+  [
+   "You lose the widget's quick access to contacts. Some users saw the load return after they opened the widget gallery.",
+   "You lose the widget. Some users saw the load return after opening the widget gallery."
+  ],
+  [
+   "If a contacts account fails to sync, open Contacts > Settings > Accounts, select it and deselect \"Enable this account\".",
+   "If a contacts account fails to sync, deselect \"Enable this account\" for it in Contacts > Settings > Accounts."
+  ],
+  [
+   "Its contacts leave this Mac while it is off. First confirm on the provider's website that recent edits are there.",
+   "Its contacts leave this Mac while it is off. First confirm recent edits on the provider's website."
+  ],
+  [
+   "If a Shortcuts automation uses your contacts, save a copy of the shortcut, then remove it and see if the load stops.",
+   "If a Shortcuts automation uses your contacts, save a copy, then remove it and see if the load stops."
+  ],
+  [
+   "The automation stops working. This rests on one user's report, and that user called the problem only temporarily sorted.",
+   "The automation stops working. Only one user reported this fix, calling the problem only temporarily sorted."
+  ],
+  [
+   "The Mac's copy of the call history, which peopled reads. Deleting it discards that copy, which then refills from the iPhone.",
+   "The Mac's copy of the call history, which peopled reads. If deleted, it refills from the iPhone."
+  ],
+  [
+   "The sandbox profile that limits which files and services peopled can reach.",
+   "The sandbox profile limiting which files and services peopled can reach."
+  ],
+  [
+   "Looks at the launch triggers and sandbox profile, and gathers dated forum reports with the results of each fix.",
+   "Covers launch triggers, the sandbox profile, and dated forum reports with the results of each fix."
+  ],
+  [
+   "Shows how to tell a short burst from a loop, with sample readings from a healthy Mac.",
+   "Shows how to tell a burst from a loop, with sample readings from a healthy Mac."
+  ],
+  [
+   "Weighs the forum reports, includes counterexamples, and explains why no single cause is proven.",
+   "Weighs forum reports and counterexamples, and explains why no single cause is proven."
+  ],
+  [
+   "Includes a process report from macOS 26.4 and one user's trail to a Shortcuts automation.",
+   "Has a macOS 26.4 process report and one user's trail to a Shortcuts automation."
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "siriinferenced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a per-user Siri helper that uses contacts, calls, places and app activity to work out what a request refers to and to support Siri suggestions.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private SiriInference framework and runs as the logged-in user. Its launchd job offers services named for signals, for remembered items and for Siri suggestions. Its entitlements cover Contacts, call history, HomeKit, significant locations and app activity streams, plus protected storage named SiriInference and SiriReferenceResolution. Apple has no man page for it, so its exact job is not confirmed.",
+ "features": [
+  "Siri",
+  "Siri Suggestions"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Siri suggestions would probably stop or get worse, because this agent's launchd job provides the com.apple.sirisuggestions service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/siriifenrenced/",
+   "title": "siriifenrenced",
+   "site": "kb.shindan.io",
+   "date": null,
+   "adds": "Shows that iOS has the same process, with its path there and the user it runs as.",
+   "quote": "part of SiriInference private framework",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

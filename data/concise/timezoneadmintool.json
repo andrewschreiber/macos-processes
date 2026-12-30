@@ -1,0 +1,25 @@
+{
+ "slug": "timezoneadmintool",
+ "pairs": [
+  [
+   "Probably the root helper that applies time zone changes for the Date & Time settings, including the option to set the time zone from your location.",
+   "Probably the root helper that applies time zone changes for Date & Time settings, including setting it from your location."
+  ],
+  [
+   "It sits inside the TimeZone preference pane bundle, within the Date & Time pane. launchd runs it as root under the job com.apple.preferences.timezone.admintool, which offers a Mach service of the same name. Its entitlements cover writing admin configuration, reading Location Services status, authorizing apps for location, and access to tzd, the time zone update service. No Apple page describing it was found, so its exact duties are not confirmed.",
+   "launchd runs it from the TimeZone preference pane bundle as com.apple.preferences.timezone.admintool, with a Mach service of the same name. Its entitlements cover writing admin configuration, reading Location Services status, authorizing apps for location, and access to tzd, the time zone update service; no Apple page describing it was found, so its exact duties are not confirmed."
+  ],
+  [
+   "The tool was already at the same path in OS X 10.9.5, according to a published file list. A list of OS X 10.10 launchd jobs shows the same job label running a different program, timezoned. On macOS 27.3 the label belongs to TimeZoneAdminTool.",
+   "A published file list shows the tool at the same path in OS X 10.9.5. In OS X 10.10 the same launchd label ran timezoned, but on macOS 27.3 it belongs to TimeZoneAdminTool."
+  ],
+  [
+   "Changing the time zone in Date & Time settings would probably fail, because this looks like the privileged helper for that pane.",
+   "Changing the time zone in Date & Time settings would probably fail."
+  ],
+  [
+   "Shows that this launchd label ran timezoned, not TimeZoneAdminTool, in OS X 10.10.",
+   "Shows this launchd label running timezoned in OS X 10.10."
+  ]
+ ]
+}

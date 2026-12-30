@@ -1,0 +1,105 @@
+{
+ "slug": "httpd-wrapper",
+ "pairs": [
+  [
+   "Starts the Apache web server built into macOS. It can load environment variables from a settings file, then replaces itself with httpd.",
+   "Starts macOS's built-in Apache web server: it can load environment variables from a settings file, then replaces itself with httpd."
+  ],
+  [
+   "The launchd job org.apache.httpd runs this wrapper instead of running httpd directly. Variables it loads can be used in Apache's parameterized config files. In Apple's published source, a Ruby script, it loads them only if the WebDAV sharing config file exists. It also gathers minimal metrics on Apache use. If the script hits an error, it logs it and still starts httpd.",
+   "Variables it loads can be used in Apache's parameterized config files. In Apple's published source, a Ruby script, it loads them only if the WebDAV sharing config file exists, and it still starts httpd after logging an error."
+  ],
+  [
+   "The copyright notice in Apple's published source runs from 2012 to 2021. The man page is dated September 20, 2016.",
+   "Apple's published source is copyrighted 2012 to 2021, and the man page is dated September 20, 2016."
+  ],
+  [
+   "Apple's published launchd job is disabled by default, so a running wrapper suggests that someone or some software turned Apache on. The wrapper should show only briefly, because it replaces itself with httpd. If it keeps coming back, httpd is probably failing to start.",
+   "Apple's published launchd job is disabled by default, so a running wrapper suggests that someone or some software turned Apache on. It should show only briefly; if it keeps coming back, httpd is probably failing to start."
+  ],
+  [
+   "Apple's published source makes no direct connection. It writes usage metrics to the system log, and its comments say they go to Apple only if the option to send usage data is on. Web traffic is handled by httpd.",
+   "Apple's published source makes no direct connection; httpd handles web traffic. It logs usage metrics to the system log, and its comments say they go to Apple only if sending usage data is on."
+  ],
+  [
+   "Each launch can run httpd several extra times to list modules, read the document root and check the config syntax. Apple's published source limits this metrics step to about once an hour.",
+   "Each launch can run httpd several extra times to gather metrics (modules, document root, config syntax), limited to about once an hour in Apple's published source."
+  ],
+  [
+   "An Apache config syntax error can stop httpd from starting, and launchd then tries again and again because the job is kept alive.",
+   "An Apache config syntax error can stop httpd from starting, and launchd keeps retrying because the job is kept alive."
+  ],
+  [
+   "Run: sudo apachectl configtest. Correct any config error it reports until it prints Syntax OK.",
+   "Run: sudo apachectl configtest. Correct any config errors until it prints Syntax OK."
+  ],
+  [
+   "The test changes nothing. Editing the config can change or break the sites Apache serves, so keep a copy first.",
+   "The test changes nothing, but config edits can change or break served sites, so keep a copy first."
+  ],
+  [
+   "Read /var/log/apache2/httpd-wrapper.log for errors from the wrapper itself.",
+   "Read /var/log/apache2/httpd-wrapper.log for wrapper errors."
+  ],
+  [
+   "None, this only reads a file. The file may not exist if the wrapper never hit an error.",
+   "None, read-only. The file may not exist if the wrapper never hit an error."
+  ],
+  [
+   "Run: sudo launchctl print system/org.apache.httpd. It shows whether the job is loaded and which program it runs.",
+   "Run: sudo launchctl print system/org.apache.httpd. It shows whether the job is loaded and its program."
+  ],
+  [
+   "None, this only reads the job state.",
+   "None, read-only."
+  ],
+  [
+   "If you do not use the built-in Apache, run: sudo launchctl disable system/org.apache.httpd. A copy that is already running may stay until the job is stopped or the Mac restarts.",
+   "If you do not use the built-in Apache, run: sudo launchctl disable system/org.apache.httpd. A running copy may stay until the job is stopped or the Mac restarts."
+  ],
+  [
+   "Sites and tools that rely on the built-in Apache stop being served.",
+   "Sites and tools that rely on the built-in Apache stop working."
+  ],
+  [
+   "The built-in Apache does not start through its launchd job, so sites it serves are unavailable.",
+   "The built-in Apache does not start through its launchd job, so its sites are unavailable."
+  ],
+  [
+   "Variables and -D options defined in /etc/apache2/env.plist may not reach Apache if httpd is started without the wrapper.",
+   "Without the wrapper, variables and -D options in /etc/apache2/env.plist may not reach Apache."
+  ],
+  [
+   "Defines the environment variables passed to Apache.",
+   "Environment variables passed to Apache."
+  ],
+  [
+   "Errors from the wrapper.",
+   "Wrapper errors."
+  ],
+  [
+   "Marks when metrics were last gathered, according to Apple's published source.",
+   "Marks the last metrics run, according to Apple's published source."
+  ],
+  [
+   "The launchd job that runs the wrapper.",
+   "The wrapper's launchd job."
+  ],
+  [
+   "Full source: every metric collected, the hourly limit, and what happens on an error. May differ from your macOS version.",
+   "Full source, with every metric, the hourly limit, and error handling. May differ from your macOS version."
+  ],
+  [
+   "Walks through enabling the job, testing the config, and reading the launchd state.",
+   "How to enable the job, test the config, and read the launchd state."
+  ],
+  [
+   "The launchd job as Apple publishes it, with its disabled default, arguments and environment variables.",
+   "Apple's published launchd job, with its disabled default, arguments and environment variables."
+  ],
+  [
+   "For admins: the DISA STIG rule that requires this launchd job to be disabled on macOS 14.",
+   "For admins: the DISA STIG rule requiring this job to be disabled on macOS 14."
+  ]
+ ]
+}

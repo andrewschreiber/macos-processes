@@ -1,0 +1,13 @@
+{
+ "slug": "bluetoothsettingsappintentswidgetextension",
+ "pairs": [
+  [
+   "Probably supplies a Bluetooth control or widget, with its actions, from Bluetooth settings to system surfaces such as Control Center.",
+   "Probably supplies a Bluetooth control or widget, with its actions, to system surfaces such as Control Center."
+  ],
+  [
+   "It is an Apple app extension in the system ExtensionKit folder, and it runs in the app sandbox. It links WidgetKit, SwiftUI, AppIntents and CoreBluetooth, which fits a small piece of interface that shows or changes Bluetooth state. Its entitlements give it access to Apple's internal Bluetooth services. No public page that describes this process was found, so its exact job is not confirmed.",
+   "This sandboxed Apple extension in the system ExtensionKit folder links WidgetKit, SwiftUI, AppIntents and CoreBluetooth, and its entitlements give it access to Apple's internal Bluetooth services. No public page describing it was found, so its exact job is not confirmed."
+  ]
+ ]
+}

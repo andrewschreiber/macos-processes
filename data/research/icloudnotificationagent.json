@@ -1,0 +1,50 @@
+{
+ "slug": "icloudnotificationagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles notices about your iCloud account, such as storage and subscription messages, for the logged-in user. Apple does not describe it publicly as far as we found.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent, so it runs as the logged-in user and not as root. It links Apple's push notification, Apple Account, iCloud quota and cloud subscription frameworks. Its entitlements cover full Apple Account access, follow-up items and a write permission for the availability of cloud subscription features. These facts suggest account and storage notices, but they do not prove what each one is used for.",
+ "features": [
+  "iCloud",
+  "Apple Account"
+ ],
+ "busy": [
+  {
+   "trigger": "Cause unknown. In December 2020 a user on macOS 11.0.1 reported that it used a large amount of memory and moderate CPU, and slowed the Mac.",
+   "basis": "reported",
+   "source_url": "https://www.isitzen.com/work/2020/12/icloudnotificationagent"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably some notices about the iCloud account, storage or subscription would be late or missing.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably receives pushes through the Apple Push Notification service. It links ApplePushService, has a push connection entitlement and registers the Mach service com.apple.ind.aps. The servers it contacts are not confirmed.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.isitzen.com/work/2020/12/icloudnotificationagent",
+   "title": "ISITZEN — iCloudNotificationAgent",
+   "site": "isitzen.com",
+   "date": "2020-12-02",
+   "adds": "A short first-hand report of high memory use on an Intel MacBook Pro with Big Sur. It gives no fix.",
+   "quote": "Problem with slow performance from iCloud Notification Agent process running wild and consuming large amounts of RAM.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

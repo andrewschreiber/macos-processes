@@ -1,0 +1,17 @@
+{
+ "slug": "userpicturesyncagent",
+ "pairs": [
+  [
+   "Keeps your Mac user account picture and the picture on your own card (the Me card) in Contacts in sync.",
+   "Syncs your Mac user account picture with the picture on your own card (the Me card) in Contacts."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. It holds private Apple entitlements for contacts and accounts, and it links the Contacts framework. Apple's Mac User Guide says the login picture is also shown as your Apple Account picture and as My Card in Contacts.",
+   "This launchd agent runs as the logged-in user, links the Contacts framework and holds private Apple entitlements for contacts and accounts; its man page says it has no configuration options and users should not run it manually. Apple's Mac User Guide says the login picture is also shown as your Apple Account picture and as My Card in Contacts."
+  ],
+  [
+   "A new login picture would probably not carry over to your card in Contacts, and a new card picture would probably not carry over to the login picture.",
+   "A new login picture would probably not carry over to your Contacts card, or a new card picture to the login picture."
+  ]
+ ]
+}

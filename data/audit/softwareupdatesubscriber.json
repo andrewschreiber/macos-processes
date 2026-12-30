@@ -1,0 +1,100 @@
+{
+ "slug": "softwareupdatesubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If a managed update does not install, read this process's messages in Terminal: log show --last 1h --info --predicate 'process == \"SoftwareUpdateSubscriber\"' Risk: It only reads the log. The output can contain details about the Mac and its management, so check it before you share it.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page shows log lines from SoftwareUpdateSubscriber and uses log show with --info, --last and a process predicate. The exact command is a reasonable adaptation, since the page's own predicates target remotemanagementd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "For admins: check that the TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update that Apple still offers. Without a match, the configuration stays active but the Mac cannot update. Risk: A corrected declaration can start an enforced update. At the deadline, macOS force quits open apps, even with unsaved documents.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/softwareupdateenforcementspecific.md",
+   "verdict": "overstated",
+   "why": "The page supports the step: without a matching available update, the configuration stays active but the device cannot update. It does not say that macOS force quits open apps or that unsaved documents are affected.",
+   "fix": "For admins: check that the TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update that Apple still offers. Without a match, the configuration stays active but the Mac cannot update.",
+   "risk": "A corrected declaration can start an enforced update. If the Mac is not running at the target time, the update is enforced 1 hour after it restarts.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Software update settings and update deadlines sent by declarative device management would probably not be applied.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The logs show this process fetching and applying the softwareupdate.settings and softwareupdate.enforcement.specific configurations. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The management service would probably stop getting fresh software update status from the Mac.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The logs show this process's SoftwareUpdateStatus publisher processing software update status keys. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.softwareupdate.settings: Declaration, macOS 15 or later, supervised Macs. Sets automatic update actions, deferrals, beta enrollment, notifications and Background Security Improvements.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/softwareupdatesettings.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type, macOS 15.0 or later, and supervised enrollment only for macOS. It covers automatic actions, deferrals, beta, notifications and Background Security Improvements.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.softwareupdate.enforcement.specific: Declaration, macOS 14 or later, supervised Macs. Enforces one specific OS version, and optionally a build, at a set local date and time.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/softwareupdateenforcementspecific.md",
+   "verdict": "supported",
+   "why": "The page gives this declaration type, macOS 14.0 or later, and supervised enrollment only for macOS. It shows a target OS version, an optional build and a local date-time.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Shows how to read device management logs, with sample output from this process on a managed Mac. Quote: Applicator SoftwareUpdateSettingsApplicator in device scope finished processing configurations of types",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page explains how to read device management logs on macOS Sequoia and includes many sample lines from SoftwareUpdateSubscriber. The quoted log text is present. The main subject is DDM logging, not this process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

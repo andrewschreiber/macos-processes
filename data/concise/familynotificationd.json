@@ -1,0 +1,17 @@
+{
+ "slug": "familynotificationd",
+ "pairs": [
+  [
+   "Probably shows Family Sharing notifications on the Mac for the logged-in user, on behalf of Apple's private family frameworks.",
+   "Probably shows Family Sharing notifications for the logged-in user, on behalf of Apple's private family frameworks."
+  ],
+  [
+   "It is a launchd agent inside Apple's private FamilyNotification framework and runs as the logged-in user. It offers one Mach service to other processes and a second one registered as the notification delegate for com.apple.familynotifications. It links the FamilyCircle and UserNotifications frameworks and holds a private Family Circle entitlement. No Apple description was found, so its exact duties are inferred from these facts.",
+   "This launchd agent in Apple's private FamilyNotification framework offers one Mach service to other processes and a second as notification delegate for com.apple.familynotifications. It links FamilyCircle and UserNotifications and holds a private Family Circle entitlement; no Apple description was found, so its exact duties are inferred."
+  ],
+  [
+   "Family Sharing notifications would probably not appear on this Mac, or would not respond when clicked.",
+   "Family Sharing notifications would probably not appear, or not respond when clicked."
+  ]
+ ]
+}

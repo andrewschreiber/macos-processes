@@ -1,0 +1,55 @@
+{
+ "slug": "wififirmwareloader",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads the Wi-Fi firmware, its settings (NVRAM) and the regulatory table into the Mac's Wi-Fi chip when the system starts.",
+ "summary_basis": "documented",
+ "role": "Apple's man page describes it as a boot-time loader for the Wi-Fi chip. launchd starts it as root when the job loads and keeps it alive. Its entitlements allow it to open Wi-Fi driver interfaces in the kernel. It registers no Mach services in its launchd job.",
+ "features": [
+  "Wi-Fi"
+ ],
+ "busy": [
+  {
+   "trigger": "System startup, when it reads the firmware, NVRAM and regulatory table and sends them to the Wi-Fi chip.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man_page/mojave/8/wififirmwareloader/"
+  }
+ ],
+ "normal": "One copy running as root from /usr/libexec/wifiFirmwareLoader matches Apple's launchd job. The job is set to stay alive, so seeing it long after startup is expected.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Wi-Fi would probably not work after startup, because the chip would not receive its firmware from this loader.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/usr/share/firmware/wifi/",
+   "note": "Wi-Fi firmware directory on the system volume. Probably where this process reads its files.",
+   "source_url": "https://theapplewiki.com/wiki/Filesystem:/usr/share/firmware/wifi"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated April 19, 2017, and appears in a macOS Mojave man page collection. The macOS 27.3 man page keeps the same date and description.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/seemoo-lab/nexmon/issues/212",
+   "title": "Cannot load patched firmware for 4355c0 (Issue #212)",
+   "site": "github.com",
+   "date": "2018-04-19",
+   "adds": "Shows the log lines this process writes while loading firmware, including a failed load. The issue is unresolved.",
+   "quote": "wifiFirmwareLoader[280] : Waiting for firmware to load",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

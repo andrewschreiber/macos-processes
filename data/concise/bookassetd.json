@@ -1,0 +1,49 @@
+{
+ "slug": "bookassetd",
+ "pairs": [
+  [
+   "Probably the background agent that downloads Apple Books purchases and manages the book files for the Books app.",
+   "Probably the background agent that downloads Apple Books purchases and manages the book files."
+  ],
+  [
+   "It runs as the logged-in user and offers the Mach service com.apple.ibooks.BLService. Its entitlements cover media downloads, in-app payments, Apple Accounts and iCloud containers, which fits store purchases and downloads. It also registers a push service, a notification service for the Books app, and a cache cleanup service. A security researcher who studied the iOS version described it as managing the download and handling of iBooks on the device.",
+   "It runs as the logged-in user, offers the Mach service com.apple.ibooks.BLService, and has entitlements for media downloads, in-app payments, Apple Accounts and iCloud containers. A security researcher who studied the iOS version described it as managing the download and handling of iBooks on the device."
+  ],
+  [
+   "In November 2025 a researcher described a sandbox escape that used the iOS version of bookassetd, on iOS 26.2 beta 1 and earlier. The post does not list macOS as affected.",
+   "In November 2025 a researcher described a sandbox escape using the iOS version, on iOS 26.2 beta 1 and earlier; the post does not list macOS as affected."
+  ],
+  [
+   "Probably connects to Apple's store and download servers for books and audiobooks, and to Apple's push service. It links AssetCacheServices, so it may also use a content cache on the local network. This is inferred from its entitlements, frameworks and Mach services.",
+   "Probably connects to Apple's store, download and push servers, and may use a local network content cache, since it links AssetCacheServices. This is inferred from its entitlements, frameworks and Mach services."
+  ],
+  [
+   "Probably when books or audiobooks download, including purchases made on other devices if automatic downloads are on.",
+   "Probably when books or audiobooks download, including purchases from other devices if automatic downloads are on."
+  ],
+  [
+   "If it seems to download books you did not ask for on this Mac, open Books > Settings > General and turn off \"Download new purchases automatically\".",
+   "If it seems to download unrequested books, open Books > Settings > General and turn off \"Download new purchases automatically\"."
+  ],
+  [
+   "Books bought on your other devices no longer arrive on this Mac by themselves. You must download them by hand.",
+   "Books bought on other devices must be downloaded by hand."
+  ],
+  [
+   "With iOS run on an Android phone (iDroid), a developer reported that disabling the service stopped Apple Books from opening local EPUBs. No macOS test was found.",
+   "With iOS run on an Android phone (iDroid), a developer reported that disabling it stopped Apple Books from opening local EPUBs. No macOS test was found."
+  ],
+  [
+   "Probably book and audiobook downloads in the Books app.",
+   "Probably book and audiobook downloads in Books."
+  ],
+  [
+   "If false, removes the Book Store tab from the Books app. Listed for macOS 15.0 and later. Apple does not say that it stops bookassetd.",
+   "If false, removes the Book Store tab from Books. Listed for macOS 15.0 and later. Apple does not say it stops bookassetd."
+  ],
+  [
+   "If false, prevents download of Apple Books media tagged as erotica. Listed for macOS 15.0 and later. Apple does not name bookassetd.",
+   "If false, blocks download of Apple Books media tagged as erotica. Listed for macOS 15.0 and later. Apple does not name bookassetd."
+  ]
+ ]
+}

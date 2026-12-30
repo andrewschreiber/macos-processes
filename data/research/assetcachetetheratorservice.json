@@ -1,0 +1,119 @@
+{
+ "slug": "assetcachetetheratorservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Supports sharing the Mac's internet connection with devices connected by USB. It is part of Content Caching.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root. Apple calls the feature it supports tethered caching: iPhone and iPad devices connected by cable use the Mac's internet connection and its cached content. The service has no configuration options, and Apple says users should not run it manually. A separate command, AssetCacheTetheratorUtil, turns tethering on or off and reports its status.",
+ "features": [
+  "Content Caching",
+  "Internet Connection checkbox in the Content Caching options",
+  "Tethered caching for iPhone and iPad over USB"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run AssetCacheTetheratorUtil status in Terminal to see the state of tethering. This command does not need root.",
+   "risk": "None expected. It only reports status.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html"
+  },
+  {
+   "step": "Read its messages in Console or with the log command. Filter for subsystem com.apple.AssetCacheServices and category Tetherator.",
+   "risk": "None expected. Reading logs changes nothing.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/AssetCacheTetheratorService"
+  },
+  {
+   "step": "If a USB device gets no connection, turn off Personal Hotspot on it and tap Trust when asked. Then check that Internet Connection is selected in the Content Caching options.",
+   "risk": "Other devices that use that Personal Hotspot lose their connection.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3b6c3720"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Content Caching > Info button > Internet Connection checkbox. Tethering also requires Content Caching itself to be on.",
+ "breaks": [
+  {
+   "what": "Probably, iPhone and iPad devices connected by USB can no longer use the Mac's internet connection. Those with Wi-Fi and cellular off would be offline.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/mchl3b6c3720"
+  }
+ ],
+ "files": [],
+ "network": "The feature it supports routes internet requests from USB-connected devices through the Mac. No source found lists servers that this process contacts itself.",
+ "mdm": [
+  {
+   "key": "DenyTetheredCaching (com.apple.AssetCache.managed)",
+   "effect": "Controls whether the Mac shares its internet connection with USB devices; true denies it. Apple lists this profile payload for macOS 10.13.4 to 27.0.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/contentcachingservice.md"
+  },
+  {
+   "key": "Deny tethered caching (com.apple.configuration.content-cache.settings)",
+   "effect": "Turns tethered caching off and overrides Auto enable tethered caching. This is a declarative configuration for macOS 27.",
+   "source_url": "https://support.apple.com/guide/deployment/depa23d42e67/web"
+  },
+  {
+   "key": "Auto enable tethered caching (com.apple.configuration.content-cache.settings)",
+   "effect": "Turns on internet connection sharing when possible and prevents turning it off. Content caching must also be on.",
+   "source_url": "https://support.apple.com/guide/deployment/depa23d42e67/web"
+  }
+ ],
+ "history": "The process's man page is dated May 1, 2017. Tethered caching itself arrived in macOS 10.12.4 as a command, and became part of Content Caching in System Preferences in macOS High Sierra.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/mac-help/mchl3b6c3720",
+   "title": "Set up content caching on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's steps for sharing the connection over USB, including what to do on the iPhone or iPad.",
+   "quote": "You can share the internet connection and cached content of your Mac with iOS devices that are connected using USB.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html",
+   "title": "AssetCacheTetheratorUtil(8)",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Man page of the companion command, with its enable, disable, isEnabled and status commands and JSON output.",
+   "quote": "iOS and tvOS devices connected to a computer with a USB cable can be \"tethered,\" so that they route their Internet requests through the computer.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/macos-27-allow-tethered-caching-with-blueprints-59000",
+   "title": "MacOS 27 Allow Tethered Caching with Blueprints",
+   "site": "community.jamf.com",
+   "date": "2026-10-05",
+   "adds": "An admin finds AllowTetheredCaching still 0 on macOS 27 after enabling the automatic setting. No replies when checked.",
+   "quote": "AllowTetheredCaching = 0;",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/kb/HT207523",
+   "title": "Tethered caching on macOS Sierra (archived Apple article)",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Background on the original Sierra version of the feature and its requirements.",
+   "quote": "In macOS High Sierra, tethered caching is now available as Content Caching",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

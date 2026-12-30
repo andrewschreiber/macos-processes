@@ -1,0 +1,100 @@
+{
+ "slug": "modelmanagerd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An app or system feature sends a request to an Apple Intelligence model.",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "verdict": "overstated",
+   "why": "The page says the user invokes an Apple Intelligence feature or triggers an inference request. It does not say that an app or system feature sends the request.",
+   "fix": "The user invokes an Apple Intelligence feature, which triggers a model request.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "It prewarms on-device models, or connections to server-based models, so they are ready for requests.",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "verdict": "supported",
+   "why": "The page lists prewarming on-device models and connections to server-based models, and says modelmanagerd decides how to prewarm and execute requests.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On-device Apple Intelligence features, such as Writing Tools, summaries, notification prioritization and Genmoji.",
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "verdict": "supported",
+   "why": "The script's entry for com.apple.modelmanagerd lists every on-device Apple Intelligence feature, naming Writing Tools, summaries, notification prioritisation and Genmoji.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Third-party apps that use the Foundation Models framework. They are said to get an unavailable result.",
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "verdict": "supported",
+   "why": "The script says third-party apps that use the Foundation Models framework get an 'unavailable' result.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 2,
+   "basis": "inferred",
+   "claim": "Probably also Apple Intelligence requests to Private Cloud Compute, because this daemon routes them to the extension that handles them.",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "verdict": "supported",
+   "why": "The page says modelmanagerd routes appropriate requests to the PCC extension, which handles them first. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Anonymous Request Routing\" (null) is about this process (score 1/2). Apple's own account of how a request travels from the device to Private Cloud Compute. Quote: When the user triggers an inference request, modelmanagerd routes appropriate requests to the PCC extension.",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page explains request routing from the device to Private Cloud Compute, and modelmanagerd is one of several components it covers.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"on-device-apple-foundation-model\" (null) is about this process (score 0/2). Unofficial guide to using the on-device model from the command line on macOS 27. Quote: The model itself runs in a system service, `modelmanagerd`, which every app on the Mac shares.",
+   "url": "https://github.com/emiluzelac/on-device-apple-foundation-model",
+   "verdict": "supported",
+   "why": "The quote is on the page. It is an unofficial community guide to using the on-device model from Terminal on macOS 27, and it mentions the process in one sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

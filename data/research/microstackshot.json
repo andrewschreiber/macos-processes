@@ -1,0 +1,63 @@
+{
+ "slug": "microstackshot",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Combines microstackshots, small samples of what running code was doing, into daily call graph reports. It saves them with the Mac's diagnostic reports.",
+ "summary_basis": "documented",
+ "role": "The launchd job com.apple.systemstats.microstackshot_periodic starts it as root. Apple's man page says it works only inside a launchd job and should not be run from the command line. The reports may be sent to Apple if the device is opted into data collection. It holds a private spindump entitlement, so it probably uses spindump to build the reports.",
+ "features": [
+  "Diagnostic reports",
+  "Sharing analytics data with Apple"
+ ],
+ "busy": [
+  {
+   "trigger": "The daily run, when it aggregates the collected call graphs and saves the report.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The daily microstackshot call graph reports would probably not be saved, so they would be missing from the diagnostic reports.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated March 30, 2017. The launchd job was listed among scheduled root activities in macOS Catalina 10.15.7 in 2020, and was present in macOS 14.4 in 2024.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2020/10/19/background-activity-scheduling-with-cts-in-catalina/",
+   "title": "Background activity scheduling with CTS in Catalina",
+   "site": "eclecticlight.co",
+   "date": "2020-10-19",
+   "adds": "Explains how macOS schedules background activities and lists this job among those run as root.",
+   "quote": "com.apple.systemstats.microstackshot_periodic",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.kevinmcox.com/2024/03/changes-to-launchctl-kickstart-in-macos-14-4/",
+   "title": "Changes to launchctl kickstart in macOS 14.4",
+   "site": "kevinmcox.com",
+   "date": "2024-03",
+   "adds": "Tests launchctl kickstart -k on system daemons in macOS 14.4. This job was among those that still accepted it.",
+   "quote": "/bin/launchctl kickstart -k system/com.apple.systemstats.microstackshot_periodic Command completed successfully.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

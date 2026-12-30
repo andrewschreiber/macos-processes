@@ -1,0 +1,57 @@
+{
+ "slug": "trialarchivingservice",
+ "pairs": [
+  [
+   "Unpacks archive files for Trial, the system Apple appears to use to deliver updated machine learning models and experiments to Macs.",
+   "Unpacks archives for Trial, which Apple appears to use to deliver updated machine learning models and experiments to Macs."
+  ],
+  [
+   "It is an XPC service inside the private TrialServer framework, so other software starts it on request and it has no launchd job of its own. A security researcher describes it as a helper that extracts an archive to a given location. The main background service of the Trial system is triald. Apple has no public description of this helper that we found.",
+   "This XPC service in the private TrialServer framework has no launchd job of its own and is started by other software on request. Trial's main background service is triald, and we found no public Apple description of this helper."
+  ],
+  [
+   "The Trial frameworks appeared in macOS 11 Big Sur. A security researcher reports that since macOS 13.3 this service refuses clients that lack a required entitlement.",
+   "Trial frameworks appeared in macOS 11 Big Sur. A security researcher reports that since macOS 13.3 this service refuses clients lacking a required entitlement."
+  ],
+  [
+   "Eclectic Light reports that Trial's periods of intense maintenance normally occur when the user is not present. That 2022 article covers Trial as a whole, not this helper alone.",
+   "Eclectic Light reported in 2022 that intense maintenance by Trial as a whole, not this helper alone, normally occurs when the user is not present."
+  ],
+  [
+   "The Trial folder in the user Library was deleted. One user saw triald and a trial archiving process get busy within a day or two, until the folder was rebuilt.",
+   "After the Trial folder in the user Library was deleted, one user saw triald and a trial archiving process get busy within a day or two, until it was rebuilt."
+  ],
+  [
+   "Probably when Trial has downloaded new packed model or experiment files that must be extracted.",
+   "Probably when Trial has downloaded packed model or experiment files to extract."
+  ],
+  [
+   "If the Trial folder fills your backups, add ~/Library/Trial to the Time Machine exclusion list.",
+   "If the Trial folder fills your backups, exclude ~/Library/Trial from Time Machine."
+  ],
+  [
+   "The folder will not be in your backups. This saves backup space only. It does not reduce CPU use or the folder's size on the Mac.",
+   "The folder is not backed up; CPU use and its size on the Mac stay the same."
+  ],
+  [
+   "Trial probably could not unpack new downloads, so features that rely on it may keep older models or settings.",
+   "Trial probably could not unpack downloads, so features relying on it may keep older models or settings."
+  ],
+  [
+   "Data folder of the whole Trial system, with NamespaceDescriptors, Treatments and a database. One Mac showed 1.47 GB in 148,618 items, but many may be symbolic links.",
+   "Trial's data folder, with NamespaceDescriptors, Treatments and a database. One Mac showed 1.47 GB in 148,618 items, but many may be symbolic links."
+  ],
+  [
+   "SQLite database of the Trial system, as seen in 2022. The version folder may differ on current macOS.",
+   "Trial's SQLite database, as seen in 2022; the version folder may differ on current macOS."
+  ],
+  [
+   "Maps the parts of Trial, including this service, and examines the disk use and log activity.",
+   "Maps Trial's parts, including this service, and examines disk use and log activity."
+  ],
+  [
+   "Explains why Trial seems to be about delivering machine learning models. Does not name this helper.",
+   "Explains why Trial seems to deliver machine learning models, without naming this helper."
+  ]
+ ]
+}

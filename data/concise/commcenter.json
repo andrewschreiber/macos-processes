@@ -1,0 +1,49 @@
+{
+ "slug": "commcenter",
+ "pairs": [
+  [
+   "CommCenter lets the Mac make and receive phone calls. It is part of Apple's CoreTelephony framework.",
+   "Part of Apple's CoreTelephony framework, it lets the Mac make and receive phone calls."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and is kept alive, so it is present even when no call is active. It offers Mach services that other software uses to reach CoreTelephony. Its entitlements cover CallKit, Apple push notifications, Apple's identity messaging service (IDS), CloudKit and network settings. Apple's man page says it should not be started directly.",
+   "It is a launchd agent for the logged-in user, kept alive even when no call is active, and offers Mach services through which other software reaches CoreTelephony. Its entitlements also cover CallKit and network settings, and Apple's man page says not to start it directly."
+  ],
+  [
+   "Its man page is dated March 31, 2017, but a forum thread already reports a CommCenter crash on OS X El Capitan. Apple says iPhone calls on a Mac need OS X Yosemite 10.10 or later.",
+   "Its man page is dated March 31, 2017, but a forum thread reports a crash on OS X El Capitan. Apple says iPhone calls need OS X Yosemite 10.10 or later."
+  ],
+  [
+   "FaceTime > Settings > General > Calls From iPhone (deselect). This turns off iPhone calls on the Mac. It is not documented to stop the process itself.",
+   "FaceTime > Settings > General > Calls From iPhone (deselect). This turns off iPhone calls on the Mac but is not documented to stop the process."
+  ],
+  [
+   "One user linked heavy CommCenter activity and battery drain to Wi-Fi calling. It stopped after they turned off Calls from iPhone. The cause was not confirmed.",
+   "One user linked heavy activity and battery drain to Wi-Fi calling; it stopped after they turned off Calls from iPhone. The cause was not confirmed."
+  ],
+  [
+   "Open FaceTime, choose FaceTime > Settings, click General and deselect Calls From iPhone. One user reported that this stopped heavy CommCenter activity.",
+   "In FaceTime > Settings > General, deselect Calls From iPhone. One user reported that this stopped heavy CommCenter activity."
+  ],
+  [
+   "The Mac no longer makes or receives calls through your iPhone until you select the option again.",
+   "No calls through your iPhone on the Mac until you reselect it."
+  ],
+  [
+   "Making and receiving phone calls on the Mac would probably stop working, because the man page names this as its function.",
+   "Phone calls on the Mac would probably stop working, because the man page names this as its function."
+  ],
+  [
+   "A user's account of battery drain and the FaceTime setting that stopped it.",
+   "One user's battery drain and the FaceTime setting that stopped it."
+  ],
+  [
+   "A report of sustained high CPU use, with no confirmed cause found.",
+   "Reports sustained high CPU use, with no confirmed cause found."
+  ],
+  [
+   "Includes a crash report from OS X El Capitan showing the same framework path.",
+   "Includes an OS X El Capitan crash report showing the same framework path."
+  ]
+ ]
+}

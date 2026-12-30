@@ -1,0 +1,29 @@
+{
+ "slug": "schelper",
+ "pairs": [
+  [
+   "Makes privileged changes to network and system configuration preferences for apps that cannot write those files themselves. It checks the caller's authorization or entitlement first.",
+   "Changes network and system configuration preferences for apps that cannot write those files, after checking the caller's authorization or entitlement."
+  ],
+  [
+   "SCHelper is the root side of Apple's SystemConfiguration framework. When an app opens configuration preferences with an authorization and lacks file permission, the framework passes the work to this helper. Apple's source shows that it can open, read, lock, commit and apply preferences, refresh a network interface's configuration, and read, set or remove system keychain password items. Requests that need authorization are refused if the caller has neither the right nor the entitlement.",
+   "It is the root side of Apple's SystemConfiguration framework, which passes it the work when an authorized app lacks file permission. Apple's source shows that it can open, read, lock, commit and apply preferences, refresh a network interface's configuration, and read, set or remove system keychain password items."
+  ],
+  [
+   "It is normal for it to appear and then go away. In Apple's source, its main loop wakes about every 15 seconds and the process exits once no client sessions remain.",
+   "It normally appears and then goes away: in Apple's source, its main loop wakes about every 15 seconds and it exits once no client sessions remain."
+  ],
+  [
+   "An app or tool opens or reads system configuration preferences with an authorization but lacks permission to read the file directly.",
+   "An app or tool with an authorization opens or reads system configuration preferences that it lacks permission to read directly."
+  ],
+  [
+   "Apple's source for the helper: every command it accepts, its access checks and its denial log messages.",
+   "Apple's source for the helper: accepted commands, access checks and denial log messages."
+  ],
+  [
+   "Shows how apps reach the helper and which messages are logged when it cannot be contacted or started.",
+   "How apps reach the helper, and the messages logged when it cannot be contacted or started."
+  ]
+ ]
+}

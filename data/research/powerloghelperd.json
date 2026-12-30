@@ -1,0 +1,55 @@
+{
+ "slug": "powerloghelperd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Supports the battery usage display in System Settings, which the man page still calls System Preferences.",
+ "summary_basis": "documented",
+ "role": "It is a root daemon that launchd manages, and its man page says not to run it from the command line. Its launchd job offers one Mach service, com.apple.powerlogHelperd.XPCService.xpc. It links Apple's private PowerlogCore and PerfPowerMetricMonitor frameworks. Its entitlements cover many hardware and system areas, such as Bluetooth, display and extended battery data, so it probably helps gather or prepare power data.",
+ "features": [
+  "Battery settings",
+  "Battery usage history (Battery Level, Energy Usage, Screen On Usage)"
+ ],
+ "busy": [
+  {
+   "trigger": "On jailbroken iPhones with iOS 13, not on a Mac: repeated CPU spikes while the Battery page failed to load. One user linked it to too many old logs.",
+   "basis": "reported",
+   "source_url": "https://github.com/checkra1n/BugTracker/issues/343"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The battery usage charts in System Settings would probably be missing or fail to load.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "On jailbroken iPhones with iOS 13, the Battery page hung or did not load when the system killed this process for its memory use.",
+   "basis": "reported",
+   "source_url": "https://github.com/checkra1n/BugTracker/issues/343"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 7, 2020. A process with the same name was already reported on iOS 13.2.2 in November 2019.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/checkra1n/BugTracker/issues/343",
+   "title": "Powerloghelperd causing massive battery drain",
+   "site": "GitHub (checkra1n BugTracker)",
+   "date": "2019-11-14",
+   "adds": "Jailbroken iPhones only. Shows the link between this process, its memory limit and a Battery page that does not load.",
+   "quote": "Process powerlogHelperd [1145] killed by jetsam reason per-process-limit",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

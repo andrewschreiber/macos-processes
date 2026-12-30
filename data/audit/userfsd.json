@@ -1,0 +1,113 @@
+{
+ "slug": "userfsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An external SSD is connected. One user reported constant reads, up to 2 TB per day, and could not tell whether userfsd or Spotlight was the cause.",
+   "url": "https://discussions-jp-prz.apple.com/thread/256160624",
+   "verdict": "unreachable",
+   "why": "The cited URL returned HTTP 502 twice. The same thread on discussions.apple.com redirects to the Apple Support home page, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "An exFAT drive freezes during heavy use, such as a backup. A restic user saw the related helper UVFSService, not userfsd itself, at 100% CPU.",
+   "url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673",
+   "verdict": "supported",
+   "why": "The restic user reports that the backup freezes, that other programs using the exFAT drive freeze too, and that UVFSService was running at 100% CPU. The page does not name userfsd, and the claim says so.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If an exFAT drive hangs and UVFSService stays at high CPU, first stop the app that uses the drive and try to eject it. One user ended the hang by force-quitting UVFSService. Risk: Force-quitting UVFSService unmounts the drive. Data that is still being written can be lost or damaged.",
+   "url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673",
+   "verdict": "overstated",
+   "why": "The force-quit workaround and the unmount are on the page. The advice to first stop the app and eject is not: the user says ejecting did not work and restic could not be killed. The user also had to reboot before the drive would mount again, which the claim leaves out.",
+   "fix": "If an exFAT drive hangs and UVFSService stays at high CPU, restart the Mac. One user could not eject the drive, but ended the hang by force-quitting UVFSService in Activity Monitor.",
+   "risk": "Force-quitting UVFSService unmounts the drive, and the user had to restart the Mac to mount it again. Data that is still being written may be lost.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Volumes that depend on user-space file system plug-ins would probably not mount, or would stop responding. On macOS Ventura these included FAT and exFAT drives.",
+   "url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/",
+   "verdict": "supported",
+   "why": "The page says userfsd loads UVFSService, which loads the livefiles plug-ins for FAT, exFAT and NTFS on Ventura. The effect of losing userfsd is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Quick look at user mode file systems on macOS Ventura\" (2022-06-09) is about this process (score 2/2). Shows how userfsd, UVFSService and the file system plug-ins fit together, with command output and entitlements. Quote: Those are loaded by the UVFSService process, which is itself loaded by userfsd.",
+   "url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/",
+   "verdict": "supported",
+   "why": "The quote is exact, the date is June 9, 2022, and the page shows mount output and the UVFSService entitlements. The main subject is user mode file systems and UVFSService; userfsd is named in only one sentence, so a score of 1 fits better than 2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mac issues with ExFAT external hard drive\" (2024-11-05) is about this process (score 1/2). Follows exFAT hangs during backups and ties them to UVFSService, the helper that userfsd loads. Quote: I also noticed that after the problem occured, UVFSService was running at 100% CPU.",
+   "url": "https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673",
+   "verdict": "supported",
+   "why": "The thread follows exFAT hangs during restic backups and the user ties them to UVFSService at 100% CPU. It does not name userfsd, and the description does not say that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"macOS 14 Sonoma vs. exFAT\" (2024-04-17) is about this process (score 1/2). Quotes Apple's release note on the move to user space and collects reports of exFAT mounting trouble in Sonoma. Quote: services running in user-space instead of by kernel extensions.",
+   "url": "https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/",
+   "verdict": "supported",
+   "why": "The post quotes Apple's release note that exfat and msdos are now provided by services running in user space instead of by kernel extensions, and collects reports of external disks not mounting. It does not name userfsd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"macOS audit story part 1\" (2024-11-08) is about this process (score 0/2). Explains a fixed flaw in how macOS mounted user-space file systems. It does not name userfsd. Quote: The vulnerability existed in the handling of UserFS file systems.",
+   "url": "https://www.iru.com/blog/macos-audit-story-part1",
+   "verdict": "supported",
+   "why": "The quote is on the page, dated November 8, 2024. It covers CVE-2024-44175, a symbolic link flaw in mounting UserFS file systems, fixed in macOS Sequoia 15.1 beta 2. It does not name userfsd, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "ardagent",
+ "pairs": [
+  [
+   "Runs the Remote Management service on a Mac, so that an administrator using Apple Remote Desktop can observe, control, manage and report on it.",
+   "Runs Remote Management, so an administrator using Apple Remote Desktop can observe, control, manage and report on the Mac."
+  ],
+  [
+   "ARDAgent is the client side of Apple Remote Desktop. It ships with macOS, while the administrator app is a separate App Store product. launchd starts it as an agent for the logged-in user and keeps it alive. Its app bundle also holds kickstart, Apple's command-line tool for configuring Remote Management. Device management services can turn the feature on with Apple's EnableRemoteDesktop command.",
+   "It ships with macOS, while the administrator app is a separate App Store product; launchd starts the agent for the logged-in user and keeps it alive. Its app bundle holds kickstart, Apple's command-line tool for configuring Remote Management, which device management services can also turn on with Apple's EnableRemoteDesktop command."
+  ],
+  [
+   "In 2008, a flaw let local users run commands with elevated privileges through ARDAgent. Apple fixed it in Security Update 2008-005. Since macOS 12.1, the kickstart tool can no longer enable Screen Sharing.",
+   "In 2008, a flaw let local users run commands with elevated privileges through ARDAgent; Apple fixed it in Security Update 2008-005. Since macOS 12.1, kickstart can no longer enable Screen Sharing."
+  ],
+  [
+   "Apple lists TCP and UDP port 3283 for Apple Remote Desktop, and port 5900 for Apple Remote Desktop and Screen Sharing. The lists cover the product as a whole, not this process alone.",
+   "Apple lists TCP and UDP port 3283 for Apple Remote Desktop, and port 5900 for it and Screen Sharing, not for this process alone."
+  ],
+  [
+   "An administrator's Remote Desktop collects report data. The default reporting policy runs daily at 12:00 a.m. Apple says the CPU impact on the client is low and that system data uses the most bandwidth.",
+   "Remote Desktop collects report data, by default daily at 12:00 a.m. Apple says client CPU impact is low and system data uses the most bandwidth."
+  ],
+  [
+   "Memory use that keeps growing while the process runs. Users have reported this for years, with sizes from several GB to tens of GB. No cause confirmed by Apple was found.",
+   "Memory use keeps growing. Users have reported this for years, from several GB to tens of GB; no cause confirmed by Apple was found."
+  ],
+  [
+   "Probably interrupts Remote Desktop tasks in progress. Apple's article does not describe side effects.",
+   "Probably interrupts Remote Desktop tasks in progress; Apple's article describes no side effects."
+  ],
+  [
+   "If nobody manages this Mac with Apple Remote Desktop, review Remote Management in System Settings > General > Sharing.",
+   "If nobody manages this Mac with Apple Remote Desktop, review System Settings > General > Sharing > Remote Management."
+  ],
+  [
+   "The setting lets others access this Mac with Apple Remote Desktop, so turning it off probably ends that access. On a managed Mac, ask IT first.",
+   "Turning it off probably ends Apple Remote Desktop access. On a managed Mac, ask IT first."
+  ],
+  [
+   "To turn it off from the command line, run the same kickstart tool with sudo and the options -deactivate -configure -access -off.",
+   "To turn it off from the command line, run kickstart with sudo and -deactivate -configure -access -off."
+  ],
+  [
+   "Removes access privileges for all users. You may lose your own remote access, so do not run it on a Mac you can only reach remotely.",
+   "Removes access privileges for all users. Do not run it on a Mac you can only reach remotely; you may lose access."
+  ],
+  [
+   "Apple Remote Desktop administrators probably cannot observe, control or send tasks to this Mac.",
+   "Administrators probably cannot observe, control or send tasks to this Mac."
+  ],
+  [
+   "Remote Desktop reports probably get no new data from this Mac.",
+   "Reports probably get no new data from this Mac."
+  ],
+  [
+   "Contains the string \"enabled\" after kickstart turns on remote management. Described by Mandiant in 2019.",
+   "Contains \"enabled\" after kickstart turns on remote management (Mandiant, 2019)."
+  ],
+  [
+   "Remote Desktop report data on the client: app usage, user logins, system information and a file system index. Described by Mandiant in 2019.",
+   "Client report data: app usage, user logins, system information and a file system index (Mandiant, 2019)."
+  ],
+  [
+   "Explains the limits of kickstart in macOS 10.14 and 12.1 or later.",
+   "Limits of kickstart in macOS 10.14 and 12.1 or later."
+  ],
+  [
+   "A user report of very high memory use by this process.",
+   "A user report of very high memory use."
+  ]
+ ]
+}

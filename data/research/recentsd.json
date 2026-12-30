@@ -1,0 +1,104 @@
+{
+ "slug": "recentsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps track of email addresses, phone numbers and locations you used recently, so Mail, Messages and other apps can offer them again.",
+ "summary_basis": "documented",
+ "role": "The addresses do not have to be in your contacts. The process is a sandboxed launchd agent that runs as the logged-in user, and it belongs to the private CoreRecents framework. In Mail, the matching list appears under Window > Previous Recipients. Its iCloud key-value store entitlements fit with Apple's statement that this list is shared between devices.",
+ "features": [
+  "Mail: Previous Recipients and address suggestions",
+  "Messages",
+  "iCloud Contacts, which shares the Previous Recipients list"
+ ],
+ "busy": [
+  {
+   "trigger": "One user of macOS Sierra 10.12.3 saw recentsd at 96% CPU with 3.63 GB of memory. We found no confirmed cause, and no similar reports for recent macOS versions.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7851905"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Mail suggests an old or wrong address, open Mail, choose Window > Previous Recipients, select the address and click Remove From List.",
+   "risk": "Mail stops suggesting that address. The list is shared through iCloud when Contacts is on, so the removal may also reach your other devices.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-eg/guide/mail/mlhlp1113"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mail, Messages and other apps would probably stop remembering recently used addresses and phone numbers that are not in your contacts.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.corerecents.recentsd/Data/Library/Recents/",
+   "note": "Holds an SQLite database that lists Mail's previous recipient addresses. This is personal data.",
+   "source_url": "https://lapcatsoftware.com/articles/2026/8/2.html"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.corerecents.recentsd/Data/Library/SyncedPreferences/",
+   "note": "Holds iCloud sync state for the recents of Mail, Calendar, FaceTime and others. A developer found no apparent personal data in these files.",
+   "source_url": "https://lapcatsoftware.com/articles/2026/8/2.html"
+  }
+ ],
+ "network": "Apple says the Previous Recipients list is shared between devices on the same Apple Account when Contacts is on in iCloud settings. A developer who sent mail with Contacts off still saw connections to gateway.icloud.com. They came from cloudd and nsurlsessiond, not from recentsd, and he concluded that Mail was trying to sync this list.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2023-42823",
+   "component": "Core Recents",
+   "impact": "An app may be able to access user-sensitive data. Apple resolved it by sanitizing logging.",
+   "fixed_in": "macOS Sonoma 14.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213984"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://lapcatsoftware.com/articles/2026/8/2.html",
+   "title": "Why does Mail app contact iCloud when sending a non-iCloud email?",
+   "site": "lapcatsoftware.com",
+   "date": "2026-08-03",
+   "adds": "Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and log messages.",
+   "quote": "The folder below contains an SQLite database that does list all of my Mail app previous recipient email addresses",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-eg/guide/mail/mlhlp1113",
+   "title": "Mail User Guide: Previous Recipients",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's steps for removing addresses, and the condition under which the list is shared between devices.",
+   "quote": "your Previous Recipients list is available on your other macOS, iOS, and iPadOS devices.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/previous-recipients-in-mail.380243/",
+   "title": "Previous recipients in mail",
+   "site": "mac-forums.com",
+   "date": "2026-03-24",
+   "adds": "Shows how two people sharing one iCloud account end up with one list. No confirmed way to stop only that sync.",
+   "quote": "I inadvertently logged my wife's computer into iCloud not realizing she would get my Previous Recipients.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

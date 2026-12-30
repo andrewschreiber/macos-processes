@@ -1,0 +1,76 @@
+{
+ "slug": "askpermissiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles family approval requests, such as Ask to Buy, where a child asks a parent to approve an App Store purchase or download.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private AskPermission framework. It runs as the logged-in user and starts at load. Its entitlements cover Apple accounts, Family Sharing data, Apple media services, push notifications and AskTo message bubbles, which fits purchase approvals. No Apple page found describes the process by name.",
+ "features": [
+  "Ask to Buy",
+  "Family Sharing",
+  "App Store"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a purchase or download request from a child in the family group, or a parent's reply to one.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Ask to Buy requests do not arrive, confirm that the child is signed in with their own Child Account and that this account is in your Family Sharing group.",
+   "risk": "Checking changes nothing. Signing in to a different Apple Account can change which purchases and synced data the device shows.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/ht203025"
+  },
+  {
+   "step": "Make sure the family organizer or a parent/guardian is in the child's contacts list, and that the child's contact card has the correct name and account address.",
+   "risk": "Low. It only edits contact cards.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/ht203025"
+  },
+  {
+   "step": "If Focus is on for the parent's device, check that time-sensitive notifications can come through. Turn Focus off as a test.",
+   "risk": "Other notifications that Focus was holding back can appear.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/ht203025"
+  },
+  {
+   "step": "If a notification was missed, look for the request in Messages. If it was dismissed or not approved within 24 hours, have the child ask again.",
+   "risk": "None to the Mac. Approving a request lets the purchase or download go ahead.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/105055"
+  }
+ ],
+ "setting": "System Settings > Family > child's name > Apps & Websites > Restrictions > Ask to Buy > Require Purchase Approval. This controls the feature, not the process. In some locations it cannot be turned off for a child under 18.",
+ "breaks": [
+  {
+   "what": "Ask to Buy requests and approval notifications would probably stop working on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple's push notification, account and media services, judging by its entitlements and its push Mach service. One user listed it in 2023 among macOS services that tried to access the internet. No list of its hosts was found.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "A user's list of macOS services that tried to reach the internet. No reply discusses this process.",
+   "quote": "/System/Library/PrivateFrameworks/AskPermission.framework/Versions/A/Resources/askpermissiond",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

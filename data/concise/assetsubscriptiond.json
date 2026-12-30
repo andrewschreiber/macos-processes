@@ -1,0 +1,41 @@
+{
+ "slug": "assetsubscriptiond",
+ "pairs": [
+  [
+   "Starts downloads of the files macOS needs for its current configuration. Its service name and entitlements link it to Siri and generative AI model files.",
+   "Starts downloads of files macOS needs for its current configuration. Service name and entitlements link it to Siri and generative AI model files."
+  ],
+  [
+   "It is a system daemon that runs as root and offers one service, com.apple.siri.uaf.subscription.service. It links Apple's private UnifiedAssetFramework. A third-party developer who read its database found subscription rows for Apple's model catalog, such as one for image generation in English. This suggests that other parts of macOS subscribe to the assets they need and this daemon tracks the requests.",
+   "It runs as root, offers one service, com.apple.siri.uaf.subscription.service, and links Apple's private UnifiedAssetFramework. A third-party developer found model catalog subscriptions in its database, such as one for English image generation, which suggests that other parts of macOS subscribe to assets and this daemon tracks the requests."
+  ],
+  [
+   "The man page says it first appeared in macOS 16.0, the number used before that release was named macOS 26. A developer reports that macOS 27.3 beta 1 began to refuse service connections from apps not signed by Apple.",
+   "The man page says it first appeared in macOS 16.0, the number used before the release was named macOS 26. A developer reports that macOS 27.3 beta 1 began refusing service connections from apps not signed by Apple."
+  ],
+  [
+   "Its man page says it initiates downloads of required files, and it has the network client entitlement. No source found names the servers it contacts, or says whether it transfers the files itself.",
+   "It has the network client entitlement. No source found names the servers it contacts or says whether it transfers the files itself."
+  ],
+  [
+   "The current system configuration requires files that are not on the Mac yet, so it initiates their download.",
+   "The current system configuration requires files that are not on the Mac yet."
+  ],
+  [
+   "Probably during and shortly after a macOS update. Apple says new Apple Intelligence models are downloaded and older ones removed then, but does not name this process.",
+   "Probably during and shortly after a macOS update, when Apple says new Apple Intelligence models are downloaded and older ones removed, without naming this process."
+  ],
+  [
+   "Probably new or updated model files for Siri and Apple Intelligence would not be requested, so features that need them could stay unavailable.",
+   "Probably new or updated Siri and Apple Intelligence model files would not be requested, so features that need them could stay unavailable."
+  ],
+  [
+   "Database of asset subscriptions, including Apple's model catalog rows. A developer reports that any user could read it on macOS 27.0.",
+   "Asset subscription database, including model catalog rows. A developer reports that any user could read it on macOS 27.0."
+  ],
+  [
+   "Shows where the subscription database is and what its model catalog rows look like on macOS 27.0.",
+   "Shows the subscription database's location and its model catalog rows on macOS 27.0."
+  ]
+ ]
+}

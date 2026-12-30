@@ -1,0 +1,21 @@
+{
+ "slug": "jetpackassetd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches and keeps up to date downloadable asset packages, called \"jet packs\" in its name, for Apple apps built on Apple's private JetCore and media services frameworks.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple program inside the private JetCore framework. launchd runs it as an agent for the logged-in user, and it offers an XPC service that other processes can call. It links Apple's media services and push frameworks, and its entitlements cover network client access, push notifications and iCloud account access. Apple has no man page for it, and searches found no public description of its exact job.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections, and its launchd job registers a Mach service for Apple Push Notification service. The servers it contacts and what it downloads are not publicly documented.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

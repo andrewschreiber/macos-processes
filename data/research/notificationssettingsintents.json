@@ -1,0 +1,30 @@
+{
+ "slug": "notificationssettingsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably provides the Notifications part of System Settings as App Intents, the actions that Shortcuts, Siri and other system features can use.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension that ships with macOS in the system ExtensionKit folder. It links AppIntents, Settings and NotificationPreferences, and it holds a private entitlement for Notification Center preferences. This suggests that it can read or change notification settings on behalf of another part of the system. No launchd job is known for it, so the system probably starts it on demand.",
+ "features": [
+  "Notifications in System Settings (inferred)",
+  "Shortcuts and Siri (inferred)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Actions that read or change notification settings from outside System Settings would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

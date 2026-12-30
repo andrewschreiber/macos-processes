@@ -1,0 +1,135 @@
+{
+ "slug": "reportcrash",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates crash reports. When an app or background process crashes, macOS starts ReportCrash to analyze it and save a report to disk.",
+ "summary_basis": "documented",
+ "role": "launchd starts it when a crash is detected. One copy runs as the logged-in user and handles that user's apps. A second copy runs as root and handles daemons and other privileged processes. If one process has too many saved reports, the older ones are removed to save disk space.",
+ "features": [
+  "The \"quit unexpectedly\" dialog",
+  "Crash Reports in Console",
+  "Share Mac Analytics",
+  "Xcode and Simulator"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or background process crashes. ReportCrash then analyzes it and writes a report.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/ReportCrash.8.html"
+  },
+  {
+   "trigger": "A process crashes, starts again and crashes again, so ReportCrash keeps being started.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806225"
+  },
+  {
+   "trigger": "The iOS 26.1 Simulator in Xcode 26.1. Users reported 60 to 160% CPU and suspected that the process that loads the simulator wallpaper was crashing repeatedly.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806225"
+  }
+ ],
+ "normal": "It is started when a crash is detected, so a short run after a crash is expected. If it keeps coming back, another process is probably crashing repeatedly. The newest reports in the DiagnosticReports folders name that process.",
+ "fixes": [
+  {
+   "step": "Open Console, select Crash Reports, and look for a process name that repeats. Update, repair or remove the software that owns that process.",
+   "risk": "Reading reports changes nothing. Removing the software also removes its features.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If it started with the iOS 26.1 Simulator, quit Simulator.",
+   "risk": "Your simulator session ends. The load can return when you open Simulator again.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806225"
+  },
+  {
+   "step": "For the iOS 26.1 Simulator case, install the current build of the simulator runtime. A developer reported that Apple's resubmitted runtime resolved the MercuryPosterExtension problem.",
+   "risk": "It is a large download, and replacing a runtime can affect existing simulators. The report comes from one person.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2025/12/12/xcode-26-2/"
+  }
+ ],
+ "setting": "The man page gives: launchctl unload -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist, and with sudo, the same for /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist. Use load to undo. The page dates from 2007, and we have not confirmed the commands on current macOS.",
+ "breaks": [
+  {
+   "what": "New crash reports are not saved, so users, developers and support staff lose the main record of why something crashed.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/ReportCrash.8.html"
+  },
+  {
+   "what": "The dialog that says an app quit unexpectedly, and offers to reopen it or send a report to Apple, may not appear.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Security teams lose crash reports as evidence when they investigate a Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Logs/DiagnosticReports/",
+   "note": "Crash reports for apps and other processes of the logged-in user.",
+   "source_url": "https://keith.github.io/xcode-man-pages/ReportCrash.8.html"
+  },
+  {
+   "path": "/Library/Logs/DiagnosticReports/",
+   "note": "Crash reports for daemons and privileged processes. Only admin users can read them.",
+   "source_url": "https://keith.github.io/xcode-man-pages/ReportCrash.8.html"
+  },
+  {
+   "path": "~/Library/Preferences/com.apple.CrashReporter.plist",
+   "note": "Crash Reporter settings. The UseUNC value selects a notification instead of the dialog, according to a 2021 article.",
+   "source_url": "https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/"
+  }
+ ],
+ "network": "The man page says a separate process, SubmitDiagInfo, sends crash reports to Apple. We found no source that describes network connections made by ReportCrash itself.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "If false, the Mac does not automatically submit diagnostic reports to Apple. The key's description does not say that it stops ReportCrash from saving reports locally.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated January 2007. A December 2021 Eclectic Light article says that Problem Reporter now handles the crash windows, while two ReportCrash processes, one for root and one for the user, support crash reporting.",
+ "cves": [
+  {
+   "id": "CVE-2026-64710",
+   "component": "Crash Reporter",
+   "impact": "An app may be able to leak sensitive user information",
+   "fixed_in": "macOS Sequoia 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-by/128071"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/",
+   "title": "How macOS reports crashes",
+   "site": "The Eclectic Light Company",
+   "date": "2021-12-10",
+   "adds": "Shows how ReportCrash and Problem Reporter fit together, and how to get notifications instead of dialogs.",
+   "quote": "Crash reports now depend on CrashHandler and two ReportCrash processes, one for root and the other for the user.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/806225",
+   "title": "iOS Simulator in Xcode 26.1 makes ReportCrash process run at 60-160% of CPU",
+   "site": "Apple Developer Forums",
+   "date": "2025-11",
+   "adds": "Developers describe the Simulator crash loop and give Feedback numbers.",
+   "quote": "ReportCrash is going to keep spawning while the crash is happening.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

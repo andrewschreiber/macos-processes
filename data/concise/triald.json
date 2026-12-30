@@ -1,0 +1,89 @@
+{
+ "slug": "triald",
+ "pairs": [
+  [
+   "Background agent for Trial, an undocumented Apple service. It reportedly fetches experiments and updated machine learning data over CloudKit for features such as Siri and photo analysis.",
+   "Agent for Trial, an undocumented Apple service that reportedly fetches experiments and machine learning updates for features like Siri and photo analysis."
+  ],
+  [
+   "triald runs as the logged-in user and is started by launchd. Howard Oakley of The Eclectic Light Company studied its logs and concluded that Trial appears to deploy new and updated models outside normal macOS updates. Its entitlements cover CloudKit, push notifications and system experiment factors, which fits a service that receives settings from Apple. Apple has no man page for it, and what it sends back to Apple is not publicly known.",
+   "Howard Oakley of The Eclectic Light Company concluded from its logs that Trial appears to deploy new and updated models outside normal macOS updates. launchd starts it as the logged-in user; Apple has no man page for it, and what it sends back to Apple is not publicly known."
+  ],
+  [
+   "Trial first appeared in macOS 11 Big Sur as version 1.0, build 174.4 in macOS 11.0.1. It had reached build 292.18 in macOS Monterey 12.3, when many users first noticed triald.",
+   "Trial first appeared in macOS 11 Big Sur (version 1.0, build 174.4 in 11.0.1). Many users first noticed triald in macOS Monterey 12.3, with build 292.18."
+  ],
+  [
+   "Daily maintenance in the small hours, seen at about 03:30 in 2022 log studies. It includes cleanup of the asset store in ~/Library/Trial.",
+   "Daily maintenance, including asset store cleanup in ~/Library/Trial, seen at about 03:30 in 2022 log studies."
+  ],
+  [
+   "High CPU use reported by a macOS Monterey user in March 2022. No confirmed cause was found.",
+   "High CPU use reported by one macOS Monterey user in March 2022, with no confirmed cause."
+  ],
+  [
+   "A very large number of small items in ~/Library/Trial. One lightly used Mac had over 300,000 items, many of them possibly symbolic links.",
+   "Very many small items in ~/Library/Trial. One lightly used Mac had over 300,000, many possibly symbolic links."
+  ],
+  [
+   "Removes the Siri and Dictation history that Apple keeps for this device. The benefit rests on one report.",
+   "Removes the history Apple keeps for this device; the benefit rests on one report."
+  ],
+  [
+   "Siri stops working. This does not turn triald off, and existing files in ~/Library/Trial may remain.",
+   "Siri stops working, triald stays on, and existing files in ~/Library/Trial may remain."
+  ],
+  [
+   "If the folder takes up too much backup space, add ~/Library/Trial to the Time Machine exclusions.",
+   "If the folder fills backups, exclude ~/Library/Trial from Time Machine."
+  ],
+  [
+   "The folder will be missing from backups. Oakley considers old experiment data of little use after a restore.",
+   "Not backed up; Oakley considers old experiment data of little use after a restore."
+  ],
+  [
+   "Updated models and experiment settings that arrive through Trial would probably stop reaching features such as Siri.",
+   "Features such as Siri would probably stop getting updated models and experiment settings through Trial."
+  ],
+  [
+   "One user who emptied and locked ~/Library/Trial said the Play Next feature in Music appeared to break.",
+   "Play Next in Music appeared to break for one user who emptied and locked ~/Library/Trial."
+  ],
+  [
+   "Root folder of the service. It comes back after deletion. In 2022 it was not in the standard Time Machine exclusions.",
+   "Root folder, which comes back after deletion. In 2022 it was not in the standard Time Machine exclusions."
+  ],
+  [
+   "SQLite database of the service, as seen on macOS Monterey. The version folder may differ on newer systems.",
+   "SQLite database, as seen on macOS Monterey. The version folder may differ on newer systems."
+  ],
+  [
+   "Store for downloaded assets, cleaned up by scheduled maintenance. Path as seen on macOS Monterey.",
+   "Downloaded assets, cleaned up by scheduled maintenance. Path as seen on macOS Monterey."
+  ],
+  [
+   "Study of the service, its folder and its daily schedule, with reader comments on the database and backups.",
+   "Studies the service, its folder and daily schedule; reader comments cover the database and backups."
+  ],
+  [
+   "Shows what Trial does in the unified log over 24 hours and which features call it.",
+   "Shows 24 hours of Trial in the unified log and which features call it."
+  ],
+  [
+   "Explains why the author sees Trial as a way to deliver models, not to train them.",
+   "Explains why the author thinks Trial delivers models rather than trains them."
+  ],
+  [
+   "Users compare folder sizes and look inside the files, including on Macs with Siri turned off.",
+   "Users compare folder sizes and file contents, including on Macs with Siri off."
+  ],
+  [
+   "Collects workarounds such as turning off Siri, notes that results vary, and includes reader comments on what helped.",
+   "Collects workarounds such as turning off Siri, with mixed results and reader comments on what helped."
+  ],
+  [
+   "Discusses privacy and the lack of notice or consent for Trial.",
+   "Discusses privacy and Trial's lack of notice or consent."
+  ]
+ ]
+}

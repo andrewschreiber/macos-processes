@@ -1,0 +1,93 @@
+{
+ "slug": "corespotlightd",
+ "pairs": [
+  [
+   "Probably maintains and searches the Core Spotlight indexes, where apps such as Notes store their own content so that you can find it in Spotlight.",
+   "Probably maintains and searches the Core Spotlight indexes, where apps such as Notes store their own content for Spotlight."
+  ],
+  [
+   "Core Spotlight is separate from the regular Spotlight file index that sits at the root of each volume. Each app decides what to index and maintains its own indexes. The system can also ask an app to rebuild an index that is missing or out of date, and Howard Oakley of The Eclectic Light Company thinks corespotlightd likely carries out those requests. It runs as a launchd agent for the logged-in user, not as a system-wide daemon.",
+   "Each app decides what to index, separately from the regular Spotlight file index at the root of each volume; Howard Oakley of The Eclectic Light Company thinks corespotlightd likely carries out system requests to rebuild a missing or outdated index. It runs as a launchd agent for the logged-in user, not as a system-wide daemon."
+  ],
+  [
+   "The Core Spotlight framework was first released in iOS 9 in 2015 and reached the Mac with macOS High Sierra two years later, according to The Eclectic Light Company.",
+   "The Core Spotlight framework debuted in iOS 9 in 2015 and reached the Mac with macOS High Sierra two years later, according to The Eclectic Light Company."
+  ],
+  [
+   "Editing and saving a large Pages document stored in iCloud Drive. The Six Colors author saw it re-indexed on every save, with heavy CPU use.",
+   "Editing a large Pages document in iCloud Drive. The Six Colors author saw it re-indexed on every save, with heavy CPU use."
+  ],
+  [
+   "Working in a document with a very large number of past edits. One user stopped the problem by working in a Finder copy.",
+   "Working in a document with a very large number of past edits. One user stopped it by working in a Finder copy."
+  ],
+  [
+   "An app index is missing or needs updated data, so the system asks the app to regenerate it. This probably adds work for corespotlightd.",
+   "The system asks an app to regenerate a missing or outdated index, which probably adds work for corespotlightd."
+  ],
+  [
+   "If you are editing a large Pages document in iCloud Drive, move the file to a local folder that does not sync while you work on it.",
+   "Move a large iCloud Drive Pages document to a local folder that does not sync while you edit it."
+  ],
+  [
+   "The file no longer syncs to your other devices while it is outside iCloud Drive.",
+   "The file does not sync to your other devices while outside iCloud Drive."
+  ],
+  [
+   "Duplicate the long-used document in Finder and continue in the copy.",
+   "Duplicate the long-used document in Finder and work in the copy."
+  ],
+  [
+   "You now have two files, and the copy may not carry the saved versions of the original. Keep the original until you are sure.",
+   "The copy may not carry the original's saved versions, so keep the original until you are sure."
+  ],
+  [
+   "Related content may not appear in searches while the first switch is off. This is one person's result.",
+   "Related content may not appear in searches while the first switch is off. One person's result."
+  ],
+  [
+   "Last resort: turn indexing off with mdutil, delete ~/Library/Metadata/CoreSpotlight, restart, and turn indexing on again. The Six Colors author says this only delayed the problem for him.",
+   "Last resort: turn indexing off with mdutil, delete ~/Library/Metadata/CoreSpotlight, restart, and turn indexing on again. This only delayed the problem for the Six Colors author."
+  ],
+  [
+   "Deletes the search indexes of all your apps. Results can be missing until the apps index again, and rebuilding adds load. Back up first.",
+   "Deletes all your apps' search indexes. Results can be missing until apps index again, and rebuilding adds load. Back up first."
+  ],
+  [
+   "Notes content may be missing or out of date in Spotlight results. Log entries show corespotlightd involved when a note is saved.",
+   "Notes content may be missing or outdated in Spotlight. Log entries show corespotlightd involved when a note is saved."
+  ],
+  [
+   "Content that apps add through Core Spotlight may be missing or out of date in Spotlight results.",
+   "Other content that apps add through Core Spotlight may also be missing or outdated."
+  ],
+  [
+   "Core Spotlight indexes for this user. Individual indexes can have a protection class that encrypts them.",
+   "This user's Core Spotlight indexes, each of which can have a protection class that encrypts it."
+  ],
+  [
+   "Explains why repair methods for the regular Spotlight index are unlikely to help with Core Spotlight problems.",
+   "Explains why repairs for the regular Spotlight index are unlikely to fix Core Spotlight problems."
+  ],
+  [
+   "Follows one case from the usual index reset to the single iCloud Pages file behind it.",
+   "Traces one case from the usual index reset to a single iCloud Pages file."
+  ],
+  [
+   "Collects reports and workarounds from many users, with more in the comments.",
+   "Collects many users' reports and workarounds, with more in the comments."
+  ],
+  [
+   "Uses log entries on macOS 26.5.2 to show that Notes uses the process and Contacts seems not to.",
+   "Uses macOS 26.5.2 log entries to show that Notes uses the process and Contacts seems not to."
+  ],
+  [
+   "First-hand account of freezes on macOS 26.1 that stopped after two Spotlight switches were changed.",
+   "First-hand account of macOS 26.1 freezes that stopped after changing two Spotlight switches."
+  ],
+  [
+   "Discusses why old documents with many saved versions may cause trouble, and says the exact cause is not established.",
+   "Discusses why old documents with many saved versions may cause trouble; the exact cause is not established."
+  ]
+ ]
+}

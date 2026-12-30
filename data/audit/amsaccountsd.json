@@ -1,0 +1,48 @@
+{
+ "slug": "amsaccountsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One user blocked network access for a long list of daemons, including this one, and saw no critical loss at that time. The effect of blocking this one alone was not reported.",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The first post lists com.apple.amsaccountsd among many blocked daemons and says the Mac still works fine and no critical functionality seems affected, yet. No poster reports the effect of blocking this one alone.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Crash report for amsaccountsd in a simulator (forum attachment)\" (2025-10-02) is about this process (score 2/2). Raw report from macOS 15.7.1. The Simulator's copy was killed after it did not exit in time. Quote: \"procName\" : \"amsaccountsd\"",
+   "url": "https://developer.apple.com/forums/content/attachment/1ff4a256-5429-43ba-8ae2-3955d284fa48",
+   "verdict": "supported",
+   "why": "The report has procName amsaccountsd, macOS 15.7.1, capture date 2025-10-02, parent launchd_sim, and termination XPC_EXIT_REASON_SIGTERM_TIMEOUT with SIGKILL, which matches the description.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Blocked Internet access to MacOS daemons & agents\" (2023-04-02) is about this process (score 0/2). A user's firewall list of blocked Apple daemons that includes this one, with a general note on the effect. Quote: com.apple.amsaccountsd",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The post of April 2, 2023 is a firewall block list that includes com.apple.amsaccountsd, with a general note that nothing critical seems affected. The process is only mentioned in the list.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

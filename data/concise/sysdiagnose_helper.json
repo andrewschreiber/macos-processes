@@ -1,0 +1,61 @@
+{
+ "slug": "sysdiagnose_helper",
+ "pairs": [
+  [
+   "Helper daemon for sysdiagnose, the macOS tool that collects logs and system state for troubleshooting. It runs critical sub-tasks in separate processes.",
+   "Runs critical sub-tasks in separate processes for sysdiagnose, the macOS tool that collects logs and system state for troubleshooting."
+  ],
+  [
+   "Apple's man page says the split into separate processes makes sysdiagnose more stable and reliable. launchd defines two jobs with this name family: com.apple.sysdiagnose_helper runs as root, and com.apple.sysdiagnose_agent runs as the logged-in user. Its entitlements cover diagnostic data from many parts of the system, including Wi-Fi, battery, logging and configuration profiles.",
+   "Apple's man page says the separate processes make sysdiagnose more stable and reliable. launchd runs com.apple.sysdiagnose_helper as root and com.apple.sysdiagnose_agent as the logged-in user; the entitlements cover diagnostic data including Wi-Fi, battery, logging and configuration profiles."
+  ],
+  [
+   "The man page is dated November 10, 2016. The page was already included with macOS Mojave.",
+   "The man page is dated November 10, 2016, and was already included with macOS Mojave."
+  ],
+  [
+   "A sysdiagnose takes several minutes, then shows you where the archive was saved. Activity from this helper during that time fits a normal collection.",
+   "Activity during a sysdiagnose is normal; it takes several minutes, then shows you where the archive was saved."
+  ],
+  [
+   "Probably when a sysdiagnose is running. That collection includes a spindump, system logs, crash reports, a System Profiler report and disk usage.",
+   "Probably a running sysdiagnose, which includes a spindump, system logs, crash reports, a System Profiler report and disk usage."
+  ],
+  [
+   "Someone pressed Control-Option-Command-Shift-Period, perhaps by accident. This key chord starts a sysdiagnose automatically.",
+   "Someone pressed Control-Option-Command-Shift-Period, perhaps by accident, which starts a sysdiagnose."
+  ],
+  [
+   "If you started sysdiagnose in Terminal, press Control-Backslash in that window to cancel the collection.",
+   "If you started sysdiagnose in Terminal, press Control-Backslash in that window to cancel."
+  ],
+  [
+   "You will not get a complete diagnostic archive from that run.",
+   "No complete archive from that run."
+  ],
+  [
+   "If collections start unexpectedly, check whether a key remapping tool or macro sends Control-Option-Command-Shift-Period, and change that mapping.",
+   "If collections start unexpectedly, check whether a key remapping tool or macro sends Control-Option-Command-Shift-Period, and change it."
+  ],
+  [
+   "Shortcuts that you built on that key combination will change.",
+   "Changes your shortcuts on that key combination."
+  ],
+  [
+   "Probably sysdiagnose collections become incomplete or fail, because this helper performs critical sub-tasks for them.",
+   "Sysdiagnose collections probably become incomplete or fail."
+  ],
+  [
+   "Default results folder for sysdiagnose archives, not a private store of this helper. The -f option of sysdiagnose changes it. Archives can be large and contain personal information.",
+   "Default folder for sysdiagnose archives, which can be large and contain personal information; the -f option changes it."
+  ],
+  [
+   "Lists what sysdiagnose collects and every option, including those that skip parts of the collection.",
+   "Lists what sysdiagnose collects and every option, including those that skip parts."
+  ],
+  [
+   "Online copy of Apple's short manual page for this helper.",
+   "Online copy of Apple's short man page for this helper."
+  ]
+ ]
+}

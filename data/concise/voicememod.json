@@ -1,0 +1,37 @@
+{
+ "slug": "voicememod",
+ "pairs": [
+  [
+   "Probably the background agent for Voice Memos that keeps the recordings library in sync through iCloud.",
+   "Probably the background agent that syncs the Voice Memos recordings library through iCloud."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, from inside Apple's private VoiceMemos framework. Its Mach services include one for Apple push notifications and one named for a cloud datastore. Its CloudKit entitlements and Core Data framework suggest that it syncs a recordings database. It also links Core Spotlight and App Intents, so it may have a part in search and Shortcuts. No Apple page that describes the process was found.",
+   "This launchd agent runs as the logged-in user from Apple's private VoiceMemos framework, has a Mach service named for a cloud datastore, and links Core Data. It also links Core Spotlight and App Intents, so it may have a part in search and Shortcuts; no Apple page describing it was found."
+  ],
+  [
+   "System Settings > [your name] > iCloud > See All (next to Saved to iCloud) > Voice Memos. This switch controls iCloud sync for Voice Memos. No source says whether the process still runs when it is off.",
+   "System Settings > [your name] > iCloud > See All (next to Saved to iCloud) > Voice Memos controls iCloud sync. No source says whether the process still runs when it is off."
+  ],
+  [
+   "Its entitlements and frameworks point to iCloud (CloudKit) and the Apple Push Notification service, probably to sync recordings and to learn of changes. No source lists its actual connections.",
+   "Its entitlements and frameworks point to iCloud (CloudKit) and the Apple Push Notification service, probably to sync recordings and learn of changes. No source lists its actual connections."
+  ],
+  [
+   "Probably when recordings are added, changed or deleted on another device and iCloud sends the changes to this Mac.",
+   "Probably when iCloud sends this Mac recordings added, changed or deleted on another device."
+  ],
+  [
+   "Voice Memos recordings would probably stop syncing between this Mac and other devices on the same Apple Account.",
+   "Recordings would probably stop syncing between this Mac and other devices on the same Apple Account."
+  ],
+  [
+   "Voice Memos recordings on macOS 26, as reported by a third party. That this process uses the folder is inferred.",
+   "Recordings on macOS 26, as reported by a third party; use by this process is inferred."
+  ],
+  [
+   "SQLite database of the Voice Memos library, as reported by a third party. That this process uses it is inferred.",
+   "SQLite library database, as reported by a third party; use by this process is inferred."
+  ]
+ ]
+}

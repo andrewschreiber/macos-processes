@@ -1,0 +1,53 @@
+{
+ "slug": "userauthd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the data that macOS uses to authenticate users, such as password verifiers, recovery keys and smart cards. It handles login, logout, lock, unlock and verification.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and belongs to the LocalAuthentication framework. Its man page says it can add, remove and reset authentication methods, including SRP and NTLM verifiers. It also tracks whether each method is available or locked out. Its entitlements refer to the system keystore and Apple Credential Manager, and the man page says not to run it directly.",
+ "features": [
+  "User account passwords",
+  "Login and screen unlock",
+  "Smart cards",
+  "Recovery keys"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated August 5, 2025. In a post excerpted by Michael Tsai in October 2026, Bob Gendler calls the daemon new. He believes it is behind a change in keychain unlocking after macOS 26.4, but the excerpt presents this as his belief, not as confirmed.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mjtsai.com/blog/2026/10/01/accessing-the-keychain-without-the-password/",
+   "title": "Accessing the Keychain Without the Password",
+   "site": "mjtsai.com",
+   "date": "2026-10-01",
+   "adds": "Discusses a keychain unlocking change after macOS 26.4 that one author suspects userauthd caused.",
+   "quote": "Something is different after macOS 26.4 (I believe it's the new, User Authentication Daemon — userauthd).",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/userauthd.8.html",
+   "title": "userauthd(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2025-08-05",
+   "adds": "Online copy of Apple's man page, readable without a Mac.",
+   "quote": "should not be run directly",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

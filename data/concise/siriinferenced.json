@@ -1,0 +1,17 @@
+{
+ "slug": "siriinferenced",
+ "pairs": [
+  [
+   "Probably a per-user Siri helper that uses contacts, calls, places and app activity to work out what a request refers to and to support Siri suggestions.",
+   "Probably a per-user Siri helper that uses contacts, calls, places and app activity to resolve requests and support Siri suggestions."
+  ],
+  [
+   "Siri suggestions would probably stop or get worse, because this agent's launchd job provides the com.apple.sirisuggestions service.",
+   "Siri suggestions would probably stop or get worse, because this agent provides the com.apple.sirisuggestions service."
+  ],
+  [
+   "Shows that iOS has the same process, with its path there and the user it runs as.",
+   "Shows the same process on iOS, with its path and user."
+  ]
+ ]
+}

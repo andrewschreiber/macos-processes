@@ -1,0 +1,29 @@
+{
+ "slug": "syncuid",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the user interface helper for Sync Services, Apple's old framework for syncing data between apps, devices and computers.",
+ "summary_basis": "inferred",
+ "role": "syncuid is an app bundle inside the private SyncServicesUI framework. A launchd agent for the logged-in user provides the Mach service com.apple.syncservices.uihandler, so it probably starts when another process contacts that service. The job name and its use of AppKit suggest that it shows windows or alerts for Sync Services. No Apple page that describes this process was found.",
+ "features": [
+  "Sync Services"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Windows or alerts that Sync Services shows to the user would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's Sync Services guide is marked as deprecated in Mac OS X 10.7 and tells developers not to use it for new development. The syncuid helper is still present in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

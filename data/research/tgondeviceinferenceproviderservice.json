@@ -1,0 +1,143 @@
+{
+ "slug": "tgondeviceinferenceproviderservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads and runs Apple's on-device language model when an app, the fm command or an Apple Intelligence feature sends it a request.",
+ "summary_basis": "reported",
+ "role": "It is an ExtensionKit extension inside macOS, not a launchd job. It links Apple's private TokenGenerationInference and ModelManagerServices frameworks. Its entitlements cover the Apple Neural Engine, the model catalog and the protected storage for generative models. An Apple engineer says the operating system manages the model centrally and shares it between all Apple Intelligence features, so an app that uses the model gains little memory itself.",
+ "features": [
+  "Apple Intelligence",
+  "Apps that use the Foundation Models framework",
+  "fm command in Terminal"
+ ],
+ "busy": [
+  {
+   "trigger": "An app, the fm command or an Apple Intelligence feature sends a request, and the service loads the model to answer it.",
+   "basis": "reported",
+   "source_url": "https://mac.install.guide/terminal/fm-command"
+  },
+  {
+   "trigger": "An app asks for structured output (guided generation). On macOS 27.0 betas 5 to 8 and the release candidate, a developer saw some of these requests run far longer than normal.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/843310"
+  },
+  {
+   "trigger": "Memory that grows over several days, even with Apple Intelligence off. This is one user's report, and it is about iOS 27.0, not macOS.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/848190"
+  }
+ ],
+ "normal": "One tester on a 16 GB M3 MacBook Air with macOS 27.0.1 saw two processes use about 450 MB together when idle and 650 MB while answering. Apple staff say the log line \\\"Something is likely wrong with the tokenizer\\\" can be ignored.",
+ "fixes": [
+  {
+   "step": "Quit apps that send requests to the on-device model, one at a time, and watch whether this process calms down. Stop fm serve if you started it.",
+   "risk": "Any answer in progress in that app is lost.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "For developers with slow structured output on macOS 27.0: Apple staff suggested adding \"Respond in well formatted JSON.\" to the prompt or instructions.",
+   "risk": "It changes the prompt and may not help. The developer who reported the problem saw no measurable difference.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/843310"
+  },
+  {
+   "step": "For developers: split a large Generable type into several smaller ones and request them in separate sessions, as Apple staff also suggested.",
+   "risk": "It needs code changes. The same developer still saw runaway requests after splitting.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/843310"
+  },
+  {
+   "step": "Turn off summaries you do not use: Messages > Settings > Summarize Messages, Mail > Settings > Viewing > Summarize Message Previews, and System Settings > Notifications > Summarize Notifications.",
+   "risk": "You lose those summaries. Apple documents the switches, but no source confirms that they reduce this process's work.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-cn/guide/mac-help/mchlb2e44f94/27/mac/27"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple Intelligence features and apps that need the on-device model would probably get no answer from it.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The fm command would probably fail for requests to the on-device model.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A Mac user asked about it on a forum on February 5, 2025, so it was on Macs by then. No source found says which version introduced it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/843310",
+   "title": "FoundationModels guided generation: empty token masks and severe slowdowns on macOS 27 betas 5, 6 and 7",
+   "site": "Apple Developer Forums",
+   "date": "2026-08",
+   "adds": "Apple staff explain the log lines and suggest workarounds. The reporter tests them up to the release candidate.",
+   "quote": "On an affected machine the inference service (TGOnDeviceInferenceProviderService, category guided) prints these two lines in matched pairs, thousands of times",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://mac.install.guide/terminal/fm-command",
+   "title": "fm Command for Apple AI",
+   "site": "Mac Install Guide",
+   "date": "2026",
+   "adds": "Measures the service's memory when idle and when answering, and explains the fm command that uses it.",
+   "quote": "TGOnDeviceInferenceProviderService, which loads the model when a request arrives.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/843317",
+   "title": "FoundationModels guided generation: empty token masks and slow structured output on macOS 27 betas 5, 6 and 7",
+   "site": "Apple Developer Forums",
+   "date": "2026-08",
+   "adds": "Duplicate thread with request timings and the log stream command for the com.apple.tokengenerationcore subsystem.",
+   "quote": "On our machine the inference service (TGOnDeviceInferenceProviderService, category guided) prints these two lines in matched pairs",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/848190",
+   "title": "TGOnDeviceInferenceProviderService consuming increasing RAM despite Apple Intelligence fully disabled (iOS 27.0)",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "One user's report of memory growth over days on iOS 27.0, with other processes killed. Not about macOS.",
+   "quote": "consuming increasing RAM despite Apple Intelligence fully disabled (iOS 27.0, 24A437)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://talk.macpowerusers.com/t/weird-processes-in-my-activity-monitor/39795",
+   "title": "Weird Processes In my Activity Monitor",
+   "site": "MPU Talk",
+   "date": "2025-02-05",
+   "adds": "Early sighting on a Mac. A member ties the extension to Apple Intelligence.",
+   "quote": "That extension is required for Apple Intelligence.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

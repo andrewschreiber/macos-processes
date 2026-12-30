@@ -1,0 +1,101 @@
+{
+ "slug": "mount_nfs",
+ "pairs": [
+  [
+   "Mounts NFS network shares on the Mac. The system also runs it briefly at startup to load NFS client settings from /etc/nfs.conf into the kernel.",
+   "Mounts NFS network shares. Also runs briefly at startup to load client settings from /etc/nfs.conf into the kernel."
+  ],
+  [
+   "The mount command is expected to run this tool; Apple's man page discourages running it directly. It contacts the server, then calls mount(2) to attach the share to a folder. The launchd job com.apple.nfsconf runs it as root with the argument configupdate. In Apple's published source, that mode writes the nfs.conf client values to kernel settings and exits without mounting anything.",
+   "The mount command is expected to run this tool, which calls mount(2) to attach the share to a folder; Apple's man page discourages running it directly. In Apple's published source, configupdate mode writes the nfs.conf client values to the kernel and exits."
+  ],
+  [
+   "A short run as root with the argument configupdate is the com.apple.nfsconf job, at load or after a settings change. A copy that stays for a long time can be a background mount (bg option) still retrying an unreachable server.",
+   "A short run as root with the argument configupdate is the launchd job com.apple.nfsconf, at load or after a settings change. A long-lived copy can be a background mount (bg option) still retrying an unreachable server."
+  ],
+  [
+   "Connects to the NFS server named in the mount request, over TCP first and then UDP. The standard NFS port is 2049. NFS versions with a separate mount protocol also use the server's mount daemon. The configupdate run does not attempt a mount.",
+   "Connects to the NFS server in the mount request, over TCP first, then UDP. The standard NFS port is 2049; NFS versions with a separate mount protocol also use the server's mount daemon. The configupdate run does not attempt a mount."
+  ],
+  [
+   "A mount with the bg option cannot reach its server. The process stays in the background and retries up to 10,000 times, one minute apart.",
+   "A mount with the bg option cannot reach its server and retries in the background up to 10,000 times, one minute apart."
+  ],
+  [
+   "/etc/nfs.conf changes. The launchd job watches that file and runs the tool again to update the kernel settings.",
+   "/etc/nfs.conf changes, so the launchd job runs the tool again to update the kernel settings."
+  ],
+  [
+   "An automounted share is mounted again after sleep dropped the server connection. An Apple engineer described this pattern in a forum thread.",
+   "An automounted share is remounted after sleep dropped the server connection, a pattern an Apple engineer described in a forum thread."
+  ],
+  [
+   "If the server refuses the mount because it only accepts reserved ports, add the resvport option, for example: sudo mount -t nfs -o resvport server:/path /mountpoint.",
+   "If the server only accepts reserved ports, add the resvport option, for example: sudo mount -t nfs -o resvport server:/path /mountpoint."
+  ],
+  [
+   "Needs administrator rights. It does not help if the server refuses the Mac for another reason, such as its export list.",
+   "Needs administrator rights. Does not help with other refusals, such as the server's export list."
+  ],
+  [
+   "If apps hang when the server goes away, mount with the intr option, or with soft so that file calls fail after a timeout.",
+   "If apps hang when the server goes away, mount with intr, or with soft so that file calls fail after a timeout."
+  ],
+  [
+   "With soft, apps get errors during a slow spell on the server. A write that fails this way can lose data.",
+   "With soft, a slow server causes app errors, and failed writes can lose data."
+  ],
+  [
+   "If the log shows \"System Policy: mount_nfs deny(1) file-mount\" on macOS 26, unmount the share and mount it again.",
+   "If the log shows \"System Policy: mount_nfs deny(1) file-mount\" on macOS 26, unmount and remount the share."
+  ],
+  [
+   "The denial can come back. Open files on the share are interrupted, and a forced unmount can lose unsaved writes.",
+   "The denial can come back. Open files are interrupted, and a forced unmount can lose unsaved writes."
+  ],
+  [
+   "To stop endless background retries for a dead server, remove the bg option from that mount or set a lower retrycnt value.",
+   "To stop endless background retries for a dead server, remove that mount's bg option or lower its retrycnt value."
+  ],
+  [
+   "The share will not mount by itself if the server comes back after the retries end.",
+   "The share will not mount by itself if the server returns after the retries end."
+  ],
+  [
+   "New NFS mounts made through the mount command fail.",
+   "New NFS mounts through the mount command fail."
+  ],
+  [
+   "Client settings in /etc/nfs.conf are probably not loaded into the kernel until the next NFS mount.",
+   "Client settings in /etc/nfs.conf probably do not reach the kernel until the next NFS mount."
+  ],
+  [
+   "NFS settings. The tool reads the keys that start with nfs.client, including default mount options.",
+   "NFS settings. The tool reads keys starting with nfs.client, including default mount options."
+  ],
+  [
+   "Temporary file that the com.apple.nfsconf job watches. A change to it runs the tool again.",
+   "Temporary file watched by the com.apple.nfsconf job; a change runs the tool again."
+  ],
+  [
+   "Long log-based case on macOS 26.5 and 26.6, with replies from an Apple engineer. No final fix.",
+   "Long log-based case on macOS 26.5 and 26.6, with Apple engineer replies but no final fix."
+  ],
+  [
+   "Shows the privacy and sandbox log lines when a sandboxed app mounts NFS. Apple staff suspect a bug.",
+   "Privacy and sandbox log lines when a sandboxed app mounts NFS. Apple staff suspect a bug."
+  ],
+  [
+   "Apple's source code. Shows which nfs.conf values are written to the kernel and how configupdate works.",
+   "Apple's source code, showing which nfs.conf values reach the kernel and how configupdate works."
+  ],
+  [
+   "Readable copy of the option list, including the configupdate command.",
+   "Readable option list, including the configupdate command."
+  ],
+  [
+   "One user's failed mount, traced to a server that required reserved ports, with the working command.",
+   "One user's failed mount, traced to a server requiring reserved ports, with the working command."
+  ]
+ ]
+}

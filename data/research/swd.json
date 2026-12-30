@@ -1,0 +1,116 @@
+{
+ "slug": "swd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles the aftermath of a failed sleep or wake. It collects the saved failure data and has spindump turn it into a Sleep Wake Failure report.",
+ "summary_basis": "documented",
+ "role": "Apple's published source shows that swd reads the sleep/wake failure code that the kernel recorded. It then runs spindump with the saved stack snapshot, if there is one, and the failure text. For a failure in the EFI firmware phase, it takes a new snapshot itself, so that snapshot does not show the moment of the failure. The source may differ from the build in macOS 27.3.",
+ "features": [
+  "Sleep and wake",
+  "Sleep Wake Failure reports",
+  "Console crash and diagnostic reports"
+ ],
+ "busy": [
+  {
+   "trigger": "A sleep or wake failed and left /var/log/SleepWakeStacks.gz. swd unpacks the snapshot and runs spindump on it.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c"
+  },
+  {
+   "trigger": "A watched log file stays on disk, so launchd starts swd again and again. One user saw log messages that it ran for 0 seconds, with a 30 second delay before each new start.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251323784"
+  }
+ ],
+ "normal": "The published launchd job ties swd to the file /var/log/SleepWakeStacks.gz, and swd deletes that file after spindump finishes. A short run after a failed sleep or wake fits this design. Repeated starts every 30 seconds suggest that a watched file was not removed.",
+ "fixes": [
+  {
+   "step": "If the log repeats that com.apple.powerd.swd ran for 0 seconds, check /var/log for the files named in its launchd job. One user stopped the messages by removing the leftover file, /var/log/OSXWatchdogStacks.gz.",
+   "risk": "The file holds failure data, so copy it first. The watched file differs between macOS versions. This is one user's workaround, not Apple advice.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251323784"
+  },
+  {
+   "step": "If a Sleep Wake Failure report names swd as the process, look for the cause in the failure code and the hardware or drivers. swd handles the failure after it happens.",
+   "risk": "None. This only changes where you look.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Failed sleeps and wakes would probably no longer produce a Sleep Wake Failure report through this path, and the saved snapshot would stay in /var/log.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/log/SleepWakeStacks.gz",
+   "note": "Compressed stack snapshot from a sleep/wake failure. The published launchd job watches it. swd deletes it after processing.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/iokit/IOKit/pwr_mgt/IOPMPrivate.h"
+  },
+  {
+   "path": "/var/log/SleepWakeFailureString.txt",
+   "note": "Text that describes the failure. swd passes it to spindump, then deletes it.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/iokit/IOKit/pwr_mgt/IOPMPrivate.h"
+  },
+  {
+   "path": "/Library/Logs/DiagnosticReports",
+   "note": "swd looks here for the newest report whose name starts with Sleep Wake Failure.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c"
+  },
+  {
+   "path": "/var/db/PanicReporter/current.panic",
+   "note": "If the Mac restarted after the failure and no panic file exists, swd links the new report here.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "An older published version of the launchd job watched SleepWakeLog.dump and AppleOSXWatchdogLog.dump in /var/log. The later published version watches SleepWakeStacks.gz instead. The man page is dated January 8, 2018.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c",
+   "title": "swd.c, PowerManagement source",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's own source code. It shows each step from failure code to report.",
+   "quote": "If sleep wake failure in EFI (0x1f)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251323784",
+   "title": "[Fixed] com.apple.powerd.swd Service only ran for 0 seconds",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user's log of the repeated 0 second starts, and the leftover file that caused them.",
+   "quote": "[Fixed] com.apple.powerd.swd Service",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/aosm/PowerManagement/blob/master/swd/com.apple.powerd.swd.plist",
+   "title": "com.apple.powerd.swd.plist, older version",
+   "site": "GitHub mirror of Apple source",
+   "date": null,
+   "adds": "The older launchd job, with its 30 second throttle and the files it watched.",
+   "quote": "/System/Library/CoreServices/powerd.bundle/swd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

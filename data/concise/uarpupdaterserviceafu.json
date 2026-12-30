@@ -1,0 +1,13 @@
+{
+ "slug": "uarpupdaterserviceafu",
+ "pairs": [
+  [
+   "Probably a helper that updates the firmware of certain accessories or hardware parts for macOS. Apple does not appear to document it.",
+   "Probably updates the firmware of certain accessories or hardware parts. Apple does not appear to document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileAccessoryUpdater framework, and it has no launchd job of its own. It links the private AppleFirmwareUpdate and UARPUpdaterService frameworks. Its entitlements cover IOKit user client access, read-only access to specific files, and certain system asset types. This suggests that it reads firmware assets and talks to hardware through a driver, but no source found confirms which devices it handles.",
+   "This XPC service in Apple's private MobileAccessoryUpdater framework has no launchd job of its own and links the private AppleFirmwareUpdate and UARPUpdaterService frameworks. Its entitlements (IOKit user client access, read-only access to specific files, certain system asset types) suggest that it reads firmware assets and talks to hardware through a driver, but no source found confirms which devices it handles."
+  ]
+ ]
+}

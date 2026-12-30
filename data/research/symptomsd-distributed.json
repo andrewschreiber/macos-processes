@@ -1,0 +1,21 @@
+{
+ "slug": "symptomsd-distributed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides services for Apple's private Symptom Framework, according to its man page. Apple does not say what those services are.",
+ "summary_basis": "documented",
+ "role": "It runs as a per-user launchd agent, although its man page calls it a daemon. It links the private SymptomDistribution framework. Its entitlements cover multicast networking and private browsing for application services, so it probably finds or talks to other devices nearby. Apple does not confirm this. The man page says there are no configuration options and that users should not run it manually.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Its entitlements allow multicast networking and browsing for application services. This suggests discovery of nearby devices. No source found says what it connects to or what it sends.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "deleted",
+ "pairs": [
+  [
+   "Tracks purgeable disk space and asks other services to clear their caches when a volume runs low. It is Apple's cache management daemon, despite the odd name.",
+   "Apple's cache management daemon tracks purgeable disk space and asks other services to clear caches when a volume runs low."
+  ],
+  [
+   "It listens for low-space events from the file system. It asks registered services how much they can give up, adds the figures together, and then tells selected services to purge. Purging runs in rounds of rising urgency, and Time Machine local snapshots were seen to go last in a macOS 13 test. A separate helper, deleted_helper, does the privileged part of the work.",
+   "It adds up how much registered services can give up, then tells selected ones to purge in rounds of rising urgency; Time Machine local snapshots were seen to go last in a macOS 13 test. A separate helper, deleted_helper, does the privileged work."
+  ],
+  [
+   "Short bursts fit its job. In a macOS 13 test, the check after a normal login took about 0.3 seconds. Purge rounds take a few seconds each. Its log entries are in the subsystem com.apple.cache_delete and show what each service offered and how much was purged.",
+   "Short bursts fit its job: about 0.3 seconds for the check after a normal login in a macOS 13 test, and a few seconds per purge round. Its log subsystem, com.apple.cache_delete, shows what each service offered and how much was purged."
+  ],
+  [
+   "The file system reports low space, and it asks its client services to purge.",
+   "The file system reports low space."
+  ],
+  [
+   "A large file copy needs more room than the volume has free.",
+   "A large file copy needs more than the free space."
+  ],
+  [
+   "The Mac started in safe mode. After login it makes many passes through all its services, for 20 seconds or more in a macOS 13 test.",
+   "After a safe mode login, it makes many passes through all its services, for 20 seconds or more in a macOS 13 test."
+  ],
+  [
+   "If a copy fails although snapshots hold the space, delete the Time Machine local snapshots of that volume in Disk Utility.",
+   "If a copy fails although snapshots hold the space, delete that volume's Time Machine local snapshots in Disk Utility."
+  ],
+  [
+   "The local snapshots you delete are gone, and so are their restore points.",
+   "Those restore points are lost."
+  ],
+  [
+   "To let macOS remove local snapshots, open System Settings > General > Time Machine > Options and set Backup Frequency to Manually. Wait a few minutes, then restore your old setting.",
+   "To let macOS remove local snapshots, set Backup Frequency to Manually in System Settings > General > Time Machine > Options, wait a few minutes, then restore your old setting."
+  ],
+  [
+   "Automatic backups stop until you turn them on again. The local restore points are lost.",
+   "Automatic backups stop until turned on again, and local restore points are lost."
+  ],
+  [
+   "For developers: if the log shows CacheDeleteAppContainerCaches ending your background app, use SMAppService to set it up as a LaunchAgent that relaunches.",
+   "For developers: if the log shows CacheDeleteAppContainerCaches ending your background app, use SMAppService to make it a LaunchAgent that relaunches."
+  ],
+  [
+   "This does not prevent the termination. It only lets the system relaunch the app afterward.",
+   "The app is still terminated; the system can only relaunch it afterward."
+  ],
+  [
+   "Probably the automatic purging of caches when a volume runs low, so the disk can fill up sooner.",
+   "Probably automatic cache purging when a volume runs low, so the disk can fill up sooner."
+  ],
+  [
+   "Probably up-to-date purgeable and available space figures in Disk Utility and in apps that use the same source.",
+   "Probably up-to-date purgeable and available space figures in Disk Utility and apps using the same source."
+  ],
+  [
+   "Property lists from Apple that define the services it can ask to purge. They are on the sealed system volume and cannot be modified.",
+   "Apple property lists defining the services it can ask to purge, on the sealed system volume and not modifiable."
+  ],
+  [
+   "Walks through log entries of a purge, with urgency levels and the figures each service reports.",
+   "Walks through a purge's log entries, with urgency levels and each service's figures."
+  ],
+  [
+   "Explains what counts as purgeable, how purging runs in rounds, and that the author found no direct way to start it.",
+   "Explains what counts as purgeable and how rounds work; the author found no direct way to start purging."
+  ],
+  [
+   "An Apple engineer discusses background apps ended during cache purging, and suggests having the system relaunch them.",
+   "An Apple engineer discusses background apps ended during cache purging and suggests having the system relaunch them."
+  ],
+  [
+   "Shows the order of purging in the log, from volume caches to snapshots.",
+   "Shows the purge order in the log, from volume caches to snapshots."
+  ],
+  [
+   "Compares what it does after a normal login and after a safe mode login.",
+   "Compares its activity after normal and safe mode logins."
+  ],
+  [
+   "Explains why Finder and Disk Utility can show different free space.",
+   "Explains why Finder and Disk Utility can differ on free space."
+  ]
+ ]
+}

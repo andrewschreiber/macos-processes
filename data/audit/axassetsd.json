@@ -1,0 +1,113 @@
+{
+ "slug": "axassetsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app or the system asks for the list of voices, including voices from third-party speech extensions.",
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md",
+   "verdict": "overstated",
+   "why": "The page reports an axassetsd crash during voice discovery while testing a speech extension. It does not say that an app or the system asking for the voice list makes the process busy.",
+   "fix": "macOS runs voice discovery, for example while a developer tests a third-party speech extension.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For developers of speech extensions: if axassetsd crashes during voice discovery, test the extension without the outgoing network entitlement. This restored discovery on macOS 27.3 beta build 26C5035r. Risk: The extension can no longer reach the network itself. The result covers one developer and one beta build.",
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md",
+   "verdict": "supported",
+   "why": "The README says removing the network entitlement restored voice discovery and system playback on the same build, 26C5035r (macOS 27.3), and limits its results to that build.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On macOS Sonoma, if browsers and speech processes including axassetsd crash together, move ~/Library/Preferences/com.apple.SpeakSelection.plist to the Desktop. Users in 2024 said this stopped the crashes. Risk: Speech settings stored in the file may return to defaults. Some users said the crashes came back. Keep the moved file as a backup.",
+   "url": "https://discussions.apple.com/thread/255622280",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a sort parameter added. The home page has no mention of axassetsd or the plist file.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Downloaded voices can be missing for software that runs without a logged-in user, because per-user agents such as this one do not run there.",
+   "url": "https://github.com/dokterbob/macos-speech-server/pull/33",
+   "verdict": "supported",
+   "why": "The pull request says a LaunchDaemon has no GUI login session, so none of the per-user agents that expose downloaded voices, including com.apple.accessibility.axassetsd, run for it. It lists 74 voices there against 180+ for a logged-in user.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The system voice picker can be empty for a time after a crash during voice discovery.",
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md",
+   "verdict": "supported",
+   "why": "The README says the entitlement triggers a crash in Apple's voice enumeration and can temporarily empty the system voice picker.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"VoiceGarden macOS network spike\" (null) is about this process (score 1/2). Test notes on an axassetsd crash caused by a speech extension with a network entitlement, and what avoided it. Quote: The host's `axassetsd` encountered a checked-continuation crash during voice discovery",
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the notes cover the axassetsd crash, the network entitlement and the removal that restored discovery. The main subject is the network test, with the process as one part.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"VoiceGarden-AVSynth\" (null) is about this process (score 1/2). Shows how to tell an axassetsd crash from slow voice discovery when testing a speech extension. Quote: The same `axassetsd` process also rendered Samantha and stayed up throughout the test.",
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth",
+   "verdict": "supported",
+   "why": "The quote is on the page. It advises comparing the service PID and recent axassetsd crash reports to tell a crash from slow catalogue discovery. This is one section of a project README.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"docs: warn that the system service cannot use downloaded macOS voices\" (2026-09-14) is about this process (score 1/2). Explains why a system service sees fewer voices than a logged-in user, with voice counts. Quote: none of the per-user agents that expose downloaded and MobileAsset voices",
+   "url": "https://github.com/dokterbob/macos-speech-server/pull/33",
+   "verdict": "supported",
+   "why": "The title, the date of September 14, 2026, the quote and the voice counts match. The page names axassetsd as one of the per-user agents that do not run for a system service.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

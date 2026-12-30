@@ -1,0 +1,35 @@
+{
+ "slug": "mediaremoteagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mediaremoted on Mac: MediaRemote Explained, Is It Safe?\" (2026-12-06) is about this process (score 1/2). Covers the related daemon mediaremoted, with signing and network checks on macOS 26.6. The publisher sells a Mac firewall. Quote: The companion mediaremoteagent is a launch agent (com.apple.mediaremoteagent) that runs in your own login session.",
+   "url": "https://www.netmute.com/blog/what-is-mediaremoted-mac",
+   "verdict": "supported",
+   "why": "The page has this title and date, contains the quoted sentence word for word, and covers signing and network checks for mediaremoted on macOS 26.6. The publisher makes NetMute, a Mac app that blocks network access per app. The agent is a secondary subject.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What is mediaremoteagent on macOS?\" (null) is about this process (score 2/2). Short reference entry that describes the MediaRemote framework the agent belongs to. Quote: MediaRemote framework agent",
+   "url": "https://macosbin.com/bin/mediaremoteagent",
+   "verdict": "supported",
+   "why": "The page is a short entry for mediaremoteagent. It has the line \"MediaRemote framework agent\", gives the same path, and describes the MediaRemote framework.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "migrationhelper",
+ "pairs": [
+  [
+   "Probably does per-user work for Migration Assistant, the macOS tool that moves accounts, apps, documents and settings to a Mac. Apple does not document this process.",
+   "Probably does per-user work for Migration Assistant, which moves accounts, apps, documents and settings to a Mac. Apple does not document it."
+  ],
+  [
+   "It is a launchd agent, so it runs as the logged-in user, and it offers the Mach service com.apple.installandsetup.migrationhelper. It sits inside Apple's private SystemMigrationNetwork framework and has an entitlement for a client of the system migration daemon. Its other entitlements and frameworks cover online accounts, keychain items, calendars, Mail, contacts and Wi-Fi. That suggests it handles account and settings data in a migration, but no source found confirms the exact tasks.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.installandsetup.migrationhelper, and sits inside Apple's private SystemMigrationNetwork framework with an entitlement for a client of the system migration daemon. Its other entitlements and frameworks cover online accounts, keychain items, calendars, Mail, contacts and Wi-Fi, which suggests it handles account and settings data, but no source found confirms the exact tasks."
+  ]
+ ]
+}

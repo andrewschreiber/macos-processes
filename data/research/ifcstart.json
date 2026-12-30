@@ -1,0 +1,47 @@
+{
+ "slug": "ifcstart",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Rebuilds the cache files that the international components of macOS use. launchd starts it at boot.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root when the system loads the com.apple.IFCStart job. Apple's man page says it should only be started at boot time via launchd. The job offers no Mach services, and the binary has no entitlements. The man page does not say which caches it rebuilds.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "System startup, when it rebuilds the international file caches",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/ifcstart/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.IFCStart.plist",
+   "note": "The launchd job that starts it. This is configuration, not cache data.",
+   "source_url": "https://www.unix.com/man-page/mojave/8/ifcstart/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated April 30, 2007. The same page appears in the macOS Mojave set and still ships with macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.unix.com/man-page/mojave/8/ifcstart/",
+   "title": "mojave man page for ifcstart",
+   "site": "unix.com",
+   "date": "2007-04-30",
+   "adds": "Online copy of Apple's man page, from the macOS Mojave set.",
+   "quote": "ifcstart is the daemon responsible for rebuilding the file caches used by International components of Mac OS X.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

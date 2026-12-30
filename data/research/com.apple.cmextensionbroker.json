@@ -1,0 +1,21 @@
+{
+ "slug": "com.apple.cmextensionbroker",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps Core Media find or connect to extensions that run outside the app using them. No public source describes this process.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's CoreMedia framework. It has one private entitlement, com.apple.private.coremedia.extensionbroker, and it uses ExtensionFoundation, Apple's framework for app extensions. This suggests a go-between for media code and extensions. Which kinds of extension it handles is not confirmed; third-party format readers and video decoders (Media Extensions) are one possibility.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

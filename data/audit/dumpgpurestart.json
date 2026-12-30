@@ -1,0 +1,100 @@
+{
+ "slug": "dumpgpurestart",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The graphics processor hangs or resets. Users found this process in their logs around screen freezes in games and 3D apps.",
+   "url": "https://us.forums.blizzard.com/en/wow/t/freezing-of-screen-gpu-crashes-retail-and-classic/615324",
+   "verdict": "overstated",
+   "why": "The thread shows launchd lines for com.apple.DumpGPURestart around freezes and GPU restarts, but only in World of Warcraft. It does not show this process in logs for other games or 3D apps.",
+   "fix": "The graphics processor hangs or resets. World of Warcraft players found this process in their logs around screen freezes.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the entries appear with freezes in one game, lower its anti-aliasing and texture filtering. One World of Warcraft player had fewer freezes after this, but they did not stop. Risk: Lower image quality. It does not repair a driver or hardware fault.",
+   "url": "https://us.forums.blizzard.com/en/wow/t/freezing-of-screen-gpu-crashes-retail-and-classic/615324",
+   "verdict": "supported",
+   "why": "The original poster turned off anti-aliasing and lowered texture filtering. A week later he wrote that the lockups were less frequent but still happened.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Look in /Library/Logs/DiagnosticReports for files with gpuRestart in the name. Compare their times with the freezes, and attach them to a report to Apple or the app's developer. Risk: Reading the files changes nothing. They can contain details about your Mac, so review them before you share them.",
+   "url": "https://developer.apple.com/forums/content/attachment/bc2f9707-df5e-47bf-aa5c-f1b09f60bd2c",
+   "verdict": "overstated",
+   "why": "The page holds the fact it builds on: one macOS 10.14.6 report lists a gpuRestart tailspin file in this folder. The step does not say that finding such files on other Macs is an inference.",
+   "fix": "Look in /Library/Logs/DiagnosticReports for files that may have gpuRestart in the name. Compare their times with the freezes, and attach them to a report to Apple or the app's developer.",
+   "risk": "Reading the files changes nothing. They can contain details about your Mac, so review them before you share them.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Logs/DiagnosticReports/: A GPU Reset report from macOS 10.14.6 lists a gpuRestart tailspin file here. The report does not name this process, so the link to it is inferred.",
+   "url": "https://developer.apple.com/forums/content/attachment/bc2f9707-df5e-47bf-aa5c-f1b09f60bd2c",
+   "verdict": "supported",
+   "why": "The report has the event GPU Reset, Mac OS X 10.14.6 (18G5033), and the tailspin path /Library/Logs/DiagnosticReports/gpuRestart2021-08-03-170209.tailspin. It does not mention DumpGPURestart, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DumpGPURestart error when game freezes/has gfx issues\" (2022-06-30) is about this process (score 2/2). Shows the process's own log messages at the time of freezes, and players' ideas about VSync and graphics drivers. Quote: DumpGPURestart com.apple.message.domain: com.apple.crashreporter.writereport.gpuRestart",
+   "url": "https://us.forums.blizzard.com/en/wow/t/dumpgpurestart-error-when-game-freezeshas-gfx-issues/1271974",
+   "verdict": "supported",
+   "why": "The June 30, 2022 post contains the quoted log message three times, and the replies discuss VSync and buggy graphics drivers.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Freezing of screen (GPU crashes) retail and classic\" (2020-08-18) is about this process (score 1/2). Several Macs with AMD graphics, with launchd and WindowServer logs and a partial workaround through game settings. Quote: (com.apple.DumpGPURestart): Service only ran for 1 seconds. Pushing respawn out by 9 seconds.",
+   "url": "https://us.forums.blizzard.com/en/wow/t/freezing-of-screen-gpu-crashes-retail-and-classic/615324",
+   "verdict": "supported",
+   "why": "The August 18, 2020 post contains the quoted launchd line. Several users report Macs with AMD graphics, WindowServer logs are shown, and lower game settings helped only in part.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Diagnosing Apple Log- com.apple.DumpGPURestart\" (2019-11-11) is about this process (score 2/2). The same launchd message on a MacBook Pro that froze under heavy graphics work. No confirmed cause. Quote: com.apple.xpc.launchd[1] (com.apple.DumpGPURestart): Service only ran for 1 seconds.",
+   "url": "https://forum.derivative.ca/t/diagnosing-apple-log-com-apple-dumpgpurestart/112429",
+   "verdict": "supported",
+   "why": "The November 11, 2019 post contains the quoted launchd line from a MacBook Pro that froze while driving two projectors. Replies guess at heat or GPU overload, with no confirmed cause.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

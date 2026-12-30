@@ -1,0 +1,89 @@
+{
+ "slug": "apsd",
+ "pairs": [
+  [
+   "Keeps the Mac connected to the Apple Push Notification service (APNs), so that apps, Apple services and device management can reach it.",
+   "Keeps the Mac connected to the Apple Push Notification service (APNs) for apps, Apple services and device management."
+  ],
+  [
+   "launchd starts apsd as root at load and keeps it alive. It belongs to the ApplePushService framework, and its man page says it has no configuration options and should not be run by hand. Researchers who traced iMessage in 2021 found that messages pass from Messages through imagent and identityservicesd to apsd, which sends them over the network. On macOS 27, logs show apsd obtaining a device identity certificate before it connects to APNs.",
+   "launchd starts apsd, part of the ApplePushService framework, as root at load and keeps it alive; its man page says it has no configuration options and should not be run by hand. Researchers who traced iMessage in 2021 found that messages pass from Messages through imagent and identityservicesd to apsd, and macOS 27 logs show it obtaining a device identity certificate before connecting to APNs."
+  ],
+  [
+   "The man page is dated February 10, 2009. In macOS 27.0 to 27.2, push did not work in virtual machines. Apple lists the fix in macOS 27.3.",
+   "The man page is dated February 10, 2009. Push did not work in virtual machines in macOS 27.0 to 27.2; Apple lists the fix in macOS 27.3."
+  ],
+  [
+   "A lasting connection to Apple servers on TCP port 5223, or on 443 as fallback, is expected. Apple says devices need a persistent connection for push. In macOS 27 virtual machines, the log line \\\"failed to obtain a BAA cert\\\" from apsd marks a known failure.",
+   "A lasting connection to Apple servers on TCP port 5223, or 443 as fallback, is expected. In macOS 27 virtual machines, the apsd log line \\\"failed to obtain a BAA cert\\\" marks a known failure."
+  ],
+  [
+   "Connects to APNs at *.push.apple.com to receive pushes. Devices use TCP 5223, and TCP 443 during activation and as fallback. Researchers saw host names of the form number-courier.push.apple.com. Apple recommends allowing 17.0.0.0/8.",
+   "Connects to *.push.apple.com on TCP 5223, or TCP 443 during activation and as fallback. Researchers saw host names of the form number-courier.push.apple.com. Apple recommends allowing 17.0.0.0/8."
+  ],
+  [
+   "A network that blocks both TCP 5223 and the 443 fallback, or decrypts the traffic, probably prevents a connection. Repeated attempts may follow.",
+   "A network that blocks both TCP 5223 and 443, or decrypts the traffic, probably prevents a connection, and repeated attempts may follow."
+  ],
+  [
+   "If push or MDM enrollment fails in a macOS 27.0 to 27.2 virtual machine, update the guest to macOS 27.3. Apple lists the APNs fix for virtual machines there.",
+   "If push or MDM enrollment fails in a macOS 27.0 to 27.2 virtual machine, update the guest to macOS 27.3, where Apple lists the fix."
+  ],
+  [
+   "This is a full system update. Test the new image before you roll it out.",
+   "Full system update; test the new image before rollout."
+  ],
+  [
+   "It opens outbound access to all of Apple's address block. Apple also lists narrower ranges.",
+   "Opens outbound access to Apple's whole address block; Apple also lists narrower ranges."
+  ],
+  [
+   "If pushes arrive late or are discarded as offline, try another network and turn off VPNs and proxies. Apple staff suggested this for a problem where apsd loses its connection.",
+   "If pushes arrive late or are discarded as offline, try another network and turn off VPNs and proxies, as Apple staff suggested for apsd connection losses."
+  ],
+  [
+   "Traffic is not protected by the VPN while it is off. One reporter had the problem without any VPN or proxy.",
+   "No VPN protection while it is off. One reporter had the problem without any VPN or proxy."
+  ],
+  [
+   "To collect evidence, set APSWriteLogs to TRUE and APSLogLevel to 7 in /Library/Preferences/com.apple.apsd, then run sudo killall apsd. Filter Console on com.apple.apsd.",
+   "To collect evidence, set APSWriteLogs to TRUE and APSLogLevel to 7 in /Library/Preferences/com.apple.apsd, run sudo killall apsd, and filter Console on com.apple.apsd."
+  ],
+  [
+   "Push drops briefly when apsd restarts. Turn the extra logging off afterward. Apple wrote these steps for Profile Manager in macOS Server.",
+   "Push drops briefly on restart. Turn the extra logging off afterward. Apple wrote these steps for Profile Manager in macOS Server."
+  ],
+  [
+   "Push notifications do not arrive, because devices need a persistent connection to APNs to receive them.",
+   "Push notifications do not arrive, because they need a persistent connection to APNs."
+  ],
+  [
+   "Device management cannot reach the Mac by push. In affected virtual machines the enrollment profile installed, but no other profiles followed.",
+   "Device management cannot reach the Mac by push. In affected virtual machines, only the enrollment profile installed."
+  ],
+  [
+   "Apple Account sign-in in Xcode can fail. One report found apsd disabled in a VM image, and sign-in failed without a push token.",
+   "Apple Account sign-in in Xcode can fail: one report found apsd disabled in a VM image, leaving no push token."
+  ],
+  [
+   "iMessage probably stops sending, because its messages pass through apsd to the network.",
+   "iMessage probably stops sending, because its messages pass through apsd."
+  ],
+  [
+   "Preferences domain where Apple's support steps set the debug logging keys APSWriteLogs and APSLogLevel.",
+   "Preferences domain for the debug logging keys APSWriteLogs and APSLogLevel in Apple's support steps."
+  ],
+  [
+   "Full log chain of the VM push failure, replies from an Apple engineer, and user reports on each release.",
+   "Full log chain of the VM push failure, an Apple engineer's replies, and user reports on each release."
+  ],
+  [
+   "For image builders: separates a disabled apsd job from the macOS bug, with a comparison of two guest versions.",
+   "For image builders: separates a disabled apsd job from the macOS bug and compares two guest versions."
+  ],
+  [
+   "Explains where apsd sits in the iMessage sending path and what its connection looks like.",
+   "Explains apsd's place in the iMessage sending path and what its connection looks like."
+  ]
+ ]
+}

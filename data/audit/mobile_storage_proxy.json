@@ -1,0 +1,22 @@
+{
+ "slug": "mobile_storage_proxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"gist:4118235\" (2012-11-20) is about this process (score 1/2). An iPhone log, not a Mac log, that shows its lookup and mount errors next to those of MobileStorageMounter. Quote: mobile_storage_proxy[1384] <Error>: 0x3d12eb88 handle_mount_image: Could not mount the disk image",
+   "url": "https://gist.github.com/4118235",
+   "verdict": "supported",
+   "why": "The gist is an iPhone 4S device log dated November 20, 2012. It contains mobile_storage_proxy[1384] errors from handle_lookup_image, handle_mount_image (\"Could not mount the disk...\") and main, next to many MobileStorageMounter[1385] errors. The fetched text cut the quoted line off after \"disk\", but the rest matches. The process is one of several subjects in the log.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

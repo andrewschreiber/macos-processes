@@ -1,0 +1,37 @@
+{
+ "slug": "callintelligenced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's call intelligence server. Its man page says it runs call intelligence features, but does not name those features.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as an agent, and it offers two Mach services, one of them named for a call assistant. Its entitlements cover call history, telephony audio, microphone input, and requests to Apple's on-device model services. This suggests that it links phone or FaceTime calls with Apple Intelligence, but Apple does not say which features use it. The man page says that it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Phone",
+  "FaceTime",
+  "Apple Intelligence"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably during or around calls, when a call feature needs audio or a language model. This is based on its call audio and model inference entitlements. No report confirms it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Call intelligence features, which the man page says this process runs. Apple does not list them by name.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 22, 2024. The process is also part of iOS: a comparison of two iOS 27.2 builds lists it at the same path.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

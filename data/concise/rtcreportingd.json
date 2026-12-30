@@ -1,0 +1,65 @@
+{
+ "slug": "rtcreportingd",
+ "pairs": [
+  [
+   "Collects diagnostics and usage telemetry on the Mac, for users who opted in to reporting.",
+   "Collects diagnostics and usage telemetry for users who opted in to reporting."
+  ],
+  [
+   "It is an Apple system daemon that launchd runs as root. Its man page says that it has no configuration options and that users should not run it manually. The man page does not say which apps or features send data to it.",
+   "launchd runs this Apple daemon as root. Its man page says it has no configuration options, should not be run manually, and does not say which apps or features send it data."
+  ],
+  [
+   "No Apple guidance was found. In the reported problem cases, the signs were constant high CPU use and RTCReporting logs that reached tens of gigabytes and grew back after deletion.",
+   "No Apple guidance was found. Reported problem cases showed constant high CPU use and RTCReporting logs that reached tens of gigabytes and grew back after deletion."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This turns off analytics sharing with Apple. No source confirms that it stops this daemon.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This turns off sharing with Apple, but no source confirms that it stops this daemon."
+  ],
+  [
+   "Apple does not document its connections. The man page mentions only local collection. One user reported daily connections from rtcreportingd to IP addresses in China on a new Mac mini. No confirmed explanation was found.",
+   "Apple does not document its connections, and the man page mentions only local collection. One user reported daily connections to IP addresses in China on a new Mac mini, with no confirmed explanation."
+  ],
+  [
+   "A user on macOS 15.3.1 reported an RTCReporting file that grew past 60 GB and came back after deletion and a reboot, with noticeable CPU use by rtcreportingd.",
+   "A user on macOS 15.3.1 reported noticeable CPU use and an RTCReporting file that grew past 60 GB and came back after deletion and a reboot."
+  ],
+  [
+   "If fileproviderd is also busy, quit your cloud sync app and check whether the CPU use and log growth stop. In the one detailed report, the app was Dropbox.",
+   "If fileproviderd is also busy, quit your cloud sync app (Dropbox in the one detailed report) and check whether the CPU use and log growth stop."
+  ],
+  [
+   "Look for large RTCReporting logs in /private/var/root/Library/Logs with a disk usage tool that runs as root. Delete only those logs, after you stop the trigger.",
+   "Stop the trigger, then use a disk usage tool that runs as root to find large RTCReporting logs in /private/var/root/Library/Logs, and delete only those."
+  ],
+  [
+   "A mistake as root can delete system data. Old logs are lost. They can grow back, and some tools only move them to the root account's trash.",
+   "Mistakes as root can delete system data. Old logs are lost, can grow back, and some tools only move them to root's trash."
+  ],
+  [
+   "Probably only the collection of diagnostics and usage telemetry. No source describes other effects.",
+   "Probably only diagnostics and usage telemetry collection. No source describes other effects."
+  ],
+  [
+   "One report found about 74 GB of logs here, mostly from RTCReporting. The folder belongs to the root account, so an ordinary user cannot see its contents.",
+   "One report found about 74 GB of logs here, mostly from RTCReporting. Only root can see the folder's contents."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false stops the Mac from automatically submitting diagnostic reports to Apple. Apple's entry does not name rtcreportingd.",
+   "In the com.apple.applicationaccess payload, false stops automatic submission of diagnostic reports to Apple. Apple's entry does not name rtcreportingd."
+  ],
+  [
+   "Follows one case from a full disk to the sync app that set it off, with reader comments.",
+   "Follows one case from a full disk to the sync app behind it, with reader comments."
+  ],
+  [
+   "A separate report of the same log growth on macOS 15.3.1. No fix was found.",
+   "Reports the same log growth on macOS 15.3.1, with no fix found."
+  ],
+  [
+   "Lists IP addresses that one user saw. Useful for comparing with your own network logs.",
+   "Lists IP addresses one user saw, to compare with your own network logs."
+  ]
+ ]
+}

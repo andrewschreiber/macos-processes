@@ -1,0 +1,22 @@
+{
+ "slug": "managedappssubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.app.managed: Declaration that configures a managed app, on macOS 26 or later. That this process handles it is inferred from its entitlements; Apple's page does not name the process.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/appmanaged.md",
+   "verdict": "supported",
+   "why": "The page gives com.apple.configuration.app.managed as the declaration type, describes it as 'The declaration to configure a managed app', and lists macOS 26.0.0 and later. It names no process, and the claim says that the link to this process is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

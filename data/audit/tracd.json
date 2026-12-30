@@ -1,0 +1,35 @@
+{
+ "slug": "tracd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Internals (glossary copy)\" (2022-10-04) is about this process (score 0/2). The only page found that names com.apple.tracd. It lists it with TrustedAccessory.framework under RemoteXPC. Quote: RemoteServiceDiscovery.framework, TrustedAccessory.framework; launchd service: com.apple.remoted, com.apple.tracd;",
+   "url": "https://gist.github.com/extratone/44d3919bff9b755cb364decf1595d049",
+   "verdict": "supported",
+   "why": "The gist's RemoteXPC entry lists RemoteServiceDiscovery.framework, TrustedAccessory.framework and the launchd services com.apple.remoted and com.apple.tracd. The gist is dated October 4, 2022. It only mentions the service in a list. The last part of the page was not read.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Magic Keyboard with Touch ID: Touch ID channel on USB, trusted-accessory client and pairing relay\" (2026-11-13) is about this process (score 0/2). Describes how macOS 27 talks to the keyboard when it connects and pairs. It does not name tracd. Quote: macOS unified-log traces of the trusted-accessory daemon and driver on the same Mac (report IDs, lengths and order).",
+   "url": "https://github.com/aurora-silicon/linux/pull/1810",
+   "verdict": "supported",
+   "why": "The pull request, opened November 13, 2026, contains the quoted evidence line. It describes the handshake macOS performs on attach and the pairing order, with recordings made under macOS 27. The string tracd does not occur. It treats the trusted-accessory feature in depth, but the link to tracd is inferred.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

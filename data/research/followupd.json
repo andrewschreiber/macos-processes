@@ -1,0 +1,66 @@
+{
+ "slug": "followupd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple's CoreFollowUp system, which lets parts of macOS post account and setup reminders, such as \"Verify your Apple ID\", in System Settings.",
+ "summary_basis": "reported",
+ "role": "followupd is a launchd agent that runs as the logged-in user. Other Apple components reach it through the Mach service com.apple.corefollowup.agent. According to security researcher Guilherme Rambo, callers must hold the private entitlement com.apple.private.followup, and the daemon denies connections from processes without it. CoreFollowUp also exists on iOS.",
+ "features": [
+  "System Settings",
+  "Apple Account alerts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Account and setup reminders that Apple components post through CoreFollowUp would probably not appear or update.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Before a full fix in macOS 12.3 (March 2022), the daemon did not validate connections, so any app could post a fake alert in System Preferences. macOS 11.3 had a partial fix. Guilherme Rambo reported the flaw in December 2020.",
+ "cves": [
+  {
+   "id": "CVE-2022-22660",
+   "component": "System Preferences",
+   "impact": "An app may be able to spoof system notifications and UI.",
+   "fixed_in": "macOS Monterey 12.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/102882"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users",
+   "title": "How a macOS bug could have allowed for a serious phishing attack against users",
+   "site": "rambo.codes",
+   "date": "2022-03-15",
+   "adds": "The researcher's own account of the flaw, both fixes and the reporting timeline.",
+   "quote": "The problem was that the daemon failed to validate connections made to it on macOS.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2022/03/29/corefollowup-phishing",
+   "title": "CoreFollowUp Phishing",
+   "site": "mjtsai.com",
+   "date": "2022-03-29",
+   "adds": "Short excerpts from the research, with links to related posts on macOS security.",
+   "quote": "CoreFollowUp is used by several components of both macOS and iOS",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

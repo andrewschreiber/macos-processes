@@ -1,0 +1,129 @@
+{
+ "slug": "newsyslog",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Rotates log files so they do not grow without limit. It archives a log when it reaches a set size or age, and deletes the oldest archives.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root for a short pass, so it is not a program that stays open. Each pass checks the logs listed in its configuration files against limits for size, elapsed time or a set hour. A log that is due becomes logfile.0, older copies move up one number, and an empty log takes its place. It can compress the archives and signal the program that writes the log, which is syslogd by default.",
+ "features": [
+  "Log files in /var/log",
+  "Custom log rotation rules in /etc/newsyslog.d"
+ ],
+ "busy": [
+  {
+   "trigger": "The scheduled pass. Apple's published launchd job starts it at 30 minutes past each hour, with low-priority disk access.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/crontabs/main/files/LaunchDaemons/com.apple.newsyslog.plist"
+  },
+  {
+   "trigger": "Probably a very large log that is due for rotation and has compression turned on, because the whole file must be read and compressed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "A brief appearance about once an hour, running as root from /usr/sbin/newsyslog, matches Apple's published job. The manual calls the program quite fast and says hourly runs have no ill effects.",
+ "fixes": [
+  {
+   "step": "To see why a log is or is not rotated, run: sudo newsyslog -nv. It prints each log and the reason, and changes nothing.",
+   "risk": "Low. The -n option only prints what would be done.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "step": "If a service cannot write to its log after rotation, add the service's owner and group to that log's line in /etc/newsyslog.d.",
+   "risk": "A wrong owner or mode can expose the log to other users or block the service from writing to it.",
+   "basis": "reported",
+   "source_url": "https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/"
+  },
+  {
+   "step": "If a wildcard rule rotates its own archives, limit the pattern to *.log and set the G flag.",
+   "risk": "Logs with other file extensions are no longer rotated by that rule.",
+   "basis": "reported",
+   "source_url": "https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Logs that depend on its rules, including custom rules in /etc/newsyslog.d, would keep growing and would not be archived.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/newsyslog.conf",
+   "note": "Main configuration file. It lists logs with their mode, number of archives, size, time and flags.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/crontabs/main/files/newsyslog.conf"
+  },
+  {
+   "path": "/etc/newsyslog.d/",
+   "note": "Folder for extra rules. Files that end in .conf are read along with the main file.",
+   "source_url": "https://www.unix.com/man_page/osx/8/newsyslog"
+  },
+  {
+   "path": "/var/log/",
+   "note": "Holds the logs named in Apple's published default configuration, such as wtmp. Rotated copies get a number, such as logfile.0.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/crontabs/main/files/newsyslog.conf"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The manual says newsyslog originated from NetBSD and first appeared in FreeBSD 2.2. It credits Theodore Ts'o of MIT Project Athena, with a 1987 MIT copyright.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/",
+   "title": "Log Rotation",
+   "site": "richard-purves.com",
+   "date": "2017-11-08",
+   "adds": "A Mac admin explains one rule file for a whole log folder, including the wildcard pitfall.",
+   "quote": "Apple decided to use a different technology called newsyslog instead",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/",
+   "title": "Using macOS newsyslog to Rotate Service Logs",
+   "site": "patelhiren.com",
+   "date": "2026-02-25",
+   "adds": "Shows a service losing write access after rotation, and the owner and group fields that fixed it.",
+   "quote": "already running on your system, checking logs periodically via launchd",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.cougar.eu.com/useful-guides/weewx-guides/macOS/manage-macos-log-files.html",
+   "title": "Managing the Log File",
+   "site": "cougar.eu.com",
+   "date": null,
+   "adds": "Daily and weekly rule examples, with a reason to skip compression while an app is still writing.",
+   "quote": "sudo newsyslog -vv",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/johncarney/fd72402a0c8119eb48f5",
+   "title": "Example newsyslog configuration for rotating Rails log files on Mac OS X",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "A one-line rule with its fields explained. Comments ask about Rails failing to write after rotation.",
+   "quote": "'$D0' under 'when' tells newsyslog to rotate logs daily at midnight.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

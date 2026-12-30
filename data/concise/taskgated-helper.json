@@ -1,0 +1,53 @@
+{
+ "slug": "taskgated-helper",
+ "pairs": [
+  [
+   "Helper for taskgated. Its log messages show it checking whether a provisioning profile allows the restricted entitlements that an app claims.",
+   "Helper for taskgated. Its log messages show it checking whether a provisioning profile allows an app's restricted entitlements."
+  ],
+  [
+   "An error from this process in the log usually concerns the app it names, not the helper. Apple's example shows an app that claimed an entitlement its provisioning profile did not authorize.",
+   "An error from this process usually concerns the app it names, as in Apple's example of an app whose profile did not authorize a claimed entitlement."
+  ],
+  [
+   "For developers: compare the entitlements in the app's signature with those in its embedded provisioning profile. Every restricted entitlement must be in the profile.",
+   "For developers: check that every restricted entitlement in the app's signature is also in its embedded provisioning profile."
+  ],
+  [
+   "Comparing changes nothing. Removing an entitlement turns off the feature that needs it, and the app must be signed again.",
+   "Comparing changes nothing. Removing an entitlement turns off its feature and requires signing the app again."
+  ],
+  [
+   "For developers: if a standalone daemon or command-line tool is rejected, wrap it in an app-like bundle with its own provisioning profile.",
+   "For developers: wrap a rejected standalone daemon or command-line tool in an app-like bundle with its own provisioning profile."
+  ],
+  [
+   "The bundle needs its own App ID and profile, and the path to the executable changes.",
+   "Needs its own App ID and profile, and changes the executable's path."
+  ],
+  [
+   "For VM builders: if the log says \"Provisioning profile does not allow this device\", create the VM with macOS 14, then upgrade it to macOS 15. This keeps the older device ID format.",
+   "For VM builders: if the log says \"Provisioning profile does not allow this device\", create the VM with macOS 14, then upgrade to macOS 15 to keep the older device ID format."
+  ],
+  [
+   "This is a workaround from 2025 that takes an extra install and upgrade. Later macOS versions may behave differently.",
+   "A 2025 workaround that takes an extra install and upgrade. Later macOS versions may behave differently."
+  ],
+  [
+   "Probably apps that rely on a provisioning profile for restricted entitlements would fail to launch, because their profile could not be checked.",
+   "Probably apps that need a provisioning profile for restricted entitlements would fail to launch, because it could not be checked."
+  ],
+  [
+   "The place where macOS expects an app's provisioning profile. It belongs to the app, not to this process.",
+   "Where macOS expects an app's provisioning profile. It belongs to the app."
+  ],
+  [
+   "Apple support engineer explains how to diagnose apps blocked at launch, with a sample log entry from this process.",
+   "Apple support engineer explains diagnosing apps blocked at launch, with a sample log entry from this process."
+  ],
+  [
+   "Covers a network extension app installed by MDM and blocked at launch. Apple suggests checking its identifier entitlements.",
+   "An MDM-installed network extension app is blocked at launch. Apple suggests checking its identifier entitlements."
+  ]
+ ]
+}

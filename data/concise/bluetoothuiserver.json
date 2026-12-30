@@ -1,0 +1,53 @@
+{
+ "slug": "bluetoothuiserver",
+ "pairs": [
+  [
+   "Shows Bluetooth dialogs on the Mac, such as the \"Connection Request\" window that asks you to accept or reject a device that wants to connect.",
+   "Shows Bluetooth dialogs, such as the \"Connection Request\" window that asks you to accept or reject a device."
+  ],
+  [
+   "It is a separate app from bluetoothd, the Bluetooth daemon. launchd runs it as an agent for the logged-in user, under the job com.apple.bluetoothUIServer. In one logged case on macOS 27.0.1, it received a pairing message over XPC and then brought a new panel to the front. Its entitlements also include one for system notifications, but no source found says which notifications it posts.",
+   "launchd runs it as an agent for the logged-in user, under the job com.apple.bluetoothUIServer, separate from the Bluetooth daemon, bluetoothd. In one logged case on macOS 27.0.1, it received a pairing message over XPC and then brought a new panel to the front; it also has an entitlement for system notifications, but no source found says which it posts."
+  ],
+  [
+   "A blog post from July 2010 already names the process, in connection with Bluetooth pairing dialogs on a Mac mini.",
+   "A July 2010 blog post already names it in connection with Bluetooth pairing dialogs on a Mac mini."
+  ],
+  [
+   "A Connection Request window can appear while a device is pairing. In one report on macOS 27.0.1, the window appeared although the Magic Mouse already worked, so the window alone does not prove that pairing failed.",
+   "A Connection Request window can appear during pairing. It does not prove that pairing failed: in one report on macOS 27.0.1, it appeared although the Magic Mouse already worked."
+  ],
+  [
+   "System Settings > Bluetooth turns Bluetooth off entirely. No separate switch for these dialogs was found. A desktop Mac whose only input devices are connected by Bluetooth cannot turn it off.",
+   "System Settings > Bluetooth turns Bluetooth off entirely, except on a desktop Mac whose only input devices use Bluetooth. No separate switch for these dialogs was found."
+  ],
+  [
+   "Repeated pairing requests from a nearby device. In 2010 a user saw hundreds of these processes build up in about 12 hours, until the Mac locked up. No recent report of this was found.",
+   "Repeated pairing requests from a nearby device. In 2010 a user saw hundreds of these processes build up in about 12 hours, until the Mac locked up; no recent report was found."
+  ],
+  [
+   "If a Connection Request names a device you do not know, click Cancel. The window says that this rejects the connection. It also has an \"Ignore this device\" button.",
+   "If a Connection Request names a device you do not know, click Cancel to reject it. The window also has an \"Ignore this device\" button."
+  ],
+  [
+   "If the device is yours, Cancel rejects its connection. The window says to click Connect to complete it.",
+   "Cancel also rejects your own device; click Connect for that."
+  ],
+  [
+   "Probably the Bluetooth connection and pairing dialogs would not appear, so you could not accept a new device that needs your approval.",
+   "Probably the Bluetooth connection and pairing dialogs would not appear, so you could not accept a new device that needs approval."
+  ],
+  [
+   "Allow Bluetooth modification: this restriction prevents the user from modifying Bluetooth settings. Apple lists it for macOS 14 or later, with no supervision needed. Apple does not say that it stops this process or its dialogs.",
+   "Allow Bluetooth modification: prevents the user from modifying Bluetooth settings on macOS 14 or later, with no supervision needed. Apple does not say that it stops this process or its dialogs."
+  ],
+  [
+   "Shows that a connection started by a developer's own Bluetooth LE script also triggers the dialog on macOS 27.",
+   "Shows that a connection from a developer's own Bluetooth LE script also triggers the dialog on macOS 27."
+  ],
+  [
+   "Explains why software that clicks these prompts automatically can accept an unknown nearby device.",
+   "Explains why auto-clicking these prompts can accept an unknown nearby device."
+  ]
+ ]
+}

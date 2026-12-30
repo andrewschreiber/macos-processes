@@ -1,0 +1,22 @@
+{
+ "slug": "corekdld",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Secure Enclave Processor (SEP)\" (null) is about this process (score 0/2). Lists the CoreKDL endpoint in the Secure Enclave and gives a reading of the name KDL. Does not name the daemon. Quote: CoreKDL. KDL stands for kext deny list, relevant for FairPlay, maybe relevant for HDCP and Apple Pay.",
+   "url": "https://asahilinux.org/docs/hw/soc/sep/",
+   "verdict": "supported",
+   "why": "The endpoint table has a row 0x17 'skdl' with exactly the quoted text. The page covers the whole Secure Enclave, gives CoreKDL one table row and never names corekdld, as the description says. The 0/2 score is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

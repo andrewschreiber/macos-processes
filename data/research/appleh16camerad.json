@@ -1,0 +1,110 @@
+{
+ "slug": "appleh16camerad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably runs the built-in camera on some newer Apple silicon Macs. Linux developers found camera tuning data for M4 and M5 MacBook Air models inside it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as the _cmiodalassistants user, not as root. Its entitlements cover camera hardware access, loading of setfiles (sensor tuning data) for the image signal processor, and publishing system status. It links Apple's CoreMediaIO and CMCaptureCore frameworks. Linux developers report that it carries tuning files for front camera sensors that the related daemon appleh13camerad does not have.",
+ "features": [
+  "Built-in camera",
+  "FaceTime",
+  "Photo Booth",
+  "Camera access in Privacy & Security"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app uses the built-in camera on a Mac whose camera this daemon serves.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the built-in camera is missing in apps, open System Settings > Screen Time > Content & Privacy > App Restrictions and check that Camera is selected.",
+   "risk": "This lifts a limit that a parent or administrator may have set on purpose.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102437"
+  },
+  {
+   "step": "If only one app has no picture, open System Settings > Privacy & Security > Camera and turn that app on. You may need to quit and reopen the app.",
+   "risk": "The app can then use the camera until you turn access off again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102437"
+  }
+ ],
+ "setting": "System Settings > Screen Time > Content & Privacy > App Restrictions > Camera. This restricts camera use. No source says that it stops the daemon.",
+ "breaks": [
+  {
+   "what": "Probably the built-in camera, in every app that uses it, on Macs whose camera this daemon serves.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowCamera (com.apple.applicationaccess)",
+   "effect": "Set to false, it disables the camera. Apple does not name this daemon in connection with the key.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/aurora-silicon/linux/pull/531",
+   "title": "J713: enable the camera (T8132 ISP)",
+   "site": "GitHub",
+   "date": "2026-10-28",
+   "adds": "Locates the M4 MacBook Air sensor tuning inside the daemon and compares its contents with appleh13camerad.",
+   "quote": "On this machine the 2224 setfile is in `/usr/sbin/appleh16camerad` of the recoveryOS",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/omacom/omarchy-mac-installer/pull/251",
+   "title": "M4 Air: collect the M4 camera tuning",
+   "site": "GitHub",
+   "date": "2026-11-26",
+   "adds": "Lists which M4 chips and camera sensors depend on tuning data stored in this daemon.",
+   "quote": "only `appleh16camerad` carries",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/omacom/omarchy-mac-installer/issues/321",
+   "title": "J715 (M4 Air 15\"): IMX958 camera setfile never extracted; all_firmware.tar.gz has only appleh13camerad",
+   "site": "GitHub",
+   "date": "2026-12-18",
+   "adds": "Shows a Linux installer missing the camera tuning on a 15-inch M4 Air because this daemon was not collected.",
+   "quote": "There is no `appleh16camerad` and no `.afpp`.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/aurora-silicon/linux/pull/2194",
+   "title": "media: apple: isp: J815: load the J815 module tuning (IMX958 2226_02)",
+   "site": "GitHub",
+   "date": "2026-11-18",
+   "adds": "Measures how the M5 MacBook Air tunings from the macOS camera daemon change image brightness at the corners.",
+   "quote": "macOS's camera daemon carries two tunings for the J815's camera module, `2226_01` and `2226_02`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

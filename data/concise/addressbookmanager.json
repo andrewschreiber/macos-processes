@@ -1,0 +1,61 @@
+{
+ "slug": "addressbookmanager",
+ "pairs": [
+  [
+   "Probably a background helper for the Contacts database. It belongs to Apple's older AddressBook framework and is launched on demand when the contacts service asks for it.",
+   "Probably a background helper for the Contacts database, part of Apple's older AddressBook framework, launched when the contacts service asks."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.AddressBook.abd. A user's log analysis on macOS 27 shows contactsd looking up that service, after which launchd starts AddressBookManager. In that report it opened every contacts source on the Mac and ran for about 250 ms per launch. Apple has no man page for it, and its exact job is not documented.",
+   "This launchd agent runs as the logged-in user and offers one Mach service, com.apple.AddressBook.abd; Apple has no man page for it, and its exact job is not documented. In one user's macOS 27 log analysis, contactsd looked up that service, then launchd started AddressBookManager, which opened every contacts source on the Mac and ran for about 250 ms per launch."
+  ],
+  [
+   "A user report names the process on macOS Sierra 10.12.1, so it is at least that old. Apple tells developers not to use the AddressBook framework in macOS 10.11 and later and to use Contacts instead.",
+   "A user report names it on macOS Sierra 10.12.1, so it is at least that old. Apple tells developers to use Contacts instead of the AddressBook framework in macOS 10.11 and later."
+  ],
+  [
+   "No switch for the process itself. To stop contact sync for one account: System Settings > Internet Accounts > select the account > turn off Contacts.",
+   "None for the process itself. To stop contact sync for one account: System Settings > Internet Accounts > select the account > turn off Contacts."
+  ],
+  [
+   "A contactsd change-history loop on CardDAV accounts with contact groups. One user logged 55 launches of AddressBookManager in 4 hours on macOS 27.",
+   "A contactsd change-history loop on CardDAV accounts with contact groups. One user logged 55 launches in 4 hours on macOS 27."
+  ],
+  [
+   "An Exchange or Office 365 account with Contacts turned on. A user on macOS 26.1 reported repeated CPU spikes in both AddressBookManager and contactsd.",
+   "An Exchange or Office 365 account with Contacts turned on. A user on macOS 26.1 reported repeated CPU spikes, also in contactsd."
+  ],
+  [
+   "Google contact sync. A user on macOS Sierra 10.12.1 saw regular CPU bursts that ended when the sync was stopped.",
+   "Google contact sync. A user on macOS Sierra 10.12.1 saw regular CPU bursts until the sync was stopped."
+  ],
+  [
+   "Find the account that triggers it. In System Settings > Internet Accounts, select one account, turn off Contacts, and watch whether the CPU use stops. Repeat for each account.",
+   "Find the account that triggers it: in System Settings > Internet Accounts, turn off Contacts for one account at a time and watch whether the CPU use stops."
+  ],
+  [
+   "Apple warns that turning off a feature can remove data stored in your apps. The data may come back when you turn the feature on again.",
+   "Apple warns this can remove data stored in your apps; it may return when you turn the feature on again."
+  ],
+  [
+   "Move ~/Library/Application Support/AddressBook to another place and let the accounts download again. One user's hourly sync fell from about 30 seconds to under 12, but leftover records began to return within hours.",
+   "Move ~/Library/Application Support/AddressBook elsewhere and let the accounts download again. One user's hourly sync fell from about 30 seconds to under 12, but leftover records began to return within hours."
+  ],
+  [
+   "Local contacts data for the accounts on this Mac. A user who moved it aside had the accounts download again.",
+   "Local contacts data for the accounts on this Mac."
+  ],
+  [
+   "Log analysis of the loop between contactsd and AddressBookManager, with affected builds and a partial workaround.",
+   "Log analysis of the contactsd loop, with affected builds and a partial workaround."
+  ],
+  [
+   "Report of a CPU loop with an Exchange account on macOS 26.1, even with an empty contacts folder.",
+   "CPU loop with an Exchange account on macOS 26.1, even with an empty contacts folder."
+  ],
+  [
+   "Older thread about this process, where stopping Google contact sync ended the CPU bursts.",
+   "Older thread where stopping Google contact sync ended the CPU bursts."
+  ]
+ ]
+}

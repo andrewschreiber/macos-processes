@@ -1,0 +1,152 @@
+{
+ "slug": "com.apple.geod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Fetches and caches Apple Maps data, such as map tiles, for the Maps app and other apps that show Apple maps.",
+ "summary_basis": "reported",
+ "role": "It is a sandboxed XPC service inside Apple's private GeoServices framework. Published research on Apple's 3D maps lists it as the process that loads GeoServices and ties that framework to networking, caching and authentication for map data. It is separate from locationd, which does the main work of finding the Mac's location. Apple has no man page for it.",
+ "features": [
+  "Maps",
+  "Apps that show Apple maps through MapKit",
+  "Place search, directions and traffic in Maps",
+  "Satellite, Flyover and Look Around views"
+ ],
+ "busy": [
+  {
+   "trigger": "Opening a map, moving to another area or zooming, which can request new map tiles.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/geod/"
+  },
+  {
+   "trigger": "Satellite, 3D, Flyover and Look Around views, which download far more data than searches or directions.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/geod/"
+  },
+  {
+   "trigger": "One macOS 10.15 user saw several GB of traffic in a couple of hours with Location Services off. We found no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253100720"
+  }
+ ],
+ "normal": "Apple publishes no traffic baseline for it. One guide suggests checking whether spikes match map movement, imagery views or route requests. Older threads describe it as \\\"not responding\\\" in Activity Monitor, in some cases with no visible effect on the Mac.",
+ "fixes": [
+  {
+   "step": "If Maps stays blank, quit com.apple.geod in Activity Monitor, then open Maps again. A user reported that this worked on OS X El Capitan.",
+   "risk": "Maps and other apps that are showing a map may lose map data until the service starts again. The report is old and may not apply to current macOS.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7900701"
+  },
+  {
+   "step": "If maps are still blank, quit Maps, move the MapTiles cache folder out of the com.apple.geod container, then open Maps. Users reported on OS X Mavericks that clearing this cache brought maps back.",
+   "risk": "Map tiles must download again. The reports date from 2014, and the folder may have moved in current macOS. Keep the moved copy until Maps works.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/5490350"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Maps and other apps that use Apple mapping features may not load maps.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/geod/"
+  },
+  {
+   "what": "Place search, routes, arrival times and traffic can also be affected.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/geod/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.geod/Data/Library/Caches/com.apple.geod/MapTiles/MapTiles.sqlitedb",
+   "note": "Local map tile cache. Path from research done around macOS Catalina; not confirmed on macOS 27.",
+   "source_url": "https://github.com/retroplasma/flyover-reverse-engineering"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.geod/Data/Library/Caches/com.apple.geod/GEOConfigStore.db",
+   "note": "Configuration store that holds the last resource manifest URL. Same source and same limit.",
+   "source_url": "https://github.com/retroplasma/flyover-reverse-engineering"
+  },
+  {
+   "path": "~/Library/Preferences/com.apple.GEO.plist",
+   "note": "Held the last resource manifest URL before macOS Catalina.",
+   "source_url": "https://github.com/retroplasma/flyover-reverse-engineering"
+  }
+ ],
+ "network": "It connects to Apple's map servers, and possibly to content delivery networks, for tiles, imagery, search and routes. A developer forum thread shows map tile requests going to a gspe19 host under ls.apple.com. We found no complete host list from Apple.",
+ "mdm": [],
+ "history": "Users were already discussing com.apple.geod in 2014, in threads about blank maps on OS X Mavericks. Research notes say the last resource manifest URL was kept in com.apple.GEO.plist before macOS Catalina.",
+ "cves": [
+  {
+   "id": "CVE-2026-28870",
+   "component": "GeoServices",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/126794"
+  },
+  {
+   "id": "CVE-2023-32392",
+   "component": "GeoServices",
+   "impact": "An app may be able to read sensitive location information",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bytetally.app/en/process/geod/",
+   "title": "com.apple.geod: Apple Maps Network Activity",
+   "site": "ByteTally",
+   "date": "2026-08-08",
+   "adds": "Explains which map actions cause traffic. Written by the maker of a network monitoring app.",
+   "quote": "provides shared map data services for Maps and for clients that use Apple mapping capabilities",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/retroplasma/flyover-reverse-engineering",
+   "title": "Reversing Apple's 3D satellite mode",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Technical notes on GeoServices, its files on macOS and how map data is addressed.",
+   "quote": "/System/Library/PrivateFrameworks/GeoServices.framework/XPCServices/com.apple.geod.xpc",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253100720",
+   "title": "com.apple.geod has second highest bandwidth usage in Activity Monitor, but Location Services are OFF",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User report of several GB of traffic on macOS 10.15 with Location Services off.",
+   "quote": "com.apple.geod has second highest bandwidth usage in Activity Monitor, but Location Services are OFF",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/6603411",
+   "title": "com.apple.geod process is not responding",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long thread of users who saw the process marked as not responding.",
+   "quote": "com.apple.geod process is not responding",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

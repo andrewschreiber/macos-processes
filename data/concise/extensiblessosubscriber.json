@@ -1,0 +1,25 @@
+{
+ "slug": "extensiblessosubscriber",
+ "pairs": [
+  [
+   "Apple lists the Extensible SSO declaration as available from macOS 27.0. No source found says when this process first appeared.",
+   "Apple lists the declaration as available from macOS 27.0; no source found says when this process first appeared."
+  ],
+  [
+   "Probably runs when a device management service adds, changes or removes an Extensible SSO configuration.",
+   "Probably when a management service adds, changes, or removes an Extensible SSO configuration."
+  ],
+  [
+   "Extensible SSO and Platform SSO settings sent as a declaration would probably not be applied or updated.",
+   "Extensible SSO and Platform SSO declarations would probably not be applied or updated."
+  ],
+  [
+   "Declaration that configures an Extensible SSO app extension. Its link to this process is inferred from the process name and entitlements.",
+   "Configures an Extensible SSO app extension; the link to this process is inferred from its name and entitlements."
+  ],
+  [
+   "Configures Platform SSO. The device installs only one configuration with this key and rejects any others.",
+   "Configures Platform SSO; the device installs only one configuration with this key and rejects others."
+  ]
+ ]
+}

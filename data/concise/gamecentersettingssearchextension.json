@@ -1,0 +1,17 @@
+{
+ "slug": "gamecentersettingssearchextension",
+ "pairs": [
+  [
+   "Probably makes Game Center settings findable in search, such as the search field in System Settings. No public source describes it.",
+   "Probably makes Game Center settings findable in search, such as in System Settings. No public source describes it."
+  ],
+  [
+   "It is a sandboxed Apple app extension in the system ExtensionKit folder, not a launchd job. It links the AppIntents framework, and a private entitlement concerns App Intents attribution to a bundle identifier. This suggests that it offers Game Center settings to the system as App Intents content. That reading comes from its identifier, frameworks and entitlements, not from Apple documentation.",
+   "This sandboxed Apple app extension in the system ExtensionKit folder, not a launchd job, links the AppIntents framework and has a private entitlement for App Intents attribution to a bundle identifier. Its identifier, frameworks and entitlements, not Apple documentation, suggest that it offers Game Center settings to the system as App Intents content."
+  ],
+  [
+   "Game Center settings may be missing from settings search results.",
+   "Game Center settings may be missing from search results."
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "slug": "backgroundtaskmanagementagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the notifications that tell a user when software adds login items or other background tasks. One copy runs for each logged-in user.",
+ "summary_basis": "documented",
+ "role": "Its man page says it covers Login Items in System Settings, items installed with SMAppService or SMLoginItemSetEnabled(), and items from managed device profiles. It is started by launchd as a per-user agent and is not meant to be run by hand. Its launchd job also registers a notification service under the name com.apple.BTMNotificationAgent, the identifier that Mac admins use in notification profiles.",
+ "features": [
+  "Login Items in System Settings > General",
+  "Background item notifications",
+  "Managed Login Items from device management"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or installer adds a login item, launch agent or launch daemon, and the user is notified.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/depdca572563"
+  },
+  {
+   "trigger": "An app upgrade changes the executable or property list of a background item. One developer saw a new notice at the next login on macOS 15.",
+   "basis": "reported",
+   "source_url": "https://github.com/ma-chisuke/nyaawn/issues/13"
+  }
+ ],
+ "normal": "On a managed Mac, items that match a rule share one notification. Apple says repeat notices are then held back for 24 hours, or for a day or a week if the user snoozes them.",
+ "fixes": [
+  {
+   "step": "To find the item behind a notice, run sudo sfltool dumpbtm in Terminal. It lists login and background items, and their status.",
+   "risk": "It only prints information. The output can be long.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/depdca572563"
+  },
+  {
+   "step": "If the item records are wrong, save a dumpbtm listing, run sudo sfltool resetbtm, then restart the Mac as Apple recommends.",
+   "risk": "It resets all login and background item data and removes third-party login items. You may have to add or approve items again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/depdca572563"
+  },
+  {
+   "step": "On managed Macs, use a Notifications profile for com.apple.btmnotificationagent to silence the notices.",
+   "risk": "It silences notices for all background items, not only approved ones, so users lose a warning about unwanted software. It does not approve or block any item.",
+   "basis": "reported",
+   "source_url": "https://kb.filewave.com/books/profiles-apple/page/background-login-items-notification-suppression-macos-ventura"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Users would probably not see notices about newly added login items and background tasks.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist",
+   "note": "Part of the same framework, not the agent's own data. It holds details of known third-party helpers.",
+   "source_url": "https://eclecticlight.co/2025/12/03/manage-login-and-background-items/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.servicemanagement: Rules (RuleType, RuleValue, Comment)",
+   "effect": "Automatically enables and allows login and background items that match a rule by bundle identifier, label or team identifier. Needs macOS 13 or later and user-approved device management.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/servicemanagementmanagedloginitems.md"
+  }
+ ],
+ "history": "The man page is dated February 14, 2022. Apple's guide describes the new login item framework for macOS 13 or later. From macOS 26, users may also be asked about background tasks that stay active after an app quits.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/deployment/depdca572563",
+   "title": "Manage login items and background tasks on Mac",
+   "site": "Apple Platform Deployment",
+   "date": null,
+   "adds": "Apple's reference for admins: managed rules, notification timing, sfltool commands and log filters.",
+   "quote": "End user notifications for apps that are managed within this payload are handled by a single notification,",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://kb.filewave.com/books/profiles-apple/page/background-login-items-notification-suppression-macos-ventura",
+   "title": "Background Login Items Notification Suppression (macOS Ventura+)",
+   "site": "FileWave Knowledge Base",
+   "date": null,
+   "adds": "Example profile that silences this agent's notices, with clear limits on what it does.",
+   "quote": "The example turns off notifications from Apple's background task notification agent",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/login-items-added-in-ventura-28019/index4.html",
+   "title": "Login Items Added in Ventura",
+   "site": "Jamf Nation",
+   "date": "2022",
+   "adds": "Admins compare profiles that silence the agent's notices during enrollment, and what still gets through.",
+   "quote": "com.apple.BTMNotificationAgent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/12/03/manage-login-and-background-items/",
+   "title": "Manage login and background items",
+   "site": "The Eclectic Light Company",
+   "date": "2025-12-03",
+   "adds": "Explains how to read a dumpbtm listing, including whether the user was notified, and what a reset leaves behind.",
+   "quote": "whether the user has been notified",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ma-chisuke/nyaawn/issues/13",
+   "title": "Verify that the app starts after a logout and login",
+   "site": "GitHub",
+   "date": "2026-12-20",
+   "adds": "For developers: log lines that show why an upgraded launch agent triggers the notice again.",
+   "quote": "Posting advisory notification request",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

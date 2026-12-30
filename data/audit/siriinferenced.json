@@ -1,0 +1,22 @@
+{
+ "slug": "siriinferenced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"siriifenrenced\" (null) is about this process (score 2/2). Shows that iOS has the same process, with its path there and the user it runs as. Quote: part of SiriInference private framework",
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/siriifenrenced/",
+   "verdict": "supported",
+   "why": "The page is dedicated to this iOS process. It gives the path /System/Library/PrivateFrameworks/SiriInference.framework/Support/siriinferenced, says it runs as mobile, and says the binary is a part of SiriInference private framework. The heading misspells the name as siriifenrenced, but the path has the correct name.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

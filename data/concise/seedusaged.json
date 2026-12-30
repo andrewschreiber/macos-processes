@@ -1,0 +1,45 @@
+{
+ "slug": "seedusaged",
+ "pairs": [
+  [
+   "Probably a helper of Feedback Assistant for Macs in Apple's beta (seed) program. It can open Feedback Assistant at login and probably manages its Dock icon.",
+   "Probably a Feedback Assistant helper for Macs in Apple's beta (seed) program; can open it at login and probably manages its Dock icon."
+  ],
+  [
+   "It ships inside the Feedback Assistant app and runs as the logged-in user, not as root. Two launchd agents belong to it, and the one named postinstall starts at load. A 2014 report ties its agent to Feedback Assistant opening by itself at login. Its only listed entitlement is for adding an item to the Dock, but Apple has no man page that explains its exact job.",
+   "It runs as the logged-in user, not as root, and has two launchd agents, of which the one named postinstall starts at load. Its only listed entitlement is for adding an item to the Dock, and Apple has no man page that explains its exact job."
+  ],
+  [
+   "A blog post from April 2014 about the OS X beta seed program already shows it inside Feedback Assistant. The app was then directly in /System/Library/CoreServices. The postinstall agent appears in a list made on macOS 10.15.",
+   "An April 2014 blog post about the OS X beta seed program already shows it inside Feedback Assistant, then directly in /System/Library/CoreServices. The postinstall agent appears in a list made on macOS 10.15."
+  ],
+  [
+   "If Feedback Assistant opens at first login on Macs made from a deployment image, build the image on a Mac that runs the public release, not a beta. An administrator reported this for OS X Yosemite.",
+   "If Feedback Assistant opens at first login on Macs made from a deployment image, build the image on a public release, not a beta. An administrator reported this for OS X Yosemite."
+  ],
+  [
+   "The image must be built again. The report is from 2014 and may not match current macOS.",
+   "Requires rebuilding the image; the 2014 report may not match current macOS."
+  ],
+  [
+   "Feedback Assistant would probably no longer open or be added to the Dock automatically on a beta Mac.",
+   "Feedback Assistant would probably no longer open or join the Dock automatically on a beta Mac."
+  ],
+  [
+   "Launch agent that starts the process.",
+   "Launch agent that starts it."
+  ],
+  [
+   "Second launch agent, listed on macOS 10.15.",
+   "Second agent, listed on macOS 10.15."
+  ],
+  [
+   "Traces an unexpected Feedback Assistant launch at login to this agent and names the preference key it sets.",
+   "Traces an unexpected launch at login to this agent and names the preference key it sets."
+  ],
+  [
+   "Early look at the beta seed program setup. The author leaves the purpose of seedusaged open.",
+   "Early look at the beta seed program setup that leaves the purpose of seedusaged open."
+  ]
+ ]
+}

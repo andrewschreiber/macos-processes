@@ -1,0 +1,87 @@
+{
+ "slug": "com.apple.gpusw.paravirtualizedgraphicsgputask",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably graphics or Metal compute work inside a running macOS virtual machine.",
+   "url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md",
+   "verdict": "supported",
+   "why": "The page says the framework gives a macOS guest Metal-accelerated graphics through the host. The claim is worded as an inference from that.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably accelerated graphics inside macOS virtual machines that use this framework.",
+   "url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md",
+   "verdict": "supported",
+   "why": "The page says the framework implements hardware-accelerated graphics for macOS in a virtual machine. The claim is worded as an inference from that.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Paravirtualized Graphics\" (null) is about this process (score 1/2). Apple's description of the parent framework and how a virtual machine app uses it. Quote: The ParavirtualizedGraphics framework implements hardware-accelerated graphics for macOS running in a virtual machine",
+   "url": "https://developer.apple.com/documentation/paravirtualizedgraphics.md",
+   "verdict": "supported",
+   "why": "The quote is on the page. The overview describes the framework and the steps a virtual machine app takes to use it. The page does not name the service.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"gpu-passthrough-macos-vms.md\" (2026-08-11) is about this process (score 1/2). Tests of GPU features and speed in a macOS 26 guest. Does not name this process. Quote: defaults write com.apple.gpusw.ParavirtualizedGraphics",
+   "url": "https://github.com/trycua/cua/blob/main/blog/gpu-passthrough-macos-vms.md",
+   "verdict": "supported",
+   "why": "The post is dated August 11, 2026 and contains the quoted command. It tests GPU features and speed in a macOS 26.5.2 guest. It does not name the process, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"QEMU apple-gfx.m\" (null) is about this process (score 1/2). Source comments explain how a virtual machine app drives the framework, and what a task means there. Quote: ParavirtualizedGraphics.framework is a set of libraries that macOS provides",
+   "url": "https://qemu.googlesource.com/qemu/+/e47a9e886f2df1c8aae47dae03f07d417bb73dd5/hw/display/apple-gfx.m",
+   "verdict": "supported",
+   "why": "The header comment contains the quote. Other comments explain how QEMU drives the framework and define a task as a reserved host-virtual address range. The process is not named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Graphics in macOS virtual machines on Mac computers with Intel processors\" (null) is about this process (score 1/2). States the host and guest macOS versions the framework needs in Parallels on Intel Macs. Quote: both the host and the virtual machine must be running macOS Big Sur 11.0 or above",
+   "url": "https://kb.parallels.com/en/124095",
+   "verdict": "supported",
+   "why": "The page title matches and the quote is present. It covers Paravirtualized Graphics in Parallels on Intel Macs and requires macOS 11.0 or above on both host and guest.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "motiontrackingagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If you do not use head pointer, turn it off in System Settings > Accessibility > Pointer Control. Risk: You can no longer move the pointer with your head or face. Have another way to control the pointer ready.",
+   "url": "https://support.apple.com/guide/mac-help/mchlb2d4782b",
+   "verdict": "overstated",
+   "why": "The page has a Head pointer toggle in Pointer Control, but its path for macOS 27 goes through Accessibility > Motor > Pointer Control. The claim leaves out Motor.",
+   "fix": "If you do not use head pointer, turn it off in System Settings > Accessibility > Motor > Pointer Control.",
+   "risk": "You can no longer move the pointer with your head or face. Have another way to control the pointer ready.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If tracking continues after head pointer is off, quit MotionTrackingAgent in Activity Monitor. One Catalina user said this stopped it. Risk: This is a single report from 2020. Anyone who relies on head pointer could lose pointer control.",
+   "url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/",
+   "verdict": "supported",
+   "why": "A reader comment dated September 2, 2020, on this Catalina article says the feature stayed active after being turned off, and that force quitting MotionTrackingAgent in Activity Monitor stopped it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "If head pointer moves erratically, improve the lighting so the camera can clearly detect your face and head. Risk: None known.",
+   "url": "https://support.apple.com/guide/mac-help/mchlb2d4782b",
+   "verdict": "supported",
+   "why": "Under 'If the pointer moves erratically', the page says to adjust the lighting so your face and head are clearly detected by the camera.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Head pointer and its facial expression actions probably stop working. One user reported that the Mac stopped reacting to facial expressions after the process was force quit.",
+   "url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/",
+   "verdict": "supported",
+   "why": "The commenter says that after the force quit the Mac 'finally stopped responding to me sticking my tongue out at it'. The wider effect is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How to use the Head Pointer tool on Catalina Mac\" (2020-02-07) is about this process (score 0/2). A reader comment describes tracking that stayed active after head pointer was turned off. Quote: I found a MotionTrackingAgent process, after I Force Quit that in Activity Monitor,",
+   "url": "https://www.applemust.com/how-to-use-the-head-pointer-tool-on-catalina-mac/",
+   "verdict": "supported",
+   "why": "The quote is in a reader comment, and the description is fair. The article was published February 7, 2020. The process is only mentioned in that comment, so the score of 0 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MotionTrackingAgent(8)\" (null) is about this process (score 2/2). Online copy of Apple's man page for the process. Quote: Captures user's motion via camera input",
+   "url": "https://manp.gs/mac/8/MotionTrackingAgent",
+   "verdict": "supported",
+   "why": "The page is the MotionTrackingAgent man page. It calls it the Motion Tracking Launch Agent and contains the quoted description.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

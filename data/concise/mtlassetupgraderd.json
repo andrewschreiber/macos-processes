@@ -1,0 +1,41 @@
+{
+ "slug": "mtlassetupgraderd",
+ "pairs": [
+  [
+   "Recompiles apps' Metal binary archives, which hold precompiled GPU code, in the background so they match this Mac's GPU and macOS version.",
+   "Recompiles apps' Metal binary archives (precompiled GPU code) in the background to match this Mac's GPU and macOS version."
+  ],
+  [
+   "Its man page calls it the Metal asset upgrader daemon. Apple told developers at WWDC22 that Metal upgrades binary archives during OS updates or when an app is installed. That session does not name this process, but the job it describes matches the man page. It runs as a launchd agent for the logged-in user, and the man page says users should not start it manually.",
+   "A launchd agent for the logged-in user; its man page says users should not start it manually. Apple's WWDC22 session does not name this process, but the job it describes matches the man page."
+  ],
+  [
+   "The man page is dated February 9, 2022. Its history section gives macOS 13.0 and iOS 16.0 as the first versions, but that line names a different process, mtlregistrationd.",
+   "The man page, dated February 9, 2022, gives macOS 13.0 and iOS 16.0 as the first versions, but that line names a different process, mtlregistrationd."
+  ],
+  [
+   "Probably after a macOS update. Apple says Metal upgrades binary archives then, in the background.",
+   "Probably after a macOS update, when Apple says Metal upgrades binary archives in the background."
+  ],
+  [
+   "Probably after installing an app that ships Metal binary archives. Apple says archives are also upgraded at app install time.",
+   "Probably after installing an app that ships Metal binary archives, which Apple says are also upgraded at install time."
+  ],
+  [
+   "Probably, precompiled Metal archives stay built for an older macOS version or GPU. Affected apps may then have to compile GPU code while they run.",
+   "Probably, Metal archives stay built for an older macOS version or GPU, so affected apps may have to compile GPU code while running."
+  ],
+  [
+   "Apple explains how developers build Metal binary archives and when the system upgrades them. It does not name the process.",
+   "Apple explains how developers build Metal binary archives and when the system upgrades them, without naming the process."
+  ],
+  [
+   "User thread about the crash message for this process.",
+   "User thread about this process's crash message."
+  ],
+  [
+   "German thread: crash message and Photoshop launch failure on an unsupported Mac running Ventura through OpenCore Legacy Patcher.",
+   "German thread: crash message and Photoshop launch failure on an unsupported Mac running Ventura via OpenCore Legacy Patcher."
+  ]
+ ]
+}

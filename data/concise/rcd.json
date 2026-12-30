@@ -1,0 +1,45 @@
+{
+ "slug": "rcd",
+ "pairs": [
+  [
+   "rcd is the remote control daemon. Its launchd job is an agent that runs as the logged-in user, and its man page says it launches when media key or remote commands arrive. The makers of Music Decoy report that it sends Play to an app that is already playing audio, and opens Apple's Music app if there is none. It also has an entitlement to invoke Siri, but Apple does not explain that use in the man page.",
+   "Its launchd job is an agent that runs as the logged-in user. It also has an entitlement to invoke Siri, which the man page does not explain."
+  ],
+  [
+   "The man page is dated December 2009. A commenter on a GitHub gist reports that rcd used AppleScript to launch iTunes up to macOS 10.12 Sierra, and that Apple rewrote it in 10.13 High Sierra.",
+   "The man page is dated December 2009. A GitHub gist commenter reports that rcd launched iTunes through AppleScript up to macOS 10.12 Sierra, and that Apple rewrote it in 10.13 High Sierra."
+  ],
+  [
+   "A media transport key or a remote controller command is received. The man page says rcd is launched for these.",
+   "A media key or remote controller command arrives, which launches rcd according to its man page."
+  ],
+  [
+   "It is third-party software that must stay running. Its page names no macOS versions, so test it on yours.",
+   "Third-party software that must stay running. Its page names no macOS versions, so test it on yours."
+  ],
+  [
+   "If the top-row keys do not control media, open System Settings > Keyboard > Keyboard Shortcuts > Function Keys. Check whether F1, F2, etc. are set to act as standard function keys.",
+   "If the top-row keys do not control media, check whether System Settings > Keyboard > Keyboard Shortcuts > Function Keys sets F1, F2, etc. as standard function keys."
+  ],
+  [
+   "Turning the option off means you must hold Fn or Globe to use the keys as standard function keys.",
+   "With the option off, standard function keys require holding Fn or Globe."
+  ],
+  [
+   "Media keys stop working entirely, not only the opening of Music. This is reported for unloading the com.apple.rcd agent.",
+   "Unloading the com.apple.rcd agent reportedly stops media keys entirely, not only the opening of Music."
+  ],
+  [
+   "The keyboard can no longer control media playback.",
+   "The keyboard can no longer control media."
+  ],
+  [
+   "Open source alternative, tested on macOS 14.1, with a note on what unloading rcd breaks.",
+   "Open source alternative, tested on macOS 14.1, that notes what unloading rcd breaks."
+  ],
+  [
+   "Read the comments for history. The patch modifies a system file and reportedly stopped working in High Sierra.",
+   "Comments cover the history. The patch modifies a system file and reportedly stopped working in High Sierra."
+  ]
+ ]
+}

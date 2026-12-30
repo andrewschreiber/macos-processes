@@ -1,0 +1,25 @@
+{
+ "slug": "searchtoold",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably searches your personal content, such as mail, messages, photos, contacts and files, on behalf of Siri and Apple Intelligence. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple launchd agent in the private OmniSearch framework. It runs as the logged-in user and offers a Mach service named com.apple.omniSearch.search. Its entitlements cover internal Spotlight search, contacts, mail, the Messages database, photos, HomeKit and Apple's on-device intelligence services. This suggests a shared search service that other system parts call, but no public source confirms which ones.",
+ "features": [
+  "Siri (probable)",
+  "Apple Intelligence (probable)",
+  "Spotlight (probable)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

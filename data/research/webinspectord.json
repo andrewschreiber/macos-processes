@@ -1,0 +1,91 @@
+{
+ "slug": "webinspectord",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Relays commands between Web Inspector and the web views and JavaScript contexts that it can inspect remotely, such as those inside apps.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user and offers the Mach services com.apple.webinspector and com.apple.webinspector.debugger. A 2014 WebKit bug says an app that hosts a JSContext or WebView needs access to com.apple.webinspector to reach this daemon. Developers choose which content in their apps can be inspected with the isInspectable property, which is off by default. Apple's man page says not to invoke the daemon directly.",
+ "features": [
+  "Safari Develop menu",
+  "Web Inspector",
+  "Inspectable web views in apps (WKWebView)",
+  "Inspectable JavaScript contexts in apps (JSContext)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an active Web Inspector session on a remote target, because the daemon relays the commands between the two sides.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If your own app's web view or JSContext is missing from Safari's Develop menu, set isInspectable to true on that view or context. The default is false.",
+   "risk": "If you ship a release build with it on, other people can inspect that content too.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/safari-developer-tools/enabling-inspecting-content-in-your-apps.md"
+  },
+  {
+   "step": "If an iPhone or iPad is missing from the Develop menu, turn on Settings > Apps > Safari > Advanced > Web Inspector on it. Then connect it by cable and trust the Mac if asked.",
+   "risk": "Web content on the device becomes inspectable from the connected Mac.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios.md"
+  }
+ ],
+ "setting": "Safari > Settings > Advanced > Show features for web developers. This shows or hides the Develop menu. No source found says that turning it off stops webinspectord.",
+ "breaks": [
+  {
+   "what": "Probably remote inspection of web views and JavaScript contexts in apps from Safari's Develop menu, because this daemon is the relay.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A WebKit bug from March 2014 already names webinspectord. For apps linked against the macOS 13.3 SDK or later, web views and JavaScript contexts are inspectable only if the app opts in.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=129852",
+   "title": "[OS X] Web Inspector: Allow Apps using JavaScriptCore to access \"com.apple.webinspector\" mach port",
+   "site": "WebKit Bugzilla",
+   "date": "2014-03-06",
+   "adds": "Explains why sandboxed apps that use JavaScriptCore need access to the daemon's Mach service.",
+   "quote": "must be allowed to access the \"com.apple.webinspector\" mach port",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=219386",
+   "title": "[macOS] Deny mach lookup of 'com.apple.webinspector' in the WebContent process",
+   "site": "WebKit Bugzilla",
+   "date": "2020-11-30",
+   "adds": "Shows that WebKit removed WebContent's direct access to the daemon's Mach service on macOS.",
+   "quote": "mach-lookup of 'com.apple.webinspector' can be denied in the WebContent process on macOS.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=141083",
+   "title": "Cannot attach Web Inspector to MobileSafari running in the simulator with built iOS WebKit",
+   "site": "WebKit Bugzilla",
+   "date": "2015-01-30",
+   "adds": "A WebKit developer suggests an entitlement check in the daemon as the reason that attaching fails.",
+   "quote": "webinspectord supports WebContentProcess if it has a private entitlement",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

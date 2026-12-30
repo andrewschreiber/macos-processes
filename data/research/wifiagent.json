@@ -1,0 +1,95 @@
+{
+ "slug": "wifiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Performs Wi-Fi tasks for the logged-in user on behalf of airportd, the system Wi-Fi daemon.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Wi-Fi user agent and says it must not be invoked directly. launchd keeps it running in each user's session. Its job registers notification services named join, recommend, autohotspot and diagnostics, so it probably handles the Wi-Fi notifications for those cases. Its entitlements also cover Wi-Fi keychain items, known networks and Personal Hotspot browsing and connection.",
+ "features": [
+  "Wi-Fi",
+  "Personal Hotspot",
+  "Ask to join networks",
+  "Ask to join hotspots"
+ ],
+ "busy": [
+  {
+   "trigger": "Browsing for Personal Hotspot devices. A 2017 Wi-Fi log shows WiFiAgent sending requests to start and stop browsing for tether devices.",
+   "basis": "reported",
+   "source_url": "https://pastebin.com/jURm4u1V"
+  },
+  {
+   "trigger": "Repeated relaunching on a non-Apple PC with no Wi-Fi card. The user saw a respawn message in the system log every 30 seconds.",
+   "basis": "reported",
+   "source_url": "https://github.com/varszegimarcell/Optiplex-3020-Hackintosh-OpenCore/issues/15"
+  }
+ ],
+ "normal": "launchd is set to keep it alive, so one instance per logged-in user, and a new one after it exits, is expected. Apple's copy is at /System/Library/CoreServices/WiFiAgent.app with the signing identifier com.apple.wifi.WiFiAgent.",
+ "fixes": [
+  {
+   "step": "For unwanted network or hotspot prompts, open System Settings > Wi-Fi. Set Ask to join networks to Off and Ask to join hotspots to Never.",
+   "risk": "The Mac no longer notifies you about new networks or joins an available Personal Hotspot automatically. You must choose them yourself.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mh11935/mac"
+  }
+ ],
+ "setting": "No supported switch for the agent itself was found. System Settings > Wi-Fi has Ask to join networks (Off, Notify, Ask) and Ask to join hotspots (Never, Ask To Join, Automatic).",
+ "breaks": [
+  {
+   "what": "Wi-Fi tasks that airportd hands to the user session probably fail, such as join and hotspot notifications.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Joining an iPhone Personal Hotspot. A macOS Mojave user reported that this and other Wi-Fi connections failed while WiFiAgent was quitting unexpectedly.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250663791"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 10, 2016. A log posted in September 2017 shows the agent running on macOS build 16G29.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/varszegimarcell/Optiplex-3020-Hackintosh-OpenCore/issues/15",
+   "title": "com.apple.wifi.WiFiAgent spamming system.log - no Wifi installed",
+   "site": "GitHub",
+   "date": "2021-03-18",
+   "adds": "A respawn loop on a PC without Wi-Fi, which the reporter says ended after a corrected USB map.",
+   "quote": "Service only ran for 0 seconds. Pushing respawn out by 10 seconds.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://pastebin.com/jURm4u1V",
+   "title": "Wi-Fi log with WiFiAgent entries",
+   "site": "Pastebin",
+   "date": "2017-09-24",
+   "adds": "Raw Wi-Fi log that shows WiFiAgent's hotspot browsing requests in context.",
+   "quote": "<WiFiAgent[809]> START BROWSING TETHER DEVICES request received",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.insanelymac.com/forum/topic/358270-wifiagent-quit-unexpectedly-after-mbp2013-sonoma-upgrade/",
+   "title": "WifiAgent quit unexpectedly after MBP2013 Sonoma upgrade",
+   "site": "InsanelyMac",
+   "date": "2023-12-18",
+   "adds": "Crash popups on an unsupported Mac upgraded with OpenCore Legacy Patcher. No replies and no fix.",
+   "quote": "WifiAgent quit unexpectedly after MBP2013 Sonoma upgrade",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "mobilestoragemounter",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-43355, MobileStorageMounter, An app may be able to cause a denial-of-service. Apple fixed a type confusion issue., fixed in macOS Tahoe 26, names-process",
+   "url": "https://support.apple.com/en-us/125110",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26 page lists MobileStorageMounter with CVE-2025-43355, the same denial-of-service impact, and a type confusion issue fixed with improved memory handling.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2023-42958, MobileStorageMounter, An app may be able to gain elevated privileges. Apple fixed a permissions issue with additional restrictions., fixed in macOS Ventura 13.4, names-process",
+   "url": "https://support.apple.com/en-us/106333",
+   "verdict": "supported",
+   "why": "The macOS Ventura 13.4 page lists MobileStorageMounter with CVE-2023-42958, the same elevated privileges impact, and a permissions issue addressed with additional restrictions. The entry was added July 16, 2024.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"SUMMARY: macOS Ventura Beta 22A5266r\" (2022-06-10) is about this process (score 1/2). Shows its log messages during a cryptex mount on Apple security research iPhones, and a related sandbox denial. Quote: MobileStorageMounter Posting notification: com.apple.mobile.cryptex_mounted",
+   "url": "https://github.com/xsscx/srd/issues/38",
+   "verdict": "supported",
+   "why": "The issue, opened June 10, 2022, holds the quoted log line, other MobileStorageMounter lines about the cryptex mount point and disk image notification, and a sandbox file-read-metadata denial for the process. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"cryptexd: Only install the DeveloperDiskImage cryptex from iOS 26.4\" (2026-09-27) is about this process (score 0/2). Firmware findings for iOS on how developer disk image mounting is split between this process and cryptexd. Quote: /System/Developer mounts are reserved for com.apple.MobileStorageMounter",
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1993",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but only in one table row about iOS 18.6.2. The pull request is about cryptexd and when to install the developer disk image cryptex. It does not lay out a general split of work between the two processes.",
+   "fix": "Pull request about cryptexd on iOS. One table row says iOS 18.6.2 reserves developer disk image mounts for this process.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

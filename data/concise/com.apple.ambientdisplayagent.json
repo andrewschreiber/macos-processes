@@ -1,0 +1,57 @@
+{
+ "slug": "com.apple.ambientdisplayagent",
+ "pairs": [
+  [
+   "Probably adapts the display picture to the light in the room, as part of Apple's private AmbientDisplay framework. Apple does not document this process.",
+   "Probably adapts the display picture to the light in the room; Apple does not document it."
+  ],
+  [
+   "It is a sandboxed XPC service inside the private AmbientDisplay framework, so other system code starts it, not a launchd job of its own. It links CoreBrightness and DisplayServices, and it has a private entitlement to monitor hardware input events. User reports tie it to the ambient light sensor and to ambient light compensation, which a 2017 post describes as part of Automatically adjust brightness. A link to True Tone is plausible, but no source found confirms it.",
+   "This sandboxed XPC service in Apple's private AmbientDisplay framework is started by other system code, not its own launchd job, links CoreBrightness and DisplayServices, and has a private entitlement to monitor hardware input events. User reports tie it to the ambient light sensor and ambient light compensation, which a 2017 post describes as part of Automatically adjust brightness; a link to True Tone is plausible but unconfirmed by any source found."
+  ],
+  [
+   "The process was already present in macOS Sierra Public Beta 1 in July 2016. The sources found do not say when it first appeared.",
+   "It was already present in macOS Sierra Public Beta 1 in July 2016; the sources found do not say when it first appeared."
+  ],
+  [
+   "System Settings > Displays > Automatically adjust brightness (called Ambient light compensation on some displays). No source confirms that turning it off stops the process.",
+   "System Settings > Displays > Automatically adjust brightness (Ambient light compensation on some displays). No source confirms that turning it off stops the process."
+  ],
+  [
+   "High CPU use on macOS Sierra Public Beta 1, with \"Read hardware overrides for display\" errors in Console. The post gives no cause.",
+   "High CPU use on macOS Sierra Public Beta 1, with \"Read hardware overrides for display\" errors in Console and no cause given."
+  ],
+  [
+   "An automatic switch between light and dark mode by the Dynamic Dark Mode app, on a Mac with an external monitor, in a 2019 report.",
+   "An automatic light/dark mode switch by the Dynamic Dark Mode app on a Mac with an external monitor, in a 2019 report."
+  ],
+  [
+   "The screen no longer follows the light in the room, so you set the brightness yourself. The option may not be shown for an external display.",
+   "You set the brightness yourself. The option may not be shown for an external display."
+  ],
+  [
+   "If an external monitor goes dark when MonitorControl changes its brightness, force quit com.apple.AmbientDisplayAgent in Activity Monitor. This helped one user on macOS 13.0.1.",
+   "If an external monitor goes dark when MonitorControl changes its brightness, force quit the agent in Activity Monitor, which helped one user on macOS 13.0.1."
+  ],
+  [
+   "It is temporary. The problem came back days later for that user, and the cause was never confirmed.",
+   "Temporary: the problem came back days later for that user, and the cause was never confirmed."
+  ],
+  [
+   "Use of the ambient light sensor, according to a user who stopped the agent from running on macOS Sierra Public Beta 1.",
+   "Use of the ambient light sensor, according to a user who stopped the agent on macOS Sierra Public Beta 1."
+  ],
+  [
+   "Probably ambient light compensation, which adjusts the picture. A 2017 post cites renaming the agent as a workaround for it.",
+   "Probably ambient light compensation; a 2017 post cites renaming the agent as a workaround for it."
+  ],
+  [
+   "Detailed report with a Console error and stack trace from the agent. It closed without a confirmed cause.",
+   "Detailed report with a Console error and stack trace, closed without a confirmed cause."
+  ],
+  [
+   "Describes the visible effect on the picture. It cites a workaround that needs SIP turned off, which its source does not recommend.",
+   "Describes the visible effect and cites a workaround that needs SIP turned off, which its source does not recommend."
+  ]
+ ]
+}

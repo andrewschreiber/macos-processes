@@ -1,0 +1,61 @@
+{
+ "slug": "poweruiagent",
+ "pairs": [
+  [
+   "Manages battery charging on the Mac. Developers of battery tools report that it applies the macOS charge limit.",
+   "Manages battery charging. Developers of battery tools report that it applies the macOS charge limit."
+  ],
+  [
+   "Apple says Optimized Battery Charging needs macOS Big Sur 11 or later. Charge Limit needs macOS Tahoe 26.4 or later and Apple silicon. No source found says when the process itself first appeared on the Mac.",
+   "Apple says Optimized Battery Charging needs macOS Big Sur 11 or later, and Charge Limit needs macOS Tahoe 26.4 or later and Apple silicon. No source found says when the process first appeared."
+  ],
+  [
+   "An occasional charge to 100% is normal, even with a charge limit set. Apple says this keeps the battery's charge estimates accurate. Stopping within a few percentage points of the limit is also normal.",
+   "Even with a charge limit, an occasional charge to 100% is normal; Apple says it keeps charge estimates accurate. So is stopping within a few percentage points of the limit."
+  ],
+  [
+   "System Settings > Battery > info button next to Charging (or Battery Health): turn off Optimized Battery Charging, or set Charge Limit to 100%. This controls the features, not the process itself.",
+   "System Settings > Battery > info button next to Charging (or Battery Health): turn off Optimized Battery Charging, or set Charge Limit to 100%. This does not control the process itself."
+  ],
+  [
+   "The battery spends more time at full charge, which the feature is meant to reduce.",
+   "More time at full charge, which the feature is meant to reduce."
+  ],
+  [
+   "If you use AlDente older than 1.40 and the Mac stays at 100% for over an hour after macOS calibrates the battery, unplug the power adapter and connect it again. The AlDente developers suggest this.",
+   "If AlDente is older than 1.40 and the Mac stays at 100% for over an hour after macOS calibrates the battery, its developers suggest reconnecting the power adapter."
+  ],
+  [
+   "It is a stopgap for an AlDente bug. Do not unplug during the calibration itself. macOS can calibrate again, and some replacement batteries repeat it.",
+   "Stopgap for an AlDente bug. Do not unplug during calibration. macOS can calibrate again, and some replacement batteries repeat it."
+  ],
+  [
+   "Probably Optimized Battery Charging and changes to the charge limit, because the process provides the smart charging service.",
+   "Probably Optimized Battery Charging and charge limit changes, because the process provides the smart charging service."
+  ],
+  [
+   "Probably the notifications about smart charging and Low Power Mode, because its launchd job registers the services for them.",
+   "Probably smart charging and Low Power Mode notifications, because its launchd job registers their services."
+  ],
+  [
+   "Reported to hold the charge limit value that PowerUIAgent reads. The source gives no file path.",
+   "Reported to hold the charge limit value that PowerUIAgent reads; the source gives no path."
+  ],
+  [
+   "Explains, with logs from several users, why macOS can charge to 100% despite a limit.",
+   "Logs from several users explain why macOS can charge to 100% despite a limit."
+  ],
+  [
+   "Timestamped logs show a third-party app setting and clearing the macOS limit on 27.3.",
+   "Timestamped logs of a third-party app setting and clearing the limit on 27.3."
+  ],
+  [
+   "Developer notes on an app that sets the macOS charge limit, which PowerUIAgent and the SMC firmware enforce.",
+   "Developer notes on an app that sets the charge limit, which PowerUIAgent and the SMC firmware enforce."
+  ],
+  [
+   "Describes how a third-party tool talks to the process, and warns that these private interfaces can change.",
+   "Describes how a third-party tool talks to the process and warns that these private interfaces can change."
+  ]
+ ]
+}

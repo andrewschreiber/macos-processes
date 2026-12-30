@@ -1,0 +1,50 @@
+{
+ "slug": "airplayreceiverwidgetextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowAirPlayIncomingRequests: In the com.apple.applicationaccess payload, false disables incoming AirPlay requests. Available from macOS 12.3. It controls the AirPlay feature. Apple does not mention this extension.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The YAML lists allowAirPlayIncomingRequests as a boolean, macOS introduced 12.3, and says that if false the system disables incoming AirPlay requests. The entry says openly that Apple does not mention the extension.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Une application AirPlay dédiée en préparation sur macOS 27.3\" (2026-11-13) is about this process (score 1/2). In French. Covers the parent app, with an update on its state in the 27.3 release candidate. Quote: Cette application AirPlay Receiver reste inaccessible à l'utilisateur",
+   "url": "https://consomac.fr/news-25089-une-application-airplay-dediee-en-preparation-sur-macos-27.3.html",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but it describes the November beta. The page's own update of December 8, 2026 says the app is available in the macOS 27.3 RC, so the quote alone gives an outdated picture. The page covers the parent app and does not mention the widget extension.",
+   "fix": "In French. Covers the parent app, hidden and unfinished in the beta. A December 8 update says the 27.3 RC includes it.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple Is Building a New AirPlay Receiver App for Mac\" (2026-11-12) is about this process (score 1/2). Describes the parent app's window, Dock icon and About box, as seen in a video clip. Quote: a dedicated AirPlay Receiver app is already showing up, unfinished, in the macOS 27.3 beta",
+   "url": "https://www.iphoneincanada.ca/2026/11/12/apple-airplay-receiver-app-macos-27-3/",
+   "verdict": "supported",
+   "why": "The quoted phrase is on the page. The article describes a clip showing the windowed stream, the matching Dock icon and the About box (Version 1.0). It covers the parent app and does not mention the widget extension.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: 'new, unannounced app found in macOS 27.3' is outdated. The November reports described an unfinished app in the 27.3 beta. The cited Consomac page has a December 8, 2026 update saying the app is available in the 27.3 release candidate, and its linked follow-up (https://consomac.fr/news-25267-l-application-recepteur-airplay-debarque-sur-macos-27.3.html) says it opens automatically when a user streams content to the Mac."
+ ],
+ "summary_fix": null,
+ "role_fix": "It is an app extension inside AirPlay Receiver.app, not a launchd job. It links WidgetKit, ActivityKit, SwiftUI and AppIntents, which fits a small status view with controls, but no source found describes what it shows. Its only listed entitlement is the App Sandbox. Press reports first found the parent app unfinished in the macOS 27.3 beta, then available in the release candidate. It can show AirPlay content in a window or full screen."
+}

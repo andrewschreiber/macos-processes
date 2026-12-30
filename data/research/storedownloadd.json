@@ -1,0 +1,129 @@
+{
+ "slug": "storedownloadd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads apps and app updates from the Mac App Store in the background.",
+ "summary_basis": "reported",
+ "role": "It is a launchd agent inside Apple's private CommerceKit framework and runs as the logged-in user. Its entitlements cover installing App Store receipts and installing managed apps, so it probably also takes part in app installs started by device management. Other software reaches it through the Mach service com.apple.storedownloadd. The third-party command-line tool mas is one example.",
+ "features": [
+  "Mac App Store",
+  "Automatic app updates",
+  "App Store apps installed by device management"
+ ],
+ "busy": [
+  {
+   "trigger": "An app is being downloaded from the Mac App Store.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/355696/what-is-storedownloadd-and-why-is-it-running-on-my-mac/"
+  },
+  {
+   "trigger": "Installed App Store apps are being updated, including automatic updates in the background.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/355696/what-is-storedownloadd-and-why-is-it-running-on-my-mac/"
+  },
+  {
+   "trigger": "The update of one particular app is stuck.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-storedownloadd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57271/"
+  }
+ ],
+ "normal": "Activity during an App Store download or update is expected. How-To Geek says it should not use system resources unless it is actively downloading an app.",
+ "fixes": [
+  {
+   "step": "Open the App Store and look for a download or update that does not progress. Cancel it, then start it again.",
+   "risk": "The partial download may be lost and start from zero.",
+   "basis": "reported",
+   "source_url": "https://www.addictivetips.com/mac-os/fix-stuck-downloads-in-the-mac-app-store-macos"
+  },
+  {
+   "step": "To choose when downloads happen, open the App Store, choose App Store > Settings and deselect Automatic Updates. Then update apps by hand.",
+   "risk": "Apps stay on old versions, without their security fixes, until you update them yourself.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102629"
+  },
+  {
+   "step": "If managed App Store installs fail, look in Console for storedownloadd crash reports from the time of the install.",
+   "risk": "None. This only reads reports. The known crash bug from 2019 was fixed in a macOS 10.14.4 beta.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com:443/t5/jamf-pro/vpp-redownload-call-timed-out-lt-mdmclienterror-72-gt/td-p/206286"
+  }
+ ],
+ "setting": "App Store > Settings > Automatic Updates. This stops automatic app updates only. Downloads that you start yourself still work.",
+ "breaks": [
+  {
+   "what": "App downloads and updates from the Mac App Store would probably fail or stall.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "App Store app installs sent by device management can fail. Admins saw this in 2019 when the process crashed during installs.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com:443/t5/jamf-pro/vpp-redownload-call-timed-out-lt-mdmclienterror-72-gt/td-p/206286"
+  },
+  {
+   "what": "The mas command-line tool cannot update apps when it cannot connect to this process. On the macOS 27.4 beta its update command hangs.",
+   "basis": "reported",
+   "source_url": "https://github.com/mas-cli/mas/issues/1375"
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's App Store servers to fetch apps and updates. It links the AssetCacheServices framework, so it can probably also use a content cache on the local network.",
+ "mdm": [],
+ "history": "In early 2019, it crashed during App Store installs on macOS 10.14. A Jamf forum answer says macOS 10.14.4 beta 4 fixed this. In December 2026, users reported that the macOS 27.4 beta rejects connections from the mas tool because of a code signing requirement.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/mas-cli/mas/issues/1375",
+   "title": "`update` hangs on macOS 27.4 beta: storedownloadd rejects mas (code signing requirement `anchor apple`)",
+   "site": "GitHub (mas-cli/mas)",
+   "date": "2026-12-16",
+   "adds": "Logs that show why mas hangs on the 27.4 beta, confirmed by other users. No fix yet.",
+   "quote": "Code-signing requirement (anchor apple) set on connection",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com:443/t5/jamf-pro/vpp-redownload-call-timed-out-lt-mdmclienterror-72-gt/td-p/206286",
+   "title": "vpp redownload call timed out <mdmclienterror:72>",
+   "site": "Jamf Community",
+   "date": "2019-02-18",
+   "adds": "Crash report, logs and symptoms of failed managed installs on macOS 10.14, with the version that fixed the crash.",
+   "quote": "The issue with storedownloadd crashing during MAS installs is fixed in 10.14.4 Beta 4 (18E205e).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.howtogeek.com/355696/what-is-storedownloadd-and-why-is-it-running-on-my-mac/",
+   "title": "What Is storedownloadd and Why Is It Running on My Mac?",
+   "site": "How-To Geek",
+   "date": "2018-06-14",
+   "adds": "Short plain explanation of the process and when it should use resources.",
+   "quote": "This specific daemon handles downloads for the Mac App Store.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-storedownloadd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57271/",
+   "title": "Was ist storedownloadd und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "Sir Apfelot",
+   "date": "2024-01-26",
+   "adds": "German explanation, with advice for the case where one app's update is stuck.",
+   "quote": "Und dieser verwaltet die Downloads aus dem Store, genauer gesagt aus dem Mac App Store.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

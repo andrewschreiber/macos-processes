@@ -1,0 +1,13 @@
+{
+ "slug": "mediaremoteui",
+ "pairs": [
+  [
+   "Probably draws system media control panels, such as Now Playing and the choice of audio output device, for the logged-in user.",
+   "Probably draws system media control panels, such as Now Playing and audio output selection, for the logged-in user."
+  ],
+  [
+   "No Apple description of this process was found, so its role is inferred from its signature. It links MediaRemote, MediaServices and SwiftUI, and it runs as a launchd angel for the logged-in user with the Mach service com.apple.mediaremoteui.services. Its entitlements let it send media commands, control system volume, set the output device, tap app audio and post banners. Others cover group sessions, HomeKit and SessionKit requests, but which of these it uses on a Mac is not confirmed.",
+   "With no Apple description found, its role is inferred from its signature: it links MediaRemote, MediaServices and SwiftUI, and runs as a launchd angel with the Mach service com.apple.mediaremoteui.services. Its entitlements cover sending media commands, controlling system volume, setting the output device, tapping app audio, posting banners, group sessions, HomeKit and SessionKit requests, but which of the last three it uses on a Mac is not confirmed."
+  ]
+ ]
+}

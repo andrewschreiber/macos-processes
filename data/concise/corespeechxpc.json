@@ -1,0 +1,17 @@
+{
+ "slug": "corespeechxpc",
+ "pairs": [
+  [
+   "Probably a helper service inside Apple's private CoreSpeech framework that handles speech models for Siri and its voice trigger. Apple does not document it.",
+   "Probably a helper in Apple's private CoreSpeech framework that handles speech models for Siri and its voice trigger; undocumented by Apple."
+  ],
+  [
+   "It is an XPC service bundled in CoreSpeech.framework, with no launchd job of its own. It links Apple's VoiceTrigger, EmbeddedAcousticRecognition and AssistantServices frameworks, which points to Siri speech work. Its asset and Trial entitlements suggest that it reads downloadable speech assets and Apple's trial configuration. It is a separate program from corespeechd, and no source found describes how the two divide the work.",
+   "This XPC service has no launchd job of its own; it links VoiceTrigger, EmbeddedAcousticRecognition and AssistantServices, and its asset and Trial entitlements suggest it reads downloadable speech assets and Apple's trial configuration. It is separate from corespeechd, and no source found describes how the two divide the work."
+  ],
+  [
+   "Lists class and protocol names in the iOS version of CoreSpeech, including CoreSpeechXPC. It does not explain them.",
+   "Lists iOS CoreSpeech class and protocol names, including CoreSpeechXPC, without explaining them."
+  ]
+ ]
+}

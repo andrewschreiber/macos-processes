@@ -1,0 +1,65 @@
+{
+ "slug": "tzd",
+ "pairs": [
+  [
+   "Downloads and installs updates to the Mac's time zone database, the rules for time zones and daylight saving time, separately from macOS updates.",
+   "Downloads and installs updates to the Mac's time zone and daylight saving rules, separately from macOS updates."
+  ],
+  [
+   "Mac users on the tz mailing list reported time zone data arriving outside macOS updates by February 2021. No source found says when tzd itself first appeared.",
+   "Mac users on the tz mailing list reported time zone data arriving outside macOS updates by February 2021. No source found says when tzd first appeared."
+  ],
+  [
+   "A message that updated time zone information is available and that asks for a restart is expected after a rule change. It is not a sign of a virus, according to MacReports.",
+   "After a rule change, a message that updated time zone information is available and asks for a restart is expected, and not a sign of a virus, according to MacReports."
+  ],
+  [
+   "Gets time zone data through MobileAsset, Apple's system for downloading system data. Its entitlements and Mach services also point to Apple's private device messaging service (IDS) for time zone sync, probably with a paired Apple Watch.",
+   "Gets data through MobileAsset, Apple's system for downloading system data. Its entitlements and Mach services also point to Apple's private device messaging service (IDS) for time zone sync, probably with a paired Apple Watch."
+  ],
+  [
+   "Apple publishes a new time zone data asset, and tzd downloads and installs it.",
+   "Apple publishes new time zone data, and tzd downloads and installs it."
+  ],
+  [
+   "If the Mac says updated time zone information is available, connect to the internet and restart to install the new definitions.",
+   "If the Mac says updated time zone information is available, connect to the internet and restart to install it."
+  ],
+  [
+   "The source names no risk. Save open work before you restart.",
+   "None named by the source. Save open work first."
+  ],
+  [
+   "To see which data versions have arrived, list the folder /var/db/timezone/tz in Terminal. Folder names such as 2026b.1.0 show the version.",
+   "To see which data versions have arrived, list /var/db/timezone/tz in Terminal. Folder names such as 2026b.1.0 show the version."
+  ],
+  [
+   "None from listing the folder. Do not edit or delete its contents.",
+   "None from listing. Do not edit or delete the contents."
+  ],
+  [
+   "The Mac would probably miss time zone rule changes sent between macOS updates, so local times could be wrong where the rules changed.",
+   "The Mac would probably miss rule changes sent between macOS updates, so local times could be wrong where rules changed."
+  ],
+  [
+   "A paired Apple Watch would probably not be told by this Mac about new time zone data.",
+   "This Mac would probably not tell a paired Apple Watch about new time zone data."
+  ],
+  [
+   "Downloaded time zone databases, one folder per version, such as 2026b.1.0. Several versions can be present at once.",
+   "Downloaded time zone databases, one folder per version, such as 2026b.1.0. Several can be present at once."
+  ],
+  [
+   "The system's time zone files. This path can point at a downloaded update.",
+   "The system's time zone files, which can point at a downloaded update."
+  ],
+  [
+   "Discusses how downloaded updates are stored on a Mac and why hard links are missing.",
+   "Discusses how a Mac stores downloaded updates and why hard links are missing."
+  ],
+  [
+   "Explains the restart message in plain words and why time zone rules change.",
+   "Explains the restart message plainly and why time zone rules change."
+  ]
+ ]
+}

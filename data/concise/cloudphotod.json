@@ -1,0 +1,73 @@
+{
+ "slug": "cloudphotod",
+ "pairs": [
+  [
+   "Runs iCloud Photos on the Mac. It handles all iCloud Photos activity, including keeping the photo library in sync with iCloud.",
+   "Handles all iCloud Photos activity on the Mac, including keeping the photo library in sync with iCloud."
+  ],
+  [
+   "Apple's man page calls it the iCloud Photos agent, responsible for all iCloud Photos activity. launchd runs it as the logged-in user, not as root. Its launchd job registers push notification services for Photos, and its entitlements cover CloudKit and Apple push. The man page points to photolibraryd and mstreamd as related processes.",
+   "launchd runs this agent as the logged-in user, not as root, and its entitlements cover CloudKit and Apple push. The man page points to photolibraryd and mstreamd as related processes."
+  ],
+  [
+   "The man page that ships with macOS 27.3 is dated December 18, 2018.",
+   "The man page in macOS 27.3 is dated December 18, 2018."
+  ],
+  [
+   "Compare its activity with the sync status in Photos: select Library, click All Photos, and scroll to the bottom. Apple says syncing can pause for several reasons, such as Low Power Mode, Low Data Mode or full iCloud storage.",
+   "Compare its activity with the sync status in Photos: select Library, click All Photos, and scroll to the bottom. Apple says Low Power Mode, Low Data Mode or full iCloud storage, among other reasons, can pause syncing."
+  ],
+  [
+   "It connects to iCloud to sync photos and uses Apple push notifications. Apple publishes no host list for this process. Its general iCloud list includes *.icloud.com, *.icloud-content.com and *.apple-cloudkit.com on port 443.",
+   "It connects to iCloud and uses Apple push notifications. Apple publishes no host list for this process, but its general iCloud list includes *.icloud.com, *.icloud-content.com and *.apple-cloudkit.com on port 443."
+  ],
+  [
+   "iCloud Photos was just turned on. Apple says the first upload can take a while, depending on the size of the collection and the internet speed.",
+   "iCloud Photos was just turned on. Apple says the first upload can take a while, depending on collection size and internet speed."
+  ],
+  [
+   "Many photos were edited or deleted at once in iCloud Photos.",
+   "Many photos were edited or deleted at once."
+  ],
+  [
+   "An orphaned iCloud Shared Library zone made sync fail and retry in a loop. One user showed this with logs on macOS 26.4.1.",
+   "An orphaned iCloud Shared Library zone made sync fail and retry in a loop, as one user showed with logs on macOS 26.4.1."
+  ],
+  [
+   "New photos and edits do not sync during the pause. Pause may not be offered, depending on the library status.",
+   "New photos and edits do not sync meanwhile. Pause may not be offered, depending on library status."
+  ],
+  [
+   "If syncing is stalled, read the status message at the bottom of All Photos in Photos and act on it, for example when iCloud storage is full. Leave iCloud Photos on.",
+   "If syncing is stalled, act on the status message at the bottom of All Photos in Photos, for example when iCloud storage is full. Leave iCloud Photos on."
+  ],
+  [
+   "Apple warns that turning iCloud Photos off restarts the syncing process.",
+   "Apple warns that turning iCloud Photos off restarts syncing."
+  ],
+  [
+   "To stop syncing on this Mac, open System Settings, click your name, then iCloud, then Photos, and turn off Sync this Mac.",
+   "To stop syncing on this Mac, turn off Sync this Mac in System Settings > [your name] > iCloud > Photos."
+  ],
+  [
+   "Edits, uploads and deletions stop syncing with this Mac. Choosing Remove from Mac removes the photos without saving a copy on it.",
+   "Edits, uploads and deletions stop syncing with this Mac. Remove from Mac removes the photos without saving a copy on it."
+  ],
+  [
+   "iCloud Photos on this Mac. New photos, edits and deletions would not sync with iCloud or other devices.",
+   "New photos, edits and deletions on this Mac would not sync with iCloud or other devices."
+  ],
+  [
+   "Photo libraries can end up mismatched between devices if the process is stopped during a sync.",
+   "Stopping it during a sync can leave photo libraries mismatched between devices."
+  ],
+  [
+   "Logs and cause of one sync loop. Its fix is unsupported, cannot be undone, and can lose photos if misused.",
+   "Logs and cause of one sync loop. Its fix is unsupported, irreversible, and can lose photos if misused."
+  ],
+  [
+   "Explains how it differs from cloudd and photolibraryd, and when each gets busy.",
+   "How it differs from cloudd and photolibraryd, and when each gets busy."
+  ]
+ ]
+}

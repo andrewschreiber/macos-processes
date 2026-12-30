@@ -1,0 +1,240 @@
+{
+ "slug": "opendirectoryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Answers macOS questions about users, groups and passwords. It looks them up in the local account database or in network directories such as Active Directory and LDAP.",
+ "summary_basis": "documented",
+ "role": "It is the daemon behind Open Directory, the shared interface that macOS and apps use for users, groups, mounts and managed settings. Its modules verify and change passwords, run queries, and find directory servers. It also resolves group membership and user identity for other processes, and caches the results. launchd runs it as root and keeps it alive on every Mac, including Macs that are not joined to a directory.",
+ "features": [
+  "Login window",
+  "Users & Groups in System Settings",
+  "Directory Utility",
+  "Active Directory and LDAP accounts",
+  "dscl, odutil and dsmemberutil commands"
+ ],
+ "busy": [
+  {
+   "trigger": "Software repeatedly looks up paths under /home. On macOS that is an automount point, so each lookup can wake automountd and then opendirectoryd. Developer tools and test suites are reported triggers.",
+   "basis": "reported",
+   "source_url": "https://github.com/kirodotdev/KiroCrew/issues/54888"
+  },
+  {
+   "trigger": "The Mac is bound to Active Directory and was updated to OS X 10.9.5. Apple's archived article covers only that old version.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/101034"
+  },
+  {
+   "trigger": "A leftover launchd job from a badly removed app starts again and again. One user linked this to an incomplete Avast removal in 2019.",
+   "basis": "reported",
+   "source_url": "https://pandysong.github.io/blog/post/highcpu_opendirectoryrd"
+  },
+  {
+   "trigger": "An app tries to read many nonexistent paths. Mozilla traced a 2017 case to the way Firefox was built.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1383805"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Find the process that sends the requests. Run odutil show statistics as an administrator. If detailed statistics are off, turn them on with odutil set statistics on, and turn them off afterward.",
+   "risk": "The man page says statistics are memory intensive and should not normally be on. The setting survives a restart.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man1/odutil.html"
+  },
+  {
+   "step": "If automountd is busy too, look for tools, PATH entries or tests that use /home paths, such as /home/linuxbrew. Remove those paths or use a temporary folder.",
+   "risk": "A tool that really needs the path will stop finding its files.",
+   "basis": "reported",
+   "source_url": "https://github.com/kirodotdev/KiroCrew/issues/54888"
+  },
+  {
+   "step": "On a Mac bound to Active Directory, open Directory Utility, then Search Policy, then Authentication. Remove the domain-specific entry and keep the All Domains entry. Apple wrote this for OS X 10.9.5.",
+   "risk": "Removing the wrong entry can stop network accounts from logging in. Keep a local administrator account.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/101034"
+  },
+  {
+   "step": "For directory login or binding problems, run odutil set log debug, reproduce the problem, then run odutil set log default.",
+   "risk": "Debug logging can write large amounts of log messages, and the level stays set after a restart.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/HT202242"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Login and password checks would likely fail, because the login window uses the Open Directory authentication search node.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html"
+  },
+  {
+   "what": "User identity and group membership lookups lose the daemon that resolves and caches them.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html"
+  },
+  {
+   "what": "A developer reports that ending the process makes some macOS versions unresponsive, even for minutes, although launchd starts it again.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/787330"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/dslocal",
+   "note": "Local directory database, stored as plist files. It holds local user and group records.",
+   "source_url": "https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html"
+  },
+  {
+   "path": "/Library/Preferences/OpenDirectory/Configurations/",
+   "note": "Node configuration files that change over time.",
+   "source_url": "https://keith.github.io/xcode-man-pages/opendirectoryd.8.html"
+  },
+  {
+   "path": "/System/Library/OpenDirectory/",
+   "note": "Apple's modules, templates, mappings, schema and permissions. They should change only with macOS updates.",
+   "source_url": "https://keith.github.io/xcode-man-pages/opendirectoryd.8.html"
+  },
+  {
+   "path": "/var/log/opendirectoryd.log",
+   "note": "Log location given in Apple's OS X Server article. Not confirmed for current macOS.",
+   "source_url": "https://support.apple.com/en-us/HT202242"
+  }
+ ],
+ "network": "When the Mac is set up to use a network directory, it finds and contacts Active Directory or LDAP servers for account lookups and password checks. The local database needs no network.",
+ "mdm": [
+  {
+   "key": "com.apple.DirectoryService.managed: HostName",
+   "effect": "Sets the Active Directory domain that the Mac joins.",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/dep7c305274c/web"
+  },
+  {
+   "key": "com.apple.DirectoryService.managed: ADPreferredDCServer",
+   "effect": "Makes the Mac prefer the named domain server. Needs ADPreferredDCServerFlag set to true.",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/dep7c305274c/web"
+  },
+  {
+   "key": "com.apple.DirectoryService.managed: ADAllowMultiDomainAuth",
+   "effect": "Allows authentication from any domain in the forest. Needs ADAllowMultiDomainAuthFlag set to true.",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/dep7c305274c/web"
+  }
+ ],
+ "history": "It replaced the older DirectoryService daemon. OS X 10.9 added native modules that run as separate processes and talk to opendirectoryd over XPC.",
+ "cves": [
+  {
+   "id": "CVE-2017-13872",
+   "component": "Directory Utility",
+   "impact": "An attacker may be able to bypass administrator authentication without supplying the administrator's password. Apple's page uses the opendirectoryd version to confirm that the fix is installed.",
+   "fixed_in": "Security Update 2017-001 for macOS High Sierra 10.13 and 10.13.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-mz/103471"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/kirodotdev/KiroCrew/issues/54888",
+   "title": "macOS: Crew adds nonexistent /home/linuxbrew/.linuxbrew/bin to PATH, causing automountd/opendirectoryd storms",
+   "site": "GitHub",
+   "date": "2026-12-17",
+   "adds": "Traces the load on macOS 26.2 to /home lookups, with odutil and fs_usage measurements and a tested fix.",
+   "quote": "Crew adds nonexistent /home/linuxbrew/.linuxbrew/bin to PATH, causing automountd/opendirectoryd storms",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/banditohq/bandito/issues/67",
+   "title": "Daemon tests hit automountd and opendirectoryd on macOS",
+   "site": "GitHub",
+   "date": "2026-10-10",
+   "adds": "Shows CPU time before and after test files were moved out of /home paths.",
+   "quote": "Daemon tests hit automountd and opendirectoryd on macOS",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/787330",
+   "title": "registering a new opendirectory module without restart",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "Apple engineer answers whether opendirectoryd can load a new module without a restart, and advises against signals in production.",
+   "quote": "Is there a recommended way how to notify opendirectoryd about a new module?",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-us/101034",
+   "title": "If the opendirectoryd process CPU utilization is high after updating to OS X v10.9.5",
+   "site": "Apple Support",
+   "date": "2023-08-10",
+   "adds": "Apple's full steps for the Active Directory search path. Archived, and written for OS X 10.9.5.",
+   "quote": "high CPU utilization for the process \"opendirectoryd\"",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-us/HT202242",
+   "title": "OS X Server: Changing opendirectoryd logging levels",
+   "site": "Apple Support",
+   "date": "2023-10-19",
+   "adds": "Lists every logging level and explains when to use info instead of debug.",
+   "quote": "Enable opendirectoryd debug logging with the following Terminal command:",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1383805",
+   "title": "[macOS]: Opendirectoryd hangs when Nightly is running.",
+   "site": "Mozilla Bugzilla",
+   "date": "2017",
+   "adds": "Mozilla engineers explain how reads of nonexistent paths overloaded the daemon.",
+   "quote": "[macOS]: Opendirectoryd hangs when Nightly is running.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/prime-radiant-inc/evener/issues/5913",
+   "title": "sandbox/execenv tests on macOS resolve /home/* fixture paths on the real filesystem, hammering automountd + opendirectoryd",
+   "site": "GitHub",
+   "date": "2026-11-09",
+   "adds": "Another measured /home case, this time from Go tests. The exact call site was not pinned down.",
+   "quote": "fixture paths on the real filesystem, hammering automountd + opendirectoryd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://pandysong.github.io/blog/post/highcpu_opendirectoryrd",
+   "title": "Mac OSX High CPU; process `opendirectoryrd`",
+   "site": "Pandy's Blog",
+   "date": "2019-03-28",
+   "adds": "Shows how the system log led one user to a leftover job that kept restarting.",
+   "quote": "It looks the the service is launched again and again, which keeps opendirectoryrd very busy.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

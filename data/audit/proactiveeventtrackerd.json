@@ -1,0 +1,48 @@
+{
+ "slug": "proactiveeventtrackerd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Caches/com.apple.proactive.eventtracker: Cache folder named in a published sandbox profile for this process. The profile appears to come from an iOS-family system, so the macOS location may differ.",
+   "url": "https://github.com/blacktop/yardens-sb-profs/blob/main/proactiveeventtrackerd.sb",
+   "verdict": "supported",
+   "why": "The profile contains (subpath-prefix \"${HOME}/Library/Caches/com.apple.proactive.eventtracker\"). Its /private/var/mobile and DeviceRegistry paths support the hedged iOS-family inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"yardens-sb-profs/proactiveeventtrackerd.sb\" (null) is about this process (score 2/2). Sandbox profile showing which paths the process may use. It appears to be from an iOS-family system, not macOS. Quote: (subpath-prefix \"${HOME}/Library/HTTPStorages/com.apple.proactiveeventtrackerd\")",
+   "url": "https://github.com/blacktop/yardens-sb-profs/blob/main/proactiveeventtrackerd.sb",
+   "verdict": "supported",
+   "why": "The file is the sandbox profile for this process and contains the quoted HTTPStorages line. The /private/var/mobile paths fit the hedged iOS-family remark.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase\" (null) is about this process (score 1/2). Lists the macOS 15 programs that hold the event tracker entitlement, including Mail and suggestd. Quote: proactiveeventtrackerd",
+   "url": "https://newosxbook.com/ent.php?osVer=MacOS15&ent=com.apple.proactive.eventtracker",
+   "verdict": "supported",
+   "why": "The MacOS15 page for com.apple.proactive.eventtracker lists Mail, maild, proactiveeventtrackerd, suggest_tool and suggestd. The process is one of five listed holders.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "avatarsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One Big Sur user in 2021 said it kept restarting and stopped the Mac from sleeping automatically. The cause was not confirmed.",
+   "url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/",
+   "verdict": "supported",
+   "why": "The original poster, in the Big Sur forum on August 6, 2021, says avatarsd keeps respawning and prevents automatic sleep. No cause is confirmed in the thread.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If it blocks automatic sleep, sign out of Messages and FaceTime as a test. One Big Sur user said this stopped the process, but it came back after a reboot. Risk: You cannot use iMessage or FaceTime on this Mac while signed out. The effect was only temporary for the person who reported it.",
+   "url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/",
+   "verdict": "supported",
+   "why": "The same user's reply says logging out of Messages/FaceTime stopped the process, but it starts again after a reboot. The risk text matches this.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Process 'avatarsd' preventing automatic sleep...\" (2021-08-06) is about this process (score 2/2). One user's report of blocked sleep on a Hackintosh forum, with a crude workaround that repeatedly kills the process. Quote: Process 'avatarsd' preventing automatic sleep",
+   "url": "https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/",
+   "verdict": "supported",
+   "why": "The thread title names avatarsd and the thread is about it blocking sleep. The workaround is a launch agent that kills it every 90 seconds. The date is August 6, 2021, and the quote matches the title.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

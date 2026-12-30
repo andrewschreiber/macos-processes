@@ -1,0 +1,29 @@
+{
+ "slug": "expansionslotnotification",
+ "pairs": [
+  [
+   "Probably posts notifications about PCIe expansion cards, such as a card in a poor slot, on Macs with expansion slots.",
+   "Probably posts notifications about PCIe expansion cards, such as a card in a poor slot."
+  ],
+  [
+   "It is a launchd agent that starts at load and runs as the logged-in user. It links Apple's UserNotifications and ExpansionSlotSupport frameworks, and its Mach service is a notification delegate for expansion slot support. Apple documents a \"PCIe card misconfigured\" notification on the 2019 Mac Pro, but does not name the process that shows it. This agent is the likely sender, which is an inference from its frameworks and service name.",
+   "This launchd agent starts at load, runs as the logged-in user, links Apple's UserNotifications and ExpansionSlotSupport frameworks, and has a Mach service that is a notification delegate. Apple documents a \"PCIe card misconfigured\" notification on the 2019 Mac Pro without naming the sender; this agent is the likely one, inferred from its frameworks and service name."
+  ],
+  [
+   "If a 2019 Mac Pro shows a PCIe card misconfigured notification, click Learn More, then Expansion Slot Utility, and review the recommended card layout.",
+   "If a 2019 Mac Pro shows a PCIe card misconfigured notification, click Learn More, then Expansion Slot Utility, and review the recommended layout."
+  ],
+  [
+   "Viewing the recommendations changes nothing. Saved changes to pool allocation need a restart, and moving a card means shutting down and opening the Mac.",
+   "Viewing changes nothing. Saved pool allocation changes need a restart; moving a card means shutting down and opening the Mac."
+  ],
+  [
+   "Notifications about PCIe card placement would probably not appear.",
+   "PCIe card placement notifications would probably not appear."
+  ],
+  [
+   "Apple's steps for the misconfigured card notification and for slot bandwidth. It does not name this process.",
+   "Apple's steps for the misconfigured card notification and slot bandwidth, without naming this process."
+  ]
+ ]
+}

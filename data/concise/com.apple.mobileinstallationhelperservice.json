@@ -1,0 +1,33 @@
+{
+ "slug": "com.apple.mobileinstallationhelperservice",
+ "pairs": [
+  [
+   "Probably helps Apple's app installer prepare iPhone and iPad style app bundles, by staging files and setting their ownership before installation.",
+   "Probably helps Apple's app installer stage iPhone and iPad style app bundles and set their ownership before installation."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileInstallation framework, and no launchd job for it was found on this system. A header extracted from tvOS 13 lists methods to stage an item, wipe the staging folder, change file ownership, migrate content and snapshot an app. The macOS 27.3 version may differ from that header. Its entitlements here cover the protected storage of appinstalld and installcoordinationd, and app containers.",
+   "This XPC service sits inside Apple's private MobileInstallation framework, with no launchd job found on this system; a tvOS 13 header, which may differ from macOS 27.3, also lists methods to wipe the staging folder, migrate content and snapshot an app. Its entitlements here cover app containers and the protected storage of appinstalld and installcoordinationd."
+  ],
+  [
+   "Probably an app install or update that goes through the MobileInstallation framework, because the helper stages app files.",
+   "Probably an app install or update through the MobileInstallation framework."
+  ],
+  [
+   "In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start this service.",
+   "In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start it."
+  ],
+  [
+   "Logs and a cause for failed installs in an unofficial simulator project. It is not about macOS itself.",
+   "Logs and a cause for failed installs in an unofficial simulator project, not macOS itself."
+  ],
+  [
+   "Lists the service's method names as extracted from tvOS 13.",
+   "Method names extracted from tvOS 13."
+  ],
+  [
+   "Simulator install error log from macOS 10.14.6 with Xcode 11, and the steps that did not help.",
+   "Simulator install error log from macOS 10.14.6 with Xcode 11, and steps that did not help."
+  ]
+ ]
+}

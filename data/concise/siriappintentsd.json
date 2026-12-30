@@ -1,0 +1,13 @@
+{
+ "slug": "siriappintentsd",
+ "pairs": [
+  [
+   "Probably helps Siri carry out actions that apps offer through App Intents. Apple does not describe this process, and no public write-up was found.",
+   "Probably helps Siri carry out app actions offered through App Intents. Apple does not describe it; no public write-up was found."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.private.siriappintentsd.orchestrator. Its entitlements cover the Siri assistant client and settings, the intelligenceflow orchestrator and toolbox, and storage for Shortcuts, the Siri feature store and generative model assets. This suggests that it sits between Siri requests and app or Shortcuts actions, but the exact division of work is not documented.",
+   "This per-user launchd agent offers one Mach service, com.apple.private.siriappintentsd.orchestrator. Its entitlements cover the Siri assistant client and settings, the intelligenceflow orchestrator and toolbox, and storage for Shortcuts, the Siri feature store and generative model assets, which suggests that it sits between Siri requests and app or Shortcuts actions."
+  ]
+ ]
+}

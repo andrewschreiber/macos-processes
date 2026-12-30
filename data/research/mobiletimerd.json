@@ -1,0 +1,83 @@
+{
+ "slug": "mobiletimerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages alarms and timers on the Mac and is responsible for showing their notifications when they go off.",
+ "summary_basis": "documented",
+ "role": "It runs as a background agent for the logged-in user, separate from the Clock app. Its launchd job offers separate services for alarms, timers, stopwatches and sessions, plus one for AlarmKit. The Clock app's Timers view depends on it: when the process is killed, the view stays empty.",
+ "features": [
+  "Clock app alarms",
+  "Clock app timers",
+  "Clock app stopwatch",
+  "Alarm and timer notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "Memory: a very large com.apple.mobiletimerd.plist. Each timer adds an entry and old ones are not removed. In one case a file of nearly 7 MB went with the process passing its 15 MB limit at startup.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/"
+  }
+ ],
+ "normal": "Its preferences file is normally a few KB. An empty Timers view together with a file of several MB points to the timer buildup bug, reported in macOS Sequoia and Tahoe.",
+ "fixes": [
+  {
+   "step": "If the Timers view is empty, quit Clock, move com.apple.mobiletimerd.plist out of ~/Library/Preferences, then log out and back in.",
+   "risk": "The file holds timers, alarms and stopwatches, so expect to lose them. The fix is temporary because entries build up again. One user saw old entries return.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Timers view in the Clock app is empty and timers cannot be used.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/"
+  },
+  {
+   "what": "Alarm and timer notifications would probably not appear, because the man page makes this process responsible for them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.mobiletimerd.plist",
+   "note": "Stores timers, alarms and stopwatches. Old timer entries stay in it, so it also shows when timers were run.",
+   "source_url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 13. The timer buildup bug was described in November 2025 and was still present when the same author retested macOS 26.4.1 in April 2026.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/",
+   "title": "How the Clock hoards timers until it breaks",
+   "site": "The Eclectic Light Company",
+   "date": "2025-11-14",
+   "adds": "Uses log extracts to trace an empty Timers view to the process being killed for memory use.",
+   "quote": "Then someone suggested that he looked at com.apple.mobiletimerd.plist in ~/Library/Preferences, and removed the whole file.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/",
+   "title": "Five months later and the Clock app still has an obvious bug",
+   "site": "The Eclectic Light Company",
+   "date": "2026-04-17",
+   "adds": "Retests the bug on macOS 26.4.1, measures how fast entries build up, and discusses old entries returning.",
+   "quote": "we discovered the cause of failure in Timers was termination of the mobiletimerd service",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

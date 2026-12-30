@@ -1,0 +1,73 @@
+{
+ "slug": "trustd",
+ "pairs": [
+  [
+   "Checks whether certificates can be trusted, for all processes on the Mac. Apps and system services rely on it for secure connections and code signature checks.",
+   "Checks whether certificates can be trusted, for secure connections and code signature checks by apps and system services."
+  ],
+  [
+   "trustd runs in two forms: a system daemon under the _trustd account and an agent for the logged-in user. Seeing more than one copy is expected. Other parts of macOS call it. For example, Howard Oakley describes amfid, which checks the integrity of files, calling trustd to do its checking. Reports from 2020 also show it checking the status of Developer ID certificates when apps launch, which is separate from the notarization check made by syspolicyd.",
+   "It runs as a system daemon under the _trustd account and as an agent for the logged-in user, so more than one copy is expected. Reports from 2020 also show it checking the status of Developer ID certificates when apps launch, while syspolicyd checks notarization."
+  ],
+  [
+   "Apple lists ocsp.apple.com, ocsp2.apple.com, crl.apple.com, certs.apple.com and valid.apple.com, plus DigiCert hosts, for certificate validation. Reports show trustd itself contacting ocsp.apple.com and crl.apple.com. nsurlsessiond was seen making the connection to valid.apple.com.",
+   "For certificate validation, Apple lists ocsp.apple.com, ocsp2.apple.com, crl.apple.com, certs.apple.com, valid.apple.com and DigiCert hosts. Reports show trustd contacting ocsp.apple.com and crl.apple.com, and nsurlsessiond connecting to valid.apple.com."
+  ],
+  [
+   "An app with a broken code signature is open. Two users of the Codex desktop app reported high CPU in trustd and syspolicyd in June 2026.",
+   "An app with a broken code signature is open. Two Codex desktop app users reported high CPU in trustd and syspolicyd in June 2026."
+  ],
+  [
+   "If syspolicyd is busy at the same time, note which app is open. Check that app with codesign --verify, then quit it and see if trustd settles.",
+   "If syspolicyd is also busy, check the open app with codesign --verify, then quit it and see if trustd settles."
+  ],
+  [
+   "Low. The check only reads the app. Save your work before you quit it. The report behind this step found no lasting fix.",
+   "Low; the check only reads the app. Save your work before quitting. The source report found no lasting fix."
+  ],
+  [
+   "For CPU use that stays high, one developer started in macOS Recovery and renamed the valid.sqlite3 files on the main volume. macOS created them again after the restart.",
+   "For CPU use that stays high, one developer renamed the valid.sqlite3 files on the main volume from macOS Recovery; macOS recreated them after the restart."
+  ],
+  [
+   "This changes protected system data, so have a backup. It was reported on macOS 11.3.1 and 10.14.6, not on current versions. In Recovery it is easy to pick the wrong volume.",
+   "Changes protected system data, so have a backup. Reported on macOS 11.3.1 and 10.14.6, not on current versions. In Recovery it is easy to pick the wrong volume."
+  ],
+  [
+   "Processes that ask macOS to evaluate a certificate would get no answer, so secure connections and signature checks can fail or stall.",
+   "Processes get no answer on certificates, so secure connections and signature checks can fail or stall."
+  ],
+  [
+   "App launches can hang when its online checks stall. This happened in November 2020, when ocsp.apple.com was reachable but very slow.",
+   "App launches can hang when its online checks stall, as in November 2020, when ocsp.apple.com was reachable but very slow."
+  ],
+  [
+   "Holds the valid.sqlite3 database of certificate information. Reported on macOS 11 Big Sur.",
+   "Holds the valid.sqlite3 certificate database. Reported on macOS 11 Big Sur."
+  ],
+  [
+   "Older location of valid.sqlite3, reported on macOS 10.14 and 10.15.",
+   "Older valid.sqlite3 location, reported on macOS 10.14 and 10.15."
+  ],
+  [
+   "Turns off Certificate Transparency enforcement for the listed domains. A leading period covers subdomains.",
+   "Turns off Certificate Transparency enforcement for listed domains; a leading period covers subdomains."
+  ],
+  [
+   "Turns off Certificate Transparency enforcement for certificates that match the listed public key hashes.",
+   "Turns off Certificate Transparency enforcement for certificates matching the listed public key hashes."
+  ],
+  [
+   "A developer traces a CPU spike step by step and lists the macOS versions he tested.",
+   "A developer traces a CPU spike and lists the macOS versions he tested."
+  ],
+  [
+   "Collects expert comments on the 2020 outage, including what trustd does and does not send to Apple.",
+   "Expert comments on the 2020 outage, including what trustd does and does not send to Apple."
+  ],
+  [
+   "Short correction of a common mix-up between Developer ID checks and notarization.",
+   "Corrects a common mix-up between Developer ID checks and notarization."
+  ]
+ ]
+}

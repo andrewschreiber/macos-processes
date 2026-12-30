@@ -1,0 +1,13 @@
+{
+ "slug": "swtransparencyd",
+ "pairs": [
+  [
+   "Its man page calls it a system daemon, but on this system launchd runs it as an agent for the logged-in user. It links Apple's Transparency and PrivateCloudCompute frameworks, which suggests that it helps check the servers behind Private Cloud Compute. Apple says that a device sends Private Cloud Compute requests only to servers whose measured software matches a release in a public transparency log. The Apple pages checked do not say which part of that check this process does.",
+   "Its man page calls it a system daemon, but on this system launchd runs it as an agent for the logged-in user. It links Apple's Transparency and PrivateCloudCompute frameworks, which suggests that it helps check Private Cloud Compute servers, but the Apple pages checked do not say which part of that check it does."
+  ],
+  [
+   "Apple Intelligence requests that need Private Cloud Compute may fail, because the device must match a server's software to the public transparency log before it sends data.",
+   "Apple Intelligence requests that need Private Cloud Compute may fail, because the device must first match a server's software to Apple's public transparency log."
+  ]
+ ]
+}

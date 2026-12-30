@@ -1,0 +1,9 @@
+{
+ "slug": "prefpanesearchintent",
+ "pairs": [
+  [
+   "It is a sandboxed ExtensionKit extension that ships inside macOS. It links Apple's AppIntents and PreferencePanes frameworks, which suggests that it offers actions about settings panes to the system. Its entitlements also cover biometrics, local authentication and Apple Intelligence availability. Probably it uses them to work out which settings apply to this Mac, but no source confirms that.",
+   "This sandboxed ExtensionKit extension ships inside macOS and links Apple's AppIntents and PreferencePanes frameworks. Its entitlements also cover biometrics, local authentication and Apple Intelligence availability, probably to work out which settings apply to this Mac, but no source confirms that."
+  ]
+ ]
+}

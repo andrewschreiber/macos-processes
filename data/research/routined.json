@@ -1,0 +1,111 @@
+{
+ "slug": "routined",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Learns the places a user regularly visits and predicts future visits. It runs in the background for each logged-in user.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a per-user daemon with no configuration, and says users should not run it manually. Its job matches the Significant locations & routes setting, which Apple says gives related information in Maps, Calendar and Reminders. The link between the process and that setting is inferred from Apple's descriptions of each. Its launchd job starts at load and offers services for events, registration, safety monitoring, and local and cloud stores.",
+ "features": [
+  "Significant locations & routes",
+  "Location Services",
+  "Maps",
+  "Calendar",
+  "Reminders"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For repeated \"routined quit unexpectedly\" messages, try turning Location Services off in System Settings > Privacy & Security. One user on macOS 12.7.6 reported that the crash window then stopped.",
+   "risk": "Apps and system services lose access to the Mac's location while it is off. This is one user's report from an older macOS version.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/routined-crashing-after-12-7-6-update.2438878/"
+  },
+  {
+   "step": "To remove learned places, open Location Services, click Details next to System Services, open the Significant locations details, then choose Clear History.",
+   "risk": "All identified locations are removed. Apple does not present this as a fix for crashes or CPU use.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/platform-support/sup009b44940"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Location Services > System Services > Details > Significant locations & routes. This turns off the learning feature. No source says that the process itself stops.",
+ "breaks": [
+  {
+   "what": "Probably suggestions in Maps, Calendar and Reminders that are based on your significant places and routes.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/platform-support/sup009b44940"
+  },
+  {
+   "what": "Probably parked car notices from Maps. The process holds a Maps entitlement for a parked car bulletin.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.routined",
+   "note": "Folder named in a user report on macOS 12.7.6. Its contents are not described, and the location is not confirmed for current macOS.",
+   "source_url": "https://forums.macrumors.com/threads/routined-crashing-after-12-7-6-update.2438878/"
+  },
+  {
+   "path": "~/Library/Preferences/com.apple.routined/",
+   "note": "A forensic reference lists this as the encrypted store of significant locations. It gives no macOS version, and no second source confirms it.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/user-activity/location-services"
+  }
+ ],
+ "network": "Probably iCloud (CloudKit) and Apple's push service, to share learned places between a user's devices. This is inferred from its entitlements and its cloud store service. No source lists the actual hosts.",
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated November 2, 2016.",
+ "cves": [
+  {
+   "id": "CVE-2025-24102",
+   "component": "CoreRoutine",
+   "impact": "An app may be able to determine a user's current location",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/routined-crashing-after-12-7-6-update.2438878/",
+   "title": "Routined crashing after 12.7.6 update",
+   "site": "MacRumors Forums",
+   "date": "2024",
+   "adds": "Several users discuss repeated crashes on Monterey, with mixed results from the workarounds they tried.",
+   "quote": "repeated crashing of the routined deamon",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255751232",
+   "title": "Routined has quit unexepectedly",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users discuss repeated crash notices and possible causes. No cause is confirmed.",
+   "quote": "it says the path is /usr/libexec/routined",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/",
+   "title": "What Location Services do in macOS",
+   "site": "The Eclectic Light Company",
+   "date": "2026-06-01",
+   "adds": "Explains the Significant Locations list and why it matches your other devices. It does not name routined.",
+   "quote": "Significant Locations contain considerable detail, including exact locations with time periods.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

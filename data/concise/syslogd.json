@@ -1,0 +1,73 @@
+{
+ "slug": "syslogd",
+ "pairs": [
+  [
+   "The Apple System Log server. It receives log messages sent through the older syslog and asl interfaces and from the kernel, then stores them or writes them to log files.",
+   "The Apple System Log server stores messages from the kernel and the older syslog and asl interfaces, or writes them to log files."
+  ],
+  [
+   "The manual says syslogd first appeared in 4.3BSD and that the Apple System Log facility arrived in Mac OS X 10.4. In 2016, macOS Sierra replaced most of the traditional text logs with the unified log.",
+   "The manual says syslogd first appeared in 4.3BSD and the Apple System Log facility in Mac OS X 10.4. In 2016, macOS Sierra replaced most traditional text logs with the unified log."
+  ],
+  [
+   "It can receive syslog messages from other devices over UDP. The manual says the default configuration opens no UDP sockets, so this stays inactive until an administrator adds a listener.",
+   "It can receive syslog messages from other devices over UDP, but the manual says no UDP sockets are open by default; an administrator must add a listener."
+  ],
+  [
+   "Another process sends a flood of log messages, which syslogd has to receive, filter and store.",
+   "Another process sends a flood of log messages."
+  ],
+  [
+   "In a 2008 report, messages piled up in memory while syslogd searched, deleted and compressed its data store. This predates the unified log.",
+   "In a 2008 report, from before the unified log, messages piled up in memory while syslogd searched, deleted and compressed its data store."
+  ],
+  [
+   "Look in Console, including system.log, for one process that repeats the same message. Then update or fix that process.",
+   "In Console, including system.log, look for one process that repeats the same message, then update or fix it."
+  ],
+  [
+   "Reading logs changes nothing. The risk depends on what you change in the noisy app.",
+   "None from reading logs; otherwise depends on what you change in the noisy app."
+  ],
+  [
+   "On macOS 27 before 27.3, update to 27.3 or later. It fixes a flaw in the syslog component that could let an app gain root privileges.",
+   "On macOS 27 before 27.3, update to 27.3 or later to fix a syslog flaw that could let an app gain root privileges."
+  ],
+  [
+   "This is a full system update. Back up first and check that needed software supports it.",
+   "Full system update; back up and check software compatibility first."
+  ],
+  [
+   "Messages sent to syslogd through the older syslog and asl interfaces would not be received or saved.",
+   "Messages sent through the older syslog and asl interfaces would not be received or saved."
+  ],
+  [
+   "Text logs that syslogd writes from its rules, such as system.log, would stop getting new entries.",
+   "Text logs that syslogd writes, such as system.log, would stop getting new entries."
+  ],
+  [
+   "Rules for storing and routing messages. syslogd reads it at startup and again when it gets a HUP signal.",
+   "Rules for storing and routing messages, read at startup and on a HUP signal."
+  ],
+  [
+   "Optional directory of extra rule files. syslogd and aslmanager read each file in it.",
+   "Optional directory of extra rule files, read by syslogd and aslmanager."
+  ],
+  [
+   "Traditional text log. Apple's published asl.conf has rules that route messages to it.",
+   "Traditional text log that rules in Apple's published asl.conf route messages to."
+  ],
+  [
+   "Explains the cause of the flaw fixed in macOS 27.3 and gives update advice for managed Macs.",
+   "Explains the cause of the flaw fixed in macOS 27.3, with update advice for managed Macs."
+  ],
+  [
+   "Full syntax of the rules that tell syslogd where to store or send messages.",
+   "Full syntax of the storage and routing rules."
+  ],
+  [
+   "Short introduction to the move from syslog.conf to asl.conf, shown on macOS Catalina.",
+   "Short introduction to the move from syslog.conf to asl.conf, on macOS Catalina."
+  ]
+ ]
+}

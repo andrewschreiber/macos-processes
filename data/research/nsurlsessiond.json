@@ -1,0 +1,178 @@
+{
+ "slug": "nsurlsessiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Carries out background downloads and uploads for apps and macOS services that use background URL sessions, so transfers can continue when the requesting app is not running.",
+ "summary_basis": "documented",
+ "role": "An app hands its transfer to the system, which performs it in a separate process and notifies the app when it finishes. macOS runs two copies: an agent for the logged-in user, and a privileged daemon under the _nsurlsessiond account. Traffic shown under this name was requested by some other app or service. Apple's man page says there are no configuration options and that users should not run it manually.",
+ "features": [
+  "Software Update",
+  "App Store downloads",
+  "iCloud Drive",
+  "iCloud sync for Photos, Notes and Reminders",
+  "Third-party apps with background transfers"
+ ],
+ "busy": [
+  {
+   "trigger": "A macOS upgrade is downloading. One user on macOS 26.7.3 saw 17.80 GB on a single nsurlsessiond connection, and the log named softwareupdated as its owner.",
+   "basis": "reported",
+   "source_url": "https://github.com/kevinabouhanna/NetworkMonitor/issues/809"
+  },
+  {
+   "trigger": "iCloud is syncing, or the App Store or macOS is downloading apps and system assets.",
+   "basis": "reported",
+   "source_url": "https://www.monkeybreadsoftware.com/URLSessionMonitor/"
+  },
+  {
+   "trigger": "Transfers marked as not urgent start when the system finds good conditions, such as when the device is plugged in or on Wi-Fi.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md"
+  },
+  {
+   "trigger": "A third-party app may be the source. One user reported more than 75 GB of traffic that stopped after removing Microsoft Office. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/774246"
+  }
+ ],
+ "normal": "Large traffic can be normal during a macOS upgrade, because the download is counted under this process. The unified log can name the app or service that owns a connection, which helps tell expected work from a problem.",
+ "fixes": [
+  {
+   "step": "Find the owner first. In Terminal, run: log show --last 1h --info --predicate 'process == \"nsurlsessiond\"' and look for bundle IDs near the time of the traffic.",
+   "risk": "This only reads the log. URLs and file paths may be hidden as <private>.",
+   "basis": "inferred",
+   "source_url": "https://github.com/kevinabouhanna/NetworkMonitor/issues/809"
+  },
+  {
+   "step": "Use URLSession Monitor, a third-party app for macOS 14.4 or later, to list transfers with the app behind each one.",
+   "risk": "Its optional logging profile writes the full URLs of all apps' background transfers to the system log while installed.",
+   "basis": "reported",
+   "source_url": "https://www.monkeybreadsoftware.com/URLSessionMonitor/"
+  },
+  {
+   "step": "On a limited connection, open System Settings > Wi-Fi, click Details next to the connected network, and turn on Low Data Mode.",
+   "risk": "It applies to that network, not only to this process. Apple's page does not say how it affects nsurlsessiond.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/wi-fi-settings-on-mac-mh11935/mac"
+  },
+  {
+   "step": "If the owner is a third-party app, check with its developer, or remove the app as a test. Apple staff sent one user with heavy traffic to the vendor.",
+   "risk": "You lose the app while it is removed. Save its data first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/774246"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Background downloads and uploads that apps have handed to the system would stop making progress.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md"
+  },
+  {
+   "what": "Software Update, App Store and iCloud transfers that go through it would likely stall.",
+   "basis": "inferred",
+   "source_url": "https://www.monkeybreadsoftware.com/URLSessionMonitor/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/folders/zz/",
+   "note": "A randomly named subfolder here, owned by _nsurlsessiond, is reported as its temporary folder. Some users could not delete it even as root.",
+   "source_url": "https://appletoolbox.com/nsurlsessiond-high-cpu-bandwidth-usage/"
+  }
+ ],
+ "network": "It connects over HTTP or HTTPS to whatever servers the requesting apps and services specify. The destination therefore depends on the app that owns the transfer, and there is no single expected host.",
+ "mdm": [],
+ "history": "The man page is dated February 11, 2013.",
+ "cves": [
+  {
+   "id": "CVE-2023-32437",
+   "component": "NSURLSession",
+   "impact": "An app may be able to break out of its sandbox. Apple's entry names the NSURLSession component, not the nsurlsessiond process.",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/kevinabouhanna/NetworkMonitor/issues/809",
+   "title": "Completed macOS upgrade stays under nsurlsessiond when the log names softwareupdated",
+   "site": "GitHub",
+   "date": "2026-11-27",
+   "adds": "Traces a 17.8 GB nsurlsessiond connection to Software Update with log evidence.",
+   "quote": "Completed macOS upgrade stays under nsurlsessiond when the log names softwareupdated",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/kevinabouhanna/NetworkMonitor/pull/768",
+   "title": "Reproduce attribution of background URLSession sockets to their owners",
+   "site": "GitHub",
+   "date": "2026-11-26",
+   "adds": "Shows by test that one daemon process carries traffic for several apps, and how to match each connection.",
+   "quote": "snapshots the active nsurlsessiond sockets with nettop",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.monkeybreadsoftware.com/URLSessionMonitor/",
+   "title": "URLSession Monitor",
+   "site": "Monkeybread Software",
+   "date": "2026-12-29",
+   "adds": "Tool that lists background transfers by app, with notes on hidden URLs in the log.",
+   "quote": "nsurlsessiond does write a detailed log, and URLSession Monitor reads it.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md",
+   "title": "Downloading files in the background",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple's guide to background sessions, including their limits and the rate limiter.",
+   "quote": "With background sessions, the actual transfer is performed by a process that is separate from your app's process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/legacy/library/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/SchedulingNetworkActivity.html",
+   "title": "Energy Efficiency Guide for Mac Apps: Schedule Background Networking",
+   "site": "Apple Developer Documentation Archive",
+   "date": "2016-09-13",
+   "adds": "Explains why Apple moves transfers out of apps, and when the system retries or defers them.",
+   "quote": "These requests are then sent to a system daemon, which performs them out-of-process and notifies your app when they are complete.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/774246",
+   "title": "Excessive Data Consumption by nsurlsessiond on macOS When Microsoft Office is Installed",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "One report of heavy traffic linked to a third-party app, with a short reply from Apple staff.",
+   "quote": "nsurlsessiond consumed excessive data (75GB+) while Microsoft Office was installed.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

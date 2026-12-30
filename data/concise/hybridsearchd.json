@@ -1,0 +1,21 @@
+{
+ "slug": "hybridsearchd",
+ "pairs": [
+  [
+   "Powers on-device search on this Mac, according to its man page. It runs in the background as the logged-in user.",
+   "Powers on-device search, according to its man page, running in the background as the logged-in user."
+  ],
+  [
+   "Its launchd job is a per-user agent that offers two Mach services, one for indexing and one for search, both under the com.apple.generativesearch name. It links Apple's HybridSearch and HybridSearchRuntime frameworks. Its entitlements cover model inference, the media analysis service, calendar data and Biome data. Apple's man page does not say which apps or features use it.",
+   "Its per-user launchd agent offers two Mach services, for indexing and search, under the com.apple.generativesearch name. It links Apple's HybridSearch and HybridSearchRuntime frameworks, and its entitlements cover model inference, the media analysis service, calendar data and Biome data."
+  ],
+  [
+   "Probably when it builds or updates its search index, because its launchd job registers an indexing service.",
+   "Probably when it builds or updates its search index, as its launchd job registers an indexing service."
+  ],
+  [
+   "Probably the on-device search that depends on its indexing and search services. Which apps are affected is not documented.",
+   "Probably on-device search that depends on it. Apple's man page does not say which apps or features use it."
+  ]
+ ]
+}

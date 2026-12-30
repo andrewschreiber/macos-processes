@@ -1,0 +1,101 @@
+{
+ "slug": "logd",
+ "pairs": [
+  [
+   "Runs the storage side of the Mac's unified log. It collects log entries from other processes, compresses them, and keeps them in memory or writes them to disk.",
+   "Collects and compresses unified log entries from other processes, then keeps them in memory or writes them to disk."
+  ],
+  [
+   "Processes that use os_log share pages of memory with logd, which reads those pages and combines the entries. Logging policy decides whether an entry stays in a ring buffer or goes to persistent storage. The log command asks logd for access to both. launchd starts logd as root at load and keeps it alive.",
+   "Processes that use os_log share memory pages with logd, and logging policy decides whether an entry stays in a ring buffer or goes to persistent storage. launchd starts logd as root at load and keeps it alive."
+  ],
+  [
+   "The unified log that logd maintains replaced most text logs in macOS 10.12 Sierra in 2016. Eclectic Light measured typical coverage of about 20 days in 2017 and about 19 hours on macOS 27.2.1, with the same storage limit.",
+   "The unified log replaced most text logs in macOS 10.12 Sierra in 2016. With the same storage limit, Eclectic Light measured typical coverage of about 20 days in 2017 and about 19 hours on macOS 27.2.1."
+  ],
+  [
+   "A diagnostics folder of roughly 1 to 2 GB is ordinary. Eclectic Light reports that logd trims the Persist folder to about 520 to 530 MB, by size and not by age. A log that reaches back less than a day can therefore be normal on a busy Mac.",
+   "A diagnostics folder of roughly 1 to 2 GB is ordinary. Eclectic Light reports that logd trims Persist to about 520 to 530 MB, by size and not by age, so a busy Mac's log can normally cover less than a day."
+  ],
+  [
+   "Another process writes a very large number of log entries. Users in an older Apple Community thread saw logd CPU use drop after they quit Chrome.",
+   "Another process floods the log. Users in an older Apple Community thread saw logd CPU use drop after they quit Chrome."
+  ],
+  [
+   "Maintenance may add load: logd rotates files, removes old entries, and records statistics.",
+   "Rotating files, removing old entries, and recording statistics may add load."
+  ],
+  [
+   "Find the process that floods the log. The logdata.statistics files in /private/var/db/diagnostics list the top 20 processes by entry count for each rotated Persist file.",
+   "Find the process that floods the log: logdata.statistics files in /private/var/db/diagnostics list the top 20 processes by entry count for each rotated Persist file."
+  ],
+  [
+   "Reading the files changes nothing. A high count shows who writes the most, not that the process is faulty.",
+   "Reading changes nothing. A high count does not prove a fault."
+  ],
+  [
+   "Review third-party software that writes heavily to the log, especially items under Login Items & Extensions and leftovers such as old printer software.",
+   "Review third-party software that logs heavily, especially Login Items & Extensions and leftovers such as old printer software."
+  ],
+  [
+   "Do not expect a major improvement in how far back the log reaches.",
+   "Do not expect the log to reach back much further."
+  ],
+  [
+   "Limit what one noisy subsystem writes, with the log config command or a property list in /Library/Preferences/Logging.",
+   "Limit a noisy subsystem with the log config command or a property list in /Library/Preferences/Logging."
+  ],
+  [
+   "The hidden entries may be the evidence of a real fault. The change does not affect entries that are already written.",
+   "May hide evidence of a real fault. Existing entries are not affected."
+  ],
+  [
+   "New log entries would not be saved to disk, which leaves gaps for troubleshooting and security investigations.",
+   "New entries would not be saved to disk, leaving gaps for troubleshooting and security investigations."
+  ],
+  [
+   "Main log store in tracev3 files of up to about 10.5 MB each, around 50 files in total.",
+   "Main log store: around 50 tracev3 files of up to about 10.5 MB each."
+  ],
+  [
+   "Fault and error entries, which are kept longer than those in Persist.",
+   "Fault and error entries, kept longer than those in Persist."
+  ],
+  [
+   "Message content that log entries refer to. It can exceed 1 GB.",
+   "Message content that entries refer to; can exceed 1 GB."
+  ],
+  [
+   "Statistics from log maintenance, including which processes wrote the most entries.",
+   "Log maintenance statistics, including which processes wrote the most entries."
+  ],
+  [
+   "Set to true, it enables private data logging for the entire system.",
+   "True enables private data logging system-wide."
+  ],
+  [
+   "Sets the logging level for each named subsystem.",
+   "Sets the logging level per named subsystem."
+  ],
+  [
+   "Compares log coverage and write rates from 2017 to macOS 27, with measurements.",
+   "Measures log coverage and write rates from 2017 to macOS 27."
+  ],
+  [
+   "Explains logd_helper, coprocessor logs, and temporary storage on the Preboot volume before login.",
+   "Covers logd_helper, coprocessor logs, and temporary storage on the Preboot volume before login."
+  ],
+  [
+   "Shows how entries are removed in stages and how to read the statistics files.",
+   "Shows the stages of entry removal and how to read the statistics files."
+  ],
+  [
+   "An early close look at logd's files and purge records. Its retention figures are out of date.",
+   "An early look at logd's files and purge records, with outdated retention figures."
+  ],
+  [
+   "Gives the wider design of the unified log and where logd fits in.",
+   "Explains the unified log's wider design and logd's place in it."
+  ]
+ ]
+}

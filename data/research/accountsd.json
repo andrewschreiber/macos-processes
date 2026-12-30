@@ -1,0 +1,137 @@
+{
+ "slug": "accountsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the system database of accounts on your Mac, such as iCloud, mail and calendar accounts, and gives apps controlled access to them.",
+ "summary_basis": "inferred",
+ "role": "It is a per-user agent inside Apple's Accounts framework. Apple says that framework gives apps access to accounts in a system-managed Accounts database, so that apps do not need to store logins themselves. Its launchd job offers two Mach services, one named for account management and one for OAuth signing. Its entitlements also reach into iCloud, keychain, Find My, Family, payment and mail services.",
+ "features": [
+  "Internet Accounts in System Settings",
+  "Apple Account and iCloud",
+  "Mail",
+  "Contacts",
+  "Calendar"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS Catalina 10.15.7 (2020), many users reported very high CPU use. The article found no confirmed cause and said Apple had not acknowledged the issue.",
+   "basis": "reported",
+   "source_url": "https://www.macrumors.com/guide/accountsd"
+  },
+  {
+   "trigger": "In the Catalina case, the problem seemed to occur only with iCloud Drive, Mail, Calendar or Internet Accounts in use.",
+   "basis": "reported",
+   "source_url": "https://mrmacintosh.com/catalina-10-15-7-update-accountsd-using-400-if-using-icloud-mail/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "In System Settings > Internet Accounts, select an account and turn off its features one at a time to find the one that triggers the load.",
+   "risk": "Turning off a feature can remove its data from your apps. Apple says the data may be restored if you turn the feature on again.",
+   "basis": "reported",
+   "source_url": "https://support.apple.com/guide/mac-help/change-internet-accounts-settings-on-mac-mh35705/mac"
+  },
+  {
+   "step": "Sign out of your Apple Account, restart, then sign in again. This helped some users on Catalina, but for others the problem came back.",
+   "risk": "iCloud services stop while you are signed out, and local copies of iCloud data can be removed.",
+   "basis": "reported",
+   "source_url": "https://www.macrumors.com/guide/accountsd"
+  },
+  {
+   "step": "Last resort from 2020: rename Accounts4.sqlite in ~/Library/Accounts and restart. Keep the renamed file so that you can put it back.",
+   "risk": "This is not an Apple procedure. It can affect iCloud sign-in and syncing, and account setups may be lost.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/mac-running-slow-noisy-fan-accountsd-high-cpu-usage/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably apps and system services that look up accounts, such as Mail, Calendar, Contacts and iCloud, could not read or update them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Accounts/Accounts4.sqlite",
+   "note": "The user's accounts database. Fleet notes that it is not a documented Apple interface, and that its agent needs Full Disk Access to read it.",
+   "source_url": "https://fleetdm.com/tables/apple_accounts"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowAccountModification",
+   "effect": "If false, users cannot modify accounts such as Apple Accounts and internet accounts for Mail, Contacts and Calendar. macOS 14 or later. It restricts account changes and does not stop the process.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/restrictions.json"
+  }
+ ],
+ "history": "Apple lists the Accounts framework as available since macOS 10.8 and now marks it as deprecated for new apps. The sources do not say when the accountsd process itself first appeared.",
+ "cves": [
+  {
+   "id": "CVE-2026-64733",
+   "component": "Accounts Framework",
+   "impact": "An app may be able to fingerprint the user",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/l3nz/9fe151c0d398055b000d59b644f13c65",
+   "title": "NOT Fixed: accountsd using 400% CPU on MacOS Catalina 10.15.7 (19H2)",
+   "site": "GitHub Gist",
+   "date": "2020",
+   "adds": "Log lines and weeks of user follow-ups on which workarounds lasted. Some workarounds replace system databases.",
+   "quote": "The accountsd process was stable at 400%",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mrmacintosh.com/catalina-10-15-7-update-accountsd-using-400-if-using-icloud-mail/",
+   "title": "Catalina 10.15.7 Update: accountsd using 400% CPU if using iCloud or Mail",
+   "site": "Mr. Macintosh",
+   "date": "2020-09-28",
+   "adds": "An admin's running record of the Catalina 10.15.7 problem, with affected versions and attempted workarounds.",
+   "quote": "Catalina 10.15.7 Update is causing problems with the accountsd process.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/guide/accountsd",
+   "title": "accountsd high CPU usage guide",
+   "site": "MacRumors",
+   "date": "2020-10-01",
+   "adds": "Short overview of the 2020 issue and the workarounds users tried, with cautions.",
+   "quote": "Accountsd is a daemon, part of the Accounts framework.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://fleetdm.com/tables/apple_accounts",
+   "title": "apple_accounts table",
+   "site": "Fleet",
+   "date": null,
+   "adds": "Shows admins how to query the accounts database, and notes a related change in macOS 27.",
+   "quote": "properties accountsd stores for each account",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

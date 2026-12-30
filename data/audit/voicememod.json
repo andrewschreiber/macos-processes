@@ -1,0 +1,35 @@
+{
+ "slug": "voicememod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Group Containers/group.com.apple.VoiceMemos.shared/Recordings/: Voice Memos recordings on macOS 26, as reported by a third party. That this process uses the folder is inferred.",
+   "url": "https://christopher.aparicio.eu/en/blog/backup-apple-voice-memos/",
+   "verdict": "supported",
+   "why": "The page says that on macOS 26 Voice Memos data is stored in this directory. The claim marks the link to the process as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Group Containers/group.com.apple.VoiceMemos.shared/Recordings/CloudRecordings.db: SQLite database of the Voice Memos library, as reported by a third party. That this process uses it is inferred.",
+   "url": "https://christopher.aparicio.eu/en/blog/backup-apple-voice-memos/",
+   "verdict": "supported",
+   "why": "The page says the useful metadata is in the CloudRecordings.db SQLite database, and its script places that file in this Recordings folder. The claim marks the link to the process as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

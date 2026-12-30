@@ -1,0 +1,141 @@
+{
+ "slug": "corespeechd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Listens for the \"Siri\" or \"Hey Siri\" phrase on the Mac's microphone, checks whether it was really spoken, and handles the voice training for it.",
+ "summary_basis": "reported",
+ "role": "It runs as a per-user agent that starts at login and that launchd keeps alive. Its launchd services cover voice trigger, voice profiles, end-of-speech detection and Siri's attending state. Logs that a user posted from macOS 27.3.1 show it scoring a possible trigger in a second pass and pausing or resuming listening around Siri requests. Its entitlements also cover dictation, but no Apple page found describes its exact part in that.",
+ "features": [
+  "Siri",
+  "\"Siri\" or \"Hey Siri\" voice activation",
+  "Siri voice training",
+  "Dictation (probably, from its entitlements)"
+ ],
+ "busy": [
+  {
+   "trigger": "Recording the Siri wake phrases in System Settings. Logs from macOS 27.3.1 show it running the training audio session and trigger checks at the same time.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/tags/apple-intelligence"
+  },
+  {
+   "trigger": "Another app that uses audio is open. On macOS 26.4 a user saw it use CPU while the Godot editor ran, and stop when Godot quit. A second user did not see this.",
+   "basis": "reported",
+   "source_url": "https://github.com/godotengine/godot/issues/118375"
+  },
+  {
+   "trigger": "Repeated CPU peaks on a Mac mini in 2019. They stopped after Siri was turned on, then off, and the Mac was rebooted. The cause was not found.",
+   "basis": "reported",
+   "source_url": "https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you do not use voice activation, open System Settings > Siri and choose under Requests to start Siri with the keyboard shortcut instead of a spoken phrase.",
+   "risk": "Siri no longer answers to its spoken phrase. The process may still run, because launchd keeps it alive.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-ae/guide/mac-help/mchl3fd7fc15/mac"
+  },
+  {
+   "step": "If it uses CPU while Siri is off, turn Siri on, set its keyboard shortcut to Off, turn Siri off again, then reboot. Two users reported in 2019 that this ended the CPU peaks.",
+   "risk": "Siri is on for a moment and its shortcut setting changes. The reports are old and nobody explained why it worked.",
+   "basis": "reported",
+   "source_url": "https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/"
+  },
+  {
+   "step": "Quit apps that use audio one at a time and watch whether its CPU use falls. One user linked the load to a single open app this way.",
+   "risk": "Unsaved work in the apps you quit can be lost. This finds a trigger but does not fix the cause.",
+   "basis": "inferred",
+   "source_url": "https://github.com/godotengine/godot/issues/118375"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri. To stop only the spoken phrase, change Requests in the same pane.",
+ "breaks": [
+  {
+   "what": "Starting Siri by voice with \"Siri\" or \"Hey Siri\".",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/tags/apple-intelligence"
+  },
+  {
+   "what": "Training Siri to recognize your voice in System Settings.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/tags/apple-intelligence"
+  },
+  {
+   "what": "Possibly Dictation. The process has dictation entitlements, but no source found confirms the effect.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Users have reported large amounts of outgoing data from it, in one case with Ask Siri off and no microphone connected. No Apple explanation was found, and the destination and purpose are not confirmed.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.siri.settings: Enabled",
+   "effect": "If false, disables Siri. This is a declarative management configuration, listed for macOS 26.4 and later.",
+   "source_url": "https://github.com/apple/device-management/blob/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "com.apple.applicationaccess: allowAssistant",
+   "effect": "If false, the system disables Siri. Available from macOS 14.0 and deprecated in 26.4 in favor of the Siri settings configuration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The first version of macOS that had it is not known yet. User reports about it go back to at least January 2019.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/867003",
+   "title": "FB26117356: Siri triggers itself during \"Siri\" wake-word enrollment (satBeingTrained = 0) and renders corrupted compact UI",
+   "site": "Apple Developer Forums",
+   "date": "2026-12-25",
+   "adds": "Unified log excerpts that show how the process handles voice training and trigger checks on macOS 27.3.1.",
+   "quote": "corespeechd: Siri Client will stop listening, resume VoiceTrigger listen",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/godotengine/godot/issues/118375",
+   "title": "High CPU usage due to coreaudiod and corespeechd processes on macOS",
+   "site": "GitHub",
+   "date": "2026-04-10",
+   "adds": "A recent case where CPU use follows an open app, with a second user who could not reproduce it.",
+   "quote": "High CPU usage due to coreaudiod and corespeechd processes on macOS",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/",
+   "title": "Mac mini sucks (power)",
+   "site": "ursecta.com",
+   "date": "2019-01-19",
+   "adds": "Power measurements of the CPU peaks, and a Siri on and off workaround that a commenter confirmed.",
+   "quote": "corespeechd stopped showing those peaks.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/8643914",
+   "title": "corespeechd is sending a massive amount to data to Internet. Why?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Long user thread on unexplained network traffic from the process, with mixed results from Siri settings changes.",
+   "quote": "corespeechd is sending a massive amount to data to Internet. Why?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

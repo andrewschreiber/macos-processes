@@ -1,0 +1,22 @@
+{
+ "slug": "journalwidgets",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you added a Journal widget, Control-click the wallpaper, choose Edit Widgets, then click the Remove button on that widget. Risk: You lose the widget and its settings until you add it again. No source confirms that this stops the process.",
+   "url": "https://support.apple.com/HT211789",
+   "verdict": "supported",
+   "why": "Apple's page says to Control-click the wallpaper, choose Edit Widgets, then click the Remove button for the widget you want to remove. The page does not mention the Journal widget or the process, and the claim is marked as inferred and says no source confirms the effect.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

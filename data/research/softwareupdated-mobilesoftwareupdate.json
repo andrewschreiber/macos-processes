@@ -1,0 +1,186 @@
+{
+ "slug": "softwareupdated-mobilesoftwareupdate",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's macOS Software Update daemon. This copy lives in the MobileSoftwareUpdate framework and probably handles the preparation and installation of system updates.",
+ "summary_basis": "inferred",
+ "role": "macOS has two programs named softwareupdated. The other one is inside Software Update.app in CoreServices, and most articles and logs do not say which one they mean. This copy starts at load, runs as the _softwareupdate user and offers the service com.apple.mobile.softwareupdated. Its entitlements cover the Update volume, APFS space allocation, trust caches and system NVRAM, which fits work on system updates. Apple's man page calls softwareupdated the main daemon responsible for running software updates.",
+ "features": [
+  "System Settings > General > Software Update",
+  "Automatic Updates",
+  "macOS updates and upgrades",
+  "softwareupdate command"
+ ],
+ "busy": [
+  {
+   "trigger": "Verifying and preparing a downloaded macOS update. In the macOS 26.4 update, this went on for about 12 minutes while the progress bar seemed frozen.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/"
+  },
+  {
+   "trigger": "Clean-up after an update. A log from a macOS 26 update shows softwareupdated starting a few minutes after the reboot to finish the sequence. The source does not say which copy.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  }
+ ],
+ "normal": "High CPU from softwareupdated or related processes, together with disk activity, is a sign that an update is still being prepared, even if the progress bar does not move. This was reported for the macOS 26.4 update.",
+ "fixes": [
+  {
+   "step": "If an update seems frozen during preparation, look in Activity Monitor for CPU and disk activity from softwareupdated or related processes. If you see it, let the update finish.",
+   "risk": "Waiting costs time. Restarting early will probably cancel the update and force a new download and preparation.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/"
+  },
+  {
+   "step": "If an update fails to install, run softwareupdate -ia --include-config-data in Terminal to see the error messages.",
+   "risk": "This is not a read-only check. It installs all available updates.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/09/19/what-to-do-when-your-mac-cant-update-2/"
+  },
+  {
+   "step": "If updates are not found and your network uses a Content Caching server, check that server and restart it if it is not working properly.",
+   "risk": "Other devices lose the cache while the server restarts.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/09/19/what-to-do-when-your-mac-cant-update-2/"
+  }
+ ],
+ "setting": "System Settings > General > Software Update > Info button next to Automatic Updates. These switches control automatic download and installation. No source found says that they stop the daemon.",
+ "breaks": [
+  {
+   "what": "Update checks can fail. A user who blocked the network access of both softwareupdated copies, plus Apple's update download host, saw \"Unable to check for updates\" in Software Update.",
+   "basis": "reported",
+   "source_url": "https://lapcatsoftware.com/articles/2026/1/6.html"
+  },
+  {
+   "what": "Preparing and installing macOS updates would probably fail, so the Mac would miss security fixes.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/AssetsV2/com_apple_MobileAsset_MacSoftwareUpdate/",
+   "note": "Destination of macOS update downloads, seen in a macOS 26 update log.",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  },
+  {
+   "path": "/System/Volumes/Update/",
+   "note": "Update volume used during preparation. This daemon has an entitlement for the Update volume.",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  }
+ ],
+ "network": "It has the network client entitlement. For macOS updates in general, Apple lists hosts such as gdmf.apple.com and mesu.apple.com (catalogs), gs.apple.com (updates) and updates.cdn-apple.com (downloads). No source found says which of them this copy contacts itself.",
+ "mdm": [
+  {
+   "key": "AutomaticActions (com.apple.configuration.softwareupdate.settings)",
+   "effect": "Download, InstallOSUpdates and InstallSecurityUpdates can each be Allowed, AlwaysOn or AlwaysOff. They control automatic download and installation, not the daemon itself.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0578d8b8a/web"
+  },
+  {
+   "key": "Deferrals (com.apple.configuration.softwareupdate.settings)",
+   "effect": "MajorPeriodInDays, MinorPeriodInDays and SystemPeriodInDays delay when upgrades, updates and non-OS updates are shown, by 1 to 90 days.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0578d8b8a/web"
+  },
+  {
+   "key": "AllowStandardUserOSUpdates (com.apple.configuration.softwareupdate.settings)",
+   "effect": "If false, only administrators can perform updates and upgrades. The default is true.",
+   "source_url": "https://support.apple.com/guide/deployment/dep0578d8b8a/web"
+  }
+ ],
+ "history": "The iOS and tvOS update daemon has the same name and also runs from the Support folder of MobileSoftwareUpdate.framework, according to the *OS Internals book site. No source found says when this copy came to macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/",
+   "title": "Why the macOS 26.4 update appears to freeze",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-30",
+   "adds": "Explains why the progress bar stalls while preparation continues, and why to wait.",
+   "quote": "softwareupdated keeping detailed records of progress over this period",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/",
+   "title": "How macOS 26 Tahoe updates: 4 Download, preparation and installation",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-18",
+   "adds": "Log-based timeline of a full update, with the space it needs and the part played by UpdateBrainService.",
+   "quote": "is the first entry point for the UpdateBrainService, downloaded for MobileSoftwareUpdate rather than softwareupdated",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/",
+   "title": "How macOS 26 Tahoe updates: 2 Finite state machines",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-04",
+   "adds": "Shows how to read the state machine entries that softwareupdated writes to the unified log.",
+   "quote": "The unified log is used by softwareupdated to document the operation of the several FSMs it runs.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/",
+   "title": "How macOS 26 Tahoe updates: 3 Catalogues and preparing to download",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-09",
+   "adds": "Covers the update catalog, the role of mobileassetd and the stages behind the progress bar.",
+   "quote": "Once that’s complete, the progress bar is displayed and updated by softwareupdated.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://lapcatsoftware.com/articles/2026/1/6.html",
+   "title": "My way to prevent the macOS Tahoe update with Little Snitch",
+   "site": "lapcatsoftware.com",
+   "date": "2026-01",
+   "adds": "Names both softwareupdated copies and shows what blocking their network access does. Blocking also stops security updates.",
+   "quote": "/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://newosxbook.com/bonus/vol1AppA.html",
+   "title": "*OS Internals::User Space - Appendix A",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Technical background on the macOS and iOS update daemons and the UpdateBrain asset.",
+   "quote": "runs from within the private MobileSoftwareUpdate.framework's Support/ folder",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/09/19/what-to-do-when-your-mac-cant-update-2/",
+   "title": "What to do when your Mac can't update",
+   "site": "The Eclectic Light Company",
+   "date": "2024-09-19",
+   "adds": "Step-by-step help for updates that are not found or do not install.",
+   "quote": "`softwareupdated` or your Content Caching server aren't working properly",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

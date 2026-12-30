@@ -1,0 +1,53 @@
+{
+ "slug": "ecosystemagent",
+ "pairs": [
+  [
+   "Shows notices to the logged-in user on behalf of the system daemon ecosystemd. One known notice warns that an Intel-based app will not open in a future macOS.",
+   "Shows notices to the logged-in user for the system daemon ecosystemd, such as a warning about Intel-based apps."
+  ],
+  [
+   "The man page says it first appeared in macOS 16 and is dated February 6, 2025. Apple added the Rosetta app notifications in macOS Tahoe 26.4.",
+   "Its man page, dated February 6, 2025, says it first appeared in macOS 16. Apple added the Rosetta app notifications in macOS Tahoe 26.4."
+  ],
+  [
+   "Launching an app that runs as Intel code under Rosetta can lead it to post a notification. One report shows this with Chrome.",
+   "Launching an Intel app under Rosetta can lead it to post a notification, as one report shows with Chrome."
+  ],
+  [
+   "If the Intel notice names an app, install a Universal or Apple silicon version from the App Store or the developer. Update its plug-ins and extensions too.",
+   "If the Intel notice names an app, install a Universal or Apple silicon version from the App Store or developer, and update its plug-ins and extensions."
+  ],
+  [
+   "Older Intel plug-ins may not load in the new version. Check for updated plug-ins first.",
+   "Older Intel plug-ins may not load; check for updates first."
+  ],
+  [
+   "In macOS 27 or later, open System Settings > General > About and click Details next to Intel-based Apps to find affected apps.",
+   "In macOS 27 or later, find affected apps in System Settings > General > About by clicking Details next to Intel-based Apps."
+  ],
+  [
+   "Viewing the list changes nothing, but it may not show every app. It can also move an app to the Trash, so click with care.",
+   "Viewing is harmless, but the list may not show every app and can move an app to the Trash."
+  ],
+  [
+   "On managed Macs, deploy a restrictions profile with allowRosettaUsageAwareness set to false to stop the Intel app message.",
+   "On managed Macs, stop the Intel app message with a restrictions profile that sets allowRosettaUsageAwareness to false."
+  ],
+  [
+   "Notices that ecosystemd wants to show the user, such as the Intel app warning, would probably not appear.",
+   "Notices from ecosystemd, such as the Intel app warning, would probably not appear."
+  ],
+  [
+   "Restrictions key that controls the notification shown when a user launches an app that uses Rosetta. Apple describes it for macOS 26.4. Apple's page does not name this process.",
+   "Controls the notification shown when a user launches an app that uses Rosetta. Apple describes it for macOS 26.4 but does not name this process."
+  ],
+  [
+   "Bug report on an Intel chromedriver that runs Chrome under Rosetta. One log line shows this process adding the notice.",
+   "Bug report on an Intel chromedriver running Chrome under Rosetta, with a log line of this process adding the notice."
+  ],
+  [
+   "Gives admins the preference domain, key and a sample profile for the Intel app message. Does not name the process.",
+   "Gives the preference domain, key and a sample profile for the Intel app message, without naming the process."
+  ]
+ ]
+}

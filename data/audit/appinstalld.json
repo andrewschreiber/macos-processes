@@ -1,0 +1,74 @@
+{
+ "slug": "appinstalld",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably while an iPhone or iPad app is being installed or updated, because the app is unpacked and its code signature is checked.",
+   "url": "https://developer.apple.com/forums/content/attachment/6240df7a-dc5e-43b4-9caf-d36af674997b",
+   "verdict": "supported",
+   "why": "The log shows the app extracted in the appinstalld staging folder and its code signature check failing. The wording is marked as an inference with 'Probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/appinstalld: Home folder of the _appinstalld account, according to a third-party guide.",
+   "url": "https://www.ribbonmac.com/guides/installd-mac",
+   "verdict": "supported",
+   "why": "The page says appinstalld has its own reserved system account, _appinstalld, with home directory /var/db/appinstalld.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/db/appinstalld/Library/Caches/com.apple.mobile.installd.staging: Staging folder. A macOS 15.5 log shows an app extracted here in a temporary subfolder for its signature check.",
+   "url": "https://developer.apple.com/forums/content/attachment/6240df7a-dc5e-43b4-9caf-d36af674997b",
+   "verdict": "supported",
+   "why": "The log from macOS 15.5 (24F74) shows the path com.apple.mobile.installd.staging/temp.5EiEYk/extracted/Proton Pass.app in a failed code signature check.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Xcode install failure log attached to an Apple Developer Forums post\" (2025-07-28) is about this process (score 1/2). Full Xcode error log for an iOS app that failed to install on a Mac running macOS 15.5. Quote: Failed to verify code signature of /var/db/appinstalld/Library/Caches/com.apple.mobile.installd.staging/temp.5EiEYk/extracted/Proton Pass.app : 0xe8008001",
+   "url": "https://developer.apple.com/forums/content/attachment/6240df7a-dc5e-43b4-9caf-d36af674997b",
+   "verdict": "supported",
+   "why": "The quote is in the log, dated 2025-07-28, with an iphoneos SDK, on a MacBookPro18,2 running macOS 15.5. The log shows this process's staging folder as part of a wider Xcode install failure.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What Is installd on Mac? The Software Installation Daemon\" (null) is about this process (score 0/2). Guide to installd that briefly explains how appinstalld differs from it. Published by a window manager vendor. Quote: appinstalld, which lives in a different framework entirely, MobileInstallation, and whose lineage is the iPhone",
+   "url": "https://www.ribbonmac.com/guides/installd-mac",
+   "verdict": "supported",
+   "why": "The quote is on the page. The guide is about installd and briefly separates appinstalld from it. The site belongs to Ribbon, a scrolling window manager for macOS.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

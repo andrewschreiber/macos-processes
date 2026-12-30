@@ -1,0 +1,150 @@
+{
+ "slug": "secd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Controls access to and changes of keychain items for the logged-in user. Apps that read or save passwords, keys and tokens in the keychain talk to it.",
+ "summary_basis": "documented",
+ "role": "It runs as a per-user launchd agent, and Apple's man page calls it the \"centralised keychain agent\". Its Mach services include names for CKKS, Octagon, SOS, escrow updates and keychain sharing. Together with its CloudKit and push entitlements, that points to iCloud Keychain sync work as well as local requests. It is a separate process from securityd, which has a similar name.",
+ "features": [
+  "iCloud Keychain",
+  "Passwords app",
+  "Safari password AutoFill",
+  "Shared password groups",
+  "Apps that store logins in the keychain"
+ ],
+ "busy": [
+  {
+   "trigger": "iCloud Keychain sync that appears stuck. One user saw 98% of a CPU, and it stopped after the Keychain option in iCloud preferences was changed (2018).",
+   "basis": "reported",
+   "source_url": "https://bloovis.github.io/bloovis.com/posts/2018-02-15-macos-secd"
+  },
+  {
+   "trigger": "A local keychain database that keeps growing. One macOS 10.13 user saw it reach 300 to 500 MB while secd used over 100% of a CPU.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/105722"
+  },
+  {
+   "trigger": "Heavy disk writes together with constant CPU use. One user reported gigabytes written within seconds. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://news.ycombinator.com/item?id=39451494"
+  },
+  {
+   "trigger": "High use at the same time as accountsd, reported on macOS Catalina. The author suspected blocked access to keychain items but did not confirm it.",
+   "basis": "reported",
+   "source_url": "https://waal70blog.wordpress.com/2019/12/16/accountsd-and-secd-high-cpu-usage-on-catalina/comment-page-1/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "In System Settings, click your name, then iCloud, then Passwords (Passwords & Keychain in Sonoma or earlier). Turn Sync this Mac off, then on again. A user fixed high CPU with the older version of this switch.",
+   "risk": "While sync is off, passwords stay only on this Mac and shared password groups are not available. Check that another device has your passwords first.",
+   "basis": "reported",
+   "source_url": "https://bloovis.github.io/bloovis.com/posts/2018-02-15-macos-secd"
+  },
+  {
+   "step": "If passwords do not sync, check that Sync this Mac is on under System Settings, your name, iCloud, Passwords.",
+   "risk": "Turning it on uploads this Mac's keychain items to iCloud Keychain and brings in items from your other devices.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102441"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > Passwords > Sync this Mac (Passwords & Keychain in Sonoma or earlier). This turns off iCloud Keychain sync only. secd still serves the local keychain.",
+ "breaks": [
+  {
+   "what": "Apps cannot read or change keychain items that go through secd. The man page says anyone who needs the keychain talks to this agent.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Probably iCloud Keychain sync and shared password groups, because the sync services are registered by this launchd job.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Keychains/UUID/keychain-2.db",
+   "note": "SQLite database of the data protection keychain. UUID differs on each Mac. Apple warns that its location and structure can change. Deleting it can remove passwords that exist only on this Mac.",
+   "source_url": "https://developer.apple.com/forums/thread/724023"
+  }
+ ],
+ "network": "Probably iCloud (CloudKit) to sync keychain items, and Apple's push service to learn about changes. This is inferred from its entitlements, frameworks and the com.apple.securityd.aps service.",
+ "mdm": [
+  {
+   "key": "allowCloudKeychainSync (com.apple.applicationaccess)",
+   "effect": "If false, the system disables iCloud Keychain synchronization. Default is true. Available from macOS 10.12. It does not stop secd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The data protection keychain and iCloud Keychain came to the Mac in OS X 10.9, according to The Eclectic Light Company. That article does not say when secd itself first appeared. The secd man page is dated November 2, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/105722",
+   "title": "iCloud Keychain database grows when 2-factor enabled",
+   "site": "Apple Developer Forums",
+   "date": "2018-07",
+   "adds": "Log lines and database sizes from a case where secd used a full CPU. It has no replies.",
+   "quote": "during this time, secd uses 100%+ of a CPU.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://waal70blog.wordpress.com/2019/12/16/accountsd-and-secd-high-cpu-usage-on-catalina/comment-page-1/",
+   "title": "accountsd and secd high CPU usage on Catalina",
+   "site": "waal70blog",
+   "date": "2019-12-16",
+   "adds": "Many commenters report results. The fix deletes the local keychain folder and can lose saved passwords, so back up first.",
+   "quote": "both the accountsd and the secd daemons were consistently using between 60% and 100% of CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=39451494",
+   "title": "Comment on secd CPU and disk use",
+   "site": "Hacker News",
+   "date": "2024-02-21",
+   "adds": "Reports heavy disk writes, and warns that deleting the keychain folder also wipes local items such as Touch ID configuration.",
+   "quote": "secd consuming 20-60% of CPU all the time",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bloovis.github.io/bloovis.com/posts/2018-02-15-macos-secd",
+   "title": "Mac OS Sierra and secd hogging CPU",
+   "site": "bloovis.com",
+   "date": "2018-02-15",
+   "adds": "Short account of high CPU that ended after changing the iCloud Keychain option.",
+   "quote": "a process called `secd` was at the top of the list, using 98% of a CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/724023",
+   "title": "SecItem: Fundamentals",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Explains how the data protection keychain is stored and queried. It does not name secd.",
+   "quote": "The data protection keychain is actually implemented as an SQLite database.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

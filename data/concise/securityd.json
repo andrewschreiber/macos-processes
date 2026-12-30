@@ -1,0 +1,85 @@
+{
+ "slug": "securityd",
+ "pairs": [
+  [
+   "Handles access to keychain items and cryptographic operations. It enforces access controls and keeps private keys out of the memory of the apps that use them.",
+   "Handles keychain access and cryptographic operations, enforcing access controls and keeping private keys out of apps' memory."
+  ],
+  [
+   "It runs as root from system start and offers the Mach service com.apple.SecurityServer. Any question to the user, such as a request for a keychain password, goes through the Security Agent and not through securityd itself. Help Net Security describes it as the process that manages the login keychain, which is a file-based keychain. The man page lists authd and secd as related but separate daemons.",
+   "It offers the Mach service com.apple.SecurityServer and leaves any question to the user, such as a keychain password request, to the Security Agent. The man page lists authd and secd as related but separate daemons, and Help Net Security describes securityd as managing the login keychain."
+  ],
+  [
+   "The man page says it first appeared in Mac OS X 10.0 as the Security Server and was renamed in 10.4. In December 2026, researcher Nicolas Seriot reported that it had given the System keychain master key to local processes on macOS 15.7.4 through 27.3 beta 2, and that 27.3 fixed this. Sources disagree on which CVE covers it.",
+   "Per the man page, it first appeared in Mac OS X 10.0 as the Security Server and was renamed in 10.4. In December 2026, researcher Nicolas Seriot reported that it had given the System keychain master key to local processes on macOS 15.7.4 through 27.3 beta 2, fixed in 27.3. Sources disagree on which CVE covers it."
+  ],
+  [
+   "It is normal for it to run as root all the time. Repeated securityd crash reports are not normal: an Apple support engineer said that API calls from apps should never crash it.",
+   "It normally runs as root all the time, from system start. Repeated crash reports are not normal: an Apple support engineer said API calls from apps should never crash it."
+  ],
+  [
+   "An app that uses the keychain heavily. One user saw constant CPU use by securityd after saving Bitbucket credentials in the keychain through SourceTree.",
+   "Heavy keychain use by an app. One user saw constant CPU use after saving Bitbucket credentials in the keychain through SourceTree."
+  ],
+  [
+   "Repeated crashes and relaunches on macOS 26.6.x. A developer logged 22 securityd crashes in one week on one Mac.",
+   "Repeated crashes and relaunches on macOS 26.6.x. A developer logged 22 crashes in one week on one Mac."
+  ],
+  [
+   "For repeated login keychain prompts with securityd crash reports on macOS 26.6.x, update macOS. An Apple support engineer believes the crash was fixed in macOS 27.2. A fix in 26.7.2 was not confirmed.",
+   "For repeated login keychain prompts with securityd crash reports on macOS 26.6.x, update macOS. An Apple support engineer believes 27.2 fixed the crash; a fix in 26.7.2 was not confirmed."
+  ],
+  [
+   "This is a full system update. Check that your apps support the new version first.",
+   "Full system update; check app compatibility first."
+  ],
+  [
+   "For the reported flaw that let local processes get the System keychain master key, update to macOS 27.3. The researcher says that version fixes it.",
+   "For the reported System keychain master key flaw, update to macOS 27.3, which the researcher says fixes it."
+  ],
+  [
+   "Apple's notes have no securityd entry and no CVE for this flaw, so the fix rests on the researcher's word.",
+   "Only the researcher confirms the fix; Apple's notes have no securityd entry or CVE for it."
+  ],
+  [
+   "For developers: use the SecItem API and target the data protection keychain by default, as Apple recommends, instead of the older SecKeychain API.",
+   "For developers: as Apple recommends, use the SecItem API and target the data protection keychain by default, not the older SecKeychain API."
+  ],
+  [
+   "Items already in a file-based keychain can only be read there, so consider migrating them. launchd daemons cannot use the data protection keychain.",
+   "Items in a file-based keychain can only be read there, so consider migrating them. launchd daemons cannot use the data protection keychain."
+  ],
+  [
+   "Apps probably cannot read or save keychain items that are routed through securityd, or use private keys stored there.",
+   "Apps probably cannot read or save keychain items routed through securityd, or use private keys stored there."
+  ],
+  [
+   "The login keychain, the default file-based keychain of each user. It unlocks at login.",
+   "Each user's login keychain, the default file-based keychain, unlocked at login."
+  ],
+  [
+   "Holds the System keychain, with certificates and passwords needed for all users.",
+   "The System keychain, with certificates and passwords needed for all users."
+  ],
+  [
+   "Protected entropy files, macOS 26.4 and later. A keychain file may need its matching file here to unlock, so Apple says backup products must include this directory.",
+   "Protected entropy files, macOS 26.4 and later. A keychain file may need its match here to unlock, so Apple says backup products must include this directory."
+  ],
+  [
+   "Crash details, an Apple engineer's explanation of the concurrency bug, and the status of the fix.",
+   "Crash details, an Apple engineer's explanation of the concurrency bug, and fix status."
+  ],
+  [
+   "Compares the researcher's claims about the System keychain flaw with what Apple's release notes say.",
+   "Compares the researcher's System keychain flaw claims with Apple's release notes."
+  ],
+  [
+   "Explains how an over-privileged gcore tool exposed securityd memory on macOS 15.0, and the fix in 15.3.",
+   "How an over-privileged gcore tool exposed securityd memory on macOS 15.0, and the fix in 15.3."
+  ],
+  [
+   "Gives defenders a detection strategy for suspicious access to securityd memory.",
+   "A detection strategy for suspicious access to securityd memory."
+  ]
+ ]
+}

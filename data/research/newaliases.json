@@ -1,0 +1,111 @@
+{
+ "slug": "newaliases",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Rebuilds the mail alias database that Postfix, the mail server built into macOS, uses to redirect mail addressed to local accounts.",
+ "summary_basis": "documented",
+ "role": "It is one of the command names of the Postfix sendmail compatibility program, and it does its work by running postalias. A person can run it by hand after editing the alias file. A launchd job also runs it as root. One user who described that job on Big Sur said it starts when /etc/aliases.db is missing or when /etc/postfix/aliases is modified.",
+ "features": [
+  "Postfix, the built-in mail server",
+  "Local mail between accounts on the Mac",
+  "sendmail command"
+ ],
+ "busy": [
+  {
+   "trigger": "The file /etc/aliases.db does not exist, so the launchd job runs the command to create it (described on Big Sur).",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  },
+  {
+   "trigger": "The file /etc/postfix/aliases was modified, so the database is built again (described on Big Sur).",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  }
+ ],
+ "normal": "A TidBITS Talk user says it should not run at all unless you are modifying /etc/postfix/aliases. The same post says it also runs when /etc/aliases.db is missing.",
+ "fixes": [
+  {
+   "step": "If an alias change does not take effect, run \"sudo newaliases\", then \"sudo postfix reload\". The man page says an update can take a minute or so to become visible without the reload.",
+   "risk": "The database is rebuilt from the current alias file, so a mistake in that file changes where local mail goes.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "step": "If it runs repeatedly, check that /etc/aliases.db exists after a run. The job is reported to start whenever that file is missing.",
+   "risk": "None from looking. This only checks one possible cause.",
+   "basis": "inferred",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Edits to the alias file do not reach the indexed database that the mail system uses for lookups.",
+   "basis": "documented",
+   "source_url": "https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/postfix/aliases",
+   "note": "Text file with the aliases. The command reads it as input.",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  },
+  {
+   "path": "/etc/aliases.db",
+   "note": "Indexed database that the command generates.",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.postfix.newaliases.plist",
+   "note": "The launchd job that runs the command as root.",
+   "source_url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704",
+   "title": "Why is postfix running on my Mac?",
+   "site": "TidBITS Talk",
+   "date": "2022-08",
+   "adds": "Walks through the Postfix launchd jobs and explains why the main Postfix process may start.",
+   "quote": "it will run /usr/bin/newaliases, which generates the /etc/aliases.db database from the contents of /etc/postfix/aliases.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/essandess/macOS-Open-Source-Server/blob/master/macOS%20Server%20Migration%20Notes.md",
+   "title": "macOS Server Migration Notes",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows an admin's mail server setup that leaves Apple's Postfix jobs running.",
+   "quote": "Leave its com.apple.postfix.master (man 8 master) and com.apple.postfix.newaliases (man newaliases) daemons running",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html",
+   "title": "Mac OS X Manual Page For aliases(5)",
+   "site": "Apple Developer Connection mirror",
+   "date": null,
+   "adds": "Explains the alias file format and the settings that select which databases are updated.",
+   "quote": "Execute the command newaliases in order to rebuild the indexed file after changing the Postfix alias database.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

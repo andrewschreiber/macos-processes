@@ -1,0 +1,113 @@
+{
+ "slug": "wallpaperaerialsextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An aerial wallpaper starts to move. Apple says aerials animate as you lock or unlock the Mac.",
+   "url": "https://support.apple.com/guide/mac-help/mchlp3013/mac",
+   "verdict": "supported",
+   "why": "Apple's page says the aerial images animate as you lock or unlock your Mac.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Memory can grow in a separate process, VTDecoderXPCService, that decodes video for this extension. One user measured a 44 GB footprint there in November 2026.",
+   "url": "https://github.com/kiskodzsek/marveen/pull/116",
+   "verdict": "supported",
+   "why": "The PR reports VTDecoderXPCService at a 44 GB footprint on 2026-11-04 and names WallpaperAerialsExtension as its client.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings > Wallpaper. Also choose a screen saver that is not an aerial. Risk: You lose the moving wallpaper and the matching screen saver. The one report behind this step also stopped the extension by hand, so the settings change alone is not proven.",
+   "url": "https://github.com/kiskodzsek/marveen/pull/116",
+   "verdict": "supported",
+   "why": "The PR says the wallpaper is now a static image and the screen saver is off, after the extension was stopped. The risk text openly says the settings change alone is not proven.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/com.apple.wallpaper/aerials/videos/: Aerial video files, as reported on macOS 26. Not confirmed for macOS 27.",
+   "url": "https://blog.hloth.dev/tahoe-dynamic-video-wallpapers",
+   "verdict": "supported",
+   "why": "The post, written for macOS 26 Tahoe, gives this folder as the location of the aerial videos.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/Library/Application Support/com.apple.idleassetsd/Customer/: Reported location of aerial videos on macOS 15 and earlier. Old files can remain after an upgrade.",
+   "url": "https://macplus.pro/wallpapervideoextension-high-cpu-macos-tahoe.html",
+   "verdict": "supported",
+   "why": "The page gives this path for aerial videos on macOS 15 and earlier, and says the older folder inside it can survive the upgrade.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Tahoe dynamic video wallpapers\" (2025-09-17) is about this process (score 1/2). Shows how the author identified the process and which video files it uses. Quote: built-in WallpaperAerialsExtension is rendering the \"Aerial\" background (the video wallpaper itself).",
+   "url": "https://blog.hloth.dev/tahoe-dynamic-video-wallpapers",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the author describes finding the extension in Activity Monitor and checking its open files. The visible heading is \"macOS 26 Tahoe Day, Morning, Evening, and Night based on clock\"; the listed title was not found in the page text and looks taken from the URL.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"fix(mem-relief): stop the macOS video-decoder leak, name large processes, swap bands in GB\" (2026-11-04) is about this process (score 1/2). Timed memory and swap measurements that tie a growing video decoder to this extension. Quote: its client was WallpaperAerialsExtension (the animated Aerial wallpaper)",
+   "url": "https://github.com/kiskodzsek/marveen/pull/116",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The PR gives timed decoder memory and swap figures and ties the decoder to this extension.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"WallpaperVideoExtension High CPU on macOS 26 Tahoe\" (2026-12-11) is about this process (score 1/2). Compares it with WallpaperVideoExtension and covers leftover video folders. The site sells a wallpaper app. Quote: WallpaperAerialsExtension handles Tahoe's aerials on macOS 26",
+   "url": "https://macplus.pro/wallpapervideoextension-high-cpu-macos-tahoe.html",
+   "verdict": "supported",
+   "why": "The title, update date and quote match. The page separates the two extensions, covers leftover video folders, and sells the Mac+ wallpaper app.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "eapolcfg_auth",
+ "pairs": [
+  [
+   "Lets an authorized process make privileged changes to 802.1X (EAPOL) network login settings, such as the credentials used when EAPOL runs in system mode.",
+   "Makes privileged changes to 802.1X (EAPOL) network login settings for authorized processes, such as the credentials used in system mode."
+  ],
+  [
+   "launchd starts this root daemon on demand. Apple's published source shows that it checks the caller against the system.preferences authorization right before it acts. It can then set an identity, set or remove a name and password, or check whether a password is stored, all in the system domain. The source shows only local Mach messages and no network code of its own.",
+   "launchd starts this root daemon on demand, and Apple's published source shows it checks the caller against the system.preferences authorization right before acting. It can set an identity, set or remove a name and password, or check whether a password is stored, all in the system domain."
+  ],
+  [
+   "It should be short-lived. In Apple's published source, it exits by itself when a 15-second interval passes with no request. Not seeing it most of the time is expected.",
+   "Usually absent: in Apple's published source, it exits after a 15-second interval with no request."
+  ],
+  [
+   "None seen in Apple's published source. It receives requests from local processes through a Mach service.",
+   "None seen in Apple's published source; local processes reach it through a Mach service."
+  ],
+  [
+   "A process asks it to set, remove or check 802.1X credentials in the system domain.",
+   "A process asks it to set, remove or check system domain 802.1X credentials."
+  ],
+  [
+   "Apple's source code shows each request it handles, the authorization check and the idle exit.",
+   "Apple's source code shows each request, the authorization check and the idle exit."
+  ]
+ ]
+}

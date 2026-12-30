@@ -1,0 +1,37 @@
+{
+ "slug": "remindersintentsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles Reminders requests that come from Siri and Shortcuts, so the system can work with reminders without the full Reminders app.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Apple's Reminders app, and it links the Intents framework. Apple's developer documentation says SiriKit loads an app's Intents extension to handle the intents it supports. Its entitlements include one for remindd, the Reminders background service, and one to invalidate timelines, which probably lets it refresh widgets. No Apple page that describes this specific extension was found.",
+ "features": [
+  "Reminders",
+  "Siri",
+  "Shortcuts"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably starts when Siri or a shortcut asks to add, find or change reminders.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Siri requests and Shortcuts actions that rely on this extension to work with Reminders would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its sandbox entitlements allow outgoing network connections. Which servers it contacts, if any, is not known.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

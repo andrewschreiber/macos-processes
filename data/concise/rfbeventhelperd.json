@@ -1,0 +1,13 @@
+{
+ "slug": "rfbeventhelperd",
+ "pairs": [
+  [
+   "It is not new: its man page is dated April 8, 2017, and a copy from macOS Mojave (10.14) is online.",
+   "Its man page is dated April 8, 2017, and a copy from macOS Mojave (10.14) is online."
+  ],
+  [
+   "A developer lists the event functions the helper imports and asks how it gets its privileges.",
+   "A developer lists the imported event functions and asks how the helper gets its privileges."
+  ]
+ ]
+}

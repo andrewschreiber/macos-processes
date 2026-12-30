@@ -1,0 +1,100 @@
+{
+ "slug": "exchangenotesd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An Exchange account is set up on the Mac. A user on macOS Sonoma 14.0 reported excessive CPU use by exchangenotesd together with exchangesyncd. No cause was confirmed.",
+   "url": "https://discussions.apple.com/thread/255168926",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, with and without a query string. The thread text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Turn off Notes for the Exchange account. A user in the Sonoma thread said turning off contacts and notes syncing for the account helped with the high CPU use. Risk: The account's notes are not available on this Mac while Notes is turned off.",
+   "url": "https://discussions.apple.com/thread/255168926",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page, so the reported fix could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Remove the Exchange account from the Mac. A user reported that the high CPU use stopped after this. Risk: The account's notes are deleted from this Mac. Mail, calendars and contacts from the account can also go. Check first that the notes exist on the server.",
+   "url": "https://discussions.apple.com/thread/255168926",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page, so the reported fix could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "If Exchange notes stopped syncing or sign-in fails since October 2026, ask the Exchange administrator to confirm that EWS is enabled and that Apple Internet Accounts is on the EWS allow list. Risk: This is a change for the whole organization, and only an administrator can make it.",
+   "url": "https://support.apple.com/en-ca/149092",
+   "verdict": "supported",
+   "why": "The page says that if Mail, Calendar, Contacts, Notes and Reminders accounts stop syncing or sign-in fails beginning October 2026, users should contact their Exchange administrator. It tells administrators to confirm EWS is enabled and to add Apple Internet Accounts to the EWS allow list. The context is Exchange Online.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "NotesServiceActive (com.apple.configuration.account.exchange): If true, the system activates the Notes service for the managed Exchange account. Available from macOS 13. The related LockNotesService key is not supported on macOS.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/account.exchange.yaml",
+   "verdict": "supported",
+   "why": "The YAML has NotesServiceActive as an optional boolean that activates the notes service when true. The declaration is introduced in macOS 13.0, and LockNotesService is marked n/a for macOS.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Excessive CPU usage by exchangenotesd and exchangesyncd\" (null) is about this process (score 2/2). Users on Sonoma compare turning off Notes sync, ending the processes and removing the account. Quote: Excessive CPU usage by exchangenotesd and exchangesyncd",
+   "url": "https://discussions.apple.com/thread/255168926",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page, which does not mention exchangenotesd. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Excessive CPU usage by exchangenotesd and…\" (null) is about this process (score 2/2). A second thread about the same CPU symptom. Quote: Excessive CPU usage by exchangenotesd and…",
+   "url": "https://discussions.apple.com/thread/255949199",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects to the Apple Support home page, which does not mention exchangenotesd. The title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

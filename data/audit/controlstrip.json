@@ -1,0 +1,87 @@
+{
+ "slug": "controlstrip",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Control Strip is frozen or blank, run \"killall ControlStrip\" in Terminal. The published fix also restarts the Touch Bar server first with \"sudo pkill TouchBarServer\". Risk: The author tested this only on macOS Catalina. The Touch Bar controls go away until the processes start again.",
+   "url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/",
+   "verdict": "overstated",
+   "why": "The article gives two commands together, sudo pkill TouchBarServer and sudo killall \"ControlStrip\", for a Touch Bar that freezes or has buttons that do not respond. It does not offer killall ControlStrip alone, does not mention a blank strip, and says the process restarts instantly.",
+   "fix": "If the Touch Bar freezes or its buttons do not respond, run \"sudo pkill TouchBarServer\" and then \"sudo killall ControlStrip\" in Terminal. Both processes restart.",
+   "risk": "The author tested this only on macOS Catalina and does not guarantee it on other versions. The commands need an administrator password.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If buttons are missing or wrong, open System Settings > Keyboard > Touch Bar Settings, click Customize Control Strip, and drag the buttons you want onto the strip. Risk: This changes your current button layout.",
+   "url": "https://support.apple.com/guide/mac-help/mchl5a63b060",
+   "verdict": "supported",
+   "why": "Apple's page gives the path System Settings, Keyboard, Touch Bar Settings, Customize Control Strip, and describes dragging buttons from the screen to the Control Strip.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Preferences/com.apple.controlstrip.plist: Holds the button layout. Admins report two lists in it, FullCustomized and MiniCustomized.",
+   "url": "https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224",
+   "verdict": "supported",
+   "why": "The posted script deletes this plist, then writes button identifiers to FullCustomized and MiniCustomized in the com.apple.controlstrip domain.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Adding screen lock shortcut to touchbar\" (2019-08-22) is about this process (score 2/2). Admins share a script that sets the Control Strip buttons, after a simpler command removed the other buttons. Quote: defaults write com.apple.controlstrip MiniCustomized -array-add com.apple.system.screen-lock",
+   "url": "https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224",
+   "verdict": "supported",
+   "why": "The thread dates from Aug 22, 2019. It contains the quoted command, the report that the other buttons went away, and a reply with a script that sets the Control Strip buttons.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Mac: How to fix and restart the Touch Bar\" (2020-01-20) is about this process (score 1/2). Walks through restarting the Touch Bar processes from Terminal. Tested only on Catalina. Quote: this process has only been tested on macOS Catalina",
+   "url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/",
+   "verdict": "supported",
+   "why": "The article restarts TouchBarServer and ControlStrip from Terminal and contains the quoted Catalina caveat.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"macbook-fix-touchbar\" (null) is about this process (score 1/2). Describes Touch Bar hangs that end in a watchdog reboot, and a script that restarts both processes when idle. Quote: the `ControlStrip` process for good measure",
+   "url": "https://github.com/miquels/macbook-fix-touchbar",
+   "verdict": "supported",
+   "why": "The README describes Touch Bar hangs, a watchdogd crash or reboot after 180 seconds, and a script that restarts TouchBarServer when the user is idle. It also restarts ControlStrip and contains the quote.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

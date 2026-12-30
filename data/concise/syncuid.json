@@ -1,0 +1,17 @@
+{
+ "slug": "syncuid",
+ "pairs": [
+  [
+   "syncuid is an app bundle inside the private SyncServicesUI framework. A launchd agent for the logged-in user provides the Mach service com.apple.syncservices.uihandler, so it probably starts when another process contacts that service. The job name and its use of AppKit suggest that it shows windows or alerts for Sync Services. No Apple page that describes this process was found.",
+   "An app bundle in the private SyncServicesUI framework that uses AppKit; a per-user launchd agent provides its Mach service, com.apple.syncservices.uihandler, so it probably starts when another process contacts that service. No Apple page describing it was found."
+  ],
+  [
+   "Apple's Sync Services guide is marked as deprecated in Mac OS X 10.7 and tells developers not to use it for new development. The syncuid helper is still present in macOS 27.3.",
+   "Apple's Sync Services guide is marked as deprecated in Mac OS X 10.7 and advises against new development, but syncuid is still present in macOS 27.3."
+  ],
+  [
+   "Windows or alerts that Sync Services shows to the user would probably not appear.",
+   "Sync Services windows or alerts would probably not appear."
+  ]
+ ]
+}

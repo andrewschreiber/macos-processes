@@ -1,0 +1,22 @@
+{
+ "slug": "com.apple.tonelibraryd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Containers/com.apple.tonelibraryd/: Sandbox container. A 2019 post says its Preferences folder holds com.apple.ToneLibrary.plist with the FaceTime ringtone choice. Not confirmed on macOS 27.",
+   "url": "https://apas.gr/2019/03/silent-facetime-ringtones-on-macos/",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 403 Forbidden, so the container path, plist name and FaceTime setting could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

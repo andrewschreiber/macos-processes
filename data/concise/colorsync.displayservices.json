@@ -1,0 +1,49 @@
+{
+ "slug": "colorsync.displayservices",
+ "pairs": [
+  [
+   "Provides ColorSync display services to WindowServer, which draws the screen, and to loginwindow, which handles login.",
+   "Provides ColorSync display services to WindowServer, which draws the screen, and loginwindow, which handles login."
+  ],
+  [
+   "It is a launchd daemon that runs as root. The man page says it serves the SkyLight framework (WindowServer) and loginwindow, has no configuration options, and should not be run manually. A user's log from the login window shows it updating display profiles. Stack samples in another report show it reading the ColorSync device registry while WindowServer waits to restore color preferences.",
+   "This launchd daemon runs as root; its man page says it serves WindowServer through the SkyLight framework, has no configuration options, and should not be run manually. Stack samples in one report show it reading the ColorSync device registry while WindowServer waits to restore color preferences."
+  ],
+  [
+   "It may not be running at all. A user on macOS 27.0 found the program present but not running, and thought it starts on demand. In one test, its activity settled soon after virtual display use. Activity that continues for hours matches the reports of leftover display registrations.",
+   "It may not be running: a user on macOS 27.0 found it present but not running, and thought it starts on demand. In one test, activity settled soon after virtual display use; activity lasting hours matches the reports of leftover display registrations."
+  ],
+  [
+   "Software that creates virtual displays with a new serial number each time. ColorSync keeps a registration for every serial it sees, so the list grows.",
+   "Software that creates virtual displays with a new serial number each time, because ColorSync keeps a registration for every serial."
+  ],
+  [
+   "If you use virtual display or UI test tools, have them reuse the same display serial numbers instead of new ones each time. This probably stops new registrations from piling up.",
+   "Have virtual display or UI test tools reuse the same display serial numbers, which probably stops new registrations from piling up."
+  ],
+  [
+   "It does not remove registrations that already exist.",
+   "Does not remove existing registrations."
+  ],
+  [
+   "For developers: remove stale virtual displays with ColorSyncUnregisterDevice, run as root. One user removed 388 leftover test displays, and both ColorSync processes dropped to 0% CPU.",
+   "For developers: remove stale virtual displays with ColorSyncUnregisterDevice, run as root. One user removed 388, and both ColorSync processes dropped to 0% CPU."
+  ],
+  [
+   "Without root, the call returns true but removes nothing, according to the report. Take care not to remove the entry of a real display.",
+   "Without root, the call reportedly returns true but removes nothing. Do not remove a real display's entry."
+  ],
+  [
+   "WindowServer and loginwindow would probably lose the display color services they request, so display profiles might not be applied or updated correctly.",
+   "WindowServer and loginwindow would probably lose display color services, so display profiles might not be applied or updated correctly."
+  ],
+  [
+   "ColorSync saves display profiles here. One report says a profile stays after its monitor is unplugged. The report does not say which ColorSync process writes the files.",
+   "ColorSync saves display profiles here. One report says a profile stays after its monitor is unplugged, but not which ColorSync process writes the files."
+  ],
+  [
+   "Measured case of high CPU, with the cause in the test tool and how the stale monitors can be removed.",
+   "Measured case of high CPU, traced to the test tool, with a way to remove the stale monitors."
+  ]
+ ]
+}

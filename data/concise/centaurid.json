@@ -1,0 +1,45 @@
+{
+ "slug": "centaurid",
+ "pairs": [
+  [
+   "Starts and looks after Apple's N1 wireless chip, which handles Wi-Fi, Bluetooth and Thread on Macs that have it. It sends the chip its firmware during startup.",
+   "Starts and manages Apple's N1 chip, which handles Wi-Fi, Bluetooth and Thread, and sends it firmware during startup."
+  ],
+  [
+   "Independent researchers logged a startup of an M6 Mac mini on macOS 27.0.1. centaurid recorded the chip in a ROM state, sent the firmware package, then recorded it as running. They found that it does not check the signature on the firmware manifest itself, and concluded that the chip does those checks. Its frameworks and entitlements suggest that it also decodes chip crash logs and writes diagnostic reports.",
+   "Independent researchers logged an M6 Mac mini on macOS 27.0.1 and saw the chip go from a ROM state to running after the firmware was sent; they found that centaurid does not check the firmware manifest's signature itself, and concluded that the chip does. Its frameworks and entitlements suggest that it also decodes chip crash logs and writes diagnostic reports."
+  ],
+  [
+   "Mac startup, when it sends the firmware package (about 30 MB on the M6 Mac mini studied) to the N1 chip.",
+   "Mac startup, when it sends the firmware package (about 30 MB on the M6 Mac mini studied)."
+  ],
+  [
+   "Probably a crash of the wireless chip, because it links a crash log decoder and may write diagnostic logs.",
+   "Probably a wireless chip crash, because it links a crash log decoder and may write diagnostic logs."
+  ],
+  [
+   "On a Mac with the N1 chip, Wi-Fi, Bluetooth and Thread would probably not come up after a startup, because this process sends the chip its firmware.",
+   "On a Mac with the N1 chip, Wi-Fi, Bluetooth and Thread would probably not come up after a startup."
+  ],
+  [
+   "N1 firmware package, as found on an M6 Mac mini with macOS 27.0.1. The path may differ on other models.",
+   "N1 firmware package on an M6 Mac mini with macOS 27.0.1; the path may differ on other models."
+  ],
+  [
+   "Another location of the N1 firmware package on the same Mac.",
+   "Another location of the package on the same Mac."
+  ],
+  [
+   "Where centaurid first looks for firmware personalized for the Mac. It was empty on the same Mac.",
+   "Where centaurid first looks for firmware personalized for the Mac; empty on the same Mac."
+  ],
+  [
+   "Shows the N1 startup log, the firmware package layout and how macOS talks to the chip.",
+   "Shows the N1 startup log, firmware package layout and how macOS talks to the chip."
+  ],
+  [
+   "Separates the jobs of centaurid and bluetoothd, from a static reading of the Mac's binaries.",
+   "Separates the jobs of centaurid and bluetoothd, from a static reading of the binaries."
+  ]
+ ]
+}

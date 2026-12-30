@@ -1,0 +1,17 @@
+{
+ "slug": "businessservicesd",
+ "pairs": [
+  [
+   "Probably fetches and stores details about businesses, such as those you chat with through Messages for Business. Apple does not document this process.",
+   "Probably fetches and stores details about businesses, such as those you chat with through Messages for Business. Undocumented by Apple."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, and its file sits inside Apple's private BusinessChatService framework. Its entitlements cover business metadata, CloudKit system services, Apple identity service (IDS) registration and scheduled background activity. That suggests it looks up business information for other system parts, but no source found confirms the exact job.",
+   "This launchd agent runs as the logged-in user from Apple's private BusinessChatService framework. Its entitlements cover business metadata, CloudKit system services, Apple identity service (IDS) registration and scheduled background activity, which suggests it looks up business information for other system parts, but no source found confirms the exact job."
+  ],
+  [
+   "Probably connects to Apple's iCloud servers through CloudKit. This is inferred from its CloudKit entitlements and linked framework. No source found lists the hosts it uses.",
+   "Probably connects to Apple's iCloud servers, judging by its CloudKit entitlements and linked framework; no source found lists the hosts."
+  ]
+ ]
+}

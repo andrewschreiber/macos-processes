@@ -1,0 +1,22 @@
+{
+ "slug": "contextstoreagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/Knowledge/knowledgeC.db: SQLite database of user activity. One article reports that lsof showed ContextStoreAgent and knowledge-agent holding it open at the same time. It does not state the macOS version.",
+   "url": "https://mole.fit/blog/knowledge-agent-high-cpu-mac",
+   "verdict": "supported",
+   "why": "The page gives this path, calls it a SQLite database holding usage history, and says lsof showed it held open by knowledge-agent and ContextStoreAgent at the same time. It gives no macOS version for the test Mac; Tahoe appears only in a settings instruction.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "mtlassetupgraderd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Recompiles apps' Metal binary archives, which hold precompiled GPU code, in the background so they match this Mac's GPU and macOS version.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it the Metal asset upgrader daemon. Apple told developers at WWDC22 that Metal upgrades binary archives during OS updates or when an app is installed. That session does not name this process, but the job it describes matches the man page. It runs as a launchd agent for the logged-in user, and the man page says users should not start it manually.",
+ "features": [
+  "Metal graphics",
+  "Apps and games that ship precompiled Metal GPU code",
+  "macOS updates",
+  "App installation"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably after a macOS update. Apple says Metal upgrades binary archives then, in the background.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10102/"
+  },
+  {
+   "trigger": "Probably after installing an app that ships Metal binary archives. Apple says archives are also upgraded at app install time.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022/10102/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, precompiled Metal archives stay built for an older macOS version or GPU. Affected apps may then have to compile GPU code while they run.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 9, 2022. Its history section gives macOS 13.0 and iOS 16.0 as the first versions, but that line names a different process, mtlregistrationd.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2022/10102/",
+   "title": "Target and optimize GPU binaries with Metal 3",
+   "site": "developer.apple.com",
+   "date": "2022",
+   "adds": "Apple explains how developers build Metal binary archives and when the system upgrades them. It does not name the process.",
+   "quote": "Metal gracefully upgrades your binary archives during OS updates or at app install time. It does so asynchronously, and in the background.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/mtlassetupgraderd-quit-unexpectedly.2390389/",
+   "title": "MTLAssetUpgraderD quit unexpectedly",
+   "site": "forums.macrumors.com",
+   "date": null,
+   "adds": "User thread about the crash message for this process.",
+   "quote": "MTLAssetUpgraderD quit unexpectedly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.hackintosh-forum.de/forum/thread/58831-photoshop-23-mit-oclp-startet-nicht-mtlassetupgraderd-crashes/",
+   "title": "Photoshop 23 mit OCLP startet nicht MTLAssetUpgraderD crashes",
+   "site": "hackintosh-forum.de",
+   "date": null,
+   "adds": "German thread: crash message and Photoshop launch failure on an unsupported Mac running Ventura through OpenCore Legacy Patcher.",
+   "quote": "Photoshop 23 mit OCLP startet nicht MTLAssetUpgraderD crashes",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "coreduetd",
+ "pairs": [
+  [
+   "Probably the main CoreDuet daemon. It collects data on how the Mac and its apps are used, so macOS can make suggestions and time its work.",
+   "Probably the main CoreDuet daemon, which collects Mac and app usage data so macOS can make suggestions and time its work."
+  ],
+  [
+   "It runs as root from system start and offers two main services, one named knowledge and one named people. Its launchd job also lists suggestion requests for Calendar, Reminders and FaceTime. Security reporting on Trellix research describes it as a process that collects data about device behavior. Apple has no man page for it, and Howard Oakley writes that nobody outside Apple knows much about how CoreDuet works.",
+   "It runs as root from system start and offers two main services, named knowledge and people. Apple has no man page for it, and Howard Oakley writes that nobody outside Apple knows much about how CoreDuet works."
+  ],
+  [
+   "A forensic researcher reports that the CoreDuet contact database, interactionC.db, came to the Mac with macOS 10.15. Belkasoft reports that most knowledgeC.db data moved to Biome starting with macOS 13.",
+   "A forensic researcher reports that the contact database, interactionC.db, came to the Mac with macOS 10.15. Belkasoft reports that most knowledgeC.db data moved to Biome starting with macOS 13."
+  ],
+  [
+   "One Mac writer says that high CPU use right after startup is temporary. Use that continues long after startup does not fit that pattern.",
+   "One Mac writer says high CPU use right after startup is temporary; use that continues long after does not fit that pattern."
+  ],
+  [
+   "Its entitlements allow iCloud (CloudKit), Apple push notifications, Apple's device messaging service (IDS) and links to nearby devices. It probably uses them to sync data between a user's devices. No source lists its servers.",
+   "Its entitlements allow iCloud (CloudKit), Apple push notifications, Apple's device messaging service (IDS) and links to nearby devices, probably to sync data between a user's devices. No source lists its servers."
+  ],
+  [
+   "Just after startup, a short burst of requests can raise its CPU use for a while.",
+   "A short burst of requests just after startup can raise CPU use for a while."
+  ],
+  [
+   "Probably suggestions of people for Calendar, Reminders and FaceTime, because its launchd job provides those request services.",
+   "Probably suggestions of people for Calendar, Reminders and FaceTime, whose request services are in its launchd job."
+  ],
+  [
+   "One Mac writer says this process makes Handoff work.",
+   "Handoff, according to one Mac writer."
+  ],
+  [
+   "System database of app and device activity, typically about one month. Since macOS 13 most of this data goes to Biome instead.",
+   "System database of app and device activity, typically about one month. Since macOS 13 most of this data goes to Biome."
+  ],
+  [
+   "The per-user CoreDuet knowledge database. The sources do not say which process writes it.",
+   "Per-user knowledge database. The sources do not say which process writes it."
+  ],
+  [
+   "CoreDuet database of recent contact interactions. Forensic guides list it in the People folder.",
+   "Database of recent contact interactions, listed by forensic guides in the People folder."
+  ],
+  [
+   "Explains the 2023 bug class first found in this process, and the macOS version that fixed it.",
+   "Explains the 2023 bug class first found in this process and the macOS version that fixed it."
+  ],
+  [
+   "Shows which contact interactions the CoreDuet people database records, and from which apps.",
+   "Shows which contact interactions the people database records, and from which apps."
+  ],
+  [
+   "Covers what the CoreDuet knowledge database holds, and the move to Biome. The vendor sells forensic tools.",
+   "Covers the knowledge database's contents and the move to Biome. The vendor sells forensic tools."
+  ],
+  [
+   "Quotes 2018 research on CoreAnalytics records of programs that ran, with short updates on the CoreDuet knowledge database.",
+   "Quotes 2018 research on CoreAnalytics records of programs that ran, with short knowledge database updates."
+  ]
+ ]
+}

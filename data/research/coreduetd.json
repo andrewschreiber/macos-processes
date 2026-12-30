@@ -1,0 +1,143 @@
+{
+ "slug": "coreduetd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the main CoreDuet daemon. It collects data on how the Mac and its apps are used, so macOS can make suggestions and time its work.",
+ "summary_basis": "inferred",
+ "role": "It runs as root from system start and offers two main services, one named knowledge and one named people. Its launchd job also lists suggestion requests for Calendar, Reminders and FaceTime. Security reporting on Trellix research describes it as a process that collects data about device behavior. Apple has no man page for it, and Howard Oakley writes that nobody outside Apple knows much about how CoreDuet works.",
+ "features": [
+  "Siri Suggestions",
+  "People suggestions",
+  "Calendar and Reminders suggestions",
+  "FaceTime",
+  "Handoff"
+ ],
+ "busy": [
+  {
+   "trigger": "Just after startup, a short burst of requests can raise its CPU use for a while.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-coreduetd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58457/"
+  }
+ ],
+ "normal": "One Mac writer says that high CPU use right after startup is temporary. Use that continues long after startup does not fit that pattern.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably suggestions of people for Calendar, Reminders and FaceTime, because its launchd job provides those request services.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Handoff may stop working. One Mac writer says this process makes Handoff work.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-coreduetd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58457/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/CoreDuet/Knowledge/knowledgeC.db",
+   "note": "System database of app and device activity, typically about one month. Since macOS 13 most of this data goes to Biome instead.",
+   "source_url": "https://belkasoft.com/knowledgec-database-forensics-with-belkasoft"
+  },
+  {
+   "path": "~/Library/Application Support/Knowledge/knowledgeC.db",
+   "note": "The per-user CoreDuet knowledge database. The sources do not say which process writes it.",
+   "source_url": "https://belkasoft.com/knowledgec-database-forensics-with-belkasoft"
+  },
+  {
+   "path": "/private/var/db/CoreDuet/People/interactionC.db",
+   "note": "CoreDuet database of recent contact interactions. Forensic guides list it in the People folder.",
+   "source_url": "https://www.sentinelone.com/labs/macos-incident-response-part-2-user-data-activity-and-behavior/"
+  }
+ ],
+ "network": "Its entitlements allow iCloud (CloudKit), Apple push notifications, Apple's device messaging service (IDS) and links to nearby devices. It probably uses them to sync data between a user's devices. No source lists its servers.",
+ "mdm": [],
+ "history": "A forensic researcher reports that the CoreDuet contact database, interactionC.db, came to the Mac with macOS 10.15. Belkasoft reports that most knowledgeC.db data moved to Biome starting with macOS 13.",
+ "cves": [
+  {
+   "id": "CVE-2023-23530",
+   "component": "Foundation",
+   "impact": "An app may be able to execute arbitrary code out of its sandbox or with certain elevated privileges",
+   "fixed_in": "macOS Ventura 13.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/106328"
+  },
+  {
+   "id": "CVE-2023-23531",
+   "component": "Foundation",
+   "impact": "An app may be able to execute arbitrary code out of its sandbox or with certain elevated privileges",
+   "fixed_in": "macOS Ventura 13.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/106328"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cyberinsider.com/apple-ios-and-macos-impacted-by-new-bugs-bypassing-code-signing/",
+   "title": "Apple iOS and macOS Impacted by New Bugs Bypassing Code Signing",
+   "site": "CyberInsider",
+   "date": "2023-02-23",
+   "adds": "Explains the 2023 bug class first found in this process, and the macOS version that fixed it.",
+   "quote": "starting with one in \"coreduetd,\" a process that collects data about device behavior.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2024/03/17/last-week-on-my-mac-solo-or-coreduet/",
+   "title": "Last Week on My Mac: Solo or CoreDuet?",
+   "site": "The Eclectic Light Company",
+   "date": "2024-03-17",
+   "adds": "Discusses how CoreDuet affects heat, battery and background work, and why overriding it is unwise.",
+   "quote": "Every second that your Mac is running, CoreDuet is keeping a watch on its internal environment.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac4n6.com/blog/2020/6/21/socially-distant-but-still-interacting-new-and-improved-updates-to-macosios-coreduet-interactioncdb-apollo-modules",
+   "title": "Socially Distant but Still Interacting! New and Improved Updates to macOS/iOS CoreDuet interactionC.db APOLLO Modules",
+   "site": "mac4n6",
+   "date": "2020-06-21",
+   "adds": "Shows which contact interactions the CoreDuet people database records, and from which apps.",
+   "quote": "The interactionC.db database certainly does not get as much as attention as its CoreDuet partner in crime, knowledgeC.db.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://belkasoft.com/knowledgec-database-forensics-with-belkasoft",
+   "title": "KnowledgeC Database Forensics: A Comprehensive Guide",
+   "site": "Belkasoft",
+   "date": null,
+   "adds": "Covers what the CoreDuet knowledge database holds, and the move to Biome. The vendor sells forensic tools.",
+   "quote": "system context database in the /private/var/db/CoreDuet/Knowledge directory",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2018/07/25/i-know-what-you-did-last-month-a-new-artifact-of-execution-on-macos-10-13/",
+   "title": "I Know What You Did Last Month: a New Artifact of Execution on macOS 10.13",
+   "site": "Michael Tsai",
+   "date": "2018-07-25",
+   "adds": "Collects early research on CoreDuet records of the programs that ran on a Mac.",
+   "quote": "located in the /private/var/db/CoreDuet/Knowledge directory",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "alwaysonexclavesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Provides hosts for AlwaysOnExclaves, according to its man page. Exclaves are runtimes that Apple keeps separate from the rest of the system.",
+ "summary_basis": "documented",
+ "role": "It is a root daemon that launchd keeps alive, and it offers the Mach service com.apple.alwaysonexclaves. Its conclave-host entitlement suggests that it is the normal macOS side of one or more conclaves. Apple describes a conclave as isolated address spaces, called ExclaveKits, grouped together with a Darwin daemon. Apple's man page does not say which exclaves it hosts or which features use them, and says users should not launch it manually.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Any conclave that it hosts would probably stop too. Apple says that when a conclave's daemon terminates, the kernel asks for its ExclaveKit address spaces to be torn down. The affected features are not known.",
+   "basis": "inferred",
+   "source_url": "https://security.apple.com/blog/secure-exclaves/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated December 18, 2024. The macOS version that first included it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://security.apple.com/blog/secure-exclaves/",
+   "title": "Secure Exclaves",
+   "site": "security.apple.com",
+   "date": "2026-11",
+   "adds": "Apple's background on exclaves, conclaves and their daemons. It does not name this process.",
+   "quote": "ExclaveKits, dynamic-lifetime address spaces that are grouped together with a Darwin daemon and form a conclave",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

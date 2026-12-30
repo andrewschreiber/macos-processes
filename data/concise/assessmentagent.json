@@ -1,0 +1,45 @@
+{
+ "slug": "assessmentagent",
+ "pairs": [
+  [
+   "Coordinates Assessment Mode, the locked-down state that testing apps use on a Mac during an exam. It supports the apps that use this mode.",
+   "Coordinates Assessment Mode, the locked-down state that testing apps use on a Mac during an exam."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and is kept alive, so its presence alone does not mean that a test is running. Testing apps start a session through Apple's Automatic Assessment Configuration framework. In a developer's error log, that framework tries to reach the service com.apple.assessmentagent when it turns the mode on. Its entitlements cover screen capture, Siri suppression and media commands, which probably relate to the features that the mode restricts.",
+   "This launchd agent is kept alive for the logged-in user, so its presence alone does not mean that a test is running. Apps start sessions through Apple's Automatic Assessment Configuration framework, and the agent's entitlements cover screen capture, Siri suppression and media commands, probably for the features that the mode restricts."
+  ],
+  [
+   "During a session, Apple lists the Dock, Mission Control, notifications, screenshots, screen sharing, Siri and Dictation among the disabled features. Their loss during a test is expected. On macOS 27, a testing app can choose to keep the menu bar available.",
+   "During a session, Apple lists the Dock, Mission Control, notifications, screenshots, screen sharing, Siri and Dictation among the disabled features. On macOS 27, a testing app can keep the menu bar available."
+  ],
+  [
+   "Probably when a testing app starts or ends an assessment session, because system features are then turned off or restored.",
+   "Probably when an assessment session starts or ends, because system features are then turned off or restored."
+  ],
+  [
+   "For app developers: if a session fails with error 4097 naming com.apple.assessmentagent, check the app's capabilities. One developer had only the EDU Assessment Mode capability and fixed the error by adding others.",
+   "For app developers: if a session fails with error 4097 naming com.apple.assessmentagent, check the app's capabilities. One developer had only EDU Assessment Mode and fixed the error by adding others."
+  ],
+  [
+   "If a testing app cannot start its session, check whether another app already has one open, and end that session in its own app. The system allows only one active session at a time.",
+   "If a testing app cannot start its session, check whether another app has one open and end it there. The system allows only one active session at a time."
+  ],
+  [
+   "Ending the other session ends the protection of any test that is still in progress there.",
+   "Ends the protection of any test still in progress there."
+  ],
+  [
+   "Testing apps can fail to start an assessment session. A developer's log shows activation failing when the connection to com.apple.assessmentagent failed.",
+   "Testing apps can fail to start a session, as in a developer's log where the connection to com.apple.assessmentagent failed."
+  ],
+  [
+   "Apple's full list of Mac features that assessment mode disables. It does not name the process.",
+   "Apple's full list of disabled Mac features. It does not name the process."
+  ],
+  [
+   "Explains how an app begins and ends a session and handles interruptions. It does not name the process.",
+   "Explains how an app begins and ends a session and handles interruptions, without naming the process."
+  ]
+ ]
+}

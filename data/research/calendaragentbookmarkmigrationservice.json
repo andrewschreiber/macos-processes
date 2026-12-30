@@ -1,0 +1,35 @@
+{
+ "slug": "calendaragentbookmarkmigrationservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Moves saved file bookmarks from an older Calendar background agent to its replacement. It is used at a user's first login after an update from an older macOS.",
+ "summary_basis": "documented",
+ "role": "It is a per-user launchd agent that offers one Mach service under its own name. It sits inside Apple's private CalendarMigration framework and runs in the app sandbox with access to calendar data. Its code signing identifier is com.apple.CalendarAgent, so security tools may show that identifier instead of the file name. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Calendar"
+ ],
+ "busy": [
+  {
+   "trigger": "A user's first login after updating from an older macOS build, when it migrates saved file bookmarks.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/CalendarAgentBookmarkMigrationService.8.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "File bookmarks saved by the older agent would probably not carry over to its replacement after a macOS update.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated July 17, 2022.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "setstoreupdateservice",
+ "pairs": [
+  [
+   "Reported to be an XPC service in Apple's private CascadeSets framework. It receives items that apps donate for Spotlight and Siri suggestions.",
+   "Reportedly an XPC service in Apple's private CascadeSets framework that receives items apps donate for Spotlight and Siri suggestions."
+  ],
+  [
+   "A September 2026 analysis on macOS 27.0 describes it as part of Biome, Apple's on-device store of behavioral data. In that analysis, apps reached it when they donated App Intents entities to Spotlight. It has no launchd job of its own and sits inside the CascadeSets framework bundle. Apple does not appear to document it publicly.",
+   "A September 2026 analysis on macOS 27.0 describes it as part of Biome, Apple's on-device store of behavioral data, reached when apps donated App Intents entities to Spotlight. It has no launchd job of its own, and Apple does not appear to document it publicly."
+  ],
+  [
+   "An entitlement database lists the same executable name in iOS 18. Users reported many copies running on Macs in September 2026, and one of them was on macOS 27.0.",
+   "An entitlement database lists the same executable name in iOS 18. In September 2026, users reported many copies running on Macs, one of them on macOS 27.0."
+  ],
+  [
+   "Many copies do not prove heavy load. One macOS 27.0 user counted sixteen copies of a few megabytes each and found that Biome was not the main cause of the slowdown. Log lines with \\\"Refusing connection from\\\" name the app whose donation was refused.",
+   "Many copies do not prove heavy load. One macOS 27.0 user counted sixteen copies of a few megabytes each and found that Biome was not the main cause of the slowdown."
+  ],
+  [
+   "An app donates items to Spotlight very often. On macOS 27.0, Ghostty donated again on every tab title change, and AI coding agents with animated titles caused a constant stream.",
+   "An app donates items to Spotlight very often. On macOS 27.0, Ghostty donated on every tab title change, so AI coding agents with animated titles caused a constant stream."
+  ],
+  [
+   "Search the system log for \"Refusing connection from\" with /usr/bin/log show. The matching lines name the app that keeps donating.",
+   "Search the system log for \"Refusing connection from\" with /usr/bin/log show to find the app that keeps donating."
+  ],
+  [
+   "This only reads the log. It finds the app but does not stop the refusals.",
+   "Only reads the log; does not stop the refusals."
+  ],
+  [
+   "If you run AI coding agents in Ghostty, stop them from animating the tab title. For Codex, set terminal_title to [\"project\"]. For Claude Code, set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1.",
+   "Stop AI coding agents in Ghostty from animating the tab title. For Codex, set terminal_title to [\"project\"]; for Claude Code, set CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1."
+  ],
+  [
+   "Tab titles show less about what the agent is doing. The author says the Claude Code variable is not in its public docs and applies only to new sessions. Donations fell but did not stop.",
+   "Tab titles show less about the agent. The author says the Claude Code variable is not in its public docs and applies only to new sessions. Donations fell but did not stop."
+  ],
+  [
+   "Every tab shows the same title, so tabs are harder to tell apart.",
+   "Tabs are harder to tell apart."
+  ],
+  [
+   "Traces the refused donations with logs and counts, and compares several workarounds.",
+   "Traces the refused donations with logs and compares several workarounds."
+  ],
+  [
+   "Lists the iOS 18 entitlement values, including the Biome and Cascade services it may look up.",
+   "Lists the iOS 18 entitlements, including the Biome and Cascade services it may look up."
+  ]
+ ]
+}

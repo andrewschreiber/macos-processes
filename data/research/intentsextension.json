@@ -1,0 +1,31 @@
+{
+ "slug": "intentsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the choices shown when you edit a Calendar widget, such as which calendars it can display. It is an extension inside Apple's private CalendarWidget framework.",
+ "summary_basis": "inferred",
+ "role": "The process is an app extension that links Apple's Intents and EventKit frameworks. It runs in the App Sandbox and has entitlements for calendar and contacts data. Apple says that dynamic options for a widget setting once required a separate Intents extension, which fits this bundle. No public page was found that describes this exact process. Other apps can ship extensions with a similar name, so check the full path and signing identifier.",
+ "features": [
+  "Calendar widgets",
+  "Edit Widget panel",
+  "Calendar app"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The options in the Edit panel of a Calendar widget may be missing or fail to load.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

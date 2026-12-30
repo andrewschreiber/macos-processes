@@ -1,0 +1,54 @@
+{
+ "slug": "statuskitagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sends and receives status updates for Apple's private StatusKit framework. Forensic research links that framework to Focus status sharing, which tells contacts you have silenced notifications.",
+ "summary_basis": "reported",
+ "role": "Its man page calls it the agent backing the StatusKit framework. It runs as the logged-in user, and launchd registers separate services for publishing statuses, subscribing to them and presence. The man page says users should not launch it manually. Apple does not say publicly which features use it.",
+ "features": [
+  "Focus status sharing"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Focus > Focus status > turn off Share Focus status. This stops sharing your Focus status. No source says that it stops the process.",
+ "breaks": [
+  {
+   "what": "Sharing your Focus status with contacts, and seeing theirs, would probably stop updating.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "Library/StatusKit/database/",
+   "note": "Holds statuskit-*.db files with sharing invitations, invited users and statuses. Documented from an iOS 17 iPhone. The location on a Mac is not confirmed.",
+   "source_url": "https://github.com/abrignoni/iLEAPP/pull/3017"
+  },
+  {
+   "path": "$TMPDIR/StatusKitAgent",
+   "note": "Per-app temporary folder. macOS protects it, so cleanup scripts that try to remove it get \"Operation not permitted\".",
+   "source_url": "https://github.com/kzarzycki/agent-skills/issues/4692"
+  }
+ ],
+ "network": "Its launchd services and entitlements point to Apple's push notification service, iCloud (CloudKit) and Apple's identity and messaging service (IDS). These probably carry status updates and sharing keys. No source lists the exact hosts.",
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 12.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/abrignoni/iLEAPP/pull/3017",
+   "title": "StatusKit: Focus status sharing invitations, invited users and statuses",
+   "site": "GitHub (iLEAPP)",
+   "date": "2026-12-03",
+   "adds": "Shows which records the StatusKit databases keep on an iPhone, and what those records cannot prove.",
+   "quote": "StatusKit: Focus status sharing invitations, invited users and statuses",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "diskimagesiod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles reading and writing for attached disk images, such as an opened .dmg file. It is part of Apple's DiskImages2 framework.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it manages attached disk images and that users should not run it manually. launchd defines three jobs for it. Two run as the _diskimagesiod account, and the third (com.apple.diskimagesiod.spb) runs as root. A 2022 test by Howard Oakley found that an older process, diskimages-helper, sometimes did the disk image writing instead.",
+ "features": [
+  "Disk images (.dmg, sparse image, sparse bundle)",
+  "Finder, when it opens a disk image",
+  "hdiutil",
+  "Time Machine backups stored in a sparse bundle",
+  "Xcode simulators"
+ ],
+ "busy": [
+  {
+   "trigger": "Heavy reads or writes on an attached disk image. In a 2022 test it used multiple cores and as many as 17 threads.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/"
+  },
+  {
+   "trigger": "Time Machine backups. A user on macOS 15.5 who backed up to a sparse bundle on a Time Capsule saw over 750% CPU for a while. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/time-machine-and-cpu-cycles/31485"
+  },
+  {
+   "trigger": "Xcode simulators. A developer on macOS 14.5 reported more than 30 diskimagesiod processes while running tests on iOS 17 simulators.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/756767"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run \"hdiutil info\" in Terminal to list the attached disk images. This shows which images could be behind the activity.",
+   "risk": "None. The command only displays information.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html"
+  },
+  {
+   "step": "Eject an image you no longer need in Finder, or run \"hdiutil detach\" with its device name.",
+   "risk": "Apps lose access to files on that image. The -force option ignores open files, so unsaved data can be lost. Do not detach a Time Machine image during a backup.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Disk images that it serves would probably fail to attach, or stop responding if already attached.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Time Machine backups stored in a sparse bundle would probably fail, because that disk image must be mounted on the Mac.",
+   "basis": "inferred",
+   "source_url": "https://mjtsai.com/blog/2024/10/22/time-machine-in-sequoia/"
+  }
+ ],
+ "files": [],
+ "network": "It has the network client entitlement and links CFNetwork, so it is allowed to make outgoing connections. No source found says what it connects to.",
+ "mdm": [],
+ "history": "Its man page is dated October 8, 2019.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.tidbits.com/t/time-machine-and-cpu-cycles/31485",
+   "title": "Time Machine and CPU cycles",
+   "site": "TidBITS Talk",
+   "date": "2025-07-13",
+   "adds": "Follows CPU use across several Time Machine backups to a Time Capsule. Posters suspect the Time Capsule but do not prove it.",
+   "quote": "diskimagesiod took over 750% CPU for a while.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/",
+   "title": "Dismal write performance of Disk Images",
+   "site": "The Eclectic Light Company",
+   "date": "2022-07-07",
+   "adds": "Measures disk image write speeds and compares diskimagesiod with diskimages-helper on macOS 12.4 and a Ventura beta.",
+   "quote": "can use multiple cores, and higher CPU %, with as many as 17 threads.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/tonimelisma/Otos/pull/98",
+   "title": "chore: pause the simulator's disk image daemon while CI captures the app",
+   "site": "GitHub",
+   "date": "2026-12-13",
+   "adds": "Shows log lines from a CI run where the simulator's disk image daemon ejects a disk and diskimagesiod then shuts down.",
+   "quote": "diskimagesiod IO daemon of disk15 is shutting down",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2024/10/22/time-machine-in-sequoia/",
+   "title": "Time Machine in Sequoia",
+   "site": "Michael Tsai Blog",
+   "date": "2024-10-22",
+   "adds": "Collects Time Machine problems in macOS 15, with one report of high diskimagesiod CPU use on an M1 Max MacBook Pro.",
+   "quote": "The process \"diskimagesiod\" was using 800% CPU.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

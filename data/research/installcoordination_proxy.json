@@ -1,0 +1,60 @@
+{
+ "slug": "installcoordination_proxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Lets another device or a connected host query app install records, and send app installs, over Apple's RemoteXPC connection.",
+ "summary_basis": "reported",
+ "role": "It is part of Apple's private InstallCoordination framework and runs as the _installcoordinationd user. The developer of pymobiledevice3 reports that its remote service returns an app's LaunchServices install record, including the install path and a persistent identifier. The same developer says the binary is shared with iOS, but the macOS version identifies apps by path instead of bundle ID. Its entitlements also cover uninstalling apps, though no source found describes when a Mac uses it.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Probably a remote app install: the app payload is streamed to this service through a separate file transfer.",
+   "basis": "inferred",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/1823"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably remote app installs and install record queries that go through this service.",
+   "basis": "inferred",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/1823"
+  }
+ ],
+ "files": [],
+ "network": "On iOS, the service is offered to a connected host over RemoteXPC as com.apple.remote.installcoordination_proxy. A published iOS 18 beta service list shows that callers need the entitlement com.apple.private.InstallCoordinationRemote. No source found describes its connections on a Mac.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1823",
+   "title": "pymobiledevice3 pull request #1823",
+   "site": "GitHub",
+   "date": "2026-08-07",
+   "adds": "Describes the service's requests and replies, and how the macOS and iOS versions differ.",
+   "quote": "com.apple.remote.installcoordination_proxy exposes the LaunchServices install record for an application",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "title": "RemoteXPC notes in pymobiledevice3",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains RemoteXPC and lists this service, with its required entitlement, in an iOS 18 beta handshake.",
+   "quote": "com.apple.remote.installcoordination_proxy",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

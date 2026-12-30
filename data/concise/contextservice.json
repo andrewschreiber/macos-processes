@@ -1,0 +1,13 @@
+{
+ "slug": "contextservice",
+ "pairs": [
+  [
+   "Probably a Siri helper that analyzes text for Apple's private ContextKit framework, picking out things like language, dates and topics. Apple does not document it.",
+   "Probably a Siri helper that analyzes text, such as language, dates and topics, for Apple's private ContextKit framework. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside the private ContextKit framework, and its signing identifier is com.apple.siri.context.service. It has no launchd job of its own, so it probably starts when another process asks ContextKit for work. It links the NaturalLanguage and DataDetectorsCore frameworks, which suggests that it analyzes text. Its entitlements mention Apple's downloadable assets and proactive event tracking, but no public source found explains how it uses them.",
+   "This XPC service (signing identifier com.apple.siri.context.service) has no launchd job, so it probably starts when another process asks ContextKit for work. It links NaturalLanguage and DataDetectorsCore, which suggests text analysis, and its entitlements mention Apple's downloadable assets and proactive event tracking, but no public source found explains their use."
+  ]
+ ]
+}

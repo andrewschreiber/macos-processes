@@ -1,0 +1,87 @@
+{
+ "slug": "vdcassistant",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If apps report no camera, quit all apps that use the camera, then run: sudo killall VDCAssistant. Users report that the process starts again by itself. Risk: Any video capture through this process stops. Users say the camera problem can return later. It may not help if another process handles your camera.",
+   "url": "https://discussions.apple.com/thread/252707066",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also on a second try with a query string. That page does not mention VDCAssistant or killall, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "On macOS 10.14, an OBS user saw external cameras disappear for about a minute after killing it, until it restarted.",
+   "url": "https://obsproject.com/forum/threads/vdcassistant-and-obs.123991/",
+   "verdict": "supported",
+   "why": "The poster, on Mojave 10.14.2, says that killing the process while running OBS makes the external cameras disappear for a minute before it restarts automatically and the cameras come back.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCamera: When set to false in a Restrictions profile (com.apple.applicationaccess), the system disables the camera. It controls the camera, not this process by name. Available on macOS 10.11 and later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The allowCamera entry says that when false, the system disables the camera. macOS support is listed as introduced in 10.11. The key concerns the camera and names no process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"No webcam is detected after updating to macOS 12.0.1\" (2021-10-27) is about this process (score 1/2). Logs and a confirmed fix for a USB webcam that Monterey rejected. Shows two different Apple camera processes at work. Quote: I noticed VDCAssistant binds under certain configurations, uvcassistantextension binds under other circumstances.",
+   "url": "https://github.com/showmewebcam/showmewebcam/issues/164",
+   "verdict": "supported",
+   "why": "Title and date match. The issue has logs, a gadget configuration fix confirmed on macOS 12.0.1, and the quoted sentence about VDCAssistant and uvcassistantextension.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Camera on and off detection script, with comments\" (null) is about this process (score 1/2). Comments show log filters that reveal when a camera turns on, including a variant for macOS Monterey. Quote: \"VDCAssistant_Power_State\" = On",
+   "url": "https://gist.github.com/jptoto/3b2197dd652ef13bd7f3cab0f2152b19",
+   "verdict": "overstated",
+   "why": "The quote and the Monterey log filter are in the comments, but VDCAssistant appears only as a prefix in log keys. The Monterey filter reads the com.apple.UVCExtension subsystem, so the page is not about this process. The page title is \"Catch camera event\".",
+   "fix": "Script that detects camera events. Comments give a Monterey log filter whose output includes VDCAssistant power state keys.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"VDCAssistant and OBS\" (2020-06-06) is about this process (score 2/2). One user describes what happens to external cameras when the process is killed. The system is a hackintosh. Quote: VDCassistant is related to built in cameras and progs like facetime",
+   "url": "https://obsproject.com/forum/threads/vdcassistant-and-obs.123991/",
+   "verdict": "supported",
+   "why": "The post dated June 6, 2020 is about VDCAssistant, contains the quoted words, describes the effect of killing it on external cameras, and says the system is a hackintosh. The quote omits the poster's hedge, \"from the little I can find online\".",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

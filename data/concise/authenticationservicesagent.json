@@ -1,0 +1,53 @@
+{
+ "slug": "authenticationservicesagent",
+ "pairs": [
+  [
+   "Retrieves credentials, such as passwords and passkeys, when an app or browser asks to sign you in through Apple's AuthenticationServices API.",
+   "Retrieves credentials, such as passwords and passkeys, when an app or browser requests sign-in through Apple's AuthenticationServices API."
+  ],
+  [
+   "It is a launch agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Its launchd job also registers services named for AutoFill, verification codes, credential updates, credential exchange, credential sharing groups and FileVault recovery keys. Logs in browser bug reports show it accepting passkey requests from third-party browsers and creating the sign-in panel.",
+   "This launch agent runs as the logged-in user, and its man page says it has no configuration options and should not be run manually. Its launchd job also registers services named for AutoFill, verification codes, credential updates, credential exchange, credential sharing groups and FileVault recovery keys."
+  ],
+  [
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys. This turns off AutoFill. No source says that it stops the agent.",
+   "System Settings > General > AutoFill & Passwords > AutoFill Passwords and Passkeys turns off AutoFill. No source says that it stops the agent."
+  ],
+  [
+   "In 2024 a user saw the separate Safari Technology Preview copy (AuthenticationServicesAgent-STP) use 120% CPU or more after a Bitwarden extension call. It kept running until force quit. This was Technology Preview 201 on macOS 14.6.1.",
+   "In 2024 a user saw the Safari Technology Preview 201 copy (AuthenticationServicesAgent-STP) on macOS 14.6.1 use 120% CPU or more after a Bitwarden extension call, until force quit."
+  ],
+  [
+   "If the passkey sheet never appears in Zigzag, update the browser. The maintainer says 0.9.3 beta 3 has the fix for the stuck passkey agent, and the reporter confirmed that it works.",
+   "If the passkey sheet never appears in Zigzag, update the browser. The maintainer says 0.9.3 beta 3 fixes the stuck agent, and the reporter confirmed it."
+  ],
+  [
+   "The confirmed fix is for Zigzag only. Other browsers may need their own fix.",
+   "Confirmed for Zigzag only; other browsers may need their own fix."
+  ],
+  [
+   "Logging out closes your apps. Ending the agent probably cancels any sign-in or AutoFill in progress. The problem can return on the next page that offers passkey autofill.",
+   "Logging out closes your apps. Ending the agent probably cancels any sign-in or AutoFill in progress. The problem can return on the next page offering passkey autofill."
+  ],
+  [
+   "Apps that request sign-in credentials through the AuthenticationServices API would not get them.",
+   "Apps that use the AuthenticationServices API would not get sign-in credentials."
+  ],
+  [
+   "When the agent holds a stuck request, later passkey requests from the same third-party browser fail and no passkey sheet appears.",
+   "When a request is stuck, later passkey requests from the same third-party browser fail and no passkey sheet appears."
+  ],
+  [
+   "Restrictions payload (com.apple.applicationaccess), macOS 10.14 and later. If false, the system no longer prompts the user to use a saved password in Safari or in apps.",
+   "Restrictions payload (com.apple.applicationaccess), macOS 10.14 and later. If false, the system stops prompting to use saved passwords in Safari or apps."
+  ],
+  [
+   "Covers the Safari Technology Preview copy of the agent. The bug was passed to the responsible Apple team.",
+   "Covers the Safari Technology Preview copy; the bug was passed to the responsible Apple team."
+  ],
+  [
+   "Steps and versions for the high CPU report on the Technology Preview copy. Closed without a fix.",
+   "Steps and versions for the Technology Preview high CPU report, closed without a fix."
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "imagethumbnailextension",
+ "pairs": [
+  [
+   "Makes the small preview pictures (thumbnails) of image files, including camera RAW photos, that Finder shows in place of generic icons.",
+   "Makes the thumbnails of image files, including camera RAW photos, that Finder shows in place of generic icons."
+  ],
+  [
+   "It is an app extension that ships with macOS and belongs to the Quick Look thumbnail system. A published log shows its identifier as the generator in a thumbnail request for a JPEG file, queued by QuickLookThumbnailingDaemon after the cache lookup failed. Its entitlements include a private one for RAW images, and it links Apple's ImageIO and CoreSVG frameworks. It has no launchd job, so it probably starts only when a thumbnail is requested.",
+   "This app extension ships with macOS as part of Quick Look, links ImageIO and CoreSVG, and has a private entitlement for RAW images; a published log shows QuickLookThumbnailingDaemon queuing its request for a JPEG file after the cache lookup failed. It has no launchd job, so it probably starts only when a thumbnail is requested."
+  ],
+  [
+   "Finder > View > Show View Options > uncheck Show icon preview. Use as Defaults applies it more widely, but folders with their own view settings may keep previews. This stops Finder icon previews only.",
+   "Finder > View > Show View Options > uncheck Show icon preview. Use as Defaults applies it more widely, but folders with their own view settings may keep previews. This affects Finder icons only."
+  ],
+  [
+   "Canon CR3 RAW photos shot with the HDR PQ option. Users on macOS 15 report that it keeps several performance cores busy and may produce no thumbnail.",
+   "Canon CR3 RAW photos shot with HDR PQ. Users on macOS 15 report several busy performance cores and possibly no thumbnail."
+  ],
+  [
+   "Opening a folder with many images that have no cached thumbnails yet.",
+   "Opening a folder with many images that lack cached thumbnails."
+  ],
+  [
+   "If you are on an early macOS 15 release, update to 15.5 or later. The user with the DNG problem says the CPU and memory spike stopped with 15.5.",
+   "On an early macOS 15 release, update to 15.5 or later. The user with the DNG problem says this stopped the CPU and memory spike."
+  ],
+  [
+   "The fix may be partial. The same user still saw some black DNG thumbnails, and another user reported that CR3 HDR PQ files still failed on 15.5.",
+   "May be partial: the same user still saw some black DNG thumbnails, and another reported that CR3 HDR PQ files still failed on 15.5."
+  ],
+  [
+   "New photos lose the HDR PQ option. Photos you already took do not change.",
+   "New photos lose HDR PQ; existing photos do not change."
+  ],
+  [
+   "Open the folder that triggers it, choose View > Show View Options in Finder, and uncheck Show icon preview.",
+   "Open the triggering folder in Finder, choose View > Show View Options, and uncheck Show icon preview."
+  ],
+  [
+   "Image files in that folder show generic icons instead of thumbnails.",
+   "Images in that folder show generic icons."
+  ],
+  [
+   "Reset the Quick Look caches with the command qlmanage -r in Terminal.",
+   "Reset the Quick Look caches by running qlmanage -r in Terminal."
+  ],
+  [
+   "Thumbnail generation might be slow for a while.",
+   "Thumbnails might be slow for a while."
+  ],
+  [
+   "New image files would probably show generic icons in Finder, because no thumbnail is made for them.",
+   "New image files would probably show generic icons in Finder."
+  ],
+  [
+   "Users trace the CPU load to CR3 files shot with HDR PQ and compare workarounds.",
+   "Users trace the CPU load to CR3 HDR PQ files and compare workarounds."
+  ],
+  [
+   "Discusses missing CR3 thumbnails and a suspected link to HEVC previews inside the files.",
+   "Discusses missing CR3 thumbnails and a suspected link to embedded HEVC previews."
+  ],
+  [
+   "Shows how to follow a thumbnail request in the log and find where it fails.",
+   "Shows how to trace a thumbnail request in the log and find where it fails."
+  ]
+ ]
+}

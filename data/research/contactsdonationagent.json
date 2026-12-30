@@ -1,0 +1,31 @@
+{
+ "slug": "contactsdonationagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps track of recently used email addresses, phone numbers and locations, so Maps, Messages and other apps can offer them again without a saved contact.",
+ "summary_basis": "documented",
+ "role": "It is an Apple launchd agent that runs as the logged-in user, not as root. It sits in the private ContactsDonation framework and offers two Mach services, one for the agent and one for maintenance. It runs in the app sandbox, and its entitlements include access to the address book and to the accounts on the Mac. Its man page says it is not meant to be started by hand.",
+ "features": [
+  "Maps",
+  "Messages",
+  "Recently used addresses, phone numbers and locations"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Maps, Messages and other apps would probably stop offering recently used addresses, phone numbers and locations that are not in Contacts.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated January 1, 2017.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

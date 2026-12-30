@@ -1,0 +1,101 @@
+{
+ "slug": "cupsd",
+ "pairs": [
+  [
+   "The print scheduler of macOS. It accepts print jobs, keeps the printer queues, and runs the programs that prepare each job and send it to the printer.",
+   "The macOS print scheduler accepts jobs, keeps printer queues, and runs the programs that prepare and send each job."
+  ],
+  [
+   "cupsd is the server part of CUPS, the printing system in macOS. It uses the Internet Printing Protocol, version 2.1. launchd runs it as root under the job org.cups.cupsd. It can start on demand and quit after a period of inactivity. Its presence alone does not mean that something is printing. For each job, CUPS picks and runs the needed filters, printer drivers and backends.",
+   "launchd runs this server part of CUPS as root under the job org.cups.cupsd, using Internet Printing Protocol 2.1. It can start on demand and quit after inactivity, so its presence alone does not mean that something is printing."
+  ],
+  [
+   "In macOS 14.4, a change affected the ability of PaperCut software to restart CUPS. In macOS 26.2, a security fix gave cupsd a fixed configuration: it ignores cups-files.conf and always uses the strict sandbox, according to an Apple engineer.",
+   "A change in macOS 14.4 affected the ability of PaperCut software to restart CUPS. A security fix in macOS 26.2 gave cupsd a fixed configuration: it ignores cups-files.conf and always uses the strict sandbox, according to an Apple engineer."
+  ],
+  [
+   "In a macOS cupsd.conf published by Microsoft, cupsd listens only on localhost port 631 and on the local socket /private/var/run/cupsd. Shared printers are advertised on the local network through DNS-SD. Jobs for network printers go out through CUPS backends.",
+   "In a macOS cupsd.conf published by Microsoft, cupsd listens only on localhost port 631 and the local socket /private/var/run/cupsd. Shared printers are advertised locally through DNS-SD, and jobs for network printers go out through CUPS backends."
+  ],
+  [
+   "A print job is stuck in a queue. Users of older Mac systems saw high CPU use that ended when they deleted the stuck job.",
+   "A print job is stuck. Users of older Mac systems saw high CPU use that ended when they deleted it."
+  ],
+  [
+   "A job is waiting for a printer that the Mac cannot find. One user reported that cupsd calmed down after the pending jobs were deleted.",
+   "A job is waiting for a printer that the Mac cannot find. One user reported that deleting pending jobs calmed cupsd down."
+  ],
+  [
+   "Open the queue of each printer in Printers & Scanners and delete jobs that are stuck or waiting.",
+   "Open each printer's queue in Printers & Scanners and delete stuck or waiting jobs."
+  ],
+  [
+   "The deleted jobs do not print. You must print those documents again.",
+   "Deleted jobs must be printed again."
+  ],
+  [
+   "Look for errors in /var/log/cups/error_log.",
+   "Check /var/log/cups/error_log for errors."
+  ],
+  [
+   "Reading the log changes nothing.",
+   "Changes nothing."
+  ],
+  [
+   "As a last resort, reset the printing system: in System Settings > Printers & Scanners, Control-click the printer list and choose Reset Printing System.",
+   "As a last resort, Control-click the printer list in System Settings > Printers & Scanners and choose Reset Printing System."
+  ],
+  [
+   "This deletes all printers, the information about completed jobs, and all printer presets. You must add your printers again.",
+   "Deletes all printers, completed job information, and printer presets. You must add printers again."
+  ],
+  [
+   "If a print management product stopped working after the update to macOS 26.2, ask its vendor for a version that works in the strict CUPS sandbox.",
+   "If a print management product stopped working after the macOS 26.2 update, ask its vendor for a version that works in the strict CUPS sandbox."
+  ],
+  [
+   "Print tracking or control by that product can stay broken until the vendor updates it. An Apple engineer saw no configuration workaround.",
+   "Print tracking or control can stay broken until the vendor updates the product. An Apple engineer saw no configuration workaround."
+  ],
+  [
+   "Printing from apps, because cupsd is the scheduler that handles print jobs.",
+   "Printing from apps."
+  ],
+  [
+   "Sharing this Mac's printers with other computers.",
+   "Sharing this Mac's printers."
+  ],
+  [
+   "Adding, changing or deleting printers probably fails, because the cupsd configuration holds their access rules.",
+   "Adding, changing or deleting printers probably fails, because the cupsd configuration holds the access rules."
+  ],
+  [
+   "Main configuration file: listening addresses, printer sharing, and who may manage printers and jobs.",
+   "Main configuration: listening addresses, printer sharing, and who may manage printers and jobs."
+  ],
+  [
+   "Paths, log and sandbox settings. An Apple engineer says cupsd ignores this file since macOS 26.2.",
+   "Paths, log and sandbox settings. Ignored since macOS 26.2, says an Apple engineer."
+  ],
+  [
+   "Default error log of the scheduler.",
+   "Default scheduler error log."
+  ],
+  [
+   "A list of printers that the profile configures. Removing the profile does not automatically remove the printers.",
+   "Configures a list of printers. Removing the profile does not automatically remove them."
+  ],
+  [
+   "Sets a default printer for the user.",
+   "Sets the user's default printer."
+  ],
+  [
+   "Shows a full macOS cupsd.conf and the rule that decides who may add printers.",
+   "Shows a full macOS cupsd.conf, including the rule for who may add printers."
+  ],
+  [
+   "For PaperCut admins: new print queues are not tracked after macOS 14.4, because PaperCut cannot restart CUPS. Includes workarounds.",
+   "For PaperCut admins: workarounds for new print queues not being tracked after macOS 14.4, because PaperCut cannot restart CUPS."
+  ]
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "ampdevicediscoveryagent",
+ "pairs": [
+  [
+   "Discovers iPhones, iPads and iPods attached to the Mac, for the logged-in user. It is part of the system that lets Finder show and sync those devices.",
+   "Discovers iPhones, iPads and iPods attached to the Mac, so that Finder can show and sync them."
+  ],
+  [
+   "Apple's man page calls it a per-user daemon that discovers attached iOS and iPod devices. It has no configuration options, and users should not run it by hand. One technical blog says it works alongside AMPDevicesAgent, which handles the sync itself, and that it also finds devices over Wi-Fi when that option is on in Finder. launchd runs it as the logged-in user, and it offers Mach services that other processes can connect to.",
+   "Apple's man page calls it a per-user daemon with no configuration options that users should not run by hand. launchd runs it as the logged-in user, and it offers Mach services to other processes."
+  ],
+  [
+   "The man page is dated December 6, 2018. A 2019 article describes its companion, AMPDevicesAgent, as new in macOS Catalina, when device sync moved from iTunes to Finder.",
+   "The man page is dated December 6, 2018. A 2019 article calls its companion, AMPDevicesAgent, new in macOS Catalina, when device sync moved from iTunes to Finder."
+  ],
+  [
+   "A log entry about a device disconnect can simply mean that an iPhone or other device left the Wi-Fi connection, according to one technical blog. It does not by itself point to a problem with an external drive.",
+   "According to one technical blog, a device disconnect log entry can simply mean that a device left Wi-Fi. It does not by itself point to an external drive problem."
+  ],
+  [
+   "Wi-Fi discovery only, per device: Finder > select the device > General > clear \\\"Show this [device] when on Wi-Fi\\\" > Apply. Devices connected by USB still appear.",
+   "Wi-Fi discovery only, per device: Finder > select the device > General > clear \\\"Show this [device] when on Wi-Fi\\\" > Apply. USB devices still appear."
+  ],
+  [
+   "One technical blog says it finds devices on the local Wi-Fi network when the Finder Wi-Fi option is on. Its entitlements also allow outgoing network connections, but no source found lists the servers it contacts.",
+   "One technical blog says it finds devices on local Wi-Fi when the Finder option is on. Its entitlements also allow outgoing connections, but no source found lists the servers."
+  ],
+  [
+   "An iPhone, iPad or iPod is attached to the Mac, which is the event this process looks for.",
+   "An iPhone, iPad or iPod is attached to the Mac."
+  ],
+  [
+   "Devices that come and go on Wi-Fi. The author of one blog read a log entry from this process as a wireless disconnect of an iPhone or other device.",
+   "Devices come and go on Wi-Fi. One blog author read a log entry from this process as a wireless disconnect."
+  ],
+  [
+   "Failed startup of its device listener. One Big Sur log shows the same three errors about every five seconds.",
+   "Its device listener fails to start. One Big Sur log shows the same three errors about every five seconds."
+  ],
+  [
+   "If the log entries come from Wi-Fi devices, connect each device, select it in Finder, click General, clear \"Show this [device] when on Wi-Fi\", then click Apply. This may not stop every log entry.",
+   "If the log entries come from Wi-Fi devices, connect each one, select it in Finder, click General, clear \"Show this [device] when on Wi-Fi\", then click Apply. This may not stop every entry."
+  ],
+  [
+   "The device no longer syncs over Wi-Fi. You need a cable to sync it with Finder.",
+   "No Wi-Fi sync; Finder sync needs a cable."
+  ],
+  [
+   "Finder would probably stop noticing iPhones, iPads and iPods that you connect.",
+   "Finder would probably stop noticing connected iPhones, iPads and iPods."
+  ],
+  [
+   "Sync and local backup through Finder would probably fail, because the device must be found first.",
+   "Finder sync and local backup would probably fail, because the device must be found first."
+  ],
+  [
+   "Shows the exact errors when the agent cannot start its device listener. The thread has no replies and no fix.",
+   "Shows the exact errors when the device listener cannot start. The thread has no replies or fix."
+  ],
+  [
+   "A user report of repeated log entries from this process on Ventura.",
+   "A user reports repeated log entries on Ventura."
+  ],
+  [
+   "Another user report of this process filling the system log.",
+   "Another user reports it filling the system log."
+  ],
+  [
+   "A user asks how to silence repeated device disconnect entries in Console.",
+   "A user asks how to silence repeated disconnect entries in Console."
+  ]
+ ]
+}

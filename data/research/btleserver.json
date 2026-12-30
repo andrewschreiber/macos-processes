@@ -1,0 +1,115 @@
+{
+ "slug": "btleserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles Bluetooth Low Energy (LE) features on the Mac, according to its man page. Developers report that it passes input from Bluetooth LE keyboards, mice and remotes to macOS.",
+ "summary_basis": "documented",
+ "role": "It is a root daemon started by the launchd job com.apple.BTServer.le. Its man page refers to a companion, BTLEServerAgent. Independent research on macOS 27.2.1 found that it takes over the input service of a Siri Remote, publishes it to macOS as virtual input devices, and hands the remote's audio only to Siri. Its launchd job also registers services for Bluetooth LE audio, logging, and accessory personalization.",
+ "features": [
+  "Bluetooth",
+  "Bluetooth LE keyboards, mice and remotes",
+  "Siri Remote paired with a Mac"
+ ],
+ "busy": [
+  {
+   "trigger": "A Bluetooth LE input device sends reports. The process checks the length of each report before macOS sees it.",
+   "basis": "reported",
+   "source_url": "https://github.com/zfdang/remote-buddy/blob/main/docs/g9n9n-btleserver-log-recovery-design.md"
+  },
+  {
+   "trigger": "The Siri button on a paired Siri Remote is pressed. The remote then sends 50 audio notifications per second, which this process receives.",
+   "basis": "reported",
+   "source_url": "https://github.com/TINKPA/siri-remote-mic/blob/main/research/FINDINGS.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Bluetooth LE remote is connected but its buttons do nothing, check the debug log for subsystem com.apple.bluetooth, category BTLEServer. A report that is logged but has no effect may have been dropped because its length does not match what the device declared.",
+   "risk": "This only diagnoses the problem. The log lines can contain raw button or key data, so take care when you share them. Some values may show as private.",
+   "basis": "reported",
+   "source_url": "https://github.com/zfdang/remote-buddy/blob/main/docs/g9n9n-btleserver-log-recovery-design.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Every Bluetooth LE device that it serves disconnects. The devices reconnect after launchd starts the process again.",
+   "basis": "reported",
+   "source_url": "https://github.com/TINKPA/siri-remote-mic"
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections. No source found says what it connects to or why.",
+ "mdm": [],
+ "history": "Its man page is dated March 7, 2016. No source found says which macOS version introduced it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/brightac/remote-buddy/issues/1",
+   "title": "G9N9N 0x011B 批次：report 2 被 BTLEServer 丢弃，普通按键全部收不到",
+   "site": "GitHub",
+   "date": "2026-11-18",
+   "adds": "Explains, in Chinese, why a paired remote's buttons do nothing: the firmware sends shorter reports than it declares.",
+   "quote": "BTLEServer: Updated input report for ID #2: {length = 2, bytes = 0x4200}",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/zfdang/remote-buddy/blob/main/docs/g9n9n-btleserver-log-recovery-design.md",
+   "title": "g9n9n-btleserver-log-recovery-design.md",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Describes, in Chinese, the report length check and the log lines that bluetoothd and BTLEServer write.",
+   "quote": "当 `BTLEServer` 收到输入报告后，会核对报告长度是否与设备 HID Report Map 描述符中对应 Report ID 声明的字节数一致",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/TINKPA/siri-remote-mic",
+   "title": "siri-remote-mic",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Research on how the process handles Siri Remote audio. The tool needs SIP disabled, and the page explains the risks.",
+   "quote": "On current macOS the remote's audio never reaches IOHID or CoreBluetooth: BTLEServer keeps it for Apple's Siri relay and drops it otherwise.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/zfdang/remote-buddy/issues/423",
+   "title": "[Bug]: G9N9N idle disconnect (reason 719) triggers ~8s connect/cancel polling loop that races with macOS BTLEServer on wake",
+   "site": "GitHub",
+   "date": "2026-12-10",
+   "adds": "Shows how an app's repeated connection attempts can collide with the process and drop a waking remote.",
+   "quote": "The repeated `connect` → 8s `cancel` loop competes with `BTLEServer` and causes wake-up collisions",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop",
+   "title": "SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri",
+   "site": "rambo.codes",
+   "date": "2022-10-25",
+   "adds": "Background on a fixed 2022 Siri audio flaw. On macOS it involved the companion BTLEServerAgent, not this daemon.",
+   "quote": "BTLEServerAgent did not have any entitlement checks or TCC prompts in place for its",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

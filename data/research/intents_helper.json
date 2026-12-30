@@ -1,0 +1,90 @@
+{
+ "slug": "intents_helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably does background work for Apple's Intents framework, such as finding the app extensions that offer actions to Siri and Shortcuts.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service stored inside Intents.framework, and no launchd job for it was found. Its entitlements cover intent extension discovery, access to the app registration (Launch Services) database, and Siri knowledge and context services. It also has read access to a service named appprotectiond. Apple does not appear to document this helper by name.",
+ "features": [
+  "Shortcuts",
+  "Siri"
+ ],
+ "busy": [
+  {
+   "trigger": "The Shortcuts app is running. Users reported high CPU use by intents_helper together with lsd, one of them on macOS 13.5.1.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255083034"
+  },
+  {
+   "trigger": "Old Adobe Flash files left in the Incompatible Software folder. One user linked these to the high CPU use. The cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255083034"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Quit the Shortcuts app and see if intents_helper and lsd calm down. One user said both processes went away after this and did not return when Shortcuts was reopened.",
+   "risk": "A shortcut that is running may stop before it finishes. The user said the result could be a coincidence.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253398014"
+  },
+  {
+   "step": "Look in /System/Volumes/Data/Incompatible Software/ for old Adobe Flash files. One user on macOS 13.5.1 removed them, restarted, and said the high CPU use ended.",
+   "risk": "This is one user's report. The user deleted the files with sudo rm, which cannot be undone and can destroy other data if the path is wrong. Back up first.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255083034"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Siri and Shortcuts may fail to find or show actions that apps offer through the Intents framework.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "macOS Sonoma 14 fixed a path handling flaw in Intents, CVE-2023-42961. Apple added the entry to its security notes on April 7, 2025. The researcher Apple credits wrote that the flaw was in intents_helper.",
+ "cves": [
+  {
+   "id": "CVE-2023-42961",
+   "component": "Intents",
+   "impact": "A sandboxed process may be able to circumvent sandbox restrictions",
+   "fixed_in": "macOS Sonoma 14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-gu/120950"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255083034",
+   "title": "intents_helper and lsd processes taking up too much CPU",
+   "site": "Apple Community",
+   "date": "2023",
+   "adds": "A macOS 13.5.1 user ties high CPU use to Shortcuts and describes removing old Flash files.",
+   "quote": "intents_helper and lsd processes taking up too much CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253398014",
+   "title": "intents_helper and lsd processes taking up too much CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "An earlier report of the same problem, where quitting Shortcuts seemed to help one user.",
+   "quote": "intents_helper and lsd processes taking up too much CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

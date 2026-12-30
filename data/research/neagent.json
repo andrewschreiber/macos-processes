@@ -1,0 +1,84 @@
+{
+ "slug": "neagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Hosts Network Extension plugins, such as VPN and content filter app extensions, so that macOS can run them.",
+ "summary_basis": "documented",
+ "role": "neagent is part of Apple's Network Extension framework. Its man page says it hosts plugins, including NEProvider app extensions from apps. It runs as a launchd agent for the logged-in user. In developer logs, it is the process that reports whether a provider app extension started or failed to start.",
+ "features": [
+  "VPN connections",
+  "VPN apps",
+  "Content filter apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably heavy traffic through a VPN or content filter plugin that it hosts.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If neagent asks for keychain access when an IKEv2 VPN connects, and you recognize the VPN, choose Always Allow. Some users report that the prompt still returns.",
+   "risk": "neagent can then read that VPN credential without asking again. If you choose Deny, the VPN cannot connect.",
+   "basis": "reported",
+   "source_url": "https://support.cyberghostvpn.com/hc/en-us/articles/360016474019-What-Is-Neagent"
+  },
+  {
+   "step": "If a provider app extension does not start, read the log in Terminal: log stream --predicate 'subsystem == \"com.apple.networkextension\"'. Look for neagent lines that say Failed to start extension.",
+   "risk": "This only reads the log and changes nothing. The output can name your VPN or filter apps, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/799336"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "VPN connections and content filters whose plugins are hosted by neagent would probably stop working.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.vpn.managed",
+   "effect": "Sets up VPN connections, including IKEv2, IPsec and third-party or custom VPN apps. It configures the feature, not neagent itself.",
+   "source_url": "https://support.apple.com/guide/deployment/dep2d2adb35d/web"
+  },
+  {
+   "key": "com.apple.webcontent-filter",
+   "effect": "Configures web content filters, including settings for a vendor's filter plug-in. It configures the feature, not neagent itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/webcontentfilter.md"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-31218",
+   "component": "NetworkExtension",
+   "impact": "An app may be able to observe the hostnames of new network connections. Apple's entry names the framework, not neagent.",
+   "fixed_in": "macOS Sequoia 15.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/122716"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/799336",
+   "title": "Network Extension (App Extension) Not Launching",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Shows neagent log lines for an extension that fails to start, with packaging advice from an Apple engineer.",
+   "quote": "neagent: (NetworkExtension) [com.apple.networkextension:] Failed to start extension $(BUNDLE_ID)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

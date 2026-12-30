@@ -1,0 +1,35 @@
+{
+ "slug": "idsblastdoorservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"BlastDoor for Messages and IDS\" (2024-05-07) is about this process (score 1/2). Apple's own short description of the protection, including how it separates known and unknown senders in Messages. Quote: BlastDoor for Messages and IDS",
+   "url": "https://support.apple.com/guide/security/secd3c881cee/web",
+   "verdict": "supported",
+   "why": "The title and the May 7, 2024 date match. The page describes BlastDoor for Messages and IDS, and says known and unknown senders are processed in separate BlastDoor instances. It does not name the process, so a score of 1 fits.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"A Look at iMessage in iOS 14\" (2021-01) is about this process (score 0/2). Reverse engineering of the related Messages BlastDoor service and its sandbox. It does not name the IDS service. Quote: responsible for almost all parsing of untrusted data in iMessages",
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "verdict": "supported",
+   "why": "The title, the January 2021 date and the quote match. The article analyzes MessagesBlastDoorService and its sandbox profile. It does not mention IDSBlastDoorService, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

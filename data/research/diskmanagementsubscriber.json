@@ -1,0 +1,110 @@
+{
+ "slug": "diskmanagementsubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Applies an organization's rules for external and network storage on a managed Mac, and reports whether FileVault is on. It is part of declarative device management.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. Published macOS Sequoia logs show it fetching the com.apple.configuration.diskmanagement.settings configuration and applying it in device scope. The same logs show it processing the status item diskmanagement.filevault.enabled. Its entitlements mark it as a remote management subscriber and refer to the managed configuration files storage area.",
+ "features": [
+  "Declarative device management",
+  "External storage restrictions",
+  "Network storage restrictions",
+  "FileVault status reporting"
+ ],
+ "busy": [
+  {
+   "trigger": "It processes a disk management settings configuration for the device.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  },
+  {
+   "trigger": "It processes the FileVault enabled status item.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "normal": "In published Sequoia logs, each pass has a \\\"starting processing\\\" line and a matching \\\"finished processing\\\" line for DiskManagementSubscriber.",
+ "fixes": [
+  {
+   "step": "If USB drives do not mount on a managed Mac, ask the administrator whether ExternalStorage is set to ReadOnly. That value blocks writable drives instead of mounting them read-only. Removing the configuration restored mounting for one admin.",
+   "risk": "Removing the configuration lifts the organization's storage restriction.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/blueprint-using-disk-management-policy-payload-does-not-allow-external-usb-drives-to-mount-57494"
+  },
+  {
+   "step": "To see what it processed, run: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m",
+   "risk": "It only reads logs. The output can include management details, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New or changed external and network storage rules from device management would probably not be applied.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The FileVault enabled status would probably not be updated for the device management service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist",
+   "note": "Holds the storage restrictions on a managed Mac, such as ExternalStorage set to ReadOnly. An admin posted this path. That this process writes the file is inferred from its entitlement and logs.",
+   "source_url": "https://community.jamf.com/general-discussions-2/blueprint-using-disk-management-policy-payload-does-not-allow-external-usb-drives-to-mount-57494"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.diskmanagement.settings",
+   "effect": "The declaration type that carries disk management settings. It needs macOS 15 or later and a supervised or local enrollment. Multiple configurations are combined.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/diskmanagementsettings.md"
+  },
+  {
+   "key": "Restrictions.ExternalStorage",
+   "effect": "Allowed, ReadOnly or Disallowed. ReadOnly mounts only media that is inherently read-only. Writable drives do not mount at all.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/diskmanagement.settings.yaml"
+  },
+  {
+   "key": "Restrictions.NetworkStorage",
+   "effect": "Allowed, ReadOnly or Disallowed. ReadOnly mounts only read-only shares. Read-write shares do not mount.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/diskmanagement.settings.yaml"
+  }
+ ],
+ "history": "Apple lists the FileVault enabled status item for macOS 14.0 and later, and the disk management settings configuration for macOS 15.0 and later. The process appears by name in macOS Sequoia logs published in August 2025.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Shows real log lines from this process and the command that finds them.",
+   "quote": "Publisher DiskManagementSubscriber.DiskManagementStatus starting processing status keys",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/blueprint-using-disk-management-policy-payload-does-not-allow-external-usb-drives-to-mount-57494",
+   "title": "Blueprint using disk management policy payload does not allow external USB drives to mount",
+   "site": "Jamf Nation",
+   "date": "2026-01-21",
+   "adds": "Several admins find that ReadOnly stops USB drives from mounting. It covers the configuration, not the process by name.",
+   "quote": "Removing the blueprint fixed the",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

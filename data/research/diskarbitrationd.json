@@ -1,0 +1,193 @@
+{
+ "slug": "diskarbitrationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Watches for disks and file systems, tells apps when they appear, and controls how volumes are mounted and which program may claim a disk.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root, and launchd keeps it running. Apps reach it through the Disk Arbitration framework and are not meant to run it directly. It reads /etc/fstab for user-defined mount points, matched by volume UUID or label. It also links Apple's FSKit, UserFS and LiveFS frameworks, so it probably works with file systems that run outside the kernel too.",
+ "features": [
+  "External drives, USB sticks and memory cards",
+  "Mounting and ejecting volumes in Finder",
+  "Disk Utility",
+  "Custom mount rules in /etc/fstab"
+ ],
+ "busy": [
+  {
+   "trigger": "An external drive is connected. One user on macOS 11 saw a burst of high CPU use for 5 to 40 seconds each time. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/macos-diskarbitrationd/20049"
+  },
+  {
+   "trigger": "An external USB drive is failing. One user has seen the process misbehave in that case.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/macos-diskarbitrationd/20049"
+  },
+  {
+   "trigger": "A volume fails its quick file system check. Disk Arbitration then runs a full check and mounts the volume only if that passes, so the mount can take longer.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/786270"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it stays busy, eject external drives one at a time and watch the process after each one. If one drive triggers it, test that drive with another cable and port.",
+   "risk": "Pulling a drive without ejecting it can damage its file system. Copy important data off a suspect drive first.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "Run First Aid in Disk Utility on the affected disk. For the startup disk, one forum user suggests doing this from macOS Recovery.",
+   "risk": "A repair writes to the disk. On a failing drive this can make things worse, so back up first.",
+   "basis": "reported",
+   "source_url": "https://talk.tidbits.com/t/macos-diskarbitrationd/20049"
+  },
+  {
+   "step": "If /etc/fstab rules seem to be ignored on macOS 26, run the mount command and check the volume's real options.",
+   "risk": "The check changes nothing. Do not rely on an fstab read-only rule to protect a disk until you have confirmed it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/844839"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that use the Disk Arbitration framework are not told when disks and file systems appear.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Mount requests and disk claims that go through Disk Arbitration are not handled, so newly connected drives would probably not mount by themselves.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Ejecting volumes from Finder would probably fail, because a log of a Finder eject shows this process making the unmount request.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/12/22/when-the-finder-suffers-premature-ejection-a-longstanding-bug/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/fstab",
+   "note": "User-defined mount points and options that the daemon reads.",
+   "source_url": null
+  },
+  {
+   "path": "/var/log/diskarbitrationd.log",
+   "note": "Detailed log, written when the daemon runs with the -d option.",
+   "source_url": null
+  },
+  {
+   "path": "/var/run/diskarbitrationd.pid",
+   "note": "Listed among the daemon's files in its man page.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.diskmanagement.settings: Restrictions.ExternalStorage",
+   "effect": "Declaration for supervised Macs on macOS 15 or later. Sets external storage to allowed, read-only or disallowed. Read-only mounts only media that is read-only by nature, such as DVDs. Writable USB drives are blocked.",
+   "source_url": "https://support.apple.com/guide/deployment/dep2b9f009ed/web"
+  }
+ ],
+ "history": "The man page is dated July 18, 2004. In 2026 a developer reported that macOS 26 no longer applied the ro and noauto options in /etc/fstab to external volumes. We found no Apple confirmation.",
+ "cves": [
+  {
+   "id": "CVE-2026-132356",
+   "component": "DiskArbitration",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-112570",
+   "component": "DiskArbitration",
+   "impact": "An app may be able to break out of its sandbox",
+   "fixed_in": "macOS 27.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149521"
+  },
+  {
+   "id": "CVE-2025-43316",
+   "component": "DiskArbitration",
+   "impact": "A malicious app may be able to gain root privileges",
+   "fixed_in": "macOS 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125110"
+  },
+  {
+   "id": "CVE-2025-30453",
+   "component": "DiskArbitration",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2024-40855",
+   "component": "DiskArbitration",
+   "impact": "A sandboxed app may be able to access sensitive user data",
+   "fixed_in": "macOS 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/844839",
+   "title": "macOS Tahoe appears to ignore /etc/fstab ro and noauto — findings and workaround",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Tests of fstab rules on macOS 26, with a workaround that uses mount approval callbacks.",
+   "quote": "Tracing also shows diskarbitrationd accessing /etc/fstab.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/786270",
+   "title": "How can I get the system to use my FSModule for probing?",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "An Apple engineer explains the file system checks before a mount and confirms a probing bug in the daemon.",
+   "quote": "diskarbitrationd requires that a file system implement check (fsck) in order to be mounted via DA",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/12/22/when-the-finder-suffers-premature-ejection-a-longstanding-bug/",
+   "title": "When the Finder suffers premature ejection: a longstanding bug",
+   "site": "The Eclectic Light Company",
+   "date": "2025-12-22",
+   "adds": "Log evidence of how a Finder eject reaches this process, and workarounds for false Force Eject dialogs.",
+   "quote": "requested by: diskarbitrationd (pid 352); parent: launchd (pid 1)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://talk.tidbits.com/t/macos-diskarbitrationd/20049",
+   "title": "macOS, diskarbitrationd",
+   "site": "TidBITS Talk",
+   "date": "2022-09-22",
+   "adds": "Users compare high CPU use on macOS 11 with a healthy Mac. No confirmed fix.",
+   "quote": "I've seen diskarbitrationd go wonky on a failing external USB drive.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

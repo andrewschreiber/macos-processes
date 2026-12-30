@@ -1,0 +1,87 @@
+{
+ "slug": "findmydeviced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the Mac has no location in Find My, open System Settings > Privacy & Security > Location Services. Turn it on, then turn on Find My in the list, or Find My Mac under System Services > Details. Risk: Location Services is a system-wide switch. Other apps that you allowed before can use your location again.",
+   "url": "https://support.apple.com/guide/findmy-mac/set-up-fmm53101237/mac",
+   "verdict": "overstated",
+   "why": "The page supports the setting path and both switches. It mentions Location Services only as a setup step and when the Find My icon has a warning badge, not as a remedy for a Mac with no location. It says nothing about a system-wide switch or other apps regaining location access.",
+   "fix": "If the Find My icon has a warning badge during setup, open System Settings > Privacy & Security > Location Services. Turn it on, then turn on Find My in the list, or Find My Mac under System Services > Details.",
+   "risk": "Apple's page names no risk. Turning on Location Services may also let other apps you allowed before use your location.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If Find My Mac does not turn on, check whether another user account on the same Mac already uses it. Only one user at a time can use it. Risk: Turning it off for the other user also turns off Activation Lock until Find My Mac is on again.",
+   "url": "https://support.apple.com/guide/findmy-mac/set-up-fmm53101237/mac",
+   "verdict": "overstated",
+   "why": "The page says only one user at a time can use Find My Mac on a Mac with several accounts. It does not offer this as a fix for a failed setup, and it does not describe turning the feature off. It only says Activation Lock turns on automatically when the Mac is added to Find My.",
+   "fix": "If the Mac has several user accounts, check whether another one already uses Find My Mac. Only one user at a time can use it.",
+   "risk": "Activation Lock turns on with Find My Mac, so turning it off for the other user probably turns off the lock too.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "If you do not want the feature, turn off Find My Mac in System Settings instead of stopping the daemon. You may need the Apple Account password. Risk: This also turns off Activation Lock, so a lost or stolen Mac has less protection.",
+   "url": "https://support.apple.com/en-us/102541",
+   "verdict": "supported",
+   "why": "The page gives the System Settings steps, says to enter the Apple Account password when asked, and says that turning off Find My is how to disable Activation Lock.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowFindMyDevice (com.apple.applicationaccess): If false, the system disables Find My Device in the Find My app. Available since macOS 10.15.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The entry says that if false, the system disables Find My Device in the Find My app, and lists macOS as introduced in 10.15.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"findmydeviced on macOS: What It Does\" (2026-08-08) is about this process (score 2/2). Covers its network use and the two Find My switches. Published by a network monitor vendor, without linked sources. Quote: It is supplied and signed by Apple rather than installed by a third-party application.",
+   "url": "https://bytetally.app/en/process/findmydeviced/",
+   "verdict": "supported",
+   "why": "The page is entirely about findmydeviced, was last updated 2026-08-08, and holds the quote. It covers network use and the Find My Mac and Find My network switches, and cites no external sources.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Who actually did it: attribution in Endpoint Security events\" (2026-11) is about this process (score 0/2). For defenders: shows privacy permission events that name this service after a macOS 27.2 update. Quote: from com.apple.coretelephony to com.apple.icloud.findmydeviced, access to Liverpool or Ubiquity",
+   "url": "https://www.handsomeboyscomputer.club/log/agentless-macos-2/",
+   "verdict": "supported",
+   "why": "The article, dated 12 November 2026, holds the quoted wording. It describes privacy permission events that began the day the Mac installed macOS 27.2. It names com.apple.icloud.findmydeviced only once, as one of several services.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

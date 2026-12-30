@@ -1,0 +1,57 @@
+{
+ "slug": "usereventagent",
+ "pairs": [
+  [
+   "Loads Apple's system plugins that watch for high-level system events which launchd cannot monitor directly.",
+   "Loads Apple's system plugins that watch for high-level system events launchd cannot monitor directly."
+  ],
+  [
+   "The process is a host, so the work it does depends on the plugin that is active. Separate launchd jobs run it as root for the system and as the logged-in user for the desktop session, so several copies are expected. In macOS Sierra logs, its com.apple.cts component received instructions from Duet Activity Scheduler and started scheduled work such as Time Machine backups. Its launchd jobs still register the com.apple.xpc.activity services.",
+   "Separate launchd jobs run it as root for the system and as the logged-in user for the desktop session, so several copies are expected. In macOS Sierra logs, its com.apple.cts component started scheduled work on instructions from Duet Activity Scheduler, and its launchd jobs still register the com.apple.xpc.activity services."
+  ],
+  [
+   "The plugins cover many functions, so the load can have many different causes, including a bug in recently added hardware or software.",
+   "The load can have many causes, including a bug in recently added hardware or software."
+  ],
+  [
+   "Historical, macOS High Sierra in December 2017: some users saw very high CPU and memory use along with the log message \"Month 13 is out of bounds\".",
+   "Historical, macOS High Sierra in December 2017: some users saw very high CPU and memory use with the log message \"Month 13 is out of bounds\"."
+  ],
+  [
+   "Restart the Mac. If high use continues, disable hardware or software that you added recently. If the load stops, look for an update to that item.",
+   "Restart the Mac. If high use continues, disable recently added hardware or software, and if the load stops, look for an update to that item."
+  ],
+  [
+   "You lose the functions of that device or app while it is off.",
+   "That device or app does not work while off."
+  ],
+  [
+   "Handling of the system events that launchd cannot monitor directly and leaves to the plugins.",
+   "Handling of the system events that launchd leaves to the plugins."
+  ],
+  [
+   "Probably the scheduled background activities that it starts, such as automatic Time Machine backups. This is based on macOS Sierra logs.",
+   "Probably the scheduled background activities it starts, such as automatic Time Machine backups, based on macOS Sierra logs."
+  ],
+  [
+   "The folder of system-provided plugins that it loads. The man page lists it.",
+   "Folder of system-provided plugins it loads, as listed in the man page."
+  ],
+  [
+   "Log excerpts show the process receiving a scheduler request and starting a Time Machine backup.",
+   "Log excerpts of a scheduler request starting a Time Machine backup."
+  ],
+  [
+   "Plain explanation of the plugins and how to narrow down heavy resource use.",
+   "Explains the plugins and how to narrow down heavy resource use."
+  ],
+  [
+   "Collects reports on the High Sierra date bug, with conflicting accounts of which update fixed it.",
+   "Reports on the High Sierra date bug, with conflicting accounts of which update fixed it."
+  ],
+  [
+   "Explains a false \"not responding\" alarm in Leopard that an audio app triggered.",
+   "Explains a false \"not responding\" alarm in Leopard triggered by an audio app."
+  ]
+ ]
+}

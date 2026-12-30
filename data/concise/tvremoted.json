@@ -1,0 +1,41 @@
+{
+ "slug": "tvremoted",
+ "pairs": [
+  [
+   "Finds Apple TV devices on the local network, connects to them and communicates with them. It is Apple's background service for Apple TV Remote features.",
+   "Apple's background service for Apple TV Remote features; finds, connects to and communicates with Apple TV devices on the local network."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, not as root. Other software reaches it through the Mach service com.apple.tvremotecore.xpc, and it links Apple's private TVRemoteCore framework. Its entitlements also cover Bluetooth, HomeKit, device pairing records and Apple account data. Each booted iPhone simulator can run its own separate copy from the simulator runtime.",
+   "It runs as a launchd agent for the logged-in user, not as root, links Apple's private TVRemoteCore framework, and is reached through the Mach service com.apple.tvremotecore.xpc. Its entitlements also cover Bluetooth, HomeKit, device pairing records and Apple account data."
+  ],
+  [
+   "The Mac's own copy is /usr/libexec/tvremoted. One developer traced a Local Network prompt for tvremoted to a booted iPhone simulator. That copy ran under launchd_sim, from a path inside an iOS simruntime folder.",
+   "The Mac's own copy is /usr/libexec/tvremoted. Each booted iPhone simulator can run its own copy under launchd_sim, from an iOS simruntime folder; one developer traced a Local Network prompt to such a copy."
+  ],
+  [
+   "If a Local Network prompt names tvremoted, check for a booted iPhone simulator. One project disabled tvremoted in each simulator's own disabled.plist before its first boot.",
+   "If a Local Network prompt names tvremoted, check for a booted iPhone simulator. One project disabled it in each simulator's disabled.plist before first boot."
+  ],
+  [
+   "The Apple TV remote service is then missing in that simulator. The author had not confirmed that the prompt stays away.",
+   "That simulator loses the Apple TV remote service; the author had not confirmed that the prompt stays away."
+  ],
+  [
+   "Mac software that relies on this service would probably be unable to find or control an Apple TV.",
+   "Mac software that relies on it probably could not find or control an Apple TV."
+  ],
+  [
+   "In an iPhone simulation project, not on a Mac, the Remote app kept looking for the missing service and then closed by itself.",
+   "In an iPhone simulation project, not on a Mac, the Remote app kept looking for the missing service, then closed by itself."
+  ],
+  [
+   "Traces a Local Network prompt to a simulator's copy of tvremoted, and describes how the project stopped that copy.",
+   "Traces a Local Network prompt to a simulator's tvremoted and describes how the project stopped it."
+  ],
+  [
+   "Measures what the iOS Remote app does when tvremoted is missing. It covers simulated iPhones, not Macs.",
+   "Measures what the iOS Remote app does without tvremoted, on simulated iPhones, not Macs."
+  ]
+ ]
+}

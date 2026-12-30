@@ -1,0 +1,61 @@
+{
+ "slug": "appleaccounttransparencyd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Group Containers/group.com.apple.appleaccount.transparency/transparency.db: SQLite database that keeps the transparency events for the current user.",
+   "url": "https://manp.gs/mac/8/appleaccounttransparencyd",
+   "verdict": "supported",
+   "why": "The man page lists this path as the SQLite database used to persist transparency events for the current user.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/System/Library/LaunchAgents/com.apple.appleaccounttransparencyd.plist: The launchd property list that registers the agent.",
+   "url": "https://manp.gs/mac/8/appleaccounttransparencyd",
+   "verdict": "supported",
+   "why": "The man page lists this path as the launchd property list that registers the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"APPLEACCOUNTTRANSPARENCYD(8)\" (2026-03-10) is about this process (score 2/2). Web copy of Apple's man page, with the entitlements that clients need and the database path. Quote: Apple Account Transparency daemon",
+   "url": "https://manp.gs/mac/8/appleaccounttransparencyd",
+   "verdict": "supported",
+   "why": "The page is the man page of this process, dated March 10, 2026. The NAME line holds the quote, and the page gives the client entitlements and the database path.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple Seeds Second iOS 26.5 and iPadOS 26.5 Release Candidates to Developers\" (2026-05-08) is about this process (score 0/2). A reader comment, not the article, lists the daemon among changes found in the iOS 26.5 betas. Quote: AppleAccountTransparency daemon introduced.",
+   "url": "https://www.macrumors.com/2026/05/08/apple-seeds-ios-26-5-rc-2/",
+   "verdict": "supported",
+   "why": "The article body does not mention the daemon. A reader comment holds the exact quote, in its summary of iOS 26.5 beta 1 changes, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

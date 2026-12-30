@@ -1,0 +1,87 @@
+{
+ "slug": "frauddefensed",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One user saw it use more than 90% CPU for about 20 minutes on a MacBook Pro. No cause was found.",
+   "url": "https://discussions.apple.com/thread/256165324",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a query string added. The post could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably when it updates its local cache of spam signatures from CloudKit. The binary contains strings for a background task that does this.",
+   "url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2",
+   "verdict": "supported",
+   "why": "The report lists 'Installing signatures background task.', 'Fetched remote signatures and saved to local cache.' and 'Failed to fetch remote signatures from CloudKit.' The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "inferred",
+   "claim": "Probably when it runs its spam model or compares a message with its signature list.",
+   "url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2",
+   "verdict": "supported",
+   "why": "The report lists strings for spam decisioning inference ('Performing XPC call to perform inference via the spam decisioning manager.') and for signature matching ('Performing signature analysis matching.'). The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "TrustKit_Signatures_v4.sqlite: Database with a CKSignatures table, a local cache of spam signatures. The name comes from strings in the binary. The full folder path is not known.",
+   "url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2",
+   "verdict": "supported",
+   "why": "The strings include '/TrustKit_Signatures_v4.sqlite', 'Created CKSignatures table.', SQL on CKSignatures and local cache messages. No full folder path was found in the strings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Viewing online file analysis results for 'frauddefensed'\" (null) is about this process (score 2/2). Lists the strings in an Apple-signed copy built with the macOS 26.2 SDK. No antivirus engine flagged it. Quote: Initializing frauddefensed server.",
+   "url": "https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2",
+   "verdict": "supported",
+   "why": "The report analyzes the frauddefensed binary. It shows Apple certificates, SDK macosx26.2.internal and 0/26 antivirus detections, and contains the string 'Initializing frauddefensed server.'",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Frauddefensed process consuming most CPU\" (null) is about this process (score 2/2). User report of high CPU use, with replies that call the process legitimate. No cause is given. Quote: I see a process called 'frauddefensed' running for 20 minutes and consuming >90% of CPU on my macbook pro.",
+   "url": "https://discussions.apple.com/thread/256165324",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page. The quote and replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

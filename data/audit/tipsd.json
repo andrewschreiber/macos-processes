@@ -1,0 +1,113 @@
+{
+ "slug": "tipsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Downloading Tips content. One third-party inspection says its launchd configuration labels the main update task as a network download.",
+   "url": "https://bytetally.app/en/process/tipsd/",
+   "verdict": "supported",
+   "why": "The page says the inspected launchd configuration explicitly labels the principal update operation as a network-dependent download task, and that tipsd fetches Tips content packages.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "To stop Tips notifications, open System Settings > Notifications > Application Notifications, click Tips, and turn off Allow notifications. Risk: You no longer get tips as notifications. A MacRumors user reported that tipsd kept running after this change.",
+   "url": "https://forums.macrumors.com/threads/how-to-completely-disable-tips.2328932",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both URL forms tried, so neither the steps nor the user report could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Users report stopping the agent with launchctl bootout gui/$UID/com.apple.tipsd, then launchctl disable gui/$UID/com.apple.tipsd. To undo it, run launchctl enable with the same target. Risk: Apple does not document this for tipsd. Tips content may stop updating, and other effects are not known. We found no confirmation on macOS 27.",
+   "url": "https://gist.github.com/ivalsaraj/ea3187b3a4e85bdd01750d17d7fb3c06",
+   "verdict": "overstated",
+   "why": "The gist gives these exact bootout, disable and enable commands, but it is one author's debloat guide for macOS Tahoe, not reports from several users that it worked. It says disabling stops tips fetching and notifications, and also uses launchctl kickstart -k to restore the agent.",
+   "fix": "One user's macOS Tahoe guide stops the agent with launchctl bootout gui/$UID/com.apple.tipsd, then launchctl disable gui/$UID/com.apple.tipsd. To undo it, run launchctl enable with the same target.",
+   "risk": "Apple does not document this for tipsd. The guide says it stops tips fetching and notifications. Other effects are not known. We found no confirmation on macOS 27.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "NotificationsEnabled (com.apple.notificationsettings, in the NotificationSettings item for a BundleIdentifier): Allows or blocks notifications for the named app. Admins report the Tips bundle ID is com.apple.tips. Apple does not say that this stops tipsd.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.notificationsettings.yaml",
+   "verdict": "supported",
+   "why": "Apple's schema has NotificationsEnabled inside NotificationSettings, applied per BundleIdentifier, on macOS 10.15 and later. It does not mention tipsd. The bundle ID is not on this page, but the Jamf thread cited in claim 8 supports it: two users say com.apple.tips worked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How to completely disable tips\" (null) is about this process (score 2/2). Users discuss why tipsd runs with notifications off, and how they tried to stop it. Quote: launchctl disable gui/501/com.apple.tipsd",
+   "url": "https://forums.macrumors.com/threads/how-to-completely-disable-tips.2328932",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Tips app consume hours of screen time on my Mac\" (null) is about this process (score 1/2). Covers Tips showing hours of Screen Time use, with a user workaround that ends both processes. Quote: sudo killall Tips tipsd",
+   "url": "https://discussions.apple.com/thread/255165337",
+   "verdict": "unreachable",
+   "why": "The thread URL now redirects (301) to the support.apple.com home page, so the thread, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Blocked Internet access to MacOS daemons & agents\" (2023-04-02) is about this process (score 0/2). A firewall user lists tipsd among blocked services and reports no critical breakage at the time. Quote: tipsd com.apple.tipsd /usr/libexec/tipsd",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The April 2, 2023 post lists com.apple.tipsd and /usr/libexec/tipsd among blocked services, and the author says no critical functionality seems to be affected, yet. tipsd is only mentioned in the list.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Disable macOS Monterey Tips\" (2022-01-19) is about this process (score 0/2). Admins confirm the bundle ID that worked for silencing Tips notifications. It does not name tipsd. Quote: I would like to disable the macOS Monterey \"Tips\" notifications (which display on first time logon) using a script.",
+   "url": "https://community.jamf.com/general-discussions-2/disable-macos-monterey-tips-26497",
+   "verdict": "supported",
+   "why": "The January 19, 2022 post contains the quote. A reply suggests com.apple.tips, and two users say it worked. The page never names tipsd, as the description states.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

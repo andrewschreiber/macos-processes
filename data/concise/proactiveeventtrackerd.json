@@ -1,0 +1,37 @@
+{
+ "slug": "proactiveeventtrackerd",
+ "pairs": [
+  [
+   "Once a day, turns usage counters logged by Apple's Proactive Siri features into compact messages and uploads them for diagnostics and analytics.",
+   "Once a day, converts usage counters logged by Apple's Proactive Siri features and uploads them for diagnostics and analytics."
+  ],
+  [
+   "Proactive Siri code logs aggregated counters and metrics into a memory-mapped file through the ProactiveEventTracker framework. This process converts the data in that file into protobuf messages and uploads them. It runs as a launchd agent for the logged-in user and is triggered by a low-priority daily XPC activity. An entitlement database for macOS 15 lists Mail, maild and suggestd among the other holders of the event tracker entitlement.",
+   "The counters reach it through a memory-mapped file written with the ProactiveEventTracker framework, and it uploads them as protobuf messages. It runs as a launchd agent for the logged-in user."
+  ],
+  [
+   "The man page describes a short task started once a day, at low priority. It is not described as a process that works all the time.",
+   "The man page describes a short, low-priority task started once a day, not a process that works all the time."
+  ],
+  [
+   "Uploads aggregated metrics for diagnostics and analytics, according to its man page. The man page does not name the servers.",
+   "Uploads aggregated metrics, according to its man page, which does not name the servers."
+  ],
+  [
+   "The low-priority daily XPC activity starts it to convert the stored metrics and upload them.",
+   "The low-priority daily XPC activity starts the conversion and upload."
+  ],
+  [
+   "The Proactive Siri metrics are probably not converted or uploaded for diagnostics and analytics. No source describes an effect that a user would see.",
+   "Proactive Siri metrics are probably not converted or uploaded. No source describes an effect that a user would see."
+  ],
+  [
+   "Cache folder named in a published sandbox profile for this process. The profile appears to come from an iOS-family system, so the macOS location may differ.",
+   "Cache folder named in a published sandbox profile that appears to come from an iOS-family system, so the macOS location may differ."
+  ],
+  [
+   "Sandbox profile showing which paths the process may use. It appears to be from an iOS-family system, not macOS.",
+   "Sandbox profile showing which paths the process may use, apparently from an iOS-family system, not macOS."
+  ]
+ ]
+}

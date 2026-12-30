@@ -1,0 +1,113 @@
+{
+ "slug": "dictationim",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If standard Dictation is unavailable, check whether Voice Control is on. Apple says you dictate with Voice Control while it is on, and standard Dictation is not available. Risk: Turning Voice Control off removes spoken control of the Mac. Do not do this on a Mac whose user depends on it.",
+   "url": "https://support.apple.com/guide/mac-help/mh40584/mac",
+   "verdict": "supported",
+   "why": "The page says that when Voice Control is on, you use it to dictate text and standard macOS Dictation isn't available.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If Dictation does not respond, check in Keyboard settings that it is on, and that the language, shortcut and microphone are correct. Risk: Low. Changing the language or shortcut changes how Dictation starts and what it recognizes.",
+   "url": "https://support.apple.com/en-gb/guide/mac-help/-mchlc480652b/mac",
+   "verdict": "supported",
+   "why": "The page says to make sure Dictation is on in Keyboard settings, to choose the correct language and region, to use the correct shortcut, and to select an external microphone in Sound or Keyboard settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "If Dictation stays stuck, one blog suggests ending this process in Terminal with: killall DictationIM Risk: Dictation in progress stops, and Voice Control may be interrupted. This is one author's advice, not Apple's.",
+   "url": "https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture",
+   "verdict": "overstated",
+   "why": "The page gives killall DictationIM only after a defaults command that extends the hidden idle timeout, to reduce failures after inactivity. For stuck dictation it recommends killall corespeechd instead.",
+   "fix": "For failures after idle time, one blog extends a hidden idle timeout, then runs: killall DictationIM",
+   "risk": "Dictation in progress may stop. The timeout setting is hidden, and this is one author's advice, not Apple's.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "documented",
+   "claim": "The interface of system-wide Dictation, and the spoken commands that this process carries out.",
+   "url": "https://manp.gs/mac/8/DictationIM",
+   "verdict": "supported",
+   "why": "The man page says the process implements the UI portion of system-wide Dictation, registers spoken commands and performs the matching action when one is recognized.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowDictation: In the com.apple.applicationaccess payload. If false, dictation input is not allowed. Available since macOS 10.13. Now deprecated in favor of the com.apple.configuration.keyboard.settings declaration.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The file lists allowDictation, introduced in macOS 10.13 and deprecated in 26.4, with the text that false disallows dictation input, and points to com.apple.configuration.keyboard.settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "forceOnDeviceOnlyDictation: In the com.apple.applicationaccess payload. If true, dictation cannot connect to Siri servers. Available since macOS 14.0. Deprecated in 26.4 in favor of the com.apple.configuration.intelligence.settings declaration.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The file lists the key as introduced in macOS 14.0 and deprecated in 26.4. True disables connections to Siri servers for dictation, and the note points to com.apple.configuration.intelligence.settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Fixing Chronic macOS Dictation Failures Structurally: A Practical Runbook\" (2026-04-04) is about this process (score 1/2). Describes how DictationIM, corespeechd and coreaudiod may lose sync, and an undocumented idle timeout setting. Quote: DictationIM can terminate after idle periods, which increases cold-start risk and startup race conditions.",
+   "url": "https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page describes a broken handoff across corespeechd, DictationIM and coreaudiod, and a hidden idle timeout.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"feat(mac): start the dictation built into macOS from Dictate\" (2026-12-11) is about this process (score 1/2). Shows an app starting DictationIM through the startDictation: action, with a test on a macOS 26 virtual machine. Quote: the call started macOS's dictation process DictationIM",
+   "url": "https://github.com/celestinryf/notes-desktop/pull/210",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The pull request sends startDictation:, waits for DictationIM to start, and reports a run on a macOS 26 virtual machine.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

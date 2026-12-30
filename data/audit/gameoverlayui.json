@@ -1,0 +1,87 @@
+{
+ "slug": "gameoverlayui",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If Command-Esc no longer works in another app, open System Settings > Keyboard > Keyboard Shortcuts > Mission Control > Game Overlay, and turn off Game Overlay. Risk: Command-Esc no longer opens Game Overlay in games.",
+   "url": "https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe",
+   "verdict": "supported",
+   "why": "The page gives this exact settings path and says to turn off Game Overlay so that CMD+ESC works again. The risk follows directly from turning off the shortcut.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If Game Overlay does not open, put the game in full screen first. Then press Command-Esc or click the Game icon in the menu bar. Risk: None known. One reviewer found that the shortcut did nothing in a Steam game on macOS 26.2.",
+   "url": "https://support.apple.com/en-us/105118",
+   "verdict": "overstated",
+   "why": "Apple gives these as the normal steps to open Game Overlay while the game is in full screen, not as a repair for when it fails to open. The Steam test in the risk is not on this page; it comes from the sir-apfelot.de article.",
+   "fix": "To open Game Overlay, put the game in full screen. Then press Command-Esc or click the Game icon in the menu bar.",
+   "risk": "None known.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowGameCenter (com.apple.applicationaccess): If false, the system disables Game Center. Apple's text does not mention Game Overlay, so the effect on this process is not confirmed.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The key exists for macOS 10.13 and later, and its text says that if false, the system disables Game Center. Neither part of the file mentions Game Overlay, and the claim says the effect is not confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"CMD+ESC for Panic on macOS 26 Tahoe\" (2026-11-26) is about this process (score 2/2). Explains how the overlay shortcut can block Command-Esc in other apps, and where to turn it off. Quote: Turn off Game Overlay, then CMD+ESC should work again.",
+   "url": "https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe",
+   "verdict": "supported",
+   "why": "The date, quote and description match. The page treats the Game Overlay shortcut in depth but does not name the process, so the score should be 1, not 2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Use Game Mode\" (2026-09-14) is about this process (score 1/2). Apple's steps to open Game Overlay and to switch Game Mode for one game. Quote: Game Overlay appears in the corner of your screen.",
+   "url": "https://support.apple.com/en-us/105118",
+   "verdict": "supported",
+   "why": "The date and quote match. The page gives steps to open Game Overlay and to switch Game Mode for one game. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Game Overlay am Mac: Nützliches, aber unzuverlässiges Feature von macOS Tahoe\" (2025-12-24) is about this process (score 2/2). German hands-on test on macOS 26.2. Describes each overlay tab and the failures the author saw. Quote: Im Test hat sich das Feature als unfertig herausgestellt.",
+   "url": "https://www.sir-apfelot.de/game-overlay-am-mac-nuetzliches-aber-unzuverlaessiges-feature-von-macos-tahoe-68538/",
+   "verdict": "supported",
+   "why": "The date, macOS 26.2 test, tab descriptions, failures and quote match. The article covers the Game Overlay feature in depth but does not name the process, so the score should be 1, not 2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

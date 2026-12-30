@@ -1,0 +1,109 @@
+{
+ "slug": "ssh-agent",
+ "pairs": [
+  [
+   "Holds your SSH private keys in the background so ssh can log in to other machines without asking for the key passphrase each time.",
+   "Holds your SSH private keys so ssh can log in to other machines without asking for the passphrase each time."
+  ],
+  [
+   "This is the OpenSSH authentication agent that ships with macOS. Programs find it through the SSH_AUTH_SOCK environment variable and ask it to sign logins. macOS defines it as a launchd agent for the logged-in user, com.openssh.ssh-agent. Scripts and apps can also start extra copies with their own sockets.",
+   "Programs find this OpenSSH agent through SSH_AUTH_SOCK; macOS runs it as the per-user launchd agent com.openssh.ssh-agent. Scripts and apps can start extra copies with their own sockets."
+  ],
+  [
+   "In macOS 10.12.2, Apple stopped loading keys into the agent automatically, to match upstream OpenSSH. OpenSSH 10.1 moved the default sockets from /tmp to ~/.ssh/agent.",
+   "macOS 10.12.2 stopped loading keys automatically, to match upstream OpenSSH. OpenSSH 10.1 moved the default sockets from /tmp to ~/.ssh/agent."
+  ],
+  [
+   "It listens on a local Unix-domain socket. With agent forwarding, ssh carries requests from a remote host back to that socket.",
+   "It listens on a local Unix-domain socket; with agent forwarding, ssh carries requests from a remote host to it."
+  ],
+  [
+   "A bug report from March 2024 describes ssh-agent from OpenSSH 9.6p1 spinning at 100% CPU in its cleanup handler on macOS 13.3. We could not confirm the outcome.",
+   "A March 2024 bug report describes ssh-agent from OpenSSH 9.6p1 spinning at 100% CPU in its cleanup handler on macOS 13.3; we could not confirm the outcome."
+  ],
+  [
+   "If keys are missing from the agent after a reboot, add \"AddKeysToAgent yes\" and \"UseKeychain yes\" to ~/.ssh/config.",
+   "If keys are missing after a reboot, add \"AddKeysToAgent yes\" and \"UseKeychain yes\" to ~/.ssh/config."
+  ],
+  [
+   "UseKeychain stores the key passphrase in your keychain. Other OpenSSH builds may reject the option unless you also set \"IgnoreUnknown UseKeychain\".",
+   "Stores the passphrase in your keychain. Other OpenSSH builds may reject UseKeychain without \"IgnoreUnknown UseKeychain\"."
+  ],
+  [
+   "If ssh-add rejects --apple-use-keychain, run Apple's copy by its full path: /usr/bin/ssh-add --apple-use-keychain, followed by the key path.",
+   "If ssh-add rejects --apple-use-keychain, run /usr/bin/ssh-add --apple-use-keychain, followed by the key path."
+  ],
+  [
+   "The passphrase is stored in your keychain. Before macOS 12 the option was -K.",
+   "Stores the passphrase in your keychain. Before macOS 12 the option was -K."
+  ],
+  [
+   "If a tool cannot reach the agent, compare its SSH_AUTH_SOCK with the output of \"launchctl getenv SSH_AUTH_SOCK\". Update tools that hard-code /private/tmp, because macOS 27 was seen using /var/run.",
+   "If a tool cannot reach the agent, compare its SSH_AUTH_SOCK with \"launchctl getenv SSH_AUTH_SOCK\". Update tools that hard-code /private/tmp, because macOS 27 was seen using /var/run."
+  ],
+  [
+   "Reading the value changes nothing. A tool that you point at a new socket can use every key in that agent.",
+   "Reading changes nothing, but a tool pointed at a new socket can use every key in that agent."
+  ],
+  [
+   "A script or tool that uses the old file will stop finding it. Rename it, do not delete it.",
+   "Tools that use the old file will stop finding it. Rename it, do not delete it."
+  ],
+  [
+   "ssh cannot use keys held in the agent, so it may ask for a key's passphrase again.",
+   "ssh cannot use the agent's keys, so it may ask for a passphrase again."
+  ],
+  [
+   "Agent forwarding has no local agent to reach, so remote hosts cannot use your local keys.",
+   "Agent forwarding fails, so remote hosts cannot use your local keys."
+  ],
+  [
+   "Shells and apps that still hold an old socket path get \"Connection refused\" after the agent restarts on a new socket.",
+   "Shells and apps holding an old socket path get \"Connection refused\" after the agent restarts on a new socket."
+  ],
+  [
+   "The launchd job that starts the built-in agent.",
+   "The launchd job for the built-in agent."
+  ],
+  [
+   "Default folder for agent sockets since OpenSSH 10.1. The -T option puts the socket back in /tmp.",
+   "Default socket folder since OpenSSH 10.1; -T puts the socket back in /tmp."
+  ],
+  [
+   "Socket of the login session's agent, as seen on macOS 27.0.1. Older reports show it under /private/tmp.",
+   "Login session's agent socket, as seen on macOS 27.0.1; older reports show it under /private/tmp."
+  ],
+  [
+   "Holds the AddKeysToAgent and UseKeychain options. The ssh command reads it.",
+   "Holds the AddKeysToAgent and UseKeychain options for ssh."
+  ],
+  [
+   "Shows the new socket location on macOS 27.0.1 and a way for tools to find it.",
+   "Shows the macOS 27.0.1 socket location and a way for tools to find it."
+  ],
+  [
+   "Apple's own explanation of why keys no longer load by themselves, with config examples.",
+   "Apple's explanation of why keys no longer load automatically, with config examples."
+  ],
+  [
+   "Debug output for failed security key signing, an Apple engineer's reply, and later user workarounds.",
+   "Debug output for failed security key signing, an Apple engineer's reply, and user workarounds."
+  ],
+  [
+   "Explains why long-running shells and apps lose the agent after it restarts.",
+   "Explains why long-running shells and apps lose the agent after a restart."
+  ],
+  [
+   "Gives the upstream reason for the socket move and the new cleanup options.",
+   "Gives the upstream reason for the socket move and new cleanup options."
+  ],
+  [
+   "Shows how to run a second agent with other options and leave the system job unchanged.",
+   "Shows how to run a second agent with other options, leaving the system job unchanged."
+  ],
+  [
+   "Two ways to get keys back into the agent after a reboot, with a quoted Apple reply.",
+   "Two ways to reload keys after a reboot, with a quoted Apple reply."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "callverificationd",
+ "pairs": [
+  [
+   "Probably handles Apple's call verification messages for the logged-in user. It has a push notification service named for call verification and works with the Mac's phone call and Apple Account services.",
+   "Probably handles Apple's call verification messages for the logged-in user, working with the Mac's phone call and Apple Account services."
+  ],
+  [
+   "It is an Apple background agent that launchd runs as the logged-in user. Its job registers one Mach service, com.apple.aps.callverification, and its entitlements let it start push connections and talk to callservicesd, the call handling service. It also links the frameworks for Apple Account sign-in, phone numbers and scheduled background tasks. No public Apple description was found, so what it verifies, and when, is not known.",
+   "This Apple launchd agent registers the Mach service com.apple.aps.callverification, has entitlements to start push connections and talk to callservicesd, and links frameworks for Apple Account sign-in, phone numbers and scheduled background tasks. No public Apple description was found, so what it verifies, and when, is not known."
+  ],
+  [
+   "Probably receives messages through the Apple Push Notification service. This is inferred from its push entitlement, its ApplePushService framework and its Mach service name. Any other servers it contacts are not known.",
+   "Probably receives messages through the Apple Push Notification service, inferred from its push entitlement, ApplePushService framework and Mach service name. Any other servers are not known."
+  ]
+ ]
+}

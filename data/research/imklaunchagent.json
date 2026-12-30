@@ -1,0 +1,84 @@
+{
+ "slug": "imklaunchagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts an input method when you select it, and blocks one that repeatedly quits unexpectedly within a short time.",
+ "summary_basis": "documented",
+ "role": "It is part of InputMethodKit, the macOS framework for input methods. launchd runs it as an agent for the logged-in user and keeps it alive. Its man page says that it is invoked automatically, is not meant to be started another way, and must not be terminated.",
+ "features": [
+  "Input Sources in Keyboard settings",
+  "Input menu in the menu bar",
+  "Third-party input methods"
+ ],
+ "busy": [],
+ "normal": "launchd keeps this agent alive, so seeing it in every login session is expected. The Apple copy is inside /System/Library/Frameworks/InputMethodKit.framework and has the signing identifier com.apple.imklaunchagent.",
+ "fixes": [
+  {
+   "step": "If an input method is grayed out after repeated crashes, log out and log back in. An input method developer reports that reinstalling or updating the input method did not clear the block.",
+   "risk": "Logging out closes your apps, so save your work first. The block can return if the input method keeps quitting.",
+   "basis": "reported",
+   "source_url": "https://github.com/metasequoiaime/msime/pull/11231"
+  },
+  {
+   "step": "If one third-party input method keeps failing, remove it in System Settings > Keyboard > Text Input > Edit.",
+   "risk": "You cannot type with that input method until you add it again.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/change-input-sources-settings-mchl84525d76/mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Input methods that you select would probably not start, because this agent is what launches them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/metasequoiaime/msime/pull/11231",
+   "title": "fix(macos): 输入法进程一律以 SIGKILL 收尾，避免被系统封禁后变灰",
+   "site": "GitHub",
+   "date": "2026-11-10",
+   "adds": "Developer notes, in Chinese, on the crash limit: 11 deaths in 30 minutes, with tests on macOS 27.2.",
+   "quote": "30 分钟内记满 11 次就广播",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/sublimehq/sublime_text/issues/7049",
+   "title": "[macOS] Korean IME composition breaks after long sessions; last Hangul syllable not committed until Enter/Space (IMKCFRunLoopWakeUpReliable mach port error)",
+   "site": "GitHub",
+   "date": "2026-12-18",
+   "adds": "Reports a Korean typing fault. Its workaround force-quits this agent, which Apple's man page says must not be terminated.",
+   "quote": "`launchctl kickstart -k` on the InputMethodKit launch agent",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/chiakich/ChiaKey/pull/28",
+   "title": "fix(mac): stop spending the input-method restart budget on idle churn",
+   "site": "GitHub",
+   "date": "2026-10-15",
+   "adds": "Another developer describes the restart limit and grayed-out input method, without naming this agent.",
+   "quote": "macOS lets a login session restart the same input method only a handful of times.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "exchangenotesd",
+ "pairs": [
+  [
+   "Probably syncs notes between Apple's Notes app and Microsoft Exchange accounts that have Notes turned on.",
+   "Probably syncs notes between Apple's Notes app and Microsoft Exchange accounts with Notes turned on."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It is sandboxed, and its entitlements give it access to Notes storage and to the accounts set up on the Mac. It links Apple's private Notes frameworks and Core Data. Apple has no man page for it, so its exact job is inferred from these facts and from user reports.",
+   "It is a sandboxed launchd agent that runs as the logged-in user, has entitlements for Notes storage and the Mac's accounts, and links Apple's private Notes frameworks and Core Data. Apple has no man page for it, so its exact job is inferred from these facts and user reports."
+  ],
+  [
+   "An Exchange account is set up on the Mac. A user on macOS Sonoma 14.0 reported excessive CPU use by exchangenotesd together with exchangesyncd. No cause was confirmed.",
+   "With an Exchange account set up, a user on macOS Sonoma 14.0 reported excessive CPU use by exchangenotesd and exchangesyncd. No cause was confirmed."
+  ],
+  [
+   "Turn off Notes for the Exchange account. A user in the Sonoma thread said turning off contacts and notes syncing for the account helped with the high CPU use.",
+   "Turn off Notes for the Exchange account. A user in the Sonoma thread said turning off contacts and notes syncing helped with the high CPU use."
+  ],
+  [
+   "The account's notes are not available on this Mac while Notes is turned off.",
+   "The account's notes are unavailable on this Mac while Notes is off."
+  ],
+  [
+   "The account's notes are deleted from this Mac. Mail, calendars and contacts from the account can also go. Check first that the notes exist on the server.",
+   "Deletes the account's notes from this Mac, and its mail, calendars and contacts can also go. Check first that the notes exist on the server."
+  ],
+  [
+   "If Exchange notes stopped syncing or sign-in fails since October 2026, ask the Exchange administrator to confirm that EWS is enabled and that Apple Internet Accounts is on the EWS allow list.",
+   "If Exchange notes stopped syncing or sign-in fails since October 2026, ask the Exchange administrator to confirm that EWS is enabled and Apple Internet Accounts is on its allow list."
+  ],
+  [
+   "This is a change for the whole organization, and only an administrator can make it.",
+   "Affects the whole organization; only an administrator can do it."
+  ],
+  [
+   "Notes from Exchange accounts would probably stop syncing with the Notes app on this Mac.",
+   "Exchange notes would probably stop syncing with Notes on this Mac."
+  ],
+  [
+   "If true, the system activates the Notes service for the managed Exchange account. Available from macOS 13. The related LockNotesService key is not supported on macOS.",
+   "If true, activates Notes for the managed Exchange account, from macOS 13. The related LockNotesService key is not supported on macOS."
+  ],
+  [
+   "Users on Sonoma compare turning off Notes sync, ending the processes and removing the account.",
+   "Sonoma users compare turning off Notes sync, ending the processes and removing the account."
+  ]
+ ]
+}

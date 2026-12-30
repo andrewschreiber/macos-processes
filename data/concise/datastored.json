@@ -1,0 +1,13 @@
+{
+ "slug": "datastored",
+ "pairs": [
+  [
+   "Probably a system service that stores or hands out data for other Apple software. No public source we found explains what it does.",
+   "Probably stores or hands out data for other Apple software; no public source we found explains it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.xpc.datastore. Other processes can ask launchd for that service by name. It has no entitlements and no man page, and it links only the Foundation framework. Which programs use it, and what it stores, is not known yet.",
+   "This launchd daemon runs as root, offers one Mach service, com.apple.xpc.datastore, and links only the Foundation framework. It has no entitlements or man page, and which programs use it and what it stores are not known yet."
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "icloudusernotificationsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Disable-Golden-Gate-Bloatware.sh\" (2026) is about this process (score 0/2). A commenter reports the agent kept running on Tahoe after being disabled. The script needs SIP off and warns against unmodified use. Quote: AOSAccounts.framework iCloudUserNotificationsd.app",
+   "url": "https://gist.github.com/b0gdanw/47fe6a8c1dfec0a9b11edded58565dd5",
+   "verdict": "supported",
+   "why": "The gist lists com.apple.iCloudUserNotifications in the script, and its notes file has the line 'AOSAccounts.framework iCloudUserNotificationsd.app'. A commenter (Oct 29, 2026) lists iCloudUserNotifications among the services that stayed alive after a reboot on an Intel MacBook Pro on Tahoe. The script says disabling SIP is required and warns not to use it as it is. The page only mentions the process, so score 0 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

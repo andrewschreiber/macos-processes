@@ -1,0 +1,48 @@
+{
+ "slug": "betaenrollmentd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "Beta.ProgramEnrollment (SoftwareUpdateSettings declaration): On supervised Macs, Allowed lets users enroll in betas. AlwaysOn lets the organization offer or require programs. AlwaysOff blocks enrollment and unenrolls the Mac.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "supported",
+   "why": "The page says Allowed lets users enroll in available and offered programs. AlwaysOn is used with OfferPrograms or RequireProgram. AlwaysOff prevents enrollment and unenrolls the device. It limits these controls to supervised iPad, iPhone and Mac devices.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "Beta.RequireProgram (SoftwareUpdateSettings declaration): Enrolls a supervised Mac automatically in one beta program when ProgramEnrollment is AlwaysOn. It needs a description and an organization token.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "supported",
+   "why": "The page says devices enroll automatically when ProgramEnrollment is AlwaysOn and RequireProgram defines the program. It holds a single program, and Description and Token (the organization's seeding service token) are both required.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "Beta.OfferPrograms (SoftwareUpdateSettings declaration): Lists the organization's beta programs that users can choose to join. This is the only one of the three that works on unsupervised devices.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md",
+   "verdict": "supported",
+   "why": "The page says: 'On unsupervised devices, you can only use the OfferPrograms array to let users manually enroll in beta programs that the organization subscribes to.' Note that Apple's separate SoftwareUpdateSettings page lists macOS only under supervised enrollment, so the unsupervised case may not apply to Macs.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

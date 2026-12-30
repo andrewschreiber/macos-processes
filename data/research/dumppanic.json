@@ -1,0 +1,132 @@
+{
+ "slug": "dumppanic",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks at every startup whether the Mac had a kernel panic. If it did, it reads the saved panic data and writes a panic report to disk.",
+ "summary_basis": "documented",
+ "role": "Apple's man page from the macOS Mojave era says it runs on every boot and exits cleanly when it finds no evidence of a panic. It adds that Apple uses the anonymous reports to improve its products. On Apple silicon, one user's log and one virtual machine project both show it reading panic data from a reserved storage area. In macOS 27.3 it runs as root, and a second launchd job named com.apple.DumpPanic.Accessory runs alongside the main one.",
+ "features": [
+  "Kernel panic reports",
+  "The problem report shown after an unexpected restart"
+ ],
+ "busy": [
+  {
+   "trigger": "Startup: it runs on every boot to look for evidence of a kernel panic.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man_page/mojave/8/dumppanic"
+  },
+  {
+   "trigger": "A virtual machine that emulates Apple storage without the panic log namespace: it waited 120 seconds, ended itself and was started again, over and over.",
+   "basis": "reported",
+   "source_url": "https://github.com/VMLabDev/vmlab/pull/2696"
+  }
+ ],
+ "normal": "It is normal to see it at every startup, even without a panic. It should then exit cleanly. Repeated starts and new crash reports for DumpPanic itself were a fault in one virtual machine project, caused by missing emulated storage.",
+ "fixes": [
+  {
+   "step": "To learn if a restart was a panic, browse log entries from the subsystem com.apple.DumpPanic for the first minute or so after startup.",
+   "risk": "None to the system, because it only reads the log. An entry can show that a panic log was made even if you cannot find the file.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/04/17/why-did-my-mac-restart-or-shut-itself-down-and-wheres-the-cause-code/"
+  },
+  {
+   "step": "Copy the text of the panic report as soon as it appears after login, before you send it to Apple.",
+   "risk": "None. If you dismiss the alert first, it cannot be brought back.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/04/15/save-and-read-the-panic-log/"
+  },
+  {
+   "step": "If you build a virtual machine that emulates Apple storage, provide the panic log namespace that DumpPanic waits for.",
+   "risk": "Applies only to people who write the virtual machine software. The project that did this had not tested it with a real panic.",
+   "basis": "reported",
+   "source_url": "https://github.com/VMLabDev/vmlab/pull/2696"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably no panic report would be written to disk after a kernel panic, so the main record of the cause could be lost.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/com.apple.DumpPanic.panicLogPathBreadcrumb",
+   "note": "Breadcrumb file to look for when checking whether a panic log was written, according to The Eclectic Light Company.",
+   "source_url": "https://eclecticlight.co/2025/04/17/why-did-my-mac-restart-or-shut-itself-down-and-wheres-the-cause-code/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "It is at least as old as macOS Mojave, whose man page for it is dated March 2017. macOS 27.3 has no man page for it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/04/17/why-did-my-mac-restart-or-shut-itself-down-and-wheres-the-cause-code/",
+   "title": "Why did my Mac restart or shut itself down, and where's the cause code?",
+   "site": "The Eclectic Light Company",
+   "date": "2025-04-17",
+   "adds": "Shows how to use DumpPanic log entries and its breadcrumb file to tell a panic from another restart.",
+   "quote": "/var/db/com.apple.DumpPanic.panicLogPathBreadcrumb",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/VMLabDev/vmlab/pull/2696",
+   "title": "macos-m1: programs of the guest end again and again (mobileactivationd, DumpPanic, audioclocksyncd): find what our machine lacks, and fix it",
+   "site": "GitHub",
+   "date": "2026-12-24",
+   "adds": "Explains why DumpPanic restarted repeatedly in a macOS virtual machine, with before and after measurements.",
+   "quote": "It now starts once and ends with code 0, as on a real M1.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.unix.com/man_page/mojave/8/dumppanic",
+   "title": "dumppanic(8) mojave man page",
+   "site": "unix.com",
+   "date": "2017-03-06",
+   "adds": "Copy of Apple's own man page, which macOS 27.3 does not include.",
+   "quote": "DumpPanic reads panic log information from the system and writes it into a panic report on disk.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://epidemiology.tech/mac-windows/mac/my-m2-pro-macbook-froze-5-times-in-one-day-heres-what-i-found/",
+   "title": "My M2 Pro MacBook Froze 5 Times in One Day - Here's What I Found",
+   "site": "Epidemiology and Technology",
+   "date": "2026-03-12",
+   "adds": "A case where DumpPanic ran at each boot after freezes but found an empty panic log.",
+   "quote": "3145728 bytes read, but did not contain any paniclog data (buffer was all zeros)",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/04/20/last-week-on-my-mac-a-lost-cause-code/",
+   "title": "Last Week on My Mac: A lost cause code",
+   "site": "The Eclectic Light Company",
+   "date": "2025-04-20",
+   "adds": "Follow-up on finding the reason for a restart, with DumpPanic entries as one of the checks.",
+   "quote": "handles generation of the panic log",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "slug": "trialarchivingservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Unpacks archive files for Trial, the system Apple appears to use to deliver updated machine learning models and experiments to Macs.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside the private TrialServer framework, so other software starts it on request and it has no launchd job of its own. A security researcher describes it as a helper that extracts an archive to a given location. The main background service of the Trial system is triald. Apple has no public description of this helper that we found.",
+ "features": [
+  "Siri",
+  "Photos image analysis and recognition"
+ ],
+ "busy": [
+  {
+   "trigger": "The Trial folder in the user Library was deleted. One user saw triald and a trial archiving process get busy within a day or two, until the folder was rebuilt.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253760894?page=2"
+  },
+  {
+   "trigger": "Probably when Trial has downloaded new packed model or experiment files that must be extracted.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "Eclectic Light reports that Trial's periods of intense maintenance normally occur when the user is not present. That 2022 article covers Trial as a whole, not this helper alone.",
+ "fixes": [
+  {
+   "step": "If the Trial folder fills your backups, add ~/Library/Trial to the Time Machine exclusion list.",
+   "risk": "The folder will not be in your backups. This saves backup space only. It does not reduce CPU use or the folder's size on the Mac.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Trial probably could not unpack new downloads, so features that rely on it may keep older models or settings.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Trial",
+   "note": "Data folder of the whole Trial system, with NamespaceDescriptors, Treatments and a database. One Mac showed 1.47 GB in 148,618 items, but many may be symbolic links.",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  },
+  {
+   "path": "~/Library/Trial/v6/trialdb.db",
+   "note": "SQLite database of the Trial system, as seen in 2022. The version folder may differ on current macOS.",
+   "source_url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The Trial frameworks appeared in macOS 11 Big Sur. A security researcher reports that since macOS 13.3 this service refuses clients that lack a required entitlement.",
+ "cves": [
+  {
+   "id": "CVE-2023-27944",
+   "component": "XPC",
+   "impact": "An app may be able to break out of its sandbox.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213670"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/",
+   "title": "What is triald and why is it taking so much disk space?",
+   "site": "The Eclectic Light Company",
+   "date": "2022-03-31",
+   "adds": "Maps the parts of Trial, including this service, and examines the disk use and log activity.",
+   "quote": "an XPC service TrialArchivingService.xpc contained in TrialServer.framework",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/",
+   "title": "triald is all about Machine Learning",
+   "site": "The Eclectic Light Company",
+   "date": "2022-04-06",
+   "adds": "Explains why Trial seems to be about delivering machine learning models. Does not name this helper.",
+   "quote": "appears to be Apple's system for deploying new and updated models for use in Siri, Photos image analysis and recognition",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "cscsupportd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "System check daemon that listens for requests to return a system property. Apple's manual does not say which property or who asks for it.",
+ "summary_basis": "documented",
+ "role": "Apple's manual expands the name as Core System Check Support daemon. launchd starts it at load, and it runs as root. Its entitlements cover Bluetooth, NFC hardware, antenna access, device administration over RemoteServiceDiscovery, and the MobileInBoxUpdate service. Apple does not explain publicly how it uses them.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The manual page is dated August 3, 2018. An online archive has a copy of it from macOS Mojave, so the daemon dates back at least to that release.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.unix.com/man_page/mojave/8/cscsupportd/",
+   "title": "cscsupportd(8) mojave man page",
+   "site": "unix.com",
+   "date": null,
+   "adds": "Archived copy of Apple's manual page, showing that the daemon was already documented in macOS Mojave.",
+   "quote": "CSCSupportd is the system check daemon that listens for requests to return a system property.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "historicalaudiod",
+ "pairs": [
+  [
+   "Probably keeps a short buffer of recent microphone audio for system features that need sound from just before they start. Apple says only that it serves Core Audio.",
+   "Probably buffers recent microphone audio for features that need sound from just before they start. Apple says only that it serves Core Audio."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers two Mach services under com.apple.audio.isolated. Its entitlements include recording past audio data, suppressing the microphone indicator, and hosting a conclave, which is part of Apple's Secure Exclaves design. Apple's man page does not say which features use it.",
+   "This launchd daemon runs as root and offers two Mach services under com.apple.audio.isolated. Its entitlements include recording past audio data, suppressing the microphone indicator, and hosting a conclave, part of Apple's Secure Exclaves design; the man page does not say which features use it."
+  ],
+  [
+   "One user on macOS 27.0 with a MacBook Pro (Mac17,2) reported that it keeps an audio input stream open all the time. It also reported an empty bundle ID, so microphone monitors may list it as an unnamed recorder.",
+   "One user on macOS 27.0 with a MacBook Pro (Mac17,2) reported a constantly open audio input stream and an empty bundle ID, so microphone monitors may list it as an unnamed recorder."
+  ],
+  [
+   "If Hey Siri stops working while the Sapphire app runs, update Sapphire. Its developer says the latest update fixes an error that counted historicalaudiod as an app using the microphone.",
+   "If Hey Siri stops working while the Sapphire app runs, update Sapphire. Its developer says the latest update stops counting historicalaudiod as an app using the microphone."
+  ],
+  [
+   "Low. It changes only the third-party app, not the daemon. It does not help if you do not use Sapphire.",
+   "Low; changes only Sapphire, not the daemon."
+  ]
+ ]
+}

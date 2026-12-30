@@ -1,0 +1,74 @@
+{
+ "slug": "lockdownmoded",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Turn Off button for Lockdown Mode is grayed out, log in with an administrator account and look again in System Settings > Privacy & Security. Risk: Turning the mode off removes its protections and restarts the Mac.",
+   "url": "https://www.hexnode.com/forums/topic/unable-to-turn-off-lockdown-mode-in-mac/",
+   "verdict": "overstated",
+   "why": "The marked solution says the Turn Off option is available when logged in with administrator credentials, and the question places the setting in System Settings > Privacy & Security. So the step is supported. The page does not say that turning the mode off restarts the Mac.",
+   "fix": "If the Turn Off button for Lockdown Mode is grayed out, log in with an administrator account and look again in System Settings > Privacy & Security.",
+   "risk": "Turning the mode off removes its protections.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If a configuration profile will not install or the Mac will not enroll in device management, turn Lockdown Mode off, install the profile, then turn the mode on again. Risk: The Mac lacks Lockdown Mode protections until you turn the mode on again. Each change needs a restart.",
+   "url": "https://support.apple.com/en-us/105120",
+   "verdict": "overstated",
+   "why": "Apple says that profiles cannot be installed and devices cannot be enrolled in this mode, and that users must turn it off to install a configuration or management profile, then re-enable it. The page shows a restart only for turning the mode on (Turn On & Restart), not for each change.",
+   "fix": "If a configuration profile will not install or the Mac will not enroll in device management, turn Lockdown Mode off, install the profile, then turn the mode on again.",
+   "risk": "The Mac lacks Lockdown Mode protections until you turn the mode on again. Turning it on restarts the Mac.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Fake Lockdown Mode: A post-exploitation tampering technique\" (2023-12-05) is about this process (score 1/2). Names the daemon and explains how Lockdown Mode moved from user space into the kernel on iOS. Quote: It now includes its own background daemon, found at /System/Library/PrivateFrameworks/LockdownMode.framework/lockdownmoded",
+   "url": "https://www.jamf.com/blog/fake-lockdown-mode/",
+   "verdict": "supported",
+   "why": "The page contains the quote, names the daemon and its path, and explains the move from a userspace feature in iOS 16.5 to the kernel level in iOS 17. The date matches. The daemon is only a small part of the article, which covers the feature on iOS.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"About Lockdown Mode\" (null) is about this process (score 0/2). Apple's full list of what the mode limits, and its rules for profiles and managed devices. Quote: Lockdown Mode needs to be turned on separately for your iPhone, iPad, and Mac.",
+   "url": "https://support.apple.com/en-us/105120",
+   "verdict": "supported",
+   "why": "The quote is on the page, which covers what the mode limits and the rules for profiles and managed devices. It does not name the process, and the description does not claim that it does. It treats in depth the feature that this process belongs to.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mac OS Lockdown Mode flawed\" (2024-05-23) is about this process (score 0/2). Admins report lost Remote Desktop and SSH access on macOS Sonoma, even after the mode is turned off. Quote: disabling lockdown mode with the other account DOES NOT restore the ability to use ARD or ssh",
+   "url": "https://community.jamf.com/general-discussions-2/mac-os-lockdown-mode-flawed-32895",
+   "verdict": "supported",
+   "why": "The quote is in the original post of May 23, 2024, about Sonoma Macs. A second user agrees that ARD and SSH do not come back after the mode is turned off. The thread is about the feature and does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "uarpupdaterservicelegacyaudio",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Firmware updates from this Mac to some Apple audio accessories would probably stop. Apple says AirPods can also get updates from a nearby iPhone or iPad.",
+   "url": "https://support.apple.com/106340",
+   "verdict": "supported",
+   "why": "Apple's page says AirPods firmware updates are delivered while charging and in Bluetooth range of an iPhone, iPad, or Mac on Wi-Fi. The effect on this Mac is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan\" (2026) is about this process (score 1/2). Shows which macOS processes to watch in the unified log during an AirPods firmware check, with clear limits. Quote: Stream raw unified logs from uarpassetmanagerd, uarpd, accessoryupdaterd and UARPUpdaterServiceLegacyAudio.",
+   "url": "https://github.com/mooons/airpods-fw",
+   "verdict": "supported",
+   "why": "The README holds the quoted sentence and names the process as one of four whose logs it streams. It covers AirPods firmware checks in depth and has an 'Evidence and limits' section. The page carries 2026 dates.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

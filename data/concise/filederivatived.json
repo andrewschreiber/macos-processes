@@ -1,0 +1,21 @@
+{
+ "slug": "filederivatived",
+ "pairs": [
+  [
+   "Extracts text and index data from your files so that macOS can use them for indexing and intelligence features.",
+   "Extracts text and index data from your files for macOS indexing and intelligence features."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.FileDerivativeService. Apple's man page says it should not be invoked directly. Its entitlements include com.apple.spotlight.import, which suggests a link to Spotlight importing. They also include RunningBoard rights to launch extensions and terminate processes, so it probably hands some work to extensions.",
+   "This per-user launchd agent offers the Mach service com.apple.FileDerivativeService; Apple's man page says not to invoke it directly. Its entitlements include com.apple.spotlight.import, which suggests a link to Spotlight importing, and RunningBoard rights to launch extensions and terminate processes, so it probably hands some work to extensions."
+  ],
+  [
+   "Probably works harder when many user files are new or changed and their text must be extracted.",
+   "Probably when many user files are new or changed."
+  ],
+  [
+   "Indexing and intelligence features that need the text of user files may get incomplete data. The exact effect is not documented.",
+   "Indexing and intelligence features may get incomplete data; the exact effect is not documented."
+  ]
+ ]
+}

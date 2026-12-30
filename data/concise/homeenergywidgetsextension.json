@@ -1,0 +1,33 @@
+{
+ "slug": "homeenergywidgetsextension",
+ "pairs": [
+  [
+   "It is an app extension inside Home.app. It links WidgetKit, HomeEnergyUI and EnergyKitFoundation, and has HomeKit, energy and location entitlements. That points to a widget provider separate from the main Home app. No Apple page found names this process or lists which energy widgets it offers on the Mac.",
+   "This extension inside Home.app links WidgetKit, HomeEnergyUI and EnergyKitFoundation, and has HomeKit, energy and location entitlements. No Apple page found names it or lists which energy widgets it offers on the Mac."
+  ],
+  [
+   "Probably runs briefly when macOS asks for new content for a Home energy widget, or shows one in the widget browser.",
+   "Probably runs briefly when macOS requests new Home energy widget content or shows one in the widget browser."
+  ],
+  [
+   "If a Home energy widget is on the desktop or in Notification Center, remove it. For the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "Remove any Home energy widget from the desktop or Notification Center. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose that widget. Apple documents the removal steps, but that this stops the process is an inference.",
+   "You lose that widget. Apple documents the removal, but that it stops the process is an inference."
+  ],
+  [
+   "Home energy widgets would probably stop updating or show no content.",
+   "Home energy widgets would probably stop updating or appear empty."
+  ],
+  [
+   "Explains Grid Forecast in the Home app, including its green bars, notifications and off switch. It does not cover widgets.",
+   "Explains Grid Forecast's green bars, notifications and off switch, but not widgets."
+  ],
+  [
+   "News of the Grid Forecast launch and its data sources. Mentions an iOS widget in one line, not a Mac widget.",
+   "Covers the Grid Forecast launch and its data sources, with one line on an iOS widget, not a Mac one."
+  ]
+ ]
+}

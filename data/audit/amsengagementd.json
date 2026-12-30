@@ -1,0 +1,48 @@
+{
+ "slug": "amsengagementd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What are Ventura's system privacy settings?\" (2023-02-14) is about this process (score 0/2). Shows that macOS itself grants this process CloudKit access, and restores that access after a privacy reset. Quote: com.apple.amsengagementd for 'engagement' with Apple media services including former iCloud media services",
+   "url": "https://eclecticlight.co/2023/02/14/what-are-venturas-system-privacy-settings/",
+   "verdict": "supported",
+   "why": "The page lists com.apple.amsengagementd among 27 subsystems the system sets to have CloudKit access (kTCCServiceLiverpool), and among the 15 restored within seconds of a TCC reset. The quote matches. The process is only a list entry.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"amsengagementd on macOS: Network Use and Safety\" (2026-08-08) is about this process (score 2/2). Reads the service configuration and sandbox profile to explain its network use. The publisher sells a network monitor. Quote: amsengagementd on macOS: Network Use and Safety",
+   "url": "https://bytetally.app/en/process/amsengagementd/",
+   "verdict": "supported",
+   "why": "The page is entirely about amsengagementd at the same path, was last updated 2026-08-08, and explains its network use. It cites the service configuration and sandbox profile as sources. The publisher's network monitor has a free tier and a paid Pro tier, so 'sells' is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Blocked Internet access to MacOS daemons & agents\" (2023-04-02) is about this process (score 0/2). A user blocked a list of Apple processes, including this one, and saw no critical problems at that time. Quote: Here is a list of some MacOS daemons and agents which have been trying to access the internet",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The post of April 2, 2023 lists com.apple.amsengagementd among blocked processes, and the quote matches its opening. The author says no critical functionality seems affected yet. One other entry, appstoreagent, was later allowed again.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "usermanagerd",
+ "pairs": [
+  [
+   "Manages user personas, the identity records that macOS keeps for each user account. It loads them from a system file, and the login window waits for it during login.",
+   "Manages user personas, the identity records macOS keeps for each user account, which the login window needs during login."
+  ],
+  [
+   "On healthy build Macs in one report, persona.kb was 1 to 20 KB. Signs of trouble were a file of about 1 MB or more, and kernel log lines saying usermanagerd exceeded its memory limit.",
+   "In one report, persona.kb was 1 to 20 KB on healthy build Macs. About 1 MB or more, or kernel log lines saying usermanagerd exceeded its memory limit, signaled trouble."
+  ],
+  [
+   "The persona file has grown very large on a Mac that creates and deletes many users, such as a build machine. The daemon passes its 15 MB memory limit, is killed, and restarts about every 10 seconds.",
+   "On a Mac that creates and deletes many users, such as a build machine, an oversized persona file pushes the daemon past its 15 MB memory limit. It is killed and restarts about every 10 seconds."
+  ],
+  [
+   "None. These checks only read state.",
+   "None, read-only."
+  ],
+  [
+   "On build Macs with an oversized persona.kb, Mozilla engineers moved the file to a root-only folder and rebooted. macOS rebuilt it at about 1 KB and logins worked again.",
+   "On build Macs with an oversized persona.kb, Mozilla engineers moved it to a root-only folder and rebooted. macOS rebuilt it at about 1 KB and logins worked again."
+  ],
+  [
+   "Not an Apple procedure. Reported on three macOS 15 hosts, all with FileVault off. The effect with FileVault on or with managed accounts is not known. Keep the original file.",
+   "Not an Apple procedure. Reported on three macOS 15 hosts, all with FileVault off; effect with FileVault on or managed accounts unknown. Keep the original file."
+  ],
+  [
+   "Remove only the records in persona.kb whose GeneratedUID no longer belongs to a local user. On one stuck Mac, the waiting login finished within seconds.",
+   "Remove only persona.kb records whose GeneratedUID no longer belongs to a local user. On one stuck Mac, the waiting login finished within seconds."
+  ],
+  [
+   "Edits a system file by hand. Persona IDs and unique strings can repeat between users, so matching on them can remove the wrong record. Back up the file first.",
+   "Hand-edits a system file. Persona IDs and unique strings can repeat between users, so matching on them can remove the wrong record. Back up first."
+  ],
+  [
+   "Graphical logins hang. The login window makes a persona call to the daemon and waits for a reply that never comes.",
+   "Graphical logins hang while the login window waits for a persona reply that never comes."
+  ],
+  [
+   "Persona records, one per user, added at first login. Deleting a user with dscl does not remove the record.",
+   "One persona record per user, added at first login. Deleting a user with dscl leaves the record."
+  ],
+  [
+   "Full diagnosis on macOS 26.4 with logs, a timeline, the persona file structure and before and after results.",
+   "Full macOS 26.4 diagnosis with logs, timeline, persona file structure and before and after results."
+  ],
+  [
+   "Short account of the cause, the persona ID limit and the planned workaround for build workers.",
+   "Covers the cause, the persona ID limit and the planned workaround for build workers."
+  ],
+  [
+   "Proposes reusing user IDs so the file stops growing, and debates the drawbacks. Still open when read.",
+   "Proposes reusing user IDs to stop file growth, and debates drawbacks. Still open when read."
+  ]
+ ]
+}

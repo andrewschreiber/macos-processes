@@ -1,0 +1,139 @@
+{
+ "slug": "mobiledeviceupdater",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the \"A software update is required to connect\" prompt when a Mac needs newer support software for a connected iPhone or iPad, then installs that update.",
+ "summary_basis": "reported",
+ "role": "It is an app inside Apple's private MobileDevice framework, not a launchd job, so it is not expected to run all the time. TidBITS reports that the prompt usually appears after a device gets an OS newer than the Mac recognizes. The same package is also offered in Software Update under the name Device Support Update. Installing it does not require a reboot.",
+ "features": [
+  "iPhone and iPad connections to a Mac",
+  "Finder device sync, update and restore",
+  "Software Update (Device Support Update)",
+  "macOS virtual machine installs"
+ ],
+ "busy": [
+  {
+   "trigger": "An iPhone or iPad with software newer than the Mac recognizes is connected, and the support update is downloaded and installed.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/?p=54460"
+  },
+  {
+   "trigger": "A macOS virtual machine app needs newer device support to install a newer macOS guest. A UTM user saw the updater fail in this case.",
+   "basis": "reported",
+   "source_url": "https://github.com/utmapp/UTM/issues/6418"
+  }
+ ],
+ "normal": "A TidBITS writer saw successful downloads take several minutes. Failed ones ended quickly with \"Installation Failed\", with the progress bar barely filled and no time estimate.",
+ "fixes": [
+  {
+   "step": "Click Install in the alert. If the alert comes back or the install does not work, install the latest macOS updates on the Mac.",
+   "risk": "A macOS update takes time and needs a restart. Back up first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102671"
+  },
+  {
+   "step": "Look for Device Support Update in System Settings > General > Software Update and install it there. TidBITS found that it is the same update as the one in the prompt.",
+   "risk": "Low. It was reported not to need a reboot. It may not be listed at every moment.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/?p=54460"
+  },
+  {
+   "step": "For \"Installation Failed\": turn off the active services in System Settings > General > Sharing, including Content Caching, Media Sharing and AirPlay Receiver. Reconnect the device, click Install, then turn the services back on.",
+   "risk": "Those services stop until you turn them on again. The cause is unproven, and the author could not promise that it works for others.",
+   "basis": "reported",
+   "source_url": "https://tidbits.com/2023/01/04/a-fix-for-mobiledeviceupdaters-installation-failed/"
+  },
+  {
+   "step": "If a macOS guest install stops with \"A software update is required to install macOS\", update Xcode on the host and open it, or install Apple's Device Support package for that macOS version.",
+   "risk": "Xcode is a large download. The package changes the host's device support, and beta versions may be less stable.",
+   "basis": "reported",
+   "source_url": "https://github.com/utmapp/UTM/issues/6418"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Without the support update, the Mac may not connect to an iPhone or iPad that has newer software.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102671"
+  },
+  {
+   "what": "Installing a newer macOS version as a virtual machine guest can fail on a host that lacks the matching device support.",
+   "basis": "reported",
+   "source_url": "https://github.com/utmapp/UTM/issues/6418"
+  }
+ ],
+ "files": [],
+ "network": "It downloads the device support update. The exact hosts are not known yet. TidBITS readers suspect that a Mac with Content Caching on can serve a bad cached copy, but this was not proven.",
+ "mdm": [],
+ "history": "In fall 2021 Apple began to offer the same update through Software Update as Device Support Update. Before that, users got it through the MobileDeviceUpdater prompt when they connected a device.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/utmapp/UTM/issues/6418",
+   "title": "Unable to Install macOS 15.0 Sequioa Developer Preview 1 - Error \"A software update is required to install macOS\"",
+   "site": "GitHub (utmapp/UTM)",
+   "date": "2024-06-11",
+   "adds": "Workarounds for failed macOS guest installs, confirmed by several users on hosts from macOS 13 to 15.",
+   "quote": "could fail more gracefully if the MobileDeviceUpdater fails?",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://tidbits.com/2023/01/04/a-fix-for-mobiledeviceupdaters-installation-failed/",
+   "title": "A Fix for MobileDeviceUpdater's \"Installation Failed\"",
+   "site": "TidBITS",
+   "date": "2023-01-04",
+   "adds": "Full steps and test notes for the Installation Failed error, seen on macOS 12.",
+   "quote": "A Fix for MobileDeviceUpdater's \"Installation Failed\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/102671",
+   "title": "If your Mac says that a software update is required to connect to iPhone or iPad",
+   "site": "Apple Support",
+   "date": "2026-05-12",
+   "adds": "Apple's own explanation of the alert and what to do when the install does not work.",
+   "quote": "If your Mac says that a software update is required to connect to iPhone or iPad",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://tidbits.com/?p=54460",
+   "title": "Device Software Updates Now Appear in Software Update Too",
+   "site": "TidBITS",
+   "date": "2021-10-20",
+   "adds": "Shows that Device Support Update and the updater's prompt install the same thing.",
+   "quote": "A software update is required to connect to iPad.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://talk.tidbits.com/t/a-fix-for-mobiledeviceupdater-s-installation-failed/20933",
+   "title": "A Fix for MobileDeviceUpdater's \"Installation Failed\"",
+   "site": "TidBITS Talk",
+   "date": "2023-01-04",
+   "adds": "Readers debate whether Content Caching causes the failed installs.",
+   "quote": "A Fix for MobileDeviceUpdater's \"Installation Failed\"",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

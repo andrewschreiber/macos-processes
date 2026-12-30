@@ -1,0 +1,21 @@
+{
+ "slug": "lwanalytics",
+ "pairs": [
+  [
+   "Probably collects usage or configuration statistics about the login window and reports them through Apple's analytics system. Apple does not document it.",
+   "Probably reports usage or configuration statistics about the login window through Apple's analytics system. Apple does not document it."
+  ],
+  [
+   "It is a helper program inside loginwindow.app. launchd starts it as an agent for the logged-in user, under the job com.apple.loginwindow.LWWeeklyMessageTracer. It links Apple's CoreAnalytics framework, and also frameworks for disks, user directories and the keybag. No source found says which data it gathers.",
+   "launchd starts this helper inside loginwindow.app as an agent for the logged-in user, under the job com.apple.loginwindow.LWWeeklyMessageTracer. It links CoreAnalytics and frameworks for disks, user directories and the keybag, but no source found says which data it gathers."
+  ],
+  [
+   "The launchd job com.apple.loginwindow.LWWeeklyMessageTracer already appears in a list of services generated on macOS 10.15. An Apple Community thread shows an older program in the same folder, also named LWWeeklyMessageTracer.",
+   "The launchd job already appears in a list of services generated on macOS 10.15. An Apple Community thread shows an older program in the same folder, also named LWWeeklyMessageTracer."
+  ],
+  [
+   "Lists the launchd job and its plist path on macOS 10.15, with no man page.",
+   "Lists the job and its plist path on macOS 10.15; no man page."
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "containermanagerd_system",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Creates, removes and manages system containers, the directories that macOS keeps for application bundles handled by the app installer daemon, appinstalld.",
+ "summary_basis": "documented",
+ "role": "It is a launch daemon that runs as root and works for appinstalld. launchd manages it, and Apple says users should not run it by hand or change its arguments. Its launchd job provides two Mach services, com.apple.containermanagerd and com.apple.containermanagerd.system. Its entitlements cover protected storage for app bundles and containers, and allow writes when disk space is low.",
+ "features": [
+  "App installation"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when apps are installed, updated or removed, because it manages containers for appinstalld.",
+   "basis": "inferred",
+   "source_url": "https://manp.gs/mac/8/containermanagerd_system"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "App installs, updates or removals that go through appinstalld would probably fail, because this daemon creates and destroys the containers they use.",
+   "basis": "inferred",
+   "source_url": "https://manp.gs/mac/8/containermanagerd_system"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/containers",
+   "note": "Listed in the man page. Probably where the system containers are kept.",
+   "source_url": "https://manp.gs/mac/8/containermanagerd_system"
+  },
+  {
+   "path": "/private/var/root/Library/ContainerManager/System",
+   "note": "The daemon's own directory in the root user's Library, listed in the man page.",
+   "source_url": "https://manp.gs/mac/8/containermanagerd_system"
+  },
+  {
+   "path": "/private/var/root/Library/Caches/com.apple.containermanagerd/System",
+   "note": "Cache directory in the root user's Library, listed in the man page.",
+   "source_url": "https://manp.gs/mac/8/containermanagerd_system"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it was introduced in macOS 13 and first used in macOS 14.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://manp.gs/mac/8/containermanagerd_system",
+   "title": "containermanagerd_system(8)",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Web copy of Apple's man page, with the full file list and history.",
+   "quote": "containermanagerd_system creates, destroys, and otherwise manages system containers for application bundles used by appinstalld(8).",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  }
+ ]
+}

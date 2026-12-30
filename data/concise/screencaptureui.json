@@ -1,0 +1,49 @@
+{
+ "slug": "screencaptureui",
+ "pairs": [
+  [
+   "Shows the interface for the Mac's built-in screenshots and screen recordings. Apple's manual page calls it a daemon that presents the UI for screencapture.",
+   "Daemon that, per Apple's manual page, presents the UI for screencapture, the Mac's built-in screenshots and screen recordings."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user. One published guide says it draws the screenshot toolbar and the thumbnail that appears after a capture. Apple's manual page says it has no options and that users should not run it manually. It links Apple's MarkupUI and AVKit frameworks, which probably serve the editing and playback of captures.",
+   "It runs as a launchd agent for the logged-in user; Apple's manual page says it has no options and users should not run it manually. One published guide says it draws the screenshot toolbar and thumbnail, and it links Apple's MarkupUI and AVKit frameworks, probably for editing and playing captures."
+  ],
+  [
+   "If the screenshot toolbar or thumbnail is frozen, search for screencaptureui in Activity Monitor, select it, click the Stop button, then click Quit.",
+   "If the screenshot toolbar or thumbnail is frozen, select screencaptureui in Activity Monitor, click the Stop button, then click Quit."
+  ],
+  [
+   "If screenshots stopped saving after an upgrade to macOS Tahoe, check whether the type setting in com.apple.screencapture is pdf, and change it to png.",
+   "If screenshots stopped saving after upgrading to macOS Tahoe, check whether type in com.apple.screencapture is pdf, and change it to png."
+  ],
+  [
+   "New screenshots are saved as PNG instead of PDF. The report comes from one Mac admin.",
+   "New screenshots are saved as PNG, not PDF. Reported by one Mac admin."
+  ],
+  [
+   "Probably the screenshot toolbar and the floating thumbnail do not appear.",
+   "The screenshot toolbar and floating thumbnail probably do not appear."
+  ],
+  [
+   "Default place where finished screenshots are saved. The Options menu of the Screenshot app can change it.",
+   "Default save location for screenshots; the Screenshot app's Options menu can change it."
+  ],
+  [
+   "If false, macOS disables saving screenshots and capturing screen recordings. It also stops the Classroom app from observing remote screens. Available from macOS 10.14.4.",
+   "If false, disables saving screenshots and capturing screen recordings, and stops the Classroom app from observing remote screens. Available from macOS 10.14.4."
+  ],
+  [
+   "Describes an undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6.",
+   "Undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6."
+  ],
+  [
+   "Short tip on making the screenshot thumbnail stay for 30 seconds instead of 5.",
+   "Tip on making the thumbnail stay for 30 seconds instead of 5."
+  ],
+  [
+   "Workaround for a thumbnail setting that keeps turning itself back on. It names this agent as a possible cause to test.",
+   "Workaround for a thumbnail setting that keeps turning itself back on; names this agent as a possible cause to test."
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "applecentauricontrol",
+ "pairs": [
+  [
+   "Driver for the control function of Apple's N1 wireless chip, which macOS calls Centauri. That function is how macOS starts the chip and looks after it.",
+   "Driver for the control function of Apple's N1 wireless chip (Centauri), through which macOS starts and manages the chip."
+  ],
+  [
+   "It is a DriverKit driver, so it runs as its own process outside the kernel. A teardown by Almamater Technologies found three N1 drivers: one for Wi-Fi, one for Bluetooth and Thread, and this one for the chip itself. The same teardown says the system service centaurid holds most connections to this driver and sends the chip its firmware at boot. Its entitlements cover PCI access, coprocessor logging and core dumps, so it probably also helps collect chip logs and crash data.",
+   "A teardown by Almamater Technologies found this DriverKit driver, which runs outside the kernel, alongside two other N1 drivers: one for Wi-Fi, one for Bluetooth and Thread. It says the system service centaurid holds most connections to this driver and sends the chip its firmware at boot, while entitlements for PCI access, coprocessor logging and core dumps suggest it probably also helps collect chip logs and crash data."
+  ],
+  [
+   "The first version is not known. A developer reported in May 2026 that panic logs from an M5 Pro Mac on macOS 26.4.1 name this driver.",
+   "First version unknown. A developer reported in May 2026 that panic logs from an M5 Pro Mac on macOS 26.4.1 name this driver."
+  ],
+  [
+   "Probably Wi-Fi, Bluetooth and Thread on Macs with the N1 chip, because macOS starts and manages the chip through its control function.",
+   "Probably Wi-Fi, Bluetooth and Thread on Macs with the N1 chip."
+  ],
+  [
+   "Explains the N1 chip's three functions and drivers, with a boot log from an M6 Mac mini on macOS 27.0.1.",
+   "Explains the N1's three functions and drivers, with a boot log from an M6 Mac mini on macOS 27.0.1."
+  ],
+  [
+   "Panic logs that name the driver. The thread is about a network extension bug, and Apple did not blame this driver.",
+   "Panic logs naming the driver, in a thread about a network extension bug; Apple did not blame this driver."
+  ]
+ ]
+}

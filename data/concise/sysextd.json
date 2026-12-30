@@ -1,0 +1,97 @@
+{
+ "slug": "sysextd",
+ "pairs": [
+  [
+   "Manages system extensions: the drivers, network filters and security modules that apps install to run outside the kernel. It starts automatically when its services are needed.",
+   "Manages system extensions: drivers, network filters and security modules that apps install to run outside the kernel. Starts on demand."
+  ],
+  [
+   "An app asks macOS to activate, update or deactivate an extension that ships inside its bundle. During activation the system checks the app's location, the code signature, the entitlements and the identifiers. sysextd works with other daemons, the host apps and the extensions themselves. It runs as root, and Apple says users should not start it by hand.",
+   "Extensions ship inside an app's bundle; activation checks the app's location, code signature, entitlements and identifiers. sysextd runs as root, and Apple says users should not start it by hand."
+  ],
+  [
+   "Introduced in macOS Catalina 10.15, according to its man page.",
+   "Introduced in macOS Catalina 10.15, per its man page."
+  ],
+  [
+   "An app asks to activate or update its system extension, and the system verifies it.",
+   "An app asks to activate or update its extension, and the system verifies it."
+  ],
+  [
+   "A system extension profile is installed or removed. Since macOS 11.3 this can change the state of extensions on the Mac.",
+   "A system extension profile is installed or removed, which since macOS 11.3 can change extension states."
+  ],
+  [
+   "sysextd crashes and restarts while it handles an extension that is stuck between two versions.",
+   "It crashes and restarts while handling an extension stuck between two versions."
+  ],
+  [
+   "Run \"systemextensionsctl list\" in Terminal to see the system extensions installed on the Mac.",
+   "Run \"systemextensionsctl list\" in Terminal to list installed system extensions."
+  ],
+  [
+   "None. It only lists extensions.",
+   "None; read-only."
+  ],
+  [
+   "If an extension remains after its app is deleted, open System Settings > General > Login Items & Extensions. Show extensions By Category, click the info button for Network Extensions, and choose Delete Extension.",
+   "If an extension outlives its deleted app, open System Settings > General > Login Items & Extensions, show extensions By Category, click the info button for Network Extensions, and choose Delete Extension."
+  ],
+  [
+   "The app that owns the extension loses that function, such as its firewall or VPN. The steps come from a report on macOS 26 and cover network extensions.",
+   "The owning app loses that function, such as its firewall or VPN. Steps come from a macOS 26 report and cover network extensions."
+  ],
+  [
+   "If sysextd crashes on every request for one extension, restart the Mac and try the request again. One developer reported that this cleared the crash.",
+   "If sysextd crashes on every request for one extension, restart the Mac and retry; one developer reported that this cleared the crash."
+  ],
+  [
+   "Unsaved work can be lost. The cause was not found, so the crash may return.",
+   "Unsaved work can be lost. Cause not found, so the crash may return."
+  ],
+  [
+   "For developers: if activation fails with \"Extension not found in App bundle\", name the extension bundle exactly after its bundle identifier.",
+   "Developers: if activation fails with \"Extension not found in App bundle\", name the extension bundle exactly after its bundle identifier."
+  ],
+  [
+   "The app must be rebuilt and signed again.",
+   "The app must be rebuilt and re-signed."
+  ],
+  [
+   "Apps probably cannot activate, update or remove their system extensions.",
+   "Apps probably cannot activate, update or remove system extensions."
+  ],
+  [
+   "Newly installed security, VPN, filter or driver apps that need a system extension probably cannot finish setup.",
+   "New security, VPN, filter or driver apps that need a system extension probably cannot finish setup."
+  ],
+  [
+   "System extensions and data managed by the daemon, according to its man page.",
+   "System extensions and data it manages, per its man page."
+  ],
+  [
+   "Maps team identifiers to the bundle identifiers that are allowed. An allowed extension that is pending completes its activation. Removing the payload deactivates it.",
+   "Maps team identifiers to allowed bundle identifiers. A pending allowed extension completes activation; removing the payload deactivates it."
+  ],
+  [
+   "When several profiles are installed, this is false if any one of them sets it to false.",
+   "With several profiles installed, this is false if any one sets it to false."
+  ],
+  [
+   "Maps team identifiers to the bundle identifiers of extensions that are non-removable.",
+   "Maps team identifiers to bundle identifiers of non-removable extensions."
+  ],
+  [
+   "Logs of sysextd crashing on an extension stuck between versions, with replies from Apple staff. No confirmed fix.",
+   "Logs of crashes on an extension stuck between versions, with Apple staff replies but no confirmed fix."
+  ],
+  [
+   "A developer sees sysextd crash on each extension request until the Mac is restarted.",
+   "A developer sees sysextd crash on each extension request until a restart."
+  ],
+  [
+   "Shows how to find and delete an extension that macOS 26 leaves behind after its app is deleted.",
+   "Shows how to find and delete an extension that macOS 26 leaves behind after app deletion."
+  ]
+ ]
+}

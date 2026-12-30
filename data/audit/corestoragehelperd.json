@@ -1,0 +1,22 @@
+{
+ "slug": "corestoragehelperd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"OSX 10.10\" (null) is about this process (score 0/2). Shows that the job existed in OS X 10.10 with the same path. It gives no description. Quote: com.apple.corestorage.corestoragehelperd | /usr/libexec/corestoragehelperd",
+   "url": "http://cirrusj.github.io/Yosemite-Stop-Launch/",
+   "verdict": "supported",
+   "why": "The page, titled OSX 10.10, has a row with label com.apple.corestorage.corestoragehelperd and path /usr/libexec/corestoragehelperd, and its details column is empty. The quote and description are fair. The page only lists the process.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

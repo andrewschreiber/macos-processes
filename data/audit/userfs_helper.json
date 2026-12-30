@@ -1,0 +1,22 @@
+{
+ "slug": "userfs_helper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Quick look at user mode file systems on macOS Ventura\" (2022-06-09) is about this process (score 0/2). Background on userfsd and UVFSService for FAT, exFAT and NTFS. It does not name userfs_helper. Quote: Those are loaded by the UVFSService process, which is itself loaded by userfsd.",
+   "url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/",
+   "verdict": "supported",
+   "why": "The quote is verbatim on the page. The article covers FAT, exFAT and NTFS LiveFS modules loaded by UVFSService, which userfsd loads. It never names userfs_helper, and the description says so. It is background only, so the score of 0 is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

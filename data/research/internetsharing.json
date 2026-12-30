@@ -1,0 +1,205 @@
+{
+ "slug": "internetsharing",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sets up Internet Sharing, which lets a Mac pass its internet connection to other devices. It also builds the shared networks that many virtual machine apps use.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root through the com.apple.NetworkSharing job. An older version of its man page calls it a NAT and router configuration daemon that sets up network interfaces, the DHCP server (bootpd) and DNS for clients. Developer reports show it also handles vmnet networks for virtual machines and containers. There it creates bridge interfaces such as bridge100 and applies port forwarding.",
+ "features": [
+  "Internet Sharing in System Settings",
+  "Virtual machine apps that use shared (NAT) networking",
+  "Multipass",
+  "Apple container tool"
+ ],
+ "busy": [
+  {
+   "trigger": "A virtual machine or container starts or stops a vmnet network, so the daemon creates or removes a bridge.",
+   "basis": "reported",
+   "source_url": "https://github.com/apple/container/pull/2357"
+  },
+  {
+   "trigger": "Internet Sharing is turned on, so the daemon configures interfaces, DHCP and DNS for client devices.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/osx/8/InternetSharing/"
+  }
+ ],
+ "normal": "It can run while Internet Sharing looks switched off. Multipass says this is normal when its instances use the network. A virtual machine that hangs at start or gets no IP address points to a problem.",
+ "fixes": [
+  {
+   "step": "If a running virtual machine loses its network when another one starts, update to macOS 27.3 or later. A reporter confirmed that 27.3 stops the daemon from deleting a bridge already in use.",
+   "risk": "A system update needs a restart and stops running virtual machines.",
+   "basis": "reported",
+   "source_url": "https://github.com/nicholas-lonsinger/kernova/issues/2181"
+  },
+  {
+   "step": "If new vmnet networks hang, check for a stuck rtadvd process that the daemon is waiting on. One developer ended it with sudo kill -9 and the daemon resumed.",
+   "risk": "This force-ends the IPv6 router advertisement process. The report covers one Intel Mac on macOS 26.7.3.",
+   "basis": "reported",
+   "source_url": "https://github.com/apple/container/pull/2633"
+  },
+  {
+   "step": "If virtual machines hang at start, one user cleared it with sudo killall -9 InternetSharing. launchd starts the daemon again on demand.",
+   "risk": "Shared connections and virtual machine networks can drop. In another report, restarting the daemon did not help.",
+   "basis": "reported",
+   "source_url": "https://github.com/TablePlus/VMPal-issue-tracker/issues/46"
+  },
+  {
+   "step": "If bridge100 is never created, turn Internet Sharing on and off again in System Settings. One project lists this as a known reset, but not as a verified remedy.",
+   "risk": "While it is on, the Mac shares its connection. Apple warns that this can disrupt the network in some cases.",
+   "basis": "reported",
+   "source_url": "https://github.com/danielraffel/tartci/issues/1015"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Internet Sharing. Virtual machine apps can still use the daemon when this is off.",
+ "breaks": [
+  {
+   "what": "Internet Sharing: other devices cannot use the Mac's connection.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Virtual machines on shared networking get no bridge interface, so they get no IP address by DHCP.",
+   "basis": "reported",
+   "source_url": "https://github.com/danielraffel/tartci/issues/1015"
+  },
+  {
+   "what": "Commands of Apple's container tool can hang when the daemon stops responding.",
+   "basis": "reported",
+   "source_url": "https://github.com/apple/container/pull/2633"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.nat.plist",
+   "note": "Internet Sharing settings, according to an older version of the man page.",
+   "source_url": "https://www.unix.com/man-page/osx/8/InternetSharing/"
+  },
+  {
+   "path": "/etc/bootpd.plist",
+   "note": "DHCP server configuration. A report shows a subnet entry in it with com.apple.NetworkSharing as creator.",
+   "source_url": "https://github.com/canonical/multipass/issues/4581"
+  },
+  {
+   "path": "/etc/bootptab",
+   "note": "Holds DHCP reservations for vmnet networks. A developer saw it emptied when the network stopped.",
+   "source_url": "https://developer.apple.com/forums/tags/vmnet"
+  }
+ ],
+ "network": "It sets up local networks on bridge interfaces such as bridge100, so clients and virtual machines can reach the internet through the Mac. No source found describes a remote server that the daemon itself contacts.",
+ "mdm": [
+  {
+   "key": "allowInternetSharingModification (com.apple.applicationaccess)",
+   "effect": "When false, users cannot change the Internet Sharing setting in System Settings. Requires macOS 14 or later. Apple's text does not say that it turns sharing off.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "On macOS 27.2.1, starting one vmnet network could delete the bridge of another that was running. The reporter confirmed that macOS 27.3 fixed this.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple/container/pull/2633",
+   "title": "Stop the vmnet anchor on every helper exit (stacked on #2357)",
+   "site": "GitHub (apple/container)",
+   "date": "2026-12-10",
+   "adds": "Traces a daemon hang to a stuck rtadvd child process, with a spindump analysis and a workaround.",
+   "quote": "InternetSharing resumes at once and handles the queued requests; no restart needed.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/nicholas-lonsinger/kernova/issues/2181",
+   "title": "A vmnet network starting deletes a running network's bridge when both were given the same bridge name",
+   "site": "GitHub (kernova)",
+   "date": "2026-11-30",
+   "adds": "Shows the log lines for the bridge name collision and the recheck on macOS 27.3.",
+   "quote": "mis_bridge_create: <private> already exists, deleting",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/TablePlus/VMPal-issue-tracker/issues/46",
+   "title": "VM hangs at \"Starting…\" when vmnet can't start the local network interface",
+   "site": "GitHub (VMPal)",
+   "date": "2026-10-12",
+   "adds": "Describes the symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100.",
+   "quote": "InternetSharing hangs waiting for a vmnet interface attach callback",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/847642",
+   "title": "vmnet_network_ref loses its DHCP reservations and port-forwarding rules when its last interface leaves",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Gives a small reproduction of lost DHCP reservations and port forwarding rules, useful to virtual machine developers.",
+   "quote": "InternetSharing logs no internal interface left, stopping network",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/apple/container/pull/2357",
+   "title": "Pin each vmnet network's bridge with an anchor interface (#2051)",
+   "site": "GitHub (apple/container)",
+   "date": "2026-10-06",
+   "adds": "Explains how bridges are destroyed and reused, and why subnets can stay stranded.",
+   "quote": "InternetSharing never reclaims it",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/danielraffel/tartci/issues/1015",
+   "title": "[tartci] m5: cannot boot VMs since 2026-11-20T21:56:05Z",
+   "site": "GitHub (tartci)",
+   "date": "2026-11-20",
+   "adds": "Compares logs of a healthy host with a host where the daemon never creates the bridge.",
+   "quote": "VM DHCP is not answering because the VM network was never created.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://canonical.com/multipass/docs/latest/how-to-guides/troubleshoot/troubleshoot-networking/",
+   "title": "Troubleshoot networking",
+   "site": "Multipass documentation",
+   "date": null,
+   "adds": "Covers DHCP and port 53 conflicts that break virtual machine networking on a Mac.",
+   "quote": "On macOS, Multipass uses Apple’s built-in Internet Sharing feature to give your instances a network.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/canonical/multipass/issues/4581",
+   "title": "MacOS Tahoe: default bridge conflicts with my local network",
+   "site": "GitHub (Multipass)",
+   "date": "2025-12-15",
+   "adds": "Shows a subnet clash on macOS 26.1 and the DHCP configuration behind it.",
+   "quote": "\"_creator\" => \"com.apple.NetworkSharing\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

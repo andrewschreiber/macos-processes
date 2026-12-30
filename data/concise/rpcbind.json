@@ -1,0 +1,57 @@
+{
+ "slug": "rpcbind",
+ "pairs": [
+  [
+   "Tells network clients which port an RPC service is listening on. NFS file sharing uses this kind of lookup. It is the replacement for the older portmap program.",
+   "Tells network clients, such as those of NFS file sharing, which port an RPC service uses. It replaces portmap."
+  ],
+  [
+   "When an RPC server starts, it registers its program numbers and its address with rpcbind. A client asks rpcbind for that address before it makes its call. launchd starts rpcbind when the first server tries to register, and it cannot be run from the command line. It supports versions 2, 3 and 4 of the protocol; the newer two are needed for IPv6.",
+   "RPC servers register their program numbers and addresses with rpcbind, which cannot be run from the command line. It supports protocol versions 2, 3 and 4; the newer two are needed for IPv6."
+  ],
+  [
+   "The man page says launchd starts rpcbind when the first RPC server tries to register. If it is running, look for an RPC service on the Mac, such as the NFS server.",
+   "The man page says launchd starts rpcbind when the first RPC server, such as the NFS server, tries to register."
+  ],
+  [
+   "Answers lookups from RPC clients. The port mapper service uses port 111 on TCP and UDP. Without the -h option it accepts UDP requests on all addresses of the Mac. Access can be limited by IP address through hosts_access rules.",
+   "The port mapper service uses port 111 on TCP and UDP. Without -h, it accepts UDP requests on all addresses of the Mac. hosts_access rules can limit access by IP address."
+  ],
+  [
+   "If rpcbind crashed, restart all the RPC servers on this Mac so that they register again.",
+   "If rpcbind crashed, restart all RPC servers on this Mac so that they register again."
+  ],
+  [
+   "Clients lose access to those services while they restart.",
+   "Clients lose access during the restart."
+  ],
+  [
+   "If you did not mean to share files over NFS, check /etc/exports and run: sudo nfsd status. To turn the NFS server off, run: sudo nfsd disable.",
+   "If you did not mean to share files over NFS, check /etc/exports and run: sudo nfsd status. To turn NFS off, run: sudo nfsd disable."
+  ],
+  [
+   "Other computers can no longer mount NFS shares from this Mac. Other RPC services can still use rpcbind.",
+   "Other computers can no longer mount this Mac's NFS shares."
+  ],
+  [
+   "RPC calls to services on this Mac. The man page says rpcbind must be running on the server for them to work.",
+   "RPC calls to services on this Mac, which need rpcbind running, according to the man page."
+  ],
+  [
+   "RPC servers that had already registered. If rpcbind crashes, all of them must be restarted.",
+   "RPC servers that had already registered; after a crash, all must be restarted."
+  ],
+  [
+   "Probably mounts of this Mac's NFS shares, because the NFS mount service listens on a port that clients look up through the port mapper.",
+   "Probably mounts of this Mac's NFS shares, because clients look up the NFS mount service's port through the port mapper."
+  ],
+  [
+   "Sandbox profile for rpcbind.",
+   "Sandbox profile."
+  ],
+  [
+   "Shows how the macOS NFS server registers with the port mapper, and how to enable, disable or re-register it.",
+   "How the macOS NFS server registers with the port mapper, and how to enable, disable or re-register it."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "apppredictionintentshelperservice",
+ "pairs": [
+  [
+   "Probably a helper for Apple's app prediction system that builds intents, such as one for a calendar event, and looks up text for app action links.",
+   "Probably helps Apple's app prediction system build intents, such as for a calendar event, and look up app link text."
+  ],
+  [
+   "It is an XPC service inside the private AppPredictionFoundation framework. It has no launchd job of its own. A 2025 third-party analysis of its interface found one method that creates an event intent from a start and end date, and one that returns a localized string for a link. Its links to EventKit, Intents and LinkMetadata fit that, but no Apple description was found.",
+   "This XPC service in the private AppPredictionFoundation framework has no launchd job of its own. A 2025 third-party interface analysis found methods that create an event intent from start and end dates and return a localized string for a link; its links to EventKit, Intents and LinkMetadata fit that, but no Apple description was found."
+  ]
+ ]
+}

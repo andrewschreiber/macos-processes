@@ -1,0 +1,53 @@
+{
+ "slug": "findmydevice-user-agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The per-user background agent for Find My Mac. It runs in the session of the logged-in user.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Its entitlements give it access to findmydeviced and to searchpartyd beacon, pairing and sharing services, so it probably links the user's session to those Find My daemons. It also links Bluetooth, CloudKit and Apple Push Notification frameworks.",
+ "features": [
+  "Find My Mac",
+  "Find My app"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably wakes when a Find My push message arrives. One of its launchd Mach services is a push notification endpoint for Find My.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably active during a Bluetooth finding session. One of its launchd Mach services is named btfindingsession.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Find My Mac > Turn Off. This is the path for macOS 15 or later. It also removes Activation Lock. Apple does not say whether this agent then stops running.",
+ "breaks": [
+  {
+   "what": "Probably the parts of Find My Mac that need the logged-in user's session. No source found lists the exact functions.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchAgents/com.apple.icloud.findmydeviced.findmydevice-user-agent.plist",
+   "note": "The launchd job file that defines this agent. It is part of macOS, not user data.",
+   "source_url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26"
+  }
+ ],
+ "network": "Its entitlements allow outgoing network connections, Apple push notifications and CloudKit. It probably uses them to reach Apple's push and iCloud servers for Find My. No source found lists its exact hosts.",
+ "mdm": [
+  {
+   "key": "allowFindMyDevice (com.apple.applicationaccess)",
+   "effect": "If false, the system disables Find My Device in the Find My app. Available since macOS 10.15. Apple does not say that it stops this agent.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Its man page is dated January 11, 2014. No source found says which macOS version first included it.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

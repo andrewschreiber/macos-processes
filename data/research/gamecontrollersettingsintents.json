@@ -1,0 +1,23 @@
+{
+ "slug": "gamecontrollersettingsintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably makes Game Controllers settings available to the system as App Intents, the framework behind actions in Shortcuts, Siri and Spotlight. No public description of it was found.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed ExtensionKit extension that ships with macOS and links the AppIntents framework. Its signing identifier is com.apple.Game-Controller-Settings.AppIntents, which points to the Game Controllers pane in System Settings. No launchd job was found for it, so the system probably starts it on demand. The specific actions it offers are not known.",
+ "features": [
+  "Game Controllers in System Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

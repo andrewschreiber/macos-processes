@@ -1,0 +1,100 @@
+{
+ "slug": "wifianalyticsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "airportd connects to its Mach service, and launchd starts it.",
+   "url": "https://developer.apple.com/forums/thread/773863",
+   "verdict": "supported",
+   "why": "The posted logs show airportd activating a mach connection named com.apple.wifianalyticsd, then launchd logging WILL_SPAWN and 'launching: ipc (mach)' for that service.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "DNS trouble on the Wi-Fi link makes it check the connection and decide whether to reassociate.",
+   "url": "https://developer.apple.com/forums/thread/773873",
+   "verdict": "unreachable",
+   "why": "Thread 773873 returned only a browser verification page on two tries and HTTP 429 on a third. The sister thread 773863 does show a DNS symptoms check and a 'Reassoc' recommendation, but the cited page could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/root/Library/Application Support/com.apple.wifianalyticsd/WiFiNetworkStoreModel.sqlite: Path from an iOS forensics list, not confirmed on macOS. A forensic parser reads network names and geotags with coordinates and BSSIDs from this store.",
+   "url": "https://github.com/RealityNet/iOS-Forensics-References/blob/main/README.md",
+   "verdict": "overstated",
+   "why": "The list gives this path and links to the iLEAPP plugin, but says nothing about network names, geotags, coordinates or BSSIDs. Those details are in the iLEAPP source file, which is not the page cited here.",
+   "fix": "Path from an iOS forensics list, not confirmed on macOS. The list links to an iLEAPP forensic parser for this store.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/root/Library/Application Support/com.apple.wifianalyticsd/DeviceAnalyticsModel.sqlite: Path from the same iOS forensics list, not confirmed on macOS. The list does not describe its contents.",
+   "url": "https://github.com/RealityNet/iOS-Forensics-References/blob/main/README.md",
+   "verdict": "supported",
+   "why": "The list has this exact path as a heading, with no description or resource under it before the next heading.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[MacOS] regular disconnections in enterprise network\" (2025-02) is about this process (score 1/2). Logs show airportd starting it. The poster says killing and disabling it did not help. Apple's reply gives no cause. Quote: Killing and disabling wifianalyticsd does not help - the process is being spawned by launchd on airportd request",
+   "url": "https://developer.apple.com/forums/thread/773863",
+   "verdict": "supported",
+   "why": "The quote matches the post. The logs show airportd's connection leading launchd to spawn the process, and Apple's reply only redirects the poster to the Apple Support Community. The thread's main subject is Wi-Fi disconnections, with this process as a central part.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"MacOS regular wireless network disconnections\" (2025-02) is about this process (score 1/2). Duplicate post by the same author, with extra log lines showing the reassociation request itself. Quote: SDNS: Recommendation - kSymptomsdDPSReassoc, triggering reassoc wiith reason ReassociateOnDNSSymptoms",
+   "url": "https://developer.apple.com/forums/thread/773873",
+   "verdict": "unreachable",
+   "why": "Thread 773873 returned only a browser verification page on two tries and HTTP 429 on a third, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"wifiNetworkStoreModel.py\" (2026-12-21) is about this process (score 1/2). For forensic examiners: which tables and fields the network store holds, and the limits of reading them. Quote: */Library/Application Support/com.apple.wifianalyticsd/WiFiNetworkStoreModel.sqlite*",
+   "url": "https://github.com/abrignoni/iLEAPP/blob/main/scripts/artifacts/wifiNetworkStoreModel.py",
+   "verdict": "supported",
+   "why": "The file lists a WiFiNetworkStoreModel.sqlite path under com.apple.wifianalyticsd, queries the ZNETWORK and ZGEOTAG tables, was last updated 2026-12-21, and has detailed notes on limits. It covers the store, not the process itself, and says the com.apple.wifianalyticsd path was never exercised in testing.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

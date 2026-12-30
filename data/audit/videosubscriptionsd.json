@@ -1,0 +1,61 @@
+{
+ "slug": "videosubscriptionsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "The Apple TV app may not learn about subscriptions held in other video apps.",
+   "url": "https://developer.apple.com/documentation/videosubscriberaccount.md",
+   "verdict": "supported",
+   "why": "The page says the framework informs the Apple TV app about whether someone has a subscription and its details. The claim is marked as an inference and uses 'may'. The page does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Video apps may fail to read or update the user accounts they register through the Video Subscriber Account framework.",
+   "url": "https://developer.apple.com/documentation/videosubscriberaccount/vsuseraccountmanager.md",
+   "verdict": "supported",
+   "why": "The page describes VSUserAccountManager as the object that coordinates user account actions, with methods that return registered user accounts and register or update an account. It lists macOS 13.3 and later. The claim is worded as an inference with 'may'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/videosubscriptionsd/VSSubscriptions.sqlite: Database reported by a user in an old Apple Community thread, with -shm and -wal files beside it. Not confirmed for macOS 27.",
+   "url": "https://discussions.apple.com/thread/7908475",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support home page, also with a query string added. The home page mentions neither the process nor the database, so the path could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"App Crash after some days - videosubcriptionsd\" (2018-06) is about this process (score 2/2). Crash report from an iPad on iOS 11.3, not a Mac. It shows the process crashing on its subscription migration queue. Quote: Looking through the logs I found out that the process crashing is videosubscriptionsd.",
+   "url": "https://developer.apple.com/forums/thread/105147",
+   "verdict": "supported",
+   "why": "The thread title, June 2018 date and quote match. The crash log shows videosubscriptionsd on an iPad7,5 with iOS 11.3, crashing on the queue com.apple.VideoSubscriberAccount.SubscriptionMigration.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

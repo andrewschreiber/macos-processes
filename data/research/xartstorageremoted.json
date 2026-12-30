@@ -1,0 +1,59 @@
+{
+ "slug": "xartstorageremoted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Listens for save and fetch requests from the Mac's coprocessor. Apple says it is required for multiple partitions and multiple users.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it the xART Remote Storage Daemon. The Eclectic Light Company says the requests come from T1 and T2 chips, and describes xART as an anti-replay technology built into the Secure Enclave. Apple's man page does not say what data is saved. The daemon runs as root and has a private entitlement whose name points to the internal coprocessor network.",
+ "features": [],
+ "busy": [],
+ "normal": "The man page says launchd should run it when a request must be handled. In macOS 27.3 its launchd job is set to stay alive, so seeing it run as root from /usr/libexec is expected.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Support for multiple partitions and multiple users. Apple's man page says the daemon is required for both and must not be unloaded.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man_page/mojave/8/xartstorageremoted/"
+  },
+  {
+   "what": "Save and fetch requests from the coprocessor would probably go unanswered.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It serves requests from the Mac's own coprocessor. In an older Ask Different thread, users reported it listening on TCP port 61500, in one case on all interfaces. We found no confirmation of that port for current macOS versions.",
+ "mdm": [],
+ "history": "Its man page is dated June 6, 2016. The Eclectic Light Company says this daemon was the first appearance of xART on Macs.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/01/10/last-week-on-my-mac-intricacies-of-the-boot-disk/",
+   "title": "Last Week on My Mac: Intricacies of the boot disk",
+   "site": "The Eclectic Light Company",
+   "date": "2021-01-10",
+   "adds": "Names the daemon as the first sign of xART on Macs and looks at the odd xarts folder and volume.",
+   "quote": "The first time that xART appeared on Macs is in xartstorageremoted, the xART Remote Storage Daemon, which listens for storage access requests from T1/T2 chips.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2021/07/03/explainer-xart-and-nonces/",
+   "title": "Explainer: xART and nonces",
+   "site": "The Eclectic Light Company",
+   "date": "2021-07-03",
+   "adds": "Explains xART, the technology behind the daemon, and the replay attacks it blocks. Does not name the daemon.",
+   "quote": "The purpose of xART is to block a class of attacks",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

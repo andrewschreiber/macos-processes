@@ -1,0 +1,21 @@
+{
+ "slug": "asktod",
+ "pairs": [
+  [
+   "The Apple Internals glossary lists com.apple.asktod as the launchd service of the Ask To feature, together with AskTo.framework. It runs as a launchd agent for the logged-in user. Its entitlements cover Family Sharing data, Screen Time requests, Apple's IDS messaging service and inserting messages into Messages. That suggests it carries requests and answers between a child's and a parent's devices, but no Apple page found describes the process itself.",
+   "The Apple Internals glossary lists com.apple.asktod with AskTo.framework, and it runs as a launchd agent for the logged-in user. Entitlements for Family Sharing data, Screen Time requests, IDS and inserting messages into Messages suggest it carries requests and answers between a child's and a parent's devices, but no Apple page found describes the process."
+  ],
+  [
+   "Probably Apple's IDS messaging service, to exchange requests and answers between family members. This is inferred from its network client and IDS messaging entitlements. No source found lists its actual connections.",
+   "Probably Apple's IDS messaging service, to exchange family requests and answers, inferred from its network client and IDS entitlements; no source found lists its actual connections."
+  ],
+  [
+   "Probably a child's requests to a parent for an exception, and the parent's answers, would not be handled on this Mac.",
+   "Probably a child's requests for an exception, and the parent's answers, would not be handled on this Mac."
+  ],
+  [
+   "One-line glossary entry that ties the launchd service to the Ask To feature and AskTo.framework.",
+   "Glossary entry tying the launchd service to Ask To and AskTo.framework."
+  ]
+ ]
+}

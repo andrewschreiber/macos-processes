@@ -1,0 +1,48 @@
+{
+ "slug": "srp-mdns-proxy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Devices that register their services through this Mac with SRP would probably no longer be advertised to other devices on the local network.",
+   "url": "https://github.com/apple-oss-distributions/mDNSResponder/blob/main/ServiceRegistration/srp-mdns-proxy.c",
+   "verdict": "supported",
+   "why": "The source describes an SRP server that offers registered addresses using mDNS. The claim is worded as an inference (probably) and follows from that fact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"srp-mdns-proxy.c in Apple's mDNSResponder source\" (null) is about this process (score 2/2). Apple's own source code, with the registration, lease and mDNS publishing logic. Quote: This file contains the SRP Advertising Proxy, which is an SRP Server that offers registered addresses using mDNS.",
+   "url": "https://github.com/apple-oss-distributions/mDNSResponder/blob/main/ServiceRegistration/srp-mdns-proxy.c",
+   "verdict": "supported",
+   "why": "The header comment holds the quote. The file is the daemon's own source, and it handles registrations, lease times and mDNS records.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"OpenThread Stub Network Border Router\" (null) is about this process (score 1/2). Shows the daemon's job in a Thread border router, with build and logging steps for a Raspberry Pi. Quote: The `srp-mdns-proxy` daemon advertises any service registrations from the Thread accessory",
+   "url": "https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/Documents/openthread-border-router.md",
+   "verdict": "supported",
+   "why": "The page holds the quoted sentence and gives build, launch and logging steps for srp-mdns-proxy on a Raspberry Pi. The daemon is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

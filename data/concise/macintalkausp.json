@@ -1,0 +1,57 @@
+{
+ "slug": "macintalkausp",
+ "pairs": [
+  [
+   "Probably the speech extension that supplies Apple's MacinTalk text-to-speech voices, such as Fred, to macOS and turns text into audio for them.",
+   "Probably the speech extension that supplies Apple's MacinTalk text-to-speech voices, such as Fred, to macOS."
+  ],
+  [
+   "It is an app extension that links Apple's MacinTalk framework and carries an entitlement named for system voice providers. Apple documents a type of speech extension that receives text and a voice, then returns audio buffers. The system scans such extensions for voices and offers them to apps and to features like VoiceOver. No Apple page found describes this process by name.",
+   "It links Apple's MacinTalk framework and carries an entitlement named for system voice providers; Apple documents such extensions as receiving text and a voice, then returning audio buffers. No Apple page found describes this process by name."
+  ],
+  [
+   "The process is named in user crash reports from macOS 14.5. The MacinTalk voices are much older: Wikipedia lists Fred, Albert and Zarvox under MacinTalk 3 and says these voices are still in macOS.",
+   "User crash reports from macOS 14.5 name the process. Wikipedia lists the much older voices Fred, Albert and Zarvox under MacinTalk 3 and says they are still in macOS."
+  ],
+  [
+   "Probably none. Apple says network access is not allowed in speech synthesizer extensions, and this sandboxed process has no network entitlement in its list.",
+   "Probably none. Apple says speech synthesizer extensions are not allowed network access, and this sandboxed process lists no network entitlement."
+  ],
+  [
+   "Probably when the system or an app loads the list of available voices. Apple says the system scans speech extensions for their voices.",
+   "Probably when the system or an app loads the voice list, as Apple says the system scans speech extensions for voices."
+  ],
+  [
+   "For repeated crash reports from MacinTalkAUSP, MauiAUSP and axassetsd after upgrading to macOS 14.5, a user advised deleting ~/Library/Preferences/com.apple.SpeakSelection.plist. Move the file to another folder so you can put it back.",
+   "For repeated MacinTalkAUSP, MauiAUSP and axassetsd crash reports after upgrading to macOS 14.5, a user advised deleting ~/Library/Preferences/com.apple.SpeakSelection.plist. Move it to another folder so you can put it back."
+  ],
+  [
+   "Saved Speak Selection preferences are probably lost. The report is from one user on macOS 14.5, and no Apple confirmation was found.",
+   "Probably loses saved Speak Selection preferences. Reported by one user on macOS 14.5; no Apple confirmation found."
+  ],
+  [
+   "MacinTalk voices would probably be missing or silent in apps and accessibility features. Voices from other speech extensions should not depend on it.",
+   "MacinTalk voices would probably be missing or silent in apps and accessibility features. Other extensions' voices should not depend on it."
+  ],
+  [
+   "Probably Speak Selection preferences, judging by the name. A user reported that deleting it stopped crashes of the speech extensions.",
+   "Probably Speak Selection preferences, judging by the name. A user reported that deleting it stopped speech extension crashes."
+  ],
+  [
+   "Short report that ties the crashes to one preference file after the macOS 14.5 upgrade.",
+   "Ties the crashes to one preference file after the macOS 14.5 upgrade."
+  ],
+  [
+   "Browser crashes on macOS 14.5 with a crash report that points to loading the voice list.",
+   "Browser crashes on macOS 14.5, with a crash report pointing to loading the voice list."
+  ],
+  [
+   "Shows the process name appearing in Console when Chrome crashes on text-to-speech calls.",
+   "Shows the process name in Console when Chrome crashes on text-to-speech calls."
+  ],
+  [
+   "Measures a macOS 27 memory leak in the sibling MauiAUSP and compares it with a MacinTalk voice.",
+   "Measures a macOS 27 memory leak in the sibling MauiAUSP against a MacinTalk voice."
+  ]
+ ]
+}

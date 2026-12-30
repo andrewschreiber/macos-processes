@@ -1,0 +1,74 @@
+{
+ "slug": "system-speech",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If you do not want spoken time, open System Settings, Menu Bar, Clock Options, and turn off Announce the time. Risk: The Mac no longer speaks the time on the hour, half hour or quarter hour.",
+   "url": "https://support.apple.com/guide/mac-help/mchlb3236e90",
+   "verdict": "supported",
+   "why": "The macOS 27 page gives System Settings, Menu Bar, Clock Options and an Announce the time option with on the hour, half hour or quarter hour intervals.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If you do not use the speaking shortcut, open System Settings, Accessibility, Read & Speak, and turn off Speak selection. Risk: The keyboard shortcut no longer reads selected text aloud. Do not change this on a Mac whose user relies on it for accessibility.",
+   "url": "https://support.apple.com/guide/mac-help/spch638/mac",
+   "verdict": "supported",
+   "why": "The page gives System Settings, Accessibility, Read & Speak, and says Speak selection speaks selected text when you press the keyboard shortcut.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Spoken time announcements probably stop.",
+   "url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/",
+   "verdict": "supported",
+   "why": "The man page says the daemon implements time announcements, and the claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "The keyboard shortcut that reads selected text aloud probably stops working.",
+   "url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/",
+   "verdict": "supported",
+   "why": "The man page says the daemon implements the speaking hotkey, and the claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"speechsynthesisserver(8) mojave man page\" (2017-07-13) is about this process (score 2/2). Copy of Apple's own manual page, which says which features start the process. Quote: implements speaking hotkey and time announcements text-to-speech features",
+   "url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/",
+   "verdict": "supported",
+   "why": "The page is the SpeechSynthesisServer(8) manual page dated July 13, 2017. The quote matches except for the capital first letter, and the page says which features make the daemon run.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

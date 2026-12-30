@@ -1,0 +1,113 @@
+{
+ "slug": "corelocationagent",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An app, daemon or widget asks for permission to use location, and locationd launches the agent to show the prompt.",
+   "url": "https://www.unix.com/man-page/mojave/8/corelocationagent/",
+   "verdict": "supported",
+   "why": "The man page says the agent manages authorization prompts for apps, daemons and widgets that use location services, and that it is launched by locationd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "To change an earlier answer to a prompt, open System Settings > Privacy & Security > Location Services and turn the app on or off. Risk: An app that you turn off loses access to your location. macOS asks again the next time that app tries to use it.",
+   "url": "https://support.apple.com/guide/mac-help/allow-apps-to-see-the-location-of-your-mac-mh35873/mac",
+   "verdict": "supported",
+   "why": "Apple's guide gives this settings path and the per-app switch, and says you are asked to turn it on again the next time the app tries to use your location.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you develop an app with the hardened runtime and no prompt appears, check that it is signed with the com.apple.security.personal-information.location entitlement. In one reported case, locationd logged that it did not send the prompt request without it. Risk: The app must be signed again. This is one project's report, on macOS 26.5.2.",
+   "url": "https://github.com/Marssmart/command-center/pull/22",
+   "verdict": "supported",
+   "why": "The pull request describes a hardened runtime app without the location entitlement, quotes the locationd log line about not sending the prompt message, and names macOS 26.5.2.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/locationd/clients.plist: Property list of the apps and other software that could access location data. It belongs to locationd, not to this agent. Clearing the database would affect many system services, including Find My and Activation Lock.",
+   "url": "https://eclecticlight.co/2025/03/07/managing-access-to-location-information/",
+   "verdict": "supported",
+   "why": "The article describes clients.plist in /var/db/locationd as a property list of apps and other software, ties the database to locationd, and says clearing it would affect many system services, including Find My and Activation Lock.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What Location Services do in macOS\" (2026-06-01) is about this process (score 1/2). Explains how the agent, locationd and the clients.plist database fit together, and why tccutil does not apply. Quote: When you're prompted to give access to location data, that's the CoreLocationAgent in action on its behalf.",
+   "url": "https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page covers the agent, locationd, clients.plist and the lack of a tccutil equivalent.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Make Wi-Fi scanning work: Location prompt, entitlement, scan status\" (2026-11-22) is about this process (score 1/2). Shows the locationd log message for a prompt that never appeared, and the entitlement that was missing. Quote: not sending #AuthPrompt message to #CoreLocationAgent",
+   "url": "https://github.com/Marssmart/command-center/pull/22",
+   "verdict": "supported",
+   "why": "Title, date and log message match. The page explains that the missing location entitlement stopped the prompt.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Managing access to location information\" (2025-03-07) is about this process (score 1/2). Covers the location controls in System Settings and the risk of clearing the locationd database. Quote: When you’re prompted to give access to location data, that’s the CoreLocationAgent in action on its behalf.",
+   "url": "https://eclecticlight.co/2025/03/07/managing-access-to-location-information/",
+   "verdict": "supported",
+   "why": "Date and quote match. The page covers the Location Services controls and the effects of clearing the locationd database.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Last Week on My Mac: Ventura's lost Location Services\" (2023-07-30) is about this process (score 0/2). Background on the macOS 13.5 bug that hid the list of apps with location access. Quote: CoreLocationAgent.app in CoreServices",
+   "url": "https://eclecticlight.co/2023/07/30/last-week-on-my-mac-venturas-lost-location-services/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page is about the lost Location Services controls in Ventura and mentions the agent only as a component with a changed build number.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

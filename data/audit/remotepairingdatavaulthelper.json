@@ -1,0 +1,22 @@
+{
+ "slug": "remotepairingdatavaulthelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Signed Binary Blocked: RemotePairingDataVaultHelper\" (2024-03-14) is about this process (score 2/2). Shows Santa blocking the helper, with codesign output. Notes earlier Sonoma signing issues. Closed without a cause. Quote: this binary in particular has had signing issues in previous Sonoma versions",
+   "url": "https://github.com/google/santa/issues/1309",
+   "verdict": "supported",
+   "why": "The issue, opened 2024-03-14, reports Santa in lockdown mode blocking this exact binary path and includes codesign -dvv output. A maintainer mentions signing issues in previous Sonoma versions. The author closed it on 2024-03-29 because the requested logs never came, so no cause was recorded. The fetch tool paraphrased the quoted comment, so its meaning is confirmed but not its exact wording.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

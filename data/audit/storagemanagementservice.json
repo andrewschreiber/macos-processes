@@ -1,0 +1,35 @@
+{
+ "slug": "storagemanagementservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A user of a 2019 MacBook Air on macOS 13.5 reported repeated high CPU load from this process together with TrashStorageExtension. We found no confirmed cause.",
+   "url": "https://discussions.apple.com/thread/255066783",
+   "verdict": "unreachable",
+   "why": "The thread URL, also tried with a sort parameter, returns a 301 redirect to the Apple Support homepage. That page has no thread text, so the Mac model, macOS version, process names and CPU load could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Close the Storage section or quit System Settings, then wait a few minutes. OS X Daily gives this step for the related ApplicationsStorageExtension. That it also helps this process is our inference. Risk: No data is at risk. The storage figures may have to be calculated again next time. Some readers there saw the related process run with the window closed.",
+   "url": "https://osxdaily.com/2022/11/05/applicationsstorageextension-high-cpu-memory-usage-mac/",
+   "verdict": "supported",
+   "why": "The article says to close the Storage window or quit System Settings, and that ApplicationsStorageExtension then ends 'in a moment or two'. Two commenters report it running with the window closed. The page never mentions StorageManagementService, and the claim openly marks that extension as an inference. The 'few minutes' wait is slightly longer than the article's wording, but harmless.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

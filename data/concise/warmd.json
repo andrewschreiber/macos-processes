@@ -1,0 +1,33 @@
+{
+ "slug": "warmd",
+ "pairs": [
+  [
+   "warmd controls caches that macOS uses during startup and login.",
+   "Controls caches that macOS uses during startup and login."
+  ],
+  [
+   "launchd starts warmd as root when the system loads its jobs and keeps it alive. The man page says it is not meant to be invoked directly. An unattributed text quoted on Jamf Nation in 2018 says it waited up to 10 minutes after launch for requests from a companion agent, warmd_agent. That detail may not apply to current macOS.",
+   "launchd starts warmd as root when the system loads its jobs and keeps it alive; the man page says not to invoke it directly. An unattributed text quoted on Jamf Nation in 2018 says it waited up to 10 minutes after launch for requests from a companion agent, warmd_agent, which may not apply to current macOS."
+  ],
+  [
+   "The Mac OS X 10.6 man page, dated September 2009, says warmd \"pre-heats commonly used files\". Later versions of the man page say it controls caches used during startup and login.",
+   "The Mac OS X 10.6 man page, dated September 2009, says warmd \"pre-heats commonly used files\"; later versions describe cache control at startup and login."
+  ],
+  [
+   "Startup and login, when the caches it controls are in use. The man page ties it to this period but does not mention CPU or disk load.",
+   "Startup and login, when its caches are in use, though the man page does not mention CPU or disk load."
+  ],
+  [
+   "One iMac user on macOS 10.14.6 saw it at 100% CPU about 90 seconds after a reboot and login. It left the process list within seconds. No cause was confirmed.",
+   "One iMac user on macOS 10.14.6 saw 100% CPU about 90 seconds after a reboot and login; it left the process list within seconds. No cause was confirmed."
+  ],
+  [
+   "Quotes a text on how warmd waits after launch for requests from warmd_agent. The source of that text is not named.",
+   "Quotes an unattributed text on how warmd waits for warmd_agent requests after launch."
+  ],
+  [
+   "The Mac OS X 10.6 man page, with an older description of the job and a reference to warmd_agent.",
+   "The Mac OS X 10.6 man page, with an older job description and a reference to warmd_agent."
+  ]
+ ]
+}

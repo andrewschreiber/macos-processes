@@ -1,0 +1,43 @@
+{
+ "slug": "datadetectorssourceaccess",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Controls access to the content of the dynamic data sources that Data Detectors uses. Data Detectors finds things like dates, addresses and phone numbers in text.",
+ "summary_basis": "documented",
+ "role": "It is a helper daemon for the Data Detectors framework, not an app. launchd runs it as the dedicated user _datadetectors, and clients reach it through the Mach service com.apple.DataDetectorsSourceAccess. Its one entitlement names a protected storage class for Data Detectors. Apple's man page says the tool should not be run directly.",
+ "features": [
+  "Data Detectors in text (Edit > Substitutions > Data Detectors)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "In some apps: Edit > Substitutions > Data Detectors. This turns detection on or off in that app. Apple does not say that it stops this daemon.",
+ "breaks": [
+  {
+   "what": "Apps that use Data Detectors would probably lose access to the dynamic sources that this daemon manages. No source says which detections would fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated June 16, 2016. An online copy of the page was generated from Mac OS X 10.12.3, so the tool existed by then.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.manpagez.com/man/8/DataDetectorsSourceAccess/",
+   "title": "DataDetectorsSourceAccess(8) man page",
+   "site": "manpagez.com",
+   "date": "2016-06-16",
+   "adds": "Online copy of Apple's man page, from Mac OS X 10.12.3.",
+   "quote": "This tool should not be run directly.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

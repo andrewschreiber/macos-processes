@@ -1,0 +1,87 @@
+{
+ "slug": "remotemanagementagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The management service sends new or changed declarations for the user, and the agent fetches them.",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "supported",
+   "why": "The page says a declaration arrived on the user channel and RemoteManagementAgent fetched it. It also logs that it skips the fetch when the declarations token is unchanged.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The agent starts and runs migration checks on its local database. A macOS Sequoia log shows this lasting under a second.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The log shows the agent's migration engine, its Core Data store and 'Started RemoteManagementAgent' between 09:51:31.603 and 09:51:31.828, which is under a second.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Status reports: declarative management sends one when a relevant status item changes, and a full report every 24 hours.",
+   "url": "https://support.apple.com/guide/deployment/depb1bab77f8/web",
+   "verdict": "supported",
+   "why": "Apple says a status report is sent when a relevant status item changes, and that full reports send every 24 hours.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Application Support/com.apple.RemoteManagementAgent/Database/RemoteManagement.sqlite: Its Core Data database, as seen in a macOS Sequoia log. The location may differ in later versions.",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The log has the agent creating its persistent container at this path in the user's Library, followed by a Core Data migration.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"WDAC for macOS? App Control on macOS 27 with Intune\" (2026-10-01) is about this process (score 1/2). Annotated macOS 27 logs show how the user agent and the system daemon split the work. Quote: The user-side agent, RemoteManagementAgent, logs",
+   "url": "https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but the annotated logs are from the system daemon and other processes. The agent appears only in two short passages, and the page does not lay out how the two split the work.",
+   "fix": "App Control test on macOS 27. Briefly notes when the user agent ignores a system declaration and fetches a user one.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 1/2). Gives log commands for declarative management and a long sample that includes this agent starting. Quote: Started RemoteManagementAgent",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page gives log commands for declarative management and a long sample with many lines from this agent, including the quoted 'Started RemoteManagementAgent'. The author does not discuss the agent itself.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

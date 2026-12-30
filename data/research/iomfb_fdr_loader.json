@@ -1,0 +1,48 @@
+{
+ "slug": "iomfb_fdr_loader",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably reads protected data that Apple calls FDR and hands it to the display driver on Apple silicon Macs when the system starts.",
+ "summary_basis": "inferred",
+ "role": "Launchd starts it as root when its job, com.apple.iomfb_fdr_loader, loads. The job offers no Mach services. Its entitlements allow it to set data blocks in IOMobileFramebuffer, Apple's display driver layer, and to use FDR keys through the system keystore. Apple does not document the program, and no source found says what the FDR data contains.",
+ "features": [],
+ "busy": [],
+ "normal": "On Intel Macs with macOS 11, the job could show status 78 or an \"Other\" state. An Apple Community reply, seen only in search results, calls this harmless because the program is built only for Apple silicon.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A list of Arm-only executables published on GitHub in July 2020 already includes /usr/bin/IOMFB_FDR_Loader. An entitlement database also lists the program in iOS 18.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/ent.php?osVer=iOS18&exec=IOMFB_FDR_Loader",
+   "title": "J's Entitlement DataBase: IOMFB_FDR_Loader (iOS 18)",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Shows the entitlement values in the iOS 18 version, including the display driver client class it may open.",
+   "quote": "iOS18 Executable IOMFB_FDR_Loader",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://thaterrormessage.com/viewtopic.php?t=3102",
+   "title": "macOS Big Sur 11.2.3 system.log part 1",
+   "site": "thaterrormessage.com",
+   "date": "2021-03-26",
+   "adds": "Log lines from macOS 11.2.3 that show the job exiting with code 1.",
+   "quote": "(com.apple.iomfb_fdr_loader[74]): Service exited with abnormal code: 1",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

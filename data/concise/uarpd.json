@@ -1,0 +1,25 @@
+{
+ "slug": "uarpd",
+ "pairs": [
+  [
+   "Background daemon that manages UARP devices. UARP is the protocol Apple uses to deliver firmware updates to accessories such as AirPods and MagSafe chargers.",
+   "Manages UARP devices. UARP is Apple's protocol for delivering firmware updates to accessories such as AirPods and MagSafe chargers."
+  ],
+  [
+   "Apple's man page says only \"Manage UARP devices\". A security researcher describes uarpd as the daemon that processes update data coming from a connected accessory. launchd runs it under the _accessoryupdater account, not as root. Its launchd job offers Mach services for accessory endpoint control, endpoint transport and notice that asset personalization is complete.",
+   "A security researcher says it processes update data coming from a connected accessory. launchd runs it as _accessoryupdater, not root, with Mach services for accessory endpoint control, endpoint transport and notice that asset personalization is complete."
+  ],
+  [
+   "Probably when a connected accessory exchanges update data with the Mac.",
+   "Probably when a connected accessory exchanges update data."
+  ],
+  [
+   "Probably firmware updates from this Mac to accessories that use UARP.",
+   "Probably firmware updates from this Mac to UARP accessories."
+  ],
+  [
+   "The credited researcher explains the uarpd flaw, its limits and the fixed releases.",
+   "The credited researcher explains the flaw, its limits and the fixed releases."
+  ]
+ ]
+}

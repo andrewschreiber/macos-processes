@@ -1,0 +1,74 @@
+{
+ "slug": "imklaunchagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If an input method is grayed out after repeated crashes, log out and log back in. An input method developer reports that reinstalling or updating the input method did not clear the block. Risk: Logging out closes your apps, so save your work first. The block can return if the input method keeps quitting.",
+   "url": "https://github.com/metasequoiaime/msime/pull/11231",
+   "verdict": "supported",
+   "why": "The page says reinstalling, repairing the input source and upgrading did not restore the grayed-out input method, and only logging out and in or restarting did. It ties the block to repeated deaths counted by imklaunchagent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "If one third-party input method keeps failing, remove it in System Settings > Keyboard > Text Input > Edit. Risk: You cannot type with that input method until you add it again.",
+   "url": "https://support.apple.com/guide/mac-help/change-input-sources-settings-mchl84525d76/mac",
+   "verdict": "overstated",
+   "why": "Apple's page confirms the path Keyboard > Text Input > Edit and the control to remove an input source. It says nothing about failing input methods, and the claim does not word its advice as an inference.",
+   "fix": "Removing a failing third-party input method may help: System Settings > Keyboard > Text Input > Edit.",
+   "risk": "You cannot type with that input method until you add it again.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fix(macos): 输入法进程一律以 SIGKILL 收尾，避免被系统封禁后变灰\" (2026-11-10) is about this process (score 2/2). Developer notes, in Chinese, on the crash limit: 11 deaths in 30 minutes, with tests on macOS 27.2. Quote: 30 分钟内记满 11 次就广播",
+   "url": "https://github.com/metasequoiaime/msime/pull/11231",
+   "verdict": "supported",
+   "why": "The page names imklaunchagent as the cause, holds the quote on 11 deaths in 30 minutes, and reports tests on macOS 27.2. Title and date match.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"[macOS] Korean IME composition breaks after long sessions; last Hangul syllable not committed until Enter/Space (IMKCFRunLoopWakeUpReliable mach port error)\" (2026-12-18) is about this process (score 1/2). Reports a Korean typing fault. Its workaround force-quits this agent, which Apple's man page says must not be terminated. Quote: `launchctl kickstart -k` on the InputMethodKit launch agent",
+   "url": "https://github.com/sublimehq/sublime_text/issues/7049",
+   "verdict": "overstated",
+   "why": "The workaround does run killall -9 imklaunchagent. But the quoted launchctl kickstart command is listed under \"What did not help\", so next to this description it reads as if it were the workaround.",
+   "fix": "Korean typing fault in Sublime Text. Restarting this agent did not help; the workaround force-quits it, against Apple's man page.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"fix(mac): stop spending the input-method restart budget on idle churn\" (2026-10-15) is about this process (score 1/2). Another developer describes the restart limit and grayed-out input method, without naming this agent. Quote: macOS lets a login session restart the same input method only a handful of times.",
+   "url": "https://github.com/chiakich/ChiaKey/pull/28",
+   "verdict": "supported",
+   "why": "The page holds the quote, says the input method greys out for the rest of the session past the limit, and does not mention imklaunchagent. It treats in depth the restart limit that this agent enforces.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

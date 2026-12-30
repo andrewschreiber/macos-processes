@@ -1,0 +1,53 @@
+{
+ "slug": "screensharingsubscriber",
+ "pairs": [
+  [
+   "Applies screen sharing settings that an organization sends through declarative device management, and reports related status back. It is not the server that shares your screen.",
+   "Applies an organization's screen sharing settings from declarative device management and reports status back. It does not share your screen."
+  ],
+  [
+   "The screen sharing declarations that it handles are available from macOS 14. The status item for unresolved connection groups is available from macOS 14.1.",
+   "Its screen sharing declarations are available from macOS 14, and the status item for unresolved connection groups from macOS 14.1."
+  ],
+  [
+   "Users report seeing it in Activity Monitor with no active screen share, and with remote management turned off. Its presence alone is not a sign of a remote session.",
+   "Users report seeing it in Activity Monitor with no active screen share and with remote management turned off. Its presence alone is not a sign of a remote session."
+  ],
+  [
+   "Device management activity. Logs show it fetching configurations by type, processing them and handling status keys during declarative management activity.",
+   "Logs show it fetching configurations by type, processing them and handling status keys during declarative management activity."
+  ],
+  [
+   "Screen sharing connections, connection groups and host restrictions sent by device management would probably not be applied or updated.",
+   "Managed screen sharing connections, connection groups and host restrictions would probably not be applied or updated."
+  ],
+  [
+   "The status report on unresolved screen sharing connection groups would probably not reach the management server.",
+   "The status of unresolved connection groups would probably not reach the management server."
+  ],
+  [
+   "Sets screen sharing host settings and restrictions, such as PreventCopyFilesFromHost, PreventCopyFilesToHost and PreventHighPerformanceConnections. macOS 14 and later.",
+   "Sets host settings and restrictions, such as PreventCopyFilesFromHost, PreventCopyFilesToHost and PreventHighPerformanceConnections. macOS 14 and later."
+  ],
+  [
+   "Configures a connection to a screen sharing host, with host name, display name and display type. macOS 14 and later.",
+   "Configures a connection to a host, with host name, display name and display type. macOS 14 and later."
+  ],
+  [
+   "Defines a named group of screen sharing connections. macOS 14 and later.",
+   "Defines a named group of connections. macOS 14 and later."
+  ],
+  [
+   "Shows real log output from this process and how to filter the log for declarative management activity.",
+   "Shows real log output from this process and how to filter the log for declarative management."
+  ],
+  [
+   "Explains each managed screen sharing setting, including the default port and enrollment types.",
+   "Explains each managed setting, including the default port and enrollment types."
+  ],
+  [
+   "A user with remote management turned off asks why it runs and posts log entries.",
+   "A user with remote management off asks why it runs and posts log entries."
+  ]
+ ]
+}

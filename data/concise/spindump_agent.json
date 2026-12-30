@@ -1,0 +1,37 @@
+{
+ "slug": "spindump_agent",
+ "pairs": [
+  [
+   "Helper agent for spindump, the macOS tool that records what apps were doing when they hung. Only spindump is meant to use it.",
+   "Helper agent for spindump, which records what apps were doing when they hung. Only spindump is meant to use it."
+  ],
+  [
+   "It runs as the logged-in user, started by launchd, and offers the Mach service com.apple.spinreporteragent. The spindump man page says spindump creates reports when an unresponsive app is force quit, and can show a dialog with more details or send a report to Apple. The agent probably handles the part of that work that needs the user's session, such as the dialog. Apple does not spell out this split.",
+   "Started by launchd as the logged-in user, it offers the Mach service com.apple.spinreporteragent. It probably handles the work that needs the user's session, such as spindump's dialog, but Apple does not spell out this split."
+  ],
+  [
+   "The agent's man page is dated February 23, 2011.",
+   "Its man page is dated February 23, 2011."
+  ],
+  [
+   "Probably active when an unresponsive app is force quit, because spindump creates a report then.",
+   "Probably when an unresponsive app is force quit, because spindump then creates a report."
+  ],
+  [
+   "Probably the dialog that spindump shows after a force quit, with the choice to view details or send a report to Apple.",
+   "Probably spindump's dialog after a force quit, which offers to show details or send a report to Apple."
+  ],
+  [
+   "Where spindump, the tool this agent helps, stores its reports. No source says that the agent writes here itself.",
+   "Where spindump stores its reports. No source says that the agent itself writes here."
+  ],
+  [
+   "Mirror of Apple's man page for the parent tool, with its options and report locations.",
+   "Mirror of Apple's spindump man page, with options and report locations."
+  ],
+  [
+   "Shows the agent in process listings and a sample dump from Activity Monitor.",
+   "Shows the agent in process listings and an Activity Monitor sample dump."
+  ]
+ ]
+}

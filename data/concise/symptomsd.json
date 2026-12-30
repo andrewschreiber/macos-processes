@@ -1,0 +1,49 @@
+{
+ "slug": "symptomsd",
+ "pairs": [
+  [
+   "Runs the service behind Apple's private Symptom Framework. It collects system analytics, including network analytics, and serves the per-process traffic statistics that the netusage command shows.",
+   "Runs Apple's private Symptom Framework service, collecting system and network analytics and serving the per-process traffic statistics that netusage shows."
+  ],
+  [
+   "launchd starts it as a daemon under the _networkd account. Its man page says it has no configuration options and that users should not run it manually. An Apple support engineer wrote that one of its subsystems does network analytics and writes log lines about network flows. Its entitlements also cover network statistics, Wi-Fi events and network interface control.",
+   "launchd starts it as a daemon under the _networkd account; its man page says it has no configuration options and that users should not run it manually. Its entitlements also cover network statistics, Wi-Fi events and network interface control."
+  ],
+  [
+   "The title of an Apple Community thread places it on Macs as early as OS X El Capitan. Its current man page is dated February 14, 2017.",
+   "An Apple Community thread title places it on Macs as early as OS X El Capitan; its current man page is dated February 14, 2017."
+  ],
+  [
+   "Log lines such as \\\"defusing ticker tickerFatal\\\" come from its network analytics. An Apple engineer said of one such line that it is a symptom, not a cause, of the problem being investigated.",
+   "Log lines such as \\\"defusing ticker tickerFatal\\\" come from its network analytics; an Apple engineer called one such line a symptom, not a cause, of the problem being investigated."
+  ],
+  [
+   "The netusage command would probably fail to show or manage traffic statistics, because its man page says it interfaces with symptomsd.",
+   "netusage would probably fail to show or manage traffic statistics, because its man page says it interfaces with symptomsd."
+  ],
+  [
+   "Network usage database with per-program data, at this path on macOS 11 and later. The source does not name symptomsd. The link is inferred from the netusage man page.",
+   "Per-program network usage database on macOS 11 and later. The source does not name symptomsd; the link is inferred from the netusage man page."
+  ],
+  [
+   "Location of the same database on macOS 10.15 and earlier.",
+   "Same database on macOS 10.15 and earlier."
+  ],
+  [
+   "An Apple engineer explains a symptomsd log line about network flows and says it is a symptom, not a cause.",
+   "An Apple engineer explains a symptomsd log line about network flows."
+  ],
+  [
+   "Ties CVE-2018-4203 to the usymptomsd service and gives the disclosure timeline.",
+   "Ties CVE-2018-4203 to usymptomsd and gives the disclosure timeline."
+  ],
+  [
+   "Shows symptomsd logging repeated RSSI errors when a third-party Wi-Fi driver supplies zeroed link metrics.",
+   "Shows repeated RSSI errors logged when a third-party Wi-Fi driver supplies zeroed link metrics."
+  ],
+  [
+   "Documents the command-line tool that reads traffic statistics through symptomsd.",
+   "Documents the command that reads traffic statistics through symptomsd."
+  ]
+ ]
+}

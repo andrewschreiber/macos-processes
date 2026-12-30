@@ -1,0 +1,33 @@
+{
+ "slug": "authorizationhost",
+ "pairs": [
+  [
+   "Part of Authorization Services in macOS. It performs the privileged tasks needed when the system checks whether a login, unlock or administrator request is allowed.",
+   "Performs the privileged tasks macOS Authorization Services needs when checking whether a login, unlock or administrator request is allowed."
+  ],
+  [
+   "It runs as root from the launchd job com.apple.security.authhost. Apple describes two hosts for authorization plug-ins: one that can talk to the user, and one with root privileges for privileged operations. The path, job and man page suggest that authorizationhost is the root one. Its entitlements also cover smart cards, FileVault, Platform SSO and reading the bootstrap token, so it probably takes part in those sign-in methods.",
+   "It runs from the launchd job com.apple.security.authhost, and its path, job and man page suggest it is the root one of Apple's two plug-in hosts; the other can talk to the user. Its entitlements also cover smart cards, FileVault, Platform SSO and reading the bootstrap token, so it probably takes part in those sign-in methods."
+  ],
+  [
+   "In July 2020 a plug-in developer reported that, starting with macOS 10.15, authorizationhost uses an XPC helper. An Apple engineer replied that this helper runs all third-party authorization plug-in code.",
+   "In July 2020 a plug-in developer reported that authorizationhost uses an XPC helper since macOS 10.15; an Apple engineer replied that it runs all third-party authorization plug-in code."
+  ],
+  [
+   "A policy that lists a mechanism marked privileged. The authorization engine loads that plug-in in the host that runs as root.",
+   "A policy lists a mechanism marked privileged, so the authorization engine loads that plug-in in the root host."
+  ],
+  [
+   "Install location for third-party authorization plug-ins. This is a shared system folder, not private data of this process.",
+   "Shared system folder for third-party authorization plug-ins, not private data of this process."
+  ],
+  [
+   "An Apple engineer explains the helper that runs third-party plug-ins and why sharing keychain items with it is hard.",
+   "An Apple engineer explains the third-party plug-in helper and why sharing keychain items with it is hard."
+  ],
+  [
+   "Apple's explanation of the two plug-in hosts, privileged mechanisms, and how an authorization decision is made.",
+   "Apple explains the two plug-in hosts, privileged mechanisms and authorization decisions."
+  ]
+ ]
+}

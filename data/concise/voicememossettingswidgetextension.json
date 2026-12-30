@@ -1,0 +1,13 @@
+{
+ "slug": "voicememossettingswidgetextension",
+ "pairs": [
+  [
+   "Probably a WidgetKit extension inside Apple's Voice Memos app that supplies a widget or control tied to Voice Memos settings. No source found describes it.",
+   "Probably a WidgetKit extension that supplies a widget or control tied to Apple's Voice Memos settings. No source found describes it."
+  ],
+  [
+   "The file is an app extension in the PlugIns folder of VoiceMemos.app, and it links WidgetKit, SwiftUI and AppIntents. It runs in the app sandbox. Its entitlements allow access to shared app group data and to read and write some shared preferences. Which widget or control it provides, and where that appears, is not confirmed.",
+   "The sandboxed extension sits in the PlugIns folder of VoiceMemos.app, links WidgetKit, SwiftUI and AppIntents, and has entitlements for shared app group data and reading and writing some shared preferences. Which widget or control it provides, and where that appears, is not confirmed."
+  ]
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "mobilestoragemounter",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably mounts special disk images signed by Apple, such as developer disk images and cryptexes, and loads the trust caches that let their code run.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and takes requests over the Mach service com.apple.mobile.storage_mounter.xpc. Its entitlements let it attach disk images, load trust caches, install cryptexes and submit jobs to launchd. Apple does not describe it in a man page. A 2022 log from Apple security research iPhones shows the process of the same name reporting a cryptex mount point and posting mount notifications.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the mounting of developer disk images and other signed images that this daemon handles, and the start of background jobs inside them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's security notes for macOS Ventura 13.4 name MobileStorageMounter, in an entry that Apple added on July 16, 2024. The notes for macOS Tahoe 26 name it again.",
+ "cves": [
+  {
+   "id": "CVE-2025-43355",
+   "component": "MobileStorageMounter",
+   "impact": "An app may be able to cause a denial-of-service. Apple fixed a type confusion issue.",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/125110"
+  },
+  {
+   "id": "CVE-2023-42958",
+   "component": "MobileStorageMounter",
+   "impact": "An app may be able to gain elevated privileges. Apple fixed a permissions issue with additional restrictions.",
+   "fixed_in": "macOS Ventura 13.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/106333"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/xsscx/srd/issues/38",
+   "title": "SUMMARY: macOS Ventura Beta 22A5266r",
+   "site": "GitHub (xsscx/srd)",
+   "date": "2022-06-10",
+   "adds": "Shows its log messages during a cryptex mount on Apple security research iPhones, and a related sandbox denial.",
+   "quote": "MobileStorageMounter Posting notification: com.apple.mobile.cryptex_mounted",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/1993",
+   "title": "cryptexd: Only install the DeveloperDiskImage cryptex from iOS 26.4",
+   "site": "GitHub (pymobiledevice3)",
+   "date": "2026-09-27",
+   "adds": "Firmware findings for iOS on how developer disk image mounting is split between this process and cryptexd.",
+   "quote": "/System/Developer mounts are reserved for com.apple.MobileStorageMounter",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

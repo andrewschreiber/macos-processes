@@ -1,0 +1,100 @@
+{
+ "slug": "appleh16camerad",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the built-in camera is missing in apps, open System Settings > Screen Time > Content & Privacy > App Restrictions and check that Camera is selected. Risk: This lifts a limit that a parent or administrator may have set on purpose.",
+   "url": "https://support.apple.com/en-us/102437",
+   "verdict": "supported",
+   "why": "The Apple page gives this path: Screen Time > Content & Privacy > App Restrictions, then make sure Camera is selected. The risk note is a reasonable caution.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If only one app has no picture, open System Settings > Privacy & Security > Camera and turn that app on. You may need to quit and reopen the app. Risk: The app can then use the camera until you turn access off again.",
+   "url": "https://support.apple.com/en-us/102437",
+   "verdict": "supported",
+   "why": "The Apple page says to open Privacy & Security > Camera and turn on the apps that should use the camera. It adds that you might be prompted to quit and reopen an app.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCamera (com.apple.applicationaccess): Set to false, it disables the camera. Apple does not name this daemon in connection with the key.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/restrictions",
+   "verdict": "supported",
+   "why": "Apple's restrictions documentation (read through its JSON data, because the page itself returned only a title) says that if false, the system disables the camera. It lists macOS 10.11+ and the payload type com.apple.applicationaccess. No mention of the daemon was found.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"J713: enable the camera (T8132 ISP)\" (2026-10-28) is about this process (score 1/2). Locates the M4 MacBook Air sensor tuning inside the daemon and compares its contents with appleh13camerad. Quote: On this machine the 2224 setfile is in `/usr/sbin/appleh16camerad` of the recoveryOS",
+   "url": "https://github.com/aurora-silicon/linux/pull/531",
+   "verdict": "supported",
+   "why": "The title, date and quote match. A comment locates the 2224 setfile in appleh16camerad, says appleh13camerad lacks it, and says two other setfiles are byte-identical in both.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"M4 Air: collect the M4 camera tuning\" (2026-11-26) is about this process (score 1/2). Lists which M4 chips and camera sensors depend on tuning data stored in this daemon. Quote: only `appleh16camerad` carries",
+   "url": "https://github.com/omacom/omarchy-mac-installer/pull/251",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The pull request says only appleh16camerad carries the M4 family setfiles, and names T8132, T6040 and T6041 plus the IMX958 and IMX558 sensors.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"J715 (M4 Air 15\"): IMX958 camera setfile never extracted; all_firmware.tar.gz has only appleh13camerad\" (2026-12-18) is about this process (score 1/2). Shows a Linux installer missing the camera tuning on a 15-inch M4 Air because this daemon was not collected. Quote: There is no `appleh16camerad` and no `.afpp`.",
+   "url": "https://github.com/omacom/omarchy-mac-installer/issues/321",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The issue reports that the firmware archive on a 15-inch M4 Air has only appleh13camerad, so the IMX958 setfile was never extracted.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"media: apple: isp: J815: load the J815 module tuning (IMX958 2226_02)\" (2026-11-18) is about this process (score 1/2). Measures how the M5 MacBook Air tunings from the macOS camera daemon change image brightness at the corners. Quote: macOS's camera daemon carries two tunings for the J815's camera module, `2226_01` and `2226_02`",
+   "url": "https://github.com/aurora-silicon/linux/pull/2194",
+   "verdict": "supported",
+   "why": "The quote and date match, and the page names appleh16camerad as the source. It measures corner/center brightness of 0.50, 0.63 and 0.85 for the default, 2226_01 and 2226_02 tunings on a 15-inch M5 Air. The current page title is worded differently: \"media: apple: isp: Load the camera module tuning the DT names (J815: IMX958 2226_02)\".",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

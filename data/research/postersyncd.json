@@ -1,0 +1,37 @@
+{
+ "slug": "postersyncd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Syncs posters and other visual representations of your contacts, according to Apple's man page.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent inside Apple's Contacts framework and runs as the logged-in user. It offers a service named com.apple.contacts.poster.api, which suggests that other system software can ask it for poster data. Its entitlements cover iCloud (CloudKit), Apple push notifications and access to the address book. The man page says it is not meant to be started by hand.",
+ "features": [
+  "Contacts",
+  "Contact posters",
+  "iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when contact posters or images change and have to sync through iCloud.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Contact posters and related contact visuals would probably stop syncing on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements and its push service name point to iCloud (CloudKit) for syncing and to the Apple Push Notification service, probably to learn about changes. No source lists the exact hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

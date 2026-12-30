@@ -1,0 +1,73 @@
+{
+ "slug": "ctkd",
+ "pairs": [
+  [
+   "Loads smart card token drivers, keeps smart card token sessions open, and connects smart cards to the rest of macOS.",
+   "Loads smart card token drivers, keeps token sessions open, and connects smart cards to the rest of macOS."
+  ],
+  [
+   "ctkd is part of Apple's CryptoTokenKit framework, which lets apps use keys and certificates held on a token as if they were part of the system. Tokens can be built into the Mac, on attached hardware such as a smart card, or reached over a network. Two copies are normal: a daemon that runs as _ctkd and an agent that runs as the logged-in user. The launchd jobs show that the daemon also offers the smart card slot services, while both offer the token service.",
+   "Part of Apple's CryptoTokenKit framework, it lets apps use keys and certificates on tokens that are built in, attached, or reached over a network. Two copies are normal: a daemon running as _ctkd, which also offers the smart card slot services, and an agent running as the logged-in user."
+  ],
+  [
+   "The CryptoTokenKit framework is available from macOS 10.10. Support for always-available persistent tokens came in macOS 10.15.4. The ctkd man page is dated November 16, 2016.",
+   "CryptoTokenKit is available from macOS 10.10, with always-available persistent tokens from 10.15.4. The ctkd man page is dated November 16, 2016."
+  ],
+  [
+   "sudo defaults write /Library/Preferences/com.apple.security.smartcard allowSmartCard -bool FALSE turns off smart cards for login and authorization. Cards still work for signing and encryption. No source says that it stops ctkd.",
+   "sudo defaults write /Library/Preferences/com.apple.security.smartcard allowSmartCard -bool FALSE turns off smart cards for login and authorization, but not for signing and encryption. No source says that it stops ctkd."
+  ],
+  [
+   "The Mac wakes with a security key attached. One report says ctkd detects the YubiKey as a smart card again and briefly opens it.",
+   "The Mac wakes with a security key attached: one report says ctkd detects the YubiKey again and briefly opens it."
+  ],
+  [
+   "A smart card or token is inserted, so a token driver has to be loaded and a session started.",
+   "A smart card or token is inserted, so a driver must load and a session start."
+  ],
+  [
+   "Certificates from a third-party token extension do not appear on macOS 13 or later: ask the vendor to check that the extension's bundle ID is a direct child of the container app's bundle ID.",
+   "If certificates from a third-party token extension do not appear on macOS 13 or later, ask the vendor to check that the extension's bundle ID is a direct child of the container app's."
+  ],
+  [
+   "Only the developer can change this. It needs a new build with matching provisioning profiles.",
+   "Only the developer can change this, with a new build and matching provisioning profiles."
+  ],
+  [
+   "The developer who reported this says the extension is short-lived and that using the keychain from it does not appear to be a supported pattern.",
+   "The reporting developer says the extension is short-lived and using the keychain from it does not appear to be a supported pattern."
+  ],
+  [
+   "Messages exchanged with the card are written to the system log, which is a security and privacy risk. Logging is one-shot and must be turned on again for each new reader connection.",
+   "Security and privacy risk: messages exchanged with the card are written to the system log. Logging must be turned on again for each new reader connection."
+  ],
+  [
+   "Built-in PIV tokens are prevented. Apple's page does not describe the side effects. Cards that rely on this driver will probably stop working, including for login.",
+   "Prevents built-in PIV tokens. Apple's page does not describe the side effects, but cards that rely on this driver will probably stop working, including for login."
+  ],
+  [
+   "Smart card token drivers would not load and token sessions would not be maintained, so smart card login and certificates on cards would likely fail.",
+   "Token drivers would not load and sessions would not be maintained, so smart card login and certificates on cards would likely fail."
+  ],
+  [
+   "Optional smart card login configuration: attribute mapping and trusted certificate authorities. Used by smart card login, not shown to be ctkd's own file.",
+   "Optional attribute mapping and trusted certificate authorities for smart card login. Not shown to be ctkd's own file."
+  ],
+  [
+   "If true, a user can only log in or authenticate with a smart card.",
+   "If true, users can only log in or authenticate with a smart card."
+  ],
+  [
+   "Logs show how ctkd and Yubico Authenticator compete for a YubiKey after wake on macOS 27.2.1.",
+   "Logs show ctkd and Yubico Authenticator competing for a YubiKey after wake on macOS 27.2.1."
+  ],
+  [
+   "Explains what a token app loses when ctkd restarts, and one developer's design workaround.",
+   "What a token app loses when ctkd restarts, and one developer's workaround."
+  ],
+  [
+   "Long thread with Apple replies and a bundle ID fix that the original poster confirmed.",
+   "Long thread with Apple replies and a bundle ID fix confirmed by the original poster."
+  ]
+ ]
+}

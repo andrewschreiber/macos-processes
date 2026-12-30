@@ -1,0 +1,65 @@
+{
+ "slug": "hidd",
+ "pairs": [
+  [
+   "Apple's background helper for the HID (human interface device) libraries. In Apple's published source, the macOS job runs it as a service for keyboard, mouse and other input preferences.",
+   "Apple's helper for the HID (human interface device) libraries, run in Apple's published macOS job for keyboard, mouse and other input preferences."
+  ],
+  [
+   "Apple's man page calls it the HID library userland daemon, a place for work that is better done outside the kernel. In Apple's published source, hidd starts a HIDPreferences helper that other processes reach over XPC. The same program can also host the HID event system, but only when started with the eventSystem argument. The published macOS job does not pass that argument, while the separate DarwinOS job does. Many articles say hidd handles every key press and mouse move, which that source does not show for the macOS job.",
+   "It does HID work better done outside the kernel, per Apple's man page, and can host the HID event system, but only when started with the eventSystem argument, which the published DarwinOS job passes and the macOS job does not. Many articles say hidd handles every key press and mouse move, which that source does not show for the macOS job."
+  ],
+  [
+   "The man page carries a 2008 Apple copyright. No source found says which macOS version first included hidd.",
+   "The man page has a 2008 Apple copyright; no source found says which macOS version first included hidd."
+  ],
+  [
+   "One article describes hidd as inconspicuous, with at most a short rise when a new USB input device is connected. It treats lasting high load as a problem.",
+   "One article calls hidd inconspicuous, with at most a short rise when a new USB input device is connected, and treats lasting high load as a problem."
+  ],
+  [
+   "Third-party input drivers or key remapping software. How-To Geek names these as the likely cause when high use continues.",
+   "Third-party input drivers or key remapping software, the likely cause of continued high use according to How-To Geek."
+  ],
+  [
+   "If high use continues, uninstall recently added third-party input drivers or software that customizes key bindings.",
+   "If high use continues, uninstall recently added third-party input drivers or key remapping software."
+  ],
+  [
+   "Custom key bindings and device features from that software may stop working.",
+   "Custom key bindings and device features may stop working."
+  ],
+  [
+   "Force quit hidd in Activity Monitor. macOS starts it again shortly after.",
+   "Force quit hidd in Activity Monitor; macOS restarts it shortly after."
+  ],
+  [
+   "How-To Geek warns that you will briefly be unable to use the mouse and keyboard. The load can return if other software causes it.",
+   "Mouse and keyboard briefly unusable, How-To Geek warns; load can return if other software causes it."
+  ],
+  [
+   "Mouse and keyboard are briefly unusable while hidd restarts, according to a 2017 article.",
+   "Mouse and keyboard are briefly unusable while hidd restarts, per a 2017 article."
+  ],
+  [
+   "Processes that use its HIDPreferencesHelper XPC listener would probably fail to read or change input preferences through it.",
+   "Processes using its HIDPreferencesHelper XPC listener would probably fail to read or change input preferences through it."
+  ],
+  [
+   "Apple's own code shows what hidd starts, when it exits, and the log messages it writes.",
+   "Apple's code shows what hidd starts, when it exits, and what it logs."
+  ],
+  [
+   "Shows the published launchd job: user, Mach service, arguments and exit under memory pressure.",
+   "Shows the published launchd job: user, Mach service, arguments and memory pressure exit."
+  ],
+  [
+   "Plain introduction with advice on high CPU use. It is old and predates current macOS versions.",
+   "Plain introduction with advice on high CPU use, but it predates current macOS versions."
+  ],
+  [
+   "German article that lists the kinds of input device software that may cause lasting load.",
+   "German article listing input device software that may cause lasting load."
+  ]
+ ]
+}

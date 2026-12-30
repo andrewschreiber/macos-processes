@@ -1,0 +1,182 @@
+{
+ "slug": "kernelmanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads kernel extensions (kexts) for macOS, builds approved third-party kexts into a collection for the next restart, and launches driver extensions.",
+ "summary_basis": "documented",
+ "role": "It is the kernel extension server, a root daemon that launchd starts at load. It answers requests from the kernel and from other processes, including the kmutil command. It loads a kext only if the kext is already in a loaded collection. Otherwise it builds the kext into the auxiliary kext collection, which takes effect after a restart. It also watches /Library/Extensions so that installers can add and remove kexts.",
+ "features": [
+  "Third-party kernel extensions",
+  "Driver extensions",
+  "System Settings > Privacy & Security (extension approval)",
+  "kmutil command"
+ ],
+ "busy": [
+  {
+   "trigger": "A third-party kext is added, removed or requested, so the auxiliary kext collection has to be rebuilt.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "trigger": "Incompatible third-party software with a kext. Users reported high CPU use after upgrading to macOS 11 Big Sur, with Malwarebytes, Sophos and Karabiner Elements among the apps named.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/kernelmanagerd-causing-high-cpu-usage-battery-drain/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Look in /Library/Extensions for third-party kexts. Update the app that owns the kext, or remove the app with its own uninstaller, then restart.",
+   "risk": "Hardware or software that depends on that kext stops working after removal.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/kernelmanagerd-causing-high-cpu-usage-battery-drain/"
+  },
+  {
+   "step": "For a leftover kext: remove the apps that use it, run sudo kmutil unload -b with its bundle identifier, delete it from /Library/Extensions, then restart so the auxiliary collection is rebuilt.",
+   "risk": "Deleting the wrong kext breaks the product or device that needs it. Other kexts may depend on it.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/12/03/managing-kernel-extensions/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Requests to load or unload kernel extensions, including those from kmutil, have no server to handle them.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "what": "Driver extensions are not launched, so devices that rely on them may not work.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "what": "Newly installed or removed third-party kexts are not built into, or taken out of, the auxiliary kext collection.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/KernelCollections",
+   "note": "Holds the auxiliary kext collection, which contains third-party kexts.",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "path": "/Library/Extensions",
+   "note": "Writable folder where installers put kexts. The daemon watches it for changes.",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "path": "/System/Library/KernelCollections",
+   "note": "Standard system location of kext collections.",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  },
+  {
+   "path": "/System/Library/Frameworks/KernelManagement.framework/Resources/com.apple.kernelmanagement.plist",
+   "note": "Configuration file for the repositories and default paths that the daemon and kmutil use.",
+   "source_url": "https://keith.github.io/xcode-man-pages/kernelmanagerd.8.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AllowedKernelExtensions (com.apple.syspolicy.kernel-extension-policy)",
+   "effect": "Sets which kernel extensions are allowed, listed by team identifier and bundle identifier.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systempolicykernelextensions.md"
+  },
+  {
+   "key": "AllowNonAdminUserApprovals (com.apple.syspolicy.kernel-extension-policy)",
+   "effect": "Lets users who are not administrators approve kernel extensions.",
+   "source_url": "https://support.apple.com/en-by/102026"
+  },
+  {
+   "key": "AllowedSystemExtensions (com.apple.system-extension-policy)",
+   "effect": "Sets which system extensions are allowed, listed by team identifier and bundle identifier.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  }
+ ],
+ "history": "macOS 11 Big Sur replaced prelinked kernels with kext collections. Since then, third-party kexts go into an auxiliary collection that this daemon builds. Reports of high CPU use by the daemon date from late 2020, after the Big Sur upgrade.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2024/12/03/managing-kernel-extensions/",
+   "title": "Managing kernel extensions",
+   "site": "The Eclectic Light Company",
+   "date": "2024-12-03",
+   "adds": "Explains the three kernel collections and gives full steps to remove an orphaned kext.",
+   "quote": "is built and managed by the service kernelmanagerd",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/713322",
+   "title": "Can't load KEXT in VMs on M1",
+   "site": "Apple Developer Forums",
+   "date": "2022-08-29",
+   "adds": "Daemon log lines from a failed kext build in macOS VMs. Later replies report the same through macOS 14.4.1.",
+   "quote": "kernelmanagerd: Kcgen roundtrip failed with: Boot policy error: Error creating linked manifest: code BOOTPOLICY_ERROR_ACM",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/macfuse/macfuse/issues/1033",
+   "title": "rebuild/restart extension loop after Sonoma 14.6.1 upgrade",
+   "site": "GitHub",
+   "date": "2024-09",
+   "adds": "A repeating rebuild and restart prompt, with kmutil output. The macFUSE maintainer blames a macOS bug.",
+   "quote": "macOS fails to build this auxiliary kext collection after you approved the macFUSE kernel extension.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/07/07/extensions-are-moving-away-from-the-kernel/",
+   "title": "Extensions are moving away from the kernel",
+   "site": "The Eclectic Light Company",
+   "date": "2021-07-07",
+   "adds": "Background on how kernel extensions differ from system and driver extensions, and where each is stored.",
+   "quote": "should trigger kernelmanagerd to remove it from the AKC",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/kernelmanagerd-causing-high-cpu-usage-battery-drain/",
+   "title": "KernelManagerd Causing High CPU Usage & Battery Drain",
+   "site": "macReports",
+   "date": "2020-12-13",
+   "adds": "Lists the third-party apps that users tied to high CPU use after the Big Sur upgrade.",
+   "quote": "KernelManagerd is the kernel extension server.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://appletoolbox.com/kernelmanagerd-process-using/",
+   "title": "kernelmanagerd process using high CPU",
+   "site": "AppleToolBox",
+   "date": "2020-11-17",
+   "adds": "The author's own Big Sur case, plus reader comments that name more apps.",
+   "quote": "The 'kernelmanagerd' is effectively how third-party apps use kernel extensions.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

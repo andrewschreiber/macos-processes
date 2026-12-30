@@ -1,0 +1,111 @@
+{
+ "slug": "gsscred",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Stores and manages the sign-in credentials that apps use through GSS-API, such as Kerberos tickets. It controls which sessions can use them and renews them.",
+ "summary_basis": "documented",
+ "role": "GSSCred is part of Apple's version of Heimdal, a Kerberos implementation. Apple's published source registers handlers for Kerberos, NTLM and SCRAM credentials. By default, access follows the audit session, so a sudo session can use the same credentials. When a login session ends, the daemon removes that session's credentials.",
+ "features": [
+  "Kerberos tickets (kinit, klist, kdestroy)",
+  "Ticket Viewer",
+  "Kerberos Single Sign-on extension",
+  "Apps that sign in through GSS.framework"
+ ],
+ "busy": [
+  {
+   "trigger": "Credential renewal. The default interval is 2 hours.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/GSSCred.8.html"
+  },
+  {
+   "trigger": "Apps that query, create or delete credentials. Each request goes to this daemon.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/gsscred.m"
+  }
+ ],
+ "normal": "More than one GSSCred process can be normal. Apple's published launchd job allows multiple instances. In the published source, a helper instance exits when its connection closes, and a new one starts later.",
+ "fixes": [
+  {
+   "step": "If the same user cannot see their tickets from another session, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred use-uid-matching -bool true",
+   "risk": "Every session of that user can then use the credentials, not only the session that got them. This weakens the separation between sessions.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/GSSCred.8.html"
+  },
+  {
+   "step": "To change how often credentials renew, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred renew-interval -int 7200, with your own number of seconds.",
+   "risk": "A shorter interval probably means more requests to the Kerberos server. An interval longer than the ticket lifetime could let tickets expire. The published source raises values below 60 to 60.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/GSSCred.8.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps and commands that use the system credential store would probably not find, save or renew Kerberos tickets.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Single sign-on to company websites and file servers that rely on those tickets would probably fail or ask for a password.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/heim-credential-store.archive",
+   "note": "Credential store archive, as named in Apple's published source. Not confirmed on macOS 27.3. Treat it as sensitive.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/server.m"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.Heimdal.GSSCred.plist",
+   "note": "Holds the use-uid-matching and renew-interval settings, if an admin has set them.",
+   "source_url": "https://keith.github.io/xcode-man-pages/GSSCred.8.html"
+  }
+ ],
+ "network": "In Apple's published source, its helper code contacts the Kerberos server (KDC) of the credential's realm to get new tickets and renew existing ones.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2018-4331",
+   "component": "Heimdal",
+   "impact": "An application may be able to execute arbitrary code with system privileges",
+   "fixed_in": "macOS Mojave 10.14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT209139"
+  },
+  {
+   "id": "CVE-2018-4332",
+   "component": "Heimdal",
+   "impact": "An application may be able to execute arbitrary code with system privileges",
+   "fixed_in": "macOS Mojave 10.14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT209139"
+  },
+  {
+   "id": "CVE-2018-4343",
+   "component": "Heimdal",
+   "impact": "An application may be able to execute arbitrary code with system privileges",
+   "fixed_in": "macOS Mojave 10.14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT209139"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/server.m",
+   "title": "Heimdal lib/heimcred/server.m",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Apple's source for the daemon. Shows its sandbox, preferences, credential types and session cleanup.",
+   "quote": "sandbox_init_with_parameters(\"com.apple.GSSCred\", SANDBOX_NAMED, parameters, &sberror)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

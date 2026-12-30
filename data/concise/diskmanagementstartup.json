@@ -1,0 +1,21 @@
+{
+ "slug": "diskmanagementstartup",
+ "pairs": [
+  [
+   "Runs at startup to do cleanup and configuration work for DiskManagement, the macOS framework for managing disks, and for its daemon, diskmanagementd.",
+   "Does startup cleanup and configuration for DiskManagement, the macOS disk management framework, and its daemon, diskmanagementd."
+  ],
+  [
+   "Its man page calls it a helper tool of DiskManagement.framework. The framework or diskmanagementd can arm actions for it to carry out at startup. The tool is itself a DiskManagement client, and launchd runs it as root. It has no configuration options, and Apple says users should not run it manually.",
+   "The framework or diskmanagementd can arm actions for this helper tool, itself a DiskManagement client, which launchd runs as root. It has no configuration options, and Apple says users should not run it manually."
+  ],
+  [
+   "The man page is dated 15 June 2016. An online copy of it comes from macOS Mojave, so the tool dates back at least to that release.",
+   "The man page is dated 15 June 2016; an online copy comes from macOS Mojave, so the tool dates back at least to that release."
+  ],
+  [
+   "Startup cleanup and configuration actions armed by DiskManagement or diskmanagementd would probably not be carried out. Apple does not list what these actions are.",
+   "Armed startup actions would probably not be carried out; Apple does not list what they are."
+  ]
+ ]
+}

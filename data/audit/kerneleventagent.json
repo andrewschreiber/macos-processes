@@ -1,0 +1,48 @@
+{
+ "slug": "kerneleventagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A mounted file server stops responding. The process handles the event and can notify the user again after a timeout.",
+   "url": "https://keith.github.io/xcode-man-pages/KernelEventAgent.8.html",
+   "verdict": "supported",
+   "why": "The man page says the agent displays unresponsive file server messages, and that -t sets the seconds to wait before notifying the user again after they dismiss such a notice.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A volume, including a mounted read-write disk image, runs out of free space. A 2012 mailing list post showed it logging low disk events in this case.",
+   "url": "https://lists.apple.com/archives/darwin-kernel/2012/Nov/msg00003.html",
+   "verdict": "unreachable",
+   "why": "The mailing list page returned HTTP 502 Bad Gateway on three attempts, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"KERNELEVENTAGENT(8) System Manager's Manual\" (null) is about this process (score 2/2). Web copy of Apple's man page, with the debug, verbose, file system and timeout options. Quote: responsible for displaying disk full and unresponsive file server messages",
+   "url": "https://keith.github.io/xcode-man-pages/KernelEventAgent.8.html",
+   "verdict": "supported",
+   "why": "The page is the KernelEventAgent man page. It contains the quoted phrase and describes the debug (-d), verbose (-v), file system (-f) and timeout (-t) options.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

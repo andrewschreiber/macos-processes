@@ -1,0 +1,17 @@
+{
+ "slug": "desktopsettingsintents",
+ "pairs": [
+  [
+   "Probably lets Shortcuts, widgets or other system features read and change Desktop & Dock settings, such as Stage Manager, without opening System Settings.",
+   "Probably lets Shortcuts, widgets or other system features read and change Desktop & Dock settings, such as Stage Manager."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, not a launchd job. It links Apple's AppIntents, WidgetKit and WindowManager frameworks. Its entitlements include private access to the window manager and permission to change default handlers, which probably relates to the default web browser choice in Desktop & Dock settings. No Apple page or independent write-up that names this process was found.",
+   "This sandboxed app extension in the system ExtensionKit folder, not a launchd job, links Apple's AppIntents, WidgetKit and WindowManager frameworks. Its entitlements include private window manager access and permission to change default handlers, probably for the default web browser choice; no Apple page or independent write-up naming it was found."
+  ],
+  [
+   "Shortcuts actions or controls that change Desktop & Dock settings would probably fail.",
+   "Shortcuts actions or controls for these settings would probably fail."
+  ]
+ ]
+}

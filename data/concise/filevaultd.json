@@ -1,0 +1,13 @@
+{
+ "slug": "filevaultd",
+ "pairs": [
+  [
+   "Probably a per-user helper for FileVault disk encryption that handles recovery keys and the account credentials tied to them. Apple does not document it.",
+   "Probably a per-user FileVault helper that handles recovery keys and the account credentials tied to them. Apple does not document it."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.filevault.xpc. It links Apple's FileVault framework. Its entitlements cover FileVault recovery keys, Secure Token, Apple Account access and configuration profiles. This suggests that it works on the user and key side of FileVault, but no source found confirms its exact tasks.",
+   "This launchd agent offers the Mach service com.apple.filevault.xpc and links Apple's FileVault framework. Its entitlements cover FileVault recovery keys, Secure Token, Apple Account access and configuration profiles, which suggests user and key work, but no source found confirms its exact tasks."
+  ]
+ ]
+}

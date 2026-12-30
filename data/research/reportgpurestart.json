@@ -1,0 +1,86 @@
+{
+ "slug": "reportgpurestart",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably reports graphics processor (GPU) restarts to the logged-in user, after the system has saved a diagnostic report about the restart.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. An older copy of its job, posted on Apple Community, shows it watching the folder /var/db/GPURestartReporter and starting when something appears there. A separate job, DumpGPURestart, was tied to GPU restart reports from the kernel and logged the gpuRestart report. Apple has no man page for it, and these details come from old systems, so macOS 27 may differ.",
+ "features": [
+  "Graphics and display",
+  "Crash and diagnostic reports"
+ ],
+ "busy": [
+  {
+   "trigger": "A GPU restart puts an item in /var/db/GPURestartReporter, the folder that the job watched in an older copy of its configuration.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6414852"
+  },
+  {
+   "trigger": "On OS X Yosemite, a leftover link in that folder pointed to a missing report, and one user saw the reporter triggered again and again.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6596475"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a graphics problem alert keeps returning, look for .gpuRestart files in /Library/Logs/DiagnosticReports and a stale link in /var/db/GPURestartReporter. One Yosemite user stopped the alert by moving both away.",
+   "risk": "Reported in 2014 and not confirmed on current macOS. It did not help everyone. Keep a copy of the reports, because they are evidence if the GPU really is failing.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6596475"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the user is no longer told about a GPU restart. The restart itself is handled elsewhere, so stopping this process would not prevent graphics faults.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/GPURestartReporter",
+   "note": "Queue folder that the job watched, according to an older copy of its configuration. A user found a link to a report file in it.",
+   "source_url": "https://discussions.apple.com/thread/6414852"
+  },
+  {
+   "path": "/Library/Logs/DiagnosticReports/Kernel_<date>_<computer name>.gpuRestart",
+   "note": "The GPU restart reports themselves. A user report says DumpGPURestart writes them, not this process.",
+   "source_url": "https://discussions.apple.com/thread/6596475"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/6596475",
+   "title": "Recurring error: A graphics problem has been detected",
+   "site": "Apple Community",
+   "date": "2014-10",
+   "adds": "Yosemite users compare causes of a repeating graphics alert, including a stale link in the reporter's folder.",
+   "quote": "Kernel_<datestamp>_<computername>.gpuRestart",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://us.forums.blizzard.com/en/wow/t/dumpgpurestart-error-when-game-freezeshas-gfx-issues/1271974",
+   "title": "DumpGPURestart error when game freezes/has gfx issues",
+   "site": "World of Warcraft Forums",
+   "date": "2022-06-30",
+   "adds": "Shows log lines from the companion process DumpGPURestart during game freezes. It does not name ReportGPURestart.",
+   "quote": "DumpGPURestart com.apple.message.domain: com.apple.crashreporter.writereport.gpuRestart",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "icloudmailagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Mail is open after an update to macOS 15.4. Several users saw 150 to 500 percent CPU, and one saw it drop to 0 when Mail quit.",
+   "url": "https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html",
+   "verdict": "supported",
+   "why": "Users report 150-320%, 200-400% and spikes to about 500% CPU since 15.4. One user says the load only occurs with Mail open and drops to 0% when Mail quits.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Mail is open on macOS 15.7.2. A user with a 2018 Mac mini reported about 250 to 300 percent CPU.",
+   "url": "https://communities.apple.com/de/thread/256200421",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support home page, with and without the /de path, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If you run macOS 15.7.2, update to 15.7.3 or later. A user in an Apple Community thread said that 15.7.3 ended the high CPU use. Risk: This is a user report, not a fix that Apple has announced. It may not cover other causes.",
+   "url": "https://communities.apple.com/de/thread/256200421",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support home page, so the 15.7.3 report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Keep the Mac awake and let the process finish. One user did this with the command caffeinate sleep 1d, and the load fell to 0 on two MacBooks. Risk: It can take many hours, with heat, fan noise and battery drain. Keep the Mac on power.",
+   "url": "https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html",
+   "verdict": "overstated",
+   "why": "The user ran caffeinate sleep 1d and says one MacBook then settled at 0% after about 14 hours of CPU time. The other, older MacBook reached 0% later, after 53 hours of CPU time, but the thread does not clearly say that the command was used on it.",
+   "fix": "Keep the Mac awake and let the process finish. One user did this with the command caffeinate sleep 1d, and the load then fell to 0 on one MacBook.",
+   "risk": "It can take many hours, with heat, fan noise and battery drain. An older MacBook in the same report needed 53 hours of CPU time. Keep the Mac on power.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Quit Mail when you do not need it. One user saw the process drop to 0 percent CPU as soon as Mail quit. Risk: Mail does not fetch messages or run its rules while it is closed. The load may return when you open it.",
+   "url": "https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html",
+   "verdict": "supported",
+   "why": "A user reports that quitting Mail drops the process to 0% and suggests quitting Mail when it is not in use. The risk is reasonable: the load occurs while Mail is open.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Seit MacOS 15.4 hohe Prozessorlast von icloudmailagent\" (2025-04-03) is about this process (score 2/2). German thread with tests on several Macs: Safe Mode, no network, categories off, and how long the load lasted. Quote: Seit dem Update zeigt die Aktivitätsanzeige ständig 150 - 320% CPU-Last für den Prozess icloudmailagent.",
+   "url": "https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html",
+   "verdict": "supported",
+   "why": "The quote is the first sentence of the opening post, dated 3 April 2025. The thread covers Safe Mode, disabled network, categorization off, several Macs and how long the load lasted.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"CPU ausgelastet durch icloudmailagent unter Sequoia 15.7.2\" (null) is about this process (score 2/2). German thread on high CPU use in 15.7.2, with a report that 15.7.3 fixed it. Quote: CPU ausgelastet durch icloudmailagent unter Sequoia 15.7.2",
+   "url": "https://communities.apple.com/de/thread/256200421",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support home page, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"iCloudmailagent using high CPU usage\" (null) is about this process (score 2/2). For Hackintosh users only: one user says that updating the VirtualSMC kext ended the load on 15.4.1. Quote: iCloudmailagent using high CPU usage",
+   "url": "https://www.tonymacx86.com/threads/icloudmailagent-using-high-cpu-usage.331948/",
+   "verdict": "unreachable",
+   "why": "The site returned HTTP 403 on both attempts, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

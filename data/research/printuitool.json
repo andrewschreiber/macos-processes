@@ -1,0 +1,30 @@
+{
+ "slug": "printuitool",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Performs privileged printing operations that involve a user interface. It acts as a gateway between Mac apps, the printing system and Apple's software update server.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.printuitool.agent. Apple's man page says it is not meant to be run directly. Its entitlements cover private access to authorization services, network credentials and privacy permissions. It also links the Kerberos and GSS frameworks, so it probably helps with printers that need a sign-in.",
+ "features": [
+  "Printing from apps",
+  "Printer software from Software Update"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably printing tasks in apps that need privileged access, such as getting printer software from Apple's update server.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "The man page names the software update server as one of the things it connects apps to. It does not list hosts or ports.",
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 10.4. The page, dated December 2016, still lists a path inside PrintCore.framework. In macOS 27.3 the program is in PrintingPrivate.framework.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

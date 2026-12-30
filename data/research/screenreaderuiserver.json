@@ -1,0 +1,29 @@
+{
+ "slug": "screenreaderuiserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles on-screen interface work for VoiceOver, the screen reader built into macOS. Apple does not describe this process publicly, as far as we found.",
+ "summary_basis": "inferred",
+ "role": "It is a small app inside Apple's private ScreenReader framework. launchd runs it as an agent for the logged-in user, and other processes can reach it through a Mach service of the same name. It links AppKit, ScreenReaderCore and shared accessibility UI frameworks, which fits a user interface helper. Which windows or panels it draws is not confirmed.",
+ "features": [
+  "VoiceOver"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Accessibility > VoiceOver turns VoiceOver on or off. Command-F5 does the same. It is not confirmed that this process exits when VoiceOver is off.",
+ "breaks": [
+  {
+   "what": "Probably parts of the VoiceOver on-screen interface. No source confirms which parts.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

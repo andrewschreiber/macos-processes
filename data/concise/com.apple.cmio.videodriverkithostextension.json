@@ -1,0 +1,33 @@
+{
+ "slug": "com.apple.cmio.videodriverkithostextension",
+ "pairs": [
+  [
+   "Probably the system host that connects video capture and playback drivers built with Apple's VideoDriverKit to the Mac's camera and video system.",
+   "Probably the host connecting video capture and playback drivers built with Apple's VideoDriverKit to the Mac's camera and video system."
+  ],
+  [
+   "Apple's VideoDriverKit documentation describes a host that connects to a video driver, tells its devices when to start and stop, and handles configuration changes. Apple does not name this process there, so the match is inferred from its name, frameworks and entitlements. It runs as a launchd daemon under the _cmiodalassistants account, not as the logged-in user. Its entitlements cover DriverKit user client access, camera input and audio input.",
+   "Apple's VideoDriverKit documentation does not name this process; the match is inferred from its name, frameworks and entitlements, which cover DriverKit user client access, camera input and audio input. It runs as a launchd daemon under the _cmiodalassistants account, not as the logged-in user."
+  ],
+  [
+   "Apple's documentation lists the VideoDriverKit framework as available from DriverKit 27.0. No source found says when this process first shipped.",
+   "Apple lists VideoDriverKit as available from DriverKit 27.0, but no source found says when this process first shipped."
+  ],
+  [
+   "Probably when an app streams video from or to a device that uses a VideoDriverKit driver, because Apple says the host controls the driver's input and output.",
+   "Probably when an app streams video from or to a VideoDriverKit device, because Apple says the host controls the driver's input and output."
+  ],
+  [
+   "Probably video devices that depend on a VideoDriverKit driver would not be available to apps.",
+   "Probably video devices that depend on a VideoDriverKit driver would be unavailable to apps."
+  ],
+  [
+   "Explains how the host controls a video driver's input and output, uses its timestamps, and coordinates configuration changes.",
+   "How the host starts and stops a video driver's devices, uses its timestamps, and coordinates configuration changes."
+  ],
+  [
+   "Apple's overview of the framework for video capture and playback drivers, with its main classes.",
+   "Apple's overview of the framework and its main classes."
+  ]
+ ]
+}

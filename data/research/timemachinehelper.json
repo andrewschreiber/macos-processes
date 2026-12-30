@@ -1,0 +1,53 @@
+{
+ "slug": "timemachinehelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper for Apple's Time Machine Diagnostic Extension, a system component for Time Machine diagnostics. It is not meant to be run on its own.",
+ "summary_basis": "documented",
+ "role": "It is an XPC service inside the osx-timemachine plug-in of Apple's private DiagnosticExtensions framework. A launchd daemon job runs it as root and offers one Mach service. Security research from 2019 reported that it ran the tmdiagnose tool as root and copied the resulting report to a folder chosen by the caller. That describes macOS 10.14.3 and earlier, and no source found confirms the same behavior in macOS 27.",
+ "features": [
+  "Time Machine",
+  "Time Machine diagnostic reports (tmdiagnose)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably while a Time Machine diagnostic report is being collected. The tmdiagnose tool it was reported to run gathers a spindump, process samples, file system activity, logs, and disk and backup details.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man-page/osx/8/tmdiagnose"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the collection of Time Machine diagnostics through this extension. No source found says that backups themselves depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated August 13, 2018. In 2019, macOS Mojave 10.14.4 fixed two flaws that a security researcher tied to this helper and the tmdiagnose tool it ran.",
+ "cves": [
+  {
+   "id": "CVE-2019-8513",
+   "component": "Time Machine",
+   "impact": "A local user may be able to execute arbitrary shell commands",
+   "fixed_in": "macOS Mojave 10.14.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103767"
+  },
+  {
+   "id": "CVE-2019-8530",
+   "component": "XPC",
+   "impact": "A malicious application may be able to overwrite arbitrary files",
+   "fixed_in": "macOS Mojave 10.14.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103767"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

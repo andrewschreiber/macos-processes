@@ -1,0 +1,103 @@
+{
+ "slug": "mapspushd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background helper for Apple Maps. It shows Maps notifications and manages access to Maps data such as preferences, recent items and favorites.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the Maps application services daemon. It does auxiliary work for the Maps app and related system services, including Report an Issue status updates. It runs as a launchd agent for the logged-in user. Its launchd job also registers services named for iCloud, shared trips and ETA messages.",
+ "features": [
+  "Maps app",
+  "Maps notifications",
+  "Maps favorites and recent items",
+  "Report an Issue in Maps",
+  "Shared ETA in Maps"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 13.4, one user saw it use 80 to 90% CPU on several Macs. The same user said the problem seemed resolved after updating to macOS 13.5.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254901512"
+  },
+  {
+   "trigger": "Opening the Maps app starts the process again if it was not running.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254901512"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it uses high CPU on macOS 13.4, update to macOS 13.5 or later. The user who reported the problem said it seemed resolved after that update.",
+   "risk": "This is one user's report. The cause was not explained, so the update may not help in every case.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254901512"
+  },
+  {
+   "step": "Quit Maps, then quit mapspushd in Activity Monitor. One user said it usually stayed away until Maps was opened again.",
+   "risk": "Maps notifications and data updates may be interrupted. The process comes back when Maps opens, so this is only temporary.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254901512"
+  }
+ ],
+ "setting": "To turn off Maps notifications only: System Settings > Notifications > Maps, then turn off \"Allow notifications\". No source says that this stops the process.",
+ "breaks": [
+  {
+   "what": "Maps notifications, such as Report an Issue status updates, would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/mapspushd.8.html"
+  },
+  {
+   "what": "Maps would probably have trouble with preferences, recent items or favorites, because this process coordinates access to some of that data.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/mapspushd.8.html"
+  },
+  {
+   "what": "Shared ETA messages would probably not be handled, because its launchd job registers a wake service for Maps ETA messages.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections, Apple push notifications, Apple's device messaging service (IDS) and iCloud key-value storage. It probably uses these for Maps notifications, shared trips and synced data. A user on OS X 10.10.3 reported firewall alerts about it contacting various web servers.",
+ "mdm": [],
+ "history": "A user described it on OS X 10.10.3 in 2015, so it existed by then. Its man page is dated August 2017.",
+ "cves": [
+  {
+   "id": "CVE-2025-30470",
+   "component": "Maps",
+   "impact": "An app may be able to read sensitive location information. Apple's entry names Maps, not mapspushd.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/254901512",
+   "title": "mapspushd eating CPU time",
+   "site": "Apple Community",
+   "date": "2023",
+   "adds": "A user's account of high CPU on several Macs with macOS 13.4, and what changed after 13.5.",
+   "quote": "mapspushd eating CPU time",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7025815",
+   "title": "Why is the core service \"mapspushd\" contacting various (web)adresses? What's that service for?",
+   "site": "Apple Community",
+   "date": "2015",
+   "adds": "A firewall user asks about its connections and looks at Location Services as a possible cause.",
+   "quote": "Why is the core service \"mapspushd\" contacting various (web)adresses?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

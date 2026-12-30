@@ -1,0 +1,118 @@
+{
+ "slug": "com.apple.safari.safebrowsing.service",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Keeps the databases behind Safari's fraudulent website warnings up to date in the background. Safari and other apps use it to check for suspected phishing and malware sites.",
+ "summary_basis": "documented",
+ "role": "It is a launch agent that runs as the logged-in user. Developers who studied it report that it keeps lists of hash prefixes, not full addresses, from providers such as Google and Apple. An address is checked against the local lists first, and only a prefix match leads to a full-hash check with the provider. Apps that show web pages with WebKit can use the same service, so it is not limited to Safari.",
+ "features": [
+  "Safari",
+  "Warn when visiting a fraudulent website (Safari Security settings)",
+  "Apps that show web pages with WebKit"
+ ],
+ "busy": [
+  {
+   "trigger": "Periodic background updates of the Safe Browsing databases.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Database update requests to each provider about every half hour, as reported by the developer of a lookup tool.",
+   "basis": "reported",
+   "source_url": "https://github.com/melomac/safebrowsing"
+  },
+  {
+   "trigger": "A visited address matches a local hash prefix, so the service asks the provider for a full-hash check.",
+   "basis": "reported",
+   "source_url": "https://github.com/pmarkowsky/safecurl"
+  }
+ ],
+ "normal": "Some activity while Safari is closed fits its job: the man page says it updates its databases periodically in the background.",
+ "fixes": [
+  {
+   "step": "For repeated \"quit unexpectedly\" alerts, users on macOS Sierra deleted the contents of the Google folder inside com.apple.Safari.SafeBrowsing under /private/var/folders. They say it is recreated automatically.",
+   "risk": "This is an old user workaround, not Apple advice, and one user said the crash came back. The commands ran as root, so a wrong path can delete other data. Local lists are missing until they are rebuilt.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7789030"
+  }
+ ],
+ "setting": "Safari > Settings > Security > Warn when visiting a fraudulent website. Turning it off removes Safari's phishing warnings. No source found confirms that it also stops this process.",
+ "breaks": [
+  {
+   "what": "WebKit's fraudulent website warning does not appear in an app that cannot reach this service. A developer saw this in a sandboxed app on macOS 27.",
+   "basis": "reported",
+   "source_url": "https://github.com/ai-ecoverse/sliccy-browser/issues/82"
+  },
+  {
+   "what": "The local Safe Browsing databases would probably go out of date, so newly listed sites could be missed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/folders/.../com.apple.Safari.SafeBrowsing",
+   "note": "Folder with the provider databases, including a Google subfolder. Reported by users on macOS Sierra. The location on current macOS is not confirmed.",
+   "source_url": "https://discussions.apple.com/thread/7789030"
+  }
+ ],
+ "network": "It contacts Safe Browsing providers for database updates and full-hash checks. Apple says Safari may send information calculated from the website address to Google Safe Browsing and Apple. If the region is China mainland or Hong Kong, it may also use Tencent. The actual address is never shared with the provider, but Google or Tencent may log the IP address. One developer reports that traffic to Apple goes through a relay from networkserviceproxy.",
+ "mdm": [],
+ "history": "The man page is dated December 26, 2016. User reports of this service crashing date from around macOS 10.12.2 Sierra.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/ai-ecoverse/sliccy-browser/issues/82",
+   "title": "Sliccy Browser for Mac doesn't warn about fraudulent websites",
+   "site": "GitHub",
+   "date": "2026-12-28",
+   "adds": "Shows the sandbox log lines and tests when an app is refused access to the service.",
+   "quote": "Sandbox: Sliccy Browser deny(1) mach-lookup com.apple.Safari.SafeBrowsing.Service",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/pmarkowsky/safecurl",
+   "title": "safecurl",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Explains how lookups work, from reverse engineering on macOS 27.2.",
+   "quote": "The per-user com.apple.Safari.SafeBrowsing.Service agent keeps hash-prefix databases for Google and Apple in sync.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/melomac/safebrowsing",
+   "title": "safebrowsing: Look up domains or URLs with the Safe Browsing service on macOS",
+   "site": "GitHub",
+   "date": "2026",
+   "adds": "Covers update timing, providers, the relay to Apple, and use of the service by xprotectd.",
+   "quote": "The service asks each provider for an update of its databases every half an hour or so.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/MartinPTielemans/ilo/pull/2328",
+   "title": "fix(core): on the Mac, pages in Safari's engine ask Apple's site-safety service about no site",
+   "site": "GitHub",
+   "date": "2026-11-10",
+   "adds": "Traces a lookup from a WebKit app and names the WebKit preference that controls it.",
+   "quote": "[com.apple.Safari.SafeBrowsing:Lookup] Look up a url",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "gamecontrolleragentd",
+ "pairs": [
+  [
+   "Probably the per-user helper of Apple's Game Controller system. It appears to do work for the main controller service, gamecontrollerd, inside the logged-in user's session.",
+   "Probably the per-user helper of Apple's Game Controller system, appearing to work for the main service, gamecontrollerd."
+  ],
+  [
+   "It is a launchd agent, so it runs as the logged-in user. It is allowed to look up another service, com.apple.GameController.gamecontrollerd.agent, which suggests that it talks to gamecontrollerd. An entitlement database lists a private privacy permission for the Desktop folder in macOS 18, but no source found explains how it uses that permission.",
+   "This launchd agent may look up com.apple.GameController.gamecontrollerd.agent, which suggests that it talks to gamecontrollerd. An entitlement database lists a private privacy permission for the Desktop folder in macOS 18, but no source found explains its use."
+  ]
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "slug": "sshd-keygen-wrapper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts the Mac's SSH server for Remote Login. It creates any missing SSH host keys, then hands over to sshd.",
+ "summary_basis": "documented",
+ "role": "launchd listens for SSH connections and starts this wrapper, not sshd directly. Apple's source shows that it checks for ECDSA, Ed25519 and RSA host keys, runs ssh-keygen for any that are missing, then replaces itself with sshd. It also stores encrypted copies of the host keys on the Preboot volume. When the Mac is running from the base system, before the data volume is unlocked, it starts sshd with those keys and a banner that says the system is locked.",
+ "features": [
+  "Remote Login (System Settings > General > Sharing)",
+  "SSH and SFTP access to this Mac",
+  "Full Disk Access list in Privacy & Security",
+  "Unlocking FileVault over SSH after a restart"
+ ],
+ "busy": [
+  {
+   "trigger": "An SSH or SFTP client connects. The launchd job is socket activated and handles connections in inetd style, with a limit of 42 instances.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/com.openssh.sshd.plist"
+  },
+  {
+   "trigger": "Host keys are missing, so it runs ssh-keygen once for each missing key type.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/sshd-keygen-wrapper/HostKeyManager.swift"
+  }
+ ],
+ "normal": "Seeing it in the Full Disk Access list is expected on a Mac where Remote Login has been turned on. Mac admins also report it as the parent process of SSH sessions.",
+ "fixes": [
+  {
+   "step": "If scripts run over SSH cannot read protected files, turn on \"Allow full disk access for remote users\" in the Remote Login panel under System Settings > General > Sharing.",
+   "risk": "Anyone who can log in over SSH can then reach protected data on this Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac"
+  },
+  {
+   "step": "If Full Disk Access cannot be granted to it on macOS 26.1 or 26.2 beta, update to macOS 26.3 or later. A tester reported the problem resolved in 26.3 beta 1.",
+   "risk": "This is a system update. The report covers the beta, not the final release.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/806187?page=2"
+  },
+  {
+   "step": "To keep SSH sessions away from protected data, leave the entry in the Full Disk Access list but untick it. Do not remove it.",
+   "risk": "Remote scripts and management tools that need protected files will fail. The advice was tested on macOS 10.14 and repeated in 2020, so check it on your version.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/08/20/the-vulnerability-in-remote-login-ssh-persists/amp/"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Remote Login",
+ "breaks": [
+  {
+   "what": "Incoming SSH and SFTP connections to this Mac, because the launchd job starts sshd only through this wrapper.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/com.openssh.sshd.plist"
+  },
+  {
+   "what": "Unlocking FileVault over SSH after a restart, on Apple silicon with macOS 26 or later. This needs Remote Login to be on.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/security/sec8447f5049/web"
+  },
+  {
+   "what": "Automatic creation of missing SSH host keys.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/sshd-keygen-wrapper.8"
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/ssh/ssh_host_*_key and ssh_host_*_key.pub",
+   "note": "Private and public host keys for ECDSA, Ed25519 and RSA. It creates a key only if the private key file does not exist.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/sshd-keygen-wrapper/HostKeyManager.swift"
+  },
+  {
+   "path": "/System/Volumes/Preboot/<volume group UUID>/var/db/sshd",
+   "note": "Public host keys, encrypted copies of the private keys (.enc and .refkey), and sshd-fvunlock.plist.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/sshd-keygen-wrapper/SSHDWrapper.swift"
+  },
+  {
+   "path": "/var/run/banner",
+   "note": "Login banner written only in the base system. It tells the user that the system is locked and how to unlock it.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/main/sshd-keygen-wrapper/SSHDWrapper.swift"
+  }
+ ],
+ "network": "launchd listens on the ssh service port and advertises ssh and sftp-ssh over Bonjour. The wrapper starts sshd, which serves the incoming connection. The Apple source files read for this entry show no outgoing connections by the wrapper.",
+ "mdm": [
+  {
+   "key": "com.apple.TCC.configuration-profile-policy: SystemPolicyAllFiles",
+   "effect": "Allows the named program access to all protected files, including system administration files. A Jamf employee suggested listing sshd-keygen-wrapper here for remote sessions.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.TCC.configuration-profile-policy.yaml"
+  }
+ ],
+ "history": "Apple's source includes a man page for it dated April 14, 2017. Its Full Disk Access entry drew attention in macOS 10.14 Mojave. macOS 26 added FileVault unlock over SSH, which the current source supports.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/806187?page=2",
+   "title": "sshd-keygen-wrapper permissions problem",
+   "site": "Apple Developer Forums",
+   "date": "2025-11",
+   "adds": "Full Disk Access could not be granted on macOS 26.1. Includes a reply from Apple developer support and the reported fix.",
+   "quote": "On macOS 26.1 (25B78) I can't give Full Disk Access to sshd-keygen-wrapper.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/OpenSSH/tree/main/sshd-keygen-wrapper",
+   "title": "OpenSSH/sshd-keygen-wrapper",
+   "site": "GitHub (Apple OSS Distributions)",
+   "date": null,
+   "adds": "Apple's Swift source for the wrapper, with the full host key and base system logic.",
+   "quote": "sshd-keygen-wrapper/HostKeyManager.swift",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2018/11/12/who-put-that-in-my-full-disk-access-list-ssh-and-mojaves-privacy-protection",
+   "title": "Who put that in my Full Disk Access list? ssh and Mojave's privacy protection",
+   "site": "The Eclectic Light Company",
+   "date": "2018-11-12",
+   "adds": "Tests on Mojave of what unticking the entry does compared with removing it.",
+   "quote": "removing the sshd-keygen-wrapper item from the list sets it back to the first state, effectively enabling Full Disk Access",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2020/08/20/the-vulnerability-in-remote-login-ssh-persists/amp/",
+   "title": "The vulnerability in Remote Login (ssh) persists",
+   "site": "The Eclectic Light Company",
+   "date": "2020-08-20",
+   "adds": "Background for defenders on SSH and privacy protection, with two mitigations.",
+   "quote": "another item will automatically be added to that list, named sshd-keygen-wrapper",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/jamf-pppc-catalina-4226",
+   "title": "Jamf PPPC Catalina",
+   "site": "Jamf Nation Community",
+   "date": "2019-10-11",
+   "adds": "A Jamf employee explains why remote management sessions depend on this process and its Full Disk Access.",
+   "quote": "when you use Jamf Remote or SSH into a computer the parent process is actually sshd-keygen-wrapper.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://macreports.com/what-is-sshd-keygen-wrapper-on-mac/",
+   "title": "What is 'sshd-keygen-wrapper' on Mac?",
+   "site": "macReports",
+   "date": "2022-04-08",
+   "adds": "Short plain explanation for users who found it in Privacy settings.",
+   "quote": "sshd-keygen-wrapper is part of macOS, and it is perfectly normal that you see this.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "safeejectgpuagent",
+ "pairs": [
+  [
+   "Probably the per-user helper for the external GPU (eGPU) menu bar item, which lets you disconnect an eGPU safely.",
+   "Probably the per-user helper for the menu bar item that safely disconnects an external GPU (eGPU)."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, and it sits inside the SafeEjectGPUExtra.menu bundle. Its notification entitlements suggest that it posts system notifications, probably about eGPU disconnects. Apple documents that macOS shows a menu bar icon while an eGPU is attached, and tells the user when it is safe to unplug. No Apple page found names this agent, so its exact share of that work is not confirmed.",
+   "This launchd agent sits inside the SafeEjectGPUExtra.menu bundle, and its notification entitlements suggest that it posts system notifications, probably about eGPU disconnects. No Apple page found names it, so its exact role is not confirmed."
+  ],
+  [
+   "The related SafeEjectGPU command-line tool first appeared in macOS 10.13.4, according to its man page. No source found says when this agent was added. Apple says that using an eGPU requires a Mac with an Intel processor.",
+   "The related SafeEjectGPU command-line tool first appeared in macOS 10.13.4, per its man page; no source found dates this agent. Apple says eGPUs require an Intel Mac."
+  ],
+  [
+   "To see which apps still hold references to an eGPU, use the apps command of the SafeEjectGPU command-line tool.",
+   "To see which apps still hold references to an eGPU, use the SafeEjectGPU tool's apps command."
+  ],
+  [
+   "Listing apps changes nothing. The tool's Eject command is different: it can quit and relaunch, or force-quit, apps that use the eGPU, so unsaved work may be at risk.",
+   "None for listing apps. The tool's Eject command can quit and relaunch, or force-quit, apps that use the eGPU, so unsaved work may be at risk."
+  ],
+  [
+   "The eGPU menu bar item, or its notice that the eGPU is safe to unplug, may not appear.",
+   "The eGPU menu bar item or its safe-to-unplug notice may not appear."
+  ],
+  [
+   "Man page for the related command-line tool: eject stages, app policies and listing apps. It does not name the agent.",
+   "Man page for the command-line tool: eject stages, app policies and listing apps. It does not name the agent."
+  ],
+  [
+   "Apple's step-by-step account of a safe eGPU disconnect and how apps can block it. It does not name the agent.",
+   "Apple's steps for a safe eGPU disconnect and how apps can block it. It does not name the agent."
+  ],
+  [
+   "Apple's requirements and limits for eGPUs, including the Intel requirement. It does not name the agent.",
+   "Apple's eGPU requirements and limits. It does not name the agent."
+  ]
+ ]
+}

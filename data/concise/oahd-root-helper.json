@@ -1,0 +1,41 @@
+{
+ "slug": "oahd-root-helper",
+ "pairs": [
+  [
+   "Root helper for Rosetta, the Apple service that lets Intel apps run on Macs with Apple silicon. It works alongside the main Rosetta daemon, oahd.",
+   "Root helper for Rosetta, which runs Intel apps on Macs with Apple silicon, working alongside the main daemon, oahd."
+  ],
+  [
+   "launchd runs it as root under the job com.apple.oahd-root-helper. Howard Oakley of The Eclectic Light Company describes Rosetta's service as a launch daemon plus a root helper, which together provide oahd. No source found says which privileged tasks this helper does. It is a different program from oahd-helper, which creates the translated code files.",
+   "launchd runs it as root under the job com.apple.oahd-root-helper; Howard Oakley of The Eclectic Light Company describes a launch daemon and a root helper that together provide oahd. No source found says which privileged tasks it does, and it is a different program from oahd-helper, which creates the translated code files."
+  ],
+  [
+   "A January 2021 article on Rosetta already describes a root helper for oahd. Apple says Rosetta stays available through macOS 27. From macOS 28 it will support only certain older games.",
+   "A January 2021 article already describes a root helper for oahd. Apple says Rosetta stays available through macOS 27 and from macOS 28 will support only certain older games."
+  ],
+  [
+   "Hexnode's Rosetta install script looks for this job in the launchctl list. If the job is not loaded, that check does not find Rosetta.",
+   "Hexnode's Rosetta install script does not find Rosetta if this job is missing from the launchctl list."
+  ],
+  [
+   "Rosetta's cache of translated code. It is protected and owned by the _oahd account. The source does not say that this helper itself writes there.",
+   "Rosetta's protected cache of translated code, owned by the _oahd account. The source does not say that this helper writes there."
+  ],
+  [
+   "Shows the log messages for cached and new translations, and where Rosetta's parts are stored.",
+   "Shows log messages for cached and new translations, and where Rosetta's parts are stored."
+  ],
+  [
+   "Explains how defenders can use Rosetta cache files and FSEvents to find past Intel program runs.",
+   "How defenders can find past Intel program runs from Rosetta cache files and FSEvents."
+  ],
+  [
+   "Apple's account of how translated code is signed, stored and kept away from other processes.",
+   "Apple on how translated code is signed, stored and kept from other processes."
+  ],
+  [
+   "Early look at the service. Reader comments cover the size and protection of the cache.",
+   "Early look at the service, with reader comments on the cache's size and protection."
+  ]
+ ]
+}

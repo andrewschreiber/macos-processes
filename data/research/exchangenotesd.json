@@ -1,0 +1,89 @@
+{
+ "slug": "exchangenotesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably syncs notes between Apple's Notes app and Microsoft Exchange accounts that have Notes turned on.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. It is sandboxed, and its entitlements give it access to Notes storage and to the accounts set up on the Mac. It links Apple's private Notes frameworks and Core Data. Apple has no man page for it, so its exact job is inferred from these facts and from user reports.",
+ "features": [
+  "Notes app",
+  "Microsoft Exchange accounts",
+  "System Settings > Internet Accounts"
+ ],
+ "busy": [
+  {
+   "trigger": "An Exchange account is set up on the Mac. A user on macOS Sonoma 14.0 reported excessive CPU use by exchangenotesd together with exchangesyncd. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255168926"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off Notes for the Exchange account. A user in the Sonoma thread said turning off contacts and notes syncing for the account helped with the high CPU use.",
+   "risk": "The account's notes are not available on this Mac while Notes is turned off.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255168926"
+  },
+  {
+   "step": "Remove the Exchange account from the Mac. A user reported that the high CPU use stopped after this.",
+   "risk": "The account's notes are deleted from this Mac. Mail, calendars and contacts from the account can also go. Check first that the notes exist on the server.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255168926"
+  },
+  {
+   "step": "If Exchange notes stopped syncing or sign-in fails since October 2026, ask the Exchange administrator to confirm that EWS is enabled and that Apple Internet Accounts is on the EWS allow list.",
+   "risk": "This is a change for the whole organization, and only an administrator can make it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ca/149092"
+  }
+ ],
+ "setting": "Notes > Accounts, select the Exchange account, then turn off Notes.",
+ "breaks": [
+  {
+   "what": "Notes from Exchange accounts would probably stop syncing with the Notes app on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably involves the Exchange server of each account that has Notes turned on. Apple said in October 2026 that Notes and its other Exchange apps would move from Exchange Web Services to Microsoft's Graph API in a later macOS 27 update. No source confirms which connections this process makes itself.",
+ "mdm": [
+  {
+   "key": "NotesServiceActive (com.apple.configuration.account.exchange)",
+   "effect": "If true, the system activates the Notes service for the managed Exchange account. Available from macOS 13. The related LockNotesService key is not supported on macOS.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/account.exchange.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/255168926",
+   "title": "Excessive CPU usage by exchangenotesd and exchangesyncd",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users on Sonoma compare turning off Notes sync, ending the processes and removing the account.",
+   "quote": "Excessive CPU usage by exchangenotesd and exchangesyncd",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255949199",
+   "title": "Excessive CPU usage by exchangenotesd and…",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A second thread about the same CPU symptom.",
+   "quote": "Excessive CPU usage by exchangenotesd and…",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

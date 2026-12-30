@@ -1,0 +1,25 @@
+{
+ "slug": "srp-mdns-proxy",
+ "pairs": [
+  [
+   "Runs Apple's SRP Advertising Proxy. It accepts service registrations from devices, such as Thread accessories, and advertises them on the local network with multicast DNS (Bonjour).",
+   "Apple's SRP Advertising Proxy accepts service registrations from devices, such as Thread accessories, and advertises them locally with multicast DNS (Bonjour)."
+  ],
+  [
+   "SRP is the DNS-SD Service Registration Protocol. Apple's source code, part of the mDNSResponder project, describes the program as an SRP server that offers registered addresses using mDNS. A setup guide in that project uses the same daemon on a Thread border router, where it makes Thread accessories visible on the adjacent Wi-Fi network. No source found says when a Mac actively uses it.",
+   "SRP is the DNS-SD Service Registration Protocol, and the proxy's source is part of Apple's mDNSResponder project. No source found says when a Mac actively uses it."
+  ],
+  [
+   "Devices that register their services through this Mac with SRP would probably no longer be advertised to other devices on the local network.",
+   "Devices that register services through this Mac with SRP would probably no longer be advertised on the local network."
+  ],
+  [
+   "Apple's own source code, with the registration, lease and mDNS publishing logic.",
+   "Apple's source code, with registration, lease and mDNS publishing logic."
+  ],
+  [
+   "Shows the daemon's job in a Thread border router, with build and logging steps for a Raspberry Pi.",
+   "Border router guide with build and logging steps for a Raspberry Pi."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "lwanalytics",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably collects usage or configuration statistics about the login window and reports them through Apple's analytics system. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is a helper program inside loginwindow.app. launchd starts it as an agent for the logged-in user, under the job com.apple.loginwindow.LWWeeklyMessageTracer. It links Apple's CoreAnalytics framework, and also frameworks for disks, user directories and the keybag. No source found says which data it gathers.",
+ "features": [
+  "Login window"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The launchd job com.apple.loginwindow.LWWeeklyMessageTracer already appears in a list of services generated on macOS 10.15. An Apple Community thread shows an older program in the same folder, also named LWWeeklyMessageTracer.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26",
+   "title": "macOS man page entries for launchctl services",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Lists the launchd job and its plist path on macOS 10.15, with no man page.",
+   "quote": "com.apple.loginwindow.LWWeeklyMessageTracer",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

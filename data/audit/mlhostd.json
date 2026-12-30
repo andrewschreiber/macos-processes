@@ -1,0 +1,74 @@
+{
+ "slug": "mlhostd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably a daily background job. A settings capture on a macOS 15 beta shows a scheduler timestamp named com.apple.mlhostd.daily for the logged-in user.",
+   "url": "https://derrick.blog/2024/09/30/capturing-macos-settings-changes/",
+   "verdict": "supported",
+   "why": "The post, written after an upgrade to the macOS 15 beta, shows \"501:com.apple.mlhostd.daily\" with a timestamp in its settings capture. The claim is worded as an inference (probably). The post does not explain the 501 prefix, but reading it as the user ID is reasonable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Capturing MacOS Settings Changes\" (2024-09-30) is about this process (score 0/2). Shows the daily scheduler timestamps for mlhostd and its telemetry job in real settings output. Quote: \"501:com.apple.mlhostd.daily\" = \"2024-09-28 08:35:02 +0000\";",
+   "url": "https://derrick.blog/2024/09/30/capturing-macos-settings-changes/",
+   "verdict": "supported",
+   "why": "The quoted line is on the page, along with 501:com.apple.mlhost.telemetry.daily. Title and date match. The page only shows the process in passing, in diff output.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"iOS 17.5.1 vs. iOS 17.6 beta 1\" (null) is about this process (score 0/2). Build comparison that lists the iOS version of mlhostd and the related com.apple.mlhost workers. Quote: /usr/libexec/mlhostd",
+   "url": "https://gist.github.com/blacktop/b92e79a5f9e2c8d8626c722f09e4cb45",
+   "verdict": "supported",
+   "why": "The diff has an mlhostd section with the path /usr/libexec/mlhostd and version 3.0.10.0.0 to 3.1.14.0.0. It also lists the com.apple.mlhost CloudWorker, SampleWorker and TelemetryWorker extensions. mlhostd is one entry among a great many.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mendoza: iOS 27 simulator services\" (2026-08-25) is about this process (score 0/2). Audit of an idle iOS 27 simulator, where mlhostd was registered but not running. Quote: com.apple.mlhostd | ML model host",
+   "url": "https://github.com/Subito-it/Mendoza/blob/master/docs/ios27-simulator-services.md",
+   "verdict": "supported",
+   "why": "The page lists \"com.apple.mlhostd | ML model host\" under \"Registered But Not Running (on-demand)\". It audits an idle iOS 27 simulator and is dated 2026-08-25. mlhostd is one table row.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"macOS Golden Gate Debloater\" (null) is about this process (score 0/2). Source of the unconfirmed claim that mlhostd runs the Apple Intelligence model. The script disables many system services. Quote: The ML host: the process that actually loads and runs the on-device Foundation Model",
+   "url": "https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0",
+   "verdict": "supported",
+   "why": "The script describes mlhostd as the ML host that loads and runs the on-device Foundation Model, and it disables many Apple Intelligence, Siri and telemetry services. The page tool returned only part of the quote word for word, and that part matches. mlhostd is one entry in a long list.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

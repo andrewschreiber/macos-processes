@@ -1,0 +1,37 @@
+{
+ "slug": "screensharingliveactivityextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the Live Activity for Screen Sharing sessions, the small status item that macOS shows in the menu bar or Dynamic Island.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside ScreenSharingLiveActivityAgent.app, in the system's RemoteManagement folder. It links ActivityKit, WidgetKit and SwiftUI, which points to a display role and not to the screen sharing connection itself. It also links Contacts and ContactsUI and has an address book entitlement, so it probably shows a contact's name or picture for the other person. It runs in the app sandbox, and no public Apple description of it was found.",
+ "features": [
+  "Screen Sharing",
+  "Live Activities in the menu bar"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Screen Sharing Live Activity is in the way, Control-click it in the menu bar, then click Hide. Apple documents this for Live Activities in general on macOS 27.3 or later.",
+   "risk": "You lose a visible sign of the session. Hiding the activity should not be taken as ending screen sharing.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/120684"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Screen Sharing Live Activity would probably not appear or update. The effect on the screen sharing session itself is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple says Live Activities from Mac apps need macOS 27.3 or later, or a Mac laptop with Dynamic Island. No source says when this extension first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

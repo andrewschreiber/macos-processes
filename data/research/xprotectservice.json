@@ -1,0 +1,162 @@
+{
+ "slug": "xprotectservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Scans apps and other code for known malware with Apple's XProtect YARA rules, and returns the result to syspolicyd during Gatekeeper checks.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private XprotectFramework, and it links the yara framework. Published logs from Ventura and Sequoia show it running a \"direct malware and dylib scan\" on launched code, with the results then logged by syspolicyd. Apple says XProtect checks an app at first launch, after the app changes on disk, and when XProtect signatures update. This is the on-demand scanner, separate from XProtect Remediator, which runs scheduled background scans.",
+ "features": [
+  "XProtect",
+  "Gatekeeper",
+  "First launch of an app",
+  "Privacy & Security settings"
+ ],
+ "busy": [
+  {
+   "trigger": "An app is launched for the first time, or has changed on disk since the last check.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web"
+  },
+  {
+   "trigger": "Apple has updated the XProtect signatures, so apps are checked again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web"
+  },
+  {
+   "trigger": "The rule set has grown. One comparison found a 147 KB rules file in a Ventura test and a 947 KB file in a Sequoia test, with a longer scan in Sequoia.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/"
+  },
+  {
+   "trigger": "Large third-party apps such as Office or Teams have just been updated. A reader reported brief spikes.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/xprotectservice-high-cpu-usage-what-is-it-can-you-disable-it/"
+  }
+ ],
+ "normal": "Expect activity around a first launch, an app update or a signature update. In one test on Sequoia 15.7, the XProtect scan of a quarantined app took 5.33 seconds. A scan of a translocated app took 0.15 seconds.",
+ "fixes": [
+  {
+   "step": "If one large app is slow to open, launch it early in each session so that the security checks finish before you need it.",
+   "risk": "Low. It moves the delay and does not remove it. The source describes slow launches in general, not this process by name.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/04/30/why-some-apps-sometimes-launch-extremely-slowly/"
+  },
+  {
+   "step": "For developers whose app hangs when it runs AppleScript on a background thread: run a trivial NSAppleScript on the main thread at app start.",
+   "risk": "Needs a code change and testing. An Apple engineer offered it as a possible workaround for an XprotectFramework bug, not as a fix for this service.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/810258"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the on-demand XProtect malware check of apps at launch, including the results that syspolicyd uses for Gatekeeper.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/protected/xprotect/XProtect.bundle",
+   "note": "The copy of the XProtect data used for scans since Sequoia. The service logs the path of its XProtect.yara rules file.",
+   "source_url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/"
+  },
+  {
+   "path": "/Library/Apple/System/Library/CoreServices/XProtect.bundle",
+   "note": "The original location of the XProtect data, updated by softwareupdated.",
+   "source_url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.systempolicy.control: EnableXProtectMalwareUpload",
+   "effect": "If false, Gatekeeper does not prompt the user to upload blocked malware to Apple. It does not turn scanning off. Listed as available in macOS 15 and later.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/systempolicycontrol.json"
+  }
+ ],
+ "history": "Before Catalina, XProtect ran only in Gatekeeper first-run checks. Catalina widened the checks. Sequoia moved the rules used for scans to /var/protected/xprotect. In tests, Tahoe 26.0 skipped the reported XProtect scan when a notarized app first ran in quarantine.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/",
+   "title": "Last Week on My Mac: Checking code can take longer now",
+   "site": "The Eclectic Light Company",
+   "date": "2025-05-04",
+   "adds": "Log extracts with timings show this service at work in Ventura and Sequoia.",
+   "quote": "Xprotect is performing a direct malware and dylib scan",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/10/13/is-tahoe-quicker-to-launch-apps-first-time/",
+   "title": "Is Tahoe quicker to launch apps first time?",
+   "site": "The Eclectic Light Company",
+   "date": "2025-10-13",
+   "adds": "Compares first-launch scans in Sequoia 15.7 and Tahoe 26.0, with log messages for skipped scans.",
+   "quote": "skips reported XProtect malware scans when a notarized app is run for the first time in quarantine",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/810258",
+   "title": "XProtect makes app hang when running an AppleScript",
+   "site": "Apple Developer Forums",
+   "date": "2025-12",
+   "adds": "An Apple engineer explains a hang in XprotectFramework and suggests a workaround for developers.",
+   "quote": "That dispatch_sync call being made by XProtect is doing some one-time initialisation.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/08/06/can-you-disable-gatekeeper-and-xprotect/",
+   "title": "Can you disable Gatekeeper and XProtect?",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-06",
+   "adds": "Tests on Tahoe 26.6 show what the spctl command and profiles still change.",
+   "quote": "any direct way of disabling Gatekeeper or on-demand XProtect",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/",
+   "title": "How XProtect is updated",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-20",
+   "adds": "Explains the two copies of the rules, how each is updated, and why versions can differ.",
+   "quote": "/var/protected/xprotect/XProtect.bundle/Contents/Resources/XProtect.yara",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://macreports.com/xprotectservice-high-cpu-usage-what-is-it-can-you-disable-it/",
+   "title": "XProtectService High CPU Usage: What Is It? Can You Disable It?",
+   "site": "macReports",
+   "date": "2023-08-29",
+   "adds": "A plain overview for users who see it in Activity Monitor, with reader comments.",
+   "quote": "a process that is part of XProtect, which is a component of the antivirus protection built into macOS",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

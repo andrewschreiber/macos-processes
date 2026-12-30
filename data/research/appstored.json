@@ -1,0 +1,170 @@
+{
+ "slug": "appstored",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The App Store support daemon. It does much of the work when Mac App Store apps are downloaded, installed, and updated.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that it provides support for App Store. An Eclectic Light log study from 2021 shows it creating a temporary folder, fetching a preflight package, checking that the app is not running, and moving the new version into place. It runs system-wide as the _appstore user and starts at load. Its entitlements also cover app installation, managed app installation, and FairPlay.",
+ "features": [
+  "App Store app",
+  "Automatic updates of App Store apps",
+  "Automatic download of apps purchased on other devices",
+  "App Store apps installed by an organization (MDM)"
+ ],
+ "busy": [
+  {
+   "trigger": "An App Store app is being downloaded, installed, or updated. Large updates such as Xcode can take more than half an hour in the install phase.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/"
+  },
+  {
+   "trigger": "Large repeated background downloads. One user on macOS 11.5.2 estimated about 250 GB in ten days with automatic updates off. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253126528"
+  },
+  {
+   "trigger": "Background downloads on a metered connection. One user of a company-managed laptop reported 24 GB.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253743988"
+  }
+ ],
+ "normal": "Activity during an App Store download or update is expected. Up to about 80% progress, the update is downloading, and slowness usually points to the connection. After that it is installing.",
+ "fixes": [
+  {
+   "step": "Open the App Store, go to Updates, and press Command-R to show pending updates. Then install them one at a time.",
+   "risk": "Each update downloads data, so avoid this on a metered connection.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/"
+  },
+  {
+   "step": "Follow the log subsystem com.apple.appstored during a stuck update to see which stage fails. In Terminal: log stream --predicate 'subsystem == \"com.apple.appstored\"'",
+   "risk": "Read only. The output can be long and may include app names or account details, so review it before you share it.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/"
+  },
+  {
+   "step": "To stop unattended app updates, turn off Automatic Updates in App Store > Settings.",
+   "risk": "Apps stay on old versions, without security fixes, until you update them yourself. One user still saw large downloads with it off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/app-store/mchlp2257/mac"
+  },
+  {
+   "step": "With several Macs on one network, run a local Content Caching server so that updates are not downloaded repeatedly.",
+   "risk": "The Mac that hosts the cache uses disk space and must stay available.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/"
+  }
+ ],
+ "setting": "App Store > Settings > Automatic Updates. This turns off automatic app updates only. It does not turn off the daemon.",
+ "breaks": [
+  {
+   "what": "Downloads, installs, and updates of App Store apps would probably fail or stall.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "App Store apps that an organization installs through device management would probably not install.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/folders/",
+   "note": "It creates a temporary download folder below this path for each update and the folder is deleted at the end. The subfolder names differ between Macs.",
+   "source_url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/"
+  }
+ ],
+ "network": "It downloads app packages from the App Store. Apple lists *.itunes.apple.com, *.apps.apple.com, and *.mzstatic.com as hosts for store content such as apps, but does not tie them to this process by name. Downloads can also come from a local Content Caching server.",
+ "mdm": [
+  {
+   "key": "com.apple.SoftwareUpdate: AutomaticallyInstallAppUpdates",
+   "effect": "If false, it deselects \"Install app updates from the App Store\" and locks the option. Deprecated in macOS 26 and removed in macOS 27.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/softwareupdate.json"
+  },
+  {
+   "key": "com.apple.appstore: restrict-store-softwareupdate-only",
+   "effect": "If true, it prevents the App Store app from launching. In macOS 10.10 through 10.13 it restricted installs to software updates. Apple does not mention the daemon.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/appstore.json"
+  },
+  {
+   "key": "com.apple.appstore: restrict-store-disable-app-adoption",
+   "effect": "If true, it disables app adoption by users.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/appstore.json"
+  }
+ ],
+ "history": "The man page is dated March 1, 2018.",
+ "cves": [
+  {
+   "id": "CVE-2026-86888",
+   "component": "App Store",
+   "impact": "A local app may be able to read a persistent account identifier. Apple does not name this process.",
+   "fixed_in": "macOS 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/149035"
+  },
+  {
+   "id": "CVE-2026-43801",
+   "component": "App Store",
+   "impact": "An app may be able to access sensitive user data. Apple does not name this process.",
+   "fixed_in": "macOS 15.7.8",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128071"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/",
+   "title": "How to get the best out of the App Store",
+   "site": "The Eclectic Light Company",
+   "date": "2021-04-30",
+   "adds": "Walks through each stage of an update from the log and shows where failures happen.",
+   "quote": "appstored, the daemon doing much of the work, creates a temporary download folder",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253126528",
+   "title": "appstored process downloading crazy amounts of data even when AppStore app is not running",
+   "site": "Apple Community",
+   "date": "2021",
+   "adds": "User report of heavy background downloads on macOS 11.5.2, closed without a confirmed fix.",
+   "quote": "appstored process downloading crazy amounts of data even when AppStore app is not running",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253743988",
+   "title": "appstored downloading a lot of data in the background in metered connections",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Report of 24 GB used on a company-managed laptop over a metered connection.",
+   "quote": "appstored downloading a lot of data in the background in metered connections",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://dev.to/azaek/how-a-34-gb-log-filled-my-macs-disk-and-how-i-found-it-1d4j",
+   "title": "How a 34 GB log filled my Mac's disk, and how I found it",
+   "site": "DEV Community",
+   "date": "2026",
+   "adds": "Traces looping com.apple.appstored tasks on a macOS 27 beta to appstoreagent, a separate process, not this daemon.",
+   "quote": "Both belong to `appstoreagent`, the App Store's helper.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

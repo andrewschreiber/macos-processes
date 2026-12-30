@@ -1,0 +1,13 @@
+{
+ "slug": "accountsuisettingsappintents",
+ "pairs": [
+  [
+   "Probably offers account settings from System Settings to the system as App Intents, the actions that Shortcuts, Spotlight and Siri can use.",
+   "Probably offers account settings to the system as App Intents, the actions that Shortcuts, Spotlight and Siri can use."
+  ],
+  [
+   "It is an ExtensionKit extension in the system folder and links Apple's AppIntents and AccountsUISettings frameworks. Its private entitlements refer to all accounts and to inactive accounts, so it probably reads the accounts set up on the Mac. It runs in the App Sandbox. No launchd job is known for it, so the system probably starts it on demand.",
+   "This sandboxed ExtensionKit extension links Apple's AppIntents and AccountsUISettings frameworks, and its private entitlements refer to all accounts and inactive accounts, so it probably reads the Mac's accounts. No launchd job is known for it, so the system probably starts it on demand."
+  ]
+ ]
+}

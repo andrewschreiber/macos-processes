@@ -1,0 +1,109 @@
+{
+ "slug": "mdworker",
+ "pairs": [
+  [
+   "Spotlight's indexing worker. The metadata server, mds, uses it to scan and index files when a volume is mounted or a file changes.",
+   "Spotlight's indexing worker, used by the metadata server, mds, to index files when a volume is mounted or a file changes."
+  ],
+  [
+   "The manual page is dated January 19, 2006, so mdworker has existed at least since then.",
+   "The manual page is dated January 19, 2006, so mdworker is at least that old."
+  ],
+  [
+   "Several short-lived copies after file changes are expected. Long indexing is not by itself a fault, and Apple says a full index can take hours or days. Repeated crashes and restarts of mdworker in the log point to a problem file or importer.",
+   "Several short-lived copies after file changes are expected, and long indexing is not by itself a fault. Repeated crashes and restarts in the log point to a problem file or importer."
+  ],
+  [
+   "sudo mdutil -a -i off turns indexing off for all volumes, and -i on turns it back on. For single disks or folders, use System Settings > Spotlight > Search Privacy.",
+   "sudo mdutil -a -i off turns indexing off for all volumes; -i on turns it back on. For single disks or folders, use System Settings > Spotlight > Search Privacy."
+  ],
+  [
+   "A volume is mounted or files change, so their contents need indexing.",
+   "A volume is mounted or files change."
+  ],
+  [
+   "A full index is being built. Apple says this can take hours or even days, depending on how much data there is.",
+   "A full index is being built, which Apple says can take hours or even days, depending on the amount of data."
+  ],
+  [
+   "A malformed file or a faulty importer makes mdworker crash and restart again and again.",
+   "A malformed file or faulty importer makes mdworker crash and restart repeatedly."
+  ],
+  [
+   "Software builds create many files. On build machines, mds and mdworker then compete with the build for CPU and disk.",
+   "Software builds create many files, so mds and mdworker compete with the build for CPU and disk."
+  ],
+  [
+   "Rebuild the index of one disk or folder. In System Settings > Spotlight > Search Privacy, add it to the list, wait a few seconds, then remove it and click Done.",
+   "Rebuild the index of one disk or folder: add it to the list in System Settings > Spotlight > Search Privacy, wait a few seconds, remove it, and click Done."
+  ],
+  [
+   "Indexing can take hours or even days, depending on how much data there is.",
+   "Indexing can take hours or even days."
+  ],
+  [
+   "Spotlight no longer finds files in that folder.",
+   "Spotlight no longer finds its files."
+  ],
+  [
+   "If mdworker keeps crashing, find and remove the file that causes it. Run mdimport -L to list the installed importers. Uninstalling an old, broken one may help.",
+   "If mdworker keeps crashing, find and remove the file that causes it. Uninstalling an old, broken importer may also help; mdimport -L lists those installed."
+  ],
+  [
+   "Without a working importer, the contents of those files may not be searchable.",
+   "Contents of those files may not be searchable without a working importer."
+  ],
+  [
+   "On a temporary build machine that does not need search, turn indexing off with: sudo mdutil -a -i off",
+   "On a temporary build machine that does not need search, turn indexing off: sudo mdutil -a -i off"
+  ],
+  [
+   "Check first that no job relies on Spotlight, for example through mdfind or xcversion.",
+   "Jobs may rely on Spotlight, for example through mdfind or xcversion; check first."
+  ],
+  [
+   "New and changed files are not added to the Spotlight index, so searches by content or metadata miss them.",
+   "Spotlight searches by content or metadata miss new and changed files."
+  ],
+  [
+   "mdfind and apps that query the Spotlight index return missing or outdated results.",
+   "mdfind and apps that query the index return missing or outdated results."
+  ],
+  [
+   "Hidden folder at the root of each indexed volume. It holds the Spotlight index that mdworker's output goes into.",
+   "Hidden folder at the root of each indexed volume that holds its Spotlight index."
+  ],
+  [
+   "Additional importer plugins for all users.",
+   "Additional importers for all users."
+  ],
+  [
+   "Importer plugins for one user. Defenders should watch this folder: Microsoft describes unsigned importers being placed here.",
+   "Importers for one user. Defenders should watch this folder: Microsoft describes unsigned importers being placed here."
+  ],
+  [
+   "Follows new files through indexing on macOS 27, with launch times taken from the log.",
+   "Follows new files through indexing on macOS 27, with launch times from the log."
+  ],
+  [
+   "Explains how to diagnose crashing importers, problem files and damaged indexes.",
+   "Diagnoses crashing importers, problem files, and damaged indexes."
+  ],
+  [
+   "Shows how importers run by mdworker could leak protected files. Apple fixed CVE-2025-31199 on March 31, 2025.",
+   "Shows how importers could leak protected files. Apple fixed CVE-2025-31199 on March 31, 2025."
+  ],
+  [
+   "Gives defenders hunting queries for mdworker activity and new Spotlight importers.",
+   "Hunting queries for mdworker activity and new Spotlight importers."
+  ],
+  [
+   "Gives a timeline of indexing after login on macOS 26 and explains why long indexing may be normal.",
+   "Timeline of indexing after login on macOS 26, and why long indexing may be normal."
+  ],
+  [
+   "Early report of the mdworker-sizing process on hosted build machines, with a maintainer's reply.",
+   "Early report of mdworker-sizing on hosted build machines, with a maintainer's reply."
+  ]
+ ]
+}

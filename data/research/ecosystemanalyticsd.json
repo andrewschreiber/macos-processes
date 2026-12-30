@@ -1,0 +1,27 @@
+{
+ "slug": "ecosystemanalyticsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Analyzes third-party apps to find which frameworks and APIs they use. Apple uses the reports to improve its products.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root, from Apple's private EcosystemAnalytics framework. It links CoreAnalytics, which probably carries its reports. Its one Mach service is named rosetta_analysis and its one entitlement also names Rosetta, so part of its work probably concerns apps that run through Rosetta. The man page does not mention Rosetta or say when an analysis runs.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apple would probably not get this daemon's reports on API use by third-party apps from this Mac. Other effects are not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page in macOS 27.3 is dated May 25, 2023. The macOS version that first included the daemon is not known.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

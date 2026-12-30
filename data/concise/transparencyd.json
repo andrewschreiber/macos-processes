@@ -1,0 +1,81 @@
+{
+ "slug": "transparencyd",
+ "pairs": [
+  [
+   "Checks that the iMessage public keys your Mac receives match Apple's auditable key log. It does this for identityservicesd and apps such as Messages.",
+   "Checks iMessage public keys your Mac receives against Apple's auditable key log, for identityservicesd and apps such as Messages."
+  ],
+  [
+   "The man page says the daemon performs automatic verification as part of the key transparency feature. That feature underlies iMessage Contact Key Verification, which is meant to reveal a wrong or added key in a conversation. launchd starts it as an agent for the logged-in user. It is not about window transparency or App Tracking Transparency.",
+   "Per its man page, it performs automatic verification for key transparency, which underlies iMessage Contact Key Verification; launchd starts it as an agent for the logged-in user. It is not about window transparency or App Tracking Transparency."
+  ],
+  [
+   "The daemon was already present in macOS 13.5, where a user reported daily crashes in July 2023. Contact Key Verification, the feature that uses key transparency, requires macOS 14.2 or later.",
+   "It was already present in macOS 13.5, where a user reported daily crashes in July 2023. Contact Key Verification requires macOS 14.2 or later."
+  ],
+  [
+   "System Settings > your name > Contact Key Verification > Verification in iMessage. This switches the user-facing feature for all devices on the Apple Account. No source found says that the daemon stops when it is off.",
+   "System Settings > your name > Contact Key Verification > Verification in iMessage switches the feature for all devices on the Apple Account. No source found says that the daemon stops when it is off."
+  ],
+  [
+   "Apple describes queries to its identity service (IDS) and Key Transparency service, plus an end-to-end encrypted CloudKit container that holds the user's own key records. The daemon's entitlements also cover CloudKit and Apple push notifications. No published list of its host names was found.",
+   "Apple describes queries to its identity service (IDS) and Key Transparency service, plus an end-to-end encrypted CloudKit container for the user's own key records. The daemon's entitlements also cover CloudKit and Apple push notifications. No published host list was found."
+  ],
+  [
+   "Messages are sent with Contact Key Verification in use. Apple says the sender's device queries the Key Transparency service and checks the recipient's keys. This daemon probably does that work.",
+   "Messages are sent with Contact Key Verification in use. Apple says the sender's device then checks the recipient's keys with the Key Transparency service, probably through this daemon."
+  ],
+  [
+   "Periodic self-checks. Apple says each of a user's devices periodically queries the identity service for its own account information. This daemon probably does that work.",
+   "Periodic self-checks. Apple says each device periodically queries the identity service for its user's own account information, probably through this daemon."
+  ],
+  [
+   "Scheduled maintenance. A network monitor vendor that read the launchd job reports wakes about every 4, 8 and 24 hours. A wake does not always mean traffic.",
+   "Scheduled maintenance. A network monitor vendor that read the launchd job reports wakes about every 4, 8 and 24 hours, not always with traffic."
+  ],
+  [
+   "If System Settings shows a Contact Key Verification Issue alert, check Settings on all your devices. Resolve that alert first, then any other Apple Account alerts.",
+   "If System Settings shows a Contact Key Verification Issue alert, check Settings on all your devices and resolve it before any other Apple Account alerts."
+  ],
+  [
+   "If the issue stays, turn off Contact Key Verification on all your devices, then turn it back on.",
+   "If the issue stays, turn Contact Key Verification off on all your devices, then back on."
+  ],
+  [
+   "iMessage key alerts do not protect you while it is off. Contacts who use the feature can get an alert that you turned it off.",
+   "No iMessage key alerts while it is off. Contacts who use the feature can get an alert that you turned it off."
+  ],
+  [
+   "If one device cannot be fixed, sign out of iMessage on that device or remove it from your Apple Account.",
+   "If one device cannot be fixed, sign it out of iMessage or remove it from your Apple Account."
+  ],
+  [
+   "That device stops sending and receiving iMessages.",
+   "No iMessages on that device."
+  ],
+  [
+   "If you no longer have a device with the feature turned on, sign in at account.apple.com. Open Sign-In & Security, then Contact Key Verification, and select Reset Contact Key Verification.",
+   "If you no longer have a device with the feature on, sign in at account.apple.com and select Sign-In & Security > Contact Key Verification > Reset Contact Key Verification."
+  ],
+  [
+   "Contacts who saved your Public Verification Code will get an alert and need to verify you again.",
+   "Contacts who saved your Public Verification Code get an alert and must verify you again."
+  ],
+  [
+   "Automatic checks of iMessage keys against Apple's transparency log would probably stop, so Contact Key Verification could not warn about a wrong key or an unknown device.",
+   "Automatic iMessage key checks would probably stop, so Contact Key Verification could not warn about a wrong key or an unknown device."
+  ],
+  [
+   "Apple's full design of the key log, the device checks and the CloudKit records. It does not name the daemon.",
+   "Apple's full design of the key log, device checks and CloudKit records. It does not name the daemon."
+  ],
+  [
+   "Explains each alert and what to do when verification codes do not match. It does not name the daemon.",
+   "Explains each alert and what to do when verification codes differ. It does not name the daemon."
+  ],
+  [
+   "First-hand report of repeated crashes after the 13.5 update. No cause or fix is given.",
+   "First-hand report of repeated crashes after the 13.5 update, with no cause or fix."
+  ]
+ ]
+}

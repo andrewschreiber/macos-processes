@@ -1,0 +1,17 @@
+{
+ "slug": "pcdcheck",
+ "pairs": [
+  [
+   "The launchd job com.apple.parentalcontrols.check starts it as an agent when a user session loads. It runs as the logged-in user, not as root. The program sits inside Apple's private FamilyControls framework and links to it. It has no entitlements and offers no Mach services. No source found says exactly what it checks.",
+   "The launchd job com.apple.parentalcontrols.check starts it as an agent, not as root, when a user session loads. It sits inside and links to Apple's private FamilyControls framework, has no entitlements, offers no Mach services, and no source found says exactly what it checks."
+  ],
+  [
+   "The launchd job com.apple.parentalcontrols.check was already present in macOS 10.15 Catalina, according to a list of launchd jobs generated on that version. The list does not name the pcdCheck program.",
+   "A list of launchd jobs generated on macOS 10.15 Catalina already includes com.apple.parentalcontrols.check, but does not name pcdCheck."
+  ],
+  [
+   "Lists the launchd job com.apple.parentalcontrols.check in macOS 10.15, with no matching man page found. Gives no other details.",
+   "Lists the job in macOS 10.15, with no matching man page found and no other details."
+  ]
+ ]
+}

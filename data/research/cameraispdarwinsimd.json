@@ -1,0 +1,35 @@
+{
+ "slug": "cameraispdarwinsimd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably part of the Mac's camera system, working with the camera's image signal processor. Apple does not describe it publicly, and its exact job is not known.",
+ "summary_basis": "inferred",
+ "role": "launchd starts it as a system daemon under the _cmiodalassistants account, which other camera daemons also use. Its entitlements allow access to camera, Pearl and photon detector drivers and to the Apple Neural Engine service. It may also publish system status and request diagnostic reports. These are permissions only and do not show what it does on a given Mac.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.ribbonmac.com/guides/photo-booth-mac",
+   "title": "What Is Photo Booth on Mac? Where the Photos Actually Land",
+   "site": "ribbonmac.com",
+   "date": "2026-12-09",
+   "adds": "Names it beside other built-in camera daemons. It gives no evidence for what this process does.",
+   "quote": "appleh16camerad, cameraispd and cameraispdarwinsimd sit in plists of their own",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

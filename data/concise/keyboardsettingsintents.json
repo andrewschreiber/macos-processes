@@ -1,0 +1,13 @@
+{
+ "slug": "keyboardsettingsintents",
+ "pairs": [
+  [
+   "Probably makes Keyboard settings available as App Intents actions, so other parts of macOS can open or change them outside the System Settings window.",
+   "Probably offers Keyboard settings as App Intents actions, so other parts of macOS can open or change them outside System Settings."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, and it links Apple's AppIntents framework. Its signing identifier ties it to the Keyboard extension of System Settings. Apple says App Intents makes app actions and content available to system features such as Spotlight and Shortcuts. No source found describes this process itself, so its exact actions are not known.",
+   "This sandboxed app extension in the system ExtensionKit folder links Apple's AppIntents framework, which Apple says serves features such as Spotlight and Shortcuts, and its signing identifier ties it to System Settings' Keyboard extension. No source found describes this process itself, so its exact actions are not known."
+  ]
+ ]
+}

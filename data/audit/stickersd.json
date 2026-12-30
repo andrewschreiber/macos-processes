@@ -1,0 +1,87 @@
+{
+ "slug": "stickersd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If stickers imported with the third-party tool StickerHack do not show up, quit and reopen Messages. The tool's author gives this as an alternative to restarting stickersd. Risk: Low. Messages closes for a moment. This is the tool author's advice, not Apple's.",
+   "url": "https://github.com/AdamEXu/StickerHack",
+   "verdict": "overstated",
+   "why": "The README gives this for blank stickers after importing many at once. You first set STICKERHACK_NO_RESTART=1, then restart iMessage or run killall stickersd when the imports are done. It is not general advice for stickers that do not show up.",
+   "fix": "If many stickers imported at once with the third-party tool StickerHack show up blank, set STICKERHACK_NO_RESTART=1 and import again. Then quit and reopen Messages, or restart stickersd.",
+   "risk": "Low. Messages closes for a moment. This is the tool author's advice, not Apple's.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Stickers/stickers.stickerdb: Sticker database, as found by one user on macOS 15.1.1.",
+   "url": "https://github.com/AdamEXu/StickerHack/issues/2",
+   "verdict": "supported",
+   "why": "The issue reporter, on macOS Sequoia 15.1.1, found the database at ~/Library/Stickers/stickers.stickerdb.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "~/Library/Group Containers/com.apple.stickersd.group/Stickers/stickers.stickerdb: Sticker database path that the StickerHack tool expects. Its author tested on macOS 15.7.6. Why the two paths differ is not known.",
+   "url": "https://github.com/AdamEXu/StickerHack/issues/2",
+   "verdict": "supported",
+   "why": "The issue gives this as the path the tool expects and notes that the README reports testing on macOS 15.7.6. It says the cause of the difference is unclear.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Stickers broken on iOS 18 / iPhone…\" (2024-09) is about this process (score 2/2). iPhone case with stickersd logs of a corrupt sticker database. One user fixed it by restoring a backup onto final iOS 18.0. Quote: stickersd error: (11) Fatal error. The database at /private/var/mobile/Library/Stickers/stickers.stickerdb is corrupted.",
+   "url": "https://developer.apple.com/forums/thread/764980",
+   "verdict": "supported",
+   "why": "The thread quotes stickersd log errors about the corrupted database. The original poster fixed it by restoring an iCloud backup onto the final iOS 18.0. The process appears in the logs, while the thread's main subject is broken stickers.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Two bugs on macOS 15.1.1 · Issue #2 · AdamEXu/StickerHack\" (2026-09-28) is about this process (score 1/2). Compares two database locations and a schema difference between macOS 15 releases. Quote: ~/Library/Group Containers/com.apple.stickersd.group/Stickers/stickers.stickerdb",
+   "url": "https://github.com/AdamEXu/StickerHack/issues/2",
+   "verdict": "overstated",
+   "why": "The issue reports two database paths and missing columns, but says the cause is unclear. A schema change between macOS 15 releases is only one guess, next to Apple Intelligence being disabled.",
+   "fix": "One user on macOS 15.1.1 reports a different database location and missing columns. The cause is unclear.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"AdamEXu/StickerHack\" (null) is about this process (score 1/2). Third-party sticker import tool. Explains why stickersd restarts after each import. The author calls it not yet reliable. Quote: After importing each sticker, we restart `stickersd`",
+   "url": "https://github.com/AdamEXu/StickerHack",
+   "verdict": "overstated",
+   "why": "The quote and the reliability remark are on the page. The README says that the tool restarts stickersd after each import, but the text I saw gives no reason why.",
+   "fix": "Third-party sticker import tool. It restarts stickersd after each import. The author calls it not the most reliable.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

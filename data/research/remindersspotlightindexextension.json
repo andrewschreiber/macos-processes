@@ -1,0 +1,43 @@
+{
+ "slug": "remindersspotlightindexextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably adds your reminders to the Spotlight index, and rebuilds that index when the system asks, so that searches can find them.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Reminders.app, not a launchd job. It runs in the app sandbox, links Core Spotlight and ReminderKit, and holds private entitlements for Core Spotlight and for remindd. Apple's developer guide says the system can use an app's reindexing extension to regenerate its search index when the app is not running. No source found names this process, so its match to that extension type is an inference.",
+ "features": [
+  "Reminders",
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when the system asks for the Reminders index to be regenerated. Apple says this can happen to an app's index when it is missing or needs updated data.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If search misses reminders, users suggest turning off Events & Reminders in System Settings > Spotlight, restarting, then turning it on again. The reports predate macOS 27, do not name this process, and some users saw no improvement.",
+   "risk": "Reminders may be missing from Spotlight results until the category is on again and the index is rebuilt.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256030104"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Reminders could be missing or out of date in search results, because their index may not be regenerated while the Reminders app is closed.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

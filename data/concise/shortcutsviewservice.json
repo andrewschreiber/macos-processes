@@ -1,0 +1,13 @@
+{
+ "slug": "shortcutsviewservice",
+ "pairs": [
+  [
+   "It is a sandboxed XPC service inside Apple's private WorkflowKit framework. It has no launchd job of its own, so another process probably starts it on demand. It links ViewBridge, which suggests that it draws views hosted by another process, and it also links the Shortcuts editor and action frameworks. Its entitlements cover the camera, microphone, contacts, calendars, photos and Apple events, which probably reflects what shortcut actions can ask for.",
+   "This sandboxed XPC service in Apple's private WorkflowKit framework has no launchd job, so another process probably starts it on demand. It links ViewBridge and the Shortcuts editor and action frameworks, and its entitlements cover the camera, microphone, contacts, calendars, photos and Apple events, probably reflecting what shortcut actions can ask for."
+  ],
+  [
+   "Shortcuts views that it draws for another app or system window would probably not appear.",
+   "Shortcuts views in other apps or system windows would probably not appear."
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "spotlight",
+ "pairs": [
+  [
+   "Probably runs the Spotlight search window that opens with Command-Space. It finds apps, files, messages and clipboard items, and runs quick actions.",
+   "Probably runs the Command-Space search window, which finds apps, files, messages and clipboard items and runs quick actions."
+  ],
+  [
+   "launchd starts it as an agent for the logged-in user and keeps it alive, so it is present even when no search window is open. Its frameworks include AppKit, SearchUI and SpotlightUIInternal, which fits a program that draws the search window. Its entitlements cover contacts, Safari history, location, App Intents and Apple's search service, which fits the range of results that Spotlight shows. File indexing is separate work, done by processes such as mds_stores and mdworker.",
+   "launchd starts it as an agent for the logged-in user and keeps it alive, even when no search window is open. It uses AppKit, SearchUI and SpotlightUIInternal, and has entitlements for contacts, Safari history, location, App Intents and Apple's search service."
+  ],
+  [
+   "The Spotlight feature replaced Sherlock 3 in 2005. macOS Tahoe 26 redesigned it and added browse modes, actions and clipboard history. macOS 26.1 added a choice of how long clipboard history is kept. In macOS 27, Spotlight is also where a Siri conversation starts when Siri AI (Beta) is on.",
+   "Spotlight replaced Sherlock 3 in 2005. macOS Tahoe 26 redesigned it and added browse modes, actions and clipboard history; macOS 26.1 added a choice of how long that history is kept. In macOS 27, Siri conversations also start in Spotlight when Siri AI (Beta) is on."
+  ],
+  [
+   "Check the exact process name first. Work under mdworker, mdworker_shared or mds_stores is file indexing, and text recognition in images runs in mediaanalysisd. Those are different processes from Spotlight.",
+   "Check the exact process name first: mdworker, mdworker_shared and mds_stores do file indexing, and mediaanalysisd recognizes text in images."
+  ],
+  [
+   "No single off switch was found. System Settings > Spotlight has separate switches for results from apps, from the system and from the clipboard.",
+   "No single off switch was found, but System Settings > Spotlight has separate switches for app, system and clipboard results."
+  ],
+  [
+   "Apple lists *.smoot.apple.com on TCP port 443 for its search services, including Siri, Spotlight, Lookup and Safari. Apple also says that Spotlight searches may send certain data to Apple to process requests. The source describes the feature, not this process by name.",
+   "Apple lists *.smoot.apple.com on TCP port 443 for search services, including Siri, Spotlight, Lookup and Safari, and says Spotlight searches may send certain data to Apple to process requests. The source does not name this process."
+  ],
+  [
+   "If Spotlight shows copied text that should not be there, open System Settings > Spotlight, click Clear Clipboard History, then click Clear.",
+   "If Spotlight shows unwanted copied text, click Clear Clipboard History in System Settings > Spotlight, then click Clear."
+  ],
+  [
+   "Older copied items can no longer be found in Spotlight.",
+   "Older copied items are lost from Spotlight."
+  ],
+  [
+   "If one app fills the results with unwanted items, turn that app off under Results from Apps in System Settings > Spotlight.",
+   "If one app fills the results, turn it off under Results from Apps in System Settings > Spotlight."
+  ],
+  [
+   "If quick keys behave in an unexpected way, use Reset Quick Keys in System Settings > Spotlight.",
+   "If quick keys misbehave, use Reset Quick Keys in System Settings > Spotlight."
+  ],
+  [
+   "Quick keys go back to the defaults, so custom ones are lost.",
+   "Custom quick keys are lost."
+  ],
+  [
+   "The Spotlight search window probably does not open with Command-Space.",
+   "The search window probably does not open with Command-Space."
+  ],
+  [
+   "Clipboard history, actions and quick keys in the Spotlight window are probably unavailable.",
+   "Clipboard history, actions and quick keys are probably unavailable."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11.",
+   "In the com.apple.applicationaccess payload, false disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11."
+  ],
+  [
+   "Shows the browse modes, actions, quick keys and clipboard retention choices in the search window.",
+   "Shows browse modes, actions, quick keys and clipboard retention choices."
+  ],
+  [
+   "Explains how Spotlight ranks results, with sample scores, and why Finder searches give different results.",
+   "Explains result ranking, with sample scores, and why Finder searches differ."
+  ]
+ ]
+}

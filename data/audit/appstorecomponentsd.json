@@ -1,0 +1,48 @@
+{
+ "slug": "appstorecomponentsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On macOS 27 beta 2, a writer cites many user reports of this process and appstoreagent each using up to 150% CPU. The article links them to a retry loop after a database error.",
+   "url": "https://www.xda-developers.com/used-gpt-5-5-figure-out-laptop-battery-drain-found-bug/",
+   "verdict": "overstated",
+   "why": "The page says the writer saw many reports of appstoreagent and appstorecomponentsd each using up to 150% CPU on macOS 27 Beta 2. The retry loop and missing SQLite column are traced only for appstoreagent, not for appstorecomponentsd.",
+   "fix": "On macOS 27 beta 2, a writer cites many reports of this process and appstoreagent each using up to 150% CPU. The article traces only appstoreagent to a retry loop after a database error.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Caches/com.apple.appstorecomponentsd: Cache folder, listed with other App Store caches in a 2023 troubleshooting guide. Not confirmed on macOS 27.",
+   "url": "https://www.switchingtomac.com/?p=25216",
+   "verdict": "supported",
+   "why": "The guide, dated Sep 29, 2023, lists ~/Library/Caches/com.apple.appstorecomponentsd among the App Store cache folders to clear. The claim says it is not confirmed on macOS 27.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"I used GPT-5.5 to figure out why my laptop battery was draining, and it found the bug in minutes\" (2026-06-30) is about this process (score 0/2). Traces the related appstoreagent loop on macOS 27 beta 2 to a database error. Mentions this process only once. Quote: I saw many reports of appstoreagent and appstorecomponentsd constantly eating up to 150% CPU each",
+   "url": "https://www.xda-developers.com/used-gpt-5-5-figure-out-laptop-battery-drain-found-bug/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page traces the appstoreagent loop to a missing SQLite column and mentions appstorecomponentsd only in the quoted sentence.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

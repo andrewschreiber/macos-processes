@@ -1,0 +1,53 @@
+{
+ "slug": "sntpd",
+ "pairs": [
+  [
+   "A very simple network time server. It lets other devices, such as Macs running timed, get the time from this Mac over SNTP.",
+   "A very simple time server that lets other devices, such as Macs running timed, get this Mac's time over SNTP."
+  ],
+  [
+   "sntpd is the server side of time sync. The separate timed service handles the Mac's own clock. The man page gives a launchctl command to enable sntpd, which suggests it is off until an administrator turns it on. It answers with header data from a state file, and a newly created state file marks the server as unsynchronized. With the -L option it presents itself as a stratum 1 uncalibrated local clock, for a primary server that does not sync from a higher one.",
+   "The separate timed service handles the Mac's own clock. The man page gives a launchctl command to enable sntpd, which suggests it is off until an administrator turns it on."
+  ],
+  [
+   "The Eclectic Light Company reports that macOS does not appear to run or use sntpd routinely. If it is running, check whether someone set up this Mac as a time server.",
+   "The Eclectic Light Company reports that macOS does not appear to use sntpd routinely. If it is running, check whether someone set up this Mac as a time server."
+  ],
+  [
+   "The man page gives this command to turn it on: sudo launchctl enable system/com.apple.sntpd. The matching launchctl command to turn it off is: sudo launchctl disable system/com.apple.sntpd. This changes whether the job may load, and does not stop a copy that is already running.",
+   "The man page turns it on with: sudo launchctl enable system/com.apple.sntpd. The matching command to turn it off is: sudo launchctl disable system/com.apple.sntpd. This changes whether the job may load, and does not stop a running copy."
+  ],
+  [
+   "It answers SNTP time requests from clients. The man page does not name a port; the standard port for SNTP is UDP 123.",
+   "It answers SNTP requests from clients. The man page names no port; the SNTP standard is UDP 123."
+  ],
+  [
+   "If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin. When the file is missing, sntpd creates one that says the server is unsynchronized. The man page points to sntp(1) for syncing with a higher server.",
+   "If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin, which sntpd creates as unsynchronized when missing. The man page points to sntp(1) for syncing with a higher server."
+  ],
+  [
+   "Reading the file changes nothing. Replacing its contents changes what every client of this server is told.",
+   "Reading the file changes nothing; replacing its contents changes what every client is told."
+  ],
+  [
+   "For a primary server that does not sync from another server, use the -L option. It writes a header for a stratum 1 uncalibrated local clock.",
+   "For a primary server that does not sync from another, use the -L option, which writes a header for a stratum 1 uncalibrated local clock."
+  ],
+  [
+   "It overwrites the existing state. Clients may then follow this Mac's clock even if it is wrong.",
+   "Overwrites the existing state; clients may then follow this Mac's clock even if it is wrong."
+  ],
+  [
+   "Devices that were set to use this Mac as their time server no longer get time from it.",
+   "Devices set to use this Mac as their time server no longer get time from it."
+  ],
+  [
+   "SNTP header data that the server uses in its replies. Created from an unsynchronized template if missing.",
+   "SNTP header data used in replies, created from an unsynchronized template if missing."
+  ],
+  [
+   "Web copy of Apple's man page, with both options and the file locations.",
+   "Web copy of Apple's man page, with both options and file locations."
+  ]
+ ]
+}

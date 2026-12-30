@@ -1,0 +1,74 @@
+{
+ "slug": "ipconfigurationhelper",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "The IPConfiguration agent in configd asks it to download or parse configuration data from the network.",
+   "url": "https://keith.github.io/xcode-man-pages/IPConfigurationHelper.8.html",
+   "verdict": "supported",
+   "why": "The man page says the helper launches on demand when the IPConfiguration agent in configd asks for it, and that it downloads and/or parses configuration data acquired from the network.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably joining a network whose IPv6 router advertises a provisioning domain with extra information to fetch.",
+   "url": "https://www.rfc-editor.org/rfc/rfc8801",
+   "verdict": "supported",
+   "why": "RFC 8801 defines a Router Advertisement PvD option whose H-flag says additional information is available over HTTPS, and hosts may then fetch it. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably macOS would not get the additional provisioning domain information that some IPv6 networks offer.",
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/bootp/main/IPConfigurationHelper/IPHPvDInfoRequestServer.m",
+   "verdict": "supported",
+   "why": "The source file fetches and validates PvD Additional Information, using the PvD ID and IPv6 prefixes from the router advertisement. The loss of that data without the helper is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"IPConfigurationHelper source folder in bootp\" (null) is about this process (score 2/2). Apple's own source code, with the request, the validation rules and the privilege drop. Quote: IPConfigurationHelper.8, IPHPvDInfoRequestServer.m, IPHXPCServer.m",
+   "url": "https://github.com/apple-oss-distributions/bootp/tree/main/IPConfigurationHelper",
+   "verdict": "supported",
+   "why": "The folder is Apple's source for this helper and lists the three quoted files. The request and validation are in IPHPvDInfoRequestServer.m, and the privilege drop (seteuid(-2)) is in IPHXPCServer.m.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"RFC 8801: Discovering Provisioning Domain Names and Data\" (null) is about this process (score 0/2). The standard behind the HTTPS request. It explains when a host may fetch the data and what the JSON contains. Quote: MAY attempt to retrieve the PvD Additional Information",
+   "url": "https://www.rfc-editor.org/rfc/rfc8801",
+   "verdict": "supported",
+   "why": "Section 4.1 holds the quoted text, and the RFC covers when a host may fetch the data and what the JSON contains. It treats in depth the feature this helper runs, and the description does not say it names the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

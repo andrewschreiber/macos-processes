@@ -1,0 +1,37 @@
+{
+ "slug": "pcdcheck",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a small helper that checks parental control state for the logged-in user. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "The launchd job com.apple.parentalcontrols.check starts it as an agent when a user session loads. It runs as the logged-in user, not as root. The program sits inside Apple's private FamilyControls framework and links to it. It has no entitlements and offers no Mach services. No source found says exactly what it checks.",
+ "features": [
+  "Parental controls"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The launchd job com.apple.parentalcontrols.check was already present in macOS 10.15 Catalina, according to a list of launchd jobs generated on that version. The list does not name the pcdCheck program.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/varenc/4be11dcf11aa26bc71fcae28f24b187d",
+   "title": "List of macOS 10.15 launchd jobs and their man pages",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Shows the launchd job existed in Catalina and had no man page.",
+   "quote": "com.apple.parentalcontrols.check | /System/Library/LaunchAgents/com.apple.parentalcontrols.check.plist | False",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

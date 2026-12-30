@@ -1,0 +1,49 @@
+{
+ "slug": "kcm",
+ "pairs": [
+  [
+   "Holds Kerberos tickets in memory for the users of the Mac, so apps can sign in to network services without asking for a password each time.",
+   "Holds users' Kerberos tickets in memory, so apps can sign in to network services without asking for a password each time."
+  ],
+  [
+   "kcm is the credential cache daemon of Heimdal, the Kerberos software built into macOS. It runs as root, and other programs reach it through the Mach service org.h5l.kcm. It checks the user ID on each operation to decide who may use a ticket. Its man page says it renews tickets for as long as the Kerberos server's policy permits.",
+   "This credential cache daemon of Heimdal, the Kerberos software built into macOS, runs as root and is reached through the Mach service org.h5l.kcm. It checks the user ID on each operation to decide who may use a ticket."
+  ],
+  [
+   "MIT's Kerberos documentation says macOS 10.7 and later include a KCM daemon as part of the system.",
+   "MIT's Kerberos documentation says macOS 10.7 and later include a KCM daemon."
+  ],
+  [
+   "A simple check is the klist command, which should answer promptly. In a 2021 Mojave bug, users reported that klist itself hung on Macs bound to Active Directory.",
+   "The klist command should answer promptly. In a 2021 Mojave bug, users reported that it hung on Macs bound to Active Directory."
+  ],
+  [
+   "Only for macOS 10.14 Mojave with Kerberos hangs after Security Update 2021-004: install Security Update 2021-005. An admin on the Jamf forum reported that it seemed to fix the hang.",
+   "Only for macOS 10.14 Mojave with Kerberos hangs after Security Update 2021-004: install Security Update 2021-005, which an admin on the Jamf forum reported seemed to fix the hang."
+  ],
+  [
+   "This rests on one user's report. If you edited files in /etc/pam.d as a workaround, check them after the update.",
+   "One user's report. Afterward, check any files in /etc/pam.d that you edited as a workaround."
+  ],
+  [
+   "When kcm stopped responding in the 2021 Mojave bug, programs that contacted it hung.",
+   "In the 2021 Mojave bug, programs that contacted an unresponsive kcm hung."
+  ],
+  [
+   "Kerberos configuration file. The man page names it as the place to set KCM as the default cache. It may not exist on every Mac.",
+   "Kerberos configuration file, where the man page says to set KCM as the default cache. It may not exist on every Mac."
+  ],
+  [
+   "Compares the Kerberos cache types and explains how MIT Kerberos works with the macOS daemon.",
+   "Compares Kerberos cache types and explains how MIT Kerberos works with the macOS daemon."
+  ],
+  [
+   "Users trace the Mojave Kerberos hangs to kcm and compare workarounds.",
+   "Users trace the Mojave hangs to kcm and compare workarounds."
+  ],
+  [
+   "Mac admins discuss Kerberos hangs after the Mojave update. Their workaround scripts include a command that stops kcm.",
+   "Mac admins discuss the Mojave hangs, with workaround scripts that include a command that stops kcm."
+  ]
+ ]
+}

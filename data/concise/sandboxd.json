@@ -1,0 +1,89 @@
+{
+ "slug": "sandboxd",
+ "pairs": [
+  [
+   "Helper daemon for the macOS Sandbox kernel extension. It reports sandbox violations to the system log and passes privacy approval requests to TCC, the system behind app permission prompts.",
+   "Helper daemon for the Sandbox kernel extension that logs sandbox violations and passes privacy approval requests to TCC."
+  ],
+  [
+   "Apple's man page says only that sandboxd performs services on behalf of the Sandbox kernel extension. When an app is denied an action, sandboxd may write a violation report with a backtrace of the code that tried it. When an app opens a protected location, the kernel extension asks sandboxd for approval, and sandboxd asks tccd. It runs as root and starts when launchd loads its job.",
+   "Its violation reports may include a backtrace of the code that tried the denied action. It runs as root and starts when launchd loads its job."
+  ],
+  [
+   "The man page that ships with macOS 27.3 is still dated July 29, 2008.",
+   "The man page in macOS 27.3 is still dated July 29, 2008."
+  ],
+  [
+   "Violation messages alone do not prove a fault. WebKit developers describe some denials as common and harmless. A denial that repeats whenever one app misbehaves points to that app.",
+   "Violation messages alone do not prove a fault, and WebKit developers call some denials common and harmless. A denial that repeats whenever one app misbehaves points to that app."
+  ],
+  [
+   "An app or system process causes many sandbox denials. WebKit developers noted that common, harmless denials cost CPU time in sandboxd because it builds violation reports.",
+   "An app or system process causes many sandbox denials. WebKit developers noted that even harmless ones cost CPU time because sandboxd builds violation reports."
+  ],
+  [
+   "MATLAB on macOS Big Sur. Several users reported high CPU use by sandboxd or spindump together with a slow or frozen MATLAB.",
+   "MATLAB on macOS Big Sur: several users reported high CPU use by sandboxd or spindump with a slow or frozen MATLAB."
+  ],
+  [
+   "Find the app behind the denials. In Console, search for type:error, subsystem:com.apple.sandbox.reporting and category:violation, click Start Streaming, then reproduce the problem. Each message names the process and the denied action.",
+   "In Console, search for type:error, subsystem:com.apple.sandbox.reporting and category:violation, click Start Streaming, then reproduce the problem. Each message names the process and the denied action."
+  ],
+  [
+   "Viewing the log changes nothing. Messages can include file paths and user IDs, so check them before you share them.",
+   "Viewing changes nothing, but check messages for file paths and user IDs before sharing."
+  ],
+  [
+   "If you develop the app named in the message, add the missing App Sandbox capability, move the work to a separate helper, or remove the code that needs it.",
+   "If you develop the app named in the message, add the missing App Sandbox capability, move the work to a separate helper, or remove the code."
+  ],
+  [
+   "Each added capability widens what the app can reach if it is compromised.",
+   "Each added capability widens what a compromised app can reach."
+  ],
+  [
+   "If the Mac still runs Big Sur, consider a newer macOS. One MATLAB user no longer saw the problem after moving to Ventura 13.1 with R2022b.",
+   "On Big Sur, consider a newer macOS. One MATLAB user no longer saw the problem after moving to Ventura 13.1 with R2022b."
+  ],
+  [
+   "Older apps may not run on the newer system. Another MATLAB user still had freezes on Monterey 12.6.3.",
+   "Older apps may not run. Another MATLAB user still had freezes on Monterey 12.6.3."
+  ],
+  [
+   "Detailed sandbox violation reports would probably be missing from the log, which makes denied actions harder to diagnose.",
+   "Detailed violation reports would probably be missing from the log, making denied actions harder to diagnose."
+  ],
+  [
+   "Access to protected folders would probably fail or stall when it needs a privacy check, because the kernel extension sends those requests through sandboxd.",
+   "Access to protected folders would probably fail or stall when it needs a privacy check, because those requests go through sandboxd."
+  ],
+  [
+   "Follows a protected folder request through sandboxd and TCC, including the order of the checks.",
+   "Follows a protected folder request through sandboxd and TCC, with the order of checks."
+  ],
+  [
+   "Explains how the kernel extension triggers privacy prompts through sandboxd and tccd.",
+   "Explains how the kernel extension triggers privacy prompts via sandboxd and tccd."
+  ],
+  [
+   "Apple's steps for finding and reading sandbox violation reports, with a sample report.",
+   "Apple's steps for finding and reading violation reports, with a sample."
+  ],
+  [
+   "Describes how folder privacy works in macOS Tahoe 26.4 and where sandboxd fits.",
+   "Describes folder privacy in macOS Tahoe 26.4 and where sandboxd fits."
+  ],
+  [
+   "Developers tie sandboxd CPU use to violation reporting and silence harmless denials in WebKit.",
+   "Developers tie sandboxd CPU use to violation reporting and silence harmless WebKit denials."
+  ],
+  [
+   "Background on how the macOS sandbox works, with violation reports as one part.",
+   "Explains how the macOS sandbox works, including violation reports."
+  ],
+  [
+   "One user's Illustrator and Photoshop freezes, which ended after an upgrade to Monterey.",
+   "One user's Illustrator and Photoshop freezes ended after an upgrade to Monterey."
+  ]
+ ]
+}

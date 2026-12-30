@@ -1,0 +1,52 @@
+{
+ "slug": "expansionslotnotification",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably posts notifications about PCIe expansion cards, such as a card in a poor slot, on Macs with expansion slots.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that starts at load and runs as the logged-in user. It links Apple's UserNotifications and ExpansionSlotSupport frameworks, and its Mach service is a notification delegate for expansion slot support. Apple documents a \"PCIe card misconfigured\" notification on the 2019 Mac Pro, but does not name the process that shows it. This agent is the likely sender, which is an inference from its frameworks and service name.",
+ "features": [
+  "Expansion Slot Utility",
+  "PCIe cards in Mac Pro",
+  "Notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a 2019 Mac Pro shows a PCIe card misconfigured notification, click Learn More, then Expansion Slot Utility, and review the recommended card layout.",
+   "risk": "Viewing the recommendations changes nothing. Saved changes to pool allocation need a restart, and moving a card means shutting down and opening the Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/101640"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Notifications about PCIe card placement would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/101640",
+   "title": "Install PCIe cards in your Mac Pro (2019)",
+   "site": "support.apple.com",
+   "date": "2024-06-04",
+   "adds": "Apple's steps for the misconfigured card notification and for slot bandwidth. It does not name this process.",
+   "quote": "you'll see a PCIe card misconfigured notification after your Mac Pro starts up",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

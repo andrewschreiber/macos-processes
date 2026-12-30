@@ -1,0 +1,61 @@
+{
+ "slug": "mobile_obliterator",
+ "pairs": [
+  [
+   "Probably the root daemon that wipes a Mac when someone uses Erase All Content and Settings or sends a remote erase command.",
+   "Probably the root daemon that wipes a Mac after Erase All Content and Settings or a remote erase command."
+  ],
+  [
+   "On iOS 7, a reverse-engineering article identified the binary with this name and path as the one behind remote device wipe. No Apple page found names the Mac version, so its exact role on macOS is inferred. Its entitlements cover destroying a storage key, NVMe sanitize, APFS snapshot revert and boot policy, which fits an erase that makes data unreadable and keeps macOS installed. launchd offers it as the Mach service com.apple.mobile.obliteration, so its presence alone does not show that an erase was requested.",
+   "No Apple page found names the Mac version, so its exact role is inferred from its entitlements: destroying a storage key, NVMe sanitize, APFS snapshot revert and boot policy. launchd offers it as the Mach service com.apple.mobile.obliteration, so its presence alone does not show that an erase was requested."
+  ],
+  [
+   "No user switch found. On managed Macs, the restriction allowEraseContentAndSettings set to false blocks Erase All Content and Settings. It is not known to stop the daemon itself.",
+   "No user switch found. On managed Macs, setting allowEraseContentAndSettings to false blocks Erase All Content and Settings, but is not known to stop the daemon itself."
+  ],
+  [
+   "An erase of the Mac is under way, started from System Settings or by a remote erase command.",
+   "An erase is under way, started from System Settings or by a remote command."
+  ],
+  [
+   "If a remote erase fails on a Mac with Apple silicon, check that the device management service holds a bootstrap token for it. Apple lists this as a requirement.",
+   "If a remote erase fails on a Mac with Apple silicon, check that the device management service holds its bootstrap token, which Apple lists as a requirement."
+  ],
+  [
+   "Checking changes nothing. A new erase command that succeeds destroys all user data on the Mac.",
+   "Checking changes nothing, but a new erase command that succeeds destroys all user data."
+  ],
+  [
+   "If the erase says other volumes need to be erased, check for a Windows partition and remove it with Boot Camp Assistant first.",
+   "If the erase says other volumes need to be erased, first remove any Windows partition with Boot Camp Assistant."
+  ],
+  [
+   "Removing the partition deletes Windows and all files on it.",
+   "Deletes Windows and all its files."
+  ],
+  [
+   "Before a remote erase, set ObliterationBehavior to DoNotObliterate if you do not want the Mac to fall back to obliteration, the macOS 11 behavior.",
+   "To prevent a fallback to obliteration, the macOS 11 behavior, set ObliterationBehavior to DoNotObliterate before a remote erase."
+  ],
+  [
+   "If the preflight check or the erase itself fails, the Mac is not erased, so its data stays on it.",
+   "If the preflight check or erase fails, the data stays on the Mac."
+  ],
+  [
+   "Erase All Content and Settings and remote erase would probably fail.",
+   "Local and remote erase would probably fail."
+  ],
+  [
+   "Restriction in com.apple.applicationaccess, available for macOS 12.0 and later. Set to false, it prevents Erase All Content and Settings.",
+   "Restriction in com.apple.applicationaccess for macOS 12.0 and later; false prevents Erase All Content and Settings."
+  ],
+  [
+   "Reverse engineering of the iOS 7 version: how launchd starts it, its XPC service and the entitlement it checks.",
+   "Reverse engineering of the iOS 7 version: launchd start, XPC service and the entitlement it checks."
+  ],
+  [
+   "Short iOS reference entry that ties it to remote wipe. The wiki is no longer updated.",
+   "Short iOS entry tying it to remote wipe, on a wiki no longer updated."
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "photolibraryd",
+ "pairs": [
+  [
+   "The macOS photo library agent. It handles requests to your photo libraries, from Photos and from other apps that use them.",
+   "The macOS agent that handles photo library requests from Photos and other apps."
+  ],
+  [
+   "Apple's man page says it handles all photo library requests, and points to cloudphotod, mstreamd and photoanalysisd as related agents. It runs as the logged-in user, and launchd keeps it alive. Its launchd job offers a Photos service, two Spotlight receivers and a cache deletion service. Its entitlements include access to Messages storage and to the iMessage database.",
+   "Apple's man page lists cloudphotod, mstreamd and photoanalysisd as related agents. It runs as the logged-in user, launchd keeps it alive, and its job offers a Photos service, two Spotlight receivers and a cache deletion service, with entitlements that include Messages storage and the iMessage database."
+  ],
+  [
+   "Some users on macOS Sonoma 14.0 and 14.1 saw it use about 45 GB of memory. One user tied this to the hidden Syndication library.",
+   "Some users on macOS Sonoma 14.0 and 14.1 saw it use about 45 GB of memory; one tied this to the hidden Syndication library."
+  ],
+  [
+   "Users have reported high CPU use from it together with photoanalysisd, the photo analysis agent.",
+   "Users have reported high CPU use together with photoanalysisd, the photo analysis agent."
+  ],
+  [
+   "If the photo library seems damaged, quit Photos. Hold Command and Option while you open Photos, then click Repair.",
+   "If the library seems damaged, quit Photos, hold Command and Option while reopening it, then click Repair."
+  ],
+  [
+   "Back up the library first, as Apple advises. A large library can take a long time. With iCloud Photos, iCloud checks the library again afterward.",
+   "Apple advises backing up first. Large libraries can take a long time, and iCloud Photos checks the library again afterward."
+  ],
+  [
+   "Do not delete the library itself. The Eclectic Light Company strongly advises against it, and says you are likely to lose images and videos from Messages.",
+   "Do not delete the library itself: The Eclectic Light Company strongly advises against it and says you are likely to lose images and videos from Messages."
+  ],
+  [
+   "Probably Photos, and other apps that ask for the photo library, could not read or change it. The man page says this agent handles all such requests.",
+   "Probably Photos and other apps that ask for the photo library could not read or change it."
+  ],
+  [
+   "Default photo library. Apple says the library is stored in the Pictures folder by default.",
+   "Default photo library, stored in the Pictures folder by default, according to Apple."
+  ],
+  [
+   "Hidden library that stores photos, videos, GIFs and stickers shared in Messages.",
+   "Hidden library of photos, videos, GIFs and stickers shared in Messages."
+  ],
+  [
+   "If false, turns off iCloud Photos and removes photos that are not fully downloaded from local storage. It is not documented to stop photolibraryd. Payload: com.apple.applicationaccess.",
+   "If false, turns off iCloud Photos and removes photos not fully downloaded from local storage. Not documented to stop photolibraryd. Payload: com.apple.applicationaccess."
+  ],
+  [
+   "Another user discussion about high memory use by this process.",
+   "Another user discussion about high memory use."
+  ],
+  [
+   "A report of high CPU use by this process together with the photo analysis agent.",
+   "A report of high CPU use together with photoanalysisd."
+  ]
+ ]
+}

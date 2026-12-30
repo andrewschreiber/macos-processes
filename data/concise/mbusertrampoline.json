@@ -1,0 +1,17 @@
+{
+ "slug": "mbusertrampoline",
+ "pairs": [
+  [
+   "Helper for Setup Assistant. It passes calls between the temporary setup account, _mbsetupuser, and the actual user account.",
+   "Setup Assistant helper that passes calls between the temporary setup account, _mbsetupuser, and the actual user account."
+  ],
+  [
+   "It sits inside the Setup Assistant app and is registered as a launchd daemon that runs as root. Apple's man page says it is not meant to be invoked directly. Its entitlements cover Apple Account access, iCloud services, recovery keys and FileVault recovery keys. That suggests it helps with the account and recovery steps of setup, but Apple does not describe which calls it handles.",
+   "It sits inside the Setup Assistant app and is registered as a launchd daemon running as root; Apple's man page says it is not meant to be invoked directly. Its entitlements cover Apple Account access, iCloud services, recovery keys and FileVault recovery keys, which suggests it helps with account and recovery steps, but Apple does not describe which calls it handles."
+  ],
+  [
+   "Setup Assistant steps that must act on the actual user account would probably fail, because this helper carries those calls.",
+   "Setup Assistant steps that must act on the actual user account would probably fail."
+  ]
+ ]
+}

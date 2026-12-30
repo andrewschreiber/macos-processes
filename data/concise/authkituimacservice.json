@@ -1,0 +1,13 @@
+{
+ "slug": "authkituimacservice",
+ "pairs": [
+  [
+   "Probably shows Apple Account sign-in and verification windows on behalf of background processes that have no interface of their own.",
+   "Probably shows Apple Account sign-in and verification windows for background processes that have no interface."
+  ],
+  [
+   "It is an app bundle inside Apple's private AuthKitUI framework. launchd starts it as an agent for the logged-in user, and other processes can reach it through one Mach service, com.apple.ak.auth.authKitUIMacService. It links AppKit, so it can draw windows, and its signing identifier calls it a headless UI helper. Our searches found no Apple description of it, so its exact job is not confirmed.",
+   "This app bundle in Apple's private AuthKitUI framework links AppKit, has a signing identifier that calls it a headless UI helper, and runs as a launchd agent for the logged-in user, reachable through one Mach service, com.apple.ak.auth.authKitUIMacService. Our searches found no Apple description, so its exact job is not confirmed."
+  ]
+ ]
+}

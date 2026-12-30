@@ -1,0 +1,48 @@
+{
+ "slug": "arkitd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Immersive space sometimes opens with a broken world origin (world anchors fail with error 200, recenter times out)\" (2026-10) is about this process (score 1/2). Shows an arkitd error in visionOS 27 logs, with a reply from an Apple engineer. It covers Vision Pro, not the Mac. Quote: arkitd SLAMAnchorUpdate: Failed to add anchor request ... NSPOSIXErrorDomain Code=4",
+   "url": "https://developer.apple.com/forums/thread/853835",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a browser security verification page, and a second attempt returned HTTP 429. The thread text, the arkitd quote and the Apple engineer reply could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"What's new in Metal rendering for immersive apps\" (2025) is about this process (score 0/2). Apple explains how Mac apps use ARKit with Vision Pro. It does not name arkitd. Quote: ARKit and the world tracking provider are now available on macOS. This allows you to query the Vision Pro location in space.",
+   "url": "https://developer.apple.com/videos/play/wwdc2025/294/?time=261",
+   "verdict": "supported",
+   "why": "The transcript contains the quoted sentences. It explains how a Mac app connects an ARKit session to Vision Pro, and it never mentions arkitd.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"RemoteImmersiveSpace\" (null) is about this process (score 0/2). Documents the macOS 26 feature that links a Mac ARKit session to a remote device. It does not name arkitd. Quote: This identifier can also be used to initialize an ARKitSession associated with the remote device.",
+   "url": "https://developer.apple.com/documentation/swiftui/remoteimmersivespace.md",
+   "verdict": "supported",
+   "why": "The page lists macOS 26.0 availability and contains the quoted sentence about initializing an ARKitSession associated with the remote device. It does not mention arkitd.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

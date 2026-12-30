@@ -1,0 +1,29 @@
+{
+ "slug": "securityd_system",
+ "pairs": [
+  [
+   "Controls access to system keychain items and changes to them. Programs that need the system keychain talk to this background service.",
+   "Background service that controls access and changes to system keychain items for programs that need them."
+  ],
+  [
+   "Apple's man page calls it the system keychain agent. It is a launch daemon that runs as root and answers requests on the Mach service com.apple.securityd.systemkeychain. It is a separate program from securityd, which is at /usr/sbin/securityd. Its entitlements cover keychain storage, keybags and database encryption, so it probably keeps its items in an encrypted database.",
+   "Apple's man page calls this root launch daemon, separate from /usr/sbin/securityd, the system keychain agent; it answers on the Mach service com.apple.securityd.systemkeychain. Its entitlements cover keychain storage, keybags and database encryption, so it probably keeps its items in an encrypted database."
+  ],
+  [
+   "The man page is dated October 20, 2022. An online copy of it is labeled Mac OS X 14. No source found says when the process first shipped.",
+   "The man page is dated October 20, 2022; an online copy is labeled Mac OS X 14. No source found says when the process first shipped."
+  ],
+  [
+   "Probably when system services or other programs read, add or change many system keychain items.",
+   "Probably when programs read, add or change many system keychain items."
+  ],
+  [
+   "Programs that rely on this daemon for system keychain items would probably fail to read or change them.",
+   "Programs that rely on it would probably fail to read or change system keychain items."
+  ],
+  [
+   "An online copy of Apple's short man page, readable without a Mac.",
+   "Apple's short man page, readable without a Mac."
+  ]
+ ]
+}

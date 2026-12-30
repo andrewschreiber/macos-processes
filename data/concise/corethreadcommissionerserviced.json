@@ -1,0 +1,37 @@
+{
+ "slug": "corethreadcommissionerserviced",
+ "pairs": [
+  [
+   "Probably the background helper behind Apple's ThreadNetwork framework. It appears to let apps store and read credentials for Thread, the low-power mesh network used by smart home devices.",
+   "Probably the helper behind Apple's ThreadNetwork framework, which appears to let apps store and read credentials for Thread smart home networks."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.ThreadNetwork.xpc. Developer error logs show the ThreadNetwork class THClient connecting to that service. Apple says ThreadNetwork apps store Thread credentials in iCloud Keychain, where the system manages and protects them. No Apple page found describes this process by name.",
+   "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.ThreadNetwork.xpc, to which developer error logs show the class THClient connecting. No Apple page found describes this process by name."
+  ],
+  [
+   "Apple lists the ThreadNetwork framework as available from macOS 14.0 and iOS 15.0. No source found says when this process first appeared on the Mac.",
+   "Apple lists ThreadNetwork as available from macOS 14.0 and iOS 15.0, but no source found says when this process first appeared on the Mac."
+  ],
+  [
+   "Its entitlements allow outgoing and incoming connections, multicast, and browsing for local services. This probably serves to find Thread Border Routers on the local network. No source found confirms its actual connections.",
+   "Its entitlements allow outgoing and incoming connections, multicast, and local service browsing, probably to find Thread Border Routers on the local network. No source found confirms its actual connections."
+  ],
+  [
+   "Apps that use the ThreadNetwork framework would probably fail to store or read Thread credentials, because this job provides the service they connect to.",
+   "Apps that use ThreadNetwork would probably fail to store or read Thread credentials, because they connect to this job's service."
+  ],
+  [
+   "Shows the error a Mac developer got when the connection to this process's service was interrupted.",
+   "Shows the error a Mac developer got when the connection to this service was interrupted."
+  ],
+  [
+   "Shows error 4099, where the connection to this process's service was invalidated.",
+   "Shows error 4099, where the connection to this service was invalidated."
+  ],
+  [
+   "Covers a credential storage error and one user's workaround, which deletes saved Thread credentials in Keychain Access.",
+   "Covers a credential storage error and one user's workaround: deleting saved Thread credentials in Keychain Access."
+  ]
+ ]
+}

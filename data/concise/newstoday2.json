@@ -1,0 +1,65 @@
+{
+ "slug": "newstoday2",
+ "pairs": [
+  [
+   "Runs Apple's News widgets, which show top stories and chosen topics in Notification Center or on the desktop. It is a legitimate part of the News app.",
+   "Runs the Apple News widgets, which show top stories and chosen topics in Notification Center or on the desktop."
+  ],
+  [
+   "It is an app extension stored inside News.app, with the signing identifier com.apple.news.widget. It links Apple's WidgetKit and several private News frameworks. It has no launchd job of its own. Users report that it can run even when they never open News.",
+   "It is a legitimate app extension inside News.app, with the signing identifier com.apple.news.widget and no launchd job. It links WidgetKit and several private News frameworks, and users report that it can run even when they never open News."
+  ],
+  [
+   "A MacRumors thread about macOS 11 Big Sur already lists this process at the same path. No source was found for its first release.",
+   "A MacRumors thread about macOS 11 Big Sur lists it at the same path; no source was found for its first release."
+  ],
+  [
+   "No dedicated switch was found. To stop using the feature, Control-click the News widget in Notification Center and choose Remove Widget. Remove any News widget on the desktop too.",
+   "No dedicated switch was found. To stop using the feature, Control-click the News widget in Notification Center, choose Remove Widget, and remove any on the desktop."
+  ],
+  [
+   "Its entitlements allow outgoing network connections and use of iCloud (CloudKit). It probably uses them to fetch stories for the widgets. No source was found that lists the servers this process contacts.",
+   "Its entitlements allow outgoing connections and iCloud (CloudKit), probably to fetch stories. No source was found that lists the servers it contacts."
+  ],
+  [
+   "A News widget is present in Notification Center or on the desktop, even if you do not use the News app.",
+   "A News widget is in Notification Center or on the desktop, even if you do not use News."
+  ],
+  [
+   "The widget editor is opened. One user saw the News plug-ins start then, with no News widget installed.",
+   "The widget editor is opened; one user saw the News plug-ins start then with no News widget installed."
+  ],
+  [
+   "Remove every News widget. In Notification Center, Control-click the widget and choose Remove Widget. For the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "Remove every News widget. In Notification Center, Control-click it and choose Remove Widget; on the desktop, Control-click the wallpaper, choose Edit Widgets, then click its Remove button."
+  ],
+  [
+   "You lose headlines in those places. You can add the widget again later.",
+   "You lose headlines there, but can add the widget again."
+  ],
+  [
+   "Quit News, remove the News widgets, then quit NewsToday2 in Activity Monitor if it is still running.",
+   "Quit News, remove the News widgets, then quit NewsToday2 in Activity Monitor if it still runs."
+  ],
+  [
+   "The article does not say whether the process stays closed.",
+   "The article does not say whether it stays closed."
+  ],
+  [
+   "News widgets in Notification Center and on the desktop would probably stop updating or show no stories.",
+   "News widgets would probably stop updating or show no stories."
+  ],
+  [
+   "Walks through removing the News widgets and quitting the process, with reader comments.",
+   "Steps for removing the widgets and quitting the process, with reader comments."
+  ],
+  [
+   "A user describes when the News plug-ins start and return, and how newsd behaved after removing widgets.",
+   "A user describes when the News plug-ins start and return, and how newsd behaved after widget removal."
+  ],
+  [
+   "Users trace the process to News.app and discuss why it may run without a widget enabled.",
+   "Users trace it to News.app and discuss why it may run without a widget."
+  ]
+ ]
+}

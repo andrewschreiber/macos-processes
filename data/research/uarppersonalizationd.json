@@ -1,0 +1,27 @@
+{
+ "slug": "uarppersonalizationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Personalizes firmware packed in UARP SuperBinary files, for all audiences of Tatsu, according to its man page.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent and runs as the logged-in user. The Apple Wiki lists UARP asset types that carry accessory firmware, such as firmware for AirPods Max 2. So this process probably takes part in firmware updates for accessories. Its entitlements include one for completing UARP asset personalization and one for access to software update sign-on tokens, but Apple does not explain them publicly as far as we found.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Firmware updates for accessories that need personalized UARP firmware would probably not complete. No source that we found confirms this.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

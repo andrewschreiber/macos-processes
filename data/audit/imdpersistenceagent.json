@@ -1,0 +1,113 @@
+{
+ "slug": "imdpersistenceagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Messages in iCloud is syncing a large history. One user saw this process, imagent and cloudd busy together after upgrading to Sonoma, and said the sync took more than a week.",
+   "url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444",
+   "verdict": "supported",
+   "why": "The first post says IMDPersistenceAgent, imagent and cloudd run constantly at 35 - 105 %CPU after the Sonoma upgrade. The same user later says a large amount of unsynced Messages data took \"1wk+\" to sync.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Messages in iCloud is on and the Mac has many messages. A bug report on macOS 15.6.1 says the process then writes to chat.db often.",
+   "url": "https://github.com/openclaw/imsg/issues/126",
+   "verdict": "supported",
+   "why": "The issue lists macOS 15.6.1, a chat.db with about 93k messages, and \"iCloud Messages sync on (so IMDPersistenceAgent writes to chat.db frequently)\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the load began after an upgrade or after turning on Messages in iCloud, let the sync finish. Keep the Mac awake and online, and check whether older messages keep appearing. Risk: No data risk. The load can last for days, and it may not end if the sync is stuck.",
+   "url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444",
+   "verdict": "overstated",
+   "why": "The thread supports high activity for several days after a major update, and messages taking time to appear on each device. No post says to keep the Mac awake and online.",
+   "fix": "If the load began after an upgrade or after turning on Messages in iCloud, give the sync time to finish. It may take some time for all messages to appear on each device.",
+   "risk": "The load can last for days. One user said the sync took more than a week, and another could not get sync to work.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Turn off Messages in iCloud on this Mac: Messages > Settings > iMessage, open the iCloud sync settings, deselect Enable Messages in iCloud, then choose Disable This Device. A Sonoma user said this stopped the load. Risk: This Mac stops syncing messages and deletions with your other devices. Do not choose Disable All unless you want sync off on every device.",
+   "url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444",
+   "verdict": "overstated",
+   "why": "A Sonoma user says that unchecking Messages in the Cloud in the Messages settings stops the processes. The page does not give the menu path, Enable Messages in iCloud, Disable This Device or Disable All. It mentions loss of sync, but not deletions.",
+   "fix": "Turn off Messages in iCloud in the settings of the Messages app. A Sonoma user said this stopped the load.",
+   "risk": "You lose the syncing of iMessages across your devices.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Messages/chat.db: The SQLite database of Messages conversations that this process reads and writes. It holds private message content.",
+   "url": "https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge",
+   "verdict": "overstated",
+   "why": "The page says the process \"directly talks to the database\" at this path. It does not say that the process both reads and writes it.",
+   "fix": "~/Library/Messages/chat.db: The SQLite database of Messages chats that this process talks to directly.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Why my macOS Messages badge lied to me (and the one-line fix)\" (2026-04-30) is about this process (score 1/2). Explains how Messages, imagent and this process divide the work, and traces a wrong unread badge. Quote: IMDPersistenceAgent which directly talks to the database",
+   "url": "https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The post describes the three services and traces a wrong unread badge. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Messages in the Cloud eats my M1 MBP (Sonoma)\" (2023-11-17) is about this process (score 1/2). Users compare long Messages in iCloud syncs after moving to Sonoma, and what they tried. Quote: IMDPersistenceAgent, imagent and cloudd run constantly at 35 - 105 %CPU.",
+   "url": "https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444",
+   "verdict": "supported",
+   "why": "The date and quote match the first post. The thread discusses long syncs after Sonoma and what users tried. The process is one of three named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"watch/rpc silently stops detecting new messages after WAL checkpoint (sidecar rotation) on busy chat.db\" (2026-05-25) is about this process (score 0/2). Useful to developers who watch chat.db for changes while iCloud sync is on. Quote: iCloud Messages sync on (so IMDPersistenceAgent writes to chat.db frequently)",
+   "url": "https://github.com/openclaw/imsg/issues/126",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The issue is about detecting chat.db changes and mentions the process only once, in the environment section.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

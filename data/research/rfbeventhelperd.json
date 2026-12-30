@@ -1,0 +1,43 @@
+{
+ "slug": "rfbeventhelperd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A helper daemon for Apple's Screen Sharing app, which shows and controls another Mac's screen.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says only that the Screen Sharing app uses it and that it should not be run directly. launchd runs it as root. A TigerVNC developer found in 2021 that it imports the macOS event tap functions, which can intercept keyboard and mouse events. The same developer cites claims that Screen Sharing needs it to forward all key presses, but Apple does not document this.",
+ "features": [
+  "Screen Sharing app"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Screen Sharing app may stop forwarding some key presses to the other Mac. This rests on secondhand claims cited by a TigerVNC developer.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.cendio.com/show_bug.cgi?id=4660"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is not new: its man page is dated April 8, 2017, and a copy from macOS Mojave (10.14) is online.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bugzilla.cendio.com/show_bug.cgi?id=4660",
+   "title": "Bug 4660",
+   "site": "Cendio Bugzilla (TigerVNC)",
+   "date": "2021-12-22",
+   "adds": "A developer lists the event functions the helper imports and asks how it gets its privileges.",
+   "quote": "Several sources claim it has a background service called RFBEventHelper that is essential for this to work.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

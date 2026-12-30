@@ -1,0 +1,54 @@
+{
+ "slug": "mediaremoteuiservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws system Now Playing and media control screens on the Mac, on top of Apple's private MediaRemote framework.",
+ "summary_basis": "inferred",
+ "role": "We found no Apple description of this process. It links the NowPlayingUI, MediaRemote, MediaControl and SwiftUI frameworks, which points to an interface process rather than a playback engine. Its entitlements let it send media commands, control system volume, set the audio output device and post banners. One user's samples during music playback showed SwiftUI and NowPlayingUI drawing work and audio waveform threads inside it.",
+ "features": [
+  "Now Playing"
+ ],
+ "busy": [
+  {
+   "trigger": "Music playback. One user on macOS 27.3.1 saw it redraw repeatedly while an Electron music app played, which also raised WindowServer load and dropped frames.",
+   "basis": "reported",
+   "source_url": "https://github.com/any-listen/any-listen/issues/615"
+  },
+  {
+   "trigger": "Track changes. The same user measured a jump in its CPU time after a single track change.",
+   "basis": "reported",
+   "source_url": "https://github.com/any-listen/any-listen/issues/615"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the system Now Playing interface that it draws. No source confirms which screens would be missing.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/any-listen/any-listen/issues/615",
+   "title": "[Bug] macOS 播放音乐时触发 MediaRemoteUIService 与 WindowServer 占用飙升导致全局掉帧",
+   "site": "GitHub",
+   "date": "2026-12-28",
+   "adds": "In Chinese. Compares CPU and GPU load during and after the spike, with sample traces. No confirmed fix.",
+   "quote": "macOS 播放音乐时触发 MediaRemoteUIService 与 WindowServer 占用飙升导致全局掉帧",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

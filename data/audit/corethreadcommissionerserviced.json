@@ -1,0 +1,61 @@
+{
+ "slug": "corethreadcommissionerserviced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How to test application using Thread networking on MacOS?\" (2025) is about this process (score 1/2). Shows the error a Mac developer got when the connection to this process's service was interrupted. Quote: connection to service named com.apple.ThreadNetwork.xpc",
+   "url": "https://developer.apple.com/forums/thread/776089",
+   "verdict": "unreachable",
+   "why": "The page returned a browser verification screen, then HTTP 429 on every retry. The posts could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Thread Network API not working\" (2025) is about this process (score 1/2). Shows error 4099, where the connection to this process's service was invalidated. Quote: The connection to service with pid 414 named com.apple.ThreadNetwork.xpc was invalidated from this process.",
+   "url": "https://developer.apple.com/forums/thread/775559",
+   "verdict": "supported",
+   "why": "The 2025 thread contains the exact quote with Code=4099 and shows THClient calls failing. It covers the service in depth but does not name the process, and the description does not say it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Managing Thread network credentials\" (null) is about this process (score 1/2). Apple explains where Thread credentials are kept and when an app needs a person's consent to read them. Quote: Your app stores Thread network credentials in iCloud Keychain, where the system manages and protects them.",
+   "url": "https://developer.apple.com/documentation/threadnetwork/managing-thread-network-credentials.md",
+   "verdict": "supported",
+   "why": "The page contains the exact quote. It says retrieving preferred network credentials requires a person's consent, while retrieving your own credentials does not. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"THClient \"storeCredentials\" error: \"Can not store frozen credentials\"\" (2024-09) is about this process (score 1/2). Covers a credential storage error and one user's workaround, which deletes saved Thread credentials in Keychain Access. Quote: Can not store frozen credentials",
+   "url": "https://developer.apple.com/forums/thread/765080",
+   "verdict": "supported",
+   "why": "The September 2024 thread has the exact error text. One user's reply describes deleting the frozen Thread credentials in the Mac keychain app after showing invisible items. It does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

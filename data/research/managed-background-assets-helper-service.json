@@ -1,0 +1,113 @@
+{
+ "slug": "managed-background-assets-helper-service",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helps macOS fetch extra content, called asset packs, for apps that use Apple's Managed Background Assets feature. One developer's logs show it preparing the request for an app's download manifest.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private ManagedBackgroundAssets framework. In logs from a macOS 27.2.1 TestFlight app, it checks whether the app uses Apple hosting. It then asks the TestFlight extension, through the App Store daemon, for the URL request that fetches the download manifest. Apple says the managed feature handles downloads, updates and compression of asset packs for apps.",
+ "features": [
+  "Apps and games that download extra content as asset packs",
+  "App Store app installs and updates",
+  "TestFlight"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or game with managed asset packs is being installed. Essential packs download as part of the installation, and prefetch packs can continue after it.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2025/325/"
+  },
+  {
+   "trigger": "An app asks for an on-demand asset pack while you use it.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2025/325/"
+  },
+  {
+   "trigger": "The system updates asset packs that an app has already downloaded. This happens in the background.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2025/325/"
+  }
+ ],
+ "normal": "In one developer's macOS 27.2.1 logs, a download that resumed normally showed a trustd connection, then an Apple hosting message, then a manifest request. When progress events failed to arrive, only the trustd connection appeared.",
+ "fixes": [
+  {
+   "step": "If an app's content download shows no progress after a relaunch, quit the app and open it again. One developer on macOS 27.2.1 saw progress events sometimes start arriving after this.",
+   "risk": "It does not always work. Unsaved work in the app can be lost when you quit.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/859468"
+  },
+  {
+   "step": "For developers: if a Mac app ignores the URL set with xcrun ba-serve url-override, update to macOS 26.4 or later. An Apple engineer said the issue was resolved in 26.4 beta 3.",
+   "risk": "This is a full system update. It addresses local testing with a mock server, not App Store downloads.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/807154"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that rely on managed asset packs would probably fail to download or update their extra content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections. Logs show it preparing the request for an app's download manifest. Apple says asset packs come from Apple's servers or the developer's own server, and that all Background Assets downloads use HTTPS.",
+ "mdm": [],
+ "history": "Apple introduced the Managed Background Assets features at WWDC 2025, along with Apple hosting for asset packs. The older Background Assets framework dates from macOS 13. No source found says when this helper first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/859468",
+   "title": "statusUpdates Sometimes Emits No Events for an Already Scheduled Asset Pack Download",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Compares this helper's log lines in a working download and a silent one. No reply from Apple when read.",
+   "quote": "When the download resumes normally, the Managed Background Assets Helper Service logs the following sequence",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/807154",
+   "title": "Apple-hosted asset pack not found on macOS",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Covers the managed assets feature on Macs, with logs, diagnostic commands and an Apple engineer's confirmation of a fix.",
+   "quote": "We identified the issue, and it's now resolved in macOS 26.4 Tahoe beta 3.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2025/325/",
+   "title": "WWDC25 session 325 on Apple-Hosted Background Assets",
+   "site": "Apple Developer",
+   "date": "2025",
+   "adds": "Apple explains download policies, hosting, storage and local testing for the feature behind this helper.",
+   "quote": "the system automatically manages downloads, updates, compression, and more for your asset packs",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/tags/background-assets",
+   "title": "Background Assets",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Lists current threads on the feature, including an iOS report of helper connection errors on 74 devices.",
+   "quote": "Is it a known issue for the Helper Service not to proceed to the manifest request?",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "managedcorespotlightd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"com.apple.managedcorespotlightd\" (null) is about this process (score 2/2). Lists its launchd start behavior and default state, and explains how SIP limits launchd overrides. Quote: /System/Library/Frameworks/CoreServices.framework/.../Support/managedcorespotlightd",
+   "url": "https://inframac.run/services/com.apple.managedcorespotlightd",
+   "verdict": "supported",
+   "why": "The page is dedicated to this launchd service. It gives the program path (the quote only shortens the middle), says it starts on demand and is on by default, and explains that with SIP on launchd ignores overrides except for RemovableServices.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

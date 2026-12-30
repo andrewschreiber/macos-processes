@@ -1,0 +1,87 @@
+{
+ "slug": "ioupsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Run pmset -g ps in Terminal. It shows the status of batteries and UPS devices, so you can compare it with the display on the UPS. Risk: None. The command only reads status.",
+   "url": "https://keith.github.io/xcode-man-pages/pmset.1.html",
+   "verdict": "supported",
+   "why": "The pmset man page says -g ps / batt displays status of batteries and UPSs. It is a read-only display option.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "On a desktop Mac, open System Settings > Energy > UPS Options and check the shutdown conditions. The Mac shuts down when the first selected condition is met. Risk: A wrong threshold can shut the Mac down too early, or too late to finish before the UPS battery runs out.",
+   "url": "https://support.apple.com/guide/mac-help/mchlp2987/mac",
+   "verdict": "supported",
+   "why": "Apple's page gives System Settings > Energy > UPS Options on a desktop Mac and says the Mac shuts down when the first selected condition is met.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "If macOS does not see the UPS and apcupsd is installed, check for a conflict. The NUT project says apcupsd's default install blocks macOS from attaching, and that you must run apcupsd-uninstall and reboot. Risk: You lose apcupsd's monitoring and any shutdown rules set there. The advice may not fit current apcupsd or macOS versions.",
+   "url": "https://networkupstools.org/docs/man/macosx-ups.html",
+   "verdict": "overstated",
+   "why": "The page says apcupsd's default distribution installs a kernel extension that prevents Mac OS X from attaching to the UPS. The uninstall and reboot step is given as a requirement for using NUT's own macosx-ups driver, not as a general instruction.",
+   "fix": "If macOS does not see the UPS and apcupsd is installed, check for a conflict. NUT says apcupsd's default install adds a kernel extension that blocks macOS. To use NUT's driver, it says to run apcupsd-uninstall and reboot.",
+   "risk": "You lose apcupsd's monitoring and any shutdown rules set there. The advice may not fit current apcupsd or macOS versions.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist: Where pmset saves power settings. This is a system power management file, not one shown to belong to ioupsd itself.",
+   "url": "https://keith.github.io/xcode-man-pages/pmset.1.html",
+   "verdict": "supported",
+   "why": "The pmset man page lists this plist path in its FILES section, and the claim says it is not shown to belong to ioupsd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ioupsd crashing + UPS shutdown not working\" (null) is about this process (score 2/2). A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS connected by USB. Quote: Since I plugged in my CyberPower CP1500PFCLCD to the USB port of my 7,1, I'm seeing 2-4 of these every day",
+   "url": "https://forums.macrumors.com/threads/ioupsd-crashing-ups-shutdown-not-working.2240720/",
+   "verdict": "unreachable",
+   "why": "The MacRumors forum returned HTTP 403 on two attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"IOUPSD(8) System Manager's Manual\" (2005-10-25) is about this process (score 2/2). Web copy of Apple's man page, with links to related tools. Quote: PowerManagement's configd plugin automatically launches ioupsd whenever a UPS is connected to the system.",
+   "url": "https://keith.github.io/xcode-man-pages/ioupsd.8.html",
+   "verdict": "supported",
+   "why": "The page is the ioupsd man page dated October 25, 2005. It contains the quoted sentence and refers to pmset(1) and upsshutdown(8).",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "liquiddetectiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks the Mac's USB-C ports for liquid and collects liquid detection analytics from each port. Apple's name for it is Liquid Detection and Corrosion Mitigation Daemon.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root. Howard Oakley of The Eclectic Light Company ties it to the liquid alert on recent Mac laptops, and saw it check a port when a cable was connected. He reports that it runs on all Macs with macOS Sequoia, but only some recent laptops have the sensors. On a desktop Mac, its log said that LDCM is not supported on the device.",
+ "features": [
+  "Liquid detection alert on MacBook Neo, MacBook Air and MacBook Pro",
+  "USB-C ports"
+ ],
+ "busy": [
+  {
+   "trigger": "A cable is connected to a USB-C port on a laptop with liquid sensors. The logged check was very short.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/"
+  }
+ ],
+ "normal": "On a laptop with sensors, log entries that start with LDCM after you connect a cable are normal. Wet: 0 and liquidDetected: 0 appeared in a check that raised no alert. On a desktop Mac, the message \\\"LDCM is not supported on this device\\\" is expected.",
+ "fixes": [
+  {
+   "step": "If the liquid alert appears and the Mac or accessory is wet, unplug the cable at both ends, shut down, and disconnect all power. Wait at least a day, check that the port looks dry, then try again.",
+   "risk": "The Mac is out of use while it dries. Do not use heat, compressed air, swabs or rice. Charging through a wet port can corrode the pins and cause permanent damage.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-tm/120854"
+  },
+  {
+   "step": "If nothing is wet and the alert appears with one specific cable or accessory, stop using that item and contact its maker. If it appears with an Apple USB-C cable or accessory, contact Apple Support.",
+   "risk": "No risk to data. Do not assume a false alarm before you check that the port is dry.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-tm/120854"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the liquid alert on supported laptops, so a wet USB-C port could go unnoticed.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Collection of liquid detection analytics from the USB-C ports.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "No direct connections are known. The Eclectic Light Company saw no attempt to reach a remote site during liquid checks on a MacBook Pro. The author could not rule out that results are sent later with other analytics data.",
+ "mdm": [],
+ "history": "First reported in macOS Sonoma 14.1, in 2023. Early reports said that it only collected analytics. Apple documents the user alert for supported laptops with macOS Sequoia or later.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/03/16/last-week-on-my-mac-the-myth-of-liquid-detection/",
+   "title": "Last Week on My Mac: The myth of liquid detection",
+   "site": "The Eclectic Light Company",
+   "date": "2025-03-16",
+   "adds": "Tests the claim that the daemon reports liquid damage to Apple, using logs from a laptop and a desktop Mac.",
+   "quote": "there was absolutely no evidence that the results of liquiddetectiond went beyond the confines of my Mac.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/",
+   "title": "USB ports on Apple Silicon Macs: Accessory Security and liquid detection",
+   "site": "The Eclectic Light Company",
+   "date": "2025-03-13",
+   "adds": "Shows the log entries of a port check, with timing, and explains them alongside accessory security.",
+   "quote": "The surprise feature is liquid detection, in the liquiddetectiond service and LDCM.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-tm/120854",
+   "title": "If you see a liquid-detection alert on your MacBook Neo, MacBook Air, or MacBook Pro",
+   "site": "Apple Support",
+   "date": "2026-11-05",
+   "adds": "Apple's list of supported laptops and full drying steps. It covers the alert and is not about the daemon by name.",
+   "quote": "If you see a liquid-detection alert on your MacBook Neo, MacBook Air, or MacBook Pro",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2023/11/03/macs-liquids-detected-in-usb-c-ports/",
+   "title": "Macs liquids detected in USB-C ports",
+   "site": "9to5Mac",
+   "date": "2023-11-03",
+   "adds": "The early report on the daemon, and the source of the disputed claim about repair eligibility.",
+   "quote": "includes a new system daemon named “liquiddetectiond,”",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2024/01/09/mac-liquid-detection/",
+   "title": "Mac Liquid Detection",
+   "site": "Michael Tsai",
+   "date": "2024-01-09",
+   "adds": "Quotes the first report, with a reader comment that argues for an electrical safety purpose.",
+   "quote": "a new system daemon named “liquiddetectiond,”",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

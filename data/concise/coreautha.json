@@ -1,0 +1,21 @@
+{
+ "slug": "coreautha",
+ "pairs": [
+  [
+   "Provides the user interface for LocalAuthentication, the macOS framework that apps use to confirm your identity with Touch ID or a password.",
+   "Shows the interface for LocalAuthentication, the framework apps use to confirm your identity with Touch ID or a password."
+  ],
+  [
+   "The man page that ships with macOS 27.3 is dated February 15, 2017.",
+   "Its man page in macOS 27.3 is dated February 15, 2017."
+  ],
+  [
+   "It is handling an authentication request. A 2024 log shows the process closing its dialog, releasing its Touch ID assertion, and cleaning up when the client is gone.",
+   "It is handling an authentication request. A 2024 log shows it closing its dialog, releasing its Touch ID assertion, and cleaning up when the client is gone."
+  ],
+  [
+   "Touch ID and password dialogs that apps request through LocalAuthentication would probably not appear, so those requests could not be approved on screen.",
+   "Touch ID and password dialogs requested through LocalAuthentication would probably not appear, so those requests could not be approved on screen."
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "com.apple.mobileasset.downloadservice.builtin",
+ "pairs": [
+  [
+   "Probably does the downloading for mobileassetd, the macOS service that fetches system assets such as Apple Intelligence models, Siri voices and software update parts.",
+   "Probably downloads for mobileassetd, which fetches macOS system assets such as Apple Intelligence models, Siri voices and software update parts."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileAssetDaemon framework. Log excerpts from a macOS 27.3 update show it starting download tasks and reporting their progress. In that case nsurlsessiond made the network connections and retried them. Its entitlements cover the protected MobileAsset storage, and it links Apple's streaming unzip frameworks, so it probably also unpacks what it downloads.",
+   "This XPC service sits inside Apple's private MobileAssetDaemon framework. It has entitlements for the protected MobileAsset storage and links Apple's streaming unzip frameworks, so it probably also unpacks what it downloads."
+  ],
+  [
+   "A diagnostic report from October 4, 2026 shows it running as root on macOS 27.0.1. We found no source that says when it first appeared.",
+   "A diagnostic report from October 4, 2026 shows it running as root on macOS 27.0.1. We found no source for its first appearance."
+  ],
+  [
+   "In one reported case, repeated \\\"[Progress]: Stalled\\\" log lines from this service, with a Software Update total that did not move for over 31 minutes, meant a blocked download. After the block was removed, staging finished in about 15 minutes.",
+   "In one reported case, repeated \\\"[Progress]: Stalled\\\" log lines and a Software Update total stuck for over 31 minutes meant a blocked download. Once unblocked, staging finished in about 15 minutes."
+  ],
+  [
+   "A macOS update is downloading. Apple Intelligence models can be staged as part of the update.",
+   "A macOS update is downloading, which can include staging Apple Intelligence models."
+  ],
+  [
+   "A configuration profile points model downloads at a dead address. The service then logs a stalled download again and again while the system retries.",
+   "A configuration profile points model downloads at a dead address, so the service repeatedly logs a stalled download while the system retries."
+  ],
+  [
+   "A fresh macOS virtual machine is still fetching system assets through mobileassetd, such as Siri text-to-speech data.",
+   "A fresh macOS virtual machine is still fetching system assets, such as Siri text-to-speech data."
+  ],
+  [
+   "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove that profile in Device Management, restart the Mac, then update again. In one report, removal without the restart left the download stuck.",
+   "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove it in Device Management, restart the Mac, then update again. In one report, skipping the restart left the download stuck."
+  ],
+  [
+   "The blocked models can download again and take up disk space. On a managed Mac, ask the administrator before you remove a profile.",
+   "Blocked models can download again and use disk space. On a managed Mac, ask the administrator first."
+  ],
+  [
+   "If the block came from RemoveMacAI before 1.3.4, update the tool, run \"removemacai off\" again and approve the new profile at least 3 hours before updating macOS. The older workaround was \"removemacai revert\", restart, update, then \"removemacai off\".",
+   "If RemoveMacAI before 1.3.4 set the block, update it, run \"removemacai off\" again and approve the new profile at least 3 hours before updating macOS. The older workaround was \"removemacai revert\", restart, update, then \"removemacai off\"."
+  ],
+  [
+   "After a revert, macOS may download the removed models again. Running \"removemacai off\" after the update removes them.",
+   "After a revert, macOS may download the removed models again; \"removemacai off\" after the update removes them."
+  ],
+  [
+   "Downloads of models, voices and other assets that macOS features need, if you block mobileassetd, which this helper downloads for.",
+   "Blocking mobileassetd stops downloads of models, voices and other assets that macOS features need."
+  ],
+  [
+   "macOS updates can stall when the model downloads that they stage cannot reach their server.",
+   "macOS updates can stall when their staged model downloads cannot reach the server."
+  ],
+  [
+   "Holds downloaded system assets. One example is com_apple_MobileAsset_UAF_Siri_TextToSpeech.",
+   "Holds downloaded system assets, for example com_apple_MobileAsset_UAF_Siri_TextToSpeech."
+  ],
+  [
+   "Log timeline of a stalled macOS 27.3 update, with the cause and what got it moving again.",
+   "Log timeline of a stalled macOS 27.3 update, with cause and fix."
+  ],
+  [
+   "A network monitor vendor's view of what the parent service downloads and what blocking it stops.",
+   "A network monitor vendor on what the parent service downloads and what blocking it stops."
+  ]
+ ]
+}

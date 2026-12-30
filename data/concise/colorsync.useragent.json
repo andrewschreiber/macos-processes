@@ -1,0 +1,77 @@
+{
+ "slug": "colorsync.useragent",
+ "pairs": [
+  [
+   "Per-user background agent for ColorSync, the macOS color management system. One bug report shows apps asking it for the list of installed color profiles.",
+   "Per-user background agent for ColorSync, the macOS color management system, reported to give apps the installed color profile list."
+  ],
+  [
+   "Apple's man page says only that it provides services for the ColorSync framework, has no options and should not be run manually. launchd runs it as the logged-in user, and it offers the Mach service com.apple.colorsync.useragent. A spindump described in a BetterDisplay bug report shows apps waiting for it to return the installed profile list. User reports often name it together with colorsyncd and colorsync.displayservices.",
+   "Apple's man page says only that it provides services for the ColorSync framework, has no options and should not be run manually. launchd runs it with the Mach service com.apple.colorsync.useragent, and user reports often name it together with colorsyncd and colorsync.displayservices."
+  ],
+  [
+   "Turning on a second virtual display in BetterDisplay. One user on macOS 26.3.1 saw very high CPU use in this agent and colorsyncd. The developer could not reproduce it.",
+   "Turning on a second virtual display in BetterDisplay: one user on macOS 26.3.1 saw very high CPU use here and in colorsyncd, which the developer could not reproduce."
+  ],
+  [
+   "Software that creates virtual displays with a new identity on every launch. macOS saves a new profile each time, and the ColorSync processes reread the growing set.",
+   "Software that creates virtual displays with a new identity on every launch: macOS saves a new profile each time, and the ColorSync processes reread them all."
+  ],
+  [
+   "An HDMI monitor that is switched off but still plugged in. One project found that this made ColorSync rewrite display profiles in a loop, in a folder this agent watches.",
+   "An HDMI monitor that is switched off but still plugged in. One project found that ColorSync then rewrote display profiles in a loop, in a folder this agent watches."
+  ],
+  [
+   "If you develop software that creates virtual displays, build each serial number from the display's size and slot, not the process ID. macOS then does not see a new monitor on every launch.",
+   "If you develop virtual display software, build each serial number from the display's size and slot, not the process ID, so macOS does not see a new monitor on every launch."
+  ],
+  [
+   "Profiles that were already written stay on disk. The author says they are owned by root and must be deleted by hand.",
+   "Existing profiles stay on disk; the author says they are owned by root and must be deleted by hand."
+  ],
+  [
+   "For a profile rewrite loop, one project deleted the ColorSync display registry, /Library/Caches/ColorSync/com.apple.colorsync.devices. It says a reboot and deleting profiles had not stopped the loop.",
+   "For a profile rewrite loop, one project deleted the display registry, /Library/Caches/ColorSync/com.apple.colorsync.devices, after a reboot and deleting profiles had not helped."
+  ],
+  [
+   "This is one project's finding, not Apple advice. The page does not discuss side effects, so back up the file first.",
+   "One project's finding, not Apple advice. Side effects are not discussed, so back up the file first."
+  ],
+  [
+   "One user stopped a hang with virtual displays by disabling both colorsyncd and this agent with launchctl disable. The user called it a temporary fix.",
+   "One user stopped a hang with virtual displays by disabling both colorsyncd and this agent with launchctl disable, calling it a temporary fix."
+  ],
+  [
+   "Not supported by Apple. The user suspected that apps that rely on ColorSync might have issues. BetterDisplay then used a system default profile.",
+   "Not supported by Apple. The user suspected that apps that rely on ColorSync might have issues."
+  ],
+  [
+   "Apps that ask for the list of installed color profiles can freeze when the agent does not answer. A spindump showed BetterDisplay, Activity Monitor and CleanShot X waiting on it.",
+   "Apps that ask for the profile list can freeze when the agent does not answer. A spindump showed BetterDisplay, Activity Monitor and CleanShot X waiting on it."
+  ],
+  [
+   "With this agent and colorsyncd both disabled, one user saw BetterDisplay use a system default profile. The user reported no other problems.",
+   "With this agent and colorsyncd both disabled, one user saw BetterDisplay use a system default profile but reported no other problems."
+  ],
+  [
+   "ColorSync profiles installed for the current user.",
+   "Profiles installed for the current user."
+  ],
+  [
+   "ColorSync profiles installed for everyone on the Mac.",
+   "Profiles installed for everyone on the Mac."
+  ],
+  [
+   "Registry of displays known to ColorSync, according to one project. Shared ColorSync data, not specific to this agent.",
+   "Registry of displays known to ColorSync, according to one project; not specific to this agent."
+  ],
+  [
+   "Full setup details, reproduction steps, developer replies and reports from other users.",
+   "Setup details, reproduction steps, developer replies and other user reports."
+  ],
+  [
+   "Explains how the ColorSync processes can keep triggering each other, and how to spot it.",
+   "How the ColorSync processes can keep triggering each other, and how to spot it."
+  ]
+ ]
+}

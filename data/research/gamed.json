@@ -1,0 +1,148 @@
+{
+ "slug": "gamed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Game Center in the background: sign-in, player profile, friends, achievements, leaderboards, invitations and multiplayer matchmaking for games that use Apple's GameKit.",
+ "summary_basis": "reported",
+ "role": "gamed is a launchd agent that runs as the logged-in user. It offers its service to other processes under the name com.apple.gamed. It also has Mach services for Apple push notifications and for Game Center notifications, so it can be started on demand when no game is open. Its entitlements cover iCloud, Apple Account and contacts access.",
+ "features": [
+  "Game Center",
+  "Apple Games app",
+  "Games that use GameKit",
+  "Game Center friends and invitations",
+  "Achievements and leaderboards"
+ ],
+ "busy": [
+  {
+   "trigger": "Signing in to Game Center or verifying the account.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/gamed/"
+  },
+  {
+   "trigger": "Opening profiles or friend lists, and reading or submitting scores and achievements.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/gamed/"
+  },
+  {
+   "trigger": "Handling challenges and invitations, finding matches and joining multiplayer sessions.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/gamed/"
+  },
+  {
+   "trigger": "Repeated outgoing connection attempts, reported by Little Snitch users on OS X Mavericks. This is an old report.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/5497151"
+  }
+ ],
+ "normal": "It is launched on demand, so it can run when no game is open. One network monitoring site notes that no normal traffic range has been published for it.",
+ "fixes": [
+  {
+   "step": "If you do not use Game Center, open System Settings, click Game Center in the sidebar, scroll down and click Sign Out.",
+   "risk": "Games lose Game Center features such as friends, invitations and achievements until you sign in again. The process may still start.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/games/mchle962c097/mac"
+  },
+  {
+   "step": "If you want to stay signed in but do not want nearby invitations, turn off Nearby Players in System Settings > Game Center.",
+   "risk": "Nearby players in the same game can no longer invite you over Wi-Fi or Bluetooth. No source shows that this lowers the load of gamed.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/games/mchle962c097/mac"
+  }
+ ],
+ "setting": "System Settings > Game Center > Sign Out",
+ "breaks": [
+  {
+   "what": "Blocking its connections in a firewall can break Game Center authentication, sync, notifications, invitations and matchmaking.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/gamed/"
+  },
+  {
+   "what": "Games that rely on Game Center probably cannot sign the player in or record achievements and scores.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Reported to connect to Apple's Game Center and GameKit servers, Apple Account authentication and the Apple Push Notification service. Some of the traffic may appear under apsd or nsurlsessiond. The source says Apple has not published a complete host list.",
+ "mdm": [
+  {
+   "key": "allowGameCenter",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system disables Game Center. macOS 10.13 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowMultiplayerGaming",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system prohibits multiplayer gaming. macOS 10.13 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowAddingGameCenterFriends",
+   "effect": "In the com.apple.applicationaccess payload. If false, the system prohibits adding friends to Game Center. macOS 10.13 and later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Users were already asking about gamed in OS X Mavericks, when it was part of GameKit.framework. On macOS 27.3 it is at /usr/libexec/gamed.",
+ "cves": [
+  {
+   "id": "CVE-2026-132445",
+   "component": "Game Center",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132441",
+   "component": "Game Center",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2021-30895",
+   "component": "Game Center",
+   "impact": "A malicious application may be able to access information about a user's contacts",
+   "fixed_in": "macOS Monterey 12.0.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103236"
+  },
+  {
+   "id": "CVE-2021-30896",
+   "component": "Game Center",
+   "impact": "A malicious application may be able to read user's gameplay data",
+   "fixed_in": "macOS Monterey 12.0.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103236"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bytetally.app/en/process/gamed/",
+   "title": "gamed on Mac: Network Use and Game Center",
+   "site": "bytetally.app",
+   "date": "2026-08-08",
+   "adds": "Lists the reasons for its network traffic and how to measure it. Published by the maker of a network monitor.",
+   "quote": "Apple has not published a complete list of hostnames or endpoints used by gamed",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2021/10/13/apple-patches-zero-day-flaw-in-ios-15/",
+   "title": "Apple patches zero-day flaw in iOS 15, but without crediting outspoken researcher",
+   "site": "9to5mac.com",
+   "date": "2021-10-13",
+   "adds": "Background on the 2021 gamed flaw and its disclosure. It covers iOS, not macOS.",
+   "quote": "Apple has patched the gamed zero-day he discovered in the iOS 15.0.2 security update without crediting him",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

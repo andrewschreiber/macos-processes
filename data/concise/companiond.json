@@ -1,0 +1,17 @@
+{
+ "slug": "companiond",
+ "pairs": [
+  [
+   "Apple's Companion Services daemon. It lets the Mac interact with companion devices. Apple's man page does not say which devices or features it covers.",
+   "Apple's Companion Services daemon lets the Mac interact with companion devices; its man page does not say which devices or features."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the com.apple.CompanionServices and com.apple.DistributedTimers services to other software. The second service, together with the DistributedTimersDaemon framework, suggests that it also handles timers shared between devices. Its entitlements cover HomeKit, iCloud, Find My location, app launching and proxied sign-in requests. They show what it may access, not what it does at any given moment.",
+   "This launchd agent runs as the logged-in user and offers com.apple.CompanionServices and com.apple.DistributedTimers, which, with the DistributedTimersDaemon framework, suggests that it also handles timers shared between devices. Its entitlements, which show possible access rather than actual activity, cover HomeKit, iCloud, Find My location, app launching and proxied sign-in requests."
+  ],
+  [
+   "Its entitlements allow Apple push notifications, iCloud (CloudKit), Apple's device messaging service (IDS) and Rapport, Apple's framework for links between devices. This is inferred from entitlements and frameworks. No source found lists the servers it contacts.",
+   "Its entitlements and frameworks suggest use of Apple push notifications, iCloud (CloudKit), Apple's device messaging service (IDS) and Rapport, Apple's framework for links between devices. No source found lists the servers it contacts."
+  ]
+ ]
+}

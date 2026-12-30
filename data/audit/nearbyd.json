@@ -1,0 +1,48 @@
+{
+ "slug": "nearbyd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Automatic detection and pairing of AirPods, AirDrop, and the search for AirTags are said to rely on it. The source gives no test on a Mac.",
+   "url": "https://www.sir-apfelot.de/nearbyd-prozess-mac-63984/",
+   "verdict": "supported",
+   "why": "The article says nearbyd enables automatic detection and pairing of AirPods and is involved in AirDrop and the search for AirTags. It reports no test.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Wibbly Wobbly, Timey Wimey: What's Really Inside Apple's U1 Chip (talk transcript)\" (2021) is about this process (score 1/2). Researchers explain how the daemon drives the U1 chip and takes part in AirDrop. The transcript does not mention macOS. Quote: So the NearbyD initializes the U1 chip and whitelists the Ultra Wideband MAC addresses.",
+   "url": "https://media.defcon.org/DEF%20CON%2029/DEF%20CON%2029%20video%20and%20slides/DEF%20CON%2029%20video%20and%20slides%20captions/DEF%20CON%2029%20-%20Jiska%20Alexander%20Heinrich%20-%20Wibbly%20Wobbly,%20Timey%20Wimey%20-%20Whats%20Really%20Inside%20Apples%20U1%20Chip.eng.text",
+   "verdict": "supported",
+   "why": "The quote is in the transcript. It describes the daemon initializing and commanding the U1 chip and its part in AirDrop ranging. No mention of macOS was found.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Was ist der nearbyd Prozess unter macOS auf dem Apple Mac?\" (2024-12-27) is about this process (score 2/2). A German explainer for Mac users who noticed nearbyd in Activity Monitor. Quote: Der nearbyd ist seit macOS 10.14 auf dem Mac und seit iOS 12 auf dem iPhone und iPad im Einsatz.",
+   "url": "https://www.sir-apfelot.de/nearbyd-prozess-mac-63984/",
+   "verdict": "supported",
+   "why": "The article, dated 27 December 2024, is a German explainer entirely about nearbyd on the Mac, and the quote is verbatim.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

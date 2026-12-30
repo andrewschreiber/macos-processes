@@ -1,0 +1,61 @@
+{
+ "slug": "systemstats",
+ "pairs": [
+  [
+   "Collects and summarizes statistics about system power usage. It is both a command-line tool and a background daemon.",
+   "Command-line tool and background daemon that collects and summarizes system power usage statistics."
+  ],
+  [
+   "Two launchd daemons use it, and both run as root. The analysis job starts at load and is kept alive, and there is a separate daily job. Apple's man page covers only the command, not the daemons. A forensic tool's documentation says the data under /var/db/systemstats can include process execution activity and resource usage.",
+   "Two launchd daemons run it as root: an analysis job that starts at load and is kept alive, and a daily job. A forensic tool's documentation says the data under /var/db/systemstats can include process execution activity and resource usage."
+  ],
+  [
+   "Some users saw its memory use keep growing on macOS 12.3 and later. One user still saw it on 13.1. The cause was not confirmed.",
+   "Some users saw its memory use keep growing on macOS 12.3 and later, one still on 13.1; the cause was not confirmed."
+  ],
+  [
+   "A 2014 article says that viewing energy usage in the battery menu starts it on MacBooks. It also describes cases of constant high CPU use with no clear reason.",
+   "A 2014 article says viewing energy usage in the battery menu starts it on MacBooks, and describes constant high CPU use with no clear reason."
+  ],
+  [
+   "Quit the systemstats process in Activity Monitor, or run: sudo killall systemstats",
+   "Quit it in Activity Monitor, or run: sudo killall systemstats"
+  ],
+  [
+   "The problem can return. One user on OS X 10.9.2 said that killing it periodically was the only workaround.",
+   "The problem can return; one user on OS X 10.9.2 said killing it periodically was the only workaround."
+  ],
+  [
+   "Run systemstats --list-files to see how many database files it keeps. Some users with runaway memory use then removed old files from /private/var/db/systemstats.",
+   "Run systemstats --list-files to count its database files. Some users with runaway memory use then removed old files from /private/var/db/systemstats."
+  ],
+  [
+   "Removing files deletes recorded usage history, which may matter in an investigation. One user got only about 24 hours of normal behavior. Back up first.",
+   "Deletes recorded usage history, which may matter in an investigation; back up first. One user got only about 24 hours of normal behavior."
+  ],
+  [
+   "New power and usage statistics would probably not be recorded, so the systemstats command would have less to report.",
+   "New power and usage statistics would probably not be recorded, leaving the systemstats command less to report."
+  ],
+  [
+   "Binary .stats files that contain Protobuf data. Sample file names include a UUID and a category such as coalitions.",
+   "Binary .stats files containing Protobuf data; sample names include a UUID and a category such as coalitions."
+  ],
+  [
+   "Shows sample records parsed from the stats files, and explains the limits of parsing them.",
+   "Shows sample records parsed from the stats files and explains parsing limits."
+  ],
+  [
+   "Several users compare memory growth across Macs and macOS versions, and report how long workarounds lasted.",
+   "Several users compare memory growth across Macs and macOS versions, and how long workarounds lasted."
+  ],
+  [
+   "Covers the old high CPU problem. Comments describe different triggers and results. It advises against unloading the daemons.",
+   "Covers the old high CPU problem, with varying triggers and results in comments, and advises against unloading the daemons."
+  ],
+  [
+   "Explains the Energy tab in Activity Monitor and where systemstats fits behind it.",
+   "Explains Activity Monitor's Energy tab and how systemstats fits behind it."
+  ]
+ ]
+}

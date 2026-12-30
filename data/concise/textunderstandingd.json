@@ -1,0 +1,37 @@
+{
+ "slug": "textunderstandingd",
+ "pairs": [
+  [
+   "Runs Text Understanding, the macOS service that processes the content of documents. Apple's man page says only that much.",
+   "Runs Text Understanding, which processes the content of documents; Apple's man page says only that much."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its launchd job registers services for document understanding, document updates, Smart Replies inference and Spotlight index updates. Its entitlements cover Mail and Messages storage, calendars and Apple's on-device model services. This suggests that it reads personal text to feed suggestions, but Apple does not describe those details.",
+   "This launchd agent runs as the logged-in user and registers services for document understanding, document updates, Smart Replies inference and Spotlight index updates. Its entitlements cover Mail and Messages storage, calendars and Apple's on-device model services, which suggests that it reads personal text to feed suggestions, but Apple does not describe those details."
+  ],
+  [
+   "Its man page is dated October 8, 2024. An Apple Community thread discusses it on macOS 15.4.",
+   "Its man page is dated October 8, 2024."
+  ],
+  [
+   "It has the entitlement to open outgoing network connections and one related to Private Cloud Compute rate limits. No source found shows which servers it contacts or what it sends.",
+   "Its entitlements cover outgoing connections and Private Cloud Compute rate limits, but no source found shows which servers it contacts or what it sends."
+  ],
+  [
+   "Probably new or changed items in the Spotlight index. Its launchd job registers both a direct and a scheduled Spotlight receiver.",
+   "Probably new or changed Spotlight index items, as its launchd job registers a direct and a scheduled Spotlight receiver."
+  ],
+  [
+   "Probably Smart Reply suggestions, because the process hosts a Smart Replies inference service. No source found confirms the effect.",
+   "Probably Smart Reply suggestions, though no source found confirms it."
+  ],
+  [
+   "One user's report of seeing it in Activity Monitor after updating to macOS 27.",
+   "One user saw it in Activity Monitor after updating to macOS 27."
+  ],
+  [
+   "Web copy of Apple's short man page, the only Apple description found.",
+   "Web copy of the man page, the only Apple description found."
+  ]
+ ]
+}

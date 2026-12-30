@@ -1,0 +1,194 @@
+{
+ "slug": "mds_stores",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Part of Spotlight. It compresses text that Spotlight extracts from files and adds it to the search index kept on each volume.",
+ "summary_basis": "reported",
+ "role": "When a file is created or changed, mdworker processes extract its content. mds_stores then compresses that text and writes it to the index of the volume that holds the file. It works alongside the mds daemon. launchd defines two jobs for it, com.apple.metadata.mds.index and a separate read-only one, com.apple.metadata.mds.index.readonly.",
+ "features": [
+  "Spotlight search",
+  "System Settings > Spotlight",
+  "Search Privacy list"
+ ],
+ "busy": [
+  {
+   "trigger": "First indexing of a Mac or disk. Apple says this can take hours or even days, depending on the amount of data. Later updates are much faster.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/102321"
+  },
+  {
+   "trigger": "New or changed files. Their text is compressed and added to the index within seconds.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/"
+  },
+  {
+   "trigger": "Login on a Mac that is shut down daily. Extensive indexing and index maintenance run shortly afterward.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/"
+  },
+  {
+   "trigger": "Connected Time Machine backup disks. This was a common cause after backups moved to APFS, and was reported as largely resolved in macOS Ventura.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/"
+  },
+  {
+   "trigger": "A forced rebuild of the Spotlight index. Rebuilding every volume can take many hours or days.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/"
+  }
+ ],
+ "normal": "Heavy work during first indexing or a rebuild is expected and can last hours or days. A long session alone does not mean the index is damaged. In a test on macOS 27.0.1, indexing a few small new files ended within about seven seconds.",
+ "fixes": [
+  {
+   "step": "Let indexing finish. Leave the Mac idle, connected to power and online, which Apple says speeds up indexing.",
+   "risk": "No data risk. It can take hours or days, and search results may be incomplete until it ends.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/102321"
+  },
+  {
+   "step": "Shut down and disconnect all external disks, above all Time Machine disks. Start up, wait five minutes, then check mds_stores in Activity Monitor. Reconnect disks one at a time.",
+   "risk": "Time Machine cannot back up to a disk while it is disconnected.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/"
+  },
+  {
+   "step": "Reindex one disk or folder. Add it to System Settings > Spotlight > Search Privacy, wait a few seconds, remove it, click Done, then quit System Settings.",
+   "risk": "Spotlight cannot fully search that location until reindexing ends. The work starts over, so activity rises first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/102321"
+  },
+  {
+   "step": "If the index is known to be damaged, run sudo mdutil -E / in Terminal to erase and rebuild it.",
+   "risk": "Erases the existing index. Search is incomplete during the rebuild, which can take hours. A malformed file that crashes an importer can cause the same failure again.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/"
+  }
+ ],
+ "setting": "To exclude a disk or folder: System Settings > Spotlight > Search Privacy. To turn indexing off for a volume: sudo mdutil -i off /Volumes/NAME. Use -i on to turn it back on.",
+ "breaks": [
+  {
+   "what": "New and changed files would probably not be added to the Spotlight index, so searches by content would miss them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Interrupting Spotlight's routine maintenance may affect search results.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/"
+  }
+ ],
+ "files": [
+  {
+   "path": ".Spotlight-V100",
+   "note": "Hidden folder at the root of each indexed volume. It holds that volume's Spotlight index.",
+   "source_url": "https://eclecticlight.co/2026/07/04/spotlight-and-core-spotlight-are-different/"
+  },
+  {
+   "path": ".Spotlight-V100/Store-V2",
+   "note": "The index store itself, in a subfolder named with a UUID. It includes store.db, which uses a proprietary format.",
+   "source_url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/"
+  },
+  {
+   "path": ".Spotlight-V100/VolumeConfiguration.plist",
+   "note": "Index settings for the volume, including exclusions, options and the list of stores.",
+   "source_url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-43333",
+   "component": "Spotlight",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ae/125110"
+  },
+  {
+   "id": "CVE-2025-24197",
+   "component": "Spotlight",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ae/125110"
+  },
+  {
+   "id": "CVE-2025-46306",
+   "component": "Spotlight",
+   "impact": "Processing a maliciously crafted Keynote file may disclose memory contents",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ae/125110"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/",
+   "title": "Spotlight problems: mds_stores and mdworker in trouble",
+   "site": "The Eclectic Light Company",
+   "date": "2022-12-08",
+   "adds": "Ordered troubleshooting steps for high CPU, with log examples of crashing importers.",
+   "quote": "mds_stores or an mdworker process have taken over your Mac",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/",
+   "title": "How Spotlight indexes in Golden Gate",
+   "site": "The Eclectic Light Company",
+   "date": "2026-10-20",
+   "adds": "Log timeline of indexing on macOS 27.0.1, from file creation to final compression.",
+   "quote": "mds_stores reported compressing indexed data from then until 7.974 seconds.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/",
+   "title": "In the background: Spotlight indexing",
+   "site": "The Eclectic Light Company",
+   "date": "2026-02-10",
+   "adds": "Shows when indexing and maintenance run, including the busy period after login.",
+   "quote": "Text extracted from the files is then compressed by mds_stores before adding it to that volume's Spotlight indexes",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/",
+   "title": "When and how to rebuild Spotlight indexes",
+   "site": "The Eclectic Light Company",
+   "date": "2024-11-19",
+   "adds": "Explains when a rebuild helps and why forcing one often makes the wait longer.",
+   "quote": "The only indication for rebuilding Spotlight indexes on a volume is when they are known to be damaged or corrupted.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2026/05/29/fix-mds_stores-on-mac-using-excess-memory-cpu/",
+   "title": "Fix mds_stores on Mac Using Excess Memory & CPU",
+   "site": "OSXDaily",
+   "date": "2026-05-29",
+   "adds": "One case of very high memory use, with simple workarounds that avoid Terminal.",
+   "quote": "mds_stores has suddenly taken up 12GB of physical memory, swapped 20GB of virtual memory, is taking up 100% CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

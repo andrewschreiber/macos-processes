@@ -1,0 +1,65 @@
+{
+ "slug": "osanalyticshelper",
+ "pairs": [
+  [
+   "Writes crash reports, memory reports and other diagnostic logs to disk, and supports reporting analytics and diagnostics to Apple.",
+   "Writes crash, memory and other diagnostic logs to disk, and supports reporting analytics and diagnostics to Apple."
+  ],
+  [
+   "It is a launchd daemon that runs as root in a sandbox. Security researchers report that ReportCrash calls it when a process crashes, and that it then creates the log file for both system and user processes. A 2020 system log also shows it writing a JetsamEvent report after the kernel ended a process over memory use. Its man page says Apple uses the reports to improve its products.",
+   "It is a launchd daemon that runs as root in a sandbox. Security researchers report that it creates the crash log file for both system and user processes."
+  ],
+  [
+   "Its man page is dated March 9, 2017. In November 2025, researchers wrote that Apple had put its log-writing service behind a private entitlement as part of the fix for CVE-2025-24277.",
+   "Its man page is dated March 9, 2017. In November 2025, researchers wrote that Apple had put its log-writing service behind a private entitlement to help fix CVE-2025-24277."
+  ],
+  [
+   "Activity right after a crash or a jetsam event matches its reported job. If it is active again and again, look at the newest files in the DiagnosticReports folders. They name the process that is failing.",
+   "Activity right after a crash or a jetsam event matches its reported job. If it is active repeatedly, the newest files in the DiagnosticReports folders name the failing process."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. Its man page says it supports reporting diagnostics, which Apple uses. No source found lists the servers that this process itself contacts.",
+   "It has the entitlement for outgoing network connections. Its man page says Apple uses the reported diagnostics to improve its products. No source found lists the servers that it contacts itself."
+  ],
+  [
+   "An app or system process crashes. ReportCrash calls this process to write the crash report.",
+   "An app or system process crashes, and ReportCrash calls this process to write the report."
+  ],
+  [
+   "Open /Library/Logs/DiagnosticReports and ~/Library/Logs/DiagnosticReports and sort by date. If one app or process keeps appearing, update or repair that software, because its crashes probably trigger the reports.",
+   "Open /Library/Logs/DiagnosticReports and ~/Library/Logs/DiagnosticReports and sort by date. If one app or process keeps appearing, update or repair it, because its crashes probably trigger the reports."
+  ],
+  [
+   "Reading the reports changes nothing. Keep them if you plan to contact the developer or Apple, since they are the evidence.",
+   "Reading changes nothing. Keep the reports as evidence if you plan to contact the developer or Apple."
+  ],
+  [
+   "Crash reports would probably not be written to disk, so there would be less evidence for finding the cause of a crash.",
+   "Crash reports would probably not be written to disk, leaving less evidence of a crash's cause."
+  ],
+  [
+   "Crash reports for system processes, owned by root.",
+   "System process crash reports, owned by root."
+  ],
+  [
+   "Crash reports for processes of the user. A temporary file with a leading dot is created here first.",
+   "User process crash reports. A temporary file with a leading dot is created here first."
+  ],
+  [
+   "One of the few places that its sandbox profile lets it write to, according to the researchers.",
+   "One of the few places its sandbox profile lets it write to, according to the researchers."
+  ],
+  [
+   "Its sandbox profile, which limits what it can read and write.",
+   "Its sandbox profile, which limits its reads and writes."
+  ],
+  [
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. Available from macOS 10.13. Apple does not say that it stops local reports.",
+   "If false, the Mac does not automatically submit diagnostic reports to Apple. Available from macOS 10.13. Apple does not say it stops local reports."
+  ],
+  [
+   "Log lines show this process writing jetsam reports during a real memory leak, with reader reports in the comments.",
+   "Log lines show it writing jetsam reports during a real memory leak, with reader reports in the comments."
+  ]
+ ]
+}

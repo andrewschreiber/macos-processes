@@ -1,0 +1,61 @@
+{
+ "slug": "systemsoundserverd",
+ "pairs": [
+  [
+   "Plays short system sounds on the Mac, such as alert beeps and notification sounds, when apps ask for them.",
+   "Plays short system sounds, such as alert beeps and notification sounds, when apps ask for them."
+  ],
+  [
+   "Apple's man page says only that it is a daemon for Core Audio related purposes. Developers who traced it report that NSBeep, NSSound.beep, the AudioServices sound calls and notifications with a sound all go through it. Core Audio therefore names this daemon as the source of a beep, not the app that asked for it. launchd runs it as root and publishes the Mach service com.apple.audio.SystemSoundServer-OSX.",
+   "Apple's man page says only that it is for Core Audio related purposes, but developers who traced it report that NSBeep, NSSound.beep, the AudioServices sound calls and notifications with a sound all go through it. launchd runs it as root and publishes the Mach service com.apple.audio.SystemSoundServer-OSX."
+  ],
+  [
+   "The man page says it was introduced with OS X 10.11. In December 2020, WebKit changed its macOS sandbox so that web content processes can no longer look up the com.apple.audio.SystemSoundServer-OSX service.",
+   "The man page says it was introduced with OS X 10.11. In December 2020, WebKit changed its macOS sandbox to stop web content processes from looking up the daemon's Mach service."
+  ],
+  [
+   "Seeing it as the source of a beep is normal, because it plays sounds for other apps. Its log lines name the process that made the request. For notifications, that process is NotificationCenter. One macOS 27.0 report describes a fault state: the daemon logs \\\"Starting audio\\\" for each request, but no sound plays.",
+   "Core Audio normally names this daemon, not the requesting app, as the source of a beep. Its log lines name the requesting process, which is NotificationCenter for notifications. One macOS 27.0 report describes a fault state: the daemon logs \\\"Starting audio\\\" for each request, but no sound plays."
+  ],
+  [
+   "An app or Notification Center asks for an alert or system sound. The daemon logs each request that it accepts.",
+   "An app or Notification Center asks for a system sound; the daemon logs each request it accepts."
+  ],
+  [
+   "If alert sounds go silent but other audio still works, run: sudo killall systemsoundserverd. One developer on macOS 27.0 reports that this restored alert sounds without a reboot. launchd starts the daemon again on the next request.",
+   "If alert sounds go silent but other audio works, run: sudo killall systemsoundserverd. One developer on macOS 27.0 reports that this restored them without a reboot. launchd restarts the daemon on the next request."
+  ],
+  [
+   "It needs an administrator password. A system sound that is playing may be cut off. This is one person's report, and the fault may return.",
+   "Needs an administrator password, may cut off a playing system sound, and the fault may return."
+  ],
+  [
+   "To find which app causes an unexplained beep, watch the daemon's \"Incoming Request\" lines live with log stream. They give the caller's process ID and name.",
+   "To find which app causes a beep, watch the daemon's \"Incoming Request\" lines live with log stream; they give the caller's process ID and name."
+  ],
+  [
+   "This only reads the log and changes nothing. log show will not find these lines later. For notification sounds the caller is NotificationCenter, so check its log lines for the app.",
+   "Read-only. log show will not find these lines later. For notification sounds, check NotificationCenter's log lines for the app."
+  ],
+  [
+   "Alert sounds and app cues that use AudioServices can go silent. In one report of a stuck daemon, sounds played with NSSound and AVAudioPlayer still worked.",
+   "Alert sounds and app cues that use AudioServices can go silent. In one report of a stuck daemon, NSSound and AVAudioPlayer sounds still worked."
+  ],
+  [
+   "Notification sounds would probably not play, because they are reported to go through this daemon.",
+   "Notification sounds would probably not play."
+  ],
+  [
+   "Log evidence of the daemon getting stuck after a coreaudiod failure on macOS 27.0, and what restored the sounds.",
+   "Log evidence of the daemon sticking after a coreaudiod failure on macOS 27.0, and what restored the sounds."
+  ],
+  [
+   "Shows the log predicate and line format that reveal which app asked for a sound.",
+   "Log predicate and line format that reveal which app asked for a sound."
+  ],
+  [
+   "Record of the sandbox change that cut web content processes off from this daemon's Mach service.",
+   "Record of the WebKit sandbox change."
+  ]
+ ]
+}

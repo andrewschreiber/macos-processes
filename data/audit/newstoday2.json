@@ -1,0 +1,100 @@
+{
+ "slug": "newstoday2",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A News widget is present in Notification Center or on the desktop, even if you do not use the News app.",
+   "url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/",
+   "verdict": "supported",
+   "why": "The article ties NewsToday2 to News widgets in Notification Center or on the desktop, and says this applies even if you do not use the News app.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The widget editor is opened. One user saw the News plug-ins start then, with no News widget installed.",
+   "url": "https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403 on two attempts, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Remove every News widget. In Notification Center, Control-click the widget and choose Remove Widget. For the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button. Risk: You lose headlines in those places. You can add the widget again later.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "supported",
+   "why": "Apple's page gives these steps: Control-click a widget in Notification Center and choose Remove Widget; for the desktop, open Edit Widgets from the wallpaper and click the widget's Remove button. It also explains how to add widgets again.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "After removing the widgets, quit News, then quit NewsToday2 in Activity Monitor if it is still running. Risk: The process can come back. One user saw the News plug-ins return whenever the widget editor was opened.",
+   "url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/",
+   "verdict": "overstated",
+   "why": "The page supports quitting News, removing the widgets and then quitting NewsToday2 in Activity Monitor, with News quit first. It does not say the process comes back and does not mention the widget editor, so the risk is not supported by this source.",
+   "fix": "Quit News, remove the News widgets, then quit NewsToday2 in Activity Monitor if it is still running.",
+   "risk": "The article does not say whether the process stays closed.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"NewsToday2: What it is & How to Disable NewsToday2 on Mac\" (2024-03-27) is about this process (score 2/2). Walks through removing the News widgets and quitting the process, with reader comments. Quote: NewsToday2 is in fact a legitimate process from Apple",
+   "url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The article is about this process, covers removing the widgets and quitting the process, and has three reader comments.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Is there any way to delete News app on Monterey?\" (null) is about this process (score 1/2). A user describes when the News plug-ins start and return, and how newsd behaved after removing widgets. Quote: if I offer to edit the widgets in Today view the two news plugins are started even if no news widget is installed",
+   "url": "https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403 on two attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"NewsToday2\" (null) is about this process (score 2/2). Users trace the process to News.app and discuss why it may run without a widget enabled. Quote: These look like they come from the News widgets",
+   "url": "https://forums.macrumors.com/threads/newstoday2.2280304",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on two attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

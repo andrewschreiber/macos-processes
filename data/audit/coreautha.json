@@ -1,0 +1,61 @@
+{
+ "slug": "coreautha",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app or system feature asks you to authenticate. A 2024 log shows the process managing the dialog and its Touch ID assertion, then cleaning up when the client is gone.",
+   "url": "https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f",
+   "verdict": "overstated",
+   "why": "The log shows coreautha dismissing and closing its dialog, releasing its Touch ID assertion, and dropping outstanding assertions after 'client is gone'. It covers only this closing phase. It does not show an app or system feature making the request, or the dialog being managed more broadly.",
+   "fix": "It is handling an authentication request. A 2024 log shows the process closing its dialog, releasing its Touch ID assertion, and cleaning up when the client is gone.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2026-114007, Local Authentication (Apple names the component, not this process), An app may be able to access sensitive user data, fixed in macOS 27.3, names-component",
+   "url": "https://support.apple.com/en-us/150143",
+   "verdict": "supported",
+   "why": "The page covers macOS Golden Gate 27.3. Its Local Authentication entry lists CVE-2026-114007 with the impact 'An app may be able to access sensitive user data'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"System log attached to an Apple Developer Forums post\" (2024-03-18) is about this process (score 1/2). Raw log of coreautha closing its dialog, releasing Touch ID assertions and talking to loginwindow. Quote: sent by pid: 32835, name: coreautha",
+   "url": "https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f",
+   "verdict": "supported",
+   "why": "The quote appears in loginwindow lines of the log. The log shows coreautha closing its dialog, releasing Touch ID assertions and calling loginwindow. The date 2024-03-18 appears in the assertion messages. Other processes such as loginwindow, tccd and launchservicesd also appear.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Make every act on a lock, password, consent or Gatekeeper prompt sensitive by default\" (2026-12-14) is about this process (score 0/2). A developer checked on macOS 26.7 which bundle identifier coreautha reports. Useful for matching it in tools. Quote: coreautha is the name of the bundle that reports com.apple.LocalAuthentication.UIAgent, which is listed.",
+   "url": "https://github.com/marcus/clara-screen/pull/5",
+   "verdict": "supported",
+   "why": "The pull request, opened and merged December 14, 2026, contains the quote and says the identifiers were read from each agent's Info.plist on macOS 26.7. It mentions coreautha only in passing.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

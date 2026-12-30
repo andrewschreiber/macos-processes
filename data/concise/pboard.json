@@ -1,0 +1,69 @@
+{
+ "slug": "pboard",
+ "pairs": [
+  [
+   "Runs the pasteboard server, the shared clipboard of macOS. It holds what you cut or copy and passes it to the app where you paste.",
+   "Runs the pasteboard server, the shared macOS clipboard that holds what you cut or copy and passes it on when you paste."
+  ],
+  [
+   "Apps reach it through the NSPasteboard class and exchange XPC messages with it. It manages several pasteboards, including the general one for copy and paste and separate ones for drag and drop and for find text. An app can promise data in a format and supply it only when another app asks for it. launchd runs it as an agent for the logged-in user, and its man page says users should not run it manually.",
+   "Apps exchange XPC messages with it, and can promise data in a format and supply it only when another app asks. launchd runs it as an agent for the logged-in user, and its man page says users should not run it manually."
+  ],
+  [
+   "No switch for copy and paste itself. To stop only Universal Clipboard, turn off \"Allow Handoff between this Mac and your iCloud devices\" in System Settings > General > AirDrop & Handoff (AirDrop & Continuity in newer versions). This also turns off Handoff.",
+   "None for copy and paste itself. To stop Universal Clipboard, and Handoff with it, turn off \"Allow Handoff between this Mac and your iCloud devices\" in System Settings > General > AirDrop & Handoff (AirDrop & Continuity in newer versions)."
+  ],
+  [
+   "Copying on a nearby iOS device. Two users of the macOS Sierra betas in 2016 saw pboard take all CPU after this. The thread gives no cause.",
+   "Copying on a nearby iOS device: two users of the macOS Sierra betas in 2016 then saw pboard take all CPU, cause unknown."
+  ],
+  [
+   "Probably copying very large items, because the pasteboard server keeps copied data in its own memory, outside the apps.",
+   "Probably copying very large items, because the server keeps copied data in its own memory."
+  ],
+  [
+   "First try Copy and Paste from the Edit menu. If the menu works and the keys do not, look for a shortcut conflict or a keyboard problem, not a pboard problem.",
+   "First try Copy and Paste from the Edit menu. If only the keys fail, look for a shortcut conflict or a keyboard problem, not a pboard problem."
+  ],
+  [
+   "None known. It only tells you where the problem is.",
+   "None known."
+  ],
+  [
+   "If copy and paste is stuck, quit the affected apps, then run killall pboard in Terminal or force quit pboard in Activity Monitor. Then reopen the app and test.",
+   "If copy and paste is stuck, quit the affected apps, run killall pboard in Terminal or force quit pboard in Activity Monitor, then reopen the app and test."
+  ],
+  [
+   "If the trouble starts when you copy on another Apple device, turn off Handoff on the Mac as a test. Universal Clipboard needs Handoff.",
+   "If the trouble starts when you copy on another Apple device, turn off Handoff on the Mac as a test."
+  ],
+  [
+   "Handoff and Universal Clipboard stop working on this Mac until you turn it on again.",
+   "Handoff and Universal Clipboard stop working on this Mac until you turn it back on."
+  ],
+  [
+   "Cut, copy and paste, within and between apps. NSPasteboard is the only way for apps to reach the pasteboard server.",
+   "Cut, copy and paste, within and between apps, which can reach the server only through NSPasteboard."
+  ],
+  [
+   "Drag and drop and data exchange with Services menu items, which also use pasteboards.",
+   "Drag and drop and data exchange with Services menu items."
+  ],
+  [
+   "Probably Universal Clipboard on this Mac, because it works through the general pasteboard.",
+   "Probably Universal Clipboard on this Mac, which uses the general pasteboard."
+  ],
+  [
+   "Follows a copy and a paste through the log, and lists the requests that pboard supports.",
+   "Follows a copy and a paste through the log and lists the requests pboard supports."
+  ],
+  [
+   "Apple's explanation of named pasteboards, promised data and memory. This old guide calls the server process pbs.",
+   "Apple's old guide to named pasteboards, promised data and memory, which calls the server process pbs."
+  ],
+  [
+   "Steps for restarting pboard, with years of reader comments on when it helped and when it did not.",
+   "Steps for restarting pboard, with years of reader comments on whether it helped."
+  ]
+ ]
+}

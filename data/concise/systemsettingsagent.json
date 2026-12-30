@@ -1,0 +1,29 @@
+{
+ "slug": "systemsettingsagent",
+ "pairs": [
+  [
+   "Probably a background helper of the System Settings app that hosts settings extensions and supports search and App Intents for them.",
+   "Probably a System Settings background helper that hosts settings extensions and supports search and App Intents for them."
+  ],
+  [
+   "It is stored inside the System Settings app. Its launchd job runs as the logged-in user and starts at load, so it can run when System Settings is not open. Its entitlements include hosting settings extensions, hosting App Intents extensions and internal Spotlight access. No Apple description of its exact job was found.",
+   "Stored inside the System Settings app, it has a launchd job that runs as the logged-in user and starts at load, so it can run when System Settings is not open. Its entitlements include hosting settings and App Intents extensions and internal Spotlight access; no Apple description of its exact job was found."
+  ],
+  [
+   "One M4 Mac mini user saw it above 50% CPU with stuttering. It was gone about 3 hours later with the Mac left on. The user guessed that indexing was the cause.",
+   "One M4 Mac mini user saw it above 50% CPU with stuttering, gone about 3 hours later with the Mac left on; the user guessed indexing."
+  ],
+  [
+   "Leave the Mac on and check again after a few hours. In the one report found, the load ended without another confirmed fix.",
+   "Leave the Mac on and check again after a few hours; the one reported case ended without another confirmed fix."
+  ],
+  [
+   "No risk to data. The Mac may stay slow meanwhile, and the cause stays unknown.",
+   "No risk to data; the Mac may stay slow and the cause unknown."
+  ],
+  [
+   "Korean thread with one user's high CPU case and how it ended. The long list of fixes in it is unconfirmed.",
+   "Korean thread with one user's high CPU case, how it ended, and a long, unconfirmed list of fixes."
+  ]
+ ]
+}

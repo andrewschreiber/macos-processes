@@ -1,0 +1,73 @@
+{
+ "slug": "appstoreagent",
+ "pairs": [
+  [
+   "Background agent that supports the App Store. Reports tie it to app downloads, installs and updates, plus Apple Arcade background tasks.",
+   "Supports the App Store. Reports tie it to app downloads, installs and updates, plus Apple Arcade background tasks."
+  ],
+  [
+   "Apple's man page says only that it provides support for App Store. It runs as the logged-in user, and launchd starts it again on demand. Its launchd job also registers services for push notifications, on-demand resources, app installs and cache deletion. User logs show it registering Apple Arcade tasks with dasd, the system's background task scheduler.",
+   "It runs as the logged-in user, and launchd restarts it on demand. Its launchd job also registers services for push notifications, on-demand resources and cache deletion, and user logs show it registering Arcade tasks with dasd, the system's background task scheduler."
+  ],
+  [
+   "The man page is dated 2018-03-01. High CPU use was reported on macOS 27.0 developer betas in June and July 2026, and a weekly Apple Arcade task loop on the 27.0 release in September 2026.",
+   "The man page is dated 2018-03-01. High CPU use was reported on macOS 27.0 developer betas in June and July 2026, and a weekly Arcade task loop on 27.0 in September 2026."
+  ],
+  [
+   "One user's notes give a test for the macOS 27.0 loop. The ArcadePayoutResetDate value in com.apple.appstored stays in the past, and the log fills with ArcadeResetPO entries. On a healthy Mac, the task runs and gets a future date.",
+   "One user's notes give a test for the macOS 27.0 loop: ArcadePayoutResetDate in com.apple.appstored stays in the past, and ArcadeResetPO entries fill the log. On a healthy Mac, the task runs and gets a future date."
+  ],
+  [
+   "On macOS 27.0, the weekly Apple Arcade task ArcadeResetPO could be scheduled in the past. It then ran again and again, keeping both dasd and appstoreagent busy.",
+   "On macOS 27.0, the weekly Arcade task ArcadeResetPO could be scheduled in the past and run repeatedly, keeping dasd and appstoreagent busy."
+  ],
+  [
+   "On macOS 27.0 developer beta 2, a failing database query (no such column: active_launch_events.recent_launch_times) was logged while the process used over 100% of one CPU core.",
+   "On macOS 27.0 developer beta 2, a failing database query (no such column: active_launch_events.recent_launch_times) was logged while the process used over 100% of one core."
+  ],
+  [
+   "App downloads and updates, including automatic updates and extra in-app content, probably use network and disk through this agent.",
+   "App downloads and updates, including automatic updates and extra in-app content, probably use network and disk through it."
+  ],
+  [
+   "For the ArcadeResetPO loop on macOS 27.0, update to 27.0.1 or later. One user logged normal scheduling after 27.0.1, and no return on 27.2 or 27.2.1.",
+   "For the ArcadeResetPO loop, update to 27.0.1 or later. One user logged normal scheduling after 27.0.1, and no return on 27.2 or 27.2.1."
+  ],
+  [
+   "Apple's notes do not name this bug, so the fix rests on user observation.",
+   "Apple's notes do not name this bug; the fix rests on user observation."
+  ],
+  [
+   "If you must stay on 27.0, this script backs up ArcadePayoutResetDate in the com.apple.appstored preferences, moves it one week ahead, and restarts the agent. Read it and do a dry run first.",
+   "If you must stay on 27.0, this script backs up ArcadePayoutResetDate in com.apple.appstored, moves it one week ahead, and restarts the agent. Read it and do a dry run first."
+  ],
+  [
+   "It is a workaround that changes an App Store preference, and the loop can return the next week.",
+   "Workaround that changes an App Store preference; the loop can return the next week."
+  ],
+  [
+   "Automatic App Store updates pause while the process is suspended.",
+   "Automatic updates pause while the process is suspended."
+  ],
+  [
+   "Cache folder. One user cleared it during the macOS 27 beta CPU problem, and it did not help.",
+   "Cache folder. Clearing it did not help one user with the macOS 27 beta CPU problem."
+  ],
+  [
+   "Explains the weekly Arcade loop, how to check for it, and what changed after macOS 27.0.1.",
+   "Explains the weekly Arcade loop, how to check for it, and what changed after 27.0.1."
+  ],
+  [
+   "Chinese issue with log lines. Shows appstoreagent rejecting a date set to 2099 and the loop resuming.",
+   "Chinese issue with logs of appstoreagent rejecting a date set to 2099 and the loop resuming."
+  ],
+  [
+   "User thread on the overnight loop. One poster says 27.2 fixed it.",
+   "Thread on the overnight loop. One poster says 27.2 fixed it."
+  ],
+  [
+   "Workaround script with backup and rollback. States its limits; read it before running.",
+   "Workaround script with backup, rollback and stated limits. Read it before running."
+  ]
+ ]
+}

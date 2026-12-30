@@ -1,0 +1,163 @@
+{
+ "slug": "corespotlightd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably maintains and searches the Core Spotlight indexes, where apps such as Notes store their own content so that you can find it in Spotlight.",
+ "summary_basis": "inferred",
+ "role": "Core Spotlight is separate from the regular Spotlight file index that sits at the root of each volume. Each app decides what to index and maintains its own indexes. The system can also ask an app to rebuild an index that is missing or out of date, and Howard Oakley of The Eclectic Light Company thinks corespotlightd likely carries out those requests. It runs as a launchd agent for the logged-in user, not as a system-wide daemon.",
+ "features": [
+  "Spotlight search",
+  "Search in Notes",
+  "App content in Spotlight results",
+  "Pages documents in iCloud Drive"
+ ],
+ "busy": [
+  {
+   "trigger": "Editing and saving a large Pages document stored in iCloud Drive. Several users report repeated re-indexing and heavy CPU use.",
+   "basis": "reported",
+   "source_url": "https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/"
+  },
+  {
+   "trigger": "Working in a document with a very large number of past edits. One user stopped the problem by working in a Finder copy.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2025/12/02/runaway-spotlight-with-pages-document-on-icloud-drive/"
+  },
+  {
+   "trigger": "An app index is missing or needs updated data, so the system asks the app to regenerate it. This probably adds work for corespotlightd.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a large Pages document is open from iCloud Drive, close it and see if the load drops. Then move the file to a folder that does not sync while you edit it.",
+   "risk": "The file no longer syncs to your other devices while it is outside iCloud Drive.",
+   "basis": "reported",
+   "source_url": "https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/"
+  },
+  {
+   "step": "Duplicate the long-used document in Finder and continue in the copy.",
+   "risk": "You now have two files, and the copy may not carry the saved versions of the original. Keep the original until you are sure.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2025/12/02/runaway-spotlight-with-pages-document-on-icloud-drive/"
+  },
+  {
+   "step": "In System Settings > Spotlight, turn off Show Related Content and Help Apple Improve Search. One Macworld writer on macOS 26.1 saw the load drop, and it stayed low after turning both on again.",
+   "risk": "Partner content no longer appears in searches while the first switch is off. This is one person's result.",
+   "basis": "reported",
+   "source_url": "https://www.macworld.com/article/2999630/macos-tahoe-freezing-crashing-macbook-pro-fix.html"
+  },
+  {
+   "step": "Last resort: turn indexing off with mdutil, delete ~/Library/Metadata/CoreSpotlight, restart, and turn indexing on again. The Six Colors author says this only delayed the problem for him.",
+   "risk": "Deletes the search indexes of all your apps. Results can be missing until the apps index again, and rebuilding adds load. Back up first.",
+   "basis": "reported",
+   "source_url": "https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Search inside Notes may fail or be incomplete. Log entries show corespotlightd taking part in Notes searches.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/"
+  },
+  {
+   "what": "Content that apps add through Core Spotlight may be missing or out of date in Spotlight results.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight.md"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Metadata/CoreSpotlight",
+   "note": "Core Spotlight indexes for this user. Individual indexes can have a protection class that encrypts them.",
+   "source_url": "https://eclecticlight.co/2026/07/04/spotlight-and-core-spotlight-are-different/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The Core Spotlight framework was first released in iOS 9 in 2015 and reached the Mac with macOS High Sierra two years later, according to The Eclectic Light Company.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/07/04/spotlight-and-core-spotlight-are-different/",
+   "title": "Spotlight and Core Spotlight are different",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-04",
+   "adds": "Explains why repair methods for the regular Spotlight index are unlikely to help with Core Spotlight problems.",
+   "quote": "Problems with Spotlight are common, and those attributed to corespotlightd in concert with Pages have reached a peak.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/",
+   "title": "Spotlight and iCloud Drive headbang in the CPU mosh pit",
+   "site": "Six Colors",
+   "date": "2026-06-15",
+   "adds": "Follows one case from the usual index reset to the single iCloud Pages file behind it.",
+   "quote": "All signs pointed to corespotlightd, a long-time enemy of performance.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2025/12/02/runaway-spotlight-with-pages-document-on-icloud-drive/",
+   "title": "Runaway Spotlight With Pages Document on iCloud Drive",
+   "site": "Michael Tsai",
+   "date": "2025-12-02",
+   "adds": "Collects reports and workarounds from many users, with more in the comments.",
+   "quote": "the corespotlightd process often occupies more than 100% of the CPU load",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/",
+   "title": "Core Spotlight in action: Notes and Contacts",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-08",
+   "adds": "Uses log entries on macOS 26.5.2 to show that Notes uses the process and Contacts seems not to.",
+   "quote": "log entries reveal the involvement of corespotlightd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macworld.com/article/2999630/macos-tahoe-freezing-crashing-macbook-pro-fix.html",
+   "title": "macOS Tahoe freezing and crashing on a MacBook Pro: a fix",
+   "site": "Macworld",
+   "date": "2025-12-19",
+   "adds": "First-hand account of freezes on macOS 26.1 that stopped after two Spotlight switches were changed.",
+   "quote": "corespotlightd and kernel_task–were regularly using over 100 percent of the CPU",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/05/last-week-on-my-mac-freshen-up-your-documents/",
+   "title": "Last Week on My Mac: Freshen up your documents",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-05",
+   "adds": "Discusses why old documents with many saved versions may cause trouble, and says the exact cause is not established.",
+   "quote": "prolonged high CPU use by corespotlightd",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

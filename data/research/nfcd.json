@@ -1,0 +1,83 @@
+{
+ "slug": "nfcd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Controls the NFC controller in the Mac and carries communication between macOS and the Secure Element, the chip that Apple Pay relies on.",
+ "summary_basis": "documented",
+ "role": "The man page calls it the NearField daemon and says not to invoke it directly. An Apple security document for Apple Pay on a Mac mini with macOS Sequoia 15.4 lists NFCd as the communication layer to the Secure Element. launchd runs it as the _applepay user. Its presence does not mean that the Mac can read NFC tags.",
+ "features": [
+  "Apple Pay",
+  "Wallet & Apple Pay settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Wallet & Apple Pay: click a card, then Remove. This removes the card from Apple Pay on a Mac with Touch ID. No source found says that it stops nfcd.",
+ "breaks": [
+  {
+   "what": "Probably Apple Pay on the Mac, because nfcd carries the communication with the Secure Element.",
+   "basis": "inferred",
+   "source_url": "https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf"
+  }
+ ],
+ "files": [],
+ "network": "Forum users have reported network traffic from nfcd. No source found explains what it connects to or why.",
+ "mdm": [],
+ "history": "The man page carries a 2016 date. A 2016 iFixit teardown, reported by NFCW, found an NXP NFC controller with a Secure Element in the Touch Bar MacBook Pro.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf",
+   "title": "Strong Customer Authentication for Apple Pay on Mac mini with M4 running macOS Sequoia 15.4",
+   "site": "Apple",
+   "date": "2025-08-11",
+   "adds": "Apple's own security document on how the parts of Apple Pay on a Mac fit together.",
+   "quote": "provides the communication layer between the TOE and the Secure Element",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/do-macbook-pros-have-built-in-nfc-readers-given-they-all-have-applepay.2339065/",
+   "title": "Do macbook pros have built in NFC readers, given they all have applepay?",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Users discuss nfcd traffic and whether a MacBook Pro has NFC hardware.",
+   "quote": "couldn't find anything indicating macbook pro's even have nfc chips built in",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://medium.com/@boutnaru/the-macos-process-journey-nfcd-near-field-communication-daemon-61a4db67318c",
+   "title": "The macOS Process Journey: \"nfcd\" (Near Field Communication Daemon)",
+   "site": "Medium",
+   "date": null,
+   "adds": "A short profile of the daemon, its binary and its launchd job.",
+   "quote": "\"nfcd\" is responsible for managing the NFC (Near-Field Communication) controller.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://www.nfcw.com/2016/12/07/348878/macbook-pro-touch-bar-nfc-controller/",
+   "title": "MacBook Pro Touch Bar has NFC controller",
+   "site": "NFCW",
+   "date": "2016-12-07",
+   "adds": "Teardown evidence of the NFC controller hardware in a Mac. It covers the chip, not the daemon.",
+   "quote": "containing Secure Element 008 and NXP PN549 (as seen in the iPhone 6s)",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

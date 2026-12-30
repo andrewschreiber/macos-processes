@@ -1,0 +1,61 @@
+{
+ "slug": "mrt",
+ "pairs": [
+  [
+   "MRT is Apple's Malware Removal Tool. It looks for known malicious software and removes it. XProtect Remediator has taken over its job, and MRT was last updated in April 2022.",
+   "Apple's Malware Removal Tool finds and removes known malware. Last updated in April 2022, it has been replaced by XProtect Remediator."
+  ],
+  [
+   "Two launchd jobs define it: com.apple.MRTd runs as root, and com.apple.MRTa runs as the logged-in user. MRT.app is a bundle around a command-line program, not a normal app. Version 1.93 of April 29, 2022 is the last known release, yet macOS 27 still installs it. The launchd jobs are set to start at load, but Howard Oakley wrote in November 2026 that MRT no longer appears to run automatically.",
+   "Launchd runs com.apple.MRTd as root and com.apple.MRTa as the logged-in user, both set to start at load, but Howard Oakley wrote in November 2026 that MRT no longer appears to run automatically. MRT.app is a bundle around a command-line program, and macOS 27 still installs it."
+  ],
+  [
+   "MRT 1.45, released July 10, 2019, removed the hidden web server that Zoom had installed on Macs. Its successor, XProtect Remediator, arrived with macOS 12.3 in March 2022. MRT's last known version is 1.93 of April 29, 2022.",
+   "MRT 1.45 (July 10, 2019) removed the hidden web server Zoom had installed on Macs. XProtect Remediator arrived with macOS 12.3 in March 2022, and MRT's last known version is 1.93 of April 29, 2022."
+  ],
+  [
+   "On older macOS versions, both scans finished within the first couple of minutes after startup. In one test on a macOS 12.5 virtual machine, the daemon scan took 3.8 seconds and the agent scan 7.0 seconds.",
+   "On older macOS versions, both scans finished within the first couple of minutes after startup. In one test on a macOS 12.5 virtual machine, the daemon scan took 3.8 seconds and the agent scan 7.0."
+  ],
+  [
+   "Scan shortly after startup, first as a daemon and then as an agent. This was observed on macOS versions up to Monterey.",
+   "Scan shortly after startup, first as a daemon, then as an agent, observed on macOS versions up to Monterey."
+  ],
+  [
+   "Scan right after MRT itself was updated, normally in both daemon and agent modes, according to a 2020 article.",
+   "Scan right after an MRT update, normally in both modes, according to a 2020 article."
+  ],
+  [
+   "Users of older macOS versions, including Mojave, reported long periods of high CPU use. No confirmed cause was found.",
+   "Users of older macOS versions, including Mojave, reported long periods of high CPU use, with no confirmed cause."
+  ],
+  [
+   "MRT's own check for older malware would probably not happen. XProtect Remediator is a separate tool and now does this job.",
+   "MRT's own check for older malware would probably not happen. XProtect Remediator, a separate tool, now does this job."
+  ],
+  [
+   "The MRT bundle, which holds the program. It cannot be opened as a normal app in the Finder, according to a 2020 article.",
+   "The bundle that holds the program. It cannot be opened as a normal app in the Finder, according to a 2020 article."
+  ],
+  [
+   "Explains MRT's current status and how scanning by its successor differs.",
+   "MRT's current status and how its successor's scanning differs."
+  ],
+  [
+   "The most detailed look at MRT's two modes, its launchd jobs and its log entries.",
+   "The most detailed look at MRT's two modes, launchd jobs, and log entries."
+  ],
+  [
+   "Covers the XProtect changes in macOS 27 and notes that the 2022 MRT is still installed.",
+   "Covers XProtect changes in macOS 27 and notes that the 2022 MRT is still installed."
+  ],
+  [
+   "Record of the first known use of MRT against a vulnerable product instead of malware.",
+   "First known use of MRT against a vulnerable product instead of malware."
+  ],
+  [
+   "Describes the handover from MRT and what it meant for older macOS versions.",
+   "The handover from MRT and what it meant for older macOS versions."
+  ]
+ ]
+}

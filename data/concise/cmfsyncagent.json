@@ -1,0 +1,33 @@
+{
+ "slug": "cmfsyncagent",
+ "pairs": [
+  [
+   "Keeps the list of blocked phone numbers and email addresses that Phone, FaceTime and Messages share, and appears to sync it through iCloud.",
+   "Keeps the blocked phone numbers and email addresses that Phone, FaceTime and Messages share, and appears to sync them through iCloud."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private CommunicationsFilter framework. A developer who tested the block list on macOS 27.0.1 found that the agent refuses connections from programs without Apple's private entitlement. Its own entitlements include access to Contacts and an iCloud key-value store identifier. Apple does not document the process by name.",
+   "This per-user launchd agent in Apple's private CommunicationsFilter framework has entitlements that include Contacts access. A developer testing macOS 27.0.1 found that it refuses connections from programs without Apple's private entitlement, and Apple does not document it by name."
+  ],
+  [
+   "Probably uses iCloud key-value storage to sync the blocked list. This is inferred from its iCloud key-value store entitlement and a developer's report that the list syncs through iCloud.",
+   "Probably syncs the list through iCloud key-value storage, inferred from its entitlement for that storage and a developer's report of iCloud syncing."
+  ],
+  [
+   "Changes to the blocked list would probably stop syncing between this Mac and other devices on the same Apple Account.",
+   "Blocked list changes would probably stop syncing between this Mac and other devices on the same Apple Account."
+  ],
+  [
+   "Holds the blocked list. One developer reports that reading it needs Full Disk Access, and that an entry added by editing the file never reached the iPhone.",
+   "Holds the blocked list. One developer reports that reading it needs Full Disk Access and that an entry added by editing the file never reached the iPhone."
+  ],
+  [
+   "Tests on macOS 27.0.1 show how the agent guards the list and why direct file edits do not sync.",
+   "macOS 27.0.1 tests of how the agent guards the list and why direct file edits do not sync."
+  ],
+  [
+   "Apple's steps for managing blocked contacts on each system. It covers the feature and does not name the process.",
+   "Apple's steps for managing blocked contacts on each system, without naming the process."
+  ]
+ ]
+}

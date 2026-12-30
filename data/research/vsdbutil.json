@@ -1,0 +1,77 @@
+{
+ "slug": "vsdbutil",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the Mac's database of which volumes honor file ownership and permissions. It can check, turn on or turn off ownership for a volume.",
+ "summary_basis": "documented",
+ "role": "It is a command-line tool that macOS also starts as root through its own launchd job. The man page lists an option that adds all mounted HFS+ and APFS volumes to the database; the launchd job probably uses that option, but this is not confirmed. Apple's man page calls the command deprecated and prefers a volume UUID in fstab.",
+ "features": [
+  "Ignore ownership on this volume (Finder Get Info)",
+  "External drives",
+  "File permissions"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To see whether a volume uses ownership, run: vsdbutil -c followed by the volume path, for example /Volumes/Name.",
+   "risk": "Low. This option only checks the status.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/vsdbutil.8.html"
+  },
+  {
+   "step": "If files on an external disk are blocked by permissions, select the disk in Finder, choose File > Get Info, expand Sharing & Permissions, unlock it, and select Ignore ownership on this volume.",
+   "risk": "The Mac then treats all files on that disk as owned by the current user, so ownership no longer separates users there.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp1204/mac"
+  },
+  {
+   "step": "If Ignore ownership keeps turning itself off on a Carbon Copy Cloner destination, check Don't preserve permissions in that task's Troubleshooting Settings, after enabling Ignore ownership.",
+   "risk": "The backup copy will not keep the original permissions. This comes from one user's report.",
+   "basis": "reported",
+   "source_url": "https://sixcolors.com/post/2026/03/stop-ghosting-me-when-ignore-ownership-is-ignored/"
+  }
+ ],
+ "setting": "Per volume, not for the process itself: Finder > File > Get Info > Sharing & Permissions > Ignore ownership on this volume. Selecting it turns ownership off for that volume.",
+ "breaks": [],
+ "files": [
+  {
+   "path": "/var/db/volinfo.database",
+   "note": "Database of volumes managed through vsdbutil. A user report says a value of 00000001 means ownership is honored and 00000000 means it is ignored.",
+   "source_url": "https://sixcolors.com/post/2026/03/stop-ghosting-me-when-ignore-ownership-is-ignored/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 19, 2001. In 2005 the developer of SuperDuper! reported that some Macs with Mac OS X Tiger had a malformed volinfo.database, and later attributed this to Migration Assistant.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://sixcolors.com/post/2026/03/stop-ghosting-me-when-ignore-ownership-is-ignored/",
+   "title": "Stop ghosting me! When 'Ignore ownership' is ignored",
+   "site": "Six Colors",
+   "date": "2026-03-16",
+   "adds": "Traces why Ignore ownership kept switching off on a backup drive, with database values and a script.",
+   "quote": "That script uses the vsdbutil utility to restore the volume's status to the correct value.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://shirt-pocket.com/blog/slowly_going_insane_while_waiting_for_a_fix",
+   "title": "Slowly going insane while waiting for a fix",
+   "site": "Shirt Pocket Watch",
+   "date": "2005-10-26",
+   "adds": "A backup developer explains the database format and an old Tiger bug that corrupted it.",
+   "quote": "So, we check it, with vsdbutil, during the “preparation” phase before starting a copy.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

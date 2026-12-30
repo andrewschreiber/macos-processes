@@ -1,0 +1,77 @@
+{
+ "slug": "configd",
+ "pairs": [
+  [
+   "Keeps the Mac's network configuration current. It tracks the desired and actual system state, notifies apps of changes, and hosts agents for IP addresses, DNS, routes and proxies.",
+   "Tracks the Mac's desired and actual network state, notifies apps of changes, and hosts agents for IP addresses, DNS, routes and proxies."
+  ],
+  [
+   "configd is the System Configuration Daemon. It loads agents as bundles: IPConfiguration sets IPv4 and IPv6 addresses, IPMonitor picks the primary network service, and InterfaceNamer assigns names such as en0. Apps read its data through the SCDynamicStore APIs of the SystemConfiguration framework. launchd runs it as root and keeps it alive.",
+   "The System Configuration Daemon loads agents as bundles: IPConfiguration sets IPv4 and IPv6 addresses, IPMonitor picks the primary network service, and InterfaceNamer assigns names such as en0. Apps read its data through the SystemConfiguration framework, and launchd runs it as root and keeps it alive."
+  ],
+  [
+   "Its IPConfiguration agent gets addresses on the local network through DHCP or BOOTP, DHCPv6 and IPv6 router advertisements.",
+   "IPConfiguration gets addresses on the local network through DHCP or BOOTP, DHCPv6 and IPv6 router advertisements."
+  ],
+  [
+   "A network connection that repeatedly tries and fails, for example because of a wrong network configuration. This report is from 2013.",
+   "A network connection that repeatedly fails, for example because of a wrong network configuration (2013 report)."
+  ],
+  [
+   "One macOS 14 user saw nearly 100% CPU, thousands of log messages per second and a freezing interface. The thread has no confirmed cause.",
+   "One macOS 14 user saw nearly 100% CPU, thousands of log messages per second and a freezing interface, with no confirmed cause."
+  ],
+  [
+   "If Safari and curl cannot resolve names but dig can, set DNS servers manually for the active network interface.",
+   "If Safari and curl cannot resolve names but dig can, set DNS servers manually for the active interface."
+  ],
+  [
+   "The author calls this fragile when you change networks, and tedious if you use many. Names that only a local DNS server knows may stop resolving.",
+   "Fragile when you change networks and tedious with many, says the author. Names known only to a local DNS server may stop resolving."
+  ],
+  [
+   "This force-quits a root system daemon. The author describes no side effects, but network connections may be interrupted.",
+   "Force-quits a root system daemon. The author describes no side effects, but network connections may be interrupted."
+  ],
+  [
+   "If VPN DNS queries leave through the physical interface on macOS 26, update macOS and ask the VPN vendor for a version based on Network Extension.",
+   "If VPN DNS queries leave through the physical interface on macOS 26, update macOS and ask the vendor for a Network Extension version."
+  ],
+  [
+   "IP addresses are probably no longer set or renewed by DHCP, DHCPv6 or router advertisements.",
+   "IP addresses are probably no longer set or renewed automatically."
+  ],
+  [
+   "The default route, DNS configuration and proxies are probably no longer updated when the network changes.",
+   "The default route, DNS and proxies probably no longer follow network changes."
+  ],
+  [
+   "Network configuration and the computer and host names.",
+   "Network configuration, computer and host names."
+  ],
+  [
+   "Maps network interfaces to BSD names such as en0.",
+   "Maps interfaces to BSD names such as en0."
+  ],
+  [
+   "The agent bundles that configd loads.",
+   "Agent bundles that configd loads."
+  ],
+  [
+   "Panic analysis that presents configd as the victim of a kernel deadlock. An Apple engineer asks for a bug report.",
+   "Panic analysis presenting configd as the victim of a kernel deadlock; an Apple engineer asks for a bug report."
+  ],
+  [
+   "Logs of interface ranking, plus an Apple engineer on which VPN designs and dynamic store writes are supported.",
+   "Interface ranking logs, plus an Apple engineer on supported VPN designs and dynamic store writes."
+  ],
+  [
+   "Describes the DNS fault and its workarounds. Comments discuss Microsoft Defender as a possible cause.",
+   "The DNS fault and its workarounds; comments discuss Microsoft Defender as a possible cause."
+  ],
+  [
+   "A detailed description of high CPU and log flooding on macOS 14. Nobody replied.",
+   "Details of high CPU and log flooding on macOS 14, with no replies."
+  ]
+ ]
+}

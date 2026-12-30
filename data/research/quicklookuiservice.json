@@ -1,0 +1,166 @@
+{
+ "slug": "quicklookuiservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Renders Quick Look file previews in a separate process, so that Finder and other apps can show a file without opening it.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's QuickLookUI framework. A developer who traced a leak in his own Quick Look app describes previews as rendered out of process in QuickLookUIService.xpc. Activity Monitor can show the client app in parentheses, for example \"QuickLookUIService (Finder)\". The process is sandboxed, and it links MarkupUI and ScreenTimeUI.",
+ "features": [
+  "Quick Look (Space bar preview)",
+  "Finder previews",
+  "Markup in the Quick Look window",
+  "Previews in emails and messages"
+ ],
+ "busy": [
+  {
+   "trigger": "Previewing 4-channel Ogg Vorbis audio. A developer on macOS 27.3.1 logged about 103% CPU, memory growth of about 4 GB per minute, and a hang.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/866973"
+  },
+  {
+   "trigger": "Previewing STL 3D files in Finder. A user on macOS 10.13.6 saw its memory grow while previewing them.",
+   "basis": "reported",
+   "source_url": "https://discourse.mcneel.com/t/process-quicklookuiservice-problem-macos-high-sierra-10-13-6-rhino-5-5-3/81183"
+  },
+  {
+   "trigger": "Previewing PDFs made with InDesign. A user in 2024 linked high memory use mainly to these files.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/questions-671/memory-problem-with-indesign-2023-quicklook-feature-879097"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If previews hang or fail, select QuickLookUIService in Activity Monitor and force quit it. One user on macOS 13.3 said this helped only for a while.",
+   "risk": "Any open preview closes or fails. Markup or trim edits that you have not saved may be lost.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/727897"
+  },
+  {
+   "step": "If it keeps a disk from ejecting, close all previews first. One user could then free the disk only with: killall -9 QuickLookUIService",
+   "risk": "This ends the process at once, for every app that shows a preview. Unsaved edits in a Quick Look window may be lost.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253929857"
+  },
+  {
+   "step": "If memory grows with one file type, stop previewing those files and open them in their own app. Multichannel Ogg audio is one reported case.",
+   "risk": "You lose the quick preview for those files. The underlying bug remains.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/866973"
+  },
+  {
+   "step": "If InDesign PDFs trigger the growth, turn off the InDesign Quick Look extension. One user said this helped with some files.",
+   "risk": "InDesign files may lose their Quick Look preview. Some PDFs still used more memory afterward.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/questions-671/memory-problem-with-indesign-2023-quicklook-feature-879097"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Quick Look previews in Finder. A user on macOS 13.3 could preview only 2 or 3 pictures before the service crashed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/727897"
+  },
+  {
+   "what": "Probably also previews in other apps that use Apple's QuickLookUI framework.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections and use of Apple's maps service. No source found says which servers it contacts or when.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2024-44149",
+   "component": "Quick Look",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121238"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/866973",
+   "title": "FB25479834: QuickLookUIService leaks ~4 GB/min (11.5 GB / 110K Malloc empty regions) & deadlocks previewing 4-ch Ogg Vorbis in macOS 27.3.1 (26C91)",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Detailed samples and memory maps of a runaway leak and hang on macOS 27. No Apple reply when read.",
+   "quote": "QuickLookUIService leaks ~4 GB/min (11.5 GB / 110K Malloc empty regions) & deadlocks previewing 4-ch Ogg Vorbis",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/kavinluo/quickLookPin/blob/main/README.en.md",
+   "title": "quickLookPin README",
+   "site": "GitHub",
+   "date": null,
+   "adds": "For developers: shows how an app's own unclosed preview views can leak while this service is not at fault.",
+   "quote": "a leak in the `QuickLookUIService.xpc` processes (previews are rendered out of process)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253929857",
+   "title": "QuickLookUIService prevents me from ejecting disk",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user's case of the process keeping an SD card busy, and what released it.",
+   "quote": "QuickLookUIService prevents me from ejecting disk",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/727897",
+   "title": "QuickLookUIService (Finder) constantly crashes since update to 13.3",
+   "site": "Apple Developer Forums",
+   "date": "2023-04",
+   "adds": "Short report of repeated crashes after the macOS 13.3 update. It has no replies.",
+   "quote": "The QuickLookUIService (Finder) service keeps crashing since I updated to MacOS 13.3.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 0
+  },
+  {
+   "url": "https://community.adobe.com/questions-671/memory-problem-with-indesign-2023-quicklook-feature-879097",
+   "title": "Memory problem with InDesign 2023 Quicklook feature",
+   "site": "Adobe Community",
+   "date": "2022-11-10",
+   "adds": "Users compare memory growth from InDesign's Quick Look plugin and from InDesign PDFs.",
+   "quote": "It is primarily with the InDesign PDFs when previewed with the QuickLookUIService.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discourse.mcneel.com/t/process-quicklookuiservice-problem-macos-high-sierra-10-13-6-rhino-5-5-3/81183",
+   "title": "Process QuickLookUIService problem macOS High Sierra 10.13.6 Rhino 5.5.3",
+   "site": "McNeel Forum",
+   "date": "2019-04-01",
+   "adds": "Memory growth with STL previews, and a Rhino developer's advice against scripts that kill Apple processes.",
+   "quote": "QuickLookUIService is an Apple utility and not something we provide.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

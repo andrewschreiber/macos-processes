@@ -1,0 +1,100 @@
+{
+ "slug": "mbsystemadministration",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Setting up a Mac with Setup Assistant, when system-level settings are applied. Its man page gives this as its job.",
+   "url": "https://www.unix.com/man_page/mojave/8/mbsystemadministration/",
+   "verdict": "supported",
+   "why": "The man page says it is used by Setup Assistant to configure system-level settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Starting a transfer with Migration Assistant, which sends its requests to Setup Assistant through this process.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection",
+   "verdict": "supported",
+   "why": "The post says Migration Assistant uses Setup Assistant to help start migration, indirectly, through XPC with MBSystemAdministration.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Setup Assistant would probably be unable to apply system-level settings.",
+   "url": "https://www.unix.com/man_page/mojave/8/mbsystemadministration/",
+   "verdict": "supported",
+   "why": "Marked as an inference with 'probably', and it builds on the man page statement that Setup Assistant uses it to configure system-level settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Migration Assistant would probably be unable to hand its transfer to Setup Assistant, because this process relays the requests.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection",
+   "verdict": "supported",
+   "why": "Marked as an inference with 'probably', and the post says the utility proxies requests from Migration Assistant to Setup Assistant.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"New macOS vulnerability, Migraine, could bypass System Integrity Protection\" (2023-05-30) is about this process (score 1/2). Explains how this process links Migration Assistant and Setup Assistant, in research on a flaw Apple has since fixed. Quote: The MBSystemAdministration utility proxies requests from Migration Assistant to Setup Assistant.",
+   "url": "https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection",
+   "verdict": "supported",
+   "why": "The quote is on the page, the relay role is explained, and the post says Apple fixed CVE-2023-32369 on May 18, 2023.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Setup Assistant fails on first boot after a fresh install from the m27 installer Recovery (macpro71)\" (2026-12-06) is about this process (score 1/2). Traces a setup hang on an unofficial macOS 27 build to a stuck NTFS mount that blocked this process. Quote: mbsystemadministration is no longer blocked on the disk-image attach.",
+   "url": "https://github.com/minhnhan-tran/macOS27-HacktinMac/issues/20",
+   "verdict": "overstated",
+   "why": "The quote and the NTFS finding of December 7 are there. But the issue was closed on December 13 with a separate language setting (NVRAM) fix, so the NTFS mount is not the whole cause. The issue was also retitled on December 7: 'Setup Assistant stops at the Language pane on first boot after a fresh m27 install (macpro71): Next stays disabled'.",
+   "fix": "Setup hang on an unofficial macOS 27 build. A stuck NTFS mount blocked this process; a language setting needed a separate fix.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"OS X v10.11.1 - Frozen Login and/or Blank Screen After Login\" (2015) is about this process (score 1/2). Old login freeze with log lines from this process. The author's workaround disables a system daemon and is unverified. Quote: mbsystemadministration[272]: open on (null)/Library/Preferences/com.apple.HIToolbox.plist: File exists",
+   "url": "https://glvnst.tumblr.com/post/131705224306/os-x-v10111-frozen-login-andor-blank-screen",
+   "verdict": "supported",
+   "why": "The log line is on the page. The workaround unloads the com.apple.mbsystemadministration launch daemon, and the page does not confirm it independently.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

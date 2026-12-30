@@ -1,0 +1,61 @@
+{
+ "slug": "assetsubscriptiond",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably during and shortly after a macOS update. Apple says new Apple Intelligence models are downloaded and older ones removed then, but does not name this process.",
+   "url": "https://support.apple.com/en-qa/121115",
+   "verdict": "supported",
+   "why": "An Apple footnote says storage use may temporarily exceed requirements during and shortly after a software update, as new models are downloaded and older ones are removed. The page does not name the process, and the claim says so and is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/assetsubscriptiond/UAFAssetSubscriptions.db: Database of asset subscriptions, including Apple's model catalog rows. A developer reports that any user could read it on macOS 27.0.",
+   "url": "https://github.com/jithin-sabu/purge-app/issues/387",
+   "verdict": "supported",
+   "why": "The issue gives this exact path, calls the file world-readable, describes model-catalog subscription rows, and lists its on-disk findings for macOS 27.0 (26A428).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fix: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them (#343)\" (2026-11-19) is about this process (score 1/2). Quotes log lines and describes the caller signing requirement reported in macOS 27.3 beta 1. Uses private Apple services. Quote: `assetsubscriptiond` now puts an `anchor apple` requirement on `com.apple.siri.uaf.subscription.service`",
+   "url": "https://github.com/jithin-sabu/purge-app/pull/418",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The pull request quotes log lines and describes the anchor apple requirement on this daemon's service from macOS 27.3 beta 1. The process is one of several subjects, along with siriknowledged and the app's own code.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Keep Apple Intelligence removal working across macOS versions\" (2026-11-16) is about this process (score 1/2). Shows where the subscription database is and what its model catalog rows look like on macOS 27.0. Quote: /private/var/db/assetsubscriptiond/UAFAssetSubscriptions.db",
+   "url": "https://github.com/jithin-sabu/purge-app/issues/387",
+   "verdict": "supported",
+   "why": "The title, date and quoted path match. The issue shows the database location and an example model-catalog row on macOS 27.0. The daemon's subscription data is one of several subjects in an issue about removing Apple Intelligence models.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

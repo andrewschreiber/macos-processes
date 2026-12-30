@@ -1,0 +1,55 @@
+{
+ "slug": "seld",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the Secure Element, the certified chip that Apple Pay uses for payment credentials, and talks to the trusted service manager.",
+ "summary_basis": "documented",
+ "role": "launchd runs seld as a system daemon under the _applepay account. Its entitlements give it access to the NFC daemon's hardware manager and Secure Element sessions. It also registers a Mach service for Apple push messages and one for the trusted service manager. Apple's man page says it should not be invoked directly.",
+ "features": [
+  "Apple Pay",
+  "Wallet & Apple Pay in System Settings"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a card is added to, changed in or removed from Apple Pay, because those steps change what the Secure Element stores.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably when an Apple push message arrives for it. It has a push Mach service and push entitlements.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Apple Pay card setup and card management on this Mac, because seld manages the Secure Element.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "The man page says it interfaces with the trusted service manager. Its entitlements and Mach services show that it also uses Apple push notifications. No source found lists the exact hosts.",
+ "mdm": [],
+ "history": "The man page is dated November 2016. A copy from macOS Mojave has the same description as the one in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/security/sec2561eb018/web",
+   "title": "Apple Pay component security",
+   "site": "support.apple.com",
+   "date": "2022-05-13",
+   "adds": "Apple explains the Secure Element, the NFC controller and the Apple Pay servers. It does not name seld.",
+   "quote": "The servers also manage the Device Account Numbers stored in the Secure Element.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

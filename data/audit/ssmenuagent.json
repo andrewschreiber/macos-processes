@@ -1,0 +1,74 @@
+{
+ "slug": "ssmenuagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A management tool blocks or kills the process. Admins on macOS 12 saw it relaunch again and again, with the menu bar icon reappearing.",
+   "url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679",
+   "verdict": "supported",
+   "why": "DaneLG says that blocking makes the process and menu item launch continuously. Andrew_N, on macOS 12.3, says the menu icon continuously reappeared.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the menu bar icon keeps reappearing or Remote Desktop is unreliable, check whether a management rule, such as Jamf Restricted Software, blocks SSMenuAgent. Remove that rule. Risk: The user will see the screen sharing notice again. Some admins needed a restart to get remote access working after a block.",
+   "url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679",
+   "verdict": "supported",
+   "why": "The thread ties a Restricted Software entry for SSMenuAgent to the reappearing icon and unreliable ARD. DaneLG removed the workaround, and two admins report needing a system restart.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If nobody should view this Mac remotely, open System Settings > General > Sharing. Turn off Screen Sharing, and Remote Management if it is on. Risk: Other people and admins can no longer connect to this Mac's screen with these services. On a work Mac, ask IT first.",
+   "url": "https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac",
+   "verdict": "supported",
+   "why": "Apple's page gives System Settings > General > Sharing, turning off Screen Sharing, and says other computers then can't connect. It also covers turning off Remote Management in the same pane.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Apple Remote Desktop access can become unreliable or stop working. Several admins saw this after they blocked the process.",
+   "url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679",
+   "verdict": "supported",
+   "why": "Qwheel and rogerwick report flaky or unreliable ARD access after restricting SSMenuAgent, and Andrew_N reports that ARD stopped working.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS Monterey - \"Your screen is being observed\" lockscreen has evolved to a menu bar notification\" (2021-10-20) is about this process (score 1/2). Several admins describe the notice, their attempts to block SSMenuAgent, and the remote access problems that followed. Quote: block the process called SSMenuAgent.",
+   "url": "https://community.jamf.com/general-discussions-2/macos-monterey-your-screen-is-being-observed-lockscreen-has-evolved-to-a-menu-bar-notification-25679",
+   "verdict": "supported",
+   "why": "The quote is on the page, and several admins describe the blocking attempts and the ARD problems that followed. The process is one part of a thread about the observation notice. The thread's start date was not shown in the fetched text, so it is not confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

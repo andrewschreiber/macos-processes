@@ -1,0 +1,45 @@
+{
+ "slug": "dwell-control",
+ "pairs": [
+  [
+   "Probably runs Dwell, the accessibility feature that clicks, drags or scrolls when the pointer rests on an item for a set time.",
+   "Probably runs Dwell, the accessibility feature that clicks, drags or scrolls when the pointer rests on an item."
+  ],
+  [
+   "Apple documents Dwell as a way to perform mouse actions with eye- or head-tracking technology, used with the Accessibility Keyboard. Apple's pages do not name this process. The link is inferred from its name, its accessibility entitlements and its AssistiveControlSupport framework. It is a launchd agent that runs as the logged-in user.",
+   "Apple documents Dwell for eye- or head-tracking technology, used with the Accessibility Keyboard, but does not name this process; the link is inferred from its name, accessibility entitlements and AssistiveControlSupport framework. It is a launchd agent that runs as the logged-in user."
+  ],
+  [
+   "A September 2016 article described Dwell Control as a new section of the Accessibility preferences in macOS Sierra. It covers the feature, not this process.",
+   "A September 2016 article described the Dwell Control feature, not this process, as a new section of the Accessibility preferences in macOS Sierra."
+  ],
+  [
+   "Dwell actions stop until you resume. A person who depends on eye or head tracking cannot click by dwelling during that time.",
+   "Until you resume, a person who depends on eye or head tracking cannot click by dwelling."
+  ],
+  [
+   "If you do not use Dwell, open System Settings > Accessibility > Keyboard, open the Accessibility Keyboard options, go to Dwell, and turn off the dwell options that are on.",
+   "If you do not use Dwell, turn off its options in System Settings > Accessibility > Keyboard > Accessibility Keyboard options > Dwell."
+  ],
+  [
+   "Dwell actions may become unavailable. Check first that nobody who uses this Mac needs them to control the pointer.",
+   "Dwell actions may become unavailable; first check that nobody who uses this Mac needs them."
+  ],
+  [
+   "Clicking, dragging and scrolling by resting the pointer on an item would probably stop. This can leave a person who uses eye or head tracking without a way to click.",
+   "Dwell clicking, dragging and scrolling would probably stop, which can leave a person who uses eye or head tracking without a way to click."
+  ],
+  [
+   "Apple's guide to the feature: dwell actions, how to pause, and the menu bar and panel options.",
+   "Apple's guide to dwell actions, pausing, and the menu bar and panel options."
+  ],
+  [
+   "Step-by-step setup guide for Dwell from an accessibility charity.",
+   "Step-by-step Dwell setup guide from an accessibility charity."
+  ],
+  [
+   "Describes Dwell Control when it was new in macOS Sierra.",
+   "Describes Dwell Control when new in macOS Sierra."
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "toolkitd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Shortcuts/ToolKit/: A community page, not Apple, says the ToolKit database is here, in a file that matches Tools-prod*.sqlite. Not confirmed by Apple documentation.",
+   "url": "https://skill-search-ten.vercel.app/skills/02cc061b6d852295ec6a3f63befdcf4abe213b7d",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 402 Payment Required, so its content could not be read or compared with the claim.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

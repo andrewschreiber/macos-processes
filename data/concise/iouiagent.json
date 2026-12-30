@@ -1,0 +1,49 @@
+{
+ "slug": "iouiagent",
+ "pairs": [
+  [
+   "Shows system dialogs for hardware input and output events. One known case is the request to let a new USB or Thunderbolt accessory connect to a Mac laptop.",
+   "Shows system dialogs for hardware I/O events, such as the request to let a new USB or Thunderbolt accessory connect to a Mac laptop."
+  ],
+  [
+   "Apple's man page calls it the I/O User Interface Launch Agent and says it displays a user interface for various system I/O events. It runs as a launchd agent in the logged-in user's session. A log published by The Eclectic Light Company shows IOUIAgent receiving the user's answer to the accessory approval dialog. In that log, IOAccessoryManager then sets the authorization status for the port. The man page does not list the other events it handles.",
+   "Apple's man page calls it the I/O User Interface Launch Agent, which runs in the logged-in user's session, and does not list the other events it handles. In a log published by The Eclectic Light Company, IOUIAgent receives the user's answer to the accessory dialog, then IOAccessoryManager sets the port's authorization status."
+  ],
+  [
+   "On an Apple silicon laptop, a log entry from IOUIAgent that says it received a notification response is expected after someone answers the accessory approval dialog.",
+   "On an Apple silicon laptop, a log entry from IOUIAgent about receiving a notification response is expected after someone answers the accessory approval dialog."
+  ],
+  [
+   "On Apple silicon laptops: System Settings > Privacy & Security > Accessories > Allow accessories to connect > Always allow. This stops accessory approval requests and lowers protection. It does not turn off IOUIAgent itself.",
+   "On Apple silicon laptops: System Settings > Privacy & Security > Accessories > Allow accessories to connect > Always allow. This stops approval requests and lowers protection, but does not turn off IOUIAgent."
+  ],
+  [
+   "A new accessory is connected to an Apple silicon laptop and the user answers the approval dialog. This is a known time of activity, not a report of high load.",
+   "The user answers the approval dialog for a new accessory on an Apple silicon laptop. This is a known time of activity, not a report of high load."
+  ],
+  [
+   "If accessory requests appear too often, open System Settings > Privacy & Security > Accessories and check the menu. \"Always ask\" requests approval every time. \"Ask for new accessories\" is the default.",
+   "If requests appear too often, check the menu in System Settings > Privacy & Security > Accessories. \"Always ask\" requests approval every time; \"Ask for new accessories\" is the default."
+  ],
+  [
+   "\"Automatically allow when unlocked\" and \"Always allow\" approve accessories without asking, so an untrusted device can connect more easily.",
+   "\"Automatically allow when unlocked\" and \"Always allow\" skip approval, so an untrusted device can connect more easily."
+  ],
+  [
+   "If an accessory is not recognized after you clicked Don't Allow, connect it again. The Mac asks again the next time it connects.",
+   "If an accessory is not recognized after you clicked Don't Allow, reconnect it and the Mac asks again."
+  ],
+  [
+   "Approval lets the accessory connect to the Mac. Approve only devices you trust.",
+   "Approve only devices you trust."
+  ],
+  [
+   "Restriction that device management can use to always allow accessories on Apple silicon laptops. It controls the accessory approval feature, not the IOUIAgent process itself.",
+   "Lets device management always allow accessories on Apple silicon laptops. It controls accessory approval, not IOUIAgent itself."
+  ],
+  [
+   "Walks through the log of an accessory approval, including the IOUIAgent entry, and explains the separate liquid detection check.",
+   "Walks through an accessory approval log, including the IOUIAgent entry, and explains the separate liquid detection check."
+  ]
+ ]
+}

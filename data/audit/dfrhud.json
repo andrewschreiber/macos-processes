@@ -1,0 +1,74 @@
+{
+ "slug": "dfrhud",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One user saw DFRHUD and TouchBarServer use a lot of CPU about 10 minutes after the Mac went idle with an external monitor connected.",
+   "url": "https://discussions.apple.com/thread/251236040",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support homepage, which has no thread and no mention of DFRHUD. The original text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Several users saw very high memory use, for example 4.5 GB in one report. The cause is not known.",
+   "url": "https://discussions.apple.com/thread/252448092",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support homepage. The memory reports could not be read or checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Turn off Touch Bar zoom in System Settings > Accessibility > Zoom. A user with high idle CPU reported that the Mac was cooling down afterward. Another user still saw 6 GB of memory in use after turning off Accessibility options. Risk: You lose the enlarged on-screen view of the Touch Bar, which people with low vision may need.",
+   "url": "https://discussions.apple.com/thread/251236040",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the Apple Support homepage. Neither the fix nor the reported results could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"DFRHUD and TouchBarServer high CPU when idle\" (2020) is about this process (score 2/2). Describes high CPU at idle with an external monitor, and the result of turning off Touch Bar zoom. Quote: DFRHUD and TouchBarServer high CPU when idle",
+   "url": "https://discussions.apple.com/thread/251236040",
+   "verdict": "unreachable",
+   "why": "The link no longer opens the thread. It redirects to the Apple Support homepage, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"DFRHUD process is using 4.5GB memory ?\" (null) is about this process (score 2/2). Reports high memory use on a 2020 MacBook Pro. Quote: DFRHUD process is using 4.5GB memory ?",
+   "url": "https://discussions.apple.com/thread/252448092",
+   "verdict": "unreachable",
+   "why": "The link no longer opens the thread. It redirects to the Apple Support homepage, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "airdrophandoffintentsextension",
+ "pairs": [
+  [
+   "Probably lets macOS read and change AirDrop, Handoff and AirPlay Receiver settings through App Intents, the system behind Shortcuts actions and Control Center controls.",
+   "Probably lets macOS read and change AirDrop, Handoff and AirPlay Receiver settings through App Intents, used by Shortcuts and Control Center."
+  ],
+  [
+   "It is a sandboxed Apple extension in the system ExtensionKit folder, with a signing identifier that starts with com.apple.settings-intents. Its entitlements cover AirDrop discovery, AirDrop settings and AirPlay advertising access. It links AppIntents, WidgetKit and ControlCenter, so it probably supplies settings actions and controls, not the file transfers themselves. No launchd job was found for it, so the system probably starts it on demand.",
+   "This sandboxed Apple extension in the system ExtensionKit folder has a signing identifier starting with com.apple.settings-intents, entitlements for AirDrop discovery, AirDrop settings and AirPlay advertising, and links to AppIntents, WidgetKit and ControlCenter. It probably does not handle file transfers, and probably starts on demand, as no launchd job was found."
+  ],
+  [
+   "Shortcuts actions or controls that change AirDrop, Handoff or AirPlay Receiver settings would probably fail or not show their current state.",
+   "Shortcuts actions or controls for these settings would probably fail or not show their current state."
+  ],
+  [
+   "Apple explains each setting in the pane this extension appears to serve. It does not name the process.",
+   "Apple explains each setting in the pane this extension appears to serve, without naming the process."
+  ]
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "lightsoutmanagementd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background service for Lights Out Management, which lets an organization remotely start, shut down or restart supported Macs through its device management service.",
+ "summary_basis": "inferred",
+ "role": "Apple documents the feature but not this daemon. In Lights Out Management (LOM), the management service sends a command to a Controller Mac, which relays it over the local network to a Device Mac. The daemon's launchd job registers the LOM XPC and watchdog services, and its entitlements cover the restricted LOM network port, Ethernet hardware and the SMC. It runs as root, starts at load and is kept alive.",
+ "features": [
+  "Lights Out Management (LOM)",
+  "Device management (MDM)",
+  "Remote power on, shut down and restart of Mac mini, Mac Studio and Mac Pro"
+ ],
+ "busy": [],
+ "normal": "The launchd job starts at load and is kept alive, so seeing the process does not by itself show that Lights Out Management is set up. A com.apple.lom payload in an installed profile is the sign that it is configured.",
+ "fixes": [
+  {
+   "step": "If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with IPv6 working between them.",
+   "risk": "Checking is harmless. Changing network settings on a remote Mac can cut off your access to it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep580cf25bc/web"
+  },
+  {
+   "step": "Check that both Macs are enrolled in the same management service, have the LOM payload, and each trust the other's CA certificate.",
+   "risk": "Replacing the profile or its certificates interrupts LOM until both sides match again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep580cf25bc/web"
+  },
+  {
+   "step": "Check that DeviceDNSName in the command matches the CommonName of the device certificate, and that the IPv6 addresses come from the LOM setup response.",
+   "risk": "A corrected Reset or PowerOFF command acts on the target Mac, so unsaved work there can be lost.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably remote start, shut down and restart through Lights Out Management, whether this Mac is the Controller or the Device.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple says Controller and Device Macs talk over IPv6 with TLS on the local subnet, using certificates from the LOM payload. Forum posts show the daemon listening on TCP port 55555 on macOS 12.6 and LOM traffic on that port on macOS 15. Commands from the management service reach the Controller through Apple Push Notification service.",
+ "mdm": [
+  {
+   "key": "com.apple.lom: DeviceCertificateUUID",
+   "effect": "Points to the certificate that this Mac uses as a LOM Device, the Mac that receives power commands.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/lightsoutmanagementlom.md"
+  },
+  {
+   "key": "com.apple.lom: ControllerCertificateUUID",
+   "effect": "Points to the certificate that this Mac uses as a LOM Controller, the Mac that relays power commands.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/lightsoutmanagementlom.md"
+  },
+  {
+   "key": "com.apple.lom: ControllerCACertificateUUIDs",
+   "effect": "Lists the CA certificates that a Device uses to trust its Controller.",
+   "source_url": "https://support.apple.com/en-au/guide/deployment/dep5e14207f2/web"
+  }
+ ],
+ "history": "Apple lists the Lights Out Management payload and commands as available from macOS 11. No source found says when this daemon first appeared, but a forum post shows it on macOS 12.6.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/717819",
+   "title": "macOS 12.6 LightsOutManagement; address already in use",
+   "site": "Apple Developer Forums",
+   "date": "2022-10",
+   "adds": "Logs from failed LOM commands on macOS 12.6 and 15, with port and watchdog details. No Apple reply or fix.",
+   "quote": "when I send a LOM device request command with any command (Reset, PowerON, PowerOFF), then it doesn't reset/restart/start the target Mac.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md",
+   "title": "LOM Device Request",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Apple's reference for the power command, with a sample request, a sample response and the required access right.",
+   "quote": "Send requests to a device using lights-out management (LOM).",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

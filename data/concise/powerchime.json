@@ -1,0 +1,65 @@
+{
+ "slug": "powerchime",
+ "pairs": [
+  [
+   "Plays the chime you hear when you connect a power adapter to a Mac laptop.",
+   "Plays the chime when you connect a power adapter to a Mac laptop."
+  ],
+  [
+   "PowerChime is an Apple app in CoreServices with no man page. launchd runs it as an agent for the logged-in user. The sound is a file named connect_power.aif inside the app bundle. Its entitlements cover dark wake control, lid-closed power assertions and notification wake audio, which probably let it play the chime while the Mac sleeps or the lid is closed.",
+   "launchd runs this CoreServices app, which has no man page, as an agent for the logged-in user. Its entitlements cover dark wake control, lid-closed power assertions and notification wake audio, which probably let it chime while the Mac sleeps or the lid is closed."
+  ],
+  [
+   "A 2015 OS X Daily article says the chime feature needs OS X Yosemite 10.10.3 or later. It says the MacBook line played the chime by default, while MacBook Air and MacBook Pro needed a Terminal command.",
+   "A 2015 OS X Daily article says the chime needs OS X Yosemite 10.10.3 or later and was on by default on the MacBook line, while MacBook Air and MacBook Pro needed a Terminal command."
+  ],
+  [
+   "No internet use is documented. One user on macOS 14.8 reported many IPv6 TCP connections to a link-local address, with no confirmed cause. The app links Apple's RemoteXPC and RemoteServiceDiscovery frameworks, so such traffic is possibly local device communication, but this is not confirmed.",
+   "No internet use is documented. The app links Apple's RemoteXPC and RemoteServiceDiscovery frameworks, so the reported link-local IPv6 traffic is possibly local device communication, but this is not confirmed."
+  ],
+  [
+   "On a MacBook Air with macOS 14.8, one user saw it hold more than 100 open IPv6 TCP connections to a link-local address. The count grew until the process was killed. No cause was confirmed.",
+   "On a MacBook Air with macOS 14.8, one user saw more than 100 open IPv6 TCP connections to a link-local address, growing until the process was killed. No cause was confirmed."
+  ],
+  [
+   "On a 2010 MacBook Pro with High Sierra, launchd logged a PowerChime respawn message every 10 seconds while the power cord was disconnected.",
+   "On a 2010 MacBook Pro with High Sierra, launchd logged a respawn message every 10 seconds while the power cord was disconnected."
+  ],
+  [
+   "To silence the chime, run in Terminal: defaults write com.apple.PowerChime ChimeOnNoHardware -bool true && killall PowerChime. To undo it, run the same command with false.",
+   "To silence the chime, run in Terminal: defaults write com.apple.PowerChime ChimeOnNoHardware -bool true && killall PowerChime. To undo it, use false."
+  ],
+  [
+   "You lose the audible sign that power is connected.",
+   "No audible sign that power is connected."
+  ],
+  [
+   "Mute the system volume. One developer reports that since macOS Big Sur the chime follows the system volume and stays silent when the Mac is muted.",
+   "Mute the system volume. One developer reports that the chime has followed it since macOS Big Sur and stays silent when the Mac is muted."
+  ],
+  [
+   "All other sound from the Mac is muted too.",
+   "Mutes all other sound too."
+  ],
+  [
+   "If the chime repeats while the charger is plugged in, check for a loose or failing cable or charger, lint in the port, or a hub in the path.",
+   "If the chime repeats while plugged in, check for a loose or failing cable or charger, lint in the port, or a hub in the path."
+  ],
+  [
+   "Compares the two preference keys and lists causes of a repeating chime. Written by a Mac app vendor.",
+   "A Mac app vendor compares the two preference keys and lists causes of a repeating chime."
+  ],
+  [
+   "Shows how to turn the chime on and test it. Comments cover repeated chimes and settings lost at reboot.",
+   "Shows how to turn on and test the chime; comments cover repeated chimes and settings lost at reboot."
+  ],
+  [
+   "Log messages from launchd about PowerChime respawning on High Sierra, tied to the power cord being disconnected.",
+   "launchd log messages about the High Sierra respawning, tied to the disconnected power cord."
+  ],
+  [
+   "Explains how chime volume behaves before and after Big Sur. Read the script before you run it.",
+   "Explains chime volume before and after Big Sur. Read the script before you run it."
+  ]
+ ]
+}

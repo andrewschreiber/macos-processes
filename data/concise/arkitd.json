@@ -1,0 +1,37 @@
+{
+ "slug": "arkitd",
+ "pairs": [
+  [
+   "Probably the ARKit background service on the Mac. It appears to supply tracking data to Mac apps that show immersive content on Apple Vision Pro.",
+   "Probably the Mac's ARKit background service, which appears to supply tracking data to apps showing immersive content on Apple Vision Pro."
+  ],
+  [
+   "Apple said at WWDC 2025 that ARKit and its world tracking provider are now available on macOS. The matching RemoteImmersiveSpace API requires macOS 26. No source found says when arkitd itself first shipped on the Mac.",
+   "Apple said at WWDC 2025 that ARKit and its world tracking provider are now available on macOS, and the matching RemoteImmersiveSpace API requires macOS 26. No source found says when arkitd first shipped on the Mac."
+  ],
+  [
+   "Its entitlements allow outgoing connections, multicast, Rapport, CompanionLink and peer-to-peer Wi-Fi. It probably uses them to reach a nearby Apple Vision Pro. No source found describes its actual traffic.",
+   "Its entitlements allow outgoing connections, multicast, Rapport, CompanionLink and peer-to-peer Wi-Fi, probably to reach a nearby Apple Vision Pro. No source found describes its actual traffic."
+  ],
+  [
+   "Probably when a Mac app has a remote immersive space open on Apple Vision Pro and asks for tracking data.",
+   "Probably when a Mac app with an open remote immersive space on Apple Vision Pro requests tracking data."
+  ],
+  [
+   "Probably ARKit tracking in Mac apps that render immersive scenes on Apple Vision Pro.",
+   "Probably ARKit tracking in Mac apps that render immersive scenes on Vision Pro."
+  ],
+  [
+   "Shows an arkitd error in visionOS 27 logs, with a reply from an Apple engineer. It covers Vision Pro, not the Mac.",
+   "Shows an arkitd error in visionOS 27 logs, with an Apple engineer's reply; covers Vision Pro, not the Mac."
+  ],
+  [
+   "Apple explains how Mac apps use ARKit with Vision Pro. It does not name arkitd.",
+   "Apple explains how Mac apps use ARKit with Vision Pro, without naming arkitd."
+  ],
+  [
+   "Documents the macOS 26 feature that links a Mac ARKit session to a remote device. It does not name arkitd.",
+   "Documents the macOS 26 feature linking a Mac ARKit session to a remote device, without naming arkitd."
+  ]
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "slug": "nsattributedstringagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper that converts HTML into styled text (attributed strings) for other apps and system features, outside the process that asked for it.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private UIFoundation framework, and its signing identifier places it under TextKit. Developers of MeetingBar and Maccy traced their apps' NSAttributedString HTML imports to it. Apple says WebKit handles conversion between HTML and attributed strings, and that the loadFromHTML methods parse HTML out of process for security and stability. Apple's page does not name this helper.",
+ "features": [
+  "Apps that show or import HTML as styled text",
+  "Software Update pane in System Settings",
+  "MeetingBar meeting notes",
+  "Maccy clipboard history",
+  "Spotlight indexing of eM Client content"
+ ],
+ "busy": [
+  {
+   "trigger": "An app converts HTML again and again. MeetingBar 4.11.6 was logged causing a burst of activity every 180 seconds.",
+   "basis": "reported",
+   "source_url": "https://github.com/leits/MeetingBar/issues/984"
+  },
+  {
+   "trigger": "HTML with remote images from a host that does not answer. The import can wait for a 60 second network timeout while the calling app hangs.",
+   "basis": "reported",
+   "source_url": "https://github.com/p0deje/Maccy/pull/1644"
+  },
+  {
+   "trigger": "Opening the Software Update pane, or background update checks. One user of an older Mac with root patches saw repeated crashes of this process each time.",
+   "basis": "reported",
+   "source_url": "https://github.com/bridgepatcher/BridgePatcher/issues/1167"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If MeetingBar is the caller, move to version 5.0.0 RC3 or later. It replaces the HTML conversion that leaked Mach ports.",
+   "risk": "RC3 is a release candidate, so it may have other bugs. The maintainer has not established that it stops the related icon cache growth.",
+   "basis": "reported",
+   "source_url": "https://github.com/leits/MeetingBar/pull/953"
+  },
+  {
+   "step": "If you must stay on MeetingBar 4.11.6, quit it to stop the repeated conversions.",
+   "risk": "MeetingBar shows no meetings or reminders while it is closed.",
+   "basis": "reported",
+   "source_url": "https://github.com/leits/MeetingBar/issues/984"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Software Update pane can hang. This was reported on a root-patched Mac with macOS 15.8.4 where the helper kept crashing.",
+   "basis": "reported",
+   "source_url": "https://github.com/bridgepatcher/BridgePatcher/issues/1167"
+  },
+  {
+   "what": "Apps that wait for its reply can freeze. Maccy's history window hung while its main thread waited for this process.",
+   "basis": "reported",
+   "source_url": "https://github.com/p0deje/Maccy/pull/1644"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/Sandbox/Profiles/nsattributedstringagent.sb",
+   "note": "Sandbox profile that limits what the process can open. It is a system file, not user data.",
+   "source_url": "https://github.com/bridgepatcher/BridgePatcher/issues/1167"
+  }
+ ],
+ "network": "HTML imports can load remote content, such as images, from the hosts named in the HTML. A Maccy contributor reported imports that waited 60 seconds for an image host that did not respond.",
+ "mdm": [],
+ "history": "It existed by September 2022, when a WebKit engineer named it in a bug about test crashes on macOS Big Sur.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/p0deje/Maccy/pull/1644",
+   "title": "Fix history window hanging on HTML with unreachable images",
+   "site": "GitHub (Maccy)",
+   "date": "2026-11-18",
+   "adds": "Explains how unreachable images in HTML freeze an app that waits for this process. Includes a stack sample.",
+   "quote": "blocked on a synchronous XPC reply from `nsattributedstringagent`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/leits/MeetingBar/pull/953",
+   "title": "Strip HTML notes without leaking mach ports",
+   "site": "GitHub (MeetingBar)",
+   "date": "2026-07-14",
+   "adds": "Measures a Mach port leak per HTML conversion and shows how the app avoided it.",
+   "quote": "spins up TextKit's `com.apple.textkit.nsattributedstringagent` XPC service",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/bridgepatcher/BridgePatcher/issues/1167",
+   "title": "[Bug]: Software Update pane hangs: nsattributedstringagent crashes in GLRendererFloat with root patches (Haswell + Kepler)",
+   "site": "GitHub (BridgePatcher)",
+   "date": "2026-12-20",
+   "adds": "Crash analysis for unsupported Macs with root patches. The remedy there modifies system files.",
+   "quote": "Sandbox: nsattributedstringagent(…) deny(1) iokit-open-user-client nvDevice",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/leits/MeetingBar/issues/984",
+   "title": "Bug: MeetingBar leaks system icon rendition caches until com.apple.iconservices.store fills the disk",
+   "site": "GitHub (MeetingBar)",
+   "date": "2026-09-30",
+   "adds": "Links repeated conversions to an icon cache of about 190 GB. The maintainer did not confirm that cause.",
+   "quote": "shows a burst every 180 s exactly, with the XPC connection naming MeetingBar",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forum.emclient.com/t/emclient-11-on-macos-27-0-1-causes-a-crash-in-the-process-nsattributedstringagent/119403",
+   "title": "emClient 11 on MacOS 27.0.1 causes a crash in the process: nsattributedstringagent",
+   "site": "eM Client forum",
+   "date": "2026-10-11",
+   "adds": "Crash after wake on macOS 27.0.1. The eM Client team points to Spotlight indexing.",
+   "quote": "causes a crash in the process: nsattributedstringagent [5619] when starting the app and waking it from sleep.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=245832",
+   "title": "[ macOS Big Sur ] 2X TestWebKitAPI.WebKit.NSAttributedStringWithAndWith(API tests) are constant crashes",
+   "site": "WebKit Bugzilla",
+   "date": "2022-09-29",
+   "adds": "WebKit engineers discuss passing attributed strings to and from this process.",
+   "quote": "need to be serialized to (and from) 'nsattributedstringagent'",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

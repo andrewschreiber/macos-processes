@@ -1,0 +1,41 @@
+{
+ "slug": "countryd",
+ "pairs": [
+  [
+   "Estimates which country the Mac is in, using location, mobile country code and nearby Wi-Fi access points. It shares the answer with other system software.",
+   "Estimates the Mac's current country from location, mobile country code and nearby Wi-Fi access points, for other system software."
+  ],
+  [
+   "It stores incoming country codes in a cache and computes one estimate from them. The estimate combines what the Mac works out from its own sensors with what nearby devices believe. Other software reads the result through RegulatoryDomain.framework. launchd runs it as a root daemon, and the man page says not to start it by hand.",
+   "It caches incoming country codes and combines the Mac's own estimate with those of nearby devices; other software reads the result through RegulatoryDomain.framework. launchd runs it as a root daemon, and the man page says not to start it by hand."
+  ],
+  [
+   "The man page says countryd first appeared in macOS 13. 9to5Mac reported in April 2023 that it was also added to iPhones with iOS 16.2.",
+   "It first appeared in macOS 13, per the man page, and was also added to iPhones with iOS 16.2, 9to5Mac reported in April 2023."
+  ],
+  [
+   "It uses country codes from nearby 802.11d Wi-Fi access points and country answers from nearby devices. Its entitlements include CompanionLink and Rapport status updates, which probably carry the nearby device answers. No internet server is known.",
+   "It uses country codes from nearby 802.11d Wi-Fi access points and answers from nearby devices, probably carried by its CompanionLink and Rapport status update entitlements. No internet server is known."
+  ],
+  [
+   "Software that asks RegulatoryDomain.framework for the current country would probably get no fresh estimate.",
+   "Software using RegulatoryDomain.framework would probably get no fresh country estimate."
+  ],
+  [
+   "Checks for region-limited features could probably be affected, because its entitlements let it supply input to eligibilityd.",
+   "Region-limited feature checks could probably be affected, as its entitlements let it supply input to eligibilityd."
+  ],
+  [
+   "Early report on countryd in iOS code, its inputs, and its likely use for rules set by regulators.",
+   "Early report on countryd in iOS code, its inputs, and its likely use for regulators' rules."
+  ],
+  [
+   "Lists the other signals iOS reportedly checks beside current country, such as billing address and region setting.",
+   "Lists other signals iOS reportedly checks, such as billing address and region setting."
+  ],
+  [
+   "Collects reactions from developers and writers to location-based feature limits. About iOS, not the Mac.",
+   "Developers' and writers' reactions to location-based feature limits on iOS, not the Mac."
+  ]
+ ]
+}

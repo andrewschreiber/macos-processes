@@ -1,0 +1,73 @@
+{
+ "slug": "netbiosd",
+ "pairs": [
+  [
+   "Handles NetBIOS, the older Windows-style network naming system. It registers this Mac's NetBIOS names and finds other NetBIOS names on the local network.",
+   "Registers this Mac's names in NetBIOS, the older Windows-style naming system, and finds other NetBIOS names on the local network."
+  ],
+  [
+   "netbiosd registers and defends one or more NetBIOS names for the Mac. Which names it uses depends on the services that are configured. It also browses the NetBIOS network and passes the names it finds to the system through mDNSResponder. It runs as a launchd daemon under the _netbios user, not as root.",
+   "The names it uses depend on the services that are configured. It runs as a launchd daemon under the _netbios user, not as root."
+  ],
+  [
+   "sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.netbiosd.plist (Apple's command for administrators; use load -w to turn it back on)",
+   "sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.netbiosd.plist (Apple's command for administrators; load -w turns it back on)"
+  ],
+  [
+   "Exchanges NetBIOS packets with devices on the network to register, defend and browse names. Apple's port list gives UDP 137 for the name service (WINS) and UDP 138 for the datagram service.",
+   "Exchanges NetBIOS packets with local devices. Apple's port list gives UDP 137 for the name service (WINS) and UDP 138 for the datagram service."
+  ],
+  [
+   "A network extension that filters UDP traffic is restarted. netbiosd can then go above 100% CPU. An Apple engineer called this a bug in 2022 and knew of no reasonable workaround.",
+   "Restarting a network extension that filters UDP traffic can push it above 100% CPU. An Apple engineer called this a bug in 2022 and knew of no reasonable workaround."
+  ],
+  [
+   "AdGuard for Mac protection is paused. Users reported the CPU jump on a macOS 12 beta and on macOS 13.2.1.",
+   "AdGuard for Mac protection is paused, as users reported on a macOS 12 beta and macOS 13.2.1."
+  ],
+  [
+   "It periodically searches the network again to refresh the workgroup list. The man page lists options for the minimum and maximum time between searches.",
+   "It periodically searches the network to refresh the workgroup list. The man page lists options for the minimum and maximum interval."
+  ],
+  [
+   "If the CPU use began when a VPN, firewall, ad blocker or other network filter was paused or restarted, note the app and macOS version. Report it to the app's developer and to Apple with a sysdiagnose.",
+   "If it began when a VPN, firewall, ad blocker or other network filter was paused or restarted, report the app and macOS version to its developer and to Apple with a sysdiagnose."
+  ],
+  [
+   "This does not stop the CPU use. A sysdiagnose contains private system details.",
+   "Does not stop the CPU use. A sysdiagnose contains private system details."
+  ],
+  [
+   "Administrators who do not need NetBIOS names can turn the daemon off: sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.netbiosd.plist. To undo it, run the same command with load in place of unload.",
+   "Administrators who do not need NetBIOS names can run sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.netbiosd.plist. To undo it, replace unload with load."
+  ],
+  [
+   "The Mac no longer registers or browses NetBIOS names. Older devices that find it only by that name may lose it.",
+   "NetBIOS names stop working. Older devices that find the Mac only by that name may lose it."
+  ],
+  [
+   "The Mac stops registering and defending its NetBIOS names, so devices that look it up only by NetBIOS name may not find it.",
+   "Devices that look up the Mac only by NetBIOS name may not find it, because it stops registering and defending its names."
+  ],
+  [
+   "NetBIOS names from other devices are no longer collected and passed to mDNSResponder, so devices known only by NetBIOS may not appear on the Mac.",
+   "Devices known only by NetBIOS may not appear on the Mac, because their names are no longer passed to mDNSResponder."
+  ],
+  [
+   "Main configuration of the SMB stack. System services update it. The man page says not to edit it by hand.",
+   "Main SMB configuration, updated by system services. The man page says not to edit it by hand."
+  ],
+  [
+   "The launchd job for the daemon.",
+   "The daemon's launchd job."
+  ],
+  [
+   "Apple's steps to turn off netbiosd, check that it stopped, and undo it, plus separate SMB client and server settings.",
+   "Apple's steps to turn off netbiosd, verify that and undo it, plus separate SMB client and server settings."
+  ],
+  [
+   "Steps that reproduce the high CPU bug, with replies from Apple engineers.",
+   "Steps to reproduce the high CPU bug, with Apple engineers' replies."
+  ]
+ ]
+}

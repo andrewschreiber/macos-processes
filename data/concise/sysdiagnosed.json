@@ -1,0 +1,65 @@
+{
+ "slug": "sysdiagnosed",
+ "pairs": [
+  [
+   "Background daemon for the sysdiagnose tool, which gathers logs, reports and system state into one archive for troubleshooting and bug reports to Apple.",
+   "Daemon for the sysdiagnose tool, which archives logs, reports and system state for troubleshooting and bug reports to Apple."
+  ],
+  [
+   "launchd starts it as root under the job com.apple.sysdiagnose. Its man page says not to run it by hand and points to the sysdiagnose command instead. A sysdiagnose can include a spindump, several seconds of fs_usage and top output, recent system logs, kernel zone data and network status. The job also registers a CacheDelete service, so it probably takes part in macOS storage cleanup.",
+   "launchd starts it as root under the job com.apple.sysdiagnose, which also registers a CacheDelete service, so it probably takes part in macOS storage cleanup. Its man page says not to run it by hand, and a collection can include a spindump, several seconds of fs_usage and top output, kernel zone data and network status."
+  ],
+  [
+   "A requested collection takes several minutes. macOS should then show where the archive was saved, normally in /var/tmp.",
+   "A requested collection takes several minutes, then macOS should show where the archive was saved, normally /var/tmp."
+  ],
+  [
+   "Someone started a sysdiagnose from Terminal, Activity Monitor or the keyboard shortcut. Collection takes several minutes.",
+   "Someone started a sysdiagnose from Terminal, Activity Monitor or the keyboard shortcut."
+  ],
+  [
+   "The shortcut Control-Option-Command-Shift-Period was pressed, perhaps by accident. It starts a collection.",
+   "Control-Option-Command-Shift-Period was pressed, perhaps by accident, which starts a collection."
+  ],
+  [
+   "Many archives pile up on disk. One MacRumors user reported about 300 GB of sysdiagnose files in /var/tmp, each roughly 295 MB.",
+   "Archives pile up: one MacRumors user reported about 300 GB in /var/tmp, each roughly 295 MB."
+  ],
+  [
+   "If you started the collection from the command line, you can cancel it with a Control key combination. Check man sysdiagnose for the key.",
+   "Cancel a collection started from the command line with a Control key combination, listed in man sysdiagnose."
+  ],
+  [
+   "You may not get a complete archive from that run.",
+   "The archive may be incomplete."
+  ],
+  [
+   "Look in /private/var/tmp for old sysdiagnose_*.tar.gz files. Delete only the archives you no longer need, and leave other files there alone.",
+   "In /private/var/tmp, delete only the sysdiagnose_*.tar.gz files you no longer need, and leave other files alone."
+  ],
+  [
+   "You lose the diagnostic evidence in them. Keep any archive that Apple or your support team still needs.",
+   "You lose their diagnostic evidence, so keep any that Apple or your support team still needs."
+  ],
+  [
+   "Probably the sysdiagnose command, the keyboard shortcut and System Diagnostics in Activity Monitor could not produce an archive.",
+   "Probably the sysdiagnose command, keyboard shortcut and System Diagnostics in Activity Monitor could not produce an archive."
+  ],
+  [
+   "Explains the log archive inside a sysdiagnose, how log entries are lost over time, and which macOS versions open it.",
+   "Explains the log archive inside a sysdiagnose, how entries are lost over time, and which macOS versions open it."
+  ],
+  [
+   "Lists command options, including how to collect only logs or skip parts. It is from Mojave, so check your local copy.",
+   "Lists options, including collecting only logs or skipping parts. It is from Mojave, so check your local copy."
+  ],
+  [
+   "Walks through the output files and says which ones help with which problems. Old, so file names may differ.",
+   "Explains which output files help with which problems. Old, so file names may differ."
+  ],
+  [
+   "Short steps for admins, covering the shortcut, Terminal and Activity Monitor methods.",
+   "Short steps for admins on the shortcut, Terminal and Activity Monitor methods."
+  ]
+ ]
+}

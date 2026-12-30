@@ -1,0 +1,162 @@
+{
+ "slug": "safaribookmarkssyncagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Syncs Safari bookmarks, Reading List and tabs between this Mac and iCloud. It runs in the background as the logged-in user.",
+ "summary_basis": "documented",
+ "role": "This is a per-user launch agent that syncs through CloudKit, Apple's iCloud database service. Its launchd job registers a push service, so it can probably be woken when data changes on another device. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Safari bookmarks",
+  "Safari Reading List",
+  "Safari Tab Groups",
+  "iCloud Tabs (tabs open on other devices)",
+  "iCloud settings for Safari"
+ ],
+ "busy": [
+  {
+   "trigger": "The local Safari tabs database, SafariTabs.db, grows very large. A macOS 14.1 user found it at about 391 MB, with high CPU use and heavy disk writes.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255269359"
+  },
+  {
+   "trigger": "Bookmark sync fails with CloudKit errors. A High Sierra user saw high CPU and memory use along with \"Sync coordinator failed to sync bookmarks\" in Console.",
+   "basis": "reported",
+   "source_url": "https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/"
+  },
+  {
+   "trigger": "Repeated large writes to CloudTabs.db. A macOS 12.4 user saw them even with iCloud sync turned off.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/709111"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "In System Settings > your name > iCloud, turn Safari off, wait a few minutes, then turn it back on. Apple gives this step for bookmarks that do not sync.",
+   "risk": "While it is off, this Mac cannot access the Safari data stored in iCloud. Export your bookmarks first. One macOS 14.1 user saw high CPU return after turning sync back on.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gb/111761"
+  },
+  {
+   "step": "Check that the date and time on the Mac are correct. Apple lists this for bookmarks that do not sync.",
+   "risk": "Low. It only helps if the clock was wrong.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gb/111761"
+  },
+  {
+   "step": "Leave Safari turned off in iCloud settings. Two commenters on a High Sierra post said this stopped the high CPU use.",
+   "risk": "Safari data no longer syncs between this Mac and your other devices. It avoids the problem but does not repair it.",
+   "basis": "reported",
+   "source_url": "https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/"
+  },
+  {
+   "step": "Reset bookmark sync: export bookmarks, turn off Safari in iCloud on every device, delete the bookmarks on each, turn sync on again, then import the file.",
+   "risk": "This deletes all bookmarks on all devices. A bad or missing export means they are lost. Reported on High Sierra, and one user still saw heavy disk writes afterward.",
+   "basis": "reported",
+   "source_url": "https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Safari. This is the path on macOS 15 or later.",
+ "breaks": [
+  {
+   "what": "Bookmarks and Reading List items stop syncing between this Mac and other devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Safari tabs stop syncing through iCloud, so tabs from other devices may be missing or out of date.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "SafariTabs.db",
+   "note": "Tabs database in the user's Safari container. A user saw it grow to about 391 MB while this process was busy.",
+   "source_url": "https://discussions.apple.com/thread/255269359"
+  },
+  {
+   "path": "CloudTabs.db",
+   "note": "Database that a macOS 12.4 user saw this process write large blocks of data to.",
+   "source_url": "https://developer.apple.com/forums/thread/709111"
+  }
+ ],
+ "network": "Connects to iCloud through CloudKit to sync bookmarks, Reading List and tabs. Its entitlements also cover Apple push notifications and Apple's device messaging service (IDS), probably to learn about changes from other devices.",
+ "mdm": [
+  {
+   "key": "allowCloudBookmarks (com.apple.applicationaccess)",
+   "effect": "If false, the system disables iCloud Bookmark sync. Available since macOS 10.12. The default is true.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated 26 December 2016. User reports of high CPU use go back at least to macOS High Sierra, in March 2018.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/",
+   "title": "MacOS High Sierra – SafariBookmarksSyncAgent CPU problem (updated 20180321)",
+   "site": "Ausfestivus's Blog",
+   "date": "2018-03-20",
+   "adds": "Shows the Console errors and a full bookmark sync reset, with mixed results from readers.",
+   "quote": "For an unknown reason the SafariBooksmarksSyncAgent process is consuming large amounts of CPU and memory",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255269359",
+   "title": "SafariBookmarksSyncAgent high CPU, RAM, Disk usage on Mac and iPhone",
+   "site": "Apple Community",
+   "date": "2023-11",
+   "adds": "Links the load on macOS 14.1 to a growing SafariTabs.db, and shows it returning after sync is re-enabled.",
+   "quote": "After rebooting the Mac SafariBookmarksSyncAgent began to consume 0% CPU, 40Mb RAM, disk operations became very rare.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/709111",
+   "title": "SafariBookmarksSyncAgent write too much to SSD",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Tracks heavy disk writes on macOS 12.4 to specific Safari databases, even with sync off.",
+   "quote": "I locked the CloudTabs.db File, killed the SafariBookmarksSyncAgent and since then it never wrote data to disk.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/769771",
+   "title": "SafariBookmarksSyncAgent quits unexpectedly",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Reports repeated crashes on macOS 14.7.1 while Xcode is open.",
+   "quote": "SafariBookmarksSyncAgent quits unexpectedly",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-gb/111761",
+   "title": "If your iCloud or Safari bookmarks aren't syncing",
+   "site": "Apple Support",
+   "date": "2026-06-16",
+   "adds": "Apple's own steps for the feature this process runs. The process is not named.",
+   "quote": "If your iCloud or Safari bookmarks aren't syncing",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

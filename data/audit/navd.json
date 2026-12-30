@@ -1,0 +1,48 @@
+{
+ "slug": "navd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One user on High Sierra named navd as a frequent trigger of locationd Wi-Fi scans. Force quitting navd and turning off Location Services did not stop the scans.",
+   "url": "https://discussions.apple.com/thread/8280552",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the Apple Support homepage, also with a query string added. The homepage mentions neither navd nor locationd, so the thread text could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "In Calendar, choose Calendar > Settings, click Alerts, and deselect Time to Leave. Risk: You no longer get notifications telling you when to leave for events with a map. Apple does not say that this stops the navd process.",
+   "url": "https://support.apple.com/guide/calendar/icl40727/mac",
+   "verdict": "supported",
+   "why": "The page says to choose Calendar > Settings, then click Alerts, and lists Time to leave as the option to receive notifications when it is time to leave for events whose info window includes a map. Turning it off follows from that. The page text I got does not mention navd, which fits the caveat.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"navd(8)\" (2017-05-09) is about this process (score 2/2). Online copy of Apple's man page for macOS 27.3, useful for citing. Quote: uses your location, calendar event's location and traffic conditions",
+   "url": "https://manp.gs/mac/8/navd",
+   "verdict": "supported",
+   "why": "The page is the navd(8) manual entry, Time to Leave Daemon, dated May 9, 2017 and labeled macOS 27.3. The quoted phrase appears exactly in the description.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

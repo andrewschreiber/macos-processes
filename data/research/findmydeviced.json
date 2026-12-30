@@ -1,0 +1,84 @@
+{
+ "slug": "findmydeviced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The background daemon for Find My Mac, the iCloud feature that lets you locate, lock or erase a missing Mac.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root for the whole system, not once per user. Its launchd job registers names for Apple push notifications, so requests from iCloud probably reach it that way. Its entitlements also cover location services, device activation, remote erase and searchpartyd, another Find My daemon. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Find My Mac",
+  "Find My app",
+  "Activation Lock",
+  "Find My network"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the Mac has no location in Find My, open System Settings > Privacy & Security > Location Services. Turn it on, then turn on Find My in the list, or Find My Mac under System Services > Details.",
+   "risk": "Location Services is a system-wide switch. Other apps that you allowed before can use your location again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/findmy-mac/set-up-fmm53101237/mac"
+  },
+  {
+   "step": "If Find My Mac does not turn on, check whether another user account on the same Mac already uses it. Only one user at a time can use it.",
+   "risk": "Turning it off for the other user also turns off Activation Lock until Find My Mac is on again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/findmy-mac/set-up-fmm53101237/mac"
+  },
+  {
+   "step": "If you do not want the feature, turn off Find My Mac in System Settings instead of stopping the daemon. You may need the Apple Account password.",
+   "risk": "This also turns off Activation Lock, so a lost or stolen Mac has less protection.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102541"
+  }
+ ],
+ "setting": "System Settings > [your name] > iCloud > See All > Find My Mac > Turn Off. This also turns off Activation Lock.",
+ "breaks": [
+  {
+   "what": "Probably the Mac can no longer respond when you try to locate, lock or erase it through Find My.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably Apple's push notification service and iCloud. Its launchd job registers push service names, and its entitlements include push connections and CloudKit. No Apple page that we found lists its servers.",
+ "mdm": [
+  {
+   "key": "allowFindMyDevice (com.apple.applicationaccess)",
+   "effect": "If false, the system disables Find My Device in the Find My app. Available since macOS 10.15.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated January 11, 2014. A published list of launchd jobs in OS X 10.10 Yosemite already includes it at the same path.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://bytetally.app/en/process/findmydeviced/",
+   "title": "findmydeviced on macOS: What It Does",
+   "site": "Bytetally",
+   "date": "2026-08-08",
+   "adds": "Covers its network use and the two Find My switches. Published by a network monitor vendor, without linked sources.",
+   "quote": "It is supplied and signed by Apple rather than installed by a third-party application.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.handsomeboyscomputer.club/log/agentless-macos-2/",
+   "title": "Who actually did it: attribution in Endpoint Security events",
+   "site": "handsomeboyscomputer.club",
+   "date": "2026-11",
+   "adds": "For defenders: shows privacy permission events that name this service after a macOS 27.2 update.",
+   "quote": "from com.apple.coretelephony to com.apple.icloud.findmydeviced, access to Liverpool or Ubiquity",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

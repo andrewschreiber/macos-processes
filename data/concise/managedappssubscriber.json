@@ -1,0 +1,25 @@
+{
+ "slug": "managedappssubscriber",
+ "pairs": [
+  [
+   "Probably applies the managed app settings that an organization's device management service sends to a Mac, and passes them to the system's app distribution services.",
+   "Probably applies managed app settings from an organization's device management service and passes them to the system's app distribution services."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements cover a remote management subscriber role, managed app distribution through declarative device management (DDM), and app configuration through managedappsd. This suggests that it handles app declarations while other services do the installing. No Apple page or independent article that names this process was found.",
+   "This XPC service in Apple's private RemoteManagement framework has entitlements for a remote management subscriber role, managed app distribution through declarative device management (DDM), and app configuration through managedappsd, which suggests that other services do the installing. No Apple page or independent article naming it was found."
+  ],
+  [
+   "Probably when the management service adds, changes or removes a managed app declaration.",
+   "Probably when a managed app declaration is added, changed or removed."
+  ],
+  [
+   "Managed app declarations would probably not be applied, so app installs, updates or settings from the organization could stall.",
+   "Managed app declarations would probably not be applied, so the organization's app installs, updates or settings could stall."
+  ],
+  [
+   "Declaration that configures a managed app, on macOS 26 or later. That this process handles it is inferred from its entitlements; Apple's page does not name the process.",
+   "Configures a managed app on macOS 26 or later. This process's role is inferred from its entitlements; Apple's page does not name it."
+  ]
+ ]
+}

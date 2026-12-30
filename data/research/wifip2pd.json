@@ -1,0 +1,94 @@
+{
+ "slug": "wifip2pd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages direct Wi-Fi links between nearby devices without a router. It handles peer-to-peer discovery and data links, and sets up the Wi-Fi interface for them.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as a root daemon. Apple's man page says it has no configuration options and that users should not run it manually. Its entitlements and frameworks refer to AWDL, Apple's own peer-to-peer Wi-Fi protocol, and to Wi-Fi Aware (NAN). Third-party driver developers place it between the awdl0 network interface and the sharing services that AirDrop uses.",
+ "features": [
+  "AirDrop",
+  "Peer-to-peer Wi-Fi in apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably nearby-device discovery and direct transfers, such as AirDrop. No source found measures the load of this process itself.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Wi-Fi slows or latency spikes, turn AirDrop off and compare. One user on a macOS 27.2 beta said this stopped the spikes while AWDL stayed active. The report does not name wifip2pd.",
+   "risk": "Nearby devices cannot send files to the Mac with AirDrop while it is off.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/847171"
+  }
+ ],
+ "setting": "No switch for the daemon itself was found. AirDrop, one feature tied to it, can be turned off by clicking the AirDrop icon in Control Center.",
+ "breaks": [
+  {
+   "what": "AirDrop transfers over direct Wi-Fi would probably fail, because developers describe the daemon as a stage in the AirDrop path.",
+   "basis": "inferred",
+   "source_url": "https://github.com/Harshshah6/awdl-monitor"
+  },
+  {
+   "what": "Other peer-to-peer Wi-Fi discovery and data links would probably stop, since managing them is its documented job.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It manages direct Wi-Fi links to nearby devices. Developer logs show it setting the MAC address of awdl0, the interface used for AWDL. No source found describes it contacting internet servers.",
+ "mdm": [
+  {
+   "key": "allowAirDrop",
+   "effect": "When false, users cannot use AirDrop. Available on macOS 10.13 and later. Apple does not say that it stops this daemon.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": "The man page is dated October 22, 2019. No source found states which macOS version first included the daemon.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/retropineaple/ForbiddenItlwm/issues/85",
+   "title": "Apple Watch Auto Unlock: what is missing, and a plan to find out",
+   "site": "GitHub",
+   "date": "2026-11-20",
+   "adds": "Shows wifip2pd log messages about the awdl0 MAC address, on a Mac using a third-party Wi-Fi driver.",
+   "quote": "wifip2pd now logs Successfully updated awdl0 MAC address",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Dino-VN/MtkWireless/issues/10",
+   "title": "MT7922 + AMD + 26.7.3: AirDrop data never flows over awdl0",
+   "site": "GitHub",
+   "date": "2026-11-21",
+   "adds": "Traces an AirDrop failure to missing awdl0 network entries. Applies to a third-party driver, not Apple Wi-Fi hardware.",
+   "quote": "Adding the route alone did not help, because wifip2pd did not create the neighbour.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/Harshshah6/awdl-monitor",
+   "title": "AWDL Monitor",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows where the daemon sits among the AirDrop components, and offers a tool that reads their logs.",
+   "quote": "sharingd, wifip2pd, rapportd, airportd, and bluetoothd",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "storedownloadd",
+ "pairs": [
+  [
+   "Downloads apps and app updates from the Mac App Store in the background.",
+   "Downloads Mac App Store apps and updates in the background."
+  ],
+  [
+   "It is a launchd agent inside Apple's private CommerceKit framework and runs as the logged-in user. Its entitlements cover installing App Store receipts and installing managed apps, so it probably also takes part in app installs started by device management. Other software reaches it through the Mach service com.apple.storedownloadd. The third-party command-line tool mas is one example.",
+   "This launchd agent in Apple's private CommerceKit framework runs as the logged-in user, and other software reaches it through the Mach service com.apple.storedownloadd. Its entitlements cover installing App Store receipts and managed apps, so it probably also takes part in installs started by device management."
+  ],
+  [
+   "Activity during an App Store download or update is expected. How-To Geek says it should not use system resources unless it is actively downloading an app.",
+   "Activity during an App Store download or update is expected. How-To Geek says it should not use system resources otherwise."
+  ],
+  [
+   "App Store > Settings > Automatic Updates. This stops automatic app updates only. Downloads that you start yourself still work.",
+   "App Store > Settings > Automatic Updates. This stops only automatic app updates, not downloads you start yourself."
+  ],
+  [
+   "Probably connects to Apple's App Store servers to fetch apps and updates. It links the AssetCacheServices framework, so it can probably also use a content cache on the local network.",
+   "Probably connects to Apple's App Store servers. It links the AssetCacheServices framework, so it can probably also use a content cache on the local network."
+  ],
+  [
+   "An app is being downloaded from the Mac App Store.",
+   "An App Store app is being downloaded."
+  ],
+  [
+   "Installed App Store apps are being updated, including automatic updates in the background.",
+   "App Store apps are being updated, including automatically in the background."
+  ],
+  [
+   "The update of one particular app is stuck.",
+   "One particular app's update is stuck."
+  ],
+  [
+   "Open the App Store and look for a download or update that does not progress. Cancel it, then start it again.",
+   "In the App Store, find a download or update that does not progress, cancel it, then start it again."
+  ],
+  [
+   "The download may have to start again. The source does not mention a risk.",
+   "The download may have to start again. The source mentions no risk."
+  ],
+  [
+   "To choose when downloads happen, open the App Store, choose App Store > Settings and deselect Automatic Updates. Then update apps by hand.",
+   "To choose when downloads happen, deselect Automatic Updates in App Store > Settings, then update apps by hand."
+  ],
+  [
+   "Apps stay on old versions until you update them yourself.",
+   "Apps stay on old versions until you update them."
+  ],
+  [
+   "If managed App Store installs fail, look in Console for storedownloadd crash reports from the time of the install.",
+   "If managed App Store installs fail, check Console for storedownloadd crash reports from the time of the install."
+  ],
+  [
+   "App downloads and updates from the Mac App Store would probably fail or stall.",
+   "Mac App Store downloads and updates would probably fail or stall."
+  ],
+  [
+   "App Store app installs sent by device management can fail. Admins saw this in 2019 when the process crashed during installs.",
+   "App Store installs sent by device management can fail, as admins saw in 2019 when the process crashed."
+  ],
+  [
+   "The mas command-line tool cannot update apps when it cannot connect to this process. On the macOS 27.4 beta its update command hangs.",
+   "The mas command-line tool cannot update apps without connecting to this process; on the macOS 27.4 beta its update command hangs."
+  ],
+  [
+   "Logs that show why mas hangs on the 27.4 beta, confirmed by other users. No fix yet.",
+   "Logs showing why mas hangs on the 27.4 beta, confirmed by other users. No fix yet."
+  ],
+  [
+   "Short plain explanation of the process and when it should use resources.",
+   "Short plain explanation, including when it should use resources."
+  ],
+  [
+   "German explanation, with advice for the case where one app's update is stuck.",
+   "German explanation, with advice for one app's stuck update."
+  ]
+ ]
+}

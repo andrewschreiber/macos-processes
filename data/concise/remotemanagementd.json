@@ -1,0 +1,61 @@
+{
+ "slug": "remotemanagementd",
+ "pairs": [
+  [
+   "Talks to an organization's device management server over HTTP, processes the configuration information it receives, and sends status messages back.",
+   "Gets configuration information from an organization's device management server over HTTP, processes it, and sends status messages back."
+  ],
+  [
+   "It is a system daemon that runs as the _rmd user. Its log entries show it handling declarative device management, where the server describes a target state and the Mac applies it and reports back. The Mac can have a device channel and a user channel, and each is enabled separately by the management server. Its man page describes a client for a management server and does not mention screen sharing.",
+   "This system daemon runs as the _rmd user and handles declarative device management, where the server describes a target state and the Mac applies it. The server enables the device channel and user channel separately, and the man page does not mention screen sharing."
+  ],
+  [
+   "It was already present in macOS Mojave. That man page, dated October 12, 2017, calls it the \\\"MDM Version 2 protocol daemon\\\". The current man page, dated May 7, 2020, calls it the \\\"Remote Management protocol daemon\\\".",
+   "It was already present in macOS Mojave, whose man page, dated October 12, 2017, calls it the \"MDM Version 2 protocol daemon\". The current one, dated May 7, 2020, says \"Remote Management protocol daemon\"."
+  ],
+  [
+   "On a managed Mac, log entries such as \\\"Syncing only if needed\\\" and \\\"There was no status report to send\\\" are routine. The second means that no status item needed an update.",
+   "On a managed Mac, log entries such as \"Syncing only if needed\" and \"There was no status report to send\" (no status item needed an update) are routine."
+  ],
+  [
+   "It uses HTTP to reach the organization's management server, to get configuration information and send status. Its launchd job also registers Apple Push Notification service names, probably so that a push can start a sync.",
+   "It reaches the organization's management server over HTTP. Its launchd job also registers Apple Push Notification service names, probably so that a push can start a sync."
+  ],
+  [
+   "The management server sends a push, even a blank one. The daemon then syncs and checks whether it has a status report to send.",
+   "The management server sends a push, even a blank one, so the daemon syncs and checks for a status report to send."
+  ],
+  [
+   "A subscribed status item changes on the Mac, which causes a status report to the server. A full report also goes out every 24 hours.",
+   "A subscribed status item changes, which causes a status report. A full report also goes out every 24 hours."
+  ],
+  [
+   "Read its recent log: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for sync, status and server response entries.",
+   "Look for sync, status and server response entries in its recent log: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m"
+  ],
+  [
+   "None to the system, because it only reads logs. The output can contain details of the organization's management setup.",
+   "None to the system, but the output can contain details of the organization's management setup."
+  ],
+  [
+   "The page names no risk. The Mac may also fetch pending management changes when it syncs.",
+   "The page names none, but the Mac may also fetch pending management changes."
+  ],
+  [
+   "The Mac would probably stop fetching new or changed declarations from its management server.",
+   "The Mac would probably stop fetching new or changed declarations."
+  ],
+  [
+   "Status reports would probably stop, so the management server would show old information about the Mac.",
+   "Status reports would probably stop, leaving the management server with old information about the Mac."
+  ],
+  [
+   "Shows real log output for a blank push, a sync and a status report, with the filters to find them.",
+   "Shows log output for a blank push, a sync and a status report, with the filters to find them."
+  ],
+  [
+   "The older man page, which describes the daemon as an MDM Version 2 client.",
+   "The older man page, which describes an MDM Version 2 client."
+  ]
+ ]
+}

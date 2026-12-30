@@ -1,0 +1,49 @@
+{
+ "slug": "uasharedpasteboardprogressui",
+ "pairs": [
+  [
+   "Shows the progress display on your Mac while Universal Clipboard transfers copied content between your Apple devices.",
+   "Shows progress while Universal Clipboard transfers copied content between your Apple devices."
+  ],
+  [
+   "It is a user interface helper for useractivityd, which calls on it when a transfer is in progress. It runs as a launchd agent for the logged-in user and offers one Mach service. Its man page describes only the progress display. Universal Clipboard itself relies on Handoff to move the content.",
+   "A launchd agent for the logged-in user, it offers one Mach service and is called by useractivityd. Universal Clipboard itself relies on Handoff to move the content."
+  ],
+  [
+   "The man page is dated October 25, 2016. The page shipped with macOS 27.3 still carries that date.",
+   "The man page is dated October 25, 2016, even in macOS 27.3."
+  ],
+  [
+   "System Settings > General > AirDrop & Continuity > Allow Handoff between this Mac and your iCloud devices. Turning it off stops Handoff as well as copy and paste between devices.",
+   "System Settings > General > AirDrop & Continuity > Allow Handoff between this Mac and your iCloud devices. Turning it off stops Handoff and copy and paste between devices."
+  ],
+  [
+   "A Universal Clipboard transfer is in progress and useractivityd asks for the progress display.",
+   "useractivityd requests the display during a Universal Clipboard transfer."
+  ],
+  [
+   "The iPhone is unavailable while it restarts. The problem can come back.",
+   "iPhone unavailable during restart; the problem can come back."
+  ],
+  [
+   "Check the Universal Clipboard requirements: devices near each other, the same Apple Account, and Bluetooth, Wi-Fi and Handoff turned on for each device.",
+   "Check that the devices are near each other, use the same Apple Account, and each have Bluetooth, Wi-Fi and Handoff on."
+  ],
+  [
+   "Turning Handoff on also enables its other features, not only copy and paste.",
+   "Also enables other Handoff features."
+  ],
+  [
+   "Probably the progress display for Universal Clipboard transfers would not appear. Whether the paste itself would still finish is not known.",
+   "Universal Clipboard progress would probably not appear; whether the paste would still finish is not known."
+  ],
+  [
+   "In the com.apple.applicationaccess payload, false disables activity continuation. Available on macOS 10.15 and later.",
+   "In com.apple.applicationaccess, false disables activity continuation (macOS 10.15 and later)."
+  ],
+  [
+   "Users compare logs of working and failed iPhone to Mac Universal Clipboard transfers. The thread does not discuss the progress display.",
+   "Users compare logs of working and failed iPhone to Mac transfers, without discussing the progress display."
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "multiversed",
+ "pairs": [
+  [
+   "Apple system daemon that a third-party reference links to the T2 chip in Intel Macs, which runs bridgeOS. Its exact job, especially on Apple silicon, is not publicly documented.",
+   "Daemon a third-party reference links to the T2 chip in Intel Macs; its exact job, especially on Apple silicon, is undocumented publicly."
+  ],
+  [
+   "launchd runs it as root and keeps it alive, and the job registers no Mach services. It links Apple's MultiverseSupport framework. Its entitlements name the keystore, user session creation and loading, the Secure Enclave manager, the SMC and power management properties. They show what it may access, not what it does with that access.",
+   "launchd keeps it running as root, with no Mach services registered, and it links Apple's MultiverseSupport framework. Its entitlements show possible access, not actual use: the keystore, user session creation and loading, the Secure Enclave manager, the SMC and power management properties."
+  ],
+  [
+   "Folder listed next to this daemon in a third-party reference. The source does not say what it holds or whether macOS 27 still has it.",
+   "A third-party reference lists this folder next to the daemon, but not what it holds or whether macOS 27 still has it."
+  ],
+  [
+   "Short glossary entry that places the daemon with the T2 chip, bridgeOS and RemoteXPC.",
+   "Glossary entry linking the daemon to the T2 chip, bridgeOS and RemoteXPC."
+  ]
+ ]
+}

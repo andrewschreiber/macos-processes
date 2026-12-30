@@ -1,0 +1,35 @@
+{
+ "slug": "mobile_storage_proxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably passes requests to mount special Apple-signed disk images, such as developer disk images, to the system's mobile storage mounter.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd daemon that runs as root and offers the Mach service com.apple.mobile.storage_mounter_proxy. It links Apple's MobileStorage, DiskImages2 and RemoteXPC frameworks, and holds entitlements for mobile storage and Apple image signing. This suggests that it handles image requests that arrive over a remote service connection, but no Apple page found confirms this. In iPhone logs from 2012, a process with the same name reports failed disk image lookups and mounts next to MobileStorageMounter.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A process with the same name appears in iPhone 4S logs posted in November 2012. No source was found for when it came to macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/4118235",
+   "title": "gist:4118235",
+   "site": "gist.github.com",
+   "date": "2012-11-20",
+   "adds": "An iPhone log, not a Mac log, that shows its lookup and mount errors next to those of MobileStorageMounter.",
+   "quote": "mobile_storage_proxy[1384] <Error>: 0x3d12eb88 handle_mount_image: Could not mount the disk image",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

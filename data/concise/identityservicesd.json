@@ -1,0 +1,69 @@
+{
+ "slug": "identityservicesd",
+ "pairs": [
+  [
+   "Runs Apple Identity Services (IDS) on the Mac. It sits between apps such as Messages and Apple's push service, and supports iMessage, FaceTime and Continuity.",
+   "Runs Apple Identity Services (IDS), linking apps such as Messages to Apple's push service for iMessage, FaceTime and Continuity."
+  ],
+  [
+   "A 2021 NowSecure analysis places it in the iMessage send path: Messages.app, then imagent, then identityservicesd, then apsd, which handles the network. Apple says a sending device asks the Apple Identity Service for the recipient devices' public keys and push addresses. Apple does not name this process there. On macOS 27.3 it is a launchd agent that runs as the logged-in user and is kept alive.",
+   "A 2021 NowSecure analysis gives the iMessage send path as Messages.app, imagent, identityservicesd, then apsd, which handles the network. On macOS 27.3 it is a launchd agent that runs as the logged-in user and is kept alive."
+  ],
+  [
+   "No single switch is known. For iMessage only: open Messages, choose Messages > Settings, click iMessage, then sign out. FaceTime and Handoff have their own settings.",
+   "No single switch is known. For iMessage only, choose Messages > Settings, click iMessage, then sign out. FaceTime and Handoff have their own settings."
+  ],
+  [
+   "A very large ids.db file. One user saw high CPU and stalled Messages sync start when the file reached about 1 GB.",
+   "A very large ids.db file. One user saw high CPU and stalled Messages sync start at about 1 GB."
+  ],
+  [
+   "If Messages stops syncing while this process uses high CPU, force quit identityservicesd in Activity Monitor. launchd starts it again.",
+   "If Messages stops syncing during high CPU use, force quit identityservicesd in Activity Monitor; launchd restarts it."
+  ],
+  [
+   "Messages and other features that use it are interrupted for a short time. The user who reported this saw the problem return, often within 15 minutes.",
+   "Briefly interrupts Messages and other features that use it. The user who reported this saw the problem return, often within 15 minutes."
+  ],
+  [
+   "Check the size of ids.db in ~/Library/IdentityServices. If it is near 1 GB, one user quits Messages, deletes that folder and reopens Messages.",
+   "If ids.db in ~/Library/IdentityServices is near 1 GB, one user quits Messages, deletes that folder and reopens Messages."
+  ],
+  [
+   "This deletes local identity data, and Apple does not document it. Back up the folder first. You may have to sign in again. The user got only a few days of relief.",
+   "Deletes local identity data and is not documented by Apple. Back up the folder first. You may have to sign in again. The user got only a few days of relief."
+  ],
+  [
+   "iMessage sending is likely to fail, because messages pass through this process on the way to apsd.",
+   "iMessage sending is likely to fail, because messages pass through this process."
+  ],
+  [
+   "Handoff is probably affected. A 2018 system log shows this process starting the Bluetooth advertising of type Activity.",
+   "Handoff is probably affected: a 2018 system log shows this process starting Bluetooth advertising of type Activity."
+  ],
+  [
+   "The local IDS database. One user reported that it grew each day to about 1 GB.",
+   "The local IDS database. One user reported daily growth to about 1 GB."
+  ],
+  [
+   "If false, the system disables activity continuation (Handoff). Available from macOS 10.15.",
+   "If false, disables activity continuation (Handoff). Available from macOS 10.15."
+  ],
+  [
+   "Describes a year of the problem on several Macs, the growing ids.db file and a scripted workaround.",
+   "A year of the problem on several Macs, the growing ids.db file and a scripted workaround."
+  ],
+  [
+   "Shows where the process sits in the chain that an outgoing iMessage follows.",
+   "Shows the process's place in the outgoing iMessage chain."
+  ],
+  [
+   "Technical notes on the IDS protocol, including the fields of a registration request.",
+   "Technical notes on the IDS protocol, including registration request fields."
+  ],
+  [
+   "A user asks why a network monitor places init.ess.apple.com in China.",
+   "Asks why a network monitor places init.ess.apple.com in China."
+  ]
+ ]
+}

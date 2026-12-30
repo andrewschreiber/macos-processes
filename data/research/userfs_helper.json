@@ -1,0 +1,35 @@
+{
+ "slug": "userfs_helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a root helper for Apple's private UserFS framework, which runs some file systems outside the kernel. It appears to handle access to disk devices for that framework.",
+ "summary_basis": "inferred",
+ "role": "launchd runs it as a root daemon, and other processes reach it through the Mach service com.apple.filesystems.userfs_helper. Its entitlements include access to disk devices, and it links IOKit. A 2022 look at macOS Ventura found FAT, exFAT and NTFS modules loaded by UVFSService, which userfsd starts, but that article does not mention this helper. No Apple description of userfs_helper was found.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/",
+   "title": "Quick look at user mode file systems on macOS Ventura",
+   "site": "threedots.ovh",
+   "date": "2022-06-09",
+   "adds": "Background on userfsd and UVFSService for FAT, exFAT and NTFS. It does not name userfs_helper.",
+   "quote": "Those are loaded by the UVFSService process, which is itself loaded by userfsd.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

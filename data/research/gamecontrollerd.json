@@ -1,0 +1,90 @@
+{
+ "slug": "gamecontrollerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages access to connected game controllers and shares them among apps that use Apple's GameController framework.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that launchd runs under its own account, _gamecontrollerd, not as the logged-in user. Its launchd job offers separate services for apps, drivers, haptics and a system button. Its entitlements cover Bluetooth and protected input devices, and also let it show the screenshot interface. The man page says it has no configuration options and that users should not run it by hand.",
+ "features": [
+  "Game controllers connected by Bluetooth or USB",
+  "System Settings > Game Controllers",
+  "Games and apps that use the GameController framework",
+  "Controller buttons set to take screenshots or record gameplay"
+ ],
+ "busy": [
+  {
+   "trigger": "Starting Chrome or an Electron app such as Slack. A user reports that the process appears then, even without a game running.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252046047"
+  },
+  {
+   "trigger": "Probably a connected controller in active use, because the daemon sits between the hardware and the apps.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, apps that use the GameController framework lose controller input, because this daemon arbitrates their access to the hardware.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably, controller vibration in those apps stops, because the daemon provides a haptics service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.GameController.plist",
+   "note": "The user's game controller settings. The man page says not to edit this file directly.",
+   "source_url": null
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it was introduced in Mac OS X 10.9 Mavericks.",
+ "cves": [
+  {
+   "id": "CVE-2024-44265",
+   "component": "Game Controllers",
+   "impact": "An attacker with physical access can input Game Controller events to apps running on a locked device.",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121564"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/848602",
+   "title": "macOS CoreBluetooth peripheral: duplicate Device Information services and iOS gamepad recognition",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Shows the device data the daemon records. An Apple engineer explains how GameController matches accessories.",
+   "quote": "For the same registry device, gamecontrollerd records:",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.brave.app/t/why-does-a-gamecontrollerd-process-run-when-i-download-brave/197664",
+   "title": "Why does a gamecontrollerd process run when I download Brave",
+   "site": "Brave Community",
+   "date": "2021-01-20",
+   "adds": "Two users saw ReiKey flag the process as a keyboard listener. Nobody answered.",
+   "quote": "When i download brave and chrome i get this process running on my mac /usr/libexec/gamecontrollerd why?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

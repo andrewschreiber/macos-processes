@@ -1,0 +1,122 @@
+{
+ "slug": "hidd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's background helper for the HID (human interface device) libraries. In Apple's published source, the macOS job runs it as a service for keyboard, mouse and other input preferences.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the HID library userland daemon, a place for work that is better done outside the kernel. In Apple's published source, hidd starts a HIDPreferences helper that other processes reach over XPC. The same program can also host the HID event system, but only when started with the eventSystem argument. The published macOS job does not pass that argument, while the separate DarwinOS job does. Many articles say hidd handles every key press and mouse move, which that source does not show for the macOS job.",
+ "features": [
+  "Keyboard",
+  "Mouse",
+  "Trackpad"
+ ],
+ "busy": [
+  {
+   "trigger": "Third-party input drivers or key remapping software. How-To Geek names these as the likely cause when high use continues.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/310378/what-is-hidd-and-why-is-it-running-on-my-mac"
+  },
+  {
+   "trigger": "Connecting a new USB input device, which one article says can cause a short rise in use.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-hidd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-53807/"
+  }
+ ],
+ "normal": "One article describes hidd as inconspicuous, with at most a short rise when a new USB input device is connected. It treats lasting high load as a problem.",
+ "fixes": [
+  {
+   "step": "If high use continues, uninstall recently added input drivers or key remapping software, such as tools for graphics tablets, gaming mice or keyboards with extra keys.",
+   "risk": "Custom buttons, key mappings and tablet features from that software stop working.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/310378/what-is-hidd-and-why-is-it-running-on-my-mac"
+  },
+  {
+   "step": "Force quit hidd in Activity Monitor. macOS starts it again shortly after.",
+   "risk": "How-To Geek warns that the mouse and keyboard may stop responding for a few seconds. The load can return if other software causes it.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/310378/what-is-hidd-and-why-is-it-running-on-my-mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Mouse, keyboard and other input devices may stop responding for a few seconds while hidd restarts, according to a 2017 article.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/310378/what-is-hidd-and-why-is-it-running-on-my-mac"
+  },
+  {
+   "what": "Processes that use its com.apple.hidpreferenceshelper service would probably fail to read or change input preferences through it.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/hidd.mm"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page carries a 2008 Apple copyright. No source found says which macOS version first included hidd.",
+ "cves": [
+  {
+   "id": "CVE-2024-27799",
+   "component": "IOHIDFamily",
+   "impact": "An unprivileged app may be able to log keystrokes in other apps including those using secure input mode. The entry does not name hidd, whose source is part of IOHIDFamily.",
+   "fixed_in": "macOS Sonoma 14.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/120903"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/hidd.mm",
+   "title": "hidd.mm, IOHIDFamily source code",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's own code shows what hidd starts, when it exits, and the log messages it writes.",
+   "quote": "HIDPreferencesHelper(hidd) failed to setup XPC Handler",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/com.apple.hidd.plist",
+   "title": "com.apple.hidd.plist, launchd job",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Shows the published launchd job: user, Mach service, arguments and exit under memory pressure.",
+   "quote": "com.apple.hidd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.howtogeek.com/310378/what-is-hidd-and-why-is-it-running-on-my-mac",
+   "title": "What Is hidd, and Why Is It Running on my Mac?",
+   "site": "How-To Geek",
+   "date": "2017-06-19",
+   "adds": "Plain introduction with advice on high CPU use. It is old and predates current macOS versions.",
+   "quote": "The hidd process is not harmful, and is actually part of macOS itself.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-hidd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-53807/",
+   "title": "Was ist hidd und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "Sir Apfelot",
+   "date": "2023-08-31",
+   "adds": "German article that lists the kinds of input device software that may cause lasting load.",
+   "quote": "Was ist hidd und warum läuft dieser Prozess auf meinem Mac?",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

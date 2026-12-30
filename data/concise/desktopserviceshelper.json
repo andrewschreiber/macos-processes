@@ -1,0 +1,69 @@
+{
+ "slug": "desktopserviceshelper",
+ "pairs": [
+  [
+   "Does file work for the Finder. It handles copies, and operations that need elevated rights, such as moving protected files, setting permissions and working with the Trash.",
+   "Copies files for the Finder and handles operations needing elevated rights, such as moving protected files, setting permissions and Trash work."
+  ],
+  [
+   "launchd starts it, and it takes requests over the Mach service com.apple.DesktopServicesHelper. It can run as root, but one report also saw it running as a normal user during a Finder copy. Security researchers at PT SWARM report that it checks who is calling: sandboxed apps get a short list of allowed requests, and other callers need a private Apple entitlement. One of its jobs is to repair permissions on iCloud files. In security logs, a file copied by the Finder can show this helper as the process that opened it, with launchd as its parent.",
+   "It takes requests over the Mach service com.apple.DesktopServicesHelper and also repairs permissions on iCloud files. PT SWARM security researchers report that it checks callers: sandboxed apps get a short list of allowed requests, and others need a private Apple entitlement."
+  ],
+  [
+   "An Apple engineer said that timeouts were added to the Finder copy system to resolve hangs, in a thread about macOS Tahoe. PT SWARM reports that macOS 26.6 limited the iCloud permission repair request to callers with a new private entitlement.",
+   "In a thread about macOS Tahoe, an Apple engineer said timeouts were added to the Finder copy system to resolve hangs. PT SWARM reports that macOS 26.6 limited the iCloud permission repair request to callers with a new private entitlement."
+  ],
+  [
+   "A file copy in the Finder, including copies to network volumes and mounted disk images.",
+   "A Finder copy, including to network volumes and mounted disk images."
+  ],
+  [
+   "A script that tells the Finder to duplicate a file. The helper opens the file, not the script.",
+   "A script telling the Finder to duplicate a file, which the helper opens, not the script."
+  ],
+  [
+   "If Finder copies fail while an Endpoint Security product is installed, test whether its file scan delays the copy. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds.",
+   "If Finder copies fail with an Endpoint Security product installed, test whether its file scan delays them. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds."
+  ],
+  [
+   "Excluding files from scanning, even for a test, leaves them unchecked during that time.",
+   "Files excluded from scanning go unchecked, even during a test."
+  ],
+  [
+   "If ClearanceKit 5 tamper protection blocks a Finder copy of an app, add a temporary Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove the entry.",
+   "If ClearanceKit 5 tamper protection blocks a Finder app copy, temporarily add a Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove it."
+  ],
+  [
+   "While the entry is active, it loosens protection for app bundles in general, not only the one you copy.",
+   "While active, the entry loosens protection for app bundles in general."
+  ],
+  [
+   "On macOS Tahoe, update to 26.6 or later to get the fix for CVE-2026-43783.",
+   "On macOS Tahoe, update to 26.6 or later to fix CVE-2026-43783."
+  ],
+  [
+   "This is a full system update, so check that your security tools support the new version first.",
+   "Full system update; first check that your security tools support it."
+  ],
+  [
+   "Finder copies would probably fail or stop partway, along with moves, permission changes and Trash actions that need elevated rights.",
+   "Finder copies would probably fail or stop partway, as would moves, permission changes and Trash actions needing elevated rights."
+  ],
+  [
+   "An Apple engineer discusses copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause.",
+   "An Apple engineer on copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause."
+  ],
+  [
+   "Tests on macOS 15 and 26 show how to tie a Finder copy back to the script that asked.",
+   "Tests on macOS 15 and 26 that trace a Finder copy to the script that asked."
+  ],
+  [
+   "A Finder app copy blocked by a security tool, with the exception used and the checks made afterward.",
+   "A Finder app copy blocked by a security tool, with the exception used and later checks."
+  ],
+  [
+   "For people who build macOS guests: system calls that made Finder app copies fail, found by tracing this helper.",
+   "For builders of macOS guests: system calls that made Finder app copies fail, found by tracing this helper."
+  ]
+ ]
+}

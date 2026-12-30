@@ -1,0 +1,35 @@
+{
+ "slug": "callhistorypluginhelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If it keeps asking for the login keychain, open Keychain Access, select login, choose Edit > Change Settings for Keychain \"login\", and review \"Lock after\" and \"Lock when sleeping\". Apple describes this for keychain prompts in general, not for this helper. Risk: With automatic locking off, the login keychain stays unlocked for longer while you are logged in.",
+   "url": "https://support.apple.com/guide/keychain-access/mac-keychain-password-kyca1242/mac",
+   "verdict": "supported",
+   "why": "The Apple page gives these steps: select the login keychain, choose Edit > Change Settings for Keychain \"login\", then set \"Lock after\" and \"Lock when sleeping\". It ties the prompts to automatic locking in general. The claim says that Apple does not describe this helper, and the risk follows from the settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/CallHistoryDB/CallHistory.storedata: The Mac's call history database, according to a third-party decryptor project. That this helper uses it is inferred from its call history storage entitlement.",
+   "url": "https://awesome.ecosyste.ms/projects/github.com%2Frusq%2Fosx-callhistory-decryptor",
+   "verdict": "supported",
+   "why": "The project page says macOS stores the call history data at $HOME/Library/Application Support/CallHistoryDB/CallHistory.storedata and calls it the Call History database. It does not mention the helper, but the claim clearly marks that connection as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

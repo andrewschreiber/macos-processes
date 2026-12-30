@@ -1,0 +1,53 @@
+{
+ "slug": "vsdbutil",
+ "pairs": [
+  [
+   "Manages the Mac's database of which volumes honor file ownership and permissions. It can check, turn on or turn off ownership for a volume.",
+   "Checks, turns on or turns off file ownership for a volume, and manages the Mac's database of these settings."
+  ],
+  [
+   "It is a command-line tool that macOS also starts as root through its own launchd job. The man page lists an option that adds all mounted HFS+ and APFS volumes to the database; the launchd job probably uses that option, but this is not confirmed. Apple's man page calls the command deprecated and prefers a volume UUID in fstab.",
+   "macOS also starts this command-line tool as root through its own launchd job, probably with the option that adds all mounted HFS+ and APFS volumes to the database, but this is not confirmed. Apple's man page calls the command deprecated and prefers a volume UUID in fstab."
+  ],
+  [
+   "The man page is dated December 19, 2001. In 2005 the developer of SuperDuper! reported that some Macs with Mac OS X Tiger had a malformed volinfo.database, and later attributed this to Migration Assistant.",
+   "The man page is dated December 19, 2001. In 2005 SuperDuper!'s developer reported a malformed volinfo.database on some Macs with Mac OS X Tiger, later attributing it to Migration Assistant."
+  ],
+  [
+   "Per volume, not for the process itself: Finder > File > Get Info > Sharing & Permissions > Ignore ownership on this volume. Selecting it turns ownership off for that volume.",
+   "Per volume: Finder > File > Get Info > Sharing & Permissions > Ignore ownership on this volume. Selecting it turns ownership off."
+  ],
+  [
+   "To see whether a volume uses ownership, run: vsdbutil -c followed by the volume path, for example /Volumes/Name.",
+   "To check a volume's ownership status, run vsdbutil -c followed by its path, for example /Volumes/Name."
+  ],
+  [
+   "Low. This option only checks the status.",
+   "Low; only checks the status."
+  ],
+  [
+   "If files on an external disk are blocked by permissions, select the disk in Finder, choose File > Get Info, expand Sharing & Permissions, unlock it, and select Ignore ownership on this volume.",
+   "If permissions block files on an external disk, select it in Finder, choose File > Get Info, expand Sharing & Permissions, unlock it, and select Ignore ownership on this volume."
+  ],
+  [
+   "The Mac then treats all files on that disk as owned by the current user, so ownership no longer separates users there.",
+   "All files on that disk count as owned by the current user, so ownership no longer separates users there."
+  ],
+  [
+   "If Ignore ownership keeps turning itself off on a Carbon Copy Cloner destination, enable it again, then check Don't preserve permissions under Carbon Copy Cloner's Troubleshooting Settings.",
+   "If Ignore ownership keeps turning itself off on a Carbon Copy Cloner destination, re-enable it, then check Don't preserve permissions under Carbon Copy Cloner's Troubleshooting Settings."
+  ],
+  [
+   "The backup copy may not keep the original permissions. This comes from one user's article, which does not clearly confirm that the checkbox alone fixed it.",
+   "The backup may not keep the original permissions. One user's article does not clearly confirm that the checkbox alone fixed it."
+  ],
+  [
+   "Database of volumes managed through vsdbutil. A user report says a value of 00000001 means ownership is honored and 00000000 means it is ignored.",
+   "Volume database. A user report says 00000001 means ownership is honored and 00000000 means it is ignored."
+  ],
+  [
+   "A backup developer explains the database format and an old Tiger bug that corrupted it.",
+   "A backup developer explains the database format and an old Tiger corruption bug."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "contactsdonationagent",
+ "pairs": [
+  [
+   "Keeps track of recently used email addresses, phone numbers and locations, so Maps, Messages and other apps can offer them again without a saved contact.",
+   "Tracks recently used email addresses, phone numbers and locations so Maps, Messages and other apps can suggest them again."
+  ],
+  [
+   "It is an Apple launchd agent that runs as the logged-in user, not as root. It sits in the private ContactsDonation framework and offers two Mach services, one for the agent and one for maintenance. It runs in the app sandbox, and its entitlements include access to the address book and to the accounts on the Mac. Its man page says it is not meant to be started by hand.",
+   "This Apple launchd agent from the private ContactsDonation framework runs sandboxed as the logged-in user, not root, with entitlements including access to the address book and the Mac's accounts. It offers two Mach services, one for the agent and one for maintenance, and its man page says not to start it by hand."
+  ],
+  [
+   "Maps, Messages and other apps would probably stop offering recently used addresses, phone numbers and locations that are not in Contacts.",
+   "Maps, Messages and other apps would probably stop suggesting recently used details that are not in Contacts."
+  ]
+ ]
+}

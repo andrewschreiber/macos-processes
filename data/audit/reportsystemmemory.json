@@ -1,0 +1,100 @@
+{
+ "slug": "reportsystemmemory",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The Mac runs short of memory and the system ends processes. One developer saw it log 73 processes killed for vm-compressor-space-shortage.",
+   "url": "https://github.com/sufyant/multi-tenant-saas-starter/pull/54",
+   "verdict": "supported",
+   "why": "The PR reports a unified log line from ReportSystemMemory with 'killed by jetsam reason vm-compressor-space-shortage' for 73 processes, under memory pressure on a Mac.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Open the newest JetsamEvent report and read largestProcess, which names the process using the most memory pages. Then look into that process, not ReportSystemMemory. Risk: Reading the report changes nothing. The largest process is not always the one that was ended, or the cause.",
+   "url": "https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports",
+   "verdict": "overstated",
+   "why": "The page says largestProcess names the process using the highest number of memory pages, and that other apps may be the ones jettisoned. But it covers only iOS, iPadOS, tvOS, visionOS and watchOS, not macOS, and the step does not say so.",
+   "fix": "Open the newest JetsamEvent report and read largestProcess. Apple's page, written for its mobile systems, says it names the process using the most memory pages.",
+   "risk": "The largest process is not always the one that was ended. Apple's page does not cover macOS, so Mac reports may differ.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Logs/DiagnosticReports/Retired/: A user on macOS 26.3.1 found JetsamEvent-(date)-(time).ips reports here.",
+   "url": "https://github.com/jundot/omlx/issues/702",
+   "verdict": "supported",
+   "why": "The issue lists macOS 26.3.1 (25D2128) and the path /Library/Logs/DiagnosticReports/Retired/JetsamEvent-2026-04-10-050526.ips, plus several more reports with the same name pattern.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Identifying high-memory use with jetsam event reports\" (null) is about this process (score 1/2). Explains the fields of a report and the reasons a process can be ended. Written for Apple's mobile systems. Quote: they contain the overall memory use of all apps and system processes on a device",
+   "url": "https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports",
+   "verdict": "supported",
+   "why": "Read through the page's JSON data, because the HTML page gave only a title. The quote is exact, and the page explains the report fields and the reason values for iOS, iPadOS, tvOS, visionOS and watchOS. It does not name ReportSystemMemory, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Leave evidence of a hung test run, and fix the stalls by sufyant · Pull Request #54\" (2026-10-16) is about this process (score 0/2). Shows this process in a real log and traces the memory shortage to a leftover test process. Quote: killed by jetsam reason vm-compressor-space-shortage",
+   "url": "https://github.com/sufyant/multi-tenant-saas-starter/pull/54",
+   "verdict": "overstated",
+   "why": "The quote and the log line are there. But the PR says two things filled the memory: a leftover test process of about 12 GB and the test host's own native memory of about 11 to 14 GB. The description names only the first.",
+   "fix": "Shows this process in a real log. Traces the memory shortage to a leftover test process and the test host itself.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"oMLX process killed by macOS jetsam under memory pressure; process memory enforcer does not prevent it\" (2026-04-10) is about this process (score 0/2). A Mac case with a series of JetsamEvent reports, their folder and an analysis. It does not name this process. Quote: oMLX process killed by macOS jetsam under memory pressure",
+   "url": "https://github.com/jundot/omlx/issues/702",
+   "verdict": "supported",
+   "why": "The title and date match. The issue lists a series of JetsamEvent reports, gives their folder and analyzes one. It does not mention ReportSystemMemory, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"osanalyticshelper(8) mojave man page\" (2017-03-09) is about this process (score 0/2). Apple's older man page for the tool that wrote these reports in Mojave, with their purpose. Quote: osanalyticshelper reads JetsamEvent information from the system and writes it into a JetsamEvent report on disk.",
+   "url": "https://www.unix.com/man_page/mojave/8/osanalyticshelper/",
+   "verdict": "supported",
+   "why": "The Mojave man page holds the quoted sentence, explains that the reports help diagnose memory issues, and is dated March 09, 2017. It does not mention ReportSystemMemory.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

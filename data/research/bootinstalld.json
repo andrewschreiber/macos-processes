@@ -1,0 +1,55 @@
+{
+ "slug": "bootinstalld",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Installs system-provided installer packages while the Mac starts up. It works together with system_installd and softwareupdated.",
+ "summary_basis": "documented",
+ "role": "bootinstalld is a system daemon that runs as root. launchd starts it automatically, and its man page says not to invoke it manually. It keeps the state of the boot-time installation mechanism in a small database file. Its entitlements include a private connection to system_installd and the right to install into locations protected by System Integrity Protection.",
+ "features": [
+  "Software Update"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac starts up and system-provided installer packages are waiting to be installed.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/bootinstalld/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "System-provided packages that are set to install at startup would probably not be installed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/install/boot-install.db",
+   "note": "State file for the boot-time installation mechanism.",
+   "source_url": "https://www.unix.com/man-page/mojave/8/bootinstalld/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 2, 2017. A copy from macOS Mojave (10.14) carries the same date as the one in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-bootinstalld-und-warum-laeuft-dieser-prozess-auf-meinem-mac-62972/",
+   "title": "Was ist bootinstalld und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "sir-apfelot.de",
+   "date": "2024-10-10",
+   "adds": "German explainer for Mac users who noticed the process in Activity Monitor. It says the process is not malware.",
+   "quote": "Ein manueller Start oder manuelle Veränderungen an bootinstalld werden nicht empfohlen.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

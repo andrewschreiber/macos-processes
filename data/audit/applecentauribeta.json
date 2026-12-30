@@ -1,0 +1,76 @@
+{
+ "slug": "applecentauribeta",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Bluetooth on Macs with the N1 chip would probably stop working, because bluetoothd reaches the chip through this driver.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page says Beta is Bluetooth with Thread and that bluetoothd holds its driver open. The claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Thread would probably stop working too, because it shares this part of the chip with Bluetooth.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page says \"Thread shares a function with Bluetooth.\" The claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Volumes/Preboot/<volume>/boot/<hash>/usr/standalone/firmware/Centauri/ftab.bin: Firmware package for the whole N1 chip, not only for this driver. Seen on an M6 Mac mini with macOS 27.0.1.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page uses this path, with wildcards for the volume and hash, when it compares two copies of the package. The package covers the whole chip, and the Mac is an M6 Mac mini on macOS 27.0.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Meet N1: Apple's wireless chip\" (2026-10-21) is about this process (score 1/2). Explains the three N1 drivers, the services that use them, and the chip's firmware, from a Mac's own files and logs. Quote: Beta is Bluetooth with Thread, and its driver is the one `bluetoothd` holds open",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page covers the three drivers, the services that use them and the firmware, based on a Mac's own files and logs. This driver is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"N1 (M5/M6 Macs): which PCIe function carries Thread (802.15.4)?\" (2026-11-19) is about this process (score 1/2). Device listings from several Macs, including which services connect to this driver when Thread is active. Quote: CFBundleIdentifier = com.apple.driver.AppleCentauriBeta",
+   "url": "https://github.com/aurora-silicon/linux/issues/2390",
+   "verdict": "supported",
+   "why": "Title, date and quote match. Comments give listings from several Macs, and one with Thread active shows bluetoothd and threadradiod connected to this driver.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [
+  "Role: \"bluetoothd hold seven connections to this driver\" is not the full count. The GitHub comment of 2026-12-28 lists seven connections of one type (AirshipCentauriHelperInterfaceUserClient), plus a timesync client and a CentauriBetaUserClient. The one opened by threadradiod is the eighth of that same type, not the eighth in total."
+ ],
+ "summary_fix": null,
+ "role_fix": "It is a DriverKit extension, so it runs as its own process outside the kernel. Independent researchers describe three such drivers for the N1 chip: Alpha for Wi-Fi, Beta for Bluetooth with Thread, and Control for starting and looking after the chip. One user on a macOS 27.4 beta saw bluetoothd hold seven connections of one type to this driver, plus two others. There, threadradiod, the Thread service, opened an eighth of that type. Apple has no public description of it that we found."
+}

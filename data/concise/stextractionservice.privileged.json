@@ -1,0 +1,33 @@
+{
+ "slug": "stextractionservice.privileged",
+ "pairs": [
+  [
+   "Probably unpacks macOS updates and other Apple system downloads while they arrive, with the extra access needed to write to protected system storage.",
+   "Probably unpacks macOS updates and other Apple system downloads as they arrive, with access to protected system storage."
+  ],
+  [
+   "It is an XPC service inside Apple's private StreamingExtractor framework, so other system code starts it on demand. Its entitlements cover protected storage for system updates and for MobileAsset downloads, which are extra content that macOS fetches from Apple. It can also use reserved disk space and reach the FairPlay kernel driver. Apple does not document it, so its exact job is not confirmed.",
+   "This XPC service in Apple's private StreamingExtractor framework starts on demand, and its entitlements cover system update and MobileAsset storage (extra content from Apple), reserved disk space and the FairPlay kernel driver. Apple does not document it, so its exact job is not confirmed."
+  ],
+  [
+   "One user saw free disk space fall steadily while it ran. The drop stopped after the user quit the process. The cause was never confirmed.",
+   "One user saw free disk space fall steadily while it ran, until they quit the process; the cause was never confirmed."
+  ],
+  [
+   "A macOS update or a large Apple system download is probably being unpacked. This would use disk and CPU.",
+   "A macOS update or large Apple system download is probably being unpacked, which would use disk and CPU."
+  ],
+  [
+   "Open System Settings > General > Software Update and see if an update is downloading or being prepared. If so, let it finish.",
+   "Open System Settings > General > Software Update, and let any update that is downloading or being prepared finish."
+  ],
+  [
+   "The update keeps using disk space until it is installed.",
+   "The update uses disk space until installed."
+  ],
+  [
+   "A first-hand report of falling free space while this process ran, with no confirmed cause.",
+   "A first-hand report of the falling disk space, with no confirmed cause."
+  ]
+ ]
+}

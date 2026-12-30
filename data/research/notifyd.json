@@ -1,0 +1,126 @@
+{
+ "slug": "notifyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Passes short event messages between programs and system services. It is the server behind Apple's notify(3) programming interface, and launchd starts it during system startup.",
+ "summary_basis": "documented",
+ "role": "A program posts an event under a name, and notifyd tells the programs that registered for that name. The events are stateless, and several quick posts of one name can arrive as a single notification. Programs can receive them by Mach message, signal, file descriptor or dispatch queue, or check for them through shared memory. Apple says this mechanism has no per-user sessions, so all of its notifications are system-wide.",
+ "features": [
+  "Darwin notifications (the notify.h interface)",
+  "Core Foundation's Darwin notification center"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably many posts or registrations from other programs, because notifyd handles these requests for the whole system. The source of the load may then be another process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Only for IBM Notifier's error \"Notifications are not allowed for this application\" right after its notification profile is installed: IBM's wiki says to run sudo killall notifyd, then try the alert again.",
+   "risk": "Needs administrator rights and interrupts a system-wide service, so other programs may miss events. IBM says it works only after the error has occurred, not as prevention.",
+   "basis": "reported",
+   "source_url": "https://github.com/IBM/mac-ibm-notifications/wiki/Known-Issues-And-Fixes"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Programs and system services that wait for notify(3) events would probably not receive them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Programs that cannot reach notifyd get a server-not-found status from the notify interface. Apple says the usual reason is that sandboxing blocks access.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Libnotify/main/notify.3"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/log/notifyd.log",
+   "note": "Default log file for debug messages, used when notifyd runs with the -d option.",
+   "source_url": "https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c"
+  },
+  {
+   "path": "/etc/notify.conf",
+   "note": "Configuration file path set in Apple's published source.",
+   "source_url": "https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c"
+  },
+  {
+   "path": "/var/run/notifyd_<pid>.status",
+   "note": "Status report that notifyd can write. The long form lists names, subscriptions and per-process counts.",
+   "source_url": "https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The notifyd man page that ships with macOS is dated March 24, 2003.",
+ "cves": [
+  {
+   "id": "CVE-2026-64739",
+   "component": "Libnotify",
+   "impact": "An attacker may be able to cause unexpected app termination.",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://threatbook.io/blog/apple-libnotify-cve-2026-64739",
+   "title": "Apple Libnotify/notifyd Stack Overflow (CVE-2026-64739) — Discovered by ThreatBook XGPT",
+   "site": "threatbook.io",
+   "date": "2026-07-28",
+   "adds": "The finder's account of the notifyd flaw, its limits, and the fixed version of each system.",
+   "quote": "notifyd is Apple's system-level notification daemon, present across iOS, iPadOS, tvOS, watchOS, visionOS, and macOS.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c",
+   "title": "Libnotify: notifyd/notifyd.c",
+   "site": "github.com",
+   "date": null,
+   "adds": "Apple's own source code shows how the server posts events, counts clients and writes status reports.",
+   "quote": "#define DEBUG_LOG_PATH \"/var/log/notifyd.log\"",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Libnotify/main/notify.3",
+   "title": "Libnotify: notify.3 man page",
+   "site": "raw.githubusercontent.com",
+   "date": null,
+   "adds": "Apple's manual for the interface: delivery methods, naming rules, merged events and queue limits.",
+   "quote": "This usually indicates that sandboxing is preventing the calling process from accessing notifyd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/IBM/mac-ibm-notifications/wiki/Known-Issues-And-Fixes",
+   "title": "Known Issues And Fixes",
+   "site": "github.com",
+   "date": "2023-08-01",
+   "adds": "Full deployment workflow for admins whose IBM Notifier alerts fail right after the profile is installed.",
+   "quote": "To address this issue, you can restart the notifyd process:",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

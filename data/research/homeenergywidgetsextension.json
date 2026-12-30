@@ -1,0 +1,85 @@
+{
+ "slug": "homeenergywidgetsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the Home app's energy widgets on the Mac, such as Grid Forecast or home electricity usage.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Home.app. It links WidgetKit, HomeEnergyUI and EnergyKitFoundation, and has HomeKit, energy and location entitlements. That points to a widget provider separate from the main Home app. No Apple page found names this process or lists which energy widgets it offers on the Mac.",
+ "features": [
+  "Home app",
+  "Desktop and Notification Center widgets",
+  "Grid Forecast",
+  "Home electricity usage and rates"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably runs briefly when macOS asks for new content for a Home energy widget, or shows one in the widget browser.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Home energy widget is on the desktop or in Notification Center, remove it. For the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "You lose that widget. Apple documents the removal steps, but that this stops the process is an inference.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Home energy widgets would probably stop updating or show no content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the sandbox entitlement for outgoing network connections. Apple says Grid Forecast in the Home app needs the internet and Location Services. The servers this process contacts are not documented in the sources found.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/home/hme04cfb2d74/mac",
+   "title": "Use Grid Forecast to plan energy use in Home on Mac (U.S. only)",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Explains the forecast's green bars, notifications, U.S. coverage and how to turn Show Grid Forecast off in Home.",
+   "quote": "Green bars indicate when cleaner energy is available in your area.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/home/hmef4ecff6d2/mac",
+   "title": "View electricity usage and rates in Home on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Shows how to connect or disconnect a utility account, and explains why usage data arrives late.",
+   "quote": "Electricity usage data is typically displayed with a lag of 24 to 72 hours.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://9to5mac.com/2023/09/13/grid-forecast-in-home-app/?extended-comments=1",
+   "title": "Grid Forecast in Home app",
+   "site": "9to5mac.com",
+   "date": "2023-09-13",
+   "adds": "Covers the launch of Grid Forecast, its data sources and its iOS widget.",
+   "quote": "also available as an iOS widget or a watch face complication",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

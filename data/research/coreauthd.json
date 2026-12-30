@@ -1,0 +1,102 @@
+{
+ "slug": "coreauthd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple's LocalAuthentication service. It keeps track of authentication sessions and shows the prompts that ask for Touch ID or a password.",
+ "summary_basis": "documented",
+ "role": "launchd defines two jobs for it: a daemon that runs as root and an agent that runs as the logged-in user. Seeing both is expected. Apps use the LocalAuthentication framework to ask for authentication, and Apple says they receive only a success or failure result. Apple also says the Secure Enclave manages the fingerprint data, out of reach of apps and the operating system.",
+ "features": [
+  "Touch ID prompts",
+  "Password prompts in apps",
+  "Approval with Apple Watch",
+  "Touch ID or Apple Watch for sudo"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or a system feature asks the user to authenticate, so it creates a context and shows a prompt.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "How-To Geek says you should not see it use a lot of CPU or memory. Two copies, one as root and one as the logged-in user, match its two launchd jobs.",
+ "fixes": [],
+ "setting": "System Settings > Touch ID & Password turns individual uses of Touch ID and Apple Watch on or off. It does not turn off coreauthd itself.",
+ "breaks": [
+  {
+   "what": "Touch ID and password prompts that apps request through LocalAuthentication would probably fail or not appear.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Approving app requests with Apple Watch would probably fail, because logs show coreauthd choosing the Touch ID or Watch method.",
+   "basis": "inferred",
+   "source_url": "https://github.com/mostpinkest/pam-watchid/issues/9"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowFingerprintForUnlock",
+   "effect": "In the com.apple.applicationaccess payload, false stops Touch ID from unlocking the Mac. It does not turn off coreauthd. Available from macOS 10.12.4.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  }
+ ],
+ "history": "Its man page is dated January 17, 2017. How-To Geek described the process in December 2017. No source found says when it first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/mostpinkest/pam-watchid/issues/9",
+   "title": "Touch ID missing from the sudo prompt, only the Apple Watch is offered",
+   "site": "GitHub",
+   "date": "2026-10-31",
+   "adds": "Log lines from macOS 27.0.1 show how a request made as root can lose the Touch ID option.",
+   "quote": "coreauthd drops the Touch ID mechanism and keeps only the watch.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/131437",
+   "title": "first call evaluatePolicy fails after logon",
+   "site": "Apple Developer Forums",
+   "date": "2020",
+   "adds": "Logs of a prompt that times out after logout and login on macOS 10.15.4. Apple's engineer asked for a bug report.",
+   "quote": "coreauthd showUI result: Error Domain=com.apple.LocalAuthentication Code=-1000 \"UI activation timed out.\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.jamf.com/de/compliance-reporter/documentation/AUE_AUTH_USER.html",
+   "title": "AUE_AUTH_USER",
+   "site": "Jamf Compliance Reporter documentation",
+   "date": null,
+   "adds": "Sample audit record for defenders: a successful Touch ID authentication logged with coreauthd as the process, on macOS 10.15.",
+   "quote": "\"process_name\": \"/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.howtogeek.com/335946/what-is-coreauthd-and-why-is-it-running-on-my-mac",
+   "title": "What Is coreauthd, and Why Is It Running On My Mac?",
+   "site": "How-To Geek",
+   "date": "2017-12-13",
+   "adds": "Plain explanation for Mac users, including the claim that it manages how long elevated permissions last.",
+   "quote": "This specific daemon manages local authentication, including when you type your password or use Touch ID.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "wifivelocityd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background helper for Apple's WiFiVelocity framework. It performs actions for that framework that need system-level access.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root and takes requests from other processes over XPC. Its entitlements cover Wi-Fi management, live Wi-Fi scans, Wi-Fi log capture, sysdiagnose and network symptom data, so its work is probably Wi-Fi diagnostics. A security researcher reported in 2021 that sysdiagnose and the Wi-Fi diagnostics app trigger it, and that macOS also starts it periodically to test Wi-Fi. Apple's man page does not say which apps use it.",
+ "features": [
+  "Wi-Fi",
+  "Wireless Diagnostics",
+  "sysdiagnose"
+ ],
+ "busy": [
+  {
+   "trigger": "A sysdiagnose is being collected. A security researcher reported in 2021 that sysdiagnose runs this daemon to test Wi-Fi.",
+   "basis": "reported",
+   "source_url": null
+  },
+  {
+   "trigger": "Network tests are running. A Mac user on macOS Ventura reported seeing it call traceroute against captive.apple.com.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254693737"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Wi-Fi tests and Wi-Fi data in diagnostic reports are probably incomplete, because the WiFiVelocity framework relies on this daemon for actions that need system access.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "A user on macOS Ventura reported that it called traceroute against captive.apple.com, a host Apple devices use for connectivity checks. Its entitlements allow both outgoing and incoming connections. No Apple page found lists its connections.",
+ "mdm": [],
+ "history": "The man page is dated February 24, 2016. Forum users wrote about the daemon in macOS Sierra in November 2016. Apple fixed a flaw listed under its name in macOS Catalina 10.15.3.",
+ "cves": [
+  {
+   "id": "CVE-2020-3838",
+   "component": "wifivelocityd",
+   "impact": "An application may be able to execute arbitrary code with system privileges.",
+   "fixed_in": "macOS Catalina 10.15.3, Security Update 2020-001 Mojave, Security Update 2020-001 High Sierra",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/HT210919"
+  },
+  {
+   "id": "CVE-2021-30655",
+   "component": "Wi-Fi",
+   "impact": "An application may be able to execute arbitrary code with system privileges.",
+   "fixed_in": "macOS Big Sur 11.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT212325"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/254693737",
+   "title": "Suspicious activity? Why is wifivelocityd calling traceroute?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user's report of the daemon calling traceroute on macOS Ventura, useful if you saw the same in telemetry.",
+   "quote": "Suspicious activity? Why is wifivelocityd calling traceroute?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

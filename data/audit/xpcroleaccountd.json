@@ -1,0 +1,76 @@
+{
+ "slug": "xpcroleaccountd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A client contacts an XPC service that uses a role account, and the daemon copies and verifies its bundle.",
+   "url": "https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation",
+   "verdict": "overstated",
+   "why": "The page says copying and verifying happen only on first launch of a bundle that is not at a trusted, SIP-protected system path. System bundles and already staged bundles are launched directly.",
+   "fix": "On first launch from an untrusted path, it copies and verifies a role account XPC service's bundle.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/com.apple.xpc.roleaccountd.staging: Staging folder for copied XPC service bundles, protected by SIP. Apple's com.apple.MobileSoftwareUpdate.UpdateBrainService has been seen running from here.",
+   "url": "https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation",
+   "verdict": "overstated",
+   "why": "The page confirms the staging folder and its SIP protection, but does not mention UpdateBrainService. That detail comes from the BlockBlock issue, not this source.",
+   "fix": "/private/var/db/com.apple.xpc.roleaccountd.staging: Staging folder for copied XPC service bundles, protected by SIP.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-42942, libxpc, A malicious app may be able to gain root privileges, fixed in macOS Sonoma 14.1, names-component",
+   "url": "https://support.apple.com/en-ng/109051",
+   "verdict": "supported",
+   "why": "The macOS Sonoma 14.1 page lists CVE-2023-42942 under libxpc with this exact impact. The researcher's post names xpcroleaccountd as the affected component.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Flood of Kext Updates Today? Thursday, Jan 12th, 2023 ~10am Eastern\" (2023-01-12) is about this process (score 1/2). Shows security tool alerts for Apple's update service running from the staging folder. The maintainer fixed them in BlockBlock 2.1.5. Quote: /private/var/db/com.apple.xpc.roleaccountd.staging/",
+   "url": "https://github.com/objective-see/BlockBlock/issues/59",
+   "verdict": "overstated",
+   "why": "The quote, date and 2.1.5 fix are right, but the issue is about kernel extension alerts. The staging folder appears only as part of a path in the alert, and the daemon is not discussed, so the score should be 0.",
+   "fix": "BlockBlock alerts about kernel extensions show Apple's update service running from the staging folder. The maintainer fixed them in 2.1.5.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Forensic Methodology Report: How to catch NSO Group's Pegasus\" (2021-07) is about this process (score 0/2). For defenders: on iPhones, not Macs, Pegasus spyware binaries were found in a folder with the same path. Quote: The binaries are located inside the folder /private/var/db/com.apple.xpc.roleaccountd.staging/",
+   "url": "https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/",
+   "verdict": "supported",
+   "why": "The report contains the quoted path and places the Pegasus binaries there, in its iPhone analysis. It does not discuss the macOS daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [
+  "Role: it says the daemon stages a copy first whenever a client contacts such a service. The researcher's post says a system bundle at a trusted, SIP-protected path, or one already staged, is launched directly without a new copy."
+ ],
+ "summary_fix": null,
+ "role_fix": "Some Apple XPC services declare in their Info.plist that they run under a role account. A security researcher found that when a client contacts one, this daemon checks where the bundle is. Bundles at a trusted system path, or already staged, launch directly. Otherwise the daemon copies the bundle and verifies the copy first. The bundle must be signed by Apple and carry a specific entitlement, or the daemon returns an error and the service does not launch. The daemon itself runs as root."
+}

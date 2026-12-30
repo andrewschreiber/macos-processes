@@ -1,0 +1,73 @@
+{
+ "slug": "managed-background-assets-helper-service",
+ "pairs": [
+  [
+   "Helps macOS fetch extra content, called asset packs, for apps that use Apple's Managed Background Assets feature. One developer's logs show it preparing the request for an app's download manifest.",
+   "Helps macOS fetch extra content, called asset packs, for apps that use Apple's Managed Background Assets feature."
+  ],
+  [
+   "It is an XPC service inside Apple's private ManagedBackgroundAssets framework. In logs from a macOS 27.2.1 TestFlight app, it checks whether the app uses Apple hosting. It then asks the TestFlight extension, through the App Store daemon, for the URL request that fetches the download manifest. Apple says the managed feature handles downloads, updates and compression of asset packs for apps.",
+   "This XPC service in Apple's private ManagedBackgroundAssets framework checks whether an app uses Apple hosting, according to logs from a macOS 27.2.1 TestFlight app. It then asks the TestFlight extension, through the App Store daemon, for the URL request that fetches the download manifest."
+  ],
+  [
+   "Apple introduced the Managed Background Assets features at WWDC 2025, along with Apple hosting for asset packs. The older Background Assets framework dates from macOS 13. No source found says when this helper first appeared.",
+   "Apple introduced Managed Background Assets and Apple hosting for asset packs at WWDC 2025. The older Background Assets framework dates from macOS 13. No source found says when this helper first appeared."
+  ],
+  [
+   "In one developer's macOS 27.2.1 logs, a download that resumed normally showed a trustd connection, then an Apple hosting message, then a manifest request. When progress events failed to arrive, only the trustd connection appeared.",
+   "In one developer's macOS 27.2.1 logs, a download that resumed normally showed a trustd connection, an Apple hosting message, then a manifest request. When progress events failed to arrive, only the trustd connection appeared."
+  ],
+  [
+   "Its entitlements allow outgoing connections. Logs show it preparing the request for an app's download manifest. Apple says asset packs come from Apple's servers or the developer's own server, and that all Background Assets downloads use HTTPS.",
+   "Its entitlements allow outgoing connections. Apple says asset packs come from Apple's servers or the developer's own server, and that all Background Assets downloads use HTTPS."
+  ],
+  [
+   "An app or game with managed asset packs is being installed. Essential packs download as part of the installation, and prefetch packs can continue after it.",
+   "An app or game with managed asset packs is being installed; essential packs download during installation, and prefetch packs can continue after it."
+  ],
+  [
+   "An app asks for an on-demand asset pack while you use it.",
+   "An app in use asks for an on-demand asset pack."
+  ],
+  [
+   "The system updates asset packs that an app has already downloaded. This happens in the background.",
+   "The system updates already downloaded asset packs in the background."
+  ],
+  [
+   "If an app's content download shows no progress after a relaunch, quit the app and open it again. One developer on macOS 27.2.1 saw progress events sometimes start arriving after this.",
+   "If an app's content download shows no progress after a relaunch, quit and reopen the app. One developer on macOS 27.2.1 saw progress events sometimes start arriving after this."
+  ],
+  [
+   "It does not always work. Unsaved work in the app can be lost when you quit.",
+   "Does not always work; unsaved work can be lost."
+  ],
+  [
+   "For developers: if a Mac app ignores the URL set with xcrun ba-serve url-override, update to macOS 26.4 or later. An Apple engineer said the issue was resolved in 26.4 beta 3.",
+   "For developers: if a Mac app ignores the URL set with xcrun ba-serve url-override, update to macOS 26.4 or later. An Apple engineer said this was resolved in 26.4 beta 3."
+  ],
+  [
+   "This is a full system update. It addresses local testing with a mock server, not App Store downloads.",
+   "Full system update; addresses local testing with a mock server, not App Store downloads."
+  ],
+  [
+   "Apps that rely on managed asset packs would probably fail to download or update their extra content.",
+   "Apps that rely on managed asset packs would probably fail to download or update them."
+  ],
+  [
+   "Compares this helper's log lines in a working download and a silent one. No reply from Apple when read.",
+   "Compares this helper's logs in a working and a silent download. No reply from Apple when read."
+  ],
+  [
+   "Covers the managed assets feature on Macs, with logs, diagnostic commands and an Apple engineer's confirmation of a fix.",
+   "Covers the feature on Macs, with logs, diagnostic commands and an Apple engineer's confirmation of a fix."
+  ],
+  [
+   "Apple explains download policies, hosting, storage and local testing for the feature behind this helper.",
+   "Apple explains download policies, hosting, storage and local testing."
+  ],
+  [
+   "Lists current threads on the feature, including an iOS report of helper connection errors on 74 devices.",
+   "Lists current threads, including an iOS report of helper connection errors on 74 devices."
+  ]
+ ]
+}

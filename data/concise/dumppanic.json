@@ -1,0 +1,65 @@
+{
+ "slug": "dumppanic",
+ "pairs": [
+  [
+   "Checks at every startup whether the Mac had a kernel panic. If it did, it reads the saved panic data and writes a panic report to disk.",
+   "Checks at every startup for a kernel panic and, if there was one, writes a panic report from the saved data."
+  ],
+  [
+   "Apple's man page from the macOS Mojave era says it runs on every boot and exits cleanly when it finds no evidence of a panic. It adds that Apple uses the anonymous reports to improve its products. On Apple silicon, one virtual machine project found that it waits for a separate panic log area in the Mac's storage. One user's log shows it reading about 3 MB and finding no panic data. In macOS 27.3 it runs as root, and a second launchd job named com.apple.DumpPanic.Accessory runs alongside the main one.",
+   "Apple's Mojave-era man page says Apple uses the anonymous reports to improve its products. On Apple silicon, one virtual machine project found that it waits for a separate panic log area in storage, and one user's log shows it reading about 3 MB and finding no panic data; in macOS 27.3 it runs as root, alongside a second launchd job named com.apple.DumpPanic.Accessory."
+  ],
+  [
+   "It is at least as old as macOS Mojave, whose man page for it is dated March 2017. macOS 27.3 has no man page for it.",
+   "It dates back at least to macOS Mojave, whose man page for it is dated March 2017. macOS 27.3 has none."
+  ],
+  [
+   "Startup: it runs on every boot to look for evidence of a kernel panic.",
+   "Startup: it looks for evidence of a kernel panic."
+  ],
+  [
+   "A virtual machine that emulates Apple storage without the panic log namespace: it waited 120 seconds, ended itself and was started again, over and over.",
+   "A virtual machine that emulates Apple storage without the panic log namespace: it waited 120 seconds, ended itself and restarted, repeatedly."
+  ],
+  [
+   "None to the system, because it only reads the log. An entry can show that a panic log was made even if you cannot find the file.",
+   "None to the system; it only reads the log. An entry can show that a panic log was made even if you cannot find the file."
+  ],
+  [
+   "Copy the text of the panic report as soon as it appears after login, before you send it to Apple.",
+   "Copy the panic report text as soon as it appears after login, before sending it to Apple."
+  ],
+  [
+   "None. If you dismiss the alert first, it cannot be brought back.",
+   "None, but a dismissed alert cannot be brought back."
+  ],
+  [
+   "If you build a virtual machine that emulates Apple storage, provide the panic log namespace that DumpPanic waits for.",
+   "If you build a virtual machine that emulates Apple storage, provide the panic log namespace."
+  ],
+  [
+   "Applies only to people who write the virtual machine software. The project that did this had not tested it with a real panic.",
+   "Only for virtual machine developers. The project that did this had not tested it with a real panic."
+  ],
+  [
+   "Probably no panic report would be written to disk after a kernel panic, so the main record of the cause could be lost.",
+   "Probably no panic report would be written after a kernel panic, so the main record of the cause could be lost."
+  ],
+  [
+   "Shows how to use DumpPanic log entries and its breadcrumb file to tell a panic from another restart.",
+   "How to tell a panic from another restart with DumpPanic log entries and its breadcrumb file."
+  ],
+  [
+   "Explains why DumpPanic restarted repeatedly in a macOS virtual machine, with before and after measurements.",
+   "Why DumpPanic restarted repeatedly in a macOS virtual machine, with before and after measurements."
+  ],
+  [
+   "Copy of Apple's own man page, which macOS 27.3 does not include.",
+   "Copy of Apple's man page, which macOS 27.3 lacks."
+  ],
+  [
+   "Follow-up on finding the reason for a restart, with DumpPanic entries as one of the checks.",
+   "Follow-up on finding the reason for a restart, partly through DumpPanic entries."
+  ]
+ ]
+}

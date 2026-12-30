@@ -1,0 +1,111 @@
+{
+ "slug": "mauiausp",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Speech extension that generates the audio for most Apple text-to-speech voices when an app or an accessibility feature reads text aloud.",
+ "summary_basis": "reported",
+ "role": "It is a sandboxed app extension, and its entitlements mark it as a system voice provider. According to a developer who traced it on macOS 27, each app that speaks gets its own instance, so several copies can run at once. The same report says macOS starts it again for the next utterance if it has exited. The name is not connected to Microsoft's .NET MAUI: the signing identifier and system path are Apple's.",
+ "features": [
+  "Read & Speak (Spoken Content) in Accessibility settings",
+  "Speak selection",
+  "Apps that read text aloud with system voices, such as Zotero Read Aloud"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 27.0.1, speech stopped mid-sentence can leave a stuck job that keeps its voice model in memory. One instance serving Zotero reached 28.7 GB.",
+   "basis": "reported",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  },
+  {
+   "trigger": "An app that creates a new synthesizer for every utterance and often cancels speech makes the macOS 27 leak grow faster than one that reuses a synthesizer.",
+   "basis": "reported",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  },
+  {
+   "trigger": "Large voices use more memory. In one macOS 27 test, each interruption cost about 145 MB with Ava (Premium) and about 15 MB with Samantha (compact).",
+   "basis": "reported",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  }
+ ],
+ "normal": "In one macOS 27 test, it used about 315 MB while speaking with Ava (Premium) and 565 MB with Zoe (Premium). Memory that climbs each time speech is interrupted, and does not fall, matches the reported leak.",
+ "fixes": [
+  {
+   "step": "If memory grows while Zotero reads aloud on macOS 27, update Zotero. A workaround for the speech cancel leak was merged into its code on October 27, 2026. Check the release notes to see which version has it.",
+   "risk": "The workaround covers Zotero only. Other apps can still trigger the leak.",
+   "basis": "reported",
+   "source_url": "https://github.com/zotero/zotero/pull/6073"
+  },
+  {
+   "step": "Quit the app that was reading aloud. The extension runs per app, and the stuck memory is held until the extension exits.",
+   "risk": "Speech in that app stops, and unsaved work in it can be lost. The leak can return the next time speech is interrupted.",
+   "basis": "inferred",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  },
+  {
+   "step": "Choose a compact voice instead of a Premium one in the app that reads aloud, or as the system voice in System Settings > Accessibility > Read & Speak.",
+   "risk": "The voice sounds less natural. This slows the reported leak but does not stop it.",
+   "basis": "inferred",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  }
+ ],
+ "setting": "System Settings > Accessibility > Read & Speak holds the switches for Speak selection, Speak announcements, Speak item under the pointer and Speak typing feedback. They do not stop other apps from using system voices.",
+ "breaks": [
+  {
+   "what": "An utterance in progress stops. In Zotero, playback could hang because the app never receives the end event.",
+   "basis": "reported",
+   "source_url": "https://github.com/zotero/zotero/pull/6071"
+  },
+  {
+   "what": "Apps and accessibility features that use the voices it provides would probably lose speech in those voices.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "None known. Its listed entitlements include the app sandbox but no network client entitlement. Apple's documentation also says network access is not allowed in speech synthesizer extensions of the public provider type.",
+ "mdm": [],
+ "history": "Apple's public API for speech synthesis provider extensions dates from macOS 13. A memory leak in this process was reported on macOS 27.0.1 in October 2026.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/zotero/zotero/pull/6071",
+   "title": "Read Aloud: Work around macOS 27 speech synthesis memory leak (Pull Request #6071)",
+   "site": "GitHub",
+   "date": "2026-10-13",
+   "adds": "Measurements per voice and a reproduction outside Zotero. The proposed fix was closed, not merged.",
+   "quote": "the `MauiAUSP` instance serving Zotero reached 28.7 GB and 472 threads",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/zotero/zotero/pull/6073",
+   "title": "Work around Web Speech `cancel()` leak on macOS 27 (Pull Request #6073)",
+   "site": "GitHub",
+   "date": "2026-10-13",
+   "adds": "The workaround that Zotero merged, with a link to the forum report that names MauiAUSP.",
+   "quote": "Work around Web Speech `cancel()` leak on macOS 27",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/TartuNLP/neurokone_app/pull/24",
+   "title": "Fix TalkBack hang, cheap Apple extension start-up, processor crashes (Pull Request #24)",
+   "site": "GitHub",
+   "date": "2026-12-06",
+   "adds": "A voice developer sees Speak Selection pick this extension instead of a third-party Estonian voice.",
+   "quote": "AXVisualSupportAgent selects Apple's multilingual MauiAUSP instead of our voice and never invokes our appex.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

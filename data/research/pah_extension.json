@@ -1,0 +1,96 @@
+{
+ "slug": "pah_extension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Extension inside Apple's PressAndHold input method, which shows the menu of accented letters when you hold down a letter key.",
+ "summary_basis": "reported",
+ "role": "It is an app extension inside PressAndHold.app, in the system Input Methods folder. A 2015 how-to, later updated, places the lists of accent choices for each keyboard inside this extension from macOS Sierra on. It is sandboxed, and it links Apple's InputMethodKit and TextInput frameworks. No Apple page that describes the process by name was found.",
+ "features": [
+  "Accent menu when you hold a letter key",
+  "Typing in apps that support the accent menu",
+  "Key repeat, which the accent menu replaces for some letters"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you want held letters to repeat, run: defaults write -g ApplePressAndHoldEnabled -bool false. Then log out and back in.",
+   "risk": "The accent menu no longer appears when you hold a key. Set the value to true and log in again to bring it back.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2016/03/30/holding-down-keys-accents-or-repeat/"
+  },
+  {
+   "step": "To change only one app, write ApplePressAndHoldEnabled as false to that app's bundle ID instead of the global domain, then quit and reopen the app.",
+   "risk": "That app loses the accent menu. Other apps keep the global setting.",
+   "basis": "reported",
+   "source_url": "https://trymainspring.com/blog/disable-press-and-hold-accents-mac"
+  },
+  {
+   "step": "If the accent menu is missing, run: defaults write -g ApplePressAndHoldEnabled -bool true. Then log out and back in.",
+   "risk": "Letters that have accent choices stop repeating when held.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2016/03/30/holding-down-keys-accents-or-repeat/"
+  }
+ ],
+ "setting": "defaults write -g ApplePressAndHoldEnabled -bool false, then log out and back in. This turns the accent menu off. Third-party guides describe it and say that System Settings has no switch for it.",
+ "breaks": [
+  {
+   "what": "Probably the accent menu does not appear when you hold a letter key.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/Resources/",
+   "note": "Held the accent lists for each keyboard as of macOS Sierra. A 2024 commenter could not find those files in Ventura. The location in macOS 27 is not confirmed.",
+   "source_url": "https://georgegarside.com/blog/macos/custom-characters-accent-popup-osx/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A how-to on custom accents says that the accent files moved in macOS Sierra, from the Resources folder of PressAndHold.app into PAH_Extension.appex.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://georgegarside.com/blog/macos/custom-characters-accent-popup-osx/",
+   "title": "Custom characters in the accent popup on OS X",
+   "site": "georgegarside.com",
+   "date": "2015-01-05",
+   "adds": "Shows where the accent lists were stored in older macOS versions. Comments cover later versions that made the files read-only.",
+   "quote": "/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/Resources/",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/guide/mac-help/enter-characters-with-accent-marks-on-mac-mh27474/mac",
+   "title": "Enter characters with accent marks on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's instructions for the accent menu. It notes that accent marks are not available in all apps.",
+   "quote": "When you press and hold a letter key, the accent menu opens and shows the accent marks you can enter with that letter.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2016/03/30/holding-down-keys-accents-or-repeat/",
+   "title": "Holding down keys: accents or repeat?",
+   "site": "eclecticlight.co",
+   "date": "2016-03-30",
+   "adds": "Explains the choice between accents and key repeat, and why the change needs a new login.",
+   "quote": "defaults write -g ApplePressAndHoldEnabled -bool false",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

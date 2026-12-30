@@ -1,0 +1,33 @@
+{
+ "slug": "diagnosticextensionsd",
+ "pairs": [
+  [
+   "Gathers diagnostic files for Apple's feedback reporting tools. It runs in the background for the logged-in user.",
+   "Gathers diagnostic files for Apple's feedback reporting tools, in the background for the logged-in user."
+  ],
+  [
+   "launchd runs it as an agent in the user's session, not as a system-wide root daemon. Its man page says it has no configuration options and that users should not run it manually. Its entitlements cover nearby device discovery, Apple's identity messaging service, HomeKit and CloudKit. That suggests it can also work with a user's other Apple devices, but the man page does not say so.",
+   "launchd runs it as a user agent, not a root daemon; its man page lists no configuration options and says not to run it manually. Its HomeKit and other entitlements suggest it can also work with a user's other Apple devices, but the man page does not say so."
+  ],
+  [
+   "No source lists its connections. Its entitlements allow outgoing network connections, CloudKit, Apple's identity messaging service and nearby device discovery. It probably uses some of these to reach other devices or upload diagnostics.",
+   "No source lists its connections. Its entitlements allow outgoing connections, CloudKit, Apple's identity messaging service and nearby device discovery, probably some of them to reach other devices or upload diagnostics."
+  ],
+  [
+   "Probably when a feedback report is being prepared. Apple says Feedback Assistant collects diagnostic files automatically and attaches them to the report, but its guide does not name this process.",
+   "Probably when a feedback report is being prepared. Apple says Feedback Assistant collects and attaches diagnostic files automatically, but its guide does not name this process."
+  ],
+  [
+   "Probably when Device Diagnostics are requested from another device for a feedback report. Apple says that collection starts immediately after the device is added.",
+   "Probably when a feedback report requests Device Diagnostics from another device, which Apple says starts immediately after the device is added."
+  ],
+  [
+   "Apple's feedback tools would probably be unable to gather some or all of the diagnostic files for a report.",
+   "Apple's feedback tools probably could not gather some or all diagnostic files for a report."
+  ],
+  [
+   "Online copy of Apple's man page, useful for citing or reading away from a Mac.",
+   "Online copy of Apple's man page, for citing or reading away from a Mac."
+  ]
+ ]
+}

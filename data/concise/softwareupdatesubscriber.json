@@ -1,0 +1,49 @@
+{
+ "slug": "softwareupdatesubscriber",
+ "pairs": [
+  [
+   "Applies software update settings and update deadlines that an organization sends through declarative device management, and reports the update status back.",
+   "Applies software update settings and deadlines that an organization sends through declarative device management, and reports update status back."
+  ],
+  [
+   "It is an XPC service inside Apple's private RemoteManagement framework. Published logs from macOS Sequoia show it fetching two types of configuration: software update settings and enforcement of a specific version. The same logs show it publishing status such as pending version, install state, failure reason and beta enrollment. Its entitlements cover software update preferences, the softwareupdated service and beta seeding.",
+   "It is an XPC service in Apple's private RemoteManagement framework, with entitlements for software update preferences, the softwareupdated service and beta seeding. Published macOS Sequoia logs show it fetching update settings and specific-version enforcement configurations, and publishing pending version, install state, failure reason and beta enrollment."
+  ],
+  [
+   "If a managed update does not install, read this process's messages in Terminal: log show --last 1h --info --predicate 'process == \"SoftwareUpdateSubscriber\"'",
+   "If a managed update does not install, read this process's log in Terminal: log show --last 1h --info --predicate 'process == \"SoftwareUpdateSubscriber\"'"
+  ],
+  [
+   "It only reads the log. The output can contain details about the Mac and its management, so check it before you share it.",
+   "Read-only. Output can contain details about the Mac and its management, so check it before sharing."
+  ],
+  [
+   "For admins: check that the TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update that Apple still offers. Without a match, the configuration stays active but the Mac cannot update.",
+   "For admins: check that TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update Apple still offers. Otherwise the configuration stays active but the Mac cannot update."
+  ],
+  [
+   "A corrected declaration can start an enforced update. If the Mac is not running at the target time, the update is enforced 1 hour after it restarts.",
+   "A corrected declaration can start an enforced update, 1 hour after restart if the Mac is not running at the target time."
+  ],
+  [
+   "Software update settings and update deadlines sent by declarative device management would probably not be applied.",
+   "Managed software update settings and deadlines would probably not be applied."
+  ],
+  [
+   "The management service would probably stop getting fresh software update status from the Mac.",
+   "The management service would probably stop getting fresh update status."
+  ],
+  [
+   "Declaration, macOS 15 or later, supervised Macs. Sets automatic update actions, deferrals, beta enrollment, notifications and Background Security Improvements.",
+   "Declaration, macOS 15 or later, supervised Macs. Sets automatic updates, deferrals, beta enrollment, notifications and Background Security Improvements."
+  ],
+  [
+   "Declaration, macOS 14 or later, supervised Macs. Enforces one specific OS version, and optionally a build, at a set local date and time.",
+   "Declaration, macOS 14 or later, supervised Macs. Enforces a specific OS version, and optionally a build, at a set local date and time."
+  ],
+  [
+   "Shows how to read device management logs, with sample output from this process on a managed Mac.",
+   "Explains reading device management logs, with sample output from this process on a managed Mac."
+  ]
+ ]
+}

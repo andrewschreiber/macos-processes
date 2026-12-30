@@ -1,0 +1,86 @@
+{
+ "slug": "biomed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the system-wide part of Biome, Apple's internal framework for recording device and app activity. It passes events to other system processes in real time.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the \"Biome operation graph execution daemon\" and says it accepts downstream subscriptions for real time event processing. It runs as a system daemon under the _biome account. The man page points to two related processes, BiomeAgent and biomesyncd. Its launchd services cover system Biome access and compute publishing, and its entitlements include access to protected Biome, Siri and Intelligence Platform storage.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably, system processes that subscribe to system-level Biome events through its Mach services stop receiving them. No source that we found lists the visible effects.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/biome",
+   "note": "System-level Biome data. Forensic sources describe event streams here, stored as binary SEGB files. The link to biomed is inferred from its system role and Biome storage entitlement.",
+   "source_url": "https://belkasoft.com/biome-forensics-artifacts"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The biomed man page is dated December 23, 2020. Eclectic Light says Biome as a whole seems to have become a separate subsystem around macOS Catalina.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/",
+   "title": "Biome isn't about biometrics, but suggestions",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-27",
+   "adds": "Explains the Biome subsystem, its user-level processes and its stream folders. It does not name biomed.",
+   "quote": "Biome has nothing to do with biometrics, but is a sub-system responsible for compiling contextual suggestions.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://belkasoft.com/biome-forensics-artifacts",
+   "title": "Apple Biome Forensics: Artifacts, Locations, and SEGB format",
+   "site": "Belkasoft",
+   "date": null,
+   "adds": "Covers Biome storage locations, the SEGB file format and record retention for investigators. It does not name biomed.",
+   "quote": "Biome is an internal iOS and macOS framework that logs what happens on the device",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/fox-it/dissect.target/issues/1868",
+   "title": "Add macOS Biome plugins",
+   "site": "GitHub",
+   "date": "2026-06-18",
+   "adds": "Forensic tool request that lists the macOS Biome folders and launch agents. It does not name biomed.",
+   "quote": "/private/var/db/biome/",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://manp.gs/mac/8/biomed",
+   "title": "biomed(8)",
+   "site": "manp.gs",
+   "date": null,
+   "adds": "Online copy of Apple's man page for this daemon.",
+   "quote": "accepts downstream subscriptions for real time event processing",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

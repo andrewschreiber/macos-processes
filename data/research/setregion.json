@@ -1,0 +1,57 @@
+{
+ "slug": "setregion",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sets the disc region code of a DVD drive on behalf of the DVD Player app.",
+ "summary_basis": "documented",
+ "role": "It is registered as a launchd daemon that runs as root and offers the Mach service com.apple.dvdplayback.setregion_service. Its man page says it has no command line interface, so it is not a tool to run by hand. Apple says a DVD plays only if its region code matches the drive's. The drive's code is set the first time a coded DVD is played.",
+ "features": [
+  "DVD Player",
+  "DVD drives"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably runs when a coded DVD is first played in a drive, or when you agree to change the drive's region in DVD Player.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/dvd-player/cpdv1503/mac"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a disc's region does not match the drive, insert the disc and choose the matching region when DVD Player asks.",
+   "risk": "A drive's region can be set only five times, including the original setting. The fifth change is permanent.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/dvd-player/cpdv1503/mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "DVD Player probably could not set or change the region code of a DVD drive.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated December 5, 2006. A forum post from October 30, 2005 already mentions /usr/bin/setregion and its man page.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.afp548.com/forums/topic/script-to-set-region-code/amp/",
+   "title": "Script to set region code",
+   "site": "afp548.com",
+   "date": "2005-10-30",
+   "adds": "An early admin question about scripting the drive region. It got no solution.",
+   "quote": "looking at the man page for it (/usr/bin/setregion) the synopsis says it has no command line interface",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

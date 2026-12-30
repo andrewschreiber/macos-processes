@@ -1,0 +1,199 @@
+{
+ "slug": "dasd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Decides when macOS background jobs run, such as automatic backups and maintenance. It weighs each job against conditions such as heat, power and device activity.",
+ "summary_basis": "reported",
+ "role": "An Apple engineer gives its name as the Duet Activity Scheduler Daemon, or DAS. It keeps a list of submitted activities, rescores them often, and logs whether each one can proceed. A partner system, Centralized Task Scheduling (CTS), then starts the approved activity. Apps can submit work through Apple's NSBackgroundActivityScheduler API.",
+ "features": [
+  "Time Machine automatic backups",
+  "XProtect Remediator scans",
+  "Photos and Spotlight maintenance",
+  "Background tasks scheduled by apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Startup and login. One test on macOS 26.5.2 logged at least 701 different activities submitted in about 72 seconds.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/"
+  },
+  {
+   "trigger": "On macOS 27, an App Store task for Apple Arcade reportedly repeats many times per second. Both appstoreagent and dasd then use a lot of CPU. Apple has not confirmed the cause.",
+   "basis": "reported",
+   "source_url": "https://dev.to/theglitchfixer/macbook-overheating-overnight-what-some-users-report-on-macos-27-5dd4"
+  },
+  {
+   "trigger": "On macOS 27.0.1, one writer had constant high CPU use for days, even after a restart. He suspected the PowerLog background processing database.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/"
+  },
+  {
+   "trigger": "Very high memory use on macOS 27 betas. One user with a 16 GB Mac reported more than 40 GB of RAM and swap in use.",
+   "basis": "reported",
+   "source_url": "https://deepakness.com/raw/macos-27-dasd-issues/"
+  }
+ ],
+ "normal": "It should not use many resources for long. If it does, look for another busy process, because a background task it manages may be the cause. On macOS 27, check appstoreagent first.",
+ "fixes": [
+  {
+   "step": "If scheduled jobs such as automatic backups stop, restart the Mac. This makes the scheduler rebuild its activity list. Do not kill the process instead.",
+   "risk": "Unsaved work can be lost. The author of the source says killing the scheduler usually makes matters worse. A restart did not cure the macOS 27 CPU problem for one writer.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/"
+  },
+  {
+   "step": "To see why a job is held back, filter the log for the subsystems com.apple.duetactivityscheduler and com.apple.xpc.activity. MNP means must not proceed. CP means can proceed.",
+   "risk": "None to the system, as this only reads the log. The entries are numerous and hard to read.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/01/29/watch-your-background-background-activities-with-das-cts/"
+  },
+  {
+   "step": "If appstoreagent is busy too on macOS 27, users set ArcadePayoutResetDate in com.apple.appstored to a date seven days ahead with defaults write, then run killall appstoreagent.",
+   "risk": "Changes an undocumented App Store preference. The loop may return. To undo it, delete the key with defaults delete and restart appstoreagent.",
+   "basis": "reported",
+   "source_url": "https://dev.to/theglitchfixer/macbook-overheating-overnight-what-some-users-report-on-macos-27-5dd4"
+  },
+  {
+   "step": "If dasd alone stays busy on macOS 27 after restarts, one writer backed up and deleted the three CurrentBackgroundProcessingDB.BGSQL files in the PowerLog folder, then restarted at once.",
+   "risk": "Deletes system files that are in use, with root rights. A mistyped path can remove the wrong file. Make a full backup first. This is not an Apple fix.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Automatic Time Machine backups become irregular or stop when this scheduling fails.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/10/17/what-happens-when-background-scheduling-fails/"
+  },
+  {
+   "what": "Other macOS jobs that depend on it may not run, such as XProtect Remediator scans.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/"
+  },
+  {
+   "what": "Apps that use NSBackgroundActivityScheduler would probably not get their deferred work started.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/db/powerlog/Library/PerfPowerTelemetry/BackgroundProcessing/CurrentBackgroundProcessingDB.BGSQL",
+   "note": "PowerLog database of background processing. One writer linked it to high dasd CPU use on macOS 27. It is not confirmed that dasd owns it.",
+   "source_url": "https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The scheduler reportedly first appeared in OS X 10.10 Yosemite. A bug in macOS 10.12 Sierra broke its scheduling after several days of running, and High Sierra fixed it. Users reported high CPU and memory use with macOS 27 in 2026.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/",
+   "title": "How DAS starts up and loads 700 background activities",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-20",
+   "adds": "Follows the scheduler through startup in the log, with timings and a held-back Time Machine backup.",
+   "quote": "DAS typically initialises after user login, then starts adding activities to be scheduled.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/",
+   "title": "Fix dasd Using 100% CPU on MacOS 27",
+   "site": "OS X Daily",
+   "date": "2026-10-26",
+   "adds": "Full steps and backup commands for the PowerLog database workaround, plus what did not help.",
+   "quote": "dasd persisted with 100% CPU usage even after restart.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/",
+   "title": "Fix background activities that don't run",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-16",
+   "adds": "Helps you tell launchd jobs from DAS jobs, and find why one did not run.",
+   "quote": "DAS then tells CTS, which initiates the XPC activity and runs it to completion.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/",
+   "title": "High CPU usage due to processes \"appstoreagent\" and \"dasd\" exactly between midnight and 9 am",
+   "site": "MacRumors Forums",
+   "date": "2026-09-27",
+   "adds": "User thread on the overnight CPU problem in macOS 27.",
+   "quote": "High CPU usage due to processes \"appstoreagent\" and \"dasd\" exactly between midnight and 9 am",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/anyone-else-experiencing-dasd-memory-leak-on-beta-2.2484579/",
+   "title": "anyone else experiencing dasd memory leak on beta 2",
+   "site": "MacRumors Forums",
+   "date": "2026",
+   "adds": "Several users compare very high dasd memory use on macOS 27 betas.",
+   "quote": "anyone else experiencing dasd memory leak on beta 2",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/01/29/watch-your-background-background-activities-with-das-cts/",
+   "title": "Watch your background: background activities with DAS-CTS",
+   "site": "The Eclectic Light Company",
+   "date": "2025-01-29",
+   "adds": "Explains the path from submission to scoring to launch, and how to follow it in the log.",
+   "quote": "DAS-CTS can only be reset/restarted by restarting the Mac.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/804919",
+   "title": "BGContinuedProcessingTask what's the point?",
+   "site": "Apple Developer Forums",
+   "date": "2025-10",
+   "adds": "An Apple engineer names the daemon and explains how he traces an expired iOS task into its log.",
+   "quote": "what I actually meant was \"dasd\" (\"Duet Activity Scheduler Daemon\")",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/01/23/scheduled-activities-1-scheduling-by-das/",
+   "title": "Scheduled activities: 1 Scheduling by DAS",
+   "site": "The Eclectic Light Company",
+   "date": "2023-01-23",
+   "adds": "Shows how separate policy scores combine into one decision to run or wait.",
+   "quote": "Once loaded up, DAS rescores all activities every couple of minutes or so.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

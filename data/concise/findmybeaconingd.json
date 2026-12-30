@@ -1,0 +1,33 @@
+{
+ "slug": "findmybeaconingd",
+ "pairs": [
+  [
+   "Manages Find My beaconing for the Mac itself. Beaconing is the Bluetooth signal that lets nearby Apple devices help locate a Mac that is offline.",
+   "Manages the Mac's own Find My beaconing, the Bluetooth signal that lets nearby Apple devices help locate it when offline."
+  ],
+  [
+   "Its man page, titled FindMyBeaconDaemon, calls it a daemon to manage local Mac Find My beaconing. launchd runs it as root, and it offers a service named com.apple.findmy.LocalBeaconing to other processes. On iOS 26.5, a researcher's logs show the process of the same name answering requests for beaconing keys, each valid for a 15-minute window. Apple says the public key in the Find My Bluetooth broadcast is replaced about every 15 minutes.",
+   "launchd runs it as root, and it offers other processes the service com.apple.findmy.LocalBeaconing; its man page is titled FindMyBeaconDaemon. On iOS 26.5, a researcher's logs show the process of the same name answering requests for beaconing keys, each valid for 15 minutes, and Apple says the broadcast public key is replaced about that often."
+  ],
+  [
+   "System Settings > [your name] > iCloud > See All > Find My Mac > Find My network. This turns off offline finding. No source confirms that the process then stops running.",
+   "System Settings > [your name] > iCloud > See All > Find My Mac > Find My network turns off offline finding. No source confirms that the process then stops."
+  ],
+  [
+   "It has the entitlement for outgoing network connections and registers a push service, com.apple.findmy.findmybeaconingd.push. It probably receives Apple push notifications. No source lists the servers it contacts.",
+   "It is entitled to make outgoing connections and probably receives Apple push notifications through com.apple.findmy.findmybeaconingd.push. No source lists its servers."
+  ],
+  [
+   "Probably the Mac can no longer be found through the Find My network while it is offline, because this process manages the Mac's own beaconing.",
+   "Probably the Mac can no longer be found through the Find My network while offline."
+  ],
+  [
+   "If false, disables Find My Device in the Find My app. Available since macOS 10.15. Apple's text does not say that it stops this process.",
+   "If false, disables Find My Device in the Find My app (macOS 10.15 or later). Apple does not say that it stops this process."
+  ],
+  [
+   "Unified log analysis on iOS 26.5 that shows this process returning beaconing keys, next to searchpartyd and bluetoothd.",
+   "iOS 26.5 unified log analysis showing this process returning beaconing keys, next to searchpartyd and bluetoothd."
+  ]
+ ]
+}

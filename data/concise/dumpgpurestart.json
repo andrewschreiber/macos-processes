@@ -1,0 +1,45 @@
+{
+ "slug": "dumpgpurestart",
+ "pairs": [
+  [
+   "Probably writes a diagnostic report after macOS resets a graphics processor that stopped responding.",
+   "Probably writes a diagnostic report after macOS resets an unresponsive graphics processor."
+  ],
+  [
+   "It is a launchd daemon that runs as root and ships inside Apple's OpenGL framework. It links Apple's crash reporting framework and IOKit, the framework for talking to hardware drivers. In a 2022 user log, its messages carry the domain com.apple.crashreporter.writereport.gpuRestart, which points to report writing. Its log lines are therefore more likely a sign of a graphics reset than the cause of one.",
+   "This launchd daemon runs as root, ships inside Apple's OpenGL framework, and links Apple's crash reporting framework and IOKit, which talks to hardware drivers. A 2022 user log shows its messages under com.apple.crashreporter.writereport.gpuRestart, so they are more likely a sign of a graphics reset than its cause."
+  ],
+  [
+   "User logs show the launchd job by November 2019. When it first appeared is not known.",
+   "User logs show the launchd job by November 2019; its first appearance is not known."
+  ],
+  [
+   "The graphics processor hangs or resets. World of Warcraft players found this process in their logs around screen freezes.",
+   "The graphics processor hangs or resets; World of Warcraft players found this process in logs around screen freezes."
+  ],
+  [
+   "Lower image quality. It does not repair a driver or hardware fault.",
+   "Lower image quality; does not repair a driver or hardware fault."
+  ],
+  [
+   "Reading the files changes nothing. They can contain details about your Mac, so review them before you share them.",
+   "Reading changes nothing, but files can contain details about your Mac; review before sharing."
+  ],
+  [
+   "Probably the diagnostic reports about graphics resets would be missing.",
+   "Diagnostic reports about graphics resets would probably be missing."
+  ],
+  [
+   "A GPU Reset report from macOS 10.14.6 lists a gpuRestart tailspin file here. The report does not name this process, so the link to it is inferred.",
+   "A macOS 10.14.6 GPU Reset report lists a gpuRestart tailspin file here but does not name this process, so the link is inferred."
+  ],
+  [
+   "Shows the process's own log messages at the time of freezes, and players' ideas about VSync and graphics drivers.",
+   "The process's log messages during freezes, and players' ideas about VSync and graphics drivers."
+  ],
+  [
+   "Several Macs with AMD graphics, with launchd and WindowServer logs and a partial workaround through game settings.",
+   "Several Macs with AMD graphics, launchd and WindowServer logs, and a partial workaround through game settings."
+  ]
+ ]
+}

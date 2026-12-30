@@ -1,0 +1,37 @@
+{
+ "slug": "dtfetchsymbolsd",
+ "pairs": [
+  [
+   "Copies symbol cache files from a device to the host computer, so a debugger there can turn addresses in a backtrace into readable names.",
+   "Copies symbol cache files from a device to the host computer, so a debugger there can show readable names in backtraces."
+  ],
+  [
+   "It is a DT Remote Services daemon, started by launchd as root from the job com.apple.dt.fetchsymbolsd. Its man page says that without these files on the host, the debugger must read symbols from device memory, which slows the start of every debug session. The man page describes the device as the sender and the host as the receiver. On a Mac, this copy of the daemon therefore probably serves the case where the Mac itself is the device being debugged from another computer.",
+   "This DT Remote Services daemon is started by launchd as root from the job com.apple.dt.fetchsymbolsd. On a Mac, it probably serves the case where the Mac itself is being debugged from another computer."
+  ],
+  [
+   "It holds the network client entitlement. Its man page says it copies symbol cache files from device to host. No source found names a fixed server or port.",
+   "It holds the network client entitlement. No source found names a fixed server or port."
+  ],
+  [
+   "Probably when a debugging host requests this system's symbol cache files. These files can be several gigabytes, so disk reads and network traffic would be expected during the copy.",
+   "Probably when a debugging host requests this system's symbol cache files, which can be several gigabytes, so disk reads and network traffic would be expected."
+  ],
+  [
+   "A host that does not already have the symbol files must read symbols from device memory. This slows down the start of every debug session.",
+   "Per the man page, a host without the symbol files must read symbols from device memory, which slows the start of every debug session."
+  ],
+  [
+   "Where Xcode on the host keeps symbols copied from iOS devices, in one folder per iOS version and architecture. This is Xcode's storage on the receiving side, not this daemon's own data.",
+   "Where Xcode on the receiving host keeps symbols copied from iOS devices, one folder per iOS version and architecture. It is not this daemon's own data."
+  ],
+  [
+   "Explains why Xcode copies symbols, when it happens and where they are stored. Does not name the daemon.",
+   "Explains why and when Xcode copies symbols and where they are stored. Does not name the daemon."
+  ],
+  [
+   "A user's report of the related service failing on an Apple TV. The thread has no confirmed fix.",
+   "A user's report of the related service failing on an Apple TV, with no confirmed fix."
+  ]
+ ]
+}

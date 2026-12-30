@@ -1,0 +1,77 @@
+{
+ "slug": "coresymbolicationd",
+ "pairs": [
+  [
+   "Manages the system cache of debug symbol information for OS libraries and other programs, so tools can turn code addresses into readable function names.",
+   "Manages the system cache of debug symbols for OS libraries and other programs, so tools can show readable function names."
+  ],
+  [
+   "It runs as root and is part of the private CoreSymbolication framework. An Apple engineer describes it as a system-wide daemon that shares symbol lookups between all processes that need them. Developer reports say ReportCrash asks it for symbols when an app crashes. Apple's symbolscache command line tool views and changes its cache.",
+   "Runs as root as part of the private CoreSymbolication framework; an Apple engineer describes it as a system-wide daemon sharing symbol lookups between all processes that need them. Developer reports say ReportCrash asks it for symbols when an app crashes."
+  ],
+  [
+   "One developer team found a CacheDelete definition for this cache on macOS 14.8.9 and 15.7, but none on macOS 26. CacheDelete is the system service that frees purgeable space.",
+   "One developer team found a definition for this cache in CacheDelete, which frees purgeable space, on macOS 14.8.9 and 15.7, but none on macOS 26."
+  ],
+  [
+   "Run symbolscache status to see the cache size. In one project's tests, repeat crashes of the same file added nothing. Steady growth of a gigabyte or more a day was seen on build Macs where new executables kept crashing.",
+   "Run symbolscache status to see the cache size. Steady growth of a gigabyte or more a day was seen on build Macs where new executables kept crashing."
+  ],
+  [
+   "A newly built executable crashes. In one project's tests on macOS 26, the first crash of each new executable added about 63 MiB to the cache. Repeat crashes of the same file added nothing.",
+   "A newly built executable crashes. In one project's tests on macOS 26, each new executable's first crash added about 63 MiB to the cache, and repeat crashes of the same file added nothing."
+  ],
+  [
+   "A test that crashes on purpose runs on every new build. One project saw the cache reach 168 GB in about ten weeks on a build Mac.",
+   "A test that crashes on purpose runs on every new build. One project's build Mac reached a 168 GB cache in about ten weeks."
+  ],
+  [
+   "Test runs on freshly built binaries. One user on a macOS 27.3 beta saw the cache grow to 9.4 GB in about 5 hours, with disk write reports for the daemon. The author calls the link to xctest a strong hint, not proof.",
+   "Tests run on freshly built binaries. One user on a macOS 27.3 beta saw the cache reach 9.4 GB in about 5 hours, with disk write reports for the daemon, and calls the link to xctest a strong hint, not proof."
+  ],
+  [
+   "Check the size first with: symbolscache status. It needs no root access.",
+   "Check the size first, without root: symbolscache status."
+  ],
+  [
+   "Remove cached entries with Apple's tool: sudo symbolscache delete, then sudo symbolscache compact. In one project's tests, delete alone left about half of the bytes, and compact removes those.",
+   "Remove cached entries with sudo symbolscache delete, then sudo symbolscache compact. In one project's tests, delete alone left about half of the bytes, which compact removes."
+  ],
+  [
+   "The cache grows again when new executables crash. Without root, delete removes only the entries of the current user.",
+   "The cache regrows when new executables crash. Without root, delete removes only the current user's entries."
+  ],
+  [
+   "Find the executable that keeps crashing in /Library/Logs/DiagnosticReports and stop the repeated crash. One project traced its cache growth to a single test this way.",
+   "Find the executable that keeps crashing in /Library/Logs/DiagnosticReports and stop the crash. One project traced its cache growth to a single test this way."
+  ],
+  [
+   "None for the system. If you change a test, check that it still tests what it should.",
+   "None for the system. A changed test may no longer test what it should."
+  ],
+  [
+   "Tools that share its symbol cache, such as Instruments, would probably have to find symbols again, or show addresses without names.",
+   "Tools that share its cache, such as Instruments, would probably have to find symbols again or show addresses without names."
+  ],
+  [
+   "The symbol cache. Only root can read the folder, so normal disk tools do not show it. It reached 168 GB on one project's CI Mac.",
+   "The symbol cache. Only root can read the folder, so normal disk tools do not show it."
+  ],
+  [
+   "Measured cache sizes per host, growth per crash, and what each symbolscache command removes.",
+   "Cache sizes per host, growth per crash, and what each symbolscache command removes."
+  ],
+  [
+   "Shows how one team traced the growth to a single crashing test.",
+   "How one team traced the growth to a single crashing test."
+  ],
+  [
+   "Growth figures from a macOS 27.3 beta Mac, with a clear list of what the author did not verify.",
+   "Growth figures from a macOS 27.3 beta Mac, listing what the author did not verify."
+  ],
+  [
+   "Another report of a full disk, with a 194 GB cache that normal checks could not see.",
+   "Another full disk report, with a 194 GB cache that normal checks could not see."
+  ]
+ ]
+}

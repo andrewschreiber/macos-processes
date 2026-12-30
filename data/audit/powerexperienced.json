@@ -1,0 +1,48 @@
+{
+ "slug": "powerexperienced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/Preferences/Logging/Subsystems/com.apple.powerexperienced.plist: Unified logging configuration for its subsystem, not user data. Listed for macOS 15.4.1; not checked on 27.3.",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page lists powerexperienced with subsystem com.apple.powerexperienced and this exact plist path, as of macOS 15.4.1. It says this directory holds the logging configurations of the subsystems included with macOS.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macos: prune unavailable hardware, telemetry, and voice-asset jobs on upgrade\" (2026-12-13) is about this process (score 0/2). A project running macOS 27.2.1 on a phone removes this job among about 50. Results are for the whole group. Quote: Telemetry/ML/update daemons: PerfPowerServices, powerexperienced,",
+   "url": "https://github.com/tiann/iDroid/pull/1145",
+   "verdict": "supported",
+   "why": "Title, date (Dec 13, 2026), macOS 27.2.1 and the quote match. The device is a Galaxy S25 phone. The commit message says about 50 daemons and agents are targeted, and results are given only for the whole group. The process is named once, in a list.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Accessing subsystem logging configurations used by the macOS unified logging on macOS Sequoia\" (2025-05-05) is about this process (score 0/2). Lists its logging subsystem among many others and shows where the logging configuration files are. Quote: powerexperienced | com.apple.powerexperienced",
+   "url": "https://derflounder.wordpress.com/2025/05/05/accessing-subsystem-logging-configurations-used-by-the-macos-unified-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page, dated May 5, 2025, has a table row with powerexperienced and com.apple.powerexperienced among many others, and it names the directory that holds the logging configuration files.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

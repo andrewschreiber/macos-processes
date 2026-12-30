@@ -1,0 +1,49 @@
+{
+ "slug": "appleh13camerad",
+ "pairs": [
+  [
+   "Runs the built-in camera on Apple silicon Macs. It powers the camera on and off, processes the image, and passes video to apps.",
+   "Runs the built-in camera on Apple silicon Macs: powers it on and off, processes the image, and passes video to apps."
+  ],
+  [
+   "A developer who examined the daemon says it owns the camera's image signal processor (ISP). In a log from an M2 MacBook Air, it powers the camera on and registers \"FaceTime HD Camera\" as a CoreMediaIO device. The same developer reports that it runs a software image stage with a noise reduction model on the Neural Engine. It is a launchd daemon that runs as the _cmiodalassistants user, not as root.",
+   "A developer who examined the daemon says it owns the camera's image signal processor (ISP) and runs a software image stage. It is a launchd daemon that runs as the _cmiodalassistants user, not as root."
+  ],
+  [
+   "A log from an M2 MacBook Air shows launchd start the daemon, then the camera power on and off again within seconds. A short run like this can be ordinary camera setup.",
+   "An M2 MacBook Air log shows launchd start the daemon, then the camera power on and off within seconds, which can be ordinary camera setup."
+  ],
+  [
+   "An app has the built-in camera open. The daemon then runs image processing on the video, including a noise reduction model on the Neural Engine.",
+   "An app has the built-in camera open, so the daemon processes the video, including with a noise reduction model on the Neural Engine."
+  ],
+  [
+   "If no camera is found, quit camera apps and run in Terminal: sudo killall appleh13camerad. Then open the camera app again. The page also lists the same command for VDCAssistant and AppleCameraAssistant.",
+   "If no camera is found, quit camera apps, run sudo killall appleh13camerad in Terminal, then reopen the camera app. The page also lists the command for VDCAssistant and AppleCameraAssistant."
+  ],
+  [
+   "Any call or recording that uses the built-in camera loses its video. This is a third-party tip, not Apple guidance, and it may not help.",
+   "Calls or recordings using the built-in camera lose video. Third-party tip, not Apple guidance; may not help."
+  ],
+  [
+   "If the picture turns soft about 3 seconds after the camera opens, one developer turned off three com.apple.coremedia preferences for the _cmiodalassistants user. The linked page has the commands and how to undo them.",
+   "If the picture turns soft about 3 seconds after the camera opens, one developer turned off three com.apple.coremedia preferences for the _cmiodalassistants user. The linked page has the commands and undo steps."
+  ],
+  [
+   "Not supported by Apple. It changes the picture in every app that uses the built-in camera and adds visible noise in low light. Tested by one person on macOS 27.0.1 with an M1 Pro.",
+   "Not supported by Apple. Changes the picture in every app using the built-in camera and adds visible noise in low light. Tested by one person on macOS 27.0.1 with an M1 Pro."
+  ],
+  [
+   "Apps would probably get no video from the built-in camera, because this daemon powers it on and registers it as a camera device.",
+   "Apps would probably get no video from the built-in camera, because this daemon powers it on and registers it."
+  ],
+  [
+   "When false, turns off use of the camera. Available on macOS 10.11 and later. Apple's entry covers the camera as a whole and does not describe the effect on this daemon.",
+   "When false, turns off use of the camera. macOS 10.11 and later. Apple's entry does not describe the effect on this daemon."
+  ],
+  [
+   "Explains why the picture softens after a few seconds, with commands, measurements and steps to undo the change.",
+   "Explains why the picture softens, with commands, measurements and undo steps."
+  ]
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "slug": "screensharingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the server side of Screen Sharing and Remote Management. It listens for VNC connections so another computer can view and control this Mac.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root under the job com.apple.screensharing. Its man page says not to run it directly, but to enable Screen Sharing or Remote Management. Security researchers describe two ways to sign in: a Mac account, or the older separate VNC password. Helper programs named SSFileCopySender and SSFileCopyReceiver handle file transfers during a session.",
+ "features": [
+  "Screen Sharing",
+  "Remote Management",
+  "Apple Remote Desktop",
+  "VNC viewers",
+  "High Performance screen sharing"
+ ],
+ "busy": [
+  {
+   "trigger": "A High Performance session is running. Apple says a single 4K display needs about 75 Mbps of bandwidth.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/remote-desktop/use-high-performance-screen-sharing-apdf8e09f5a9/mac"
+  },
+  {
+   "trigger": "Memory use grows to several gigabytes. Users reported this on macOS Monterey and after the Ventura 13.4 update. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253903775"
+  }
+ ],
+ "normal": "Activity is expected while someone views or controls this Mac. Huntress says a Screen Sharing session for the user root is a strong warning sign, because that account is disabled by default. It also saw exploited sessions log the authentication type SRP, while legitimate ones logged RSA-SRP.",
+ "fixes": [
+  {
+   "step": "Install macOS 26.6.1, 15.7.9, 14.8.9 or later. Earlier builds have a Screen Sharing sign-in bypass that has been used in attacks.",
+   "risk": "The update closes the hole but does not undo an earlier break-in. A Mac that was exposed to the internet needs a separate check.",
+   "basis": "reported",
+   "source_url": "https://www.huntress.com/blog/macos-screen-sharing-rce-patched"
+  },
+  {
+   "step": "If remote connections hang, run: sudo pkill screensharingd. Edovia says the service restarts automatically.",
+   "risk": "It is likely to drop active screen sharing sessions. Have another way in, such as SSH, if you are remote.",
+   "basis": "reported",
+   "source_url": "https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced"
+  },
+  {
+   "step": "If you do not use remote access, turn off Screen Sharing and Remote Management in System Settings > General > Sharing. One user with high memory use said turning off Remote Management seemed to stop the process from launching.",
+   "risk": "Nobody can view or control this Mac remotely. On a Mac without a display, you can lose your only way in.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/253702754"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Screen Sharing. Remote Management in the same pane also uses this service, and the two cannot be on at the same time.",
+ "breaks": [
+  {
+   "what": "Other computers cannot connect to this Mac with Screen Sharing.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac"
+  },
+  {
+   "what": "VNC clients cannot connect, because this is the process that listens for them.",
+   "basis": "documented",
+   "source_url": "https://unix.com/man-page/mojave/8/screensharingd/"
+  },
+  {
+   "what": "Viewing and controlling this Mac from Apple Remote Desktop probably stops working too.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.screensharing.plist",
+   "note": "The launchd job file. It defines the network sockets for the service and is protected by SIP.",
+   "source_url": "https://gist.github.com/mhofman/171539fa11052aae785fd19d8b382664"
+  }
+ ],
+ "network": "Accepts incoming connections on TCP port 5900 by default. High Performance sessions also use UDP ports 5900, 5901 and 5902. Attacks in 2026 hit Macs whose port 5900 was open to the internet. SANS advises reaching it only through a VPN.",
+ "mdm": [
+  {
+   "key": "allowRemoteScreenObservation (com.apple.applicationaccess)",
+   "effect": "When false on macOS 14 or later, turns off Screen Sharing, stops active sessions and keeps users from turning it on in System Settings.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/restrictions"
+  },
+  {
+   "key": "PreventHighPerformanceConnections (com.apple.configuration.screensharing.host.settings)",
+   "effect": "Declarative setting for macOS 14 or later. When true, clients cannot open High Performance connections to this Mac.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/screensharinghostsettings.md"
+  },
+  {
+   "key": "PreventCopyFilesFromHost (com.apple.configuration.screensharing.host.settings)",
+   "effect": "Declarative setting for macOS 14 or later. When true, connected users cannot copy files from this Mac through screen sharing.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/screensharinghostsettings.md"
+  }
+ ],
+ "history": "SANS says Apple added screen sharing in Mac OS X 10.5 and built it on VNC. In August 2026 Apple fixed a sign-in bypass, CVE-2026-65400, that was later reported as exploited in attacks.",
+ "cves": [
+  {
+   "id": "CVE-2026-65400",
+   "component": "Screen Sharing",
+   "impact": "An attacker on the network may be able to authenticate to Screen Sharing without valid credentials",
+   "fixed_in": "macOS Tahoe 26.6.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/148170"
+  },
+  {
+   "id": "CVE-2026-43760",
+   "component": "Screen Sharing Server",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  },
+  {
+   "id": "CVE-2026-43777",
+   "component": "Screen Sharing Server",
+   "impact": "A remote attacker may be able to cause a denial of service",
+   "fixed_in": "macOS Tahoe 26.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/128067"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1021.005",
+   "relation": "detection source",
+   "sentence": "Detection of VNC-based remote control via screensharingd activity in Unified Logs along with concurrent remote login activity or suspicious user interaction.",
+   "url": "https://attack.mitre.org/techniques/T1021/005/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://www.huntress.com/blog/macos-screen-sharing-rce-patched",
+   "title": "Latest macOS Update Patches Pre-Auth Remote Code Execution Screen Sharing Vulnerability",
+   "site": "Huntress",
+   "date": "2026-08-07",
+   "adds": "Explains the 2026 flaw and lists the Endpoint Security events and fields defenders can alert on.",
+   "quote": "The screensharingd system daemon appears to have errors in its SRP implementation",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.iru.com/blog/inside-the-screensharingd-bugs-how-macos-screen-sharing-went-from-root-file-access-to-pre-auth-compromise",
+   "title": "Inside the screensharingd bugs: how macOS Screen Sharing went from root file access to pre-auth compromise",
+   "site": "Iru",
+   "date": "2026-09-02",
+   "adds": "Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each one.",
+   "quote": "had independently found a different flaw in screensharingd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://blog.calif.io/p/no-country-for-old-passwords",
+   "title": "No Country for Old Passwords",
+   "site": "Calif",
+   "date": "2026-08-10",
+   "adds": "Researchers explain why two separate sign-in flaws existed, and withhold the exploit details.",
+   "quote": "screensharingd actually had two critical flaws, not one.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://thehackernews.com/2026/08/apple-macos-screen-sharing-flaw.html",
+   "title": "Apple macOS Screen Sharing flaw",
+   "site": "The Hacker News",
+   "date": "2026-08",
+   "adds": "Describes what attackers did on compromised Macs, including SSH persistence and a hidden crypto miner.",
+   "quote": "the Screen Sharing daemon (\"screensharingd\")",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced",
+   "title": "Troubleshooting Screen Sharing (Advanced)",
+   "site": "Edovia",
+   "date": null,
+   "adds": "Terminal steps for a stuck service, plus a log command to run after a failure.",
+   "quote": "Sometimes the screensharingd process gets stuck.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions-jp-prz.apple.com/thread/254988973",
+   "title": "screensharingd eating all my RAM after Ventura 13.4 Update",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report of runaway memory use and failed VNC connections on Ventura. No solution is recorded.",
+   "quote": "screensharingd eating all my RAM after Ventura 13.4 Update",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 0
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253702754",
+   "title": "screensharingd taking up loads of memory",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "An older user report of high memory use by this process.",
+   "quote": "screensharingd taking up loads of memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

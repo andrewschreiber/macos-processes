@@ -1,0 +1,69 @@
+{
+ "slug": "com.apple.webkit.webcontent",
+ "pairs": [
+  [
+   "Loads web pages and runs their code for Safari and for apps that show web content through WebKit. Safari typically uses one such process per tab.",
+   "Loads web pages and runs their code for Safari and apps using WebKit. Safari typically uses one per tab."
+  ],
+  [
+   "WebKit splits its work between the app itself and helper processes, so a page that hangs does not freeze the app. This process holds the page and its JavaScript, and it is tightly sandboxed because it compiles code from the internet. It has no direct access to the clipboard, microphone or camera, and the app brokers those requests. Several of these processes can run at the same time.",
+   "WebKit keeps pages in helper processes so that a hung page does not freeze the app. This one is tightly sandboxed because it compiles code from the internet, and the app brokers its requests for the clipboard, microphone or camera."
+  ],
+  [
+   "WebKit2, the design that puts web content in a separate process from the app, was reported in Safari with Mac OS X Lion in 2011.",
+   "WebKit2, which moved web content out of the app's process, was reported in Safari with Mac OS X Lion in 2011."
+  ],
+  [
+   "Several copies at once are normal, because each Safari tab typically has its own. A copy that keeps using over 100% CPU after all Safari windows are closed matches a WebKit bug reported in September 2026 and since fixed.",
+   "Several copies at once are normal. A copy that keeps using over 100% CPU after all Safari windows are closed matches a WebKit bug reported in September 2026 and since fixed."
+  ],
+  [
+   "WebKit's network process handles all network access and manages the disk cache. Page traffic should therefore appear under com.apple.WebKit.Networking, not under this process.",
+   "WebKit's network process handles all network access and the disk cache, so page traffic should appear under com.apple.WebKit.Networking."
+  ],
+  [
+   "A page runs heavy JavaScript. In one WebKit bug report, a news page used over 100% CPU, and blocking one ad script stopped it.",
+   "A page runs heavy JavaScript. In one WebKit bug report, a news page used over 100% CPU until one ad script was blocked."
+  ],
+  [
+   "Many tabs were opened. A 2021 test with Safari 15 measured 3.8 GB more memory after opening 30 tabs.",
+   "Many tabs were opened. In a 2021 test with Safari 15, 30 tabs added 3.8 GB of memory."
+  ],
+  [
+   "A stuck process did not exit after all Safari windows were closed. This was reported with Safari 27.0 on macOS 15.8, and WebKit has since fixed the bug.",
+   "A stuck process did not exit after all Safari windows were closed, as reported with Safari 27.0 on macOS 15.8 and since fixed in WebKit."
+  ],
+  [
+   "Graphics memory is counted here. A WebKit commenter explained that the GPU process can attribute graphics memory to this process, so its figure can rise while the total stays the same.",
+   "The GPU process can attribute graphics memory to this process, a WebKit commenter explained, so its figure can rise while the total stays the same."
+  ],
+  [
+   "In Activity Monitor, find the busy Safari Web Content entry, which is named by the page URL. Then close that tab in Safari.",
+   "In Activity Monitor, find the busy Safari Web Content entry, named by page URL, then close that tab in Safari."
+  ],
+  [
+   "Text typed into the page and not yet submitted can be lost.",
+   "Unsubmitted text on the page can be lost."
+  ],
+  [
+   "Web pages probably do not load in Safari or other apps that use WebKit web views, because this process loads them.",
+   "Web pages probably do not load in Safari or other apps that use WebKit web views."
+  ],
+  [
+   "Shows how a single ad script was traced as the source of the load.",
+   "Shows how the load was traced to a single ad script."
+  ],
+  [
+   "Explains how graphics memory moves between the GPU process and this one in memory figures.",
+   "Explains how graphics memory shifts between the GPU process and this one."
+  ],
+  [
+   "Measures memory per tab and shows when tab groups load their pages.",
+   "Measures memory per tab and shows when tab groups load pages."
+  ],
+  [
+   "Covers the separate CaptivePortal variant of this process, tied to Lockdown Mode, and its entitlements.",
+   "Covers the separate CaptivePortal variant, tied to Lockdown Mode, and its entitlements."
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "messagesblastdoorservice",
+ "pairs": [
+  [
+   "Opens and checks untrusted incoming iMessage content inside a tight sandbox, before the rest of macOS handles it. It is part of Apple's BlastDoor protection for Messages.",
+   "Part of Apple's BlastDoor protection: opens and checks untrusted incoming iMessage content in a tight sandbox before macOS handles it."
+  ],
+  [
+   "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data from Messages, Apple Identity Services and other sources, to help stop attacks that need no user action. Google Project Zero found on macOS 11.1 that the imagent process sends incoming message data to this service over XPC. The service is mostly written in Swift, and some parsing still uses older Objective-C and C code. Its entitlements on macOS 27.3 also turn on hardened process protections and disable PDF handling in Core Graphics.",
+   "Apple says BlastDoor isolates, parses, transcodes and validates untrusted data from Messages, Apple Identity Services and other sources, to help stop attacks that need no user action. The service is mostly Swift, with some parsing in older Objective-C and C, and its entitlements on macOS 27.3 turn on hardened process protections and disable PDF handling in Core Graphics."
+  ],
+  [
+   "Apple says BlastDoor is included in macOS 11, iOS 14 and later. Google Project Zero described it publicly in January 2021. It also found that launchd doubled the wait between restarts after each crash of the service, which slows repeated attack attempts.",
+   "Apple says BlastDoor is included in macOS 11, iOS 14 and later. Google Project Zero described it publicly in January 2021 and found that launchd doubled the restart wait after each crash, slowing repeated attacks."
+  ],
+  [
+   "Some users on macOS Monterey reported lasting high CPU and energy use. No confirmed cause was found.",
+   "Some macOS Monterey users reported lasting high CPU and energy use, with no confirmed cause."
+  ],
+  [
+   "A user on macOS Monterey 12.5 reported very high memory use. No confirmed cause was found.",
+   "A macOS Monterey 12.5 user reported very high memory use, with no confirmed cause."
+  ],
+  [
+   "If it keeps using a lot of CPU or memory, quit the Messages app. One user said this was the only way to make the process go away.",
+   "If it keeps using a lot of CPU or memory, quit Messages, which one user said was the only way to make the process go away."
+  ],
+  [
+   "The Messages window closes until you open the app again. This is one user's workaround, not a confirmed fix.",
+   "Messages stays closed until reopened. One user's workaround, not a confirmed fix."
+  ],
+  [
+   "New iMessages, attachments or link previews may fail to appear, because message data is parsed here first.",
+   "New iMessages, attachments or link previews may fail to appear."
+  ],
+  [
+   "Detailed study of the service, its data flow, sandbox and crash throttling, done mostly on a Mac with macOS 11.1.",
+   "Detailed study of the service, its data flow, sandbox and crash throttling, mostly on macOS 11.1."
+  ],
+  [
+   "Apple's own explanation, including separate BlastDoor instances for known and unknown senders.",
+   "Apple's explanation, including separate BlastDoor instances for known and unknown senders."
+  ],
+  [
+   "For defenders: shows how repeated crashes of this service were evidence of an attack on an iPhone.",
+   "For defenders: how repeated crashes of this service were evidence of an iPhone attack."
+  ],
+  [
+   "Links crashes of this process to attacks on iPhones, and covers what Lockdown Mode did.",
+   "Links crashes of this process to iPhone attacks and covers what Lockdown Mode did."
+  ],
+  [
+   "Mac users compare high CPU and energy use on Monterey and the workarounds they tried.",
+   "Mac users compare high CPU and energy use on Monterey and workarounds they tried."
+  ]
+ ]
+}

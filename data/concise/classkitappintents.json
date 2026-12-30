@@ -1,0 +1,13 @@
+{
+ "slug": "classkitappintents",
+ "pairs": [
+  [
+   "Probably an app extension that offers App Intents actions for ClassKit, Apple's framework for assigning school activities in apps and reporting student progress to teachers.",
+   "Probably an app extension offering App Intents actions for ClassKit, Apple's framework for assigning school activities and reporting student progress to teachers."
+  ],
+  [
+   "It is a sandboxed ExtensionKit extension that ships with macOS and links the AppIntents framework. No launchd job is known for it, so the system probably starts it on demand. Apple documents ClassKit as a hub on the device between educational apps and the Schoolwork app. No public source found describes this extension or lists the actions it offers.",
+   "This sandboxed ExtensionKit extension ships with macOS, has no known launchd job, and so probably starts on demand. Apple documents ClassKit as an on-device hub between educational apps and Schoolwork, but no public source found describes this extension or lists its actions."
+  ]
+ ]
+}

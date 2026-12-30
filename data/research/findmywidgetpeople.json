@@ -1,0 +1,44 @@
+{
+ "slug": "findmywidgetpeople",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the widget extension inside the Find My app that supplies the People widget, which shows where friends who share their location are.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside FindMy.app and links WidgetKit and SwiftUI. Its entitlements cover Find My friendship and location services, and access to contacts. It runs in the app sandbox. No launchd job is listed for it, and Apple does not describe this process by name in the pages checked.",
+ "features": [
+  "Find My app",
+  "Find My widgets on the desktop",
+  "Find My widgets in Notification Center"
+ ],
+ "busy": [
+  {
+   "trigger": "The system asks the extension for new widget content. Apple says WidgetKit spreads widget reloads over the day within a budget.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md"
+  }
+ ],
+ "normal": "Apple says a widget extension is not continually active, even while its widget is on screen. Short periods of activity fit that design. This is general WidgetKit guidance, not a statement about this process.",
+ "fixes": [
+  {
+   "step": "If this process misbehaves, remove the Find My People widget. In Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "You lose the at-a-glance view of friends' locations until you add the widget again. Whether this stops the process has not been confirmed.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-us/108996"
+  }
+ ],
+ "setting": "No switch for this process alone was found. To hide all desktop widgets, go to System Settings > Desktop & Dock > Widgets and deselect the Show Widgets checkboxes.",
+ "breaks": [
+  {
+   "what": "The Find My People widget would probably stop getting new content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

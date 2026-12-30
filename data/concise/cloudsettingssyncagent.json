@@ -1,0 +1,17 @@
+{
+ "slug": "cloudsettingssyncagent",
+ "pairs": [
+  [
+   "Probably keeps some system settings in sync between a user's Apple devices through iCloud. Apple does not describe it publicly, and which settings it covers is not known.",
+   "Probably syncs some system settings between a user's Apple devices through iCloud; which ones is not known."
+  ],
+  [
+   "It is an Apple launchd agent that runs as the logged-in user. Its only listed entitlement is for the iCloud key-value store, which holds small amounts of app data and preferences. It links Apple's private CloudSettings framework, so the sync logic probably lives there. No Apple document found explains its job.",
+   "This Apple launchd agent runs as the logged-in user, and its only listed entitlement is for the iCloud key-value store, which holds small amounts of app data and preferences. It links Apple's private CloudSettings framework, where the sync logic probably lives; no Apple document found explains its job."
+  ],
+  [
+   "Probably, some system settings would stop syncing through iCloud. Which ones is not known.",
+   "Some system settings would probably stop syncing through iCloud."
+  ]
+ ]
+}

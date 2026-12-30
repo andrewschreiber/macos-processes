@@ -1,0 +1,100 @@
+{
+ "slug": "netbiosd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A network extension that filters UDP traffic is restarted. netbiosd can then go above 100% CPU. An Apple engineer called this a bug in 2022 and knew of no reasonable workaround.",
+   "url": "https://developer.apple.com/forums/thread/700870",
+   "verdict": "unreachable",
+   "why": "The Apple forum URL returned only a security verification page, and variants of it returned HTTP 429. The thread text was never visible.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "AdGuard for Mac protection is paused. Users reported the CPU jump on a macOS 12 beta and on macOS 13.2.1.",
+   "url": "https://github.com/AdguardTeam/AdguardForMac/issues/937",
+   "verdict": "supported",
+   "why": "The issue reports the netbiosd CPU jump when AdGuard is paused on macOS 12 beta 6, and a later user reports the same problem on macOS 13.2.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the CPU use began when a VPN, firewall, ad blocker or other network filter was paused or restarted, note the app and macOS version. Report it to the app's developer and to Apple with a sysdiagnose. Risk: This does not stop the CPU use. A sysdiagnose contains private system details.",
+   "url": "https://developer.apple.com/forums/thread/700870",
+   "verdict": "unreachable",
+   "why": "The Apple forum thread could not be opened (verification page, then HTTP 429), so the advice could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Administrators who do not need NetBIOS names can turn the daemon off: sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.netbiosd.plist. To undo it, run the same command with load in place of unload. Risk: The Mac no longer registers or browses NetBIOS names. Older devices that find it only by that name may lose it.",
+   "url": "https://support.apple.com/en-asia/102050",
+   "verdict": "supported",
+   "why": "Apple's article gives this exact unload command under disabling netbiosd name registration, and the same command with load to revert. The stated risk follows from stopping the daemon and is worded cautiously.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How to disable SMB 1 or NetBIOS in macOS\" (2025-03-21) is about this process (score 1/2). Apple's steps to turn off netbiosd, check that it stopped, and undo it, plus separate SMB client and server settings. Quote: If no results are returned, then netbiosd isn't running.",
+   "url": "https://support.apple.com/en-asia/102050",
+   "verdict": "supported",
+   "why": "Title, date (Mar 21, 2025) and quote match. The page covers unloading, checking and reloading netbiosd, plus separate SMB client and server settings.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"netbiosd cpu usage > 100% after appproxy sys extension restarted\" (2022-02) is about this process (score 2/2). Steps that reproduce the high CPU bug, with replies from Apple engineers. Quote: netbiosd cpu usage boosts to above 100%.",
+   "url": "https://developer.apple.com/forums/thread/700870",
+   "verdict": "unreachable",
+   "why": "The Apple forum thread could not be opened (verification page, then HTTP 429), so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"netbiosd (process) starts using a lot of CPU when pausing AdGuard\" (2021-09-16) is about this process (score 2/2). Reports across several macOS versions, with developer comments and workarounds that did or did not help. Quote: netbiosd (process) starts using a lot of CPU when pausing AdGuard",
+   "url": "https://github.com/AdguardTeam/AdguardForMac/issues/937",
+   "verdict": "supported",
+   "why": "Title and opening date match. The issue is about netbiosd CPU use, covers several macOS versions, and has developer comments and workarounds with mixed results.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

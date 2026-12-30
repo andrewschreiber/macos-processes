@@ -1,0 +1,138 @@
+{
+ "slug": "authbrokeragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages user names and passwords for HTTP and HTTPS proxies, so apps that use Apple's networking code can sign in to a proxy that requires a password.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the proxy credential daemon and says it has no configuration options and should not be run manually. It is part of the CFNetwork framework and runs as a launchd agent for the logged-in user. A WebKit engineer described it in 2011 as the CFNetwork agent that provides access to proxy credentials, so that WebKit does not have to retrieve or store them itself. Logs posted by a developer show it prompting the user, or returning no credential after the prompt was dismissed.",
+ "features": [
+  "Network proxy settings",
+  "Proxy sign-in prompts",
+  "Proxy passwords saved in the keychain",
+  "Safari and other apps behind a proxy that requires a password"
+ ],
+ "busy": [
+  {
+   "trigger": "A proxy is in use and one app keeps triggering the agent. In an old Apple Community thread, a user tied high CPU use to Reeder and later to one message in Mail.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/3458072"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you no longer need a proxy, turn it off in System Settings > Network > your network service > Details > Proxies. A reply in an Apple Community thread says the process is only associated with proxies.",
+   "risk": "On a network that requires the proxy, web access and other traffic can fail. A managed Mac may have the proxy set by a profile.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/3458072"
+  },
+  {
+   "step": "If the proxy needs a sign-in, turn on \"Proxy server requires password\" in the same Proxies panel, then enter the current user name and password.",
+   "risk": "An outdated or wrong password can cause failed sign-ins, which may lock a company account.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp2591/mac"
+  },
+  {
+   "step": "If CPU use is high, quit the app that triggers it. In one report, quitting Mail stopped the activity, and deleting one message ended the problem.",
+   "risk": "Unsaved work in that app can be lost. A deleted message may not be recoverable.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/3458072"
+  }
+ ],
+ "setting": "System Settings > Network > (network service) > Details > Proxies: turn off the proxy options. This turns off proxy use for that network service, not the agent itself.",
+ "breaks": [
+  {
+   "what": "Probably apps that rely on it cannot get saved proxy credentials, so connections through a proxy that requires a password can fail.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "When WebKit did not use the agent, users with a proxy saw a number of confusing dialogs and sheets, according to a 2011 WebKit bug.",
+   "basis": "reported",
+   "source_url": "https://bugs.webkit.org/show_bug.cgi?id=71964"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.proxy.http.global: ProxyUsername, ProxyPassword",
+   "effect": "Part of the payload that configures a global HTTP proxy. Apple's example profile sets the proxy user name and password with these keys. They configure the proxy, not the agent directly.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/globalhttpproxy.md"
+  }
+ ],
+ "history": "A WebKit bug from November 2011 describes the agent as part of CFNetwork in Mac OS X Lion (10.7). WebKit's web process was changed to use it that month.",
+ "cves": [
+  {
+   "id": "CVE-2016-7579",
+   "component": "CFNetwork Proxies",
+   "impact": "An attacker in a privileged network position may be able to leak sensitive user information. Apple describes a phishing issue in the handling of proxy credentials.",
+   "fixed_in": "macOS Sierra 10.12.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT207275"
+  },
+  {
+   "id": "CVE-2016-4642",
+   "component": "CFNetwork Proxies",
+   "impact": "An application may unknowingly send a password unencrypted over the network. Proxy authentication wrongly reported that HTTP proxies received credentials securely.",
+   "fixed_in": "OS X El Capitan 10.11.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT206903"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/828859",
+   "title": "AuthBrokerAgent State Reset on SetupAssistant Conclusion",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Logs show why proxy prompts stay suppressed after Setup Assistant until a restart. The macOS version is not stated.",
+   "quote": "Will not prompt since user previously dismissed prompt",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=71964",
+   "title": "WebProcess doesn't use AuthBrokerAgent for proxy credentials",
+   "site": "WebKit Bugzilla",
+   "date": "2011-11-09",
+   "adds": "A WebKit engineer explains the agent's role and the dialogs seen when WebKit did not use it.",
+   "quote": "symptom of not using AuthBrokerAgent is that a number of confusing dialogs and sheets appear",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/authbrokeragent-constant-pop-ups-in-big-sur-22960",
+   "title": "AuthBrokerAgent constant pop ups in Big Sur",
+   "site": "Jamf Nation",
+   "date": null,
+   "adds": "Admins describe repeated proxy password prompts that return even after choosing Always Allow.",
+   "quote": "usually a day or so later it will prompt again",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/3458072",
+   "title": "AuthBrokerAgent",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user traces high CPU use to Reeder and then to one message in Mail.",
+   "quote": "Reeder made AuthBrokerAgent run wild",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

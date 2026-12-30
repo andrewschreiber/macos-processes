@@ -1,0 +1,51 @@
+{
+ "slug": "com.apple.cloudphotosconfiguration",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper that reports and changes iCloud Photos setup on this Mac, such as its on or off status and which library is the system photo library.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private CloudPhotoServices framework, and no launchd job for it was found. A user's crash report shows it running code that returns the iCloud Photos status and information about the system photo library. Its entitlements cover iCloud account access and photo library management, and it is sandboxed. Apple has no man page for it, so its full role is not confirmed.",
+ "features": [
+  "iCloud Photos",
+  "Photos app",
+  "iCloud settings in System Settings"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > your name > iCloud > Photos > Sync this Mac. This turns off iCloud Photos on this Mac. No source says that the process then stops running.",
+ "breaks": [
+  {
+   "what": "Apps and settings that ask it for the iCloud Photos status or the system photo library would probably get no answer.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowCloudPhotoLibrary",
+   "effect": "In the com.apple.applicationaccess payload, false disables iCloud Photos, the feature this helper serves. Photos not fully downloaded are removed from local storage. macOS 10.12 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "It has existed since at least the macOS Sierra public beta (build 16A312a), where a MacRumors user reported it crashing.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/cloudphotosconfiguration-quit-unexpectedly.1991325/",
+   "title": "cloudphotosconfiguration quit unexpectedly",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Crash report from a macOS Sierra beta that shows which functions the process was running.",
+   "quote": "cloudphotosconfiguration quit unexpectedly",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "usbaudiod",
+ "pairs": [
+  [
+   "Runs Apple's built-in USB audio driver. It lets Core Audio find, control and stream sound to and from standard USB headsets, microphones, speakers and audio interfaces.",
+   "Apple's built-in USB audio driver, which lets Core Audio find, control and stream sound with standard USB audio devices."
+  ],
+  [
+   "usbaudiod handles devices that follow the USB Audio Device Class definitions from the USB Implementers Forum. launchd runs it as a system daemon under the _coreaudiod account. Its man page says it takes no arguments and that users should not launch it manually. On macOS 26, the IO Registry shows usbaudiod for a USB audio device where older systems showed AppleUSBAudioEngine.",
+   "launchd runs it as a system daemon under the _coreaudiod account for devices that follow the USB Implementers Forum's USB Audio Device Class definitions; its man page says it takes no arguments and users should not launch it manually. On macOS 26, the IO Registry shows usbaudiod for a USB audio device where older systems showed AppleUSBAudioEngine."
+  ],
+  [
+   "The man page says usbaudiod first appeared in macOS 15.0 and iOS 18.0. A reply on Apple's developer forums says macOS 26 no longer uses a kernel extension based on IOAudioFamily for USB audio class devices and supports them in a user space driver.",
+   "The man page says it first appeared in macOS 15.0 and iOS 18.0. A reply on Apple's developer forums says macOS 26 supports USB audio class devices in a user space driver, no longer a kernel extension based on IOAudioFamily."
+  ],
+  [
+   "Probably does most of its work while a USB audio device is playing or recording, because it handles the streaming.",
+   "Probably busiest while a USB audio device is playing or recording."
+  ],
+  [
+   "Causes a short gap in sound. Users describe the relief as temporary, and the new rate may not match your project.",
+   "Short gap in sound; users describe the relief as temporary, and the new rate may not match your project."
+  ],
+  [
+   "If a USB device goes silent but still shows as connected, switch the sound output to the built-in speakers and back.",
+   "If a USB device goes silent but still shows as connected, switch sound output to the built-in speakers and back."
+  ],
+  [
+   "Connect the audio device directly to the Mac instead of through a USB hub, including one built into a monitor.",
+   "Connect the audio device directly to the Mac, not through a USB hub or a monitor's built-in hub."
+  ],
+  [
+   "Uses a port on the Mac. Unplugging the device interrupts any playback or recording in progress.",
+   "Uses a port on the Mac; unplugging interrupts playback or recording."
+  ],
+  [
+   "USB audio devices that rely on Apple's built-in driver would probably stop working as sound inputs and outputs.",
+   "USB audio devices that rely on Apple's driver would probably stop working as sound inputs and outputs."
+  ],
+  [
+   "Explains the move to a user space driver and how apps can still match audio devices to USB devices.",
+   "Explains the user space driver move and how apps can still match audio devices to USB devices."
+  ],
+  [
+   "Lists usbaudiod log errors for silent USB audio behind hubs and KVM switches, with a read-only log check.",
+   "Lists usbaudiod log errors for silent audio behind hubs and KVM switches, with a read-only log check."
+  ],
+  [
+   "Shows a usbaudiod log error traced to a device's feedback polling interval, and the firmware change that restored playback.",
+   "Traces a usbaudiod log error to a device's feedback polling interval and shows the firmware change that restored playback."
+  ],
+  [
+   "Long thread with the same usbaudiod message, matching coreaudiod log events and temporary workarounds.",
+   "Long thread with the same message, matching coreaudiod log events and temporary workarounds."
+  ]
+ ]
+}

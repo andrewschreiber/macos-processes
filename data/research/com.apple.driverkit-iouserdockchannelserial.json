@@ -1,0 +1,21 @@
+{
+ "slug": "com.apple.driverkit-iouserdockchannelserial",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably an Apple driver that runs outside the kernel and offers a serial connection over DockChannel, a hardware message queue in Apple silicon chips.",
+ "summary_basis": "inferred",
+ "role": "It is a DriverKit driver extension that ships in the system's DriverExtensions folder. Its entitlements let it act as a DriverKit driver and match devices with serial interfaces. A Linux kernel patch describes DockChannel as a hardware queue that Apple silicon uses for messages between the main processor and coprocessors. No source found says which device this driver serves or which macOS feature uses it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

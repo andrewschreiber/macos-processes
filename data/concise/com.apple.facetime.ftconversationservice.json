@@ -1,0 +1,13 @@
+{
+ "slug": "com.apple.facetime.ftconversationservice",
+ "pairs": [
+  [
+   "Probably a FaceTime helper that manages stored conversation data for the system's calling framework. Apple does not document it.",
+   "Probably a FaceTime helper that manages stored conversation data for the system's calling framework. Undocumented by Apple."
+  ],
+  [
+   "It is an XPC service inside Apple's private TelephonyUtilities framework. No launchd job is known for it, which fits a helper that starts when another process asks for it. Its entitlements include access to FaceTime's protected storage and to encrypted SQLite databases, and it links Core Data. That suggests it reads or writes a local FaceTime database, but no source found confirms which data it holds.",
+   "This XPC service in Apple's private TelephonyUtilities framework has no known launchd job, which fits a helper started on request by another process. Its entitlements, including access to FaceTime's protected storage and encrypted SQLite databases, and its Core Data link suggest it reads or writes a local FaceTime database, but no source found confirms which data it holds."
+  ]
+ ]
+}

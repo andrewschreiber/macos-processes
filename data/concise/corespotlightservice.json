@@ -1,0 +1,29 @@
+{
+ "slug": "corespotlightservice",
+ "pairs": [
+  [
+   "Probably a per-user helper for Core Spotlight, the framework that lets apps add their own content to an on-device search index.",
+   "Probably a per-user helper for Core Spotlight, which lets apps add their content to an on-device search index."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.corespotlightservice. The program sits inside Apple's CoreSpotlight framework and also links the SpotlightDaemon framework. We found no source that explains its exact job, or how it shares work with corespotlightd, a separate process with a similar name.",
+   "This launchd agent in Apple's CoreSpotlight framework offers the Mach service com.apple.corespotlightservice and links the SpotlightDaemon framework. We found no source for its exact job or how it shares work with the separate process corespotlightd."
+  ],
+  [
+   "Its launchd job was already present in macOS 10.15 Catalina, according to a list of launchd services generated on that version. We found no source for when it first appeared.",
+   "A list of launchd services generated on macOS 10.15 Catalina already includes its job; we found no source for its first appearance."
+  ],
+  [
+   "Holds the per-user and per-app Core Spotlight indexes. The source does not say that this process reads or writes them.",
+   "Holds the per-user and per-app Core Spotlight indexes; the source does not say this process uses them."
+  ],
+  [
+   "Explains how Core Spotlight indexes differ from ordinary Spotlight indexes. It does not name this process.",
+   "Explains how Core Spotlight and ordinary Spotlight indexes differ, without naming this process."
+  ],
+  [
+   "Shows that the launchd job existed in macOS 10.15 and had no man page there.",
+   "Shows the launchd job in macOS 10.15, with no man page."
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "milod",
+ "pairs": [
+  [
+   "Provides Apple's MicroLocation services for the logged-in user. Apple's manual page does not explain what MicroLocation is or which features use it.",
+   "Provides Apple's MicroLocation services for the logged-in user. Apple's manual page does not explain MicroLocation or which features use it."
+  ],
+  [
+   "milod is a launchd agent that offers its service to other processes as com.apple.milod.xpc.service. Its entitlements cover Bluetooth, Wi-Fi details, Nearby Interaction, place inference and Core Routine locations of interest. That suggests it uses nearby wireless signals to work out where the Mac is on a small scale, but Apple does not confirm this. The manual page says it has no configuration and that users should not run it manually.",
+   "This launchd agent offers the service com.apple.milod.xpc.service, and its manual page says it has no configuration and should not be run manually. Its entitlements (Bluetooth, Wi-Fi details, Nearby Interaction, place inference, Core Routine locations of interest) suggest it uses nearby wireless signals to locate the Mac on a small scale, but Apple does not confirm this."
+  ],
+  [
+   "Backup tools can report \"operation not permitted\" on milo.db, milo.db-wal or milo.db-shm. A restic maintainer says macOS itself returns this error. The message alone does not show that milod is broken.",
+   "Backup tools can report \"operation not permitted\" on milo.db, milo.db-wal or milo.db-shm. A restic maintainer says macOS itself returns this error, which alone does not show that milod is broken."
+  ],
+  [
+   "If a third-party backup tool fails on milo.db files, try giving that tool Full Disk Access in System Settings > Privacy & Security. A restic maintainer says this might help. No user in that issue confirmed it.",
+   "If a third-party backup tool fails on milo.db files, try giving it Full Disk Access in System Settings > Privacy & Security. A restic maintainer says this might help, but no user in that issue confirmed it."
+  ],
+  [
+   "The backup tool can then read almost all of your data, including Mail and Messages. Grant it only to a tool you trust.",
+   "The tool can then read almost all of your data, including Mail and Messages, so it must be one you trust."
+  ],
+  [
+   "If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log. Exclude that folder with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts.",
+   "If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log and exclude it with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts."
+  ],
+  [
+   "Time Machine no longer backs up milod's data. The exclusion is tied to that exact path, so it stops matching if the container folder changes.",
+   "Time Machine no longer backs up milod's data, and the exclusion stops matching if the container folder's path changes."
+  ],
+  [
+   "A database file in milod's data folder. macOS can refuse other programs access to it.",
+   "milod's database, which macOS can refuse to let other programs access."
+  ],
+  [
+   "Companion files next to the database. Backup tools report the same \"operation not permitted\" error on them.",
+   "Companion files to the database, with the same backup errors."
+  ],
+  [
+   "Shows the exact errors on milod's files, a maintainer's explanation, and a similar report with Time Machine.",
+   "Shows the exact errors, a maintainer's explanation, and a similar Time Machine report."
+  ],
+  [
+   "Users discuss an Arq backup failure on milod's file and what they saw from milod in Console.",
+   "Users discuss an Arq backup failure on milod's file and milod's activity in Console."
+  ],
+  [
+   "Shows the same access errors in another backup tool on macOS 15.5, where the backup task still succeeded.",
+   "Shows the same errors in another backup tool on macOS 15.5, where the backup task still succeeded."
+  ]
+ ]
+}

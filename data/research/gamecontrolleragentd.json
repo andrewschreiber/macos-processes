@@ -1,0 +1,37 @@
+{
+ "slug": "gamecontrolleragentd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user helper of Apple's Game Controller system. It appears to do work for the main controller service, gamecontrollerd, inside the logged-in user's session.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent, so it runs as the logged-in user. It is allowed to look up another service, com.apple.GameController.gamecontrollerd.agent, which suggests that it talks to gamecontrollerd. An entitlement database lists a private privacy permission for the Desktop folder in one macOS version. It also holds a private entitlement for gamepolicyd, but no source found explains how it uses either one.",
+ "features": [
+  "Game controllers"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/ent.php?osVer=MacOS18&exec=%2Fusr%2Flibexec%2Fgamecontrolleragentd",
+   "title": "J's Entitlement DataBase",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Lists the entitlement values, including the Desktop folder permission and the gamecontrollerd service it may look up.",
+   "quote": "MacOS18 Executable /usr/libexec/gamecontrolleragentd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "desktopservicesscriptinghelper",
+ "pairs": [
+  [
+   "Probably a root helper that does file operations, such as deletes, for scripted requests. Apple does not document it.",
+   "Probably a root helper for scripted file operations, such as deletes; Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.DesktopServicesScriptingHelper. It sits in Apple's private DesktopServicesPriv framework. In one user's macOS 27.0.1 log, it tried to delete a file in the Trash and the system policy denied it. It is a separate name from DesktopServicesHelper, so reports about that process may not apply here.",
+   "This launchd daemon in Apple's private DesktopServicesPriv framework offers one Mach service, com.apple.DesktopServicesScriptingHelper. In one user's macOS 27.0.1 log, system policy denied its attempt to delete a file in the Trash; reports about the separately named DesktopServicesHelper may not apply here."
+  ],
+  [
+   "Log lines show the helper denied when it tries to delete a protected Quick Look cache in the Trash.",
+   "Log lines show the helper denied when deleting a protected Quick Look cache in the Trash."
+  ]
+ ]
+}

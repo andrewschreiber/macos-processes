@@ -1,0 +1,49 @@
+{
+ "slug": "reportsystemmemory",
+ "pairs": [
+  [
+   "Writes jetsam event reports. These are diagnostic files that record memory use across the whole system, tied to processes being ended to free memory.",
+   "Writes jetsam event reports, diagnostic files that record system-wide memory use when processes are ended to free memory."
+  ],
+  [
+   "It is a launchd daemon that runs under its own account, _reportsystemmemory. Apple's developer page says a jetsam event report lists the memory use of all apps and system processes and why one was ended. That page describes Apple's mobile systems, not macOS. The daemon's entitlements cover memory status data and writing diagnostic logs.",
+   "It is a launchd daemon that runs under its own account, _reportsystemmemory. Its entitlements cover memory status data and writing diagnostic logs."
+  ],
+  [
+   "In macOS Mojave, the man page of another tool, osanalyticshelper, said that it wrote the JetsamEvent reports. The ReportSystemMemory man page is dated June 10, 2024. The release that added it is not known.",
+   "In macOS Mojave, the osanalyticshelper man page said that tool wrote the JetsamEvent reports. The ReportSystemMemory man page is dated June 10, 2024; the release that added it is not known."
+  ],
+  [
+   "The Mac runs short of memory and the system ends processes. One developer saw it log 73 processes killed for vm-compressor-space-shortage.",
+   "The Mac runs short of memory and the system ends processes. One developer saw it log 73 killed for vm-compressor-space-shortage."
+  ],
+  [
+   "Open the newest JetsamEvent report and read largestProcess. Apple's page, written for its mobile systems, says it names the process using the most memory pages.",
+   "Open the newest JetsamEvent report and read largestProcess, which Apple's page for its mobile systems says names the process using the most memory pages."
+  ],
+  [
+   "The largest process is not always the one that was ended. Apple's page does not cover macOS, so Mac reports may differ.",
+   "The largest process is not always the one ended, and Mac reports may differ from Apple's page."
+  ],
+  [
+   "New jetsam event reports would probably not be written, so there would be less evidence of why a process was ended under memory pressure.",
+   "New jetsam event reports would probably not be written, leaving less evidence of why a process was ended."
+  ],
+  [
+   "A user on macOS 26.3.1 found JetsamEvent-(date)-(time).ips reports here.",
+   "A user on macOS 26.3.1 found JetsamEvent-(date)-(time).ips here."
+  ],
+  [
+   "Shows this process in a real log. Traces the memory shortage to a leftover test process and the test host itself.",
+   "Shows this process in a real log and traces the shortage to a leftover test process and the test host."
+  ],
+  [
+   "A Mac case with a series of JetsamEvent reports, their folder and an analysis. It does not name this process.",
+   "A Mac case with several JetsamEvent reports, their folder and an analysis. It does not name this process."
+  ],
+  [
+   "Apple's older man page for the tool that wrote these reports in Mojave, with their purpose.",
+   "Apple's man page for the tool that wrote these reports in Mojave, with their purpose."
+  ]
+ ]
+}

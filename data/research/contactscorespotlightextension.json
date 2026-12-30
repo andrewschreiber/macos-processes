@@ -1,0 +1,63 @@
+{
+ "slug": "contactscorespotlightextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably adds your contacts to the Core Spotlight index, and rebuilds those entries when the system asks, so that Spotlight can find people.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension inside Apple's Contacts framework, not inside the Contacts app. It links the Contacts and Core Spotlight frameworks and holds private entitlements for both. Apple documents that the system can run an app's reindexing extension when index data is missing or outdated and the app is not running. This extension probably fills that role for contacts, but no source found names it.",
+ "features": [
+  "Contacts",
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when the system asks for contact entries to be indexed again, because the index is missing or needs updated data. Apple describes this trigger for reindexing extensions in general.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Contacts in Spotlight results could be missing or out of date. Search inside the Contacts app may be unaffected, because one test found that it does not directly involve Core Spotlight.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/",
+   "title": "Core Spotlight in action: Notes and Contacts",
+   "site": "The Eclectic Light Company",
+   "date": "2026-07-08",
+   "adds": "Log tests of Contacts search on macOS 26.5.2. It does not name this process and found no indexing extension for Contacts.",
+   "quote": "The Contacts app appears to use an address book database, and doesn’t come with an Appex to support indexing.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md",
+   "title": "Regenerating your app’s indexes on demand",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple explains when the system runs a reindexing extension. It covers the general type and does not name this process.",
+   "quote": "If your app isn’t running when the system needs these updates, it uses your reindexing app extension to generate them instead.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

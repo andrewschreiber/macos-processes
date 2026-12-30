@@ -1,0 +1,103 @@
+{
+ "slug": "assessmentagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Coordinates Assessment Mode, the locked-down state that testing apps use on a Mac during an exam. It supports the apps that use this mode.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user and is kept alive, so its presence alone does not mean that a test is running. Testing apps start a session through Apple's Automatic Assessment Configuration framework. In a developer's error log, that framework tries to reach the service com.apple.assessmentagent when it turns the mode on. Its entitlements cover screen capture, Siri suppression and media commands, which probably relate to the features that the mode restricts.",
+ "features": [
+  "Assessment Mode",
+  "Secure exam and testing apps",
+  "Automatic Assessment Configuration framework"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a testing app starts or ends an assessment session, because system features are then turned off or restored.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md"
+  }
+ ],
+ "normal": "During a session, Apple lists the Dock, Mission Control, notifications, screenshots, screen sharing, Siri and Dictation among the disabled features. Their loss during a test is expected. On macOS 27, a testing app can choose to keep the menu bar available.",
+ "fixes": [
+  {
+   "step": "For app developers: if a session fails with error 4097 naming com.apple.assessmentagent, check the app's capabilities. One developer had only the EDU Assessment Mode capability and fixed the error by adding others.",
+   "risk": "The needed capabilities appear only in a screenshot in the thread. An app whose entitlements do not match its provisioning profile will not start.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/710949"
+  },
+  {
+   "step": "If a testing app cannot start its session, check whether another app already has one open, and end that session in its own app. The system allows only one active session at a time.",
+   "risk": "Ending the other session ends the protection of any test that is still in progress there.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Testing apps can fail to start an assessment session. A developer's log shows activation failing when the connection to com.apple.assessmentagent failed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/710949"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated December 6, 2019. Apple lists assessment mode for Mac as supported in macOS Catalina 10.15.4 or later.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/710949",
+   "title": "Error Domain=NSCocoaErrorDomain Code=4097 \"connection to service named com.apple.assessmentagent\"",
+   "site": "Apple Developer Forums",
+   "date": "2022",
+   "adds": "Full error log from a failed session on macOS 12.4, with the developer's own accepted fix.",
+   "quote": "Encountered error running activation: com.apple.assessment.assessmentMode.enable.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/en-az/101976",
+   "title": "Set up iPad and Mac to give tests and assessments",
+   "site": "Apple Support",
+   "date": "2026-07-09",
+   "adds": "Apple's full list of Mac features that assessment mode disables. It does not name the process.",
+   "quote": "Autocorrect and spell checker aren't restricted in macOS automatically.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2026/230",
+   "title": "WWDC 2026 session 230, on Automatic Assessment Configuration for macOS",
+   "site": "Apple Developer",
+   "date": "2026",
+   "adds": "Covers macOS 27 options such as precondition checks, menu bar filtering and app launch limits. It does not name the process.",
+   "quote": "Your app can make the Menu Bar available to allow students to access essential application functions during an assessment.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md",
+   "title": "AEAssessmentSession",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Explains how an app begins and ends a session and handles interruptions. It does not name the process.",
+   "quote": "The system allows only one active session at a time across all processes.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

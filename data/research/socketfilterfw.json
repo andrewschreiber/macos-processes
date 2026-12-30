@@ -1,0 +1,180 @@
+{
+ "slug": "socketfilterfw",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the macOS Application Firewall, which allows or blocks incoming connections for each app. The same program is also the command line tool that changes firewall settings.",
+ "summary_basis": "documented",
+ "role": "The launchd job com.apple.alf runs it as root and keeps it alive. Its options cover the global on or off state, block all, stealth mode, automatic trust for signed software, and rules for single apps. Since macOS 15, Apple directs apps and workflows that change firewall settings to this tool instead of the old property list. An Apple engineer has also said that the location and format of the stored settings are not an API.",
+ "features": [
+  "Firewall in System Settings > Network",
+  "Block all incoming connections",
+  "Stealth mode",
+  "Automatically allow built-in or downloaded signed software",
+  "Per-app incoming connection rules"
+ ],
+ "busy": [
+  {
+   "trigger": "Launch of a very large app that is in the firewall list. In 2016, users reported minutes of heavy disk and CPU use when Xcode opened. One commenter put it down to the signature check of the app.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2016/07/01/xcode-clobbered-by-socketfilterfw-at-launch/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it gets busy each time one large app opens, remove that app from the list in Network > Firewall > Options. Two users reported in 2016 that this helped with Xcode. Setting the app to block did not help.",
+   "risk": "The app loses its own rule. The signed software settings then decide whether it can accept incoming connections.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2016/07/01/xcode-clobbered-by-socketfilterfw-at-launch/"
+  },
+  {
+   "step": "If the firewall blocks an app and System Settings cannot edit its rule, add the app with: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add /Applications/Name.app. Firefox users reported that this worked on early macOS 15.",
+   "risk": "It adds the app to the firewall list, which can let it accept incoming connections. Use it only for an app you trust.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1919173"
+  },
+  {
+   "step": "If DNS, video calls, AirPlay or VPN apps fail on macOS 15.0 or 15.1 with both the firewall and a content filter extension on, update to macOS 15.3 or later. Apple lists fixes in 15.2 and 15.3.",
+   "risk": "This is a system update. Check that your filter or VPN app supports the new version first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/121011"
+  }
+ ],
+ "setting": "System Settings > Network > Firewall. The command is: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off. Turning it off removes the per-app control of incoming connections.",
+ "breaks": [
+  {
+   "what": "Per-app rules, block all incoming connections and stealth mode are features of this firewall, so they would probably not be enforced.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Scripts and management tools that read or change the firewall with this command would probably fail if the program is missing.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.alf.plist",
+   "note": "Held the firewall settings before macOS 15. Apple says the settings are no longer in a property list, so editing this file is not a supported way to change them.",
+   "source_url": "https://developer.apple.com/documentation/macos-release-notes/macos-15-release-notes.md"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.security.firewall: EnableFirewall",
+   "effect": "If true, the system enables the firewall. The payload must be in a system-scoped profile.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.firewall.yaml"
+  },
+  {
+   "key": "com.apple.security.firewall: BlockAllIncoming",
+   "effect": "If true, the system blocks all incoming connections. Apple's deployment guide describes this as blocking connections to nonessential apps.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.firewall.yaml"
+  },
+  {
+   "key": "com.apple.security.firewall: Applications",
+   "effect": "Lists apps by BundleID. The Allowed value sets whether the system allows connections for each app.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.security.firewall.yaml"
+  }
+ ],
+ "history": "In macOS 15, firewall settings moved out of the com.apple.alf.plist property list. The same release increased default logging for socketfilterfw and deprecated the EnableLogging and LoggingOption profile keys.",
+ "cves": [
+  {
+   "id": "CVE-2025-43281",
+   "component": "Application Firewall",
+   "impact": "A local attacker may be able to elevate their privileges",
+   "fixed_in": "macOS Sequoia 15.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/124149"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1686",
+   "relation": "abused",
+   "sentence": "Detection of PF firewall rule modifications via pfctl, socketfilterfw, or defaults write to com.apple.alf.",
+   "url": "https://attack.mitre.org/techniques/T1686"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-us/121011",
+   "title": "What's new for enterprise in macOS Sequoia",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's list of firewall changes and fixes in each macOS 15 update.",
+   "quote": "Application Firewall logging is increased by default for the socketfilterfw process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2024/09/18/macos-firewall-regressions-in-sequoia/",
+   "title": "macOS Firewall Regressions in Sequoia",
+   "site": "Michael Tsai",
+   "date": "2024-09-18",
+   "adds": "Collects many reports of rules that cannot be edited and blocked DNS on early macOS 15.",
+   "quote": "You are able to edit some of them because the UI uses an old firewall rule storage.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1919173",
+   "title": "Firefox blocked by macOS firewall after upgrading to macOS 15 Sequoia with firewall enabled",
+   "site": "Mozilla Bugzilla",
+   "date": null,
+   "adds": "Follows one blocked app from first report to workarounds and the macOS 15.0.1 update.",
+   "quote": "/usr/libexec/ApplicationFirewall/socketfilterfw --add /Applications/Firefox.app",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/760135",
+   "title": "Where are 'socketfilterfw' changes being stored in macOS 15?",
+   "site": "Apple Developer Forums",
+   "date": "2024-07",
+   "adds": "An Apple engineer explains why the settings location is not published and cannot be watched.",
+   "quote": "With the recent change to `socketfilterfw` in macOS 15 we can no longer check if the application firewall is enabled or not via a plist.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2016/07/01/xcode-clobbered-by-socketfilterfw-at-launch/",
+   "title": "Xcode Clobbered by socketfilterfw at Launch",
+   "site": "Michael Tsai",
+   "date": "2016-07-01",
+   "adds": "Describes the slow Xcode launch, what users tried, and a likely cause. It is old.",
+   "quote": "When Xcode launches, the OS X Firewall needs to scan the entire Xcode application bundle",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://research.splunk.com/endpoint/f8db6e0b-55bb-40ca-bc85-2b3700adb0f8/",
+   "title": "Detection: MacOS List Firewall Rules",
+   "site": "Splunk Security Content",
+   "date": "2026-10-02",
+   "adds": "For defenders: a detection for firewall state checks, with notes on false positives from admin tools.",
+   "quote": "/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

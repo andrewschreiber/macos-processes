@@ -1,0 +1,112 @@
+{
+ "slug": "imtransferagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads and decrypts photos and other attachments for iMessage. It also takes part in sending them from the Mac.",
+ "summary_basis": "reported",
+ "role": "Google Project Zero studied the iOS version. There, imagent tells IMTransferAgent to download and decrypt an attachment from iCloud after the message itself has been parsed. On the Mac it is a per-user launchd agent inside the private IMTransferServices framework. Mac users also link it to failed sending: one could send pictures again after a firewall stopped blocking it.",
+ "features": [
+  "Messages",
+  "iMessage photos, videos and file attachments"
+ ],
+ "busy": [
+  {
+   "trigger": "Receiving an iMessage that has an attachment. The process downloads and decrypts the file.",
+   "basis": "reported",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  },
+  {
+   "trigger": "Sending photos or files in Messages. The attachment is uploaded to iCloud, so large files probably mean longer network use.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-sg/guide/security/sec70e68c949/web"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If pictures do not send or arrive, check whether a firewall such as Little Snitch blocks IMTransferAgent. Allow its outgoing connections to port 443. One user could send images and PDFs again after this, but had also deleted the local Messages folder.",
+   "risk": "The process can then reach the internet through your firewall. Limit the rule to this process and port. Do not delete the Messages folder as a first step, because it holds local message history.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/8029128"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Sending pictures and PDFs in Messages failed for a user whose firewall blocked this process.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/8029128"
+  },
+  {
+   "what": "Incoming iMessage attachments would probably not download, because this process fetches them.",
+   "basis": "inferred",
+   "source_url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Messages/Attachments",
+   "note": "Third-party documentation says received Messages attachments are stored here. That this process writes them here is an inference from its role and its Messages storage entitlement.",
+   "source_url": "https://docs.openclaw.ai/channels/imessage/media"
+  }
+ ],
+ "network": "Connects to iCloud servers to transfer iMessage attachments. Apple says attachments are encrypted before upload to iCloud. A Mac user reported that it needs outgoing port 443 (HTTPS).",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "title": "A Look at iMessage in iOS 14",
+   "site": "Google Project Zero",
+   "date": "2021-01-28",
+   "adds": "Shows where the process sits in the iMessage pipeline, next to imagent, apsd and BlastDoor. Covers iOS.",
+   "quote": "Afterwards, if the iMessage contains any attachments, they are downloaded from iCloud servers by IMTransferAgent.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://iverify.com/blog/clipping-wings-our-analysis-of-a-pegasus-spyware-sample",
+   "title": "Clipping Wings: Our Analysis of a Pegasus Spyware Sample",
+   "site": "iVerify",
+   "date": "2024-03-25",
+   "adds": "For defenders: how IMTransferAgent records in an iPhone backup helped date the arrival of malicious attachments.",
+   "quote": "such as IMTransferAgent, which downloads iMessage Attachments from the Apple Server.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/8029128",
+   "title": "Macbook won't send pictures through iMessage anymore",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user traces failed picture sending to a firewall that blocked this process.",
+   "quote": "my IMTransferAgent was being blocked",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/8475601",
+   "title": "Photos Disappear from Messages after Restart",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user sees that the process does not start when pictures come in or go out.",
+   "quote": "So it seems like that IMTransferAgent is not activating when pictures come in, or go out.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

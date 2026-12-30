@@ -1,0 +1,139 @@
+{
+ "slug": "endpointsecurityd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the user space side of Apple's Endpoint Security subsystem. It starts security apps' Endpoint Security system extensions and watches the health of their clients.",
+ "summary_basis": "documented",
+ "role": "Security products use the Endpoint Security framework to receive system events and, for some events, to allow or deny them. The man page says this daemon initializes and starts Endpoint Security system extensions, monitors client health, and acts as a watchdog when necessary. It runs as root from launchd and is separate from the EndpointSecurity kernel extension and from the security product itself. Its entitlements also let it read, modify and delete privacy permission (TCC) records.",
+ "features": [
+  "Third-party antivirus and endpoint detection (EDR) apps",
+  "Endpoint Security Extensions in System Settings",
+  "System extensions",
+  "Endpoint Security framework"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If crash reports for a security app say \"Namespace ENDPOINTSECURITY, Code 2\", send them to that app's vendor. The code means the client missed a message deadline.",
+   "risk": "No risk to the Mac. Crash reports can contain app names and file paths.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/816553"
+  },
+  {
+   "step": "To test whether one security product is involved, switch off its extension in System Settings > General > Login Items & Extensions, using the Info button next to Endpoint Security Extensions.",
+   "risk": "That product stops monitoring system events through this extension while it is off. On a managed Mac, ask the administrator first.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-ie/guide/mac-help/mtusr003/27/mac"
+  }
+ ],
+ "setting": "No switch for the daemon itself was found. Individual extensions can be turned on or off in System Settings > General > Login Items & Extensions > Endpoint Security Extensions (Info button).",
+ "breaks": [
+  {
+   "what": "Probably Endpoint Security system extensions from security products would not start, because this daemon initializes and starts them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably the health monitoring and watchdog role for Endpoint Security clients would be missing.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.endpointsecurity.endpointsecurityd.plist",
+   "note": "The launchd job that controls the daemon, as listed in its man page.",
+   "source_url": "https://newosxbook.com/articles/eps.html"
+  },
+  {
+   "path": "/Library/SystemExtensions/EndpointSecurity/.launch_esd",
+   "note": "In macOS 10.15, the launchd job's KeepAlive condition watched this path. Not confirmed for current versions.",
+   "source_url": "https://newosxbook.com/articles/eps.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AllowedSystemExtensions (com.apple.system-extension-policy)",
+   "effect": "Maps team identifiers to the bundle identifiers of allowed system extensions. Since macOS 11.3, removing a payload that allows an active extension deactivates that extension.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  },
+  {
+   "key": "AllowedSystemExtensionTypes (com.apple.system-extension-policy)",
+   "effect": "Maps team identifiers to system extensions. Governs the extensions, not the daemon.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  },
+  {
+   "key": "NonRemovableFromUISystemExtensions (com.apple.system-extension-policy)",
+   "effect": "Maps team identifiers to the bundle identifiers of extensions that are non-removable.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  }
+ ],
+ "history": "Jonathan Levin's article on Endpoint Security in macOS 10.15 Catalina describes it as a new user mode daemon. Its man page is dated November 27, 2018.",
+ "cves": [
+  {
+   "id": "CVE-2019-8805",
+   "component": "System Extensions",
+   "impact": "An application may be able to execute arbitrary code with system privileges",
+   "fixed_in": "macOS Catalina 10.15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT210722"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/articles/eps.html",
+   "title": "Endpoint Security",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Shows how the daemon, kernel extension and client library talk to each other in macOS 10.15.",
+   "quote": "a new user mode daemon, /usr/libexec/endpointsecurityd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/816553",
+   "title": "My EndpointSecurity Client process is kicked by OS on Mac sleep/wake cycle",
+   "site": "Apple Developer Forums",
+   "date": "2026-02",
+   "adds": "An Apple engineer explains deadline terminations of security clients around sleep and wake. It does not name the daemon.",
+   "quote": "EndpointSecurity client terminated because it failed to respond to a message before its deadline",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/773820",
+   "title": "Stuck threads in Endpoint Security extension",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "An Apple engineer explains how an extension can deadlock itself at boot and be killed. It does not name the daemon.",
+   "quote": "EndpointSecurity client terminated because it failed to respond to a message before its deadline",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/redcanaryco/mac-monitor/wiki/5.-Endpoint-Security-Overview/22d762d90b8eeacdd2b7304ad1b7348a9a825982",
+   "title": "5. Endpoint Security Overview",
+   "site": "GitHub (Red Canary Mac Monitor wiki)",
+   "date": "2023-12-13",
+   "adds": "Short overview for defenders of how the libraries, daemon and kernel driver fit together.",
+   "quote": "a user land daemon /usr/libexec/endpointsecurityd",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

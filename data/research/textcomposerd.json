@@ -1,0 +1,36 @@
+{
+ "slug": "textcomposerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's background service for generative text features. Its man page says it powers generative experiences such as text composition on the Mac.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user, not as a system-wide daemon. It offers two Mach services, one for text composition and one for external text composition. Its entitlements let it request model inference, use the model catalog and access generative model assets. Apple's man page does not name the apps or features that call it.",
+ "features": [
+  "Apple Intelligence text composition",
+  "Writing Tools (probable link, not confirmed by Apple)"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app asks for generated or rewritten text, because the process is entitled to request model inference.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably generative text composition in apps that depend on its Mach services. Apple does not list which features those are.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow both outgoing and incoming network connections. No source found says which servers it contacts or why.",
+ "mdm": [],
+ "history": "The man page is dated March 20, 2025. No source found says which macOS version first included the process.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

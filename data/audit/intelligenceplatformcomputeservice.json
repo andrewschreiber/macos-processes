@@ -1,0 +1,87 @@
+{
+ "slug": "intelligenceplatformcomputeservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Heavy disk writes after an update to macOS 15.0 and 15.0.1. One Mac mini M2 owner reported it happening twice. No cause was found in the text available.",
+   "url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 Forbidden, so no text could be compared.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For repeated \"quit unexpectedly\" alerts, one user on macOS 14.1 said that ending the process seemed to help. Risk: This is one user's report. It interrupts any work in progress, does not address the cause, and the alerts may return.",
+   "url": "https://discussions.apple.com/thread/255240268",
+   "verdict": "unreachable",
+   "why": "The Apple discussions URL returns a 301 redirect to the support.apple.com home page, also with the /en/ form. The thread text was not available.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/IntelligencePlatform: Folder of Intelligence Platform databases. A forum commenter saw this process with databases open there. Other Apple daemons also use the folder.",
+   "url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 Forbidden, so the folder and the comment could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"After update to Sequoia excessive write to SSD from one process\" (null) is about this process (score 2/2). A user report of heavy disk writes, with a reply that lists the databases the process had open. Quote: process called IntelligencePlatformComputeService writes excessive data",
+   "url": "https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 Forbidden, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How to disable `IntelligencePlatformComputeService.xpc` in Sonoma 14.7\" (null) is about this process (score 2/2). Community replies on whether the service can be turned off by itself. Quote: There is no supported or safe way to “disable IntelligencePlatformComputeService.xpc” individually.",
+   "url": "https://origin-discussions2-us-dr-prz.apple.com/en/thread/256210722",
+   "verdict": "unreachable",
+   "why": "The cited origin host returned HTTP 502 Bad Gateway twice. The same thread on discussions.apple.com redirects to the support.apple.com home page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"IntelligencePlatformComputeService App quit unexpectedly error\" (null) is about this process (score 2/2). A report of repeated crash alerts after an upgrade to Sonoma 14.1. Quote: IntelligencePlatformComputeService App quit unexpectedly error",
+   "url": "https://discussions.apple.com/thread/255240268",
+   "verdict": "unreachable",
+   "why": "The Apple discussions URL returns a 301 redirect to the support.apple.com home page, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

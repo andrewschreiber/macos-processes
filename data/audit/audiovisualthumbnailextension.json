@@ -1,0 +1,74 @@
+{
+ "slug": "audiovisualthumbnailextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a volume will not unmount, wait a couple of minutes for Quick Look and Spotlight to finish with its files. Risk: No risk to data. The volume stays mounted while you wait.",
+   "url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting",
+   "verdict": "supported",
+   "why": "The page says a volume cannot be unmounted while Quick Look is thumbnailing or Spotlight is re-indexing its files, advises patience, and gives a couple of minutes as the wait.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the volume is still blocked, quit the AudiovisualThumbnailExtension process, then eject again. Risk: Thumbnails that are being made at that moment may be lost and stay generic until they are requested again.",
+   "url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting",
+   "verdict": "supported",
+   "why": "The page says that if the volume still cannot be unmounted after a couple of minutes, you can kill the AudiovisualThumbnailExtension process. The risk text is the writer's own; the page states no risk and does not contradict it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "As a last step, force unmount the volume. Risk: Any app that is still writing to the volume can lose data. Close open files and stop copies first.",
+   "url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting",
+   "verdict": "supported",
+   "why": "The page says to Force Unmount the volume if it is still blocked after a couple of minutes. It offers this as an alternative to killing the process, so placing it last is the writer's cautious ordering. The page states no risk and does not contradict the one given.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Troubleshooting, QuickLook Video wiki\" (2026-11-20) is about this process (score 1/2). The developer of a video thumbnail add-on explains blocked volumes, missing thumbnails and Spotlight load. Quote: Occasionally the AudiovisualThumbnailExtension process holds on to a handle to a file that it has tried to thumbnail.",
+   "url": "https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting",
+   "verdict": "supported",
+   "why": "The quote is on the page, the last edit is Nov 20, 2026, and the page covers unmounting, missing thumbnails and Spotlight re-indexing load. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Explainer: QuickLook\" (2026-05-16) is about this process (score 0/2). Explains how Finder requests thumbnails, how they are cached, and why some files get generic icons. Does not name this process. Quote: the Finder requests it from the QuickLookThumbnailingDaemon",
+   "url": "https://eclecticlight.co/2026/05/16/explainer-quicklook/",
+   "verdict": "supported",
+   "why": "The quote is on the page, and the article covers thumbnail requests, caching and generic icons. It does not name this process, as the description says, but it treats Quick Look thumbnail generation in depth.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "audiomxd",
+ "pairs": [
+  [
+   "It is a system daemon that runs under its own _audiomxd account. Its launchd job offers services for audio sessions, system sounds, volume control, route discovery and AirPlay. It holds Bluetooth entitlements and links Apple's MediaExperience and AudioSessionServer frameworks. In one developer's tests on macOS 27, this process made output changes picked by hand in the Sound menu and also some changes that the system log marked as transient. The developer attributed the automatic moves to AirPods to audioaccessoryd.",
+   "It runs under its own _audiomxd account, holds Bluetooth entitlements and links Apple's MediaExperience and AudioSessionServer frameworks; its launchd job also offers audio session services. In one developer's macOS 27 tests, it made output changes picked in the Sound menu and some the system log marked as transient, while the developer attributed automatic moves to AirPods to audioaccessoryd."
+  ],
+  [
+   "For AirPods switching only: System Settings > Bluetooth > Info button next to your AirPods > Audio & Routing (if shown) > Connect to This Mac > When Last Connected to This Mac. This does not turn off the daemon.",
+   "For AirPods switching only, not the daemon: System Settings > Bluetooth > Info button next to your AirPods > Audio & Routing (if shown) > Connect to This Mac > When Last Connected to This Mac."
+  ],
+  [
+   "Mac asleep or at the login window. Admins and users on macOS 15.2 saw it near 100% CPU in this state. No cause was confirmed.",
+   "Mac asleep or at the login window: admins and users on macOS 15.2 saw near 100% CPU, cause not confirmed."
+  ],
+  [
+   "An Apple Remote Desktop connection. One admin saw CPU use jump when he connected.",
+   "An Apple Remote Desktop connection, according to one admin."
+  ],
+  [
+   "If speakers are plugged into a display, open System Settings > Sound and set \"Play sound effects through\" to the built-in speakers. One user reported that this ended the high CPU use.",
+   "If speakers are plugged into a display, set System Settings > Sound > \"Play sound effects through\" to the built-in speakers, which one user reported ended the high CPU use."
+  ],
+  [
+   "Alert sounds then play from the Mac, not from the external speakers.",
+   "Alert sounds play from the Mac, not the external speakers."
+  ],
+  [
+   "Turn Bluetooth off for a short test. One admin saw the CPU spike stop this way, but he had earlier seen the problem continue with Bluetooth and Wi-Fi off.",
+   "Briefly turn Bluetooth off as a test. This stopped the CPU spike for one admin, who had earlier seen it continue with Bluetooth and Wi-Fi off."
+  ],
+  [
+   "Probably the handoff of audio between this Mac and a nearby iPhone or iPad, because the man page gives this as its job.",
+   "Probably audio handoff between this Mac and a nearby iPhone or iPad, its job according to the man page."
+  ],
+  [
+   "Probably AirPlay route selection, volume control and some system sounds, because its launchd job provides services with those names.",
+   "Probably AirPlay route selection, volume control and some system sounds, based on the service names in its launchd job."
+  ],
+  [
+   "Analyzes a retry loop before login on a modified macOS 27.3 beta image. The proposed change did not solve it.",
+   "Analyzes the pre-login retry loop on a modified macOS 27.3 beta image; the proposed change did not solve it."
+  ],
+  [
+   "Several admins compare high CPU use and blocked logins on managed Macs, with what they tried.",
+   "Several admins compare high CPU use, blocked logins and attempted fixes on managed Macs."
+  ]
+ ]
+}

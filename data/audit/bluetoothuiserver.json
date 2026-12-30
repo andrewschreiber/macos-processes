@@ -1,0 +1,100 @@
+{
+ "slug": "bluetoothuiserver",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Repeated pairing requests from a nearby device. In 2010 a user saw hundreds of these processes build up in about 12 hours, until the Mac locked up. No recent report of this was found.",
+   "url": "https://ruk.ca/content/bluetooth-discovery-update",
+   "verdict": "supported",
+   "why": "The 2010 article says that after about 12 hours the computer locks up with hundreds of these processes, and ties this to constant pairing requests from a nearby card terminal.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a Connection Request names a device you do not know, click Cancel. The window says that this rejects the connection. It also has an \"Ignore this device\" button. Risk: If the device is yours, it may not finish connecting, and you may have to pair it again.",
+   "url": "https://github.com/squizzeak/magic-switch/issues/2",
+   "verdict": "overstated",
+   "why": "The issue quotes the window text on Cancel and lists the 'Ignore this device' button. It does not say that you may have to pair the device again; it only quotes that Connect completes the connection process.",
+   "fix": "If a Connection Request names a device you do not know, click Cancel. The window says that this rejects the connection. It also has an \"Ignore this device\" button.",
+   "risk": "If the device is yours, Cancel rejects its connection. The window says to click Connect to complete it.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowBluetoothModification: When set to false, prevents the user from modifying Bluetooth settings. Apple lists it for macOS 14 or later, with no supervision needed. Apple does not say that it stops this process or its dialogs.",
+   "url": "https://support.apple.com/guide/deployment/restrictions-for-mac-depba790e53/web",
+   "verdict": "overstated",
+   "why": "The page has a row 'Allow Bluetooth modification' with macOS 14, supervision 'No' and the text 'Prevents the user from modifying Bluetooth settings.' It does not contain the key name allowBluetoothModification or the words 'When set to false'.",
+   "fix": "Allow Bluetooth modification: this restriction prevents the user from modifying Bluetooth settings. Apple lists it for macOS 14 or later, with no supervision needed. Apple does not say that it stops this process or its dialogs.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Magic Mouse handoff leaves a redundant macOS connection-request dialog even though the mouse works\" (2026-10-16) is about this process (score 1/2). Timestamped logs from two reproductions show the pairing message arriving and the panel opening. The cause is not proven. Quote: BluetoothUIServer receives _handleXPCMessage - method=pairSSPWithJustWorks argCount=1.",
+   "url": "https://github.com/squizzeak/magic-switch/issues/2",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The 21:12 and 21:31 logs both show the pairing message arriving and the panel being ordered front. The page says the explanation is a hypothesis and remains unproven.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"pair-assist --auto: first BLE pairing on macOS with no clicks\" (2026-12-15) is about this process (score 1/2). Shows that a connection started by a developer's own Bluetooth LE script also triggers the dialog on macOS 27. Quote: A bleak connect makes macOS show \"Connection Request from: <name>\" (BluetoothUIServer);",
+   "url": "https://github.com/LeeNX/ESP32-BLE-Gamepad-HIL/pull/128",
+   "verdict": "supported",
+   "why": "The commit message holds the quote, and the description says that on macOS 27 a bleak connection makes BluetoothUIServer show the Connection Request dialog.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Mac: the Bluetooth pairing prompt is clicked only while a pairing window is open, or just after a paired iPhone asks to pair again\" (2026-12-21) is about this process (score 1/2). Explains why software that clicks these prompts automatically can accept an unknown nearby device. Quote: the server clicked Connect / Pair / Allow on whatever BluetoothUIServer showed, every 1.5 s",
+   "url": "https://github.com/Manina-AI/manina/pull/618",
+   "verdict": "supported",
+   "why": "The commit message holds the quote. The description says a nearby Bluetooth keyboard asking to pair was accepted without anyone clicking.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Bluetooth Discovery Update\" (2010-07-14) is about this process (score 1/2). An old account of a card terminal that kept sending pairing requests, and how the author closed the dialogs. Quote: If I don't do this then after about 12 hours the computer completely locks up with hundreds of BlueoothUIServer processes.",
+   "url": "https://ruk.ca/content/bluetooth-discovery-update",
+   "verdict": "supported",
+   "why": "The article holds the quote, describes the card terminal's constant pairing requests, and gives killall BluetoothUIServer in a script that runs every minute to dismiss the dialogs.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

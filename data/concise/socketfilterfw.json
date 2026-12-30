@@ -1,0 +1,81 @@
+{
+ "slug": "socketfilterfw",
+ "pairs": [
+  [
+   "Runs the macOS Application Firewall, which allows or blocks incoming connections for each app. The same program is also the command line tool that changes firewall settings.",
+   "Runs the macOS Application Firewall, which allows or blocks incoming connections per app, and doubles as its command line tool."
+  ],
+  [
+   "The launchd job com.apple.alf runs it as root and keeps it alive. Its options cover the global on or off state, block all, stealth mode, automatic trust for signed software, and rules for single apps. Since macOS 15, Apple directs apps and workflows that change firewall settings to this tool instead of the old property list. An Apple engineer has also said that the location and format of the stored settings are not an API.",
+   "The launchd job com.apple.alf runs it as root and keeps it alive. Since macOS 15, Apple directs apps and workflows that change firewall settings to this tool, whose options also cover block all, stealth mode, automatic trust for signed software, and single-app rules."
+  ],
+  [
+   "In macOS 15, firewall settings moved out of the com.apple.alf.plist property list. The same release increased default logging for socketfilterfw and deprecated the EnableLogging and LoggingOption profile keys.",
+   "macOS 15 moved firewall settings out of com.apple.alf.plist, increased default logging for socketfilterfw, and deprecated the EnableLogging and LoggingOption profile keys."
+  ],
+  [
+   "System Settings > Network > Firewall. The command is: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off. Turning it off removes the per-app control of incoming connections.",
+   "System Settings > Network > Firewall, or: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off. Turning it off removes per-app control of incoming connections."
+  ],
+  [
+   "Launch of a very large app that is in the firewall list. In 2016, users reported minutes of heavy disk and CPU use when Xcode opened. One commenter put it down to the signature check of the app.",
+   "Launch of a very large app in the firewall list. In 2016, users reported minutes of heavy disk and CPU use when Xcode opened, which one commenter put down to the app's signature check."
+  ],
+  [
+   "If it gets busy each time one large app opens, remove that app from the list in Network > Firewall > Options. Two users reported in 2016 that this helped with Xcode. Setting the app to block did not help.",
+   "If it gets busy each time one large app opens, remove that app in Network > Firewall > Options. Two users reported in 2016 that this helped with Xcode, but setting the app to block did not."
+  ],
+  [
+   "The app loses its own rule. The signed software settings then decide whether it can accept incoming connections.",
+   "The app loses its own rule, so the signed software settings decide whether it can accept incoming connections."
+  ],
+  [
+   "If the firewall blocks an app and System Settings cannot edit its rule, add the app with: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add /Applications/Name.app. One user reported that this worked for Firefox on early macOS 15.",
+   "If the firewall blocks an app and System Settings cannot edit its rule, run: sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add /Applications/Name.app. One user reported that this worked for Firefox on early macOS 15."
+  ],
+  [
+   "It adds the app to the firewall list, which can let it accept incoming connections. Use it only for an app you trust.",
+   "It can let the app accept incoming connections, so use it only for an app you trust."
+  ],
+  [
+   "Per-app rules, block all incoming connections and stealth mode are features of this firewall, so they would probably not be enforced.",
+   "Per-app rules, block all incoming connections and stealth mode would probably not be enforced."
+  ],
+  [
+   "Scripts and management tools that read or change the firewall with this command would probably fail if the program is missing.",
+   "Scripts and management tools that use this command to read or change the firewall would probably fail if it is missing."
+  ],
+  [
+   "Held the firewall settings before macOS 15. Apple says the settings are no longer in a property list, so editing this file is not a supported way to change them.",
+   "Held the firewall settings before macOS 15. Apple says they are no longer in a property list, so editing this file is not a supported way to change them."
+  ],
+  [
+   "If true, the system enables the firewall. The payload must be in a system-scoped profile.",
+   "If true, enables the firewall. The payload must be in a system-scoped profile."
+  ],
+  [
+   "If true, the system blocks all incoming connections.",
+   "If true, blocks all incoming connections."
+  ],
+  [
+   "Lists apps by BundleID. The Allowed value sets whether the system allows connections for each app.",
+   "Lists apps by BundleID, with Allowed setting whether each app's connections are allowed."
+  ],
+  [
+   "Apple's enterprise notes for macOS 15, including firewall changes in 15.0 and firewall fixes in 15.2 and 15.3.",
+   "Apple's enterprise notes for macOS 15, with firewall changes in 15.0 and fixes in 15.2 and 15.3."
+  ],
+  [
+   "Collects many reports of rules that cannot be edited and blocked DNS on early macOS 15.",
+   "Many reports of uneditable rules and blocked DNS on early macOS 15."
+  ],
+  [
+   "Follows one blocked app from first report to workarounds and the macOS 15.0.1 update.",
+   "Follows one blocked app from first report to workarounds and macOS 15.0.1."
+  ],
+  [
+   "Describes the slow Xcode launch, what users tried, and a likely cause. It is old.",
+   "An old account of the slow Xcode launch, what users tried, and a likely cause."
+  ]
+ ]
+}

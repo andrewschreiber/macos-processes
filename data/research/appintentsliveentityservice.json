@@ -1,0 +1,21 @@
+{
+ "slug": "appintentsliveentityservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a helper service for Apple's App Intents system that gets current data items, called entities, from apps for other parts of macOS.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside the private framework AppIntentsLiveEntitySupport, and no launchd job for it was found. Its entitlements cover App Intents connections, hosting App Intents extensions, the linkd registry, and launching processes through RunningBoard. This suggests that it can start an app or its extension to handle a request. It also has read access to appprotectiond, which suggests that it checks whether an app is locked or hidden. Our searches found no public Apple description of it.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

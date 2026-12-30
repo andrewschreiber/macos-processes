@@ -1,0 +1,123 @@
+{
+ "slug": "com.apple.fskit.msdos",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's FSKit extension for the MS-DOS (FAT) file system. It lets macOS read and write FAT-formatted drives and disk images from user space instead of the kernel.",
+ "summary_basis": "reported",
+ "role": "It is a sandboxed app extension with Apple's entitlement for FSKit file system modules. Apple publishes related source code in the msdos_appex folder of its msdosfs project. The FAT family covers FAT12, FAT16 and FAT32. ExFAT has its own separate Apple extension.",
+ "features": [
+  "USB drives and memory cards formatted as MS-DOS (FAT)",
+  "FAT disk images",
+  "Disk Utility",
+  "Finder"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably large copies, or folders with many files, on a mounted FAT volume, because the file system work runs in this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "FAT volumes that are mounted through this extension would probably become unavailable. Unsaved writes to them could be lost.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "No connections are expected. It is sandboxed, and its listed entitlements include no network access.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.diskmanagement.settings: Restrictions.ExternalStorage",
+   "effect": "Declaration for supervised Macs, macOS 15 or later. The value Disallowed prevents the use of external storage in any format, including FAT drives. It does not target this process itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/diskmanagementsettings.md"
+  }
+ ],
+ "history": "Apple's macOS Sonoma 14 release notes say the msdos and exfat file systems are now provided by user-space services instead of kernel extensions. The Eclectic Light Company says the change began in Ventura 13.0.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/dsancalm/xfdefrag/pull/3",
+   "title": "Pruebas: fallo de macOS al leer FAT16 (copy fat16 32 1 8)",
+   "site": "github.com",
+   "date": "2026-12",
+   "adds": "Spanish. Reproduces wrong file contents on FAT12 and FAT16 volumes in macOS 26.7.3 and traces the cause in Apple's source.",
+   "quote": "macOS leía el contenido de un fichero como si fuera el de otro",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/864236",
+   "title": "FAT32 short name collisions in macOS FSKit can cause file loss on other devices",
+   "site": "developer.apple.com",
+   "date": null,
+   "adds": "Developer report of files copied to FAT32 going missing on other devices, traced to short name allocation, with a proposed fix.",
+   "quote": "FAT32 short name collisions in macOS FSKit can cause file loss on other devices",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/06/26/how-file-systems-can-change-in-sequoia-with-fskit/",
+   "title": "How file systems can change in Sequoia with FSKit",
+   "site": "eclecticlight.co",
+   "date": "2024-06-26",
+   "adds": "Explains how the MS-DOS and exFAT file systems moved out of the kernel, and what FSKit changes.",
+   "quote": "these file systems are now provided by services running in user-space instead of by kernel extensions",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/",
+   "title": "Which local file systems does macOS 26 support?",
+   "site": "eclecticlight.co",
+   "date": "2025-11-18",
+   "adds": "Compares FAT with the other formats macOS 26 supports, and lists which FAT types diskutil can create.",
+   "quote": "are implemented in user-space using FSKit",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/776322",
+   "title": "Apple Developer Forums thread 776322 on FSKit sample code",
+   "site": "developer.apple.com",
+   "date": "2025-03",
+   "adds": "An Apple engineer explains how the published msdos.appex source relates to the current FSKit API.",
+   "quote": "While the `msdos.appex` target is based on FSKit technology, the FSKit API evolved quite a bit",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/msdosfs",
+   "title": "apple-oss-distributions/msdosfs",
+   "site": "github.com",
+   "date": null,
+   "adds": "Apple's published source for the FAT file system, including the extension, the older kernel extension and the disk tools.",
+   "quote": "msdos_appex",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

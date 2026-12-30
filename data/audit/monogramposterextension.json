@@ -1,0 +1,61 @@
+{
+ "slug": "monogramposterextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Xcode 15 and 15.1 beta 1: a developer reported that poster extensions, this one included, kept using CPU until killed. The thread is about Simulator and previews, not the Mac's own copy.",
+   "url": "https://developer.apple.com/forums/thread/735876",
+   "verdict": "supported",
+   "why": "A developer (Oct 2023) says that in Xcode 15 and 15.1 beta 1 all the poster extensions burn CPU until manually killed, and the kill list in the post includes MonogramPosterExtension. The thread is about the Xcode canvas and Simulator.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the busy copy belongs to an iOS 17 Simulator, use Xcode 15.1 or later with an iOS 17.2 or later runtime. An Apple engineer said the thread's problem is fixed there. Risk: Tests move to a newer iOS runtime. The Apple reply does not name the poster extensions, so this may not cover every case.",
+   "url": "https://developer.apple.com/forums/thread/735876",
+   "verdict": "supported",
+   "why": "The accepted Apple Developer Tools Engineer reply says: \"This is fixed in iOS 17.2, which is in Xcode 15.1\". It does not name the poster extensions, as the risk states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Xcode Canvas Simulator cause multiple diagnosticd processes to run and 100% CPU\" (2023-08) is about this process (score 1/2). Developers describe runaway poster extensions with Xcode 15, and an Apple engineer names the release with the fix. Quote: All the poster extensions go crazy and you need to manually kill them or they burn CPU forever.",
+   "url": "https://developer.apple.com/forums/thread/735876",
+   "verdict": "supported",
+   "why": "The quote is on the page, the post names MonogramPosterExtension in its kill list, and an Apple engineer names iOS 17.2 and Xcode 15.1 as the fix. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macOS 26\" (null) is about this process (score 0/2). Lists the extension identifier and version among other macOS 26 extensions. Quote: com.apple.ContactsUI.MonogramPosterExtension(1.0)",
+   "url": "https://gist.github.com/zaxbux/c38043dd8750fbddeff3ec8e2bb230ae",
+   "verdict": "supported",
+   "why": "The gist, labeled macOS 26 (file Dock.md), lists com.apple.ContactsUI.MonogramPosterExtension(1.0) among other extensions. It only mentions the process.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

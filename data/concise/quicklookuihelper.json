@@ -1,0 +1,33 @@
+{
+ "slug": "quicklookuihelper",
+ "pairs": [
+  [
+   "Probably a background helper for Quick Look, the macOS feature that previews files without opening them in an app.",
+   "Probably a background helper for Quick Look, which previews files without opening them in an app."
+  ],
+  [
+   "In 2020, Eclectic Light reported that in macOS 10.15 Catalina this helper appeared to have taken over resolving a document's file type from LaunchServices.",
+   "In 2020, Eclectic Light reported that in macOS 10.15 Catalina it appeared to have taken over resolving a document's file type from LaunchServices."
+  ],
+  [
+   "On macOS 10.15, seeing it start in the log right after you double-click a document was part of the usual sequence, according to Eclectic Light.",
+   "On macOS 10.15, it usually started in the log right after you double-clicked a document, according to Eclectic Light."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. No source found says which servers it contacts or why.",
+   "Its entitlements allow outgoing connections, but no source found says which servers it contacts or why."
+  ],
+  [
+   "Double-clicking a document in the Finder. In macOS 10.15, the log showed this helper starting at that point. This explains a launch, not heavy use.",
+   "Double-clicking a document in the Finder started it in the macOS 10.15 log, which explains a launch, not heavy use."
+  ],
+  [
+   "Quick Look previews would probably fail or be incomplete in apps that rely on this helper.",
+   "Quick Look previews would probably fail or be incomplete in apps that rely on it."
+  ],
+  [
+   "Follows a document double-click through the macOS 10.15 log and shows where this helper fits.",
+   "Follows a document double-click through the macOS 10.15 log, including this helper's part."
+  ]
+ ]
+}

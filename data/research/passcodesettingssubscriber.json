@@ -1,0 +1,81 @@
+{
+ "slug": "passcodesettingssubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably applies the password rules that an organization sends to a managed Mac through declarative device management.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. Published macOS Sequoia logs list it among the configuration subscriber plugins of the remote management system. In those logs it fetches configurations of the type com.apple.configuration.passcode.settings, then runs a passcode applicator in device scope and in user scope. Apple documents that configuration type as the declaration for passcode policy, but does not describe this process.",
+ "features": [
+  "Device management (MDM)",
+  "Declarative device management",
+  "Login password requirements",
+  "Screen lock timing set by an organization"
+ ],
+ "busy": [
+  {
+   "trigger": "The remote management system processes passcode configurations. Published logs show a separate pass for device scope and for user scope.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "normal": "In published macOS Sequoia logs, each pass writes a \\\"starting processing\\\" line and a \\\"finished processing\\\" line well under a second apart. A start line with no finish line would differ from that sample.",
+ "fixes": [
+  {
+   "step": "To see what it did, run in Terminal: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for lines that name PasscodeSettingsSubscriber.",
+   "risk": "It only reads the log and changes nothing. Some values appear as <private>.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  },
+  {
+   "step": "If the password rules are wrong or cannot be met, the administrator should review the passcode declaration in the device management service, above all any custom regular expression.",
+   "risk": "Changing the declaration changes the password rules on every Mac that receives it. Apple warns that regular expression mistakes can make a policy impossible to satisfy.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/passcodesettings.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New or changed passcode rules sent as declarations would probably not be applied to the Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.passcode.settings: MinimumLength",
+   "effect": "Sets the minimum number of characters in the password, from 0 to 16. This declaration type needs macOS 13 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml"
+  },
+  {
+   "key": "com.apple.configuration.passcode.settings: MaximumInactivityInMinutes",
+   "effect": "Sets the longest idle time before the device locks. On macOS it is translated into screen saver settings.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml"
+  },
+  {
+   "key": "com.apple.configuration.passcode.settings: ChangeAtNextAuth",
+   "effect": "Forces a password reset at the user's next authentication. In system scope it applies to all users. Needs macOS 13.1 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/passcode.settings.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Shows full log output with this process at work, and the commands to collect the same logs.",
+   "quote": "Applicator PasscodeSettingsSubscriber.PasscodeSettingsApplicator in device scope starting processing",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  }
+ ]
+}

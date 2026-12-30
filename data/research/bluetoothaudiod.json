@@ -1,0 +1,128 @@
+{
+ "slug": "bluetoothaudiod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps Bluetooth headsets and speakers work with calls, Siri and media playback on the Mac. Apple does not publish a description of it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user. Its entitlements cover the Bluetooth system, phone call services, Siri activation, Do Not Disturb state and Now Playing information. In user reports from macOS Catalina, Bluetooth audio dropped when this process was killed. On macOS Sonoma, users find the audio codec log lines under bluetoothd, so how the two processes share the work today is not clear.",
+ "features": [
+  "Bluetooth headphones, headsets and speakers",
+  "Phone and FaceTime calls",
+  "Siri",
+  "Now Playing"
+ ],
+ "busy": [
+  {
+   "trigger": "On a 2020 MacBook Air with macOS Catalina, a user saw it stay at 100% CPU until it was force quit. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251566996"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it stays at high CPU, disconnect all Bluetooth audio devices in Bluetooth settings. Then reconnect them one at a time to find the device that triggers it.",
+   "risk": "Sound and microphone input from each device stop while it is disconnected.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251566996"
+  },
+  {
+   "step": "Force quit it in Activity Monitor. One Catalina user reported that this ended the high CPU load.",
+   "risk": "Bluetooth audio can cut out, and the headset may not reconnect by itself. The high load can come back.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251566996"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Bluetooth audio disconnected when the system killed the process, according to users on macOS Catalina.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251061620"
+  },
+  {
+   "what": "Call, Siri and media functions of a Bluetooth headset may be affected, judging by its entitlements.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/root/Library/Preferences/bluetoothaudiod.plist",
+   "note": "Reported on macOS 10.13.2. Holds codec settings that a user wrote with sudo defaults. It does not exist until such a setting is written.",
+   "source_url": "https://areilly.com/2017/07/29/enabling-aac-and-aptx-over-bluetooth-on-macos/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Users discussed its codec settings by December 2017, on macOS 10.13. An online copy of its man page, dated June 2, 2019, holds mostly template text. In 2024, users on macOS Sonoma reported that the old aptX setting had no effect.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/251167121",
+   "title": "bluetoothaudiod crashes after Macbook updated to Catalina (still crashing on 10.15.3)",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users discuss the kernel killing the process as idle, which cut Bluetooth audio. No confirmed fix.",
+   "quote": "bluetoothaudiod crashes after Macbook updated to Catalina (still crashing on 10.15.3)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251566996",
+   "title": "bluetoothaudiod spikes to 100% CPU load, MacBook Air gets hot, fan gets super loud",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of high CPU on a 2020 MacBook Air, with a way to look for the device that triggers it.",
+   "quote": "bluetoothaudiod spikes to 100% CPU load",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://gist.github.com/dvf/3771e58085568559c429d05ccc339219",
+   "title": "Enable High Quality mode on your headphones (Updated for macOS Catalina)",
+   "site": "GitHub Gist",
+   "date": null,
+   "adds": "Comments from 2024 show that the old codec setting no longer changes the codec on macOS Sonoma.",
+   "quote": "Domain bluetoothaudiod does not exist",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://areilly.com/2017/07/29/enabling-aac-and-aptx-over-bluetooth-on-macos/",
+   "title": "Enabling AAC and AptX over Bluetooth on MacOS",
+   "site": "areilly.com",
+   "date": "2017-07-29",
+   "adds": "Explains the old codec settings, where they were stored, and why the read command can fail.",
+   "quote": "sudo defaults read bluetoothaudiod",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macrumors.com/how-to/enable-aptx-aac-bluetooth-audio-codecs-macos",
+   "title": "How to Enable aptX and AAC Bluetooth Audio Codecs on macOS",
+   "site": "MacRumors",
+   "date": "2018-03-22",
+   "adds": "Documents the codec commands from the High Sierra era. Useful to understand old scripts, not for current macOS.",
+   "quote": "sudo defaults write bluetoothaudiod \"Enable AAC codec\" -bool true",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

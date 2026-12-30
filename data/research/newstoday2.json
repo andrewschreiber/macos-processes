@@ -1,0 +1,97 @@
+{
+ "slug": "newstoday2",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs Apple's News widgets, which show top stories and chosen topics in Notification Center or on the desktop. It is a legitimate part of the News app.",
+ "summary_basis": "reported",
+ "role": "It is an app extension stored inside News.app, with the signing identifier com.apple.news.widget. It links Apple's WidgetKit and several private News frameworks. It has no launchd job of its own. Users report that it can run even when they never open News.",
+ "features": [
+  "News app",
+  "News Today widget",
+  "News Topic widget",
+  "Notification Center",
+  "Desktop widgets"
+ ],
+ "busy": [
+  {
+   "trigger": "A News widget is present in Notification Center or on the desktop, even if you do not use the News app.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/"
+  },
+  {
+   "trigger": "The widget editor is opened. One user saw the News plug-ins start then, with no News widget installed.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Remove every News widget. In Notification Center, Control-click the widget and choose Remove Widget. For the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "risk": "You lose headlines in those places. You can add the widget again later.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/108996"
+  },
+  {
+   "step": "After removing the widgets, quit News, then quit NewsToday2 in Activity Monitor if it is still running.",
+   "risk": "The process can come back. One user saw the News plug-ins return whenever the widget editor was opened.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/"
+  }
+ ],
+ "setting": "No dedicated switch was found. To stop using the feature, Control-click the News widget in Notification Center and choose Remove Widget. Remove any News widget on the desktop too.",
+ "breaks": [
+  {
+   "what": "News widgets in Notification Center and on the desktop would probably stop updating or show no stories.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections and use of iCloud (CloudKit). It probably uses them to fetch stories for the widgets. No source was found that lists the servers this process contacts.",
+ "mdm": [],
+ "history": "A MacRumors thread about macOS 11 Big Sur already lists this process at the same path. No source was found for its first release.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/",
+   "title": "NewsToday2: What it is & How to Disable NewsToday2 on Mac",
+   "site": "OS X Daily",
+   "date": "2024-03-27",
+   "adds": "Walks through removing the News widgets and quitting the process, with reader comments.",
+   "quote": "NewsToday2 is in fact a legitimate process from Apple",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2",
+   "title": "Is there any way to delete News app on Monterey?",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A user describes when the News plug-ins start and return, and how newsd behaved after removing widgets.",
+   "quote": "if I offer to edit the widgets in Today view the two news plugins are started even if no news widget is installed",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/newstoday2.2280304",
+   "title": "NewsToday2",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "Users trace the process to News.app and discuss why it may run without a widget enabled.",
+   "quote": "These look like they come from the News widgets",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

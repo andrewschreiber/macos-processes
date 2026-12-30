@@ -1,0 +1,46 @@
+{
+ "slug": "airdrophandoffintentsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably lets macOS read and change AirDrop, Handoff and AirPlay Receiver settings through App Intents, the system behind Shortcuts actions and Control Center controls.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed Apple extension in the system ExtensionKit folder, with a signing identifier that starts with com.apple.settings-intents. Its entitlements cover AirDrop discovery, AirDrop settings and AirPlay advertising access. It links AppIntents, WidgetKit and ControlCenter, so it probably supplies settings actions and controls, not the file transfers themselves. No launchd job was found for it, so the system probably starts it on demand.",
+ "features": [
+  "AirDrop",
+  "Handoff",
+  "AirPlay Receiver",
+  "System Settings > General > AirDrop & Continuity"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Shortcuts actions or controls that change AirDrop, Handoff or AirPlay Receiver settings would probably fail or not show their current state.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/mac-help/mchl6a407f99/mac",
+   "title": "Change AirDrop & Continuity settings on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple explains each setting in the pane this extension appears to serve. It does not name the process.",
+   "quote": "Allow nearby Apple devices to stream content to this Mac with AirPlay.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

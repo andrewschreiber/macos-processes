@@ -1,0 +1,22 @@
+{
+ "slug": "lwanalytics",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS man page entries for launchctl services\" (null) is about this process (score 0/2). Lists the launchd job and its plist path on macOS 10.15, with no man page. Quote: com.apple.loginwindow.LWWeeklyMessageTracer",
+   "url": "https://gist.github.com/dmattera/883a4457b67534df795cdd0fa1651a26",
+   "verdict": "supported",
+   "why": "The gist, generated on macOS 10.15, has a table row for com.apple.loginwindow.LWWeeklyMessageTracer with its plist path in /System/Library/LaunchAgents and has_man_page set to False. The quote and description match. It is only a one-row mention of the launchd job. The name LWAnalytics was not seen in the first 100,000 characters, which is the part that was read.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

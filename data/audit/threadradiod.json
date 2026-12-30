@@ -1,0 +1,48 @@
+{
+ "slug": "threadradiod",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "HomeKit using Matter accessories over Thread. A researcher says this is currently the only thing that uses the daemon.",
+   "url": "https://github.com/JJTech0130/pythreadradio",
+   "verdict": "supported",
+   "why": "The README says \"HomeKit (for Matter-over-Thread) is currently the only thing that uses threadradiod.\"",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Quit the Home app. A researcher says the daemon will then likely stop on its own. Risk: You cannot control accessories from the Home app on this Mac until you open it again.",
+   "url": "https://github.com/JJTech0130/pythreadradio",
+   "verdict": "supported",
+   "why": "The README says that if you quit the Home app, it is likely that the daemon will stop on its own. The claim keeps the word likely. The risk is not on the page but follows directly from quitting the app.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Meet N1: Apple's wireless chip\" (2026-10-21) is about this process (score 1/2). Shows with logs and the launchd job how the daemon starts and opens its channel to the N1 chip. Quote: The Thread service, threadradiod, reaches the Thread radio code inside the controller over its own channel, 72.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page is dated 2026-10-21 and contains the quote as a figure caption. It shows the launchd job, the on-demand start through com.apple.wpantund.xpc, and a log of threadradiod opening interface 72. The process is one of several subjects in an article about the N1 chip.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

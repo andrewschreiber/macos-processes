@@ -1,0 +1,143 @@
+{
+ "slug": "sysdiagnosed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background daemon for the sysdiagnose tool, which gathers logs, reports and system state into one archive for troubleshooting and bug reports to Apple.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as root under the job com.apple.sysdiagnose. Its man page says not to run it by hand and points to the sysdiagnose command instead. A sysdiagnose can include a spindump, several seconds of fs_usage and top output, recent system logs, kernel zone data and network status. The job also registers a CacheDelete service, so it probably takes part in macOS storage cleanup.",
+ "features": [
+  "sysdiagnose command in Terminal",
+  "Activity Monitor > System Diagnostics",
+  "Control-Option-Command-Shift-Period shortcut",
+  "Bug reports to Apple"
+ ],
+ "busy": [
+  {
+   "trigger": "Someone started a sysdiagnose from Terminal, Activity Monitor or the keyboard shortcut. Collection takes several minutes.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/"
+  },
+  {
+   "trigger": "The shortcut Control-Option-Command-Shift-Period was pressed, perhaps by accident. It starts a collection.",
+   "basis": "documented",
+   "source_url": "https://unix.com/man-page/mojave/1/sysdiagnose/"
+  },
+  {
+   "trigger": "Many archives pile up on disk. One MacRumors user reported about 300 GB of sysdiagnose files in /var/tmp, each roughly 295 MB.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/sysdiagnose-is-killing-my-computer.2211571"
+  }
+ ],
+ "normal": "A requested collection takes several minutes. macOS should then show where the archive was saved, normally in /var/tmp.",
+ "fixes": [
+  {
+   "step": "If you started the collection from the command line, press Control-Period to cancel it.",
+   "risk": "You may not get a complete archive from that run.",
+   "basis": "documented",
+   "source_url": "https://unix.com/man-page/mojave/1/sysdiagnose/"
+  },
+  {
+   "step": "Look in /private/var/tmp for old sysdiagnose_*.tar.gz files. Delete only the archives you no longer need, and leave other files there alone.",
+   "risk": "You lose the diagnostic evidence in them. Keep any archive that Apple or your support team still needs.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "When you need an archive, run sudo sysdiagnose -f with a folder you choose, so the file is easy to find and remove later.",
+   "risk": "The archive contains personal information. Do not choose a shared or synced folder.",
+   "basis": "documented",
+   "source_url": "https://unix.com/man-page/mojave/1/sysdiagnose/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the sysdiagnose command, the keyboard shortcut and System Diagnostics in Activity Monitor could not produce an archive.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/tmp/sysdiagnose_*.tar.gz",
+   "note": "Default place for finished archives. The -f option selects another folder. Archives contain personal information.",
+   "source_url": "https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-132331",
+   "component": "sysdiagnose",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2020-9786",
+   "component": "sysdiagnose",
+   "impact": "An application may be able to trigger a sysdiagnose",
+   "fixed_in": "Security Update 2020-002 Mojave and Security Update 2020-002 High Sierra",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103028"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/",
+   "title": "Explainer: sysdiagnose and logarchives",
+   "site": "The Eclectic Light Company",
+   "date": "2026-06-27",
+   "adds": "Explains the log archive inside a sysdiagnose, how log entries are lost over time, and which macOS versions open it.",
+   "quote": "Apple does warn those asked to submit sysdiagnoses that they do contain personal information.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://unix.com/man-page/mojave/1/sysdiagnose/",
+   "title": "sysdiagnose(1) man page, macOS Mojave",
+   "site": "unix.com",
+   "date": null,
+   "adds": "Lists command options, including how to collect only logs or skip parts. It is from Mojave, so check your local copy.",
+   "quote": "The default results directory is /var/tmp.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2016/02/08/more-useful-information-gleaned-from-sysdiagnose/",
+   "title": "More useful information gleaned from sysdiagnose",
+   "site": "The Eclectic Light Company",
+   "date": "2016-02-08",
+   "adds": "Walks through the output files and says which ones help with which problems. Old, so file names may differ.",
+   "quote": "So you have run sysdiagnose and got its 1500 or so output files.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.iru.com/en/endpoint/devices/device-configurations/apple/how-to-generate-a-sysdiagnose-in-macos",
+   "title": "How to Generate a Sysdiagnose in macOS",
+   "site": "Iru Docs",
+   "date": null,
+   "adds": "Short steps for admins, covering the shortcut, Terminal and Activity Monitor methods.",
+   "quote": "All at once, press Command + Option + Shift + Control + Period (.) on the keyboard.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

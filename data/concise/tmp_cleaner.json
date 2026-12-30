@@ -1,0 +1,65 @@
+{
+ "slug": "tmp_cleaner",
+ "pairs": [
+  [
+   "Checks the /tmp folder every day and removes old content that has not been modified recently.",
+   "Checks /tmp daily and removes old content that has not been modified recently."
+  ],
+  [
+   "It is a root daemon started by the launchd job com.apple.tmp_cleaner. Apple's man page says it takes no arguments and that users should not launch it manually. Developers who examined it report that it deletes regular files whose access, modification and change times are all more than three days old. They also report that it leaves sockets in place and removes directories that have been empty for three days.",
+   "This root daemon is started by the launchd job com.apple.tmp_cleaner; Apple's man page says it takes no arguments and users should not launch it manually. Developers who examined it report that it deletes regular files whose access, modification and change times are all more than three days old, leaves sockets, and removes directories empty for three days."
+  ],
+  [
+   "The man page says tmp_cleaner first appeared in macOS 14.0. In 2017 an Apple engineer described /tmp cleanup as part of the older periodic scripts. Heise reports that Apple removed the periodic tool in macOS 15.",
+   "The man page says it first appeared in macOS 14.0. In 2017 an Apple engineer described /tmp cleanup as part of the older periodic scripts, a tool Heise reports Apple removed in macOS 15."
+  ],
+  [
+   "A short run once a day fits its documented job. Developers report runs at midnight, or just after wake if the Mac was asleep at midnight.",
+   "A short run once a day fits its documented job."
+  ],
+  [
+   "The daily check of /tmp for old content.",
+   "The daily check of /tmp."
+  ],
+  [
+   "The daily run is reported to start at midnight, or at the next wake if the Mac was asleep then.",
+   "The daily run reportedly starts at midnight, or at the next wake if the Mac was asleep then."
+  ],
+  [
+   "A very large number of files in /tmp probably makes the daily check take longer.",
+   "A very large number of files in /tmp probably prolongs the check."
+  ],
+  [
+   "Programs that expect the old path must be reconfigured. Files outside /tmp are not removed by this cleaner.",
+   "Programs that expect the old path must be reconfigured."
+  ],
+  [
+   "If you develop a long-running program that must keep files in /tmp, refresh their timestamps regularly. One project does this every 60 seconds through the open file descriptor.",
+   "If your long-running program must keep files in /tmp, refresh their timestamps regularly; one project does this every 60 seconds through the open file descriptor."
+  ],
+  [
+   "If the program stops refreshing them, the files can age out and be deleted. Holding a lock on a file does not protect it.",
+   "Files can be deleted if refreshing stops; locking a file does not protect it."
+  ],
+  [
+   "Old files in /tmp would probably pile up, because this daily cleanup would not happen.",
+   "Old files in /tmp would probably pile up."
+  ],
+  [
+   "The folder it cleans. It is shared by many programs and does not hold data belonging to tmp_cleaner itself.",
+   "The folder it cleans, shared by many programs; it holds no data belonging to tmp_cleaner itself."
+  ],
+  [
+   "Explains why locked files still get deleted, and gives a merged fix with timing evidence.",
+   "Explains why locked files still get deleted, with a merged fix and timing evidence."
+  ],
+  [
+   "Traces lost files to a midnight run and explains the choice to keep only sockets in /tmp.",
+   "Traces lost files to a midnight run and explains keeping only sockets in /tmp."
+  ],
+  [
+   "Reads the launchd job's settings and puts the cleaner in the wider context of temporary files on macOS.",
+   "Reads the launchd job's settings and covers temporary files on macOS more widely."
+  ]
+ ]
+}

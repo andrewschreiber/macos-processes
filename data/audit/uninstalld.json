@@ -1,0 +1,22 @@
+{
+ "slug": "uninstalld",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"OSX 10.10\" (null) is about this process (score 0/2). Shows that the job and its path already existed in OS X 10.10. It gives no description of the process. Quote: com.apple.uninstalld | /System/Library/PrivateFrameworks/Uninstall.framework/Resources/uninstalld",
+   "url": "http://cirrusj.github.io/Yosemite-Stop-Launch/",
+   "verdict": "supported",
+   "why": "The page lists OS X 10.10 LaunchDaemons and has a row with the label com.apple.uninstalld and this exact path. The description column is empty, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

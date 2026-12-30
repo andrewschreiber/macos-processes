@@ -1,0 +1,25 @@
+{
+ "slug": "griddatad",
+ "pairs": [
+  [
+   "Probably supplies information about the local electricity grid to macOS features such as Grid Forecast in the Home app. Apple does not document this process.",
+   "Probably supplies local electricity grid data to macOS features such as Grid Forecast in the Home app. Undocumented by Apple."
+  ],
+  [
+   "It is an Apple daemon that launchd runs as root, and it offers a Mach service named com.apple.griddatad.registration. It links the private GridDataServices framework along with CoreLocation and MapKit, so it probably matches grid data to a location. The link to Grid Forecast is an inference from these names and frameworks. No Apple page found names the process.",
+   "launchd runs it as root, and it offers the Mach service com.apple.griddatad.registration. It links the private GridDataServices framework, CoreLocation and MapKit, so it probably matches grid data to a location; the Grid Forecast link is inferred from these names and frameworks."
+  ],
+  [
+   "It has the entitlement to make outgoing network connections, probably to fetch grid data. No source found names the servers it contacts.",
+   "It is entitled to make outgoing connections, probably to fetch grid data; no source found names the servers."
+  ],
+  [
+   "Probably features that need grid data, such as Grid Forecast in the Home app. No source confirms this.",
+   "Probably features that need grid data, such as Grid Forecast; no source confirms this."
+  ],
+  [
+   "Stub in a mobile forensics reference. It shows that iOS has a daemon with the same name and path.",
+   "Mobile forensics stub showing that iOS has a daemon with the same name and path."
+  ]
+ ]
+}

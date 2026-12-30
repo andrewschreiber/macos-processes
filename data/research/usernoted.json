@@ -1,0 +1,191 @@
+{
+ "slug": "usernoted",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Notification Center daemon. It runs in the background for each logged-in user and provides notification services to apps and the system.",
+ "summary_basis": "documented",
+ "role": "launchd starts it at login as a user agent and keeps it alive. Its launchd job registers the services for app notifications, remote (push) notifications, notification preferences and the Dock. Its entitlements also cover Do Not Disturb state, contacts and Apple push connections. Apple's man page says it has no options and that users should not run it manually.",
+ "features": [
+  "Notification Center",
+  "App notifications and alerts",
+  "System Settings > Notifications",
+  "Focus and Do Not Disturb",
+  "Push notifications"
+ ],
+ "busy": [
+  {
+   "trigger": "An app with repeating scheduled notifications but denied notification permission. On macOS 26, one user traced constant high CPU to a loop that computed the next delivery date for such notifications.",
+   "basis": "reported",
+   "source_url": "https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998"
+  }
+ ],
+ "normal": "One user's check: compare the process's total CPU time (ps -o time= -p PID) twice, 10 seconds apart. Almost no change means it is idle. In that report, a runaway usernoted became busy again within seconds of a restart, and a reboot did not help.",
+ "fixes": [
+  {
+   "step": "Find the app behind the load. Run: /usr/bin/log show --predicate 'process == \"usernoted\"' --info --last 5m. Look for one bundle ID that repeats heavily, especially with authorizationStatus: Denied.",
+   "risk": "Read-only. The output is long and can include normal Do Not Disturb entries, so a repeated app is a lead, not proof.",
+   "basis": "reported",
+   "source_url": "https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998"
+  },
+  {
+   "step": "Remove the app that repeats in the log. One user deleted the app at fault (Timelines), and usernoted dropped to idle at once, without a reboot or a database wipe.",
+   "risk": "You lose the app and possibly its local data. Export or back up the data first.",
+   "basis": "reported",
+   "source_url": "https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998"
+  }
+ ],
+ "setting": "No single switch for the daemon was found. Per app: System Settings > Notifications > Application Notifications > select the app > turn off Allow notifications.",
+ "breaks": [
+  {
+   "what": "App and system notifications would probably not be delivered or listed in Notification Center. launchd is set to keep the process alive, so it normally comes back after it quits.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Notification Center can freeze when usernoted is overloaded, according to a user on macOS 15.7.",
+   "basis": "reported",
+   "source_url": "https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.usernoted/db2/db",
+   "note": "SQLite database of notifications on macOS 15 and later. It can hold titles, message text and delivery times. Privacy controls (TCC) protect the folder.",
+   "source_url": "https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/"
+  },
+  {
+   "path": "$TMPDIR/../0/com.apple.notificationcenter/db2/db",
+   "note": "Older location of the notification database, seen in 2018 research. It was used before macOS 15.",
+   "source_url": "https://objective-see.org/blog/blog_0x2E.html"
+  },
+  {
+   "path": "~/Library/Preferences/com.apple.ncprefs.plist",
+   "note": "Notification preferences: which apps are set up for notifications, and their alert style.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/user-activity/notification-center"
+  }
+ ],
+ "network": "Probably receives remote notifications through Apple Push Notification service. It has the entitlement to start push connections, links ApplePushService and registers a remote notification service. No source found lists the hosts it contacts itself.",
+ "mdm": [
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > NotificationsEnabled",
+   "effect": "Allows or blocks notifications for the app named in BundleIdentifier. The payload works on macOS 10.15 and later.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/notifications.md"
+  },
+  {
+   "key": "com.apple.notificationsettings: NotificationSettings > AlertType",
+   "effect": "Sets the alert style for the app. Apple's deployment guide lists the choices as None, Banner and Modal alert.",
+   "source_url": "https://support.apple.com/guide/deployment/dep46b6547ba"
+  }
+ ],
+ "history": "In macOS 15 Sequoia, Apple moved the notification database from the per-user temporary folder to a group container named group.com.apple.usernoted, which privacy controls protect. Security research from 2018 already shows usernoted using the older database.",
+ "cves": [
+  {
+   "id": "CVE-2024-40838",
+   "component": "Notification Center",
+   "impact": "A malicious app may be able to access notifications from the user's device.",
+   "fixed_in": "macOS Sequoia 15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/121238"
+  },
+  {
+   "id": "CVE-2024-44292",
+   "component": "Notification Center",
+   "impact": "An app may be able to access sensitive user data.",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/121564"
+  },
+  {
+   "id": "CVE-2024-44293",
+   "component": "Notification Center",
+   "impact": "A user may be able to view sensitive user information.",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/121564"
+  },
+  {
+   "id": "CVE-2025-43279",
+   "component": "Notification Center",
+   "impact": "An app may be able to access user-sensitive data.",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/125110"
+  },
+  {
+   "id": "CVE-2025-43301",
+   "component": "Notification Center",
+   "impact": "An app may be able to access contact info related to notifications in Notification Center.",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/125110"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998",
+   "title": "Big problems with the System Process Usernoted",
+   "site": "MPU Talk",
+   "date": "2025-10-01",
+   "adds": "A July 2026 reply traces constant high CPU on macOS 26 to one app and shows the diagnosis.",
+   "quote": "Usernoted now consistently consumes over 200% of CPU, causing the Notification Center to freeze",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/",
+   "title": "Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia",
+   "site": "9to5Mac",
+   "date": "2024-09-01",
+   "adds": "Explains why the notification database moved and what protects it now.",
+   "quote": "~/Library/Group Containers/group.com.apple.usernoted/db2/db",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://kb-macfor-io.pages.dev/docs/user-activity/notification-center",
+   "title": "Notification Center",
+   "site": "macOS forensics knowledge base",
+   "date": null,
+   "adds": "Describes the database tables, fields and timestamp format for forensic work.",
+   "quote": "~/Library/Group Containers/group.com.apple.usernoted/db2/db",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://objective-see.org/blog/blog_0x2E.html",
+   "title": "Objective-See blog post on the macOS notification database",
+   "site": "Objective-See",
+   "date": "2018-05-08",
+   "adds": "Early research that shows usernoted opening the database and what notifications leave on disk.",
+   "quote": "Looks like the 'user notification daemon' (usernoted) is accessing a file related to a database",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/725655",
+   "title": "UNNotificationCenter API arbitrary failures, loses connection with NotificationCenter daemon",
+   "site": "Apple Developer Forums",
+   "date": "2023-02",
+   "adds": "Shows the error a developer gets when an app loses its connection to this service. No replies.",
+   "quote": "connection to service on pid 451 named com.apple.usernotifications.usernotificationservice",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

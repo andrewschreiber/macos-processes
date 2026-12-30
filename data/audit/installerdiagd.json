@@ -1,0 +1,35 @@
+{
+ "slug": "installerdiagd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Die Systemprozesse von macOS Sierra\" (2017-06-01) is about this process (score 0/2). German list of Sierra processes. Confirms the path and bundle ID in 2017, and says the function is unknown. Quote: Zur Funktion dieses privaten System-Frameworks liegen uns noch keine Informationen vor.",
+   "url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=all",
+   "verdict": "supported",
+   "why": "The page has its own entry for installerdiagd with the stated path and the bundle ID com.apple.InstallerDiagnostics.installerdiagd. The quote is verbatim, the date is 2017-06-01, and the entry says the function is unknown.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"macos11.3b5install.log\" (null) is about this process (score 0/2). Raw macOS 11.3 beta install log. Shows the related framework's message in context, not the daemon itself. Quote: OSInstaller[175]: InstallerDiagnostics: mUA: Did not find prior build.",
+   "url": "https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e",
+   "verdict": "overstated",
+   "why": "The quoted line is in the macOS 11.3 (20E5217a) install log, but it is written by OSInstaller. No mention of installerdiagd was found in the log text that could be read, so the page covers something related, not this process.",
+   "fix": "Raw macOS 11.3 beta install log. OSInstaller writes one InstallerDiagnostics message. The daemon itself was not found in it.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

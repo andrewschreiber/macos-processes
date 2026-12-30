@@ -1,0 +1,91 @@
+{
+ "slug": "axvisualsupportagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Accessibility agent that reportedly owns the macOS 27.3 menu bar icon for apps controlling other apps. It probably also supports visual and spoken accessibility features.",
+ "summary_basis": "reported",
+ "role": "It runs as the logged-in user from Apple's private UniversalAccess framework. Third-party developers report that it owns the fallback menu bar icon for System & App Protection Override, and its Live Activity and menu bar entitlements fit that. Its frameworks and entitlements also cover text to speech, screen capture, audio input and input events. That suggests wider accessibility work, but no Apple description of the process was found.",
+ "features": [
+  "System & App Protection Override indicator in the menu bar",
+  "Accessibility zoom keyboard shortcuts (user report)"
+ ],
+ "busy": [
+  {
+   "trigger": "A MacBook Air M2 owner reported about 1 GB of memory used by this process. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254698250"
+  },
+  {
+   "trigger": "A user on macOS Catalina reported memory use that grew slowly over about a week of uptime. The user linked it to the zoom keyboard shortcuts setting.",
+   "basis": "reported",
+   "source_url": "https://copyprogramming.com/howto/what-is-axvisualsupportagent-and-why-does-it-eat-my-ram"
+  },
+  {
+   "trigger": "It can send accessibility text queries to other apps. Logs on macOS 26.6.2 show such a query timing out as an Electron app crashed.",
+   "basis": "reported",
+   "source_url": "https://github.com/pingdotgg/t3code/issues/17476"
+  }
+ ],
+ "normal": "On macOS 27.3, a lasting indicator is expected while apps actively use System & App Protection Override access. Apple says this includes apps granted access by device management.",
+ "fixes": [
+  {
+   "step": "If the indicator is unexpected, open System Settings > Privacy & Security > System & App Protection Override. Review the listed apps, and remove any that should not control other apps.",
+   "risk": "Apple warns that an app might not work as expected after you remove its access.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/149699"
+  },
+  {
+   "step": "If memory keeps growing, check whether \"Use keyboard shortcuts to zoom\" is on in the Accessibility zoom settings, and test with it off. One Catalina user linked this setting to the process.",
+   "risk": "You lose the zoom keyboard shortcuts. This is one old report, not a confirmed fix.",
+   "basis": "reported",
+   "source_url": "https://copyprogramming.com/howto/what-is-axvisualsupportagent-and-why-does-it-eat-my-ram"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The menu bar indicator for apps that use System & App Protection Override would probably not appear, so you could miss that one app is controlling another.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Keyboard shortcuts for spoken text may stop working. The launchd job provides a Mach service named com.apple.speech.synthesis.SpeakingHotKeyPort.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "User reports of this process go back to macOS Catalina. Apple says macOS 27.3 added the lasting indicator for System & App Protection Override, which third-party developers tie to this agent.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/pingdotgg/t3code/issues/17476",
+   "title": "[Bug]: macOS main-process crash in accessibility line-range handling (SIGTRAP)",
+   "site": "GitHub",
+   "date": "2026-10-09",
+   "adds": "Log lines show the agent querying text in an Electron app as it crashed. The root cause was not established.",
+   "quote": "Apple's AXVisualSupportAgent is observed making that query against T3 at the crash boundary.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/multiple-system-performance-oddities.379841/",
+   "title": "Multiple system performance oddities",
+   "site": "Mac-Forums",
+   "date": null,
+   "adds": "An EtreCheck report lists five crashes of the agent in September 2025. No fix for them is given.",
+   "quote": "2025-09-18 14:05:23 AXVisualSupportAgent - Crash (5 times)",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

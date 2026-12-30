@@ -1,0 +1,56 @@
+{
+ "slug": "airplayreceiverwidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably draws the widget or Live Activity for Apple's AirPlay Receiver app, which shows content that other devices stream to this Mac.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside AirPlay Receiver.app, not a launchd job. It links WidgetKit, ActivityKit, SwiftUI and AppIntents, which fits a small status view with controls, but no source found describes what it shows. Its only listed entitlement is the App Sandbox. Press reports describe the parent app as a new, unannounced app found in macOS 27.3 that can show AirPlay content in a window or full screen.",
+ "features": [
+  "AirPlay Receiver"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > General > AirDrop & Continuity > AirPlay Receiver. This turns off AirPlay streaming to this Mac. No source confirms that it also stops this extension.",
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowAirPlayIncomingRequests",
+   "effect": "In the com.apple.applicationaccess payload, false disables incoming AirPlay requests. Available from macOS 12.3. It controls the AirPlay feature. Apple does not mention this extension.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The parent AirPlay Receiver app was reported in the macOS 27.3 beta in November 2026. Consomac reported it was still in the 27.3 release candidate in December, but not accessible to users. Neither report mentions this extension.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://consomac.fr/news-25089-une-application-airplay-dediee-en-preparation-sur-macos-27.3.html",
+   "title": "Une application AirPlay dédiée en préparation sur macOS 27.3",
+   "site": "consomac.fr",
+   "date": "2026-11-13",
+   "adds": "In French. Covers the parent app, with an update on its state in the 27.3 release candidate.",
+   "quote": "Cette application AirPlay Receiver reste inaccessible à l'utilisateur",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.iphoneincanada.ca/2026/11/12/apple-airplay-receiver-app-macos-27-3/",
+   "title": "Apple Is Building a New AirPlay Receiver App for Mac",
+   "site": "iphoneincanada.ca",
+   "date": "2026-11-12",
+   "adds": "Describes the parent app's window, Dock icon and About box, as seen in a video clip.",
+   "quote": "a dedicated AirPlay Receiver app is already showing up, unfinished, in the macOS 27.3 beta",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

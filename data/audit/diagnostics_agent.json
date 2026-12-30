@@ -1,0 +1,87 @@
+{
+ "slug": "diagnostics_agent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Its periodic run, when it collects diagnostics and usage data and starts the log submission process.",
+   "url": "https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html",
+   "verdict": "supported",
+   "why": "The man page says it runs periodically, collects diagnostics and usage data, logs it, and periodically initiates the log submission process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Logging out. A 2014 write-up says it writes its state to the log only periodically, and that logging out forces a write.",
+   "url": "https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data",
+   "verdict": "supported",
+   "why": "The wiki, last edited Dec 30, 2014, says the agent only dumps its state to the log periodically, and that logging out and back in forces it to write its state.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "To stop sending reports to Apple, open System Settings > Privacy & Security > Analytics & Improvements and turn off Share Mac Analytics. Risk: Apple no longer gets automatic crash and usage reports from this Mac. The process can still run, because launchd keeps it alive.",
+   "url": "https://support.apple.com/guide/mac-help/mh27990",
+   "verdict": "overstated",
+   "why": "The steps match Apple's guide. The guide does not mention this process or launchd, so it does not support the risk sentence that the process can still run because launchd keeps it alive.",
+   "fix": "To stop sending reports to Apple, open System Settings > Privacy & Security > Analytics & Improvements and turn off Share Mac Analytics.",
+   "risk": "Apple no longer gets automatic crash and usage reports from this Mac.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably the collection of usage data for that user, and the periodic start of log submission to Apple.",
+   "url": "https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html",
+   "verdict": "supported",
+   "why": "The man page holds the base facts: it collects and logs usage data and periodically initiates log submission. The wording marks the claim as an inference with \"Probably\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowDiagnosticSubmission (com.apple.applicationaccess): When set to false, the device does not automatically send diagnostic reports to Apple. Available on macOS 10.13 and later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The YAML entry says that if false, the system prevents the device from automatically submitting diagnostic reports to Apple, and gives macOS introduced as 10.13.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Diagnostics & Usage Data\" (2014-12-30) is about this process (score 1/2). Shows which app usage fields the agent logged in OS X 10.10, with sample log messages. Old, but detailed. Quote: The diagnostics_agent is what logs user behavior.",
+   "url": "https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data",
+   "verdict": "supported",
+   "why": "The quote appears word for word. The page covers the agent's path, its launchd plist, the usage fields it logs and sample log messages, and it refers to releases before 10.10. It also covers other senders and SubmitDiagInfo, so the process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "cdpd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Internals\" (null) is about this process (score 1/2). Glossary that links cdpd to iCloud Data Protection and explains related terms such as CKKS, Circle and Octagon. Quote: launchd service: com.apple.cdpd",
+   "url": "https://gist.github.com/extratone/44d3919bff9b755cb364decf1595d049",
+   "verdict": "supported",
+   "why": "The glossary's iCDP (iCloud Data Protection) entry lists 'launchd service: com.apple.cdpd'. CKKS and Circle have their own entries, and Octagon is covered inside the Circle entry. The process is one of many subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Wrong password bug on T1 Macs running macOS 26\" (2026-10-26) is about this process (score 0/2). Shows CoreCDP keychain sync errors in logs on patched T1 Macs. It does not name cdpd itself. Quote: accountsd [com.apple.cdp:core] Failed to synchronize keychain state with error: CDPStateError Code=-5700",
+   "url": "https://github.com/bridgepatcher/BridgePatcher/issues/605",
+   "verdict": "supported",
+   "why": "The issue, opened Oct 26, 2026, holds the quoted accountsd log line. It came from a T1 Mac on macOS 26 with root patches installed. The string 'cdpd' does not appear on the page, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

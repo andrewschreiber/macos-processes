@@ -1,0 +1,65 @@
+{
+ "slug": "distnoted",
+ "pairs": [
+  [
+   "Runs the distributed notification server. It passes short broadcast messages from one running app or process to others that registered for them.",
+   "Runs the distributed notification server, which passes short broadcast messages between running apps and processes that registered for them."
+  ],
+  [
+   "Apps reach this service through the DistributedNotificationCenter API. A posted notification goes to a system-wide server, which sends it to every task that registered for it. On macOS 27.3, launchd keeps two kinds of instance alive: an agent that runs as the logged-in user and a daemon that runs as _distnote. These are messages between programs on one Mac, and the man page lists no configuration options.",
+   "Apps reach it through the DistributedNotificationCenter API. On macOS 27.3, launchd keeps an agent alive as the logged-in user and a daemon as _distnote; the man page lists no configuration options."
+  ],
+  [
+   "The man page is dated July 1, 2005. Developers reported that since macOS 10.15 Catalina, observing all distributed notifications without giving a name is a privileged operation.",
+   "The man page is dated July 1, 2005. Developers reported that since macOS 10.15 Catalina, observing all distributed notifications without a name is a privileged operation."
+  ],
+  [
+   "More than one distnoted process is expected, because launchd runs a system daemon and a per-user agent. In the old Emacs and Steam reports, the sign of a problem was growth that stopped when one app quit.",
+   "More than one distnoted process is expected. In the old Emacs and Steam reports, the sign of a problem was growth that stopped when one app quit."
+  ],
+  [
+   "Apple documents this kind of notification as working only between tasks on a single computer.",
+   "Apple documents these notifications as working only between tasks on a single computer."
+  ],
+  [
+   "An app posts many distributed notifications. Apple calls each post an expensive operation and says the server's queue can fill up.",
+   "An app posts many notifications. Apple calls each post expensive and says the server's queue can fill up."
+  ],
+  [
+   "An app has suspended delivery and asked the server to hold its notifications. The server then queues them until its queue is full.",
+   "An app has suspended delivery and asked the server to hold its notifications, which queue until the queue is full."
+  ],
+  [
+   "A faulty client app. An Emacs 24.3 user on OS X 10.9 saw high distnoted CPU use that dropped within seconds of quitting Emacs.",
+   "A faulty client app. An Emacs 24.3 user on OS X 10.9 saw high CPU use drop within seconds of quitting Emacs."
+  ],
+  [
+   "Steam in 2014. Several users on OS X 10.9 saw distnoted memory grow while Steam ran, in one case to over 4 GB.",
+   "Steam in 2014. Several users on OS X 10.9 saw distnoted memory grow while it ran, in one case to over 4 GB."
+  ],
+  [
+   "Unsaved work in the app you quit can be lost.",
+   "Unsaved work in that app can be lost."
+  ],
+  [
+   "Update the app that triggers it, or report the problem to its developer. Several Emacs users said newer Emacs builds solved it.",
+   "Update the app that triggers it, or report the problem to its developer. Several Emacs users said newer builds solved it."
+  ],
+  [
+   "A new app version can change other behavior, and the problem may remain. One Emacs user still saw it in a later build.",
+   "Other behavior can change, and the problem may remain, as one Emacs user saw in a later build."
+  ],
+  [
+   "Quit the distnoted process that is growing in Activity Monitor. In 2014, a user saw it restart at once with normal memory use.",
+   "Quit the growing distnoted process in Activity Monitor. In 2014, a user saw it restart at once with normal memory use."
+  ],
+  [
+   "Full bug thread that traces distnoted growth to one app, with test builds and users confirming the fix.",
+   "Bug thread tracing distnoted growth to one app, with test builds and users confirming the fix."
+  ],
+  [
+   "Several users link distnoted memory growth to Steam, with system call traces and workarounds.",
+   "Several users link memory growth to Steam, with system call traces and workarounds."
+  ]
+ ]
+}

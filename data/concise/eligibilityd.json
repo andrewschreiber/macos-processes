@@ -1,0 +1,33 @@
+{
+ "slug": "eligibilityd",
+ "pairs": [
+  [
+   "Works out which macOS features are available on this Mac. Other parts of the system use its answers. Apple says users should not launch it by hand.",
+   "Works out which macOS features are available on this Mac. Apple says users should not launch it by hand."
+  ],
+  [
+   "It runs as a root daemon that launchd keeps alive. A 2024 analysis of iOS describes it as the core of Apple's Eligibility system. That analysis says it weighs inputs such as device class, region code, language, billing country and located country, then caches the result for each feature. Some rules are in code and others are in a configuration file delivered as a MobileAsset.",
+   "Launchd keeps it alive as a root daemon. A 2024 iOS analysis calls it the core of Apple's Eligibility system, weighing inputs such as device class, region code, language, billing country and located country, with rules in code and in a MobileAsset configuration file."
+  ],
+  [
+   "Developers often see \"load_eligibility_plist: Failed to open\" in the Xcode debugger. Forum users call it debugger noise when the app still runs well. One user reported a black screen in the simulator alongside it.",
+   "Developers often see \"load_eligibility_plist: Failed to open\" in the Xcode debugger. Forum users call it noise when the app still runs well, but one reported a black screen in the simulator alongside it."
+  ],
+  [
+   "Features that depend on an eligibility answer, such as Apple Intelligence or iPhone Mirroring, may probably show as unavailable or keep an old cached answer.",
+   "Dependent features, such as Apple Intelligence or iPhone Mirroring, may probably show as unavailable or keep an old cached answer."
+  ],
+  [
+   "Cached eligibility results, according to an iOS analysis. The analysis does not cover macOS.",
+   "Cached results for each feature, according to an iOS analysis that does not cover macOS."
+  ],
+  [
+   "Holds the Config.plist rules that link inputs to features. This path comes from an iOS analysis and was not confirmed for macOS.",
+   "Holds the Config.plist rules that link inputs to features, per an iOS analysis; path not confirmed for macOS."
+  ],
+  [
+   "Lists the inputs, the feature code names and the rule files. It covers iOS, not macOS.",
+   "Lists inputs, feature code names and rule files for iOS, not macOS."
+  ]
+ ]
+}

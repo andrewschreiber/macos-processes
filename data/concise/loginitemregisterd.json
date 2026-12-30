@@ -1,0 +1,21 @@
+{
+ "slug": "loginitemregisterd",
+ "pairs": [
+  [
+   "Registers the login items that are contained inside an app with LaunchServices, the macOS database of apps.",
+   "Registers login items contained inside an app with LaunchServices, the macOS database of apps."
+  ],
+  [
+   "The man page is dated 25 July 2014. A copy with the same date is in the OS X 10.11 SDK.",
+   "The man page is dated 25 July 2014, as is a copy in the OS X 10.11 SDK."
+  ],
+  [
+   "Login items inside an app may not get registered with LaunchServices, so the app's helper may not open at login.",
+   "An app's login items may not get registered, so its helper may not open at login."
+  ],
+  [
+   "A developer's crash report for this process, seen on each call to SMLoginItemSetEnabled.",
+   "A developer's report of this process crashing on each call to SMLoginItemSetEnabled."
+  ]
+ ]
+}

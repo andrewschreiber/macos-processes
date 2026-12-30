@@ -1,0 +1,49 @@
+{
+ "slug": "routined",
+ "pairs": [
+  [
+   "Learns the places a user regularly visits and predicts future visits. It runs in the background for each logged-in user.",
+   "Learns the places a user regularly visits and predicts future visits, in the background for each logged-in user."
+  ],
+  [
+   "Apple's man page calls it a per-user daemon with no configuration, and says users should not run it manually. Its job matches the Significant locations & routes setting, which Apple says gives related information in Maps, Calendar and Reminders. The link between the process and that setting is inferred from Apple's descriptions of each. Its launchd job starts at load and offers services for events, registration, safety monitoring, and local and cloud stores.",
+   "Apple's man page says it has no configuration and users should not run it manually. Its launchd job starts at load and offers services for events, registration, safety monitoring, and local and cloud stores."
+  ],
+  [
+   "The man page in macOS 27.3 is dated November 2, 2016.",
+   "The macOS 27.3 man page is dated November 2, 2016."
+  ],
+  [
+   "Probably iCloud (CloudKit) and Apple's push service, to share learned places between a user's devices. This is inferred from its entitlements and its cloud store service. No source lists the actual hosts.",
+   "Probably iCloud (CloudKit) and Apple's push service, to share learned places between a user's devices, inferred from its entitlements and cloud store service. No source lists the actual hosts."
+  ],
+  [
+   "Apps and system services lose access to the Mac's location while it is off. This is one user's report from an older macOS version.",
+   "Apps and system services lose access to the Mac's location. One user's report, from an older macOS."
+  ],
+  [
+   "All identified locations are removed. Apple does not present this as a fix for crashes or CPU use.",
+   "Removes all identified locations. Apple does not present this as a fix for crashes or CPU use."
+  ],
+  [
+   "Probably suggestions in Maps, Calendar and Reminders that are based on your significant places and routes.",
+   "Probably Maps, Calendar and Reminders suggestions based on significant places and routes."
+  ],
+  [
+   "A forensic reference lists this as the encrypted store of significant locations. It gives no macOS version, and no second source confirms it.",
+   "Encrypted store of significant locations, according to one forensic reference that gives no macOS version. No second source confirms it."
+  ],
+  [
+   "Several users discuss repeated crashes on Monterey, with mixed results from the workarounds they tried.",
+   "Several users discuss repeated crashes on Monterey, with mixed results from workarounds."
+  ],
+  [
+   "Users discuss repeated crash notices and possible causes. No cause is confirmed.",
+   "Users discuss repeated crash notices and possible causes, none confirmed."
+  ],
+  [
+   "Explains the Significant Locations list and why it matches your other devices. It does not name routined.",
+   "Explains the Significant Locations list and why it matches your other devices, without naming routined."
+  ]
+ ]
+}

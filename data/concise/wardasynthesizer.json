@@ -1,0 +1,21 @@
+{
+ "slug": "wardasynthesizer",
+ "pairs": [
+  [
+   "Probably a built-in text-to-speech engine that turns text into spoken audio for some of the macOS system voices.",
+   "Probably a built-in text-to-speech engine for some of the macOS system voices."
+  ],
+  [
+   "It is an app extension inside Apple's private MacinTalk speech framework. Its entitlements mark it as a system voice provider, and it links the TextToSpeech and SiriTTSService frameworks. It runs in the app sandbox and has no launchd job of its own. No public source found says which voices or languages it handles.",
+   "This sandboxed app extension in Apple's private MacinTalk framework has system voice provider entitlements and links the TextToSpeech and SiriTTSService frameworks. It has no launchd job of its own, and no public source found says which voices or languages it handles."
+  ],
+  [
+   "Probably when an app or an accessibility feature asks for speech from a voice that this engine provides.",
+   "Probably when an app or accessibility feature requests speech from one of its voices."
+  ],
+  [
+   "Probably speech from the voices that this engine provides. Which voices those are is not known.",
+   "Probably speech from its voices, though which ones is not known."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "accessoryaccessd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a USB device is missing from the Mac because a virtual machine app holds it, open Virtual Machine Accessories in the menu bar and choose Use with this Mac. Risk: The virtual machine loses the device. Eject a drive inside the guest first, or unsaved data may be lost.",
+   "url": "https://github.com/openai/tart/pull/1419",
+   "verdict": "overstated",
+   "why": "The page describes the Virtual Machine Accessories menu, the 'Use with this Mac' row, and that the host cannot use a device a VM holds. It says nothing about ejecting a drive in the guest or losing unsaved data.",
+   "fix": "If a USB device is missing from the Mac because a virtual machine app holds it, open Virtual Machine Accessories in the menu bar and choose Use with this Mac.",
+   "risk": "The virtual machine can no longer use the device.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "For developers: if opening a USB device fails with kIOReturnNoDevice after a grant, release the cached IOUSBLib device interface and create a new one from the same io_service. Risk: This is one reporter's workaround. In libusb it needs a code change, and the reporter says the master branch also needs locking changes.",
+   "url": "https://github.com/libusb/libusb/issues/1996",
+   "verdict": "supported",
+   "why": "The issue says releasing the cached interface and creating a new one from the same io_service fixes the kIOReturnNoDevice failure. It also says the patch does not apply as-is on master, where the reload needs care with locking.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"darwin: open fails with kIOReturnNoDevice after macOS 27 AccessoryAccess grant (stale device interface)\" (2026-11-23) is about this process (score 1/2). Explains why a USB device fails to open after a grant, with error codes and a proposed patch. Quote: accessoryaccessd takes exclusive ownership of the device.",
+   "url": "https://github.com/libusb/libusb/issues/1996",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The issue gives the error codes, the stale interface cause and a patch against 1.0.30, and names accessoryaccessd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"[Request]: Support for sharing USB or SDcard from Host to Container\" (2026-09-14) is about this process (score 1/2). A commenter describes why a background runtime outside the app cannot use an assigned device. Quote: accessoryaccessd only surrenders an assigned device to its own client app.",
+   "url": "https://github.com/apple/container/issues/640",
+   "verdict": "supported",
+   "why": "The quote is in a September 14, 2026 comment. The comment explains that a launchd background runtime never gets the assignment menu and that the runtime works only inside the app bundle. The issue itself was opened on September 18, 2025, so the given date is that of the comment.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Expand the capabilities of your Virtualization app\" (2026) is about this process (score 1/2). Apple demonstrates the accessory menu, attaching a USB drive to a virtual machine, and releasing it. Quote: Accessory Access is a new framework designed to support making USB devices available to macOS and Linux virtual machines.",
+   "url": "https://developer.apple.com/videos/play/wwdc2026/224/",
+   "verdict": "supported",
+   "why": "The transcript contains the quote and the demo shows the accessory menu, attaching a USB drive to a virtual machine, and releasing it to the host.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"AAUSBAccessoryManager\" (null) is about this process (score 1/2). Apple's reference for the framework's main class, including the entitlement and the Dock app requirement. Quote: A class your app uses to manage USB accessories and the listener objects for those accessories.",
+   "url": "https://developer.apple.com/documentation/accessoryaccess/aausbaccessorymanager.md",
+   "verdict": "supported",
+   "why": "The abstract matches the quote. The page states the com.apple.developer.accessory-access.usb entitlement and that the app must appear in the Dock.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"Pass USB devices through to VMs on macOS 27\" (2026-11-07) is about this process (score 1/2). Describes the menu rows, how macOS remembers one app per device, and the entitlement limits. Quote: macOS adds a Virtual Machine Accessories item to the menu bar, with one \"Use with\" row per app and a \"Use with this Mac\" row.",
+   "url": "https://github.com/openai/tart/pull/1419",
+   "verdict": "supported",
+   "why": "The pull request, opened November 7, 2026, has the quoted menu text, says macOS remembers one app per device, and explains the entitlement and provisioning profile limits. It does not name the daemon, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

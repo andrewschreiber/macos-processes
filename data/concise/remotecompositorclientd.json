@@ -1,0 +1,25 @@
+{
+ "slug": "remotecompositorclientd",
+ "pairs": [
+  [
+   "Probably the Mac side of spatial rendering to Apple Vision Pro. It appears to help Mac apps show immersive content on a connected headset.",
+   "Probably the Mac side of spatial rendering to Apple Vision Pro, helping Mac apps show immersive content on a connected headset."
+  ],
+  [
+   "No Apple page or public report that names this process was found. It is a launchd agent that runs as the logged-in user and links Apple's CompositorServices and private RemoteCompositorServices frameworks. Its launchd job registers services for a remote compositor client and for a head-mounted display (hmd). Apple documents a matching feature, RemoteImmersiveSpace, which lets a Mac app present compositor content on a visionOS device that the user chooses, but Apple does not tie that feature to this process by name.",
+   "No Apple page or public report naming this process was found, but it is a launchd agent that runs as the logged-in user, links Apple's CompositorServices and private RemoteCompositorServices frameworks, and registers services for a remote compositor client and a head-mounted display (hmd). Apple documents a matching feature, RemoteImmersiveSpace, which lets a Mac app present compositor content on a visionOS device the user chooses, but does not tie it to this process by name."
+  ],
+  [
+   "Probably the user's Apple Vision Pro, to send rendered content to it. This is inferred from entitlements for network client and server use, multicast, Wi-Fi peer-to-peer and video conferencing. No source documents its actual connections.",
+   "Probably sends rendered content to the user's Apple Vision Pro, inferred from entitlements for network client and server use, multicast, Wi-Fi peer-to-peer and video conferencing. No source documents its actual connections."
+  ],
+  [
+   "Probably when a Mac app streams an immersive space to an Apple Vision Pro. No report of high resource use by this process was found.",
+   "Probably when a Mac app streams an immersive space to an Apple Vision Pro; no report of high resource use was found."
+  ],
+  [
+   "Mac apps would probably be unable to present immersive content on an Apple Vision Pro.",
+   "Mac apps probably could not present immersive content on an Apple Vision Pro."
+  ]
+ ]
+}

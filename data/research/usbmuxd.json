@@ -1,0 +1,157 @@
+{
+ "slug": "usbmuxd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the connection between your Mac and iPhones, iPads and other iOS devices, over USB cable or Wi-Fi.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it the iOS communications daemon and says it starts at boot without user action. Published descriptions say it listens on a local socket, /var/run/usbmuxd, and relays requests from programs on the Mac to the attached device. Its entitlement refers to Lockdown storage, which probably relates to the records that let a Mac and a device trust each other. Since iOS 17, some device communication uses a newer system in which the iPhone also appears as a network device.",
+ "features": [
+  "iPhone and iPad connections in Finder",
+  "Syncing and backing up a device to the Mac",
+  "Finder option \"Show this iPhone when on Wi-Fi\"",
+  "Xcode device connections",
+  "Third-party iPhone tools such as libimobiledevice"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably large transfers to or from a connected device, such as a sync or backup, because it carries device traffic.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "One developer saw it at 99% CPU in 2015 on OS X 10.11.1 while Xcode did not recognize devices. The thread did not establish a cause.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/25957"
+  }
+ ],
+ "normal": "The man page says it starts at boot by itself, so seeing it with no iPhone attached is expected. The Apple copy on this system runs from /System/Library/PrivateFrameworks/MobileDevice.framework and is signed as com.apple.usbmuxd.",
+ "fixes": [
+  {
+   "step": "To see which programs are using a connected device, set DebugLevel to 7 in /Library/Preferences/com.apple.usbmuxd.plist, then filter for usbmuxd in Console. The write-up is from 2018.",
+   "risk": "Adds log output until you remove the setting. It may not work the same way on current macOS.",
+   "basis": "reported",
+   "source_url": "https://worthdoingbadly.com/usbmuxdebug/"
+  },
+  {
+   "step": "If a device does not appear in Xcode, some developers end the process with sudo killall usbmuxd and reconnect. One reported only occasional success.",
+   "risk": "Probably interrupts any sync, backup or debugging session in progress. Finish those first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/83728"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Communication with iOS devices that relies on it, over USB or Wi-Fi. This probably includes syncing and backup in Finder.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Programs that reach an iPhone through the /var/run/usbmuxd socket lose that route.",
+   "basis": "inferred",
+   "source_url": "https://github.com/jiaxw32/iNote/wiki/Usbmux"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/run/usbmuxd",
+   "note": "Local socket that programs on the Mac open to reach a connected device.",
+   "source_url": "https://github.com/jiaxw32/iNote/wiki/Usbmux"
+  },
+  {
+   "path": "/var/db/lockdown",
+   "note": "Pairing records on macOS, according to the open-source usbmuxd project. They are sensitive because they establish trust with a device.",
+   "source_url": "https://github.com/libimobiledevice/usbmuxd"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.usbmuxd.plist",
+   "note": "Optional file that sets the debug level, according to a 2018 write-up. You create it yourself.",
+   "source_url": "https://worthdoingbadly.com/usbmuxdebug/"
+  }
+ ],
+ "network": "The man page says it supports Wi-Fi connections to iOS devices, found through Bonjour, so local network traffic is expected. Apple lists TCP port 62078 for device pairing, sync and backup, but that list does not name usbmuxd.",
+ "mdm": [],
+ "history": "The pymobiledevice3 project says devices up to iOS 16 communicated over TCP, with usbmuxd handling USB. It says iOS 17 introduced a new system based on RemoteXPC, in which a connected iPhone creates a network device.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://worthdoingbadly.com/usbmuxdebug/",
+   "title": "Learn how iOS devices sync over USB by enabling usbmuxd's debug logs",
+   "site": "worthdoingbadly.com",
+   "date": "2018-11-25",
+   "adds": "Shows how to log which programs on the Mac access a connected device.",
+   "quote": "log which processes are accessing connected iOS devices",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "title": "RemoteXPC notes from the pymobiledevice3 project",
+   "site": "github.com",
+   "date": null,
+   "adds": "Explains what changed in Mac to iPhone communication with iOS 17, and the role of remoted.",
+   "quote": "using the help of `usbmuxd` for USB devices",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/818295",
+   "title": "iPhone 17 Pro on iOS 26.3 stays unavailable in xcrun devicectl list devices even with Xcode 26.4 beta 2",
+   "site": "developer.apple.com",
+   "date": "2026-03",
+   "adds": "An Apple engineer points to wrong ownership of system directories. Restarting usbmuxd was among the steps already tried.",
+   "quote": "Ran sudo killall usbmuxd",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jiaxw32/iNote/wiki/Usbmux",
+   "title": "Usbmux",
+   "site": "github.com",
+   "date": null,
+   "adds": "Describes the socket and how programs on the Mac connect through it.",
+   "quote": "creates a listening UNIX Domain Socket at /var/run/usbmuxd",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/libimobiledevice/usbmuxd",
+   "title": "libimobiledevice/usbmuxd",
+   "site": "github.com",
+   "date": null,
+   "adds": "Open-source reimplementation, not Apple's code. Useful for understanding the socket and pairing records.",
+   "quote": "designed to be compatible with the socket interface that is provided on macOS",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/25957",
+   "title": "Xcode/iTunes not recognizing devices",
+   "site": "developer.apple.com",
+   "date": "2015-11",
+   "adds": "Old report of high CPU use, with replies on cables, adapters and restarts for unrecognized devices.",
+   "quote": "I'm also seeing the usbmuxd process running at 99% in Activity Monitor. Might be related.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

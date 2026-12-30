@@ -1,0 +1,33 @@
+{
+ "slug": "konasynthesizer",
+ "pairs": [
+  [
+   "It is an Apple app extension with a system voice provider entitlement, and it links Apple's TextToSpeechKonaSupport framework. The Eclectic Light Company lists it among the AudioUnit-Speech extensions on macOS Sequoia. A third-party project says Apple's Eloquence engine comes from the TextToSpeechKona framework, which is the basis for the link to those voices. It runs in the app sandbox and has no launchd job of its own.",
+   "This sandboxed Apple app extension has a system voice provider entitlement, links Apple's TextToSpeechKonaSupport framework, and has no launchd job of its own. The Eclectic Light Company lists it among the AudioUnit-Speech extensions on macOS Sequoia, and the Eloquence link rests on a third-party project saying Apple's Eloquence engine comes from the TextToSpeechKona framework."
+  ],
+  [
+   "Speech Central reports that Eloquence voices have been included on the Mac since macOS 13. No source found says when this process first appeared.",
+   "Speech Central reports Eloquence voices on the Mac since macOS 13; no source found says when this process first appeared."
+  ],
+  [
+   "Probably when VoiceOver or another feature speaks text with an Eloquence voice.",
+   "Probably when a feature speaks text with an Eloquence voice."
+  ],
+  [
+   "If it misbehaves while text is spoken, choosing a voice that is not Eloquence may help. Go to System Settings > Accessibility > Read & Speak > System voice.",
+   "If it misbehaves during speech, choosing a non-Eloquence voice in System Settings > Accessibility > Read & Speak > System voice may help."
+  ],
+  [
+   "Speech sounds different. It is not confirmed that this stops the process.",
+   "Speech sounds different; not confirmed to stop the process."
+  ],
+  [
+   "Eloquence voices would probably not speak. This matters most to VoiceOver users who chose one of them.",
+   "Eloquence voices would probably not speak, which matters most to VoiceOver users who chose one."
+  ],
+  [
+   "Gives the path and user account of the iOS version, useful for comparing telemetry from iPhones.",
+   "Gives the iOS version's path and user account, useful for comparing iPhone telemetry."
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "followupui",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"How a macOS bug could have allowed for a serious phishing attack against users\" (2022-03-15) is about this process (score 1/2). Explains the CoreFollowUp framework and its daemon, and how macOS 12.3 fixed spoofed prompts. Does not name FollowUpUI. Quote: CoreFollowUp is used by several components of both macOS and iOS",
+   "url": "https://www.rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users",
+   "verdict": "supported",
+   "why": "The quote is on the page. It explains CoreFollowUp and its daemon followupd, a partial fix in macOS 11.3 and the more complete fix in macOS 12.3 (CVE-2022-22660). It never names FollowUpUI, as the description says. The page shows March 14, 2022 as its date, while the URL has March 15.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"J's Entitlement DataBase: com.apple.private.followup\" (null) is about this process (score 1/2). Lists the system programs that hold the same follow-up entitlement, including Apple Account, Family and software update components. Quote: /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Resources/FollowUpUI.app/Contents/MacOS/FollowUpUI",
+   "url": "https://newosxbook.com/ent.php?ent=com.apple.private.followup&osVer=MacOS18",
+   "verdict": "supported",
+   "why": "The page lists 32 executables that hold com.apple.private.followup in its MacOS18 data. The exact FollowUpUI path is among them, along with appleaccountd, AppleIDSettings, Family, familycircled and SoftwareUpdateNotificationManager.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "wallpaperexportd",
+ "pairs": [
+  [
+   "Probably saves exported copies of wallpapers for the macOS wallpaper system and reads their metadata on request. Apple does not document it.",
+   "Probably saves exported wallpaper copies for macOS and reads their metadata on request. Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.wallpaper.export. A user's 2024 log shows WallpaperAgent connecting to this service, and the daemon then reading metadata for an exported wallpaper. Its private entitlements refer to CacheDelete and to storagekitd status changes, so it probably also deals with cache cleanup and storage events. No source found says where the exported files go.",
+   "This root launchd daemon offers the Mach service com.apple.wallpaper.export, to which WallpaperAgent connects in a user's 2024 log. Its private entitlements refer to CacheDelete and storagekitd status changes, so it probably also handles cache cleanup and storage events; no source found says where exported files go."
+  ],
+  [
+   "Raw system log that shows the daemon receiving and finishing a metadata request during a wallpaper flicker.",
+   "Raw system log of the daemon receiving and finishing a metadata request during a wallpaper flicker."
+  ]
+ ]
+}

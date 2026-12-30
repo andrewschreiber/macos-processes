@@ -1,0 +1,100 @@
+{
+ "slug": "assistant_cdmd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you do not use Siri, open System Settings, click Siri in the sidebar, then click Turn Off Siri. No source confirms that this stops the process. Risk: Siri stops working. You may need to set it up again if you turn it back on.",
+   "url": "https://support.apple.com/guide/mac-help/mchl3fd7fc15/mac",
+   "verdict": "supported",
+   "why": "The page gives the path System Settings, Siri in the sidebar, and an option to turn off Siri. It warns that you may need to set up Siri again. The claim says openly that no source confirms an effect on the process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Siri probably cannot interpret requests, because this daemon does its natural language understanding.",
+   "url": "https://manp.gs/mac/1/assistant_cdmd",
+   "verdict": "supported",
+   "why": "The man page says the daemon handles natural language understanding tasks for Siri. The claim is worded as an inference with 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Other Apple features may also be affected. The man page says it serves other internal Apple teams but does not name them.",
+   "url": "https://manp.gs/mac/1/assistant_cdmd",
+   "verdict": "supported",
+   "why": "The man page says it serves Siri and other internal Apple teams, and names none. The claim uses 'may'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "Enabled (declaration com.apple.configuration.siri.settings): If false, disables Siri. For supervised Macs with macOS 26.4 or later. Apple does not mention this process.",
+   "url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/sirisettings.json",
+   "verdict": "supported",
+   "why": "The page says 'If false, disables Siri', macOS 26.4+, and lists macOS under supervised enrollment only. No mention of this process was found.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "AllowSiriAI (declaration com.apple.configuration.siri.settings): If false, disables the features specific to Siri AI. For macOS 27 or later. Its effect on this process is not documented.",
+   "url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/sirisettings.json",
+   "verdict": "supported",
+   "why": "The page says 'If false, disables the Siri AI specific features of Siri', available on macOS 27+. No mention of this process was found.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "allowAssistant (payload com.apple.applicationaccess): If false, the system disables Siri. Available from macOS 14 and deprecated in macOS 26.4 in favor of the Siri settings declaration.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The YAML entry says 'If false, the system disables Siri', macOS introduced 14.0, deprecated 26.4, and points to com.apple.configuration.siri.settings.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"The new Siri is a tool-calling agent built on App Intents\" (2026-06-12) is about this process (score 0/2). Shows where this daemon may fit among the Siri processes, from inspection of one Mac with a macOS 27 beta. Quote: assistant_cdmd parses the natural language into a structured intent (its CDM pipeline links the Espresso neural runtime).",
+   "url": "https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The author inspected one Mac with a macOS 27 beta (26A5353q). The process appears in only one sentence, so score 0 is right.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

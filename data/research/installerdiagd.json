@@ -1,0 +1,50 @@
+{
+ "slug": "installerdiagd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background helper of Apple's private InstallerDiagnostics framework, which appears to support diagnostics for macOS installs and upgrades. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "launchd defines it as a system daemon that runs as root and offers one Mach service, com.apple.InstallerDiagnostics.installerdiagd. That setup lets other processes call it on request. A macOS 11.3 beta install log shows Apple's OSInstaller process writing an InstallerDiagnostics message about looking for a prior build. That ties the framework to macOS installs, but no source found explains what the daemon itself does.",
+ "features": [
+  "macOS installation and upgrades"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It has existed since at least macOS Sierra (10.12). A heise.de list of Sierra processes from June 2017 has it at the same path.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.heise.de/mac-and-i/artikel/Die-Systemprozesse-von-macOS-Sierra-3715619.html?seite=all",
+   "title": "Die Systemprozesse von macOS Sierra",
+   "site": "heise.de",
+   "date": "2017-06-01",
+   "adds": "German list of Sierra processes. Confirms the path and bundle ID in 2017, and says the function is unknown.",
+   "quote": "Zur Funktion dieses privaten System-Frameworks liegen uns noch keine Informationen vor.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e",
+   "title": "macos11.3b5install.log",
+   "site": "gist.github.com",
+   "date": null,
+   "adds": "Raw macOS 11.3 beta install log. Shows the related framework's message in context, not the daemon itself.",
+   "quote": "OSInstaller[175]: InstallerDiagnostics: mUA: Did not find prior build.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

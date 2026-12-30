@@ -1,0 +1,33 @@
+{
+ "slug": "csuseragent",
+ "pairs": [
+  [
+   "Probably handles saved passwords for encrypted Core Storage volumes. Its name appears on the keychain prompt when macOS tries to unlock such a drive.",
+   "Probably handles saved passwords for encrypted Core Storage volumes; named on the keychain prompt when macOS tries to unlock one."
+  ],
+  [
+   "It is a per-user launchd agent that offers one Mach service, com.apple.csuseragent. Its one entitlement concerns extracting a password from an authorization, and it links Apple's Security framework. Reports from the OS X era tie it to Core Storage, the volume system that macOS used before APFS. No source found describes what it does on current macOS.",
+   "This per-user launchd agent offers one Mach service, com.apple.csuseragent, links Apple's Security framework, and has one entitlement, for extracting a password from an authorization. OS X era reports tie it to Core Storage, the volume system before APFS; no source found describes what it does on current macOS."
+  ],
+  [
+   "It is not new. A Jamf forum script from May 2014 already refers to /System/Library/CoreServices/CSUserAgent.",
+   "A Jamf forum script from May 2014 already refers to /System/Library/CoreServices/CSUserAgent."
+  ],
+  [
+   "An encrypted Core Storage drive is connected and macOS looks for its password in the keychain.",
+   "An encrypted Core Storage drive is connected and macOS looks up its password."
+  ],
+  [
+   "Shows the CSUserAgent keychain prompt and how a saved volume password leads to it.",
+   "Shows the prompt and how a saved volume password leads to it."
+  ],
+  [
+   "Describes the repeated password message at login when a second encrypted volume stays locked.",
+   "Describes the repeated login message when a second encrypted volume stays locked."
+  ],
+  [
+   "Admin script that names CSUserAgent as an app trusted to read a saved volume password.",
+   "Admin script that trusts CSUserAgent to read a saved volume password."
+  ]
+ ]
+}

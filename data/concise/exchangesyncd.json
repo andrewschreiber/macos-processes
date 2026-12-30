@@ -1,0 +1,77 @@
+{
+ "slug": "exchangesyncd",
+ "pairs": [
+  [
+   "Syncs Microsoft Exchange and Microsoft 365 accounts that are set up in macOS. User reports tie it mainly to calendar sync.",
+   "Syncs Microsoft Exchange and Microsoft 365 accounts set up in macOS; user reports tie it mainly to calendar sync."
+  ],
+  [
+   "It is a launchd agent inside Apple's private ExchangeSync framework, and it runs as the logged-in user. launchd keeps it alive, so it comes back after it is quit. Its entitlements cover accounts, push notifications, a calendar sync client and a link to the Notes helper exchangenotesd. Apple has no man page for it.",
+   "This launchd agent in Apple's private ExchangeSync framework runs as the logged-in user, and launchd restarts it after it is quit. Its entitlements cover accounts, push notifications, a calendar sync client and a link to the Notes helper exchangenotesd; Apple has no man page for it."
+  ],
+  [
+   "Probably connects to the Exchange or Microsoft 365 server of each configured account. Its launchd job and entitlements also show use of the Apple Push Notification service.",
+   "Probably connects to each account's Exchange or Microsoft 365 server. Its launchd job and entitlements also show use of the Apple Push Notification service."
+  ],
+  [
+   "Calendar sync for an Exchange account. A user on macOS 13.4.1 saw memory grow by up to 50 GB in 24 hours, until calendar sync was turned off for the account.",
+   "Exchange calendar sync: a user on macOS 13.4.1 saw memory grow by up to 50 GB in 24 hours, until calendar sync was turned off for the account."
+  ],
+  [
+   "Exchange and Hotmail accounts on macOS 14.0. A user saw high CPU use by exchangesyncd together with exchangenotesd, and it dropped after the accounts were deleted.",
+   "Exchange and Hotmail accounts on macOS 14.0: a user saw high CPU use with exchangenotesd, which dropped after the accounts were deleted."
+  ],
+  [
+   "If sync or sign-in stopped in or after October 2026, ask the Exchange administrator to check that EWS is enabled and that Apple Internet Accounts is on the EWS allow list.",
+   "If sync or sign-in stopped in or after October 2026, ask the Exchange administrator to check that EWS is enabled and Apple Internet Accounts is on its allow list."
+  ],
+  [
+   "Only an administrator can do this. Microsoft says turning EWS back on works only until April 2027.",
+   "Administrator only. Microsoft says turning EWS back on works only until April 2027."
+  ],
+  [
+   "The Exchange calendars can disappear from the Mac and may not come back until the step is repeated. The same user later saw them disappear again.",
+   "Exchange calendars can disappear from the Mac and may not return until the step is repeated. The same user later saw them disappear again."
+  ],
+  [
+   "If the calendar is stuck on old events, run: killall exchangesyncd. launchd starts the process again.",
+   "If the calendar is stuck on old events, run: killall exchangesyncd."
+  ],
+  [
+   "It may interrupt a sync in progress. The author says the process can get stuck again later.",
+   "May interrupt a sync in progress. The author says the process can get stuck again later."
+  ],
+  [
+   "For memory growth, turn off only Calendars for the Exchange account and leave its other features on.",
+   "For memory growth, turn off only Calendars for the Exchange account."
+  ],
+  [
+   "Calendar can stop getting new, changed and canceled Exchange events and keep showing old ones, as users report when the process hangs.",
+   "Users report that when the process hangs, Calendar can miss new, changed and canceled Exchange events and keep showing old ones."
+  ],
+  [
+   "Push notifications for Exchange changes probably stop, because its launchd job registers a push handler service.",
+   "Push notifications for Exchange changes probably stop, because its launchd job registers a push handler."
+  ],
+  [
+   "Sets up an Exchange Web Services account for a macOS user, on the user channel. It creates the kind of account this process syncs. Apple's page does not name the process.",
+   "Sets up an Exchange Web Services account, the kind this process syncs, for a macOS user on the user channel. Apple's page does not name the process."
+  ],
+  [
+   "A user narrows the memory growth on macOS 13.4.1 to calendar sync of one Exchange account.",
+   "A user narrows the macOS 13.4.1 memory growth to calendar sync of one Exchange account."
+  ],
+  [
+   "Lists symptoms of a stuck sync and which other steps did not help. The author's version label is unclear.",
+   "Lists stuck-sync symptoms and steps that did not help. The author's version label is unclear."
+  ],
+  [
+   "Report from macOS 14.0 of high CPU use shared with the Notes helper. It has no answer.",
+   "Unanswered macOS 14.0 report of high CPU use shared with the Notes helper."
+  ],
+  [
+   "First-hand account of switching Calendars off and on, including what happens when the calendars vanish.",
+   "First-hand account of switching Calendars off and on, including when the calendars vanish."
+  ]
+ ]
+}

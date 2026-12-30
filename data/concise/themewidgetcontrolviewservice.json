@@ -1,0 +1,49 @@
+{
+ "slug": "themewidgetcontrolviewservice",
+ "pairs": [
+  [
+   "AppKit helper that appears to draw system window controls for apps, including the green button's tiling menu and the button in the window-sharing indicator.",
+   "AppKit helper that appears to draw system window controls, including the green button's tiling menu and the window-sharing indicator's button."
+  ],
+  [
+   "It is an XPC service inside AppKit, so it runs outside the app whose window it serves. One developer's analysis says AppKit sends the green button's tiling menu items to an XPC service, which draws them and returns the choice. Another developer found that it hosts the only button in the small indicator macOS adds to an app during a ScreenCaptureKit window-sharing session. Its private ScreenCaptureKit and window mirroring entitlements fit that second job.",
+   "One developer's analysis says AppKit sends the tiling menu items to an XPC service, which draws them and returns the choice. Another developer found that it hosts the only button in the indicator macOS adds to an app during a ScreenCaptureKit window-sharing session, which fits its private ScreenCaptureKit and window mirroring entitlements."
+  ],
+  [
+   "A June 2024 mailing list post already shows it in Activity Monitor. An earlier crash report in that thread came from macOS 14.5, before macOS Sequoia added the tiling menu.",
+   "A June 2024 mailing list post shows it in Activity Monitor, and an earlier crash report in that thread came from macOS 14.5, before macOS Sequoia added the tiling menu."
+  ],
+  [
+   "Activity Monitor can show it with an app's name in parentheses, for example ThemeWidgetControlViewService (Gnucash). One developer saw several of its views live on the same desktop.",
+   "Activity Monitor can add an app's name, as in ThemeWidgetControlViewService (Gnucash). One developer saw several of its views live on one desktop."
+  ],
+  [
+   "The tiling menu on the green window button probably does not appear.",
+   "The green button's tiling menu probably does not appear."
+  ],
+  [
+   "The button in the window-sharing indicator probably does not appear or respond.",
+   "The sharing indicator's button probably does not appear or respond."
+  ],
+  [
+   "Shows how the window-sharing indicator looks in window lists and how it was traced to this service.",
+   "Shows the sharing indicator in window lists and how it was traced to this service."
+  ],
+  [
+   "Test on macOS 26.1 that tells the sharing indicator apart from the service's other views.",
+   "Test on macOS 26.1 that tells the sharing indicator from the service's other views."
+  ],
+  [
+   "In Chinese. Explains how the green button menu passes between the app and the XPC service.",
+   "In Chinese. Explains how the green button menu passes between app and XPC service."
+  ],
+  [
+   "For developers: UI tests that use tap() fail on macOS 27 and leave this service's placeholder in the tree.",
+   "For developers: UI tests using tap() fail on macOS 27 and leave this service's placeholder in the tree."
+  ],
+  [
+   "Early sighting of the process beside a frozen app. It does not blame the service.",
+   "Early sighting beside a frozen app, without blaming the service."
+  ]
+ ]
+}

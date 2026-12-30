@@ -1,0 +1,37 @@
+{
+ "slug": "newstodayintents",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles the configurable options of Apple News widgets, such as which topic a Topic widget shows. It is an extension inside the News app.",
+ "summary_basis": "inferred",
+ "role": "The process is an app extension stored in the PlugIns folder of News.app. Its signing identifier is com.apple.news.widgetintents, and it links Apple's Intents framework and several private News frameworks. It runs in the app sandbox, and its entitlements allow outgoing network connections and iCloud access. No Apple page found describes it by name, so its exact job is not confirmed.",
+ "features": [
+  "Apple News",
+  "News widgets on the desktop and in Notification Center"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it keeps appearing and you do not use News widgets, Control-click each News widget in Notification Center and choose Remove Widget. For desktop widgets, click the wallpaper, choose Edit Widgets, then click Remove.",
+   "risk": "You lose the widget and its chosen topic. The link between this process and the widgets is inferred, so it may still run.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/108996"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Choosing or changing the topic of a News Topic widget would probably fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing connections, iCloud (CloudKit) and push notifications. The servers it contacts are not documented in the sources found.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

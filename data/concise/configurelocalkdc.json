@@ -1,0 +1,49 @@
+{
+ "slug": "configurelocalkdc",
+ "pairs": [
+  [
+   "Creates the Mac's Local KDC, a small built-in Kerberos server, and sets up the service principals that local sharing services use for sign-in.",
+   "Creates the Mac's Local KDC, a small built-in Kerberos server, and the service principals local sharing services use for sign-in."
+  ],
+  [
+   "The Local KDC (LKDC) handles Kerberos sign-in between Macs without a company directory server. Apple's man page calls this tool a non-destructive script that can be run multiple times. It refers to the System keychain, the KDC configuration, and the AFP and SMB server settings. launchd runs it as root.",
+   "The Local KDC (LKDC) handles Kerberos sign-in between Macs without a company directory server. launchd runs this script as root, and Apple's man page says it can be run multiple times."
+  ],
+  [
+   "The man page calls it non-destructive. The advice was written for 10.13.1 only, and one admin on Jamf's forum said it did not help.",
+   "Non-destructive, per the man page. Advice was for 10.13.1 only; one admin on Jamf's forum said it did not help."
+  ],
+  [
+   "This destroys the Mac's local Kerberos database and certificate. It was reported for Mac OS X 10.5 and 10.6 only. Try it on a test machine or image first.",
+   "Destroys the local Kerberos database and certificate. Reported for Mac OS X 10.5 and 10.6 only. Try on a test machine or image first."
+  ],
+  [
+   "KDC configuration. The tool refers to it but does not own it.",
+   "KDC configuration, referenced but not owned by the tool."
+  ],
+  [
+   "System keychain. The tool refers to it but does not own it.",
+   "System keychain, referenced but not owned by the tool."
+  ],
+  [
+   "Shows how cloned images copy the LKDC identity, and how admins created a new one on 10.5 and 10.6.",
+   "Shows how cloned images copy the LKDC identity and how admins created a new one on 10.5 and 10.6."
+  ],
+  [
+   "Repeats Apple's repair steps and notes the revised security update that followed.",
+   "Repeats Apple's repair steps and notes the later revised security update."
+  ],
+  [
+   "Explains with command output how SMB logins use the Local KDC. It does not name this tool.",
+   "Shows with command output how SMB logins use the Local KDC, without naming this tool."
+  ],
+  [
+   "Collects older references on the Local KDC and the services that used it.",
+   "Collects older references on the Local KDC and services that used it."
+  ],
+  [
+   "Says the repair applied only to 10.13.1. A commenter reports that a later patch fixed File Sharing.",
+   "Says the repair applied only to 10.13.1; a commenter reports a later patch fixed File Sharing."
+  ]
+ ]
+}

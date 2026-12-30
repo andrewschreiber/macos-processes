@@ -1,0 +1,29 @@
+{
+ "slug": "com.apple.accessibility.mediaaccessibilityd",
+ "pairs": [
+  [
+   "Handles access to media accessibility preferences, according to a 2017 WebKit bug report. Apps and web pages use these preferences for things such as caption style.",
+   "Handles access to media accessibility preferences, such as caption style, for apps and web pages, per a 2017 WebKit bug report."
+  ],
+  [
+   "Its program is packaged as an XPC bundle inside Apple's MediaAccessibility framework. However, a 2021 WebKit bug report says the service is not an XPC service. Apple says that framework tells apps about systemwide accessibility settings for videos, songs and images, such as caption appearance. A WebKit engineer wrote in 2017 that all preference access for media accessibility goes through this service. Apple's public framework page does not mention the process itself.",
+   "Its program is an XPC bundle inside Apple's MediaAccessibility framework, which covers videos, songs and images, but a 2021 WebKit bug report says the service is not an XPC service. A WebKit engineer wrote in 2017 that all preference access for media accessibility goes through it; Apple's public framework page does not mention the process."
+  ],
+  [
+   "A WebKit bug report from November 2017 already describes the service. In February 2020, WebKit engineers discussed its entry in the macOS sandbox rules for web content.",
+   "A November 2017 WebKit bug report already describes it, and in February 2020 WebKit engineers discussed its entry in the macOS sandbox rules for web content."
+  ],
+  [
+   "States the role of the service and why web content does not need to read these preferences directly.",
+   "States the service's role and why web content need not read these preferences directly."
+  ],
+  [
+   "Shows how WebKit engineers handled sandbox access to this service.",
+   "Shows how WebKit engineers handled its sandbox access."
+  ],
+  [
+   "Reports that WebKit's sandbox rules listed the service under the wrong type.",
+   "Reports that WebKit's sandbox rules listed it under the wrong type."
+  ]
+ ]
+}

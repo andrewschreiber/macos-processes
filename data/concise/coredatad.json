@@ -1,0 +1,41 @@
+{
+ "slug": "coredatad",
+ "pairs": [
+  [
+   "Handles iCloud (CloudKit) syncing for apps that store their data with Apple's Core Data framework.",
+   "Handles iCloud (CloudKit) syncing for apps that store data with Apple's Core Data framework."
+  ],
+  [
+   "coredatad schedules CloudKit operations on behalf of clients of NSPersistentCloudKitContainer and its associated APIs. It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.coredatad.cloudkit. Its man page says that users should not launch it manually. Apple's technote on this kind of sync does not name coredatad, but it names dasd (timing), apsd (push notifications) and cloudd (data transfer) as services involved.",
+   "A launchd agent for the logged-in user, it offers the Mach service com.apple.coredatad.cloudkit, and its man page says users should not launch it manually. Apple's technote on this kind of sync does not name coredatad, but names dasd (timing), apsd (push notifications) and cloudd (data transfer) as involved."
+  ],
+  [
+   "The man page says coredatad first appeared in macOS 10.15 and iOS 13.",
+   "First appeared in macOS 10.15 and iOS 13, per its man page."
+  ],
+  [
+   "Late sync alone does not prove a fault. Apple says that when data syncs but not immediately, the system most likely deferred it on purpose. Rate limit throttles can last for hours and then clear on their own.",
+   "Late sync alone does not prove a fault: Apple says the system most likely deferred it on purpose. Rate limit throttles can last for hours, then clear on their own."
+  ],
+  [
+   "Its work involves Apple's CloudKit service. Its entitlements also cover Apple push notifications. Apple says the sync API it serves relies on cloudd to move the data, so the traffic probably appears under cloudd. No source lists hosts for coredatad itself.",
+   "It works with Apple's CloudKit service and has entitlements for Apple push notifications. Apple says the sync API it serves relies on cloudd to move data, so traffic probably appears under cloudd. No source lists hosts for coredatad itself."
+  ],
+  [
+   "Probably when a client of NSPersistentCloudKitContainer has many changes to sync. Apple says this API exports every change in the local store to CloudKit, but does not say how much of that work coredatad does.",
+   "Probably when a client of NSPersistentCloudKitContainer has many changes to sync. Apple says this API exports every local store change to CloudKit, but not how much of that work coredatad does."
+  ],
+  [
+   "Probably iCloud sync stalls for the clients that rely on coredatad to schedule their CloudKit operations. No source lists which apps these are.",
+   "Probably iCloud sync stalls for clients that rely on coredatad to schedule CloudKit operations. No source lists these apps."
+  ],
+  [
+   "Shows how to trace each sync step in the logs and spot system throttles. Does not name coredatad.",
+   "Shows how to trace sync steps in the logs and spot system throttles. Does not name coredatad."
+  ],
+  [
+   "Explains common sync errors, CloudKit limits and fixes for app developers. Does not name coredatad.",
+   "Explains common sync errors, CloudKit limits and developer fixes. Does not name coredatad."
+  ]
+ ]
+}

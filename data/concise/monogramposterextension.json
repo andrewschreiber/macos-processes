@@ -1,0 +1,37 @@
+{
+ "slug": "monogramposterextension",
+ "pairs": [
+  [
+   "Probably draws the monogram style of Contact Poster, the full-size contact image built from a person's initials, for Contacts and other apps that show it.",
+   "Probably draws the monogram Contact Poster, the full-size contact image built from a person's initials, for Contacts and other apps."
+  ],
+  [
+   "It is an app extension inside Apple's ContactsUI framework, in the iOSSupport part of the system. Its entitlements mark it as a PosterKit provider, and it runs in the app sandbox. It links MonogramPoster, SwiftUI and Metal, which fits drawing work. No launchd job was found for it, so another process probably starts it on demand.",
+   "This sandboxed app extension in Apple's ContactsUI framework, under iOSSupport, has PosterKit provider entitlements and links MonogramPoster, SwiftUI and Metal. No launchd job was found, so another process probably starts it on demand."
+  ],
+  [
+   "A forum post from October 2023 names it in connection with Xcode 15. A user-made list of macOS 26 extensions includes com.apple.ContactsUI.MonogramPosterExtension, version 1.0. When it first appeared in macOS is not known.",
+   "An October 2023 forum post names it in connection with Xcode 15. A user-made list of macOS 26 extensions includes com.apple.ContactsUI.MonogramPosterExtension, version 1.0. Its first macOS version is not known."
+  ],
+  [
+   "Xcode 15 and 15.1 beta 1: a developer reported that poster extensions, this one included, kept using CPU until killed. The thread is about Simulator and previews, not the Mac's own copy.",
+   "Xcode 15 and 15.1 beta 1: a developer reported that poster extensions, including this one, used CPU until killed, in Simulator and previews, not the Mac's own copy."
+  ],
+  [
+   "If the busy copy belongs to an iOS 17 Simulator, use Xcode 15.1 or later with an iOS 17.2 or later runtime. An Apple engineer said the thread's problem is fixed there.",
+   "For a busy copy from an iOS 17 Simulator, use Xcode 15.1 or later with an iOS 17.2 or later runtime, where an Apple engineer said the thread's problem is fixed."
+  ],
+  [
+   "Tests move to a newer iOS runtime. The Apple reply does not name the poster extensions, so this may not cover every case.",
+   "Tests move to a newer iOS runtime. May not cover every case, as the Apple reply does not name the poster extensions."
+  ],
+  [
+   "Developers describe runaway poster extensions with Xcode 15, and an Apple engineer names the release with the fix.",
+   "Developers describe runaway poster extensions, and an Apple engineer names the fixed release."
+  ],
+  [
+   "Lists the extension identifier and version among other macOS 26 extensions.",
+   "Lists the extension's identifier and version."
+  ]
+ ]
+}

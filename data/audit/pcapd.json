@@ -1,0 +1,35 @@
+{
+ "slug": "pcapd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple support document on iOS diagnostic capabilities\" (2023-08-25) is about this process (score 1/2). Apple's own description of the iOS service with the same name, including its trust and USB limits. Not about the Mac. Quote: pcapd supports diagnostic packet capture from an iOS device to a trusted computer.",
+   "url": "https://support.apple.com/en-euro/100796",
+   "verdict": "supported",
+   "why": "The page contains the exact quote, is dated Aug 25, 2023, and states the trust requirement and the USB-only limit since iOS 8. pcapd is one of three iOS services it covers. The description says it is not about the Mac.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"idevice 0.1.58: pcapd.rs source\" (null) is about this process (score 2/2). Third-party client code for the iOS service. Shows that each captured packet carries a process ID and process name. Quote: Client for interacting with the pcapd service on the device.",
+   "url": "https://docs.rs/crate/idevice/0.1.58/source/src/services/pcapd.rs",
+   "verdict": "supported",
+   "why": "The quote is present as a doc comment. The DevicePacket struct has pid and comm fields, plus epid and ecomm, so each packet carries a process ID and name. The file is only about the iOS pcapd service, not the Mac binary, so the score is 1 rather than 2.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

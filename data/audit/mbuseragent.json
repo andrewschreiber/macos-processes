@@ -1,0 +1,74 @@
+{
+ "slug": "mbuseragent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Setup Assistant would probably be unable to apply some or all of its settings to the user account being set up.",
+   "url": "https://unix.com/man-page/mojave/8/mbuseragent/",
+   "verdict": "supported",
+   "why": "The man page says Setup Assistant uses mbuseragent, which runs as the target user in order to configure that user. The claim builds on that fact and is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.SetupAssistant.managed: SkipCloudSetup: Skips the Apple Account step in Setup Assistant, the app this helper serves. Apple does not say how it affects the helper itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md",
+   "verdict": "supported",
+   "why": "The cited .md page confirms the payload type but shows the key only in its profile example. Apple's JSON data for the same documentation page says: If true, the system skips the Apple Account setup pane. That data also marks the key deprecated as of macOS 15, which the claim does not mention. No mention of the helper was seen.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.SetupAssistant.managed: SkipTouchIDSetup: Skips the Touch ID step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md",
+   "verdict": "supported",
+   "why": "The cited .md page confirms the payload type but shows the key only in its profile example. Apple's JSON data for the same documentation page says: If true, the system skips the Touch ID setup pane. That data also marks the key deprecated as of macOS 15, which the claim does not mention. No mention of the helper was seen.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.SetupAssistant.managed: SkipSiriSetup: Skips the Siri step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md",
+   "verdict": "supported",
+   "why": "The cited .md page confirms the payload type but shows the key only in its profile example. Apple's JSON data for the same documentation page says: If true, the system skips the Siri setup pane. That data also marks the key deprecated as of macOS 15, which the claim does not mention. No mention of the helper was seen.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mbuseragent(8) man page, macOS Mojave\" (null) is about this process (score 2/2). Online copy of Apple's short man page, from the Mojave set. Quote: mbuseragent is used by the Setup Assistant application and runs as the target user in order to configure that user.",
+   "url": "https://unix.com/man-page/mojave/8/mbuseragent/",
+   "verdict": "supported",
+   "why": "The page is the mbuseragent section 8 man page in the Mojave set. The quoted sentence appears on it, and the description is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

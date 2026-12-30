@@ -1,0 +1,108 @@
+{
+ "slug": "lskdd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles FairPlay Streaming keys, which copy-protected streams need for playback, according to developers who have examined it. Apple does not describe it publicly.",
+ "summary_basis": "reported",
+ "role": "It is a system daemon in Apple's private CoreLSKD framework and runs as the hidden user _fpsd. Its entitlements cover FairPlay, the keystore and device activation. A WebKit bug report from 2020 groups it with media-related services that web content could reach. Developers porting macOS to other hardware report that Apple's HLS streaming player also asks for it, even for some streams without copy protection.",
+ "features": [
+  "Copy-protected video streaming in Safari",
+  "Apple Music streaming over HLS",
+  "HLS video playback"
+ ],
+ "busy": [
+  {
+   "trigger": "On non-Apple hardware it can exit with code 92 right after each start. launchd then starts it again about every 10 seconds, and one user saw a short stutter each time.",
+   "basis": "reported",
+   "source_url": "https://github.com/Cam396/ProjectMalum/issues/45"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To check for a restart loop, run: sudo launchctl print system/com.apple.lskdd. Look at the number of runs and the last exit code. One affected machine showed 209 runs and exit code 92.",
+   "risk": "None. The command only reads the job's state.",
+   "basis": "reported",
+   "source_url": "https://github.com/Cam396/ProjectMalum/issues/45"
+  },
+  {
+   "step": "On non-Apple hardware with the exit code 92 loop, one user turned off the com.apple.lskdd job with launchctl, and the stutter stopped. To undo it, run: sudo launchctl enable system/com.apple.lskdd, then reboot.",
+   "risk": "Copy-protected streaming should not work with the job off. The user did not test it. This was reported on a Raspberry Pi 5, not on a Mac.",
+   "basis": "reported",
+   "source_url": "https://github.com/Cam396/ProjectMalum/issues/45"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Copy-protected streaming that needs FairPlay keys.",
+   "basis": "reported",
+   "source_url": "https://github.com/Cam396/ProjectMalum/issues/45"
+  },
+  {
+   "what": "Apple Music streaming can stall at 0:00 when lskdd cannot get a key request made. This was seen on non-Apple hardware where the device activation service was turned off.",
+   "basis": "reported",
+   "source_url": "https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It existed by November 2020, when a WebKit change adjusted how the Mac web content process gets access to com.apple.lskdd.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/Cam396/ProjectMalum/issues/45",
+   "title": "lskdd (FairPlay) fails and restarts every 10 seconds, causing a small stutter each time",
+   "site": "GitHub",
+   "date": "2026-12-22",
+   "adds": "Matches the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step.",
+   "quote": "It exits with code 92 about 300 ms after every start.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053",
+   "title": "image: disable Apple Music HLS streaming via noHLS preference",
+   "site": "GitHub",
+   "date": "2026-12-28",
+   "adds": "Traces an Apple Music stall through lskdd to the device activation service, with error codes.",
+   "quote": "lskdd, which requests SDCRT hardware attestation from com.apple.mobileactivationd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=218920",
+   "title": "[macOS] Issue sandbox extension to the WebContent process for com.apple.lskdd",
+   "site": "WebKit Bugzilla",
+   "date": "2020-11-13",
+   "adds": "Shows that WebKit treats it as a media service and planned to limit web content's access to it.",
+   "quote": "When we enable GPU Process for media, we plan to deny access to lskdd and the other media related mach services.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/tiann/iDroid/pull/2733",
+   "title": "fwprep: disable com.apple.lskdd so HLS does not wedge mediaplaybackd",
+   "site": "GitHub",
+   "date": "2026-12-16",
+   "adds": "Describes the same exit code 92 loop on Android hardware and how it stalls ordinary HLS video.",
+   "quote": "It exits with status 92 in a 1 s crash loop",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

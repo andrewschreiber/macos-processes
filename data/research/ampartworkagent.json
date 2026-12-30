@@ -1,0 +1,123 @@
+{
+ "slug": "ampartworkagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the artwork for your media library, such as album covers. It serves the Music app, the TV app, and iPhone, iPad and iPod syncing.",
+ "summary_basis": "documented",
+ "role": "It is a per-user agent, so each logged-in user has their own copy. launchd manages it, and other processes reach it through the Mach service com.apple.amp.artworkd. Apple's man page says it has no configuration options and that users should not run it by hand. It runs in the app sandbox.",
+ "features": [
+  "Music",
+  "TV",
+  "iPhone, iPad and iPod syncing",
+  "Album artwork"
+ ],
+ "busy": [
+  {
+   "trigger": "The artwork cache is being filled again after a reset or a new library. One user with a Catalina-era Mac saw this take about 8 hours.",
+   "basis": "reported",
+   "source_url": "https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/"
+  },
+  {
+   "trigger": "It gets stuck on some library items. One Catalina user saw thousands of repeated log messages, including \"Failed to find the SourceInfo for UUID\", with high CPU use while nothing played.",
+   "basis": "reported",
+   "source_url": "https://125px.com/articles/computer/macos-catalina-and-music/"
+  },
+  {
+   "trigger": "Heavy disk writes. One forum user reported 130 GB written in a day, with no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/ampartworkagent-is-eating-up-cpu.2284378/"
+  },
+  {
+   "trigger": "Access to external drives. A utility developer says this agent and AMPLibraryAgent seek on external drives and can keep them in use.",
+   "basis": "reported",
+   "source_url": "https://strawberrysw.com/ampunplugged/"
+  }
+ ],
+ "normal": "One user saw hours of work while the artwork cache refilled, and it then settled. Another saw the same log messages repeat thousands of times while no music played, which was a fault in the library.",
+ "fixes": [
+  {
+   "step": "In Music, choose Music > Settings > Advanced and turn off \"Automatically update artwork for imported songs\".",
+   "risk": "Music stops downloading artist images and album covers for imported songs. One user found that this alone did not stop the high CPU use.",
+   "basis": "reported",
+   "source_url": "https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/"
+  },
+  {
+   "step": "Export the library from Music as an XML file, hold Option while opening Music to create a new library, then import the XML file. This stopped the loop for one Catalina user.",
+   "risk": "The new library may lose details such as original import dates. Back up the old library and the music files first.",
+   "basis": "reported",
+   "source_url": "https://125px.com/articles/computer/macos-catalina-and-music/"
+  },
+  {
+   "step": "Quit Music, then empty the agent's Documents folder in its container so that the artwork cache is built again. The source did this together with a new library.",
+   "risk": "Covers can be missing for hours, and the rebuild is itself heavy work. Back up first. The source also empties the Music folder, which deletes local music.",
+   "basis": "reported",
+   "source_url": "https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/"
+  }
+ ],
+ "setting": "Music > Settings > Advanced > \"Automatically update artwork for imported songs\". This turns off only artwork downloads for imported songs. It does not turn off the agent.",
+ "breaks": [
+  {
+   "what": "Artwork in Music and TV would probably be missing or stop updating.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Artwork would probably not be copied when you sync an iPhone, iPad or iPod.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.AMPArtworkAgent/Data/Documents",
+   "note": "The artwork cache. One user reports that it filled again after its contents were deleted.",
+   "source_url": "https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/"
+  }
+ ],
+ "network": "Its entitlements allow outgoing connections. It probably downloads artwork from Apple's media services. No source found lists the servers that it contacts.",
+ "mdm": [],
+ "history": "Its man page is dated December 6, 2018. The user reports found for this entry start with macOS Catalina in 2020.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://125px.com/articles/computer/macos-catalina-and-music/",
+   "title": "macOS catalina and music",
+   "site": "125px.com",
+   "date": "2020-05-26",
+   "adds": "Step-by-step diagnosis with log messages, failed attempts, and the library export and import that worked.",
+   "quote": "Music was using quite a bit of CPU even while not playing, but so was AMPArtworkAgent.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/",
+   "title": "AMPArtwork Agent 100% CPU Usage in Mac OS Catalina",
+   "site": "johnlarge.co.uk",
+   "date": "2020-07-14",
+   "adds": "Full reset procedure with backup warnings. One commenter says it also worked after upgrading to Big Sur.",
+   "quote": "AMPArtwork Agent 100% CPU Usage in Mac OS Catalina",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://strawberrysw.com/ampunplugged/",
+   "title": "AMPUnplugged",
+   "site": "strawberrysw.com",
+   "date": null,
+   "adds": "Developer's product page describing external drives that stay busy or fail to eject. It lists no risks.",
+   "quote": "Stop AMPArtworkAgent and AMPLibraryAgent from hammering external drives.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

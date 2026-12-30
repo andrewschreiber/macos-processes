@@ -1,0 +1,59 @@
+{
+ "slug": "betaenrollmentagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Sets and reads the Mac's beta enrollment, meaning whether it is signed up for Apple's prerelease macOS updates and which beta program it follows.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a background user agent for Seeding.framework, Apple's private framework for beta programs. launchd runs it as the logged-in user, and other software reaches it through the Mach service com.apple.seeding.client. Its entitlements cover Apple Account access, software update preferences and outgoing network connections. The man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Beta Updates in System Settings > General > Software Update",
+  "Apple Beta Software Program",
+  "AppleSeed for IT",
+  "Apple Account"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Software Update settings check which beta programs are available, or when you change the Beta Updates choice.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably when a device management service offers, requires or removes a beta program on the Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > General > Software Update > Beta Updates: Off. Apple says this option appears only if you are enrolled in the Apple Beta Software Program. It stops beta updates, but is not documented to stop this agent.",
+ "breaks": [
+  {
+   "what": "Probably the Mac could not read or change its beta enrollment, so the Beta Updates choice in Software Update may be missing or fail.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple lists bpapi.apple.com on port 443 as the host that enrolls devices in beta updates (support.apple.com/en-us/101555). Apple does not name the process that connects to it. This agent has the network client entitlement, so it is a probable source of that traffic.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.softwareupdate.settings: Beta.ProgramEnrollment",
+   "effect": "Allowed lets users enroll with their own account. AlwaysOn limits them to programs the organization supplies. AlwaysOff blocks enrollment and removes any existing one. Requires a supervised Mac.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  },
+  {
+   "key": "com.apple.configuration.softwareupdate.settings: Beta.OfferPrograms",
+   "effect": "Lists beta programs, each with an organization token, that users may choose to join. It also works on unsupervised devices.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  },
+  {
+   "key": "com.apple.configuration.softwareupdate.settings: Beta.RequireProgram",
+   "effect": "Enrolls the Mac in one beta program automatically when ProgramEnrollment is AlwaysOn. Requires a supervised Mac.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  }
+ ],
+ "history": "No source found says when this agent first appeared. Its man page is dated October 21, 2024. Mr. Macintosh reported in May 2023 that from macOS 13.4, the seedutil command can no longer enroll a Mac in betas, and that enrollment needs an Apple Account tied to a beta program.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

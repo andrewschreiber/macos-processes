@@ -1,0 +1,41 @@
+{
+ "slug": "com.apple.hiservices-xpcservice",
+ "pairs": [
+  [
+   "Helper service of Apple's HIServices framework. It carries out small requests for apps, such as reading preferences, revealing files in Finder and handling Caps Lock state.",
+   "Helper of Apple's HIServices framework that handles small app requests, such as reading preferences, revealing files in Finder and Caps Lock state."
+  ],
+  [
+   "It is an XPC service inside the ApplicationServices framework. A 2026 analysis of macOS 26.4 found that each request names an operation, and the service runs the matching method. The operations listed there also include sending Apple events to system processes and setting the network location. WebKit developers noted in 2020 that a call used by accessibility Zoom to follow the text selection needed this service.",
+   "This XPC service sits inside the ApplicationServices framework and runs the method named in each request, according to a 2026 analysis of macOS 26.4. Listed operations also include sending Apple events to system processes and setting the network location."
+  ],
+  [
+   "Users often see it marked Not Responding in Activity Monitor, some of them after sleep. An Apple engineer said a real hang needs investigation by Apple. He added that its open time zone and ICU data files do not show where it hung.",
+   "Users often see it marked Not Responding in Activity Monitor, some after sleep. An Apple engineer said a real hang needs investigation by Apple, and that its open time zone and ICU data files do not show where it hung."
+  ],
+  [
+   "If it shows Not Responding, use Activity Monitor to create a spindump of the process. It gives a rough idea of where the process is stuck.",
+   "If it shows Not Responding, create a spindump of it in Activity Monitor to get a rough idea of where it is stuck."
+  ],
+  [
+   "It only collects data and does not end the hang. The report can reveal which apps and processes are running.",
+   "Does not end the hang; the report can reveal running apps and processes."
+  ],
+  [
+   "Note the time of the hang, trigger a sysdiagnose, and attach it to a bug report to Apple. An Apple engineer recommended this in the developer forums.",
+   "Note the time of the hang, trigger a sysdiagnose, and attach it to a bug report to Apple, as an Apple engineer recommended in the developer forums."
+  ],
+  [
+   "It does not fix the hang. A sysdiagnose is large and can contain private data, such as file names and network details.",
+   "Does not fix the hang; the file is large and can contain private data, such as file names and network details."
+  ],
+  [
+   "Shows how the service handles requests, with its operations and entitlements on macOS 26.4.",
+   "Shows request handling, operations and entitlements on macOS 26.4."
+  ],
+  [
+   "Long thread about the hang, with a reply from an Apple engineer on how to diagnose and report it.",
+   "Long thread about the hang, with an Apple engineer's advice on diagnosing and reporting it."
+  ]
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "parsecd",
+ "pairs": [
+  [
+   "Fetches and manages the data behind Siri Suggestions, Spotlight Suggestions, Safari Suggestions, Lookup, #images and Apple News article search.",
+   "Manages the data behind Siri, Spotlight and Safari Suggestions, Lookup, #images and Apple News article search."
+  ],
+  [
+   "parsecd is Apple's support daemon for Siri Search. It runs as a launchd agent for the logged-in user, and its program file is inside the private CoreParsec framework. Apple's man page says it has no configuration options and that users should not run it manually. It is not part of the Parsec remote desktop app.",
+   "It is a launchd agent for the logged-in user, inside the private CoreParsec framework, and unrelated to the Parsec remote desktop app. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "The man page shipped with macOS Mojave is dated November 2, 2016 and names only Siri Suggestions. The current page, dated July 12, 2020, also names Spotlight Suggestions, Safari Suggestions, Lookup, #images and Apple News.",
+   "The macOS Mojave man page, dated November 2, 2016, names only Siri Suggestions; the current one, dated July 12, 2020, names the other features too."
+  ],
+  [
+   "Probably connects to *.smoot.apple.com on TCP port 443. Apple lists those hosts for search services, including Siri, Spotlight, Lookup, Safari, News, Messages and Music, but does not name parsecd there.",
+   "Probably connects to *.smoot.apple.com on TCP port 443. Apple lists those hosts for search services, including Siri, Spotlight, Lookup, Safari, News, Messages and Music, without naming parsecd."
+  ],
+  [
+   "Probably searches in Spotlight, Safari or Lookup, because suggestions for them come from Apple's search servers.",
+   "Probably searches in Spotlight, Safari or Lookup, which get suggestions from Apple's servers."
+  ],
+  [
+   "On macOS 10.14, users reported CPU spikes of 60% or more. One of them saw the spikes return only when Safari was opened again.",
+   "On macOS 10.14, users reported CPU spikes of 60% or more; for one, they returned only when Safari was reopened."
+  ],
+  [
+   "If CPU use climbs while Safari is open, open Safari > Settings > Search and deselect Include Safari Suggestions. Then see if parsecd calms down.",
+   "If CPU use climbs while Safari is open, deselect Safari > Settings > Search > Include Safari Suggestions, then check parsecd again."
+  ],
+  [
+   "Safari no longer shows Safari Suggestions as you type. That this lowers parsecd's CPU use is an inference, not a confirmed fix.",
+   "Safari Suggestions no longer appear. Lower CPU use is an inference, not a confirmed fix."
+  ],
+  [
+   "If CPU use climbs during Spotlight searches, open System Settings > Spotlight and turn off Show Related Content.",
+   "If CPU use climbs during Spotlight searches, turn off System Settings > Spotlight > Show Related Content."
+  ],
+  [
+   "Partner content disappears from searches and Lookup. The effect on parsecd's CPU use is not confirmed.",
+   "Searches and Lookup lose partner content. The effect on CPU use is not confirmed."
+  ],
+  [
+   "Probably online suggestions in Spotlight, Safari and Siri, since parsecd manages their access and data.",
+   "Probably online suggestions in Spotlight, Safari and Siri."
+  ],
+  [
+   "Probably Lookup results, #images search and Apple News article search.",
+   "Probably Lookup, #images search and Apple News article search."
+  ],
+  [
+   "If false, the system disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11.",
+   "False disables Spotlight Internet search results in Siri Suggestions. Available since macOS 10.11."
+  ],
+  [
+   "If false, the system disables definition lookup. Available since macOS 10.11, deprecated in 26.4 in favor of the declarative keyboard settings configuration.",
+   "False disables definition lookup. Available since macOS 10.11, deprecated in 26.4 in favor of the declarative keyboard settings configuration."
+  ],
+  [
+   "If false, the system disables Siri. Available since macOS 14.0, deprecated in 26.4 in favor of the declarative Siri settings configuration.",
+   "False disables Siri. Available since macOS 14.0, deprecated in 26.4 in favor of the declarative Siri settings configuration."
+  ],
+  [
+   "Admins trace repeated keychain prompts on High Sierra. One workaround opens a keychain item to all programs, which weakens its protection.",
+   "Admins trace repeated keychain prompts on High Sierra. One workaround weakens a keychain item's protection by opening it to all programs."
+  ],
+  [
+   "Users compare high CPU use on macOS 10.14 and link it to Safari.",
+   "Users link high CPU use on macOS 10.14 to Safari."
+  ],
+  [
+   "One user lists the Apple daemons, parsecd included, that they blocked from the internet.",
+   "One user lists the Apple daemons they blocked from the internet, including parsecd."
+  ]
+ ]
+}

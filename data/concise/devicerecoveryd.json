@@ -1,0 +1,17 @@
+{
+ "slug": "devicerecoveryd",
+ "pairs": [
+  [
+   "It is a launchd daemon that runs as root and offers three Mach services: DeviceRecoveryService, DeviceRecoveryEnvironmentService and DeviceRecoveryOverrideService. Its entitlements cover system NVRAM, the Update volume, MobileAsset downloads and submitting diagnostic logs. That fits what Apple says about Recovery Assistant, which needs the internet, tries to fix startup issues and can send diagnostic data to Apple. The link between the two is an inference, because no source found names this process.",
+   "This root launchd daemon offers three Mach services (DeviceRecoveryService, DeviceRecoveryEnvironmentService and DeviceRecoveryOverrideService) and has entitlements for system NVRAM and the Update volume. The link to Recovery Assistant, which Apple says can send diagnostic data to Apple, is an inference, because no source found names this process."
+  ],
+  [
+   "Its own connections are not documented. Its entitlements suggest that it can request MobileAsset downloads and submit diagnostic logs. Apple says Recovery Assistant, the probable related feature, needs internet access.",
+   "Its connections are not documented, but its entitlements suggest it can request MobileAsset downloads and submit diagnostic logs. Apple says Recovery Assistant needs internet access."
+  ],
+  [
+   "Probably Recovery Assistant's automatic diagnosis and repair of startup problems. No source confirms this.",
+   "Probably Recovery Assistant's automatic diagnosis and repair of startup problems (not confirmed)."
+  ]
+ ]
+}

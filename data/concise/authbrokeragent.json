@@ -1,0 +1,57 @@
+{
+ "slug": "authbrokeragent",
+ "pairs": [
+  [
+   "Manages user names and passwords for HTTP and HTTPS proxies, so apps that use Apple's networking code can sign in to a proxy that requires a password.",
+   "Manages user names and passwords for HTTP and HTTPS proxies, so apps using Apple's networking code can sign in."
+  ],
+  [
+   "Apple's man page calls it the proxy credential daemon and says it has no configuration options and should not be run manually. It is part of the CFNetwork framework and runs as a launchd agent for the logged-in user. A WebKit engineer described it in 2011 as the CFNetwork agent that provides access to proxy credentials, so that WebKit does not have to retrieve or store them itself. Logs posted by a developer show it prompting the user, or returning no credential after the prompt was dismissed.",
+   "Apple's man page calls it the proxy credential daemon, with no configuration options, and says not to run it manually. It runs as a launchd agent for the logged-in user, and logs posted by a developer show it prompting the user, or returning no credential after the prompt was dismissed."
+  ],
+  [
+   "A WebKit bug from November 2011 describes the agent as part of CFNetwork in Mac OS X Lion (10.7). WebKit's web process was changed to use it that month.",
+   "A November 2011 WebKit bug describes it as part of CFNetwork in Mac OS X Lion (10.7); WebKit's web process began using it that month."
+  ],
+  [
+   "System Settings > Network > (network service) > Details > Proxies: turn off the proxy options. This turns off proxy use for that network service, not the agent itself.",
+   "System Settings > Network > (network service) > Details > Proxies: turn off the proxy options. This stops proxy use for that service, not the agent."
+  ],
+  [
+   "If you no longer need a proxy, turn it off in System Settings > Network > your network service > Details > Proxies. A reply in an Apple Community thread says the process is only associated with proxies.",
+   "If you no longer need a proxy, turn it off in System Settings > Network > your network service > Details > Proxies. An Apple Community reply says the process is only associated with proxies."
+  ],
+  [
+   "On a network that requires the proxy, web access and other traffic can fail. A managed Mac may have the proxy set by a profile.",
+   "Web access and other traffic can fail if the network requires the proxy. On a managed Mac, a profile may set it."
+  ],
+  [
+   "If the proxy needs a sign-in, turn on \"Proxy server requires password\" in the same Proxies panel, then enter the current user name and password.",
+   "If the proxy needs a sign-in, turn on \"Proxy server requires password\" in the same panel and enter the current user name and password."
+  ],
+  [
+   "An outdated or wrong password can cause failed sign-ins, which may lock a company account.",
+   "A wrong or outdated password can cause failed sign-ins, which may lock a company account."
+  ],
+  [
+   "Unsaved work in that app can be lost. A deleted message may not be recoverable.",
+   "Unsaved work can be lost, and a deleted message may not be recoverable."
+  ],
+  [
+   "Part of the payload that configures a global HTTP proxy. Apple's example profile sets the proxy user name and password with these keys. They configure the proxy, not the agent directly.",
+   "Part of the global HTTP proxy payload. Apple's example profile sets the proxy user name and password with these keys, which do not configure the agent directly."
+  ],
+  [
+   "Logs show why proxy prompts stay suppressed after Setup Assistant until a restart. The macOS version is not stated.",
+   "Logs show why proxy prompts stay suppressed after Setup Assistant until a restart; macOS version not stated."
+  ],
+  [
+   "Admins describe repeated proxy password prompts that return even after choosing Always Allow.",
+   "Admins describe proxy password prompts that return even after choosing Always Allow."
+  ],
+  [
+   "A user traces high CPU use to Reeder and then to one message in Mail.",
+   "A user traces high CPU use to Reeder, then to one message in Mail."
+  ]
+ ]
+}

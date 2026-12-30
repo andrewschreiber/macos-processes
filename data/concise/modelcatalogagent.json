@@ -1,0 +1,25 @@
+{
+ "slug": "modelcatalogagent",
+ "pairs": [
+  [
+   "Provides the system with a catalog of machine learning models, adapters and tokenizers. Its man page calls it a daemon that stores base models and adapters.",
+   "Catalogs machine learning models, adapters and tokenizers for the system; its man page calls it a daemon storing base models and adapters."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It offers two Mach services, one for the catalog and one for subscriptions. Its entitlements cover the storage areas for Apple Intelligence and for generative model assets, so it probably serves Apple Intelligence features. A separate daemon, modelcatalogd, has the same one-line description in its man page.",
+   "This per-user launchd agent offers two Mach services, for the catalog and for subscriptions, and its entitlements cover Apple Intelligence and generative model asset storage, so it probably serves Apple Intelligence features. A separate daemon, modelcatalogd, has the same one-line man page description."
+  ],
+  [
+   "System features that ask the catalog for a model, adapter or tokenizer would probably fail to find it. Apple does not list which features depend on this agent.",
+   "System features that request a model, adapter or tokenizer would probably fail to find it; Apple does not list which ones depend on this agent."
+  ],
+  [
+   "A text dump of the model catalog. A Jamf Community author says /usr/bin/modelcatalogdump creates it. It is a diagnostic export, not the agent's live data.",
+   "A diagnostic text dump of the catalog, not the agent's live data; a Jamf Community author says /usr/bin/modelcatalogdump creates it."
+  ],
+  [
+   "Shows admins where to find the model catalog dump in a sysdiagnose and how to read it.",
+   "Shows admins how to find and read the catalog dump in a sysdiagnose."
+  ]
+ ]
+}

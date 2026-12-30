@@ -1,0 +1,193 @@
+{
+ "slug": "cloudd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Moves CloudKit data between the Mac and Apple's iCloud servers. Apple apps, iCloud Drive and third-party apps that sync through CloudKit depend on it.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls cloudd the system daemon behind CloudKit, and Apple describes it as the on-device CloudKit service. One copy runs as an agent for the logged-in user, and another can run as root for system use. It works with other processes: dasd decides when an app's sync activity may run, and apsd delivers the push messages that announce remote changes. In iCloud Drive transfers it has been seen working alongside bird.",
+ "features": [
+  "iCloud Drive",
+  "Third-party apps that sync through iCloud",
+  "Photos",
+  "Notes",
+  "Safari"
+ ],
+ "busy": [
+  {
+   "trigger": "An app sends local changes to CloudKit or fetches remote changes. cloudd carries the data in both directions.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md"
+  },
+  {
+   "trigger": "The first launch of a newly installed app that syncs with CloudKit through Core Data, which schedules an initial import.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md"
+  },
+  {
+   "trigger": "Files upload to or download from iCloud Drive. Log studies show cloudd active in both.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/29/icloud-drive-in-sonoma-copying-a-file/"
+  },
+  {
+   "trigger": "An iCloud Drive upload stalls and cloudd keeps retrying over a stale HTTP/3 connection. Users reported this on macOS 26.4.1 and 27.2.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/822534"
+  }
+ ],
+ "normal": "A delay alone does not prove a fault. Apple says the system often defers sync on purpose, and some throttles last for hours. Uploads that never finish, with repeated failed putContainer entries from cloudd in the log, match a reported upload bug.",
+ "fixes": [
+  {
+   "step": "If one app's sync is the suspect, turn off iCloud for that app: System Settings > your name > iCloud, then select the app or click See All.",
+   "risk": "The app stops connecting to iCloud, and its data then exists only on this Mac. Changes no longer reach your other devices.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/118225"
+  },
+  {
+   "step": "To find the cause, install Apple's CloudKit logging profile, reproduce the problem, note the times, and capture a sysdiagnose. Then look for CloudKit errors and throttles.",
+   "risk": "This diagnoses the problem but does not fix it. The logs are large and can contain private details, so take care when sharing them.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md"
+  },
+  {
+   "step": "For iCloud Drive uploads stuck on HTTP/3, one user ended both the user-level cloudd and the user-level nsurlsessiond. Both start again within seconds. Ending cloudd alone did not help.",
+   "risk": "It interrupts transfers in progress in other apps too. The stall can return: a macOS 27.2 user saw new connections stall again. Apple has not confirmed a fix.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/822534"
+  },
+  {
+   "step": "Developers: if a sandboxed app is denied access to com.apple.cloudd, import CloudKit and use a CloudKit type in the code, so that the framework is linked.",
+   "risk": "It needs a new build of the app. An Apple engineer suggested it as a workaround, and the poster did not report the result.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/857789"
+  }
+ ],
+ "setting": "No switch turns off cloudd itself. To stop sync for each app: System Settings > your name > iCloud > See All, then turn the app off.",
+ "breaks": [
+  {
+   "what": "Apps that sync through CloudKit cannot exchange data with iCloud. An app that was blocked from reaching cloudd logged \"Error connecting to CloudKit daemon\" and synced no records.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/857789"
+  },
+  {
+   "what": "Core Data apps that use NSPersistentCloudKitContainer stop importing and exporting changes, because they rely on cloudd to carry the data.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md"
+  },
+  {
+   "what": "iCloud Drive uploads and downloads would probably stall, because cloudd takes part in both.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/"
+  }
+ ],
+ "files": [],
+ "network": "Connects to Apple's CloudKit servers to send and fetch app data. Apple's host list for iCloud includes *.icloud.com, *.apple-cloudkit.com and *.icloud-content.com on port 443, and gateway.icloud.com for CloudKit content. The list does not name cloudd. Users have also seen iCloud Drive uploads go to Google and Amazon storage hosts, and cloudd use a local Content Caching server.",
+ "mdm": [
+  {
+   "key": "allowCloudDocumentSync",
+   "effect": "In com.apple.applicationaccess. If false, the system disables document and key-value syncing to iCloud. macOS 10.11 or later. It does not turn off cloudd itself.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowCloudPhotoLibrary",
+   "effect": "In com.apple.applicationaccess. If false, the system disables iCloud Photo Library. macOS 10.12 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowCloudKeychainSync",
+   "effect": "In com.apple.applicationaccess. If false, the system disables iCloud Keychain synchronization. macOS 10.12 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-24215",
+   "component": "CloudKit",
+   "impact": "A malicious app may be able to access private information.",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/822534",
+   "title": "iCloud Drive silent upload deadlock caused by stale HTTP/3 session in nsurlsessiond (FB22476701)",
+   "site": "Apple Developer Forums",
+   "date": "2026-04-11",
+   "adds": "Logs, repeated tests and a log check for stuck uploads, with a later report from macOS 27.2.",
+   "quote": "Killing cloudd alone does not help",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md",
+   "title": "TN3163: Understanding the synchronization of NSPersistentCloudKitContainer",
+   "site": "Apple Developer",
+   "date": "2024-02-20",
+   "adds": "Apple shows how cloudd, dasd and apsd work together and how to read the sync logs.",
+   "quote": "also relies on `cloudd`, the on-device CloudKit service, to do the data transportation between the device and the CloudKit server",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/857789",
+   "title": "CloudKit sync fails in macOS TestFlight build – sandbox denies com.apple.cloudd",
+   "site": "Apple Developer Forums",
+   "date": "2026-11",
+   "adds": "The exact errors when a sandboxed app cannot reach cloudd, with a workaround from an Apple engineer.",
+   "quote": "make sure the CloudKit framework is linked to your app, which allows your app to interact with cloudd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2024/02/29/icloud-drive-in-sonoma-copying-a-file/",
+   "title": "iCloud Drive in Sonoma: Copying a file",
+   "site": "The Eclectic Light Company",
+   "date": "2024-02-29",
+   "adds": "Follows one file upload through the log, including cloudd's use of a local Content Caching server.",
+   "quote": "then uploaded by CloudKit and cloudd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/",
+   "title": "Inside iCloud Drive: Downloading",
+   "site": "The Eclectic Light Company",
+   "date": "2018-04-04",
+   "adds": "Log messages from cloudd at each stage of an iCloud Drive download, on older macOS.",
+   "quote": "The brunt of the work in downloading is driven by bird and cloudd, with two periods during which MMCS is active.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2018/03/26/inside-icloud-drive-in-the-log-in-sierra-and-high-sierra/",
+   "title": "Inside iCloud Drive: In the log in Sierra and High Sierra",
+   "site": "The Eclectic Light Company",
+   "date": "2018-03-26",
+   "adds": "Shows the pattern of cloudd state changes to look for in the log.",
+   "quote": "Another characteristic pattern seen in the log is the series of state transitions for cloudd/CloudKitDaemon.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

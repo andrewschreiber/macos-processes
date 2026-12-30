@@ -1,0 +1,21 @@
+{
+ "slug": "misagent",
+ "pairs": [
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.misagent. It holds a private entitlement to write profiles (com.apple.private.mis.profiles.write) and one for MobileIdentityService storage. On iOS devices, open source tools use a service with the same name to install, list and remove provisioning profiles. No source found describes the macOS copy, so its role on a Mac is inferred from that service and the entitlements.",
+   "This root launchd daemon offers the Mach service com.apple.misagent and holds private entitlements to write profiles (com.apple.private.mis.profiles.write) and for MobileIdentityService storage. No source found describes the macOS copy, so its role is inferred from these entitlements and the iOS service of the same name, which open source tools use to manage profiles."
+  ],
+  [
+   "Installing or removing provisioning profiles on the Mac as a whole would probably fail. The effect on apps that carry their own embedded profile is not known.",
+   "Installing or removing provisioning profiles Mac-wide would probably fail; the effect on apps with their own embedded profile is not known."
+  ],
+  [
+   "Lists the operations that the iOS service of the same name accepts. It does not cover the macOS daemon.",
+   "Lists the operations the iOS service accepts, but does not cover the macOS daemon."
+  ],
+  [
+   "Client code for the iOS service, with its service names and its install, remove and list calls.",
+   "Client code for the iOS service, with its service names and install, remove and list calls."
+  ]
+ ]
+}

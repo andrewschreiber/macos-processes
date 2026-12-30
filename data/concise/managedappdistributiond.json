@@ -1,0 +1,69 @@
+{
+ "slug": "managedappdistributiond",
+ "pairs": [
+  [
+   "Installs managed apps: the apps that an employer or school assigns to a Mac through device management. macOS uses it during those installations.",
+   "Installs managed apps, which an employer or school assigns to a Mac through device management."
+  ],
+  [
+   "It is a system daemon that runs as root and belongs to Apple's ManagedAppDistribution framework. Apple's man page says it should not be invoked manually. Its entitlements and linked frameworks cover package installs, uninstalls, managed app configuration and Apple media services. This suggests that it also handles removal and App Store apps, but Apple's man page does not say so.",
+   "This root system daemon belongs to Apple's ManagedAppDistribution framework, and its man page says not to invoke it manually. Its entitlements and linked frameworks (package installs, uninstalls, managed app configuration, Apple media services) suggest that it also handles removal and App Store apps, but the man page does not say so."
+  ],
+  [
+   "The man page is dated September 11, 2023. Apple lists declarative app management for iOS 17.2 and later, and for the Mac from macOS 26.",
+   "The man page is dated September 11, 2023. Apple lists declarative app management for iOS 17.2 and later, and for macOS 26 and later."
+  ],
+  [
+   "Apple does not document this daemon's own connections. For declarative installs, the Mac downloads a manifest and package from URLs set by the organization, and checks the App Store or manifest for app updates. This daemon probably takes part. It also links Apple's AssetCacheServices framework.",
+   "Apple does not document this daemon's connections. For declarative installs, the Mac downloads a manifest and package from the organization's URLs and checks the App Store or manifest for updates, probably with this daemon's help. It also links Apple's AssetCacheServices framework."
+  ],
+  [
+   "Probably when a device management service assigns a required package. The Mac then downloads and installs it without the user asking.",
+   "Probably when a device management service assigns a required package, which the Mac installs without the user asking."
+  ],
+  [
+   "Probably when a user starts the installation of an optional managed app.",
+   "Probably when a user installs an optional managed app."
+  ],
+  [
+   "Possibly during update checks. Apple says devices check the App Store or the manifest file for new app versions, typically every 24 hours, but does not name this process.",
+   "Possibly during update checks, which Apple says typically run every 24 hours, without naming this process."
+  ],
+  [
+   "None. This only reads status.",
+   "None, read-only."
+  ],
+  [
+   "Checking is harmless. Removing the app configuration can remove the app from the Mac.",
+   "Checking is harmless, but removing the app configuration can remove the app."
+  ],
+  [
+   "The new package version is installed on the Macs that receive the configuration.",
+   "Installs the new version on Macs that receive the configuration."
+  ],
+  [
+   "For admins: check that the package is signed with a certificate that the Mac can verify. The device installs only signed packages.",
+   "For admins: check that the package is signed with a certificate that the Mac can verify, because only signed packages install."
+  ],
+  [
+   "None for the check. A newly signed package must be tested and distributed again.",
+   "None for the check. A newly signed package needs testing and redistribution."
+  ],
+  [
+   "Installation of managed apps would probably fail or wait, because macOS uses this daemon during that work.",
+   "Installation of managed apps would probably fail or wait."
+  ],
+  [
+   "Declarative configuration that installs a signed package on a supervised Mac with macOS 26 or later. Apple does not name this daemon on the page.",
+   "Declarative configuration that installs a signed package on a supervised Mac with macOS 26 or later. Apple's page does not name this daemon."
+  ],
+  [
+   "Apple's rules for required and optional apps, updates and removal. It covers the feature, not the daemon by name.",
+   "Apple's rules for required and optional apps, updates and removal, without naming the daemon."
+  ],
+  [
+   "How admins build, sign, update, remove and monitor declarative packages. It does not name the daemon.",
+   "How admins build, sign, update, remove and monitor declarative packages, without naming the daemon."
+  ]
+ ]
+}

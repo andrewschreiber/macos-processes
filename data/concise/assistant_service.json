@@ -1,0 +1,53 @@
+{
+ "slug": "assistant_service",
+ "pairs": [
+  [
+   "Probably a per-user helper for Siri that runs parts of Siri requests, such as app actions and smart home commands. How-To Geek ties it to Siri and dictation.",
+   "Probably a per-user Siri helper that runs parts of requests, such as app actions and smart home commands."
+  ],
+  [
+   "It is a launchd agent inside Apple's private AssistantServices framework and runs as the logged-in user. Its Mach services include com.apple.siri.execution_service and com.apple.siri.flowtools_xpc_service, which suggests that it carries out Siri requests for other processes. Its entitlements cover HomeKit, HealthKit, Find My, Maps, media control and Messages. Apple has no man page for it, so its exact share of the work is not documented.",
+   "This launchd agent in Apple's private AssistantServices framework has Mach services including com.apple.siri.execution_service and com.apple.siri.flowtools_xpc_service, which suggests that it carries out Siri requests for other processes. Its entitlements cover HomeKit, HealthKit, Find My, Maps, media control and Messages, but Apple has no man page for it, so its exact share of the work is not documented."
+  ],
+  [
+   "How-To Geek saw only a small, brief kind of rise when Siri or Spotlight was used, and says that the process should not spike the CPU. That test dates from 2018.",
+   "In 2018, How-To Geek saw only a small, brief rise when Siri or Spotlight was used, and says that it should not spike the CPU."
+  ],
+  [
+   "System Settings > Siri > Turn Off Siri (macOS 27). In macOS 26 the sidebar item is Apple Intelligence & Siri. This turns off Siri. No source confirms that the process then stops running.",
+   "System Settings > Siri > Turn Off Siri (macOS 27); in macOS 26 the sidebar item is Apple Intelligence & Siri. No source confirms that the process then stops running."
+  ],
+  [
+   "Siri is invoked. How-To Geek saw a small rise in CPU use in 2018.",
+   "Siri is invoked."
+  ],
+  [
+   "Spotlight is searched for something like a contact or a calendar appointment.",
+   "Spotlight is searched, for example for a contact or calendar appointment."
+  ],
+  [
+   "If it keeps using a lot of CPU, consider turning off Siri entirely. How-To Geek suggests this for CPU spikes.",
+   "For CPU spikes, How-To Geek suggests considering turning off Siri entirely."
+  ],
+  [
+   "Probably Siri requests that need an app, a smart home device or media control.",
+   "Probably Siri requests that need an app, smart home device or media control."
+  ],
+  [
+   "If false, disables Siri. Declarative configuration for supervised Macs, macOS 26.4 or later.",
+   "If false, disables Siri. Declarative, supervised Macs, macOS 26.4 or later."
+  ],
+  [
+   "Controls only the Siri AI features, not Siri itself. If false, disables them. macOS 27.0 or later.",
+   "If false, disables only the Siri AI features, not Siri itself. macOS 27.0 or later."
+  ],
+  [
+   "If false, the system disables Siri. macOS 14.0 or later. Deprecated in 26.4 in favor of the declarative Siri configuration.",
+   "If false, disables Siri. macOS 14.0 or later; deprecated in 26.4 in favor of the declarative Siri configuration."
+  ],
+  [
+   "Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's requests for Contacts access.",
+   "Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's Contacts access requests."
+  ]
+ ]
+}

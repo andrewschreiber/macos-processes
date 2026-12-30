@@ -1,0 +1,131 @@
+{
+ "slug": "mrt",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "MRT is Apple's Malware Removal Tool. It looks for known malicious software and removes it. XProtect Remediator has taken over its job, and MRT was last updated in April 2022.",
+ "summary_basis": "reported",
+ "role": "Two launchd jobs define it: com.apple.MRTd runs as root, and com.apple.MRTa runs as the logged-in user. MRT.app is a bundle around a command-line program, not a normal app. Version 1.93 of April 29, 2022 is the last known release, yet macOS 27 still installs it. The launchd jobs are set to start at load, but Howard Oakley wrote in November 2026 that MRT no longer appears to run automatically.",
+ "features": [
+  "Built-in malware protection",
+  "XProtect Remediator (successor)"
+ ],
+ "busy": [
+  {
+   "trigger": "Scan shortly after startup, first as a daemon and then as an agent. This was observed on macOS versions up to Monterey.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/08/15/mrt-and-xprotect-remediator-an-update/"
+  },
+  {
+   "trigger": "Scan right after MRT itself was updated. No update has been reported since April 2022.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2020/10/23/mrt-what-do-we-know-about-it/"
+  },
+  {
+   "trigger": "Users of older macOS versions, including Mojave, reported long periods of high CPU use. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251967460"
+  }
+ ],
+ "normal": "On older macOS versions, both scans finished within the first couple of minutes after startup. In one test on a macOS 12.5 virtual machine, the daemon scan took 3.8 seconds and the agent scan 7.0 seconds.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "MRT's own check for the older malware it knows would not happen. XProtect Remediator is a separate tool and now does this job.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Apple/System/Library/CoreServices/MRT.app",
+   "note": "The MRT bundle, which holds the program. It cannot be opened as a normal app in the Finder, according to a 2020 article.",
+   "source_url": "https://eclecticlight.co/2020/10/23/mrt-what-do-we-know-about-it/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "MRT 1.45, released July 10, 2019, removed the hidden web server that Zoom had installed on Macs. Its successor, XProtect Remediator, arrived with macOS 12.3 in March 2022. MRT's last known version is 1.93 of April 29, 2022.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/",
+   "title": "Why your Mac may not scan for malware",
+   "site": "The Eclectic Light Company",
+   "date": "2026-11-05",
+   "adds": "Explains MRT's current status and how scanning by its successor differs.",
+   "quote": "MRT ran shortly after a Mac started up, in both its agent and daemon modes.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2020/10/23/mrt-what-do-we-know-about-it/",
+   "title": "MRT: what do we know about it?",
+   "site": "The Eclectic Light Company",
+   "date": "2020-10-23",
+   "adds": "The most detailed look at MRT's two modes, its launchd jobs and its log entries.",
+   "quote": "Although called an app, MRT.app isn't an app at all, and can't be run as an app through the Finder.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/08/15/mrt-and-xprotect-remediator-an-update/",
+   "title": "MRT and XProtect Remediator: an update",
+   "site": "The Eclectic Light Company",
+   "date": "2022-08-15",
+   "adds": "Times MRT's startup scans from the log and compares them with XProtect Remediator's schedule.",
+   "quote": "both resulted in log entries confirming that scanning did take place",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/",
+   "title": "What has happened with XProtect",
+   "site": "The Eclectic Light Company",
+   "date": "2026-09-16",
+   "adds": "Covers the XProtect changes in macOS 27 and notes that the 2022 MRT is still installed.",
+   "quote": "it's still downloaded and installed for Golden Gate",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2019/07/10/apple-has-pushed-an-update-to-mrt-to-remove-zooms-hidden-web-server/",
+   "title": "Apple has pushed an update to MRT to remove Zoom's hidden web server",
+   "site": "The Eclectic Light Company",
+   "date": "2019-07-10",
+   "adds": "Record of the first known use of MRT against a vulnerable product instead of malware.",
+   "quote": "Apple has just pushed an update to its malware removal tool, MRT, for macOS, bringing its version number to 1.45.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/06/12/last-week-on-my-mac-introducing-xprotect-remediator-successor-to-mrt/",
+   "title": "Last Week on My Mac: Introducing XProtect Remediator, successor to MRT",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-12",
+   "adds": "Describes the handover from MRT and what it meant for older macOS versions.",
+   "quote": "these new XProtect Remediator executables don't appear to have replaced MRT yet.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

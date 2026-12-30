@@ -1,0 +1,13 @@
+{
+ "slug": "internationalsettingsextension",
+ "pairs": [
+  [
+   "Probably a background App Intents extension that offers Language & Region settings actions to the system, such as to Shortcuts, Siri or Spotlight.",
+   "Probably a background App Intents extension that offers Language & Region settings actions to Shortcuts, Siri or Spotlight, for example."
+  ],
+  [
+   "It is a sandboxed extension in Apple's ExtensionKit folder, and its signing identifier belongs to the System Settings family. It links AppIntents and ExtensionFoundation, and none of the listed frameworks is a user interface framework. That suggests it handles actions and does not draw the settings pane, but no Apple page found describes it. It has no launchd job, so the system probably starts it on demand.",
+   "This sandboxed ExtensionKit extension has a System Settings family signing identifier and links AppIntents and ExtensionFoundation but no listed user interface framework, which suggests it does not draw the settings pane, though no Apple page found describes it. It has no launchd job, so the system probably starts it on demand."
+  ]
+ ]
+}

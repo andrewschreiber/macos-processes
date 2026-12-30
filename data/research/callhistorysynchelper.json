@@ -1,0 +1,103 @@
+{
+ "slug": "callhistorysynchelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably keeps the call history on this Mac in sync with your other Apple devices through iCloud.",
+ "summary_basis": "inferred",
+ "role": "It is a per-user launchd agent inside Apple's private CallHistory framework. Its entitlements give it read and write access to call history, plus access to CloudKit, Apple push notifications and Apple's device messaging service (IDS). Apple documents that Phone and FaceTime call history syncs through iCloud, but no Apple page found names this process. In one user's report from macOS 26.4, its stack traces show it looking up the location of the call history database.",
+ "features": [
+  "Phone",
+  "FaceTime",
+  "Call history (recent calls)",
+  "iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 26.4, a user saw it use CPU without stopping while peopled was also stuck. The report shows repeated checks of the call history database location.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/"
+  },
+  {
+   "trigger": "New calls or changes arriving from other devices on the same Apple Account probably wake it to sync.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If peopled is also busy on macOS 26.4, look for a shortcut or automation that reads Contacts. Export a copy, then remove it. One user said this ended the load.",
+   "risk": "You lose that automation until you import it again. This is one user's result, and the cause is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/"
+  },
+  {
+   "step": "Turn off FaceTime in the iCloud settings on the Mac to stop syncing this data. No source confirms that this ends high CPU use.",
+   "risk": "Call history on this Mac no longer syncs with your other devices.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-ie/guide/personal-safety/ipsc169ffeb0/web"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > See All next to Saved to iCloud > turn off FaceTime. Apple's iPhone steps call the same item Phone & FaceTime. This stops the iCloud sync; no source says the process itself stops.",
+ "breaks": [
+  {
+   "what": "Call history would probably stop syncing between this Mac and your other Apple devices.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/CallHistoryDB/CallHistory.storedata",
+   "note": "The call history database, in SQLite format. It can also hold calls made on an iPhone. The source does not name this process.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/communication/facetime"
+  },
+  {
+   "path": "~/Library/Application Support/CallHistoryDB/com.apple.callhistory.databaseInfo.plist",
+   "note": "Information about the call history database.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/communication/facetime"
+  }
+ ],
+ "network": "Probably connects to iCloud (CloudKit) to sync call records, to Apple's push service for change notices, and to Apple's device messaging service (IDS). This is inferred from its entitlements, frameworks and push Mach service.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-43357",
+   "component": "Call History",
+   "impact": "An app may be able to fingerprint the user",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-ae/125110"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/",
+   "title": "Can someone tell me what i'm looking at (please)",
+   "site": "InsanelyMac",
+   "date": "2026-04-09",
+   "adds": "Full power and stack report for this process on macOS 26.4, with one user's workaround.",
+   "quote": "\"CallHistorySyncHelper\" also starts ramping up and doesn't stop, same as with \"peopled\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/icloud/icloud-phone-facetime-mmc2662aa6e0/icloud",
+   "title": "Sync Phone and FaceTime data with iCloud",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's description of the sync feature and what happens when it is off. It does not name the process.",
+   "quote": "Your Phone data—like call history and carrier voicemails—is securely stored in the cloud",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "slug": "assetcache",
+ "pairs": [
+  [
+   "Runs the Mac's Content Caching service. It keeps local copies of software and content distributed by Apple, so other devices on the network can download them faster.",
+   "Runs Content Caching, which keeps local copies of Apple-distributed software and content for faster downloads by other devices on the network."
+  ],
+  [
+   "The launchd job com.apple.AssetCache.builtin starts it as root and keeps it alive. It can store Apple software updates, apps, and iCloud data such as photos and documents, and it can work with peer and parent caches. Because launchd keeps the job alive, seeing the process probably does not prove that Content Caching is on. Check the Sharing settings to be sure.",
+   "The launchd job com.apple.AssetCache.builtin runs it as root and keeps it alive, so its presence probably does not prove that Content Caching is on; check the Sharing settings. It can store Apple software updates, apps, and iCloud data such as photos and documents, and work with peer and parent caches."
+  ],
+  [
+   "Content caching was first a feature of OS X Server, from 2012. It moved to the Sharing settings of every Mac in macOS 10.13 High Sierra (2017). macOS 27 added a declarative configuration for it.",
+   "Content caching began in OS X Server in 2012 and moved to every Mac's Sharing settings in macOS 10.13 High Sierra (2017). macOS 27 added a declarative configuration."
+  ],
+  [
+   "Load that rises while client devices download is expected. Apple treats constant heavy processor use as a sign that the Mac needs help from more caches. In the Caches tab of Activity Monitor, lower cache pressure is better. At 100 percent, the cache has rejected requests for lack of space.",
+   "Load that rises while clients download is expected; Apple treats constant heavy processor use as a sign that more caches are needed. In Activity Monitor's Caches tab, lower cache pressure is better, and 100 percent means the cache has rejected requests for lack of space."
+  ],
+  [
+   "It registers with Apple at lcdn-registration.apple.com (TCP 443), gets its configuration from suconfig.apple.com (TCP 80), and sends usage reports to xp-cdn.apple.com (TCP 443). It also contacts the Apple hosts that supply the content. It listens for local clients on a TCP port that is random by default.",
+   "It registers at lcdn-registration.apple.com (TCP 443), gets its configuration from suconfig.apple.com (TCP 80), sends usage reports to xp-cdn.apple.com (TCP 443), and contacts Apple's content hosts. It listens for local clients on a TCP port that is random by default."
+  ],
+  [
+   "Many client devices request content at the same time. Apple says to check this process in Activity Monitor and add more caches if the processor stays heavily loaded.",
+   "Many clients request content at once. Apple says to check this process in Activity Monitor and add caches if the processor stays heavily loaded."
+  ],
+  [
+   "The cache can grow large. By default CacheLimit is 0 (unlimited), and only 2 GB of free space is kept.",
+   "The cache can grow large: CacheLimit defaults to 0 (unlimited), and only 2 GB of free space is kept."
+  ],
+  [
+   "It adds a row of statistics to its metrics database every minute while the cache runs.",
+   "It adds a row to its metrics database every minute while the cache runs."
+  ],
+  [
+   "If you do not need this Mac to serve other devices, turn off Content Caching in System Settings > General > Sharing.",
+   "If this Mac does not need to serve other devices, turn off Content Caching in System Settings > General > Sharing."
+  ],
+  [
+   "Devices that used this cache can no longer get content from this Mac, so they may download more from the internet.",
+   "Devices that used this cache may download more from the internet."
+  ],
+  [
+   "If the cache takes too much disk space, open the Content Caching options in Sharing settings and set a cache size.",
+   "If the cache takes too much disk space, set a cache size in the Content Caching options in Sharing settings."
+  ],
+  [
+   "A smaller cache probably holds less content, so clients may download more from the internet.",
+   "Clients may download more from the internet."
+  ],
+  [
+   "If many clients overload one Mac, add another content cache to spread the requests.",
+   "If many clients overload one Mac, add another content cache."
+  ],
+  [
+   "Needs another Mac, which probably also needs enough free storage.",
+   "Needs another Mac, probably with enough free storage."
+  ],
+  [
+   "If caching does not work, read its messages in the unified log with the predicate subsystem == \"com.apple.AssetCache\". Registration entries show the public IP address and other known caches.",
+   "If caching does not work, read the unified log with the predicate subsystem == \"com.apple.AssetCache\". Registration entries show the public IP address and other known caches."
+  ],
+  [
+   "Reading the log changes nothing. The output can contain network addresses, so check it before you share it.",
+   "Changes nothing, but check the output for network addresses before you share it."
+  ],
+  [
+   "This Mac stops serving cached Apple updates, apps and iCloud content to other devices. The service also works only while the Mac is awake.",
+   "This Mac stops serving cached Apple updates, apps and iCloud content. The service also works only while the Mac is awake."
+  ],
+  [
+   "Client devices probably download from another cache or directly from Apple instead.",
+   "Clients probably download from another cache or directly from Apple."
+  ],
+  [
+   "SQLite database of statistics. Rows older than 30 days are deleted. It stays here even if the cached content is moved.",
+   "SQLite statistics database that keeps rows for 30 days and stays here even if the cached content is moved."
+  ],
+  [
+   "Configuration preferences, as listed in the man page.",
+   "Configuration preferences, per the man page."
+  ],
+  [
+   "Sets the maximum number of bytes of storage used for the cache.",
+   "Sets the maximum cache size in bytes."
+  ],
+  [
+   "Declarative configuration for the Content Caching service, available from macOS 27.0.",
+   "Declarative configuration for Content Caching, available from macOS 27.0."
+  ],
+  [
+   "Explains how to read the service's log entries, including client requests, registration and periodic status summaries.",
+   "Explains the service's log entries, including client requests, registration and periodic status summaries."
+  ],
+  [
+   "Traces Apple's content caching feature from Mac OS X Server onward, including 2022 problems with XProtect updates.",
+   "Traces content caching from Mac OS X Server onward, including 2022 problems with XProtect updates."
+  ]
+ ]
+}

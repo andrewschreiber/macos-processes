@@ -1,0 +1,21 @@
+{
+ "slug": "dbtelemetryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background daemon that gathers performance or usage data about SQLite databases on the Mac and passes it to Apple's analytics system.",
+ "summary_basis": "inferred",
+ "role": "Its launchd job label places it under libsqlite3, the SQLite database library. It links SignpostCollection and SignpostSupport, which suggests that it reads performance markers from the system log. It also links CoreAnalytics and BackgroundSystemTasks, which suggests that it reports summaries and runs as scheduled background work. Apple has no man page for it, and no public description was found, so this is a reading of its label and frameworks.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

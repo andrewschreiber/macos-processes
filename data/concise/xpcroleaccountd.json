@@ -1,0 +1,33 @@
+{
+ "slug": "xpcroleaccountd",
+ "pairs": [
+  [
+   "Copies certain Apple-signed XPC services (helper programs) into a protected system folder and checks their signature, so that they can run under a role account such as root.",
+   "Copies certain Apple-signed XPC services (helper programs) into a protected system folder and verifies them to run under a role account."
+  ],
+  [
+   "Some Apple XPC services declare in their Info.plist that they run under a role account. A security researcher found that when a client contacts one, this daemon checks where the bundle is. Bundles at a trusted system path, or already staged, launch directly. Otherwise the daemon copies the bundle and verifies the copy first. The bundle must be signed by Apple and carry a specific entitlement, or the daemon returns an error and the service does not launch. The daemon itself runs as root.",
+   "A security researcher found that services declaring a role account in their Info.plist launch directly if at a trusted system path or already staged; others must be signed by Apple and carry a specific entitlement, or the daemon returns an error and they do not launch. The daemon itself runs as root."
+  ],
+  [
+   "On first launch from an untrusted path, it copies and verifies a role account XPC service's bundle.",
+   "First launch of a role account XPC service from an untrusted path."
+  ],
+  [
+   "Apple XPC services that must be staged for a role account would probably fail to launch.",
+   "Apple XPC services that need staging would probably fail to launch."
+  ],
+  [
+   "Staging folder for copied XPC service bundles, protected by SIP.",
+   "SIP-protected staging folder for copied XPC service bundles."
+  ],
+  [
+   "BlockBlock alerts about kernel extensions show Apple's update service running from the staging folder. The maintainer fixed them in 2.1.5.",
+   "BlockBlock kernel extension alerts show Apple's update service running from the staging folder; the maintainer fixed them in 2.1.5."
+  ],
+  [
+   "For defenders: on iPhones, not Macs, Pegasus spyware binaries were found in a folder with the same path.",
+   "On iPhones, not Macs, Pegasus spyware binaries were found in a folder with the same path."
+  ]
+ ]
+}

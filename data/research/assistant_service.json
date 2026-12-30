@@ -1,0 +1,79 @@
+{
+ "slug": "assistant_service",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a per-user helper for Siri that runs parts of Siri requests, such as app actions and smart home commands. How-To Geek ties it to Siri and dictation.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private AssistantServices framework and runs as the logged-in user. Its Mach services include com.apple.siri.execution_service and com.apple.siri.flowtools_xpc_service, which suggests that it carries out Siri requests for other processes. Its entitlements cover HomeKit, HealthKit, Find My, Maps, media control and Messages. Apple has no man page for it, so its exact share of the work is not documented.",
+ "features": [
+  "Siri",
+  "Dictation",
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "Siri is invoked. How-To Geek saw a small rise in CPU use in 2018.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/"
+  },
+  {
+   "trigger": "Spotlight is searched for something like a contact or a calendar appointment.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/"
+  }
+ ],
+ "normal": "How-To Geek saw only a small, brief kind of rise when Siri or Spotlight was used, and says that the process should not spike the CPU. That test dates from 2018.",
+ "fixes": [
+  {
+   "step": "If it keeps using a lot of CPU, turn off Siri in System Settings > Siri. How-To Geek suggests this for CPU spikes.",
+   "risk": "Siri stops working. Apple says that you may need to set up Siri again if you turn it back on.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri (macOS 27). In macOS 26 the sidebar item is Apple Intelligence & Siri. This turns off Siri. No source confirms that the process then stops running.",
+ "breaks": [
+  {
+   "what": "Probably Siri requests that need an app, a smart home device or media control.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.siri.settings: Enabled",
+   "effect": "If false, disables Siri. Declarative configuration for supervised Macs, macOS 26.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "com.apple.configuration.siri.settings: AllowSiriAI",
+   "effect": "Controls only the Siri AI features, not Siri itself. If false, disables them. macOS 27.0 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "com.apple.applicationaccess: allowAssistant",
+   "effect": "If false, the system disables Siri. macOS 14.0 or later. Deprecated in 26.4 in favor of the declarative Siri configuration.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "It has been part of macOS since at least June 2018, when How-To Geek described it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/",
+   "title": "What Are assistant_service and assistantd, and Why Are They Running on my Mac?",
+   "site": "How-To Geek",
+   "date": "2018-06-07",
+   "adds": "Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's requests for Contacts access.",
+   "quote": "these process are both part of macOS, and help make features like Siri and dictation possible.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

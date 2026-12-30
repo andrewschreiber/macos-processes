@@ -1,0 +1,113 @@
+{
+ "slug": "securityuploadd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Uploads analytics about the keychain, keychain syncing and related security features to Apple. It runs on demand and checks the Mac's analytics sharing settings first.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it a keychain metrics uploader. Apple split it out from the main keychain daemons so that those daemons do not need network access. In Apple's published source, it gathers metrics on key syncing, cloud services, certificate trust, networking and transparency. It runs in its own sandbox profile.",
+ "features": [
+  "Keychain",
+  "iCloud Keychain syncing",
+  "Analytics & Improvements settings",
+  "Share Mac Analytics",
+  "Share iCloud Analytics"
+ ],
+ "busy": [
+  {
+   "trigger": "A periodic upload is due. The published source sets the default interval to three days for customers and one day for beta seed builds.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m"
+  },
+  {
+   "trigger": "A client process connects to it, or its scheduled background activity starts it.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/main.m"
+  }
+ ],
+ "normal": "Short, occasional runs are expected. The published source says it is launched in response to client activity and should not sit idle. About five seconds after launch, it asks to exit once its work is done.",
+ "fixes": [
+  {
+   "step": "To limit its uploads, open System Settings > Privacy & Security > Analytics & Improvements. Turn off Share Mac Analytics and Share iCloud Analytics. In the published source, each metrics group requires one of these two consents.",
+   "risk": "Apple stops getting analytics from this Mac and iCloud account, not only the keychain metrics. The process can still launch.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements: turn off Share Mac Analytics and Share iCloud Analytics",
+ "breaks": [
+  {
+   "what": "Keychain and security analytics from this Mac probably do not reach Apple. The man page describes no role for it in storing or syncing keychain items.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Keychains/<UUID>/Analytics/",
+   "note": "Analytics databases it reads, such as ckks_analytics.db for keychain syncing.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/com.apple.securityuploadd.sb"
+  },
+  {
+   "path": "~/Library/Application Support/com.apple.ProtectedCloudStorage/PCSAnalytics.db",
+   "note": "Analytics database for the client named pcs.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m"
+  },
+  {
+   "path": "~/Library/Caches/com.apple.securityuploadd",
+   "note": "Its cache folder. The sandbox profile allows it to read and write here.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/com.apple.securityuploadd.sb"
+  }
+ ],
+ "network": "It fetches an upload configuration from an Apple server, then posts metrics as JSON. The server can tell it not to send. After the High Sierra upgrade, a user in Apple's forum reported Little Snitch alerts for connections to xp.apple.com.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "If false, the Mac does not automatically submit diagnostic reports to Apple. Apple's text does not name this process. The published source checks the diagnostic submission setting for its device analytics.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated October 10, 2017. Users in Apple's forum asked about the process after upgrading to macOS High Sierra.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m",
+   "title": "supd.m, Apple Security project source",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Shows the metrics groups, the consent each one needs, the upload intervals and the server's off switch.",
+   "quote": "NSUInteger const secondsBetweenUploadsCustomer = (3 * (60 * 60 * 24));",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/securityuploadd.8.html",
+   "title": "securityuploadd(8)",
+   "site": "keith.github.io",
+   "date": "2017-10-10",
+   "adds": "A readable copy of Apple's man page, with Apple's reason for making it a separate process.",
+   "quote": "Lightweight on-demand daemon to upload keychain and keychain syncing metrics.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/com.apple.securityuploadd.sb",
+   "title": "com.apple.securityuploadd.sb, sandbox profile",
+   "site": "GitHub (apple-oss-distributions)",
+   "date": null,
+   "adds": "Lists the files, preference domains and services it may use. Helpful for checking telemetry.",
+   "quote": "com.apple.securityuploadd",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

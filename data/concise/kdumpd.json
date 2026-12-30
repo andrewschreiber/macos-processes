@@ -1,0 +1,73 @@
+{
+ "slug": "kdumpd",
+ "pairs": [
+  [
+   "Receives kernel core dumps that another Mac sends over the network when it panics, and saves them as files on this Mac.",
+   "Receives kernel core dumps that other Macs send over the network when they panic, and saves them as files."
+  ],
+  [
+   "kdumpd is the server half of Apple's network core dump setup for kernel debugging. The panicking Mac is the client and is told the server's address through boot arguments. The server only creates new files and rejects file names that contain a path. It runs as the low-privilege user nobody, and its code is based on Berkeley tftpd.",
+   "The panicking Mac is the client and gets the server's address through boot arguments. The server, based on Berkeley tftpd, runs as the low-privilege user nobody, only creates new files and rejects file names that contain a path."
+  ],
+  [
+   "Apple's Technical Note TN2118 says kdumpd is installed by default on Mac OS X 10.3 and later. At that time xinetd started it. The current man page says to start it with launchctl.",
+   "Apple's Technical Note TN2118 says it is installed by default on Mac OS X 10.3 and later, then started by xinetd. The current man page says to use launchctl."
+  ],
+  [
+   "Listens on UDP port 1069 for core dumps from other Macs. An older Apple technical note says the client sends its kernel memory unencrypted, so anyone able to watch that network traffic could read it.",
+   "Listens on UDP port 1069. An older Apple technical note says the client sends its kernel memory unencrypted, so anyone able to watch that traffic could read it."
+  ],
+  [
+   "Another Mac panics and sends its kernel core to this Mac. Dumps are large: an Apple manual from the Mac OS X 10.6 era says 200 MB to 500 MB, or much more.",
+   "Another Mac panics and sends its kernel core. An Apple manual from the Mac OS X 10.6 era gives dump sizes of 200 MB to 500 MB, or much more."
+  ],
+  [
+   "If dumps do not arrive, check that the dump directory exists. The default is /var/tmp/PanicDumps, and it must already exist for kdumpd to save dumps.",
+   "If dumps do not arrive, check that the dump directory, by default /var/tmp/PanicDumps, exists; kdumpd needs it to save dumps."
+  ],
+  [
+   "None for the check. Dumps saved there hold kernel state from the other Mac.",
+   "None for the check. Saved dumps hold kernel state from the other Mac."
+  ],
+  [
+   "Check that the job is loaded: sudo launchctl list | grep kdump. The result should list com.apple.kdumpd.",
+   "Check that sudo launchctl list | grep kdump lists com.apple.kdumpd, which means the job is loaded."
+  ],
+  [
+   "None. The command only reads the job list.",
+   "None; read-only."
+  ],
+  [
+   "Opening the port lets other machines on the network send files to this Mac. Keep it to a trusted network.",
+   "The open port lets other machines on the network send files to this Mac. Keep it to a trusted network."
+  ],
+  [
+   "Send the dump over wired Ethernet, either built-in or Thunderbolt. A 2020 guide says AirPort (Wi-Fi), USB Ethernet and third-party Ethernet interfaces are not supported.",
+   "Send the dump over built-in or Thunderbolt Ethernet. A 2020 guide says AirPort (Wi-Fi), USB Ethernet and third-party Ethernet interfaces are not supported."
+  ],
+  [
+   "This Mac cannot receive kernel core dumps that other Macs send over the network.",
+   "This Mac cannot receive kernel core dumps from other Macs."
+  ],
+  [
+   "Default directory for received kernel cores. It must already exist. A different directory can be given as an argument.",
+   "Default directory for received kernel cores. It must already exist; an argument can set a different one."
+  ],
+  [
+   "The launchd job that starts the server.",
+   "The launchd job for the server."
+  ],
+  [
+   "Shows a full setup on macOS 12, with separate limits for Apple silicon and Intel. Targets need SIP disabled.",
+   "Full setup on macOS 12, with separate limits for Apple silicon and Intel. Targets need SIP disabled."
+  ],
+  [
+   "Covers both Macs step by step, including boot arguments and forcing a dump when the client hangs.",
+   "Steps for both Macs, including boot arguments and forcing a dump when the client hangs."
+  ],
+  [
+   "Archived Apple note on the design, file naming and security risks. Its setup steps are obsolete.",
+   "Archived Apple note on design, file naming and security risks, with obsolete setup steps."
+  ]
+ ]
+}

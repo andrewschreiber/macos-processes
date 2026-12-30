@@ -1,0 +1,17 @@
+{
+ "slug": "preloginsystembannerrenderer",
+ "pairs": [
+  [
+   "Probably draws system banners in the menu bar area before a user logs in. Apple does not document it.",
+   "Probably draws system banners in the menu bar area before login. Apple does not document it."
+  ],
+  [
+   "System banners shown before login would probably not appear. Which banners these are is not known.",
+   "Pre-login system banners would probably not appear; no source found says which ones."
+  ],
+  [
+   "About MenuBarAgent CPU use. Lists the pre-login banner service under MenuBarAgent in macOS 27 beta 5. Does not name this process.",
+   "Covers MenuBarAgent CPU use and lists the pre-login banner service under it in macOS 27 beta 5. Does not name this process."
+  ]
+ ]
+}

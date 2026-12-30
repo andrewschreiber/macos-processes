@@ -1,0 +1,105 @@
+{
+ "slug": "com.apple.virtualization.virtualmachine",
+ "pairs": [
+  [
+   "Runs a virtual machine for an app that uses Apple's Virtualization framework. It does much of the host Mac's work for the guest system.",
+   "Runs a virtual machine for an app that uses Apple's Virtualization framework, doing much of the host's work for the guest."
+  ],
+  [
+   "It is an XPC service inside the Virtualization framework. Eclectic Light saw it start about 0.3 seconds after an app asked for a virtual machine, under the name Virtual Machine Service. An Apple engineer saw that each instance is tied to the app that started the VM, but calls this an implementation detail. Separate helper services handle VM installation, system events and Rosetta for Linux guests.",
+   "Eclectic Light saw this XPC service start about 0.3 seconds after an app requested a VM, as Virtual Machine Service, with separate helpers for VM installation, system events and Rosetta for Linux guests. An Apple engineer saw that each instance is tied to the app that started the VM, but calls this an implementation detail."
+  ],
+  [
+   "Apple's VZVirtualMachine class is available from macOS 11. A user report from February 2021 names this process on macOS 11.2.2.",
+   "Apple's VZVirtualMachine class requires macOS 11 or later. A February 2021 user report names this process on macOS 11.2.2."
+  ],
+  [
+   "Memory that stays high after the guest frees it is a known limit of the framework, not proof of a leak. High CPU while the guest never becomes usable points to a problem. In one such case the app's log showed a guest kernel panic.",
+   "Memory that stays high after the guest frees it is a known framework limit, not proof of a leak. High CPU while the guest never becomes usable points to a problem."
+  ],
+  [
+   "The guest can reach the network through a NAT or bridged connection. With NAT it shares the host's IP address. With bridging it has its own address. Which servers it contacts depends on the software in the guest.",
+   "The guest can use a NAT connection, sharing the host's IP address, or a bridged one with its own address. Its software determines which servers it contacts."
+  ],
+  [
+   "Memory can stay high after work in the guest ends. Apple's container documentation says memory freed by Linux in the VM is not returned to macOS, because ballooning support is only partial.",
+   "Apple's container documentation says memory freed by Linux in the VM is not returned to macOS, because ballooning support is only partial."
+  ],
+  [
+   "A crashed guest can keep using CPU. In one Claude Cowork report on macOS 26.3, the guest kernel panicked and the virtual CPU threads kept spinning.",
+   "A crashed guest can keep using CPU: in one Claude Cowork report on macOS 26.3, virtual CPU threads kept spinning after a guest kernel panic."
+  ],
+  [
+   "Docker Desktop users reported constant high CPU, some of them with no containers running. The thread gives no confirmed cause.",
+   "Docker Desktop users reported constant high CPU, some with no containers running, with no confirmed cause."
+  ],
+  [
+   "Work inside the guest, such as builds or containers, probably shows up as CPU use of this process on the host.",
+   "Work inside the guest, such as builds or containers, probably shows up as this process's CPU use."
+  ],
+  [
+   "With Apple's container tool, restart memory-heavy containers from time to time to reduce memory use.",
+   "With Apple's container tool, restart memory-heavy containers from time to time."
+  ],
+  [
+   "Everything running in the container stops. Unsaved work in it can be lost.",
+   "Stops everything in the container; unsaved work can be lost."
+  ],
+  [
+   "Lower the memory limit of the VM in the app that owns it. For Colima with the vz driver, one author suggests: colima stop && colima start --memory 4",
+   "Lower the VM's memory limit in its app. For Colima with the vz driver, one author suggests: colima stop && colima start --memory 4"
+  ],
+  [
+   "Colima stops, and so do its containers. Heavy work in the guest can run out of memory. Use can still climb to the new limit and stay there.",
+   "Stops Colima and its containers. Heavy guest work can run out of memory, and use can still climb to the new limit and stay there."
+  ],
+  [
+   "If a macOS guest freezes at the reboot of an update, update the host to macOS 27.2 and update the guest to 26.7.2. Users confirmed that this worked.",
+   "If a macOS guest freezes at an update's reboot, update the host to macOS 27.2 and the guest to 26.7.2, which users confirmed worked."
+  ],
+  [
+   "This is a system update on the host. Back up the host and the VM first.",
+   "Updates the host system; back up the host and VM first."
+  ],
+  [
+   "The update can interrupt a running session. It does not help with VMs from other apps.",
+   "Can interrupt a running session; does not help other apps' VMs."
+  ],
+  [
+   "The virtual machine that it runs stops, with all apps and containers inside it.",
+   "The virtual machine stops, with all its apps and containers."
+  ],
+  [
+   "In Docker Desktop, one user who killed the process reported a reset to factory settings and lost containers. Another saw a new process start at once.",
+   "One Docker Desktop user who killed the process reported a factory reset and lost containers; another saw a new process start at once."
+  ],
+  [
+   "Follows the start of a VM through the logs and names the related helper services.",
+   "Follows a VM's start through the logs and names the helper services."
+  ],
+  [
+   "Tracks a guest freeze across host and guest builds, with a fix that users confirmed.",
+   "Tracks a guest freeze across host and guest builds, with a user-confirmed fix."
+  ],
+  [
+   "An Apple engineer explains what should happen to a VM when its app dies, and how to test it.",
+   "An Apple engineer explains what should happen to a VM when its app dies and how to test it."
+  ],
+  [
+   "Has a test on macOS 26 and discusses how an app could ask the guest for memory.",
+   "Tests on macOS 26 and discusses how an app could ask the guest for memory."
+  ],
+  [
+   "Shows the guest kernel panic log behind the CPU loop, and the maintainer's reply.",
+   "Shows the app's log of the guest kernel panic and the maintainer's reply."
+  ],
+  [
+   "Explains a crash of this process on macOS 27.0.1 with certain custom Linux kernels.",
+   "Explains a crash on macOS 27.0.1 with certain custom Linux kernels."
+  ],
+  [
+   "Long user thread on Docker Desktop CPU use, with file sharing workarounds that helped some people.",
+   "Long user thread on Docker Desktop CPU use, with file sharing workarounds that helped some."
+  ]
+ ]
+}

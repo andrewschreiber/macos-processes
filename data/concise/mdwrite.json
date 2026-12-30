@@ -1,0 +1,25 @@
+{
+ "slug": "mdwrite",
+ "pairs": [
+  [
+   "Probably a Spotlight helper that writes file metadata for the logged-in user. Apple has no public description of it that we found.",
+   "Probably a Spotlight helper that writes file metadata for the logged-in user. We found no public Apple description."
+  ],
+  [
+   "It ships inside Apple's Metadata framework. launchd runs it as an agent for the logged-in user, and other processes can reach it through the Mach service com.apple.metadata.mdwrite. It has a private Spotlight entitlement and links SpotlightServerKit. One tutorial groups it with mds, mds_stores and mdworker as Spotlight background processes, but does not explain its separate job.",
+   "Part of Apple's Metadata framework, it is run by launchd as a user agent, offers the Mach service com.apple.metadata.mdwrite, has a private Spotlight entitlement and links SpotlightServerKit. One tutorial groups it with mds, mds_stores and mdworker as Spotlight background processes, but does not explain its separate job."
+  ],
+  [
+   "One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive. The cause was not established.",
+   "One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive; cause not established."
+  ],
+  [
+   "A user report of sustained high CPU on an M1 Mac mini with an encrypted Time Machine drive.",
+   "A user report of sustained high CPU on an M1 Mac mini."
+  ],
+  [
+   "Shows mdwrite beside the other Spotlight processes in ps and top output.",
+   "Shows mdwrite beside other Spotlight processes in ps and top output."
+  ]
+ ]
+}

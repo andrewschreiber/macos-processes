@@ -1,0 +1,33 @@
+{
+ "slug": "appinstalld",
+ "pairs": [
+  [
+   "Background service that macOS uses to install apps packaged as IPA files, the format used for iPhone and iPad apps.",
+   "Installs apps packaged as IPA files, the format used for iPhone and iPad apps."
+  ],
+  [
+   "Apple's man page calls it the macOS IPA installation daemon and says it should not be invoked manually. launchd runs it under its own system account, _appinstalld. It is a separate program from installd and system_installd, which its man page lists as related tools. A 2025 Xcode log shows an iOS app being unpacked in its staging folder, where the code signature check then failed.",
+   "launchd runs it under its own system account, _appinstalld, and Apple's man page says it should not be invoked manually. It is separate from installd and system_installd, which the man page lists as related tools."
+  ],
+  [
+   "Probably while an iPhone or iPad app is being installed or updated, because the app is unpacked and its code signature is checked.",
+   "Probably while an iPhone or iPad app is installed or updated, as the app is unpacked and its code signature checked."
+  ],
+  [
+   "Installing apps from IPA files, such as iPhone and iPad apps, would probably fail.",
+   "Installing IPA files, such as iPhone and iPad apps, would probably fail."
+  ],
+  [
+   "Home folder of the _appinstalld account, according to a third-party guide.",
+   "Home folder of _appinstalld, according to a third-party guide."
+  ],
+  [
+   "Full Xcode error log for an iOS app that failed to install on a Mac running macOS 15.5.",
+   "Full Xcode error log for an iOS app that failed to install on macOS 15.5."
+  ],
+  [
+   "Guide to installd that briefly explains how appinstalld differs from it. Published by a window manager vendor.",
+   "Window manager vendor's guide to installd that briefly explains how appinstalld differs."
+  ]
+ ]
+}

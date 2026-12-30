@@ -1,0 +1,73 @@
+{
+ "slug": "com.apple.geod",
+ "pairs": [
+  [
+   "Fetches and caches Apple Maps data, such as map tiles, for the Maps app and other apps that show Apple maps.",
+   "Fetches and caches Apple Maps data, such as map tiles, for Maps and other apps that show Apple maps."
+  ],
+  [
+   "It is a sandboxed XPC service inside Apple's private GeoServices framework. Published research on Apple's 3D maps lists it as the process that loads GeoServices and ties that framework to networking, caching and authentication for map data. It is separate from locationd, which does the main work of finding the Mac's location. Apple has no man page for it.",
+   "This sandboxed XPC service in Apple's private GeoServices framework ties it to networking, caching and authentication, according to published research on Apple's 3D maps. It is separate from locationd, which does the main work of finding the Mac's location, and Apple has no man page for it."
+  ],
+  [
+   "Users were already discussing com.apple.geod in 2014, in threads about blank maps on OS X Mavericks. Research notes say the last resource manifest URL was kept in com.apple.GEO.plist before macOS Catalina.",
+   "Users discussed it in 2014 in threads about blank maps on OS X Mavericks. Research notes say com.apple.GEO.plist held the last resource manifest URL before macOS Catalina."
+  ],
+  [
+   "Apple publishes no traffic baseline for it. One guide suggests checking whether spikes match map movement, imagery views or route requests. Older threads describe it as \\\"not responding\\\" in Activity Monitor, in some cases with no visible effect on the Mac.",
+   "Apple publishes no traffic baseline. One guide suggests checking whether spikes match map movement, imagery views or route requests. Older threads describe it as \\\"not responding\\\" in Activity Monitor, in some cases with no visible effect."
+  ],
+  [
+   "It connects to Apple's map servers, and possibly to content delivery networks, for tiles, imagery, search and routes. A developer forum thread shows map tile requests going to a gspe19 host under ls.apple.com. We found no complete host list from Apple.",
+   "It connects to Apple's map servers, and possibly content delivery networks, for tiles, imagery, search and routes. A developer forum thread shows tile requests to a gspe19 host under ls.apple.com. We found no complete host list from Apple."
+  ],
+  [
+   "Opening a map, moving to another area or zooming, which can request new map tiles.",
+   "Opening, moving or zooming a map, which can request new tiles."
+  ],
+  [
+   "Satellite, 3D, Flyover and Look Around views, which download far more data than searches or directions.",
+   "Satellite, 3D, Flyover and Look Around views, which download far more than searches or directions."
+  ],
+  [
+   "If Maps stays blank, quit com.apple.geod in Activity Monitor, then open Maps again. A user reported that this worked on OS X El Capitan.",
+   "If Maps stays blank, quit com.apple.geod in Activity Monitor, then reopen Maps. A user reported that this worked on OS X El Capitan."
+  ],
+  [
+   "Maps and other apps that are showing a map may lose map data until the service starts again. The report is old and may not apply to current macOS.",
+   "Apps showing a map may lose map data until the service restarts. The report is old and may not apply to current macOS."
+  ],
+  [
+   "If maps are still blank, quit Maps, move the MapTiles cache folder out of the com.apple.geod container, then open Maps. Users reported on OS X Mavericks that clearing this cache brought maps back.",
+   "If maps are still blank, quit Maps, move the MapTiles cache folder out of the com.apple.geod container, then open Maps. Users reported that clearing this cache worked on OS X Mavericks."
+  ],
+  [
+   "Map tiles must download again. The reports date from 2014, and the folder may have moved in current macOS. Keep the moved copy until Maps works.",
+   "Tiles must download again. The reports date from 2014, and the folder may have moved in current macOS. Keep the moved copy until Maps works."
+  ],
+  [
+   "Maps and other apps that use Apple mapping features may not load maps.",
+   "Maps and other apps that use Apple maps may not load them."
+  ],
+  [
+   "Local map tile cache. Path from research done around macOS Catalina; not confirmed on macOS 27.",
+   "Map tile cache. Path from research around macOS Catalina; not confirmed on macOS 27."
+  ],
+  [
+   "Configuration store that holds the last resource manifest URL. Same source and same limit.",
+   "Holds the last resource manifest URL. Same source and limit."
+  ],
+  [
+   "Explains which map actions cause traffic. Written by the maker of a network monitoring app.",
+   "Explains which map actions cause traffic, by the maker of a network monitoring app."
+  ],
+  [
+   "Technical notes on GeoServices, its files on macOS and how map data is addressed.",
+   "Technical notes on GeoServices, its macOS files and map data addressing."
+  ],
+  [
+   "Long thread of users who saw the process marked as not responding.",
+   "Long thread of users who saw it marked as not responding."
+  ]
+ ]
+}

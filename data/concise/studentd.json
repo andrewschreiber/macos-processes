@@ -1,0 +1,89 @@
+{
+ "slug": "studentd",
+ "pairs": [
+  [
+   "Runs the student side of Apple's Classroom app, which lets a teacher guide, view or lock student Macs. It can run even when no classes are set up.",
+   "Student side of Apple's Classroom app, which lets teachers guide, view or lock student Macs. Can run without classes."
+  ],
+  [
+   "studentd is a launchd agent that runs as the logged-in user and is kept alive. Apple's man page calls it Classroom's student control agent and says not to invoke it directly. Through Classroom, a teacher can lock a student Mac or an app on it, view its screen, and send its screen to an Apple TV with AirPlay. What the teacher can do without asking depends on the student's Classroom settings or on device management.",
+   "This launchd agent runs as the logged-in user and is kept alive; Apple's man page says not to invoke it directly. Teachers can also lock a single app or send a student's screen to an Apple TV with AirPlay, and the student's Classroom settings or device management decide what needs asking."
+  ],
+  [
+   "It first appeared in macOS 10.14.4, the update that launched alongside Classroom 2.0, and was not in 10.14.3, according to The Eclectic Light Company. It was still present in 10.14.6.",
+   "It first appeared in macOS 10.14.4, alongside Classroom 2.0, and was not in 10.14.3, according to The Eclectic Light Company. It was still present in 10.14.6."
+  ],
+  [
+   "System Settings > Classroom: select a class, then click Remove Class. This leaves the class but is not documented to stop studentd. The pane appears only on a Mac managed by a school or institution, and classes installed by device management cannot be removed there.",
+   "System Settings > Classroom: select a class, then click Remove Class. This is not documented to stop studentd. The pane appears only on Macs managed by a school or institution, and classes installed by device management cannot be removed there."
+  ],
+  [
+   "Apple's Classroom guide says nearby classes need Bluetooth, Wi-Fi with client-to-client traffic, and open ports 3284 (document sharing) and 3285 (Classroom communication). Remote classes need only internet access. The guide describes the Classroom app and does not name studentd.",
+   "Apple's Classroom guide, which does not name studentd, says nearby classes need Bluetooth, Wi-Fi with client-to-client traffic, and open ports 3284 (document sharing) and 3285 (Classroom communication). Remote classes need only internet access."
+  ],
+  [
+   "Login: in macOS 10.14.4 it checked for, and if needed created, a security certificate for the user.",
+   "Login: in macOS 10.14.4 it checked for a user security certificate and created one if needed."
+  ],
+  [
+   "If a teacher sees only one student from a set of cloned Macs, check for copies of AdHocConfiguration.plist and AdHocEnrollmentRecords.plist in ~/Library/studentd. One admin fixed this by deleting both files for each user.",
+   "If a teacher sees only one of several cloned Macs, check for copies of AdHocConfiguration.plist and AdHocEnrollmentRecords.plist in ~/Library/studentd. One admin fixed this by deleting both files for each user."
+  ],
+  [
+   "This is one admin's report, not Apple advice. The files hold Classroom setup, so students may have to join their classes again. Back them up first.",
+   "One admin's report, not Apple advice. Students may have to rejoin classes, so back up the files first."
+  ],
+  [
+   "If nearby classes do not connect, check that Bluetooth is on, that Wi-Fi allows client-to-client traffic, and that ports 3284 and 3285 are open. Port 3283 no longer works for Classroom.",
+   "If nearby classes do not connect, check that Bluetooth is on, Wi-Fi allows client-to-client traffic, and ports 3284 and 3285 are open. Port 3283 no longer works for Classroom."
+  ],
+  [
+   "Allowing client-to-client traffic lets devices on that Wi-Fi network reach each other. Limit it to the school network.",
+   "Lets devices on that Wi-Fi reach each other; limit it to the school network."
+  ],
+  [
+   "The Mac would probably stop working as a student device in Classroom, so a teacher could not view, lock or guide it.",
+   "Teachers probably could not view, lock or guide the Mac in Classroom."
+  ],
+  [
+   "SQLite database of logged events. In macOS 10.14.4 it did not appear to be used unless Classroom was configured.",
+   "SQLite event log. In macOS 10.14.4 it appeared unused unless Classroom was configured."
+  ],
+  [
+   "Named by an admin as one of two files that caused trouble when copied to cloned Macs.",
+   "One of two files that an admin said caused trouble when copied to cloned Macs."
+  ],
+  [
+   "In macOS 10.14.4 it added a root certificate whose name starts with \"member:\". studentd generates it, and macOS does not trust it.",
+   "In macOS 10.14.4 studentd generated and added a root certificate whose name starts with \"member:\", which macOS does not trust."
+  ],
+  [
+   "When false, blocks remote screen observation by the Classroom app and turns off the Screen Sharing service on macOS. Available since macOS 10.14.4.",
+   "When false, blocks Classroom screen observation and turns off the macOS Screen Sharing service. Available since macOS 10.14.4."
+  ],
+  [
+   "When true, gives permission to the teacher's requests without prompting the student. Needs a supervised Mac with macOS 10.14.4 or later.",
+   "When true, grants the teacher's requests without prompting the student. Needs a supervised Mac with macOS 10.14.4 or later."
+  ],
+  [
+   "When true, lets the teacher lock apps or the device without prompting the student. Needs a supervised Mac with macOS 10.14.4 or later.",
+   "When true, teachers can lock apps or the device without prompting. Needs a supervised Mac with macOS 10.14.4 or later."
+  ],
+  [
+   "Detailed look at its files, log messages, certificate and behavior on a Mac not used with Classroom.",
+   "Details its files, log messages, certificate and behavior on a Mac not used with Classroom."
+  ],
+  [
+   "Traces an unexpected login keychain certificate to studentd. Comments report what happened after people removed it.",
+   "Traces an unexpected login keychain certificate to studentd; comments report what happened after removal."
+  ],
+  [
+   "Follow-up on macOS 10.14.6, concluding that the process is meant to run on every Mojave Mac.",
+   "macOS 10.14.6 follow-up, concluding that it is meant to run on every Mojave Mac."
+  ],
+  [
+   "For people who clone Macs: an admin links duplicate student entries to copied studentd files.",
+   "An admin links duplicate student entries on cloned Macs to copied studentd files."
+  ]
+ ]
+}

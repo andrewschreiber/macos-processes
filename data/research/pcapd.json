@@ -1,0 +1,48 @@
+{
+ "slug": "pcapd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's background service that supports the collection of network diagnostics information. It is not meant to be started by hand.",
+ "summary_basis": "documented",
+ "role": "The system's launchd job runs it as root and offers two Mach services, com.apple.pcapd-local and com.apple.pcapd-traceroute. Its man page does not say which tools or apps use it. Apple describes a service of the same name on iOS that supports diagnostic packet capture from the device to a trusted computer. We found no source that says how the Mac version relates to the iOS one.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-euro/100796",
+   "title": "Apple support document on iOS diagnostic capabilities",
+   "site": "support.apple.com",
+   "date": "2023-08-25",
+   "adds": "Apple's own description of the iOS service with the same name, including its trust and USB limits. Not about the Mac.",
+   "quote": "pcapd supports diagnostic packet capture from an iOS device to a trusted computer.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://docs.rs/crate/idevice/0.1.58/source/src/services/pcapd.rs",
+   "title": "idevice 0.1.58: pcapd.rs source",
+   "site": "docs.rs",
+   "date": null,
+   "adds": "Third-party client code for the iOS service. Shows that each captured packet carries a process ID and process name.",
+   "quote": "Client for interacting with the pcapd service on the device.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

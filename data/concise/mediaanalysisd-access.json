@@ -1,0 +1,21 @@
+{
+ "slug": "mediaanalysisd-access",
+ "pairs": [
+  [
+   "Probably a small Apple helper that passes media analysis requests or results between other software and the Mac's photo and video analysis system. Apple does not document it.",
+   "Probably a small Apple helper that passes requests or results between other software and the Mac's photo and video analysis system."
+  ],
+  [
+   "It is an XPC service inside Apple's private MediaAnalysisAccess framework. No launchd job was found for it, which fits a helper started on demand. It links CoreSpotlight and holds an entitlement for Spotlight photo attributes, so it probably reads or writes photo data in the Spotlight index. It also holds a private privacy (TCC) entitlement, but the services that entitlement covers are not known here.",
+   "This XPC service in Apple's private, undocumented MediaAnalysisAccess framework has no known launchd job, which fits a helper started on demand. It links CoreSpotlight and holds an entitlement for Spotlight photo attributes, so it probably reads or writes photo data in the Spotlight index, and it also holds a private privacy (TCC) entitlement covering unknown services."
+  ],
+  [
+   "A user on Apple Community reported high CPU time from this process together with mediaanalysisd, on a laptop that was warm each morning. The cause is not known.",
+   "An Apple Community user reported high CPU time from this process and mediaanalysisd on a laptop that was warm each morning; the cause is not known."
+  ],
+  [
+   "A user report of high CPU time that names this process. Seen only in search results; the page did not load.",
+   "A user report of high CPU time naming this process, seen only in search results; the page did not load."
+  ]
+ ]
+}

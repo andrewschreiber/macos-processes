@@ -1,0 +1,25 @@
+{
+ "slug": "gamecontrollerconfigservice",
+ "pairs": [
+  [
+   "Reads game controller configuration files for gamecontrollerd, the system's game controller daemon, and manages background updates of that configuration data.",
+   "Reads game controller configuration files for gamecontrollerd, the system's game controller daemon, and manages background updates of that data."
+  ],
+  [
+   "It is an XPC service inside Apple's private GameControllerFoundation framework. Apple's man page says it has no configuration options and that users should not run it manually. It links the MobileAsset framework and has entitlements for asset access. This suggests that the updates arrive through Apple's MobileAsset system.",
+   "This XPC service in Apple's private GameControllerFoundation framework has no configuration options and should not be run manually, per Apple's man page. It links the MobileAsset framework and has asset access entitlements, which suggests that updates arrive through Apple's MobileAsset system."
+  ],
+  [
+   "Apple's man page says it was first introduced in macOS 13.0 (Ventura).",
+   "Introduced in macOS 13.0 (Ventura), per Apple's man page."
+  ],
+  [
+   "A background update of game controller configuration data.",
+   "A background update of controller configuration data."
+  ],
+  [
+   "gamecontrollerd could probably not get certain controller configuration files parsed, and controller configuration data would probably stop updating.",
+   "gamecontrollerd probably could not get certain controller configuration files parsed, and configuration data would probably stop updating."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "toolkitd",
+ "pairs": [
+  [
+   "Indexes actions from across the system, such as App Intents, SiriKit intents and actions bundled with Shortcuts, into a shared database called ToolKit.",
+   "Indexes system-wide actions, such as App Intents, SiriKit intents and actions bundled with Shortcuts, into the shared ToolKit database."
+  ],
+  [
+   "Apple's man page says various clients use the ToolKit database to discover and run available tools and actions. The process is a per-user launchd agent. It starts on demand when an indexing request arrives over XPC, then runs a series of indexing steps to fill the database. Its entitlements and linked frameworks tie it to Shortcuts, App Intents and Siri intents.",
+   "Apple's man page says various clients use the database to discover and run available tools and actions. The process is a per-user, on-demand launchd agent whose entitlements and linked frameworks tie it to Shortcuts, App Intents and Siri intents."
+  ],
+  [
+   "An indexing request arrives over XPC. The process then runs a series of indexing steps to fill the ToolKit database.",
+   "An indexing request arrives over XPC and starts a series of indexing steps."
+  ],
+  [
+   "The ToolKit database would probably stop being updated, so new or changed app actions may be missing in the clients that read it.",
+   "The ToolKit database would probably stop updating, so clients that read it may miss new or changed app actions."
+  ],
+  [
+   "A community page, not Apple, says the ToolKit database is here, in a file that matches Tools-prod*.sqlite. Not confirmed by Apple documentation.",
+   "A community page says the ToolKit database is here, in a file matching Tools-prod*.sqlite. Not confirmed by Apple documentation."
+  ]
+ ]
+}

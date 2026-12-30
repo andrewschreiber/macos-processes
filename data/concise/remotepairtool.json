@@ -1,0 +1,21 @@
+{
+ "slug": "remotepairtool",
+ "pairs": [
+  [
+   "Probably handles pairing between a Mac and an infrared Apple Remote, the small handheld remote used with older Macs that have an infrared receiver.",
+   "Probably handles pairing between a Mac and an infrared Apple Remote, used with older Macs that have an infrared receiver."
+  ],
+  [
+   "It is a launchd daemon that runs as root and offers one Mach service, com.apple.RemotePairTool. A comment in a user script calls it a daemon for pairing IR remotes, and an old Apple Community thread ties failed Apple Remote pairing to its missing launchd file. No Apple description of the process was found. What it does on current Macs is not confirmed.",
+   "This launchd daemon runs as root and offers one Mach service, com.apple.RemotePairTool; a comment in a user script calls it a daemon for pairing IR remotes. No Apple description was found, and what it does on current Macs is not confirmed."
+  ],
+  [
+   "The daemon is not new. A list of launchd services generated on macOS 10.15 Catalina already includes it, with the job name written in lowercase as com.apple.remotepairtool.",
+   "A list of launchd services generated on macOS 10.15 Catalina already includes it, with the job name in lowercase as com.apple.remotepairtool."
+  ],
+  [
+   "Pairing an infrared Apple Remote with the Mac. One user in the OS X Lion era could not pair a remote until the missing launchd file for this daemon was put back.",
+   "Pairing an infrared Apple Remote. One user in the OS X Lion era could not pair a remote until this daemon's missing launchd file was put back."
+  ]
+ ]
+}

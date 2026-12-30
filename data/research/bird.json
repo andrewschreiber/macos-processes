@@ -1,0 +1,164 @@
+{
+ "slug": "bird",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "bird is the iCloud Drive sync service. It keeps documents on the Mac and in iCloud in step, including the Desktop and Documents folders if you sync them.",
+ "summary_basis": "documented",
+ "role": "Apple's manual calls bird one of the system daemons backing the Documents in the Cloud feature. It has no configuration options, and Apple says users should not run it by hand. It runs as an agent for each logged-in user. Log studies by The Eclectic Light Company show it working with cloudd, the CloudKit service: cloudd handles the transfer requests, and bird writes downloaded items to disk and records changes.",
+ "features": [
+  "iCloud Drive",
+  "Desktop & Documents Folders in iCloud",
+  "Documents that apps store in iCloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Files are downloading from iCloud Drive. Log analysis from 2018 found that bird and cloudd do most of that work.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/"
+  },
+  {
+   "trigger": "Files are uploading to iCloud Drive after you add or change them.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/07/17/how-does-icloud-work-plus-a-new-version-of-cirrus/"
+  },
+  {
+   "trigger": "Sync or downloads have stalled. One user on macOS 15.5 reported sustained high CPU use by bird together with failed iCloud Drive downloads.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/789269"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Move files that seem stuck out of iCloud Drive to a local folder. Let the rest finish syncing. Then move them back one at a time, waiting for each to sync. The source gives this for Macs with Desktop & Documents Folders turned off.",
+   "risk": "Files you move out also leave iCloud Drive on your other devices until you put them back. Keep a separate copy first.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/07/24/how-to-fix-problems-with-icloud-and-icloud-drive/"
+  },
+  {
+   "step": "Collect evidence for support with the command: brctl diagnose. It gathers iCloud Drive logs and state.",
+   "risk": "It repairs nothing. The output includes folder listings, so review it before you share it.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/"
+  },
+  {
+   "step": "As a last resort, turn iCloud off on the Mac that does not sync, then turn it on again.",
+   "risk": "The source warns of side effects and possible data loss, especially with Desktop & Documents Folders or Apple Pay in use. Back up first.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/07/24/how-to-fix-problems-with-icloud-and-icloud-drive/"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > Drive (or iCloud Drive). Turn off iCloud Drive there, or only Desktop & Documents Folders. macOS can keep a local copy in a folder called iCloud Drive (Archive).",
+ "breaks": [
+  {
+   "what": "iCloud Drive files would probably stop uploading, downloading and updating on this Mac.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Desktop and Documents folders kept in iCloud would probably stop syncing with other devices.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/CloudDocs",
+   "note": "iCloud Drive's support data. The brctl diagnose command lists this folder in its report.",
+   "source_url": "https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/"
+  },
+  {
+   "path": "~/Library/Mobile Documents",
+   "note": "The synced documents themselves. Deleting files here can delete them from iCloud.",
+   "source_url": "https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/"
+  },
+  {
+   "path": "~/Library/Mobile Documents/com~apple~CloudDocs",
+   "note": "The main iCloud Drive folder that Finder shows.",
+   "source_url": "https://eclecticlight.co/2023/07/17/how-does-icloud-work-plus-a-new-version-of-cirrus/"
+  }
+ ],
+ "network": "Its entitlements cover CloudKit and Apple push notifications. Apple lists *.icloud.com, *.icloud-content.com and *.apple-cloudkit.com on port 443 for iCloud services. In telemetry, the file transfers may appear under cloudd instead of bird.",
+ "mdm": [
+  {
+   "key": "allowCloudDocumentSync",
+   "effect": "In com.apple.applicationaccess. If false, the system disables document and key-value syncing to iCloud. macOS 10.11 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowCloudDesktopAndDocuments",
+   "effect": "In com.apple.applicationaccess. If false, the system disables iCloud Desktop and Documents services. macOS 10.12.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "Its manual page is dated April 22, 2014. The Eclectic Light Company says iCloud Drive has used Apple's File Provider system since macOS Sonoma.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/",
+   "title": "Inside iCloud Drive: Downloading",
+   "site": "The Eclectic Light Company",
+   "date": "2018-04-04",
+   "adds": "Follows one iCloud Drive download through the log, showing what bird and cloudd each do.",
+   "quote": "The brunt of the work in downloading is driven by bird and cloudd, with two periods during which MMCS is active.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/07/24/how-to-fix-problems-with-icloud-and-icloud-drive/",
+   "title": "How to fix problems with iCloud and iCloud Drive",
+   "site": "The Eclectic Light Company",
+   "date": "2023-07-24",
+   "adds": "Ordered steps for stuck sync, with their risks. Readers discuss bird in the comments.",
+   "quote": "moving files that appear to have stuck syncing can let the rest of the sync complete successfully",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/07/17/how-does-icloud-work-plus-a-new-version-of-cirrus/",
+   "title": "How does iCloud work? Plus a new version of Cirrus",
+   "site": "The Eclectic Light Company",
+   "date": "2023-07-17",
+   "adds": "Explains how iCloud Drive and CloudKit differ, and which log entries belong to each.",
+   "quote": "cloudd and bird, as the services for CloudKit and iCloud Drive respectively.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/",
+   "title": "iCloud Drive, File Provider and FPCK",
+   "site": "The Eclectic Light Company",
+   "date": "2026-12-04",
+   "adds": "Tests the File Provider check and repair commands on iCloud Drive and shows their limits.",
+   "quote": "You will come across some references to the command tool brctl, intended to manage the CloudDocs daemon.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/",
+   "title": "Diagnosing iCloud problems using brctl, sync budgets and throttles",
+   "site": "The Eclectic Light Company",
+   "date": "2018-04-12",
+   "adds": "Shows what a brctl diagnose report contains, including sync budgets that may slow uploads.",
+   "quote": "disk usage statistics and ls listings for iCloud's caches (from CloudKit and bird)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

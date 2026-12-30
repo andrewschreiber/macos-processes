@@ -1,0 +1,61 @@
+{
+ "slug": "akd",
+ "pairs": [
+  [
+   "akd is the AuthKit daemon. It handles Apple Account (Apple ID) authentication for iCloud, Sign in with Apple and other Apple services.",
+   "The AuthKit daemon handles Apple Account (Apple ID) authentication for iCloud, Sign in with Apple and other Apple services."
+  ],
+  [
+   "launchd runs it in two forms: an agent for the logged-in user and a daemon as root. The agent offers more services, with names that refer to Sign in with Apple, private email and Apple Account passkeys. The root daemon offers only two, for authentication and anisette. Security researchers saw Safari's Apple sign-in extension hand the Touch ID check to akd, which then contacted an Apple server.",
+   "launchd runs it as a user agent, whose service names refer to Sign in with Apple, private email and Apple Account passkeys, and as a root daemon with only two services, for authentication and anisette. Security researchers saw Safari's Apple sign-in extension hand the Touch ID check to akd."
+  ],
+  [
+   "A 2024 article, citing forum posts, says akd first appeared in 2015 with OS X 10.11 El Capitan.",
+   "akd first appeared in 2015 with OS X 10.11 El Capitan, says a 2024 article citing forum posts."
+  ],
+  [
+   "Failed authentication events from akd are not proof of an attack. Admins using Rapid7 InsightIDR reported them on a brand-new Mac, and linked them to macOS updates, account changes and failed app updates.",
+   "Failed authentication events from akd are not proof of an attack: Rapid7 InsightIDR admins reported them on a brand-new Mac and linked them to macOS updates, account changes and failed app updates."
+  ],
+  [
+   "Researchers saw akd contact gsa.apple.com during sign-in. Apple lists that host, on TCP port 443, for Apple Account authentication. The entitlements also let akd use Apple's push notification service.",
+   "Researchers saw akd contact gsa.apple.com during sign-in, a host Apple lists on TCP port 443 for Apple Account authentication. Its entitlements also allow Apple's push notification service."
+  ],
+  [
+   "Apple Account or iCloud activity that needs authentication, such as iCloud Photos downloads or an iCloud backup.",
+   "Apple Account or iCloud activity that needs authentication, such as iCloud Photos downloads or iCloud backups."
+  ],
+  [
+   "A temporary problem with logging in or authenticating to an Apple service.",
+   "A temporary login or authentication problem with an Apple service."
+  ],
+  [
+   "A change of the Apple Account password.",
+   "An Apple Account password change."
+  ],
+  [
+   "If Apple Account sign-in fails on a filtered network, allow gsa.apple.com and idmsa.apple.com on TCP port 443. Apple lists both for Apple Account authentication.",
+   "If Apple Account sign-in fails on a filtered network, allow gsa.apple.com and idmsa.apple.com, which Apple lists for authentication, on TCP port 443."
+  ],
+  [
+   "Macs on that network can then reach Apple's sign-in servers, which may conflict with a policy that blocks Apple Accounts.",
+   "May conflict with a policy that blocks Apple Accounts."
+  ],
+  [
+   "Authentication with the Apple Account, which iCloud, the App Store, Sign in with Apple and Handoff rely on.",
+   "Apple Account authentication, which iCloud, the App Store, Sign in with Apple and Handoff rely on."
+  ],
+  [
+   "If false, users cannot modify accounts such as Apple Accounts and internet accounts. Available from macOS 14. It restricts account changes and is not documented to stop akd.",
+   "If false, users cannot modify accounts such as Apple Accounts and internet accounts (macOS 14 or later). It is not documented to stop akd."
+  ],
+  [
+   "Admins compare akd failed-login alerts and discuss tuning the detection rule.",
+   "Admins compare akd failed-login alerts and discuss tuning the rule."
+  ],
+  [
+   "Covers akd together with the related AKAuthorizationRemoteView process.",
+   "Also covers the related AKAuthorizationRemoteView process."
+  ]
+ ]
+}

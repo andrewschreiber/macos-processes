@@ -1,0 +1,102 @@
+{
+ "slug": "intelligenceplatformd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Analyzes content on the Mac to help build a knowledge graph about the device and its user, and answers queries about that graph from other parts of macOS.",
+ "summary_basis": "documented",
+ "role": "It works together with knowledgeconstructiond, which performs some of the heavy processing. It runs as an agent for the logged-in user and offers separate Mach services, including ones named EntityResolution, EventLog and Knosis. Its entitlements cover contacts, calendar suggestions, photo analysis, location visits, HomeKit, Wallet and usage tracking. An entitlement shows what it may access, not what it reads on a given Mac.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "Analyzing content on the Mac, together with knowledgeconstructiond, to build the knowledge graph.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "Answering knowledge graph queries from other parts of macOS.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Other parts of macOS probably cannot query the knowledge graph, so features that rely on it may give poorer results. No source lists the affected features.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/IntelligencePlatform",
+   "note": "Knowledge graph data in SQLite databases. Eighth Rank reports that they are plaintext and that Full Disk Access protection guards the folder.",
+   "source_url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"
+  },
+  {
+   "path": "~/Library/IntelligencePlatform/graph.db",
+   "note": "The graph database, according to Macwelt. It can hold personal details about the user and other people.",
+   "source_url": "https://www.macwelt.de/article/3304708/mac-kennt-familie-siri-ai-knowledge-graph.html"
+  }
+ ],
+ "network": "It has the entitlement for outgoing network connections. No source found says what it connects to. Eighth Rank reports that the graph is built on the device.",
+ "mdm": [],
+ "history": "Eighth Rank reports that this daemon and knowledgeconstructiond have shipped with every Mac since macOS 13. The man page is dated June 6, 2022.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+   "title": "Anatomy of Apple's Personal Knowledge Graph",
+   "site": "Eighth Rank",
+   "date": null,
+   "adds": "Original analysis of the databases, data sources and family scoring, based on data from macOS 26.",
+   "quote": "It works together with intelligenceplatformd, performing some of the heavy processing tasks, to generate the knowledge graph.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://onetw0three.github.io/blog/2026-apple-knosis",
+   "title": "Reversing Apple Intelligence - Knosis",
+   "site": "onetw0three's blog",
+   "date": "2026-01-07",
+   "adds": "Static analysis on iOS 26.1 of Knosis, a query service that this process also registers on macOS.",
+   "quote": "Functionally, the Knosis server operates as the oracle for the system's knowledge graph.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macwelt.de/article/3304708/mac-kennt-familie-siri-ai-knowledge-graph.html",
+   "title": "Warum Ihr Mac Ihre Familie kennt – und was Siri damit vorhat",
+   "site": "Macwelt",
+   "date": "2026-12-11",
+   "adds": "German overview of both daemons. It says macOS offers no settings to turn them off.",
+   "quote": "kommuniziert jedoch nach Bedarf die Ergebnisse aus der erstellten Datenbank an andere Komponenten des Betriebssystems",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=50403097",
+   "title": "Every Mac comes with an (undocumented) family member classifier",
+   "site": "Hacker News",
+   "date": null,
+   "adds": "Long discussion of the Eighth Rank analysis, with a user report that it runs with Siri features off.",
+   "quote": "All the intelligence and Siri stuff is turned off and blocked on my Mac yet it's still doing this.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

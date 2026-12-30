@@ -1,0 +1,61 @@
+{
+ "slug": "applecentaurialpha",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Wi-Fi on an N1 Mac would probably stop, because this driver provides the Wi-Fi network interfaces.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page says Alpha is Wi-Fi and its driver creates the Wi-Fi interfaces, including the station interface. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "AirDrop would probably be affected, because it builds on Apple Wireless Direct Link, which uses one of the chip's Wi-Fi interfaces.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page says AirDrop builds on Apple Wireless Direct Link, and AppleWLANInterfaceAWDL is among the interfaces in the driver's settings. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/DriverExtensions/AppleCentauriAlpha.dext/Info.plist: The driver's settings file, part of macOS. It lists the Wi-Fi interfaces that the driver creates.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "The page runs plutil on this exact Info.plist path and shows the Wi-Fi interfaces the driver creates.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Meet N1: Apple's wireless chip\" (2026-10-21) is about this process (score 1/2). Explains the N1 chip's three functions, their drivers and daemons, and how macOS starts the chip, with logs. Quote: Alpha is Wi-Fi. Its driver's settings list the Wi-Fi interfaces it creates.",
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The page covers the three functions, their drivers and daemons, and chip startup with logs. Alpha is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

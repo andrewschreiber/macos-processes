@@ -1,0 +1,37 @@
+{
+ "slug": "dhcp6d",
+ "pairs": [
+  [
+   "A small DHCPv6 server used by Internet Sharing. It gives network settings, but not IPv6 addresses, to devices that share this Mac's connection.",
+   "A small DHCPv6 server that gives network settings, but not IPv6 addresses, to devices using this Mac's Internet Sharing."
+  ],
+  [
+   "The server is stateless: Apple's source code handles only Information-Request messages and ignores other DHCPv6 message types. It replies with the options that the client asked for, if they are in its configuration file. DNS servers are one example of such an option. It answers only on the network interfaces that the configuration enables.",
+   "The server is stateless: Apple's source code handles only Information-Request messages and ignores other DHCPv6 message types. It replies with the options the client asked for, such as DNS servers, if they are in its configuration file."
+  ],
+  [
+   "Apple's source file for the server says it was created on August 28, 2018. The man page is dated January 7, 2019.",
+   "Apple's source file says it was created on August 28, 2018; the man page is dated January 7, 2019."
+  ],
+  [
+   "It listens on the DHCPv6 server port and replies to clients on the enabled local interfaces. Apple's source for the server shows it answering client requests, not contacting an internet service.",
+   "It listens on the DHCPv6 server port and replies only on the interfaces enabled in its configuration. Apple's source shows it answering client requests, not contacting an internet service."
+  ],
+  [
+   "Devices that use this Mac's shared connection would probably not get DNS servers or other options over DHCPv6.",
+   "Devices sharing this Mac's connection would probably not get DNS servers or other options over DHCPv6."
+  ],
+  [
+   "Configuration: enabled interfaces, the options to hand out, and a verbose logging switch.",
+   "Configuration: enabled interfaces, options to hand out, and a verbose logging switch."
+  ],
+  [
+   "Stores the DUID, the identifier that the server sends in its replies.",
+   "Stores the DUID, the server's identifier in its replies."
+  ],
+  [
+   "Apple's own code shows which requests it answers, its configuration keys, and its files.",
+   "Apple's code shows the requests it answers, its configuration keys, and its files."
+  ]
+ ]
+}

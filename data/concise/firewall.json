@@ -1,0 +1,61 @@
+{
+ "slug": "firewall",
+ "pairs": [
+  [
+   "Handles user authentication for the macOS Application Firewall, the built-in firewall that controls incoming connections to apps.",
+   "Handles user authentication for the macOS Application Firewall, which controls incoming connections to apps."
+  ],
+  [
+   "Apple's man page says it controls Application Firewall user authentication and is not meant to be invoked directly. It is a launchd agent, com.apple.alf.useragent, that runs as the logged-in user. A macOS internals book says the firewall daemon may start it for user authorizations through that Mach service. The same book says the daemon creates its own pop-up dialogs, so this helper may not be what draws the allow or deny alert.",
+   "Apple's man page says it is not meant to be invoked directly; it is a launchd agent, com.apple.alf.useragent, that runs as the logged-in user. A macOS internals book says the firewall daemon may start it through that Mach service but creates its own pop-up dialogs, so this helper may not draw the allow or deny alert."
+  ],
+  [
+   "System Settings > Network > Firewall. This turns off the whole firewall, so the Mac loses its filter on incoming connections.",
+   "System Settings > Network > Firewall. This turns off the whole firewall, including its filter on incoming connections."
+  ],
+  [
+   "The firewall daemon may start this helper for user authorizations.",
+   "The firewall daemon may start it for user authorizations."
+  ],
+  [
+   "If an app keeps triggering the firewall prompt after its developer changed signing certificates, remove its old entries from the firewall app list, then reinstall the app.",
+   "If an app keeps triggering the prompt after its developer changed signing certificates, remove its old entries from the firewall app list, then reinstall it."
+  ],
+  [
+   "The app loses its saved allow or block choice, so you must decide again.",
+   "The app loses its saved allow or block choice."
+  ],
+  [
+   "If the prompt returns at each launch of an unsigned command-line binary that you trust, sign it locally with codesign. One user reported that the firewall choice then persisted.",
+   "If the prompt returns at each launch of an unsigned command-line binary that you trust, sign it locally with codesign; one user reported that the choice then persisted."
+  ],
+  [
+   "Re-signing replaces any existing signature on the file. Do it only for a binary whose origin you know.",
+   "Replaces any existing signature; do it only for a binary whose origin you know."
+  ],
+  [
+   "User authorization requests from the Application Firewall would probably fail or go unanswered.",
+   "Application Firewall user authorization requests would probably fail or go unanswered."
+  ],
+  [
+   "Controls whether the firewall is on. The payload must be in a system-scoped profile. It configures the firewall, not this helper directly.",
+   "Turns the firewall, not this helper directly, on or off; the payload must be in a system-scoped profile."
+  ],
+  [
+   "Lists apps by BundleID, each with an Allowed value that sets whether the firewall allows connections for the app.",
+   "Lists apps by BundleID, each with an Allowed value that sets whether the firewall allows its connections."
+  ],
+  [
+   "Explains how the firewall daemon, this helper and the pop-up dialogs fit together.",
+   "Explains how the firewall daemon, this helper and the dialogs fit together."
+  ],
+  [
+   "Traces a repeating firewall prompt to a changed developer certificate, with replies from Apple support engineering.",
+   "Traces a repeating prompt to a changed developer certificate, with replies from Apple support engineering."
+  ],
+  [
+   "Shows why a firewall choice did not stick for an unsigned binary on macOS 12.7.1.",
+   "Shows why a choice did not stick for an unsigned binary on macOS 12.7.1."
+  ]
+ ]
+}

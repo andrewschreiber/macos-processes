@@ -1,0 +1,48 @@
+{
+ "slug": "getty",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/etc/gettytab: Database of terminal line types. getty reads it to set up the line, banner and prompt.",
+   "url": "https://leancrew.com/all-this/man/man8/getty.html",
+   "verdict": "supported",
+   "why": "The getty(8) page says the type argument indexes the gettytab(5) database, which defines the line's characteristics, and that the table can make getty clear the screen, print a banner and prompt for a login name. It lists /etc/gettytab.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/etc/ttys: List of terminal devices. The second field of an entry is the command for that line, usually getty.",
+   "url": "https://leancrew.com/all-this/man/man5/ttys.html",
+   "verdict": "supported",
+   "why": "The ttys(5) page describes one terminal device per line and says the second field is the command to execute for the line, usually getty(8).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"TTYS(5) File Formats Manual\" (null) is about this process (score 1/2). Copy of the macOS manual page for the ttys file, with its fields and on/off flags. Quote: usually getty(8), which initializes and opens the line, setting the speed, waiting for a user name",
+   "url": "https://leancrew.com/all-this/man/man5/ttys.html",
+   "verdict": "supported",
+   "why": "The page contains the quoted text. It is the macOS ttys(5) manual page, covers the fields and the on/off flags, and explains what getty does on a line. The file is the main subject and getty is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

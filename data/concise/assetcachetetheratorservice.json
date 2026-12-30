@@ -1,0 +1,65 @@
+{
+ "slug": "assetcachetetheratorservice",
+ "pairs": [
+  [
+   "It is a launchd daemon that runs as root. Apple calls the feature it supports tethered caching: iPhone and iPad devices connected by cable use the Mac's internet connection and its cached content. The service has no configuration options, and Apple says users should not run it manually. A separate command, AssetCacheTetheratorUtil, turns tethering on or off and reports its status.",
+   "This launchd daemon runs as root, has no configuration options, and Apple says users should not run it manually. Apple calls the feature tethered caching: iPhone and iPad devices connected by cable also use the Mac's cached content, and AssetCacheTetheratorUtil turns it on or off."
+  ],
+  [
+   "The process's man page is dated May 1, 2017. Tethered caching itself arrived in macOS 10.12.4 as a command, and became part of Content Caching in System Preferences in macOS High Sierra.",
+   "The man page is dated May 1, 2017. Tethered caching arrived in macOS 10.12.4 as a command and joined Content Caching in System Preferences in macOS High Sierra."
+  ],
+  [
+   "System Settings > General > Sharing > Content Caching > Info button > Internet Connection checkbox. Tethering also requires Content Caching itself to be on.",
+   "System Settings > General > Sharing > Content Caching > Info button > Internet Connection checkbox. Content Caching itself must also be on."
+  ],
+  [
+   "The feature it supports routes internet requests from USB-connected devices through the Mac. No source found lists servers that this process contacts itself.",
+   "Internet requests from USB-connected devices go through the Mac. No source found lists servers that this process contacts itself."
+  ],
+  [
+   "Run AssetCacheTetheratorUtil status in Terminal to see the state of tethering. This command does not need root.",
+   "Run AssetCacheTetheratorUtil status in Terminal to see the state of tethering; root is not needed."
+  ],
+  [
+   "None expected. It only reports status.",
+   "None expected."
+  ],
+  [
+   "None expected. Reading logs changes nothing.",
+   "None expected."
+  ],
+  [
+   "If a USB device gets no connection, turn off Personal Hotspot on it and tap Trust when asked. Then check that Internet Connection is selected in the Content Caching options.",
+   "If a USB device gets no connection, turn off its Personal Hotspot, tap Trust when asked, then check that Internet Connection is selected in the Content Caching options."
+  ],
+  [
+   "Other devices that use that Personal Hotspot lose their connection.",
+   "Other devices using that hotspot lose their connection."
+  ],
+  [
+   "Probably, iPhone and iPad devices connected by USB can no longer use the Mac's internet connection. Those with Wi-Fi and cellular off would be offline.",
+   "Probably, iPhone and iPad devices connected by USB lose the Mac's internet connection, leaving those with Wi-Fi and cellular off offline."
+  ],
+  [
+   "A key in Apple's example Content Caching profile, where it is set to false. Apple lists this profile payload for macOS 10.13.4 to 27.0.",
+   "Set to false in Apple's example Content Caching profile. Apple lists this payload for macOS 10.13.4 to 27.0."
+  ],
+  [
+   "Turns tethered caching off and overrides Auto enable tethered caching. This is a declarative configuration for macOS 27.",
+   "Turns tethered caching off and overrides Auto enable tethered caching. Declarative configuration for macOS 27."
+  ],
+  [
+   "Apple's steps for sharing the connection over USB, including what to do on the iPhone or iPad.",
+   "Apple's steps for sharing over USB, including those on the iPhone or iPad."
+  ],
+  [
+   "Man page of the companion command, with its enable, disable, isEnabled and status commands and JSON output.",
+   "Man page of the companion command: enable, disable, isEnabled, status and JSON output."
+  ],
+  [
+   "Background on the original Sierra version of the feature and its requirements.",
+   "Background on the original Sierra version and its requirements."
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "perfpowertelemetryclientregistrationservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably registers apps and system components as clients of Apple's performance and power telemetry. Apple has not published a description of it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private PowerLog framework, and it links the private PerfPowerServicesMetadata framework. It has an entitlement for system group containers, which are storage areas that system processes can share. No launchd job was found for it. XPC services inside a framework normally start when another process connects to them, so that is probably how this one starts.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It existed by September 2023: a log from a macOS 13.6 user on the Obsidian forum names the service. It is present in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/757239",
+   "title": "PerfPowerTelemetryClientRegistrationService is missing from my system",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A user reports the service missing after upgrading to macOS 15 and iOS 18. We saw no answer.",
+   "quote": "PerfPowerTelemetryClientRegistrationService is missing from my system",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://forum.obsidian.md/t/mac-m2-os-13-6-obsidian-1-4-13-obsidian-1-4-13-killed-by-system-after-launched/68193",
+   "title": "Mac m2 / os 13.6 / obsidian 1.4.13 / obsidian 1.4.13 killed by system after launched",
+   "site": "Obsidian Forum",
+   "date": "2023-09-26",
+   "adds": "App launch log that lists the service among others. It does not show the service causing the crash.",
+   "quote": "Service stub created for com.apple.PerfPowerTelemetryClientRegistrationService",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

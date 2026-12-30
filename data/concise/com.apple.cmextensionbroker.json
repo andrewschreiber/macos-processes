@@ -1,0 +1,13 @@
+{
+ "slug": "com.apple.cmextensionbroker",
+ "pairs": [
+  [
+   "Probably helps Core Media find or connect to extensions that run outside the app using them. No public source describes this process.",
+   "Probably helps Core Media find or connect to extensions running outside the app using them. No public source describes it."
+  ],
+  [
+   "It is an XPC service inside Apple's CoreMedia framework. It has one private entitlement, com.apple.private.coremedia.extensionbroker, and it uses ExtensionFoundation, Apple's framework for app extensions. This suggests a go-between for media code and extensions. Which kinds of extension it handles is not confirmed; third-party format readers and video decoders (Media Extensions) are one possibility.",
+   "This XPC service inside Apple's CoreMedia framework has one private entitlement, com.apple.private.coremedia.extensionbroker, and uses ExtensionFoundation, Apple's app extension framework, which suggests a go-between. Which extensions it handles is not confirmed; third-party format readers and video decoders (Media Extensions) are one possibility."
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "btleserveragent",
+ "pairs": [
+  [
+   "Handles Bluetooth Low Energy features for the logged-in user. That includes the audio link that Siri and dictation use with AirPods.",
+   "Handles Bluetooth Low Energy features for the logged-in user, including AirPods audio for Siri and dictation."
+  ],
+  [
+   "Apple's man page says only that it handles Bluetooth LE features. It runs as a launchd agent in the user's session and offers two Mach services, one of them named com.apple.BTLEAudioController.xpc. Security researcher Guilherme Rambo found that it handles DoAP, the Bluetooth LE service that AirPods use to send voice audio for Siri and dictation. Its man page points to BTLEServer, a separate program with a similar name.",
+   "This launchd agent offers two Mach services, one named com.apple.BTLEAudioController.xpc, and handles DoAP, the AirPods voice audio service, according to security researcher Guilherme Rambo. Its man page says only that it handles Bluetooth LE features and points to BTLEServer, a separate program."
+  ],
+  [
+   "The man page is dated March 7, 2016. In August 2022 Guilherme Rambo reported that the agent did not check which programs asked it for AirPods audio. He says that after Apple's fix it requires callers to have the com.apple.bluetooth.system entitlement. Apple's macOS Ventura 13 notes credit him for an AirPods audio flaw under Core Bluetooth, but do not name this process.",
+   "The man page is dated March 7, 2016. In August 2022 Guilherme Rambo reported that the agent did not check which programs requested AirPods audio; he says Apple's fix requires the com.apple.bluetooth.system entitlement. Apple's macOS Ventura 13 notes credit him for an AirPods audio flaw under Core Bluetooth, but do not name this process."
+  ],
+  [
+   "Siri or dictation may be in use through AirPods, which send voice audio over Bluetooth LE.",
+   "Siri or dictation may be in use through AirPods."
+  ],
+  [
+   "Siri and dictation audio from AirPods over Bluetooth LE would probably stop working.",
+   "Siri and dictation audio from AirPods would probably stop working."
+  ],
+  [
+   "The researcher's own account of the process, its audio service, the missing check and Apple's fix.",
+   "The researcher's own account of the process, the flaw and Apple's fix."
+  ],
+  [
+   "Short summary of the flaw, with reader comments on Apple's bug bounty payment.",
+   "Short summary of the flaw, with reader comments on Apple's bounty payment."
+  ]
+ ]
+}

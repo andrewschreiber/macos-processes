@@ -1,0 +1,100 @@
+{
+ "slug": "appleh13camerad",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app has the built-in camera open. The daemon then runs image processing on the video, including a noise reduction model on the Neural Engine.",
+   "url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59",
+   "verdict": "supported",
+   "why": "The gist says the daemon runs a software stage after the ISP while the camera streams, including MLVNR, a neural denoiser on the Neural Engine.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If no camera is found, quit camera apps and run in Terminal: sudo killall appleh13camerad. Then open the camera app again. launchd starts the daemon again when an app uses the camera. Risk: Any call or recording that uses the built-in camera loses its video. This is a third-party tip, not Apple guidance, and it may not help.",
+   "url": "https://www.howtoisolve.com/fix-camera-not-working-on-macbook-pro-air/",
+   "verdict": "overstated",
+   "why": "The page gives sudo killall appleh13camerad for 'no camera available', after closing camera apps, then says to reopen the app. It never mentions launchd or a restart when an app uses the camera. It also has the reader kill VDCAssistant and AppleCameraAssistant.",
+   "fix": "If no camera is found, quit camera apps and run in Terminal: sudo killall appleh13camerad. Then open the camera app again. The page also lists the same command for VDCAssistant and AppleCameraAssistant.",
+   "risk": "Any call or recording that uses the built-in camera loses its video. This is a third-party tip, not Apple guidance, and it may not help.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the picture turns soft about 3 seconds after the camera opens, one developer turned off three com.apple.coremedia preferences for the _cmiodalassistants user. The linked page has the commands and how to undo them. Risk: Not supported by Apple. It changes the picture in every app that uses the built-in camera and adds visible noise in low light. Tested by one person on macOS 27.0.1 with an M1 Pro.",
+   "url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59",
+   "verdict": "supported",
+   "why": "The gist describes the change about 3 seconds after opening, the three com.apple.coremedia preferences for _cmiodalassistants, the undo steps, the system-wide effect, the low light noise, and the test on an M1 Pro with macOS 27.0.1.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Apps would probably get no video from the built-in camera, because this daemon powers it on and registers it as a camera device.",
+   "url": "https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170",
+   "verdict": "supported",
+   "why": "The log shows appleh13camerad powering on the camera and adding the FaceTime HD Camera device to its CoreMediaIO provider. The wording 'probably' marks the inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCamera (com.apple.applicationaccess): When false, turns off use of the camera. Available on macOS 10.11 and later. Apple's entry covers the camera as a whole and does not describe the effect on this daemon.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "Apple's file lists allowCamera, introduced in macOS 10.11, and says that false disables the camera. The entry as read does not mention this daemon.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Disabling FaceTime HD camera post-processing on macOS\" (2026-10-19) is about this process (score 2/2). Explains why the picture softens after a few seconds, with commands, measurements and steps to undo the change. Quote: appleh13camerad is the daemon that owns the camera ISP.",
+   "url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59",
+   "verdict": "supported",
+   "why": "The title, the date of October 19, 2026 and the quote match. The gist centers on this daemon's processing and has commands, measurements and undo steps.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"apple-m2-air-camera.log\" (2023-08-30) is about this process (score 2/2). Long raw log of the daemon starting, powering the camera and registering it. Useful to compare with your own log. Quote: appleh13camerad: PowerOnCamera : ISP_PowerOnCamera: powered on camera",
+   "url": "https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170",
+   "verdict": "supported",
+   "why": "The title, the date of August 30, 2023 and the quoted log text match. The log shows the daemon being spawned, powering on the camera and adding the device. Only the first part of the long log was read.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

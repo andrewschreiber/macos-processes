@@ -1,0 +1,21 @@
+{
+ "slug": "weatherappintents",
+ "pairs": [
+  [
+   "It is an app extension inside Apple's Weather app and links the App Intents framework, which lets apps offer actions to the system. It also links the WeatherCore and WeatherDaemon frameworks. It runs in the app sandbox, and its entitlements cover location, outgoing network connections and Weather's own storage. No Apple page found describes this process by name.",
+   "This sandboxed extension inside Apple's Weather app links the App Intents, WeatherCore and WeatherDaemon frameworks, and its entitlements also cover location and Weather's own storage. No Apple page found describes this process by name."
+  ],
+  [
+   "Its entitlements allow outgoing network connections, probably to fetch weather data. The servers it contacts are not documented in the sources found.",
+   "Its entitlements allow outgoing connections, probably to fetch weather data; the sources found do not document the servers."
+  ],
+  [
+   "Probably when a shortcut, Siri or another system feature asks for a Weather action.",
+   "Probably when Shortcuts, Siri or another system feature requests a Weather action."
+  ],
+  [
+   "Weather actions that this extension provides to the system would probably fail. Which actions it provides is not documented.",
+   "Weather actions it provides to the system would probably fail; which ones is not documented."
+  ]
+ ]
+}

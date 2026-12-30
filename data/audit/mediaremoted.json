@@ -1,0 +1,74 @@
+{
+ "slug": "mediaremoted",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-31275, MediaRemote, A sandboxed process may be able to launch any installed app, fixed in macOS Sequoia 15.6, names-component",
+   "url": "https://support.apple.com/en-us/124149",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.6 page lists CVE-2025-31275 under MediaRemote with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2024-54484, MediaRemote, An app may be able to access user-sensitive data, fixed in macOS Sequoia 15.2, names-component",
+   "url": "https://support.apple.com/en-us/121839",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.2 page lists CVE-2024-54484 under MediaRemote with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 2,
+   "basis": null,
+   "claim": "CVE-2024-23279, MediaRemote, An app may be able to access user-sensitive data, fixed in macOS Sonoma 14.4, names-component",
+   "url": "https://support.apple.com/en-mk/120895",
+   "verdict": "supported",
+   "why": "The macOS Sonoma 14.4 page lists CVE-2024-23279 under MediaRemote with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"mediaremoted on Mac: MediaRemote Explained, Is It Safe?\" (2026-12-06) is about this process (score 2/2). Signature, launchd, memory and network checks on one macOS 26.6 Mac. The author sells a firewall app. Quote: the background service that keeps track of what is playing on your Mac",
+   "url": "https://www.netmute.com/blog/what-is-mediaremoted-mac",
+   "verdict": "supported",
+   "why": "The page is entirely about mediaremoted, is dated December 6, 2026, and contains the quote. It covers launchd, memory and network checks on macOS 26.6, and is published by NetMute, the maker's own site.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Beware upgrading to MacOS 15.4 if you need \"now playing\" data?\" (2025-03-31) is about this process (score 1/2). Automation developers discuss which tools the macOS 15.4 change affects. It does not name the daemon. Quote: macOS 15.4 doesn't allow third party apps to access the system's \"Now Playing\" information anymore.",
+   "url": "https://forum.keyboardmaestro.com/t/beware-upgrading-to-macos-15-4-if-you-need-now-playing-data/40285",
+   "verdict": "supported",
+   "why": "The thread dates from March 31, 2025 and contains the quote, taken from a BetterTouchTool release note. Users discuss whether Keyboard Maestro and BetterTouchTool are affected. It mentions a MediaRemote function but not the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,101 @@
+{
+ "slug": "axassetsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the text-to-speech voices and other assets that macOS accessibility features use, and tells apps which voices are available.",
+ "summary_basis": "inferred",
+ "role": "It is a per-user agent that starts at login and registers two Mach services for accessibility voices. It links Apple's TextToSpeech and SiriTTSService frameworks, and its entitlements let it work with system assets and host audio units. One developer saw it handle voice discovery and render a system voice on a macOS 27.3 beta. Its voice banking entitlement suggests a link to Personal Voice, but no source found confirms that.",
+ "features": [
+  "System voice",
+  "Read & Speak (Spoken Content in earlier versions)",
+  "Downloaded system voices",
+  "Third-party speech voices"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or the system asks for the list of voices, including voices from third-party speech extensions.",
+   "basis": "reported",
+   "source_url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md"
+  },
+  {
+   "trigger": "Probably when a system voice is downloaded or removed in the Read & Speak settings.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For developers of speech extensions: if axassetsd crashes during voice discovery, test the extension without the outgoing network entitlement. This restored discovery on macOS 27.3 beta build 26C5035r.",
+   "risk": "The extension can no longer reach the network itself. The result covers one developer and one beta build.",
+   "basis": "reported",
+   "source_url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md"
+  },
+  {
+   "step": "On macOS Sonoma, if browsers and speech processes including axassetsd crash together, move ~/Library/Preferences/com.apple.SpeakSelection.plist to the Desktop. Users in 2024 said this stopped the crashes.",
+   "risk": "Speech settings stored in the file may return to defaults. Some users said the crashes came back. Keep the moved file as a backup.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/255622280"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Downloaded voices can be missing for software that runs without a logged-in user, because per-user agents such as this one do not run there.",
+   "basis": "reported",
+   "source_url": "https://github.com/dokterbob/macos-speech-server/pull/33"
+  },
+  {
+   "what": "The system voice picker can be empty for a time after a crash during voice discovery.",
+   "basis": "reported",
+   "source_url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md"
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow both outgoing and incoming connections. Apple says system voices are downloaded from Apple, but no source found shows whether this process makes that connection itself.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md",
+   "title": "VoiceGarden macOS network spike",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Test notes on an axassetsd crash caused by a speech extension with a network entitlement, and what avoided it.",
+   "quote": "The host's `axassetsd` encountered a checked-continuation crash during voice discovery",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/openassistive/VoiceGarden-AVSynth",
+   "title": "VoiceGarden-AVSynth",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Shows how to tell an axassetsd crash from slow voice discovery when testing a speech extension.",
+   "quote": "The same `axassetsd` process also rendered Samantha and stayed up throughout the test.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/dokterbob/macos-speech-server/pull/33",
+   "title": "docs: warn that the system service cannot use downloaded macOS voices",
+   "site": "GitHub",
+   "date": "2026-09-14",
+   "adds": "Explains why a system service sees fewer voices than a logged-in user, with voice counts.",
+   "quote": "none of the per-user agents that expose downloaded and MobileAsset voices",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "systemkeychain",
+ "pairs": [
+  [
+   "Creates the System keychain, lets one keychain unlock another, and tests that macOS can unlock the System keychain without a password.",
+   "Creates the System keychain, lets one keychain unlock another, and tests that the System keychain unlocks without a password."
+  ],
+  [
+   "The man page says that the command appeared in Mac OS 10.2.0.",
+   "The man page says it appeared in Mac OS 10.2.0."
+  ],
+  [
+   "In Apple's older source, the background job is short-lived: it exits after a 30-second check finds no new requests. By that design, a brief appearance as root is expected.",
+   "In Apple's older source, the background job exits after a 30-second check finds no new requests, so a brief appearance as root is expected."
+  ],
+  [
+   "To check automatic unlocking, run: sudo systemkeychain -v -t. The -t option tests unlocking the system keychain, and -v prints details.",
+   "To test automatic unlocking (-t) with details (-v), run: sudo systemkeychain -v -t."
+  ],
+  [
+   "In Apple's older source, the test locks the keychain and then unlocks it. If automatic unlocking is broken, a passphrase prompt may appear and the keychain may stay locked.",
+   "In Apple's older source, the test locks, then unlocks the keychain. If automatic unlocking is broken, a passphrase prompt may appear and the keychain may stay locked."
+  ],
+  [
+   "Copies can hold secrets, so protect them. One admin reported that putting the old files back did not stop the problem.",
+   "Copies can hold secrets, so protect them. One admin reported that restoring the old files did not stop the problem."
+  ],
+  [
+   "Probably the check that the System keychain exists and can be unlocked. Without a working System keychain, system services could not read the secrets stored in it.",
+   "Probably the check that the System keychain exists and can be unlocked. Without a working one, system services could not read its secrets."
+  ],
+  [
+   "The default keychain that the tool creates, tests, or changes.",
+   "The default keychain the tool creates, tests, or changes."
+  ],
+  [
+   "Unlock key for the System keychain. The tool writes it when it creates the keychain. Treat it as a secret.",
+   "Unlock key for the System keychain, written when the tool creates it. Treat it as a secret."
+  ],
+  [
+   "Socket that starts the launchd job, as seen in an older Apple source release.",
+   "Socket that starts the launchd job in an older Apple source release."
+  ],
+  [
+   "Marker file that the background mode writes, as seen in an older Apple source release.",
+   "Marker file from the background mode in an older Apple source release."
+  ],
+  [
+   "Mirror of older Apple source. Shows each option, the background mode, and the exact log messages.",
+   "Mirror of older Apple source with each option, the background mode, and exact log messages."
+  ]
+ ]
+}

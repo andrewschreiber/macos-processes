@@ -1,0 +1,113 @@
+{
+ "slug": "touchbarserver",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Some users report high CPU use by TouchBarServer and DFRHUD while the Mac sits idle. One describes it with an external monitor attached, ending when they use the Mac again.",
+   "url": "https://discussions.apple.com/thread/251236040",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a sort parameter. The posts could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Some users report that its memory use grows over time after login, to several gigabytes. No confirmed cause was found.",
+   "url": "https://discussions.apple.com/thread/253676108",
+   "verdict": "unreachable",
+   "why": "The thread URL returns a 301 redirect to the support.apple.com home page, also with a sort parameter. The posts could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the Touch Bar is frozen, find TouchBarServer in Activity Monitor, select it, click the stop button and choose Force Quit. It starts again by itself. Risk: The Touch Bar stops working until the process is back. This does not repair failing hardware.",
+   "url": "https://www.cultofmac.com/how-to/how-to-fix-frozen-mac-touch-bar",
+   "verdict": "supported",
+   "why": "The page gives these steps: find TouchBarServer in Activity Monitor, select it, click the x icon, click Force Quit. It says the process will quit and automatically restart itself.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "In Terminal, run: sudo pkill TouchBarServer. Then run: sudo killall ControlStrip. This restarts both Touch Bar processes. Risk: Needs an administrator password. The Touch Bar and Control Strip disappear briefly. Some users on macOS 26.0.1 report that the commands did not help.",
+   "url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/",
+   "verdict": "overstated",
+   "why": "Both commands and the administrator password prompt are on the page. The page shows 0 comments and nothing about macOS 26.0.1. It says the method was only tested on macOS Catalina.",
+   "fix": "In Terminal, run: sudo pkill TouchBarServer. Then run: sudo killall ControlStrip. This restarts both Touch Bar processes.",
+   "risk": "Needs an administrator password. The Touch Bar and Control Strip may disappear briefly. The guide was only tested on macOS Catalina.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macbook-fix-touchbar\" (null) is about this process (score 2/2). Links Touch Bar hardware hangs to watchdog reboots. The workaround adds a sudo rule that applies to every user. Quote: killing the TouchBarServer resets the hardware and the watchdog",
+   "url": "https://github.com/miquels/macbook-fix-touchbar",
+   "verdict": "supported",
+   "why": "The README has the quote. It ties the Touch Bar problem to a watchdogd crash or reboot after 180 seconds, and its sudoers line lets any user run pkill on TouchBarServer.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"touchbar-guard\" (null) is about this process (score 2/2). Describes kernel panics on Macs with a dead Touch Bar display. It is a third-party root daemon. Quote: Recycles TouchBarServer cleanly (SIGTERM + targeted SIGKILL fallback) on lock, wake, and via an idle-aware watchdog",
+   "url": "https://github.com/g-autof/touchbar-guard",
+   "verdict": "overstated",
+   "why": "The quote and the kernel panics with a dead display are on the page. The page calls the tool a lightweight macOS daemon but never says that it runs as root. It also covers ghost touches and freezing ControlStrip, so the process is one of several subjects.",
+   "fix": "Describes ghost touches and kernel panics on Macs with a dead Touch Bar display. The tool is a third-party daemon.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to fix a frozen Mac Touch Bar\" (2019-12-18) is about this process (score 2/2). Shows how to restart the process in Activity Monitor, without Terminal. Quote: Click on Force Quit, and the TouchBarServer will quit and automatically restart itself.",
+   "url": "https://www.cultofmac.com/how-to/how-to-fix-frozen-mac-touch-bar",
+   "verdict": "supported",
+   "why": "The page is dated December 18, 2019 and shows how to force quit TouchBarServer in Activity Monitor. It does not use Terminal, and it says the process will quit and automatically restart itself.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Mac: How to fix and restart the Touch Bar\" (2020-01-20) is about this process (score 2/2). Gives the Terminal commands for both Touch Bar processes, step by step. Quote: sudo pkill TouchBarServer",
+   "url": "https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/",
+   "verdict": "supported",
+   "why": "The page is dated January 20, 2020 and gives step-by-step Terminal commands for TouchBarServer and ControlStrip, including the quoted one.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

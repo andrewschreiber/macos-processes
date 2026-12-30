@@ -1,0 +1,37 @@
+{
+ "slug": "gamesaved",
+ "pairs": [
+  [
+   "Probably the background helper for Apple's GameSave framework, which stores a game's save files in iCloud Drive and syncs them between devices.",
+   "Probably the background helper for Apple's GameSave framework, which syncs game saves between devices through iCloud Drive."
+  ],
+  [
+   "launchd defines gamesaved as an agent that runs as the logged-in user and offers the Mach service com.apple.gamesaved. No Apple page found names the process. The link to GameSave is inferred from its name, its iCloud Drive and file provider frameworks, and its account entitlements. Apple says GameSave handles save conflicts and offline play, and can save locally when the device is not signed in to iCloud Drive.",
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.gamesaved. No Apple page found names it; the GameSave link is inferred from its name, its iCloud Drive and file provider frameworks, and its account entitlements, and Apple says GameSave handles save conflicts and offline play, and can save locally when the device is not signed in to iCloud Drive."
+  ],
+  [
+   "Apple lists the GameSave framework as available from macOS 26.0. No source found says when the gamesaved process itself first appeared.",
+   "Apple lists GameSave as available from macOS 26.0, but no source found says when gamesaved first appeared."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. Its exact servers are not documented. Apple says the GameSave framework syncs save data through iCloud Drive.",
+   "It has the entitlement for outgoing network connections, but its exact servers are not documented."
+  ],
+  [
+   "Probably when a game opens its synced save folder. Apple says that opening the folder starts a background sync.",
+   "Probably when a game opens its synced save folder, which Apple says starts a background sync."
+  ],
+  [
+   "Probably when a game closes its save folder. Apple says that closing it resumes syncing to the cloud.",
+   "Probably when a game closes its save folder, which Apple says resumes syncing to the cloud."
+  ],
+  [
+   "Probably cloud sync of saves in games that use the GameSave framework. Games that use other save systems may not depend on it.",
+   "Probably cloud sync of saves in games that use GameSave. Games with other save systems may not depend on it."
+  ],
+  [
+   "Explains when a game's save folder syncs, pauses and resumes. Covers the framework and does not name the process.",
+   "Explains when a game's save folder syncs, pauses and resumes, without naming the process."
+  ]
+ ]
+}

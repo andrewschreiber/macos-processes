@@ -1,0 +1,41 @@
+{
+ "slug": "online-auth-agent",
+ "pairs": [
+  [
+   "Reported to ask an Apple server whether a developer-signed app and its provisioning profile are still allowed to run. The reports come from iPhones, not Macs.",
+   "Reported, on iPhones rather than Macs, to ask an Apple server whether a developer-signed app and its profile may run."
+  ],
+  [
+   "On macOS 27.3 it is a launchd daemon that runs as root and offers one Mach service, com.apple.online-auth-agent.xpc. Its entitlements let it write provisioning profile data, set trust, and set a denylist for AMFI, the part of macOS that enforces code signing. A developer who studied iPhone logs says it sends the device, profile, app and team IDs to Apple. The server's answer can authorize the app or reject the profile. How often a Mac uses it is not documented.",
+   "On macOS 27.3 it is a root launchd daemon with one Mach service, com.apple.online-auth-agent.xpc, and entitlements to write provisioning profile data, set trust, and set a denylist for AMFI, which enforces code signing. A developer who studied iPhone logs says it sends the device, profile, app and team IDs, and the answer can authorize the app or reject the profile; how often a Mac uses it is not documented."
+  ],
+  [
+   "Reported to contact ppq.apple.com to check profiles and apps. Apple lists that host on TCP port 443 for \"Enterprise App validation\" on macOS, iOS, iPadOS, tvOS and visionOS, without naming this process.",
+   "Reported to contact ppq.apple.com. Apple lists that host on TCP port 443 for \"Enterprise App validation\" on macOS, iOS, iPadOS, tvOS and visionOS, without naming this process."
+  ],
+  [
+   "If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow connections to https://ppq.apple.com.",
+   "If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow https://ppq.apple.com."
+  ],
+  [
+   "Opens one more outbound Apple host in the firewall. It does not help if Apple's server rejects the profile.",
+   "Opens one more outbound Apple host; no help if Apple's server rejects the profile."
+  ],
+  [
+   "For short offline work on iOS, iPadOS or tvOS apps, create an offline provisioning profile in Certificates, Identifiers & Profiles. Apple offers it to teams created after June 6, 2021.",
+   "For short offline work on iOS, iPadOS or tvOS apps, teams created after June 6, 2021 can create an offline provisioning profile in Certificates, Identifiers & Profiles."
+  ],
+  [
+   "The profile is valid for only 7 days, so you must create a new one and sign the app again after that.",
+   "Valid for only 7 days; then you need a new profile and must sign the app again."
+  ],
+  [
+   "Probably the online check of provisioning profiles. For teams created after June 6, 2021, Apple says a development or ad hoc signed iOS, iPadOS or tvOS app may not launch without it. Mac effect unknown.",
+   "Probably the online profile check, without which Apple says development or ad hoc signed iOS, iPadOS or tvOS apps from teams created after June 6, 2021 may not launch. Mac effect unknown."
+  ],
+  [
+   "A test runner was denied launch on a device while this process had no network route. The author calls it a likely cause.",
+   "A test runner was denied launch while this process had no network route, which the author calls a likely cause."
+  ]
+ ]
+}

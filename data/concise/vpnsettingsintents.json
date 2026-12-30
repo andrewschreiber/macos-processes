@@ -1,0 +1,13 @@
+{
+ "slug": "vpnsettingsintents",
+ "pairs": [
+  [
+   "Probably provides macOS's VPN settings actions to system features that use App Intents, such as Shortcuts. No Apple or third-party description was found.",
+   "Probably provides VPN settings actions to App Intents features such as Shortcuts. No Apple or third-party description was found."
+  ],
+  [
+   "It is an app extension in the system ExtensionKit folder, and it links Apple's AppIntents framework. Its signing identifier places it under NetworkExtensionSettingsUI, which suggests that it belongs to the VPN settings interface. It is sandboxed, and its listed entitlements include none for network access or VPN control. It is therefore probably not the process that carries VPN traffic.",
+   "This sandboxed extension in the system ExtensionKit folder links Apple's AppIntents framework, and its signing identifier, under NetworkExtensionSettingsUI, suggests that it belongs to the VPN settings interface. Its listed entitlements include none for network access or VPN control, so it probably does not carry VPN traffic."
+  ]
+ ]
+}

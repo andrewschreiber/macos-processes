@@ -1,0 +1,41 @@
+{
+ "slug": "rapportuiagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows the windows and prompts for Rapport, Apple's private framework for communication between nearby devices, such as when devices are paired.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.RapportUIAgent. It links AppKit and the RapportUI framework, which suggests that it can show an interface. Its entitlements cover reading, writing and removing pairing records, being a Rapport client, and device discovery and sessions in Apple's Sharing system. No Apple description of it was found.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the prompts or windows that Rapport shows for device pairing. No source confirms which features depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in macOS 10.15 Catalina: a list of launchd jobs generated on that version includes com.apple.RapportUIAgent. When it first appeared is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://Gist.github.com/varenc/4be11dcf11aa26bc71fcae28f24b187d",
+   "title": "List of launchd jobs auto-generated on macOS 10.15 (Catalina)",
+   "site": "GitHub Gist",
+   "date": "2022-01-06",
+   "adds": "Shows that the launchd job already existed in macOS 10.15. It does not explain what the process does.",
+   "quote": "com.apple.RapportUIAgent | /System/Library/LaunchAgents/com.apple.RapportUIAgent.plist",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

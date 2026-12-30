@@ -1,0 +1,113 @@
+{
+ "slug": "callservicesd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Memory use grew to several gigabytes after a moderately long FaceTime call, according to a user on macOS Monterey in November 2021.",
+   "url": "https://eclecticlight.co/2021/11/15/montereys-memory-leak-and-how-to-avoid-it/",
+   "verdict": "supported",
+   "why": "A reader comment dated November 18, 2021, under an article on Monterey's memory leak, says callservicesd ends up using multiple gigabytes of RAM after a moderately long FaceTime call. The comment does not state its macOS version; Monterey comes from the article's context.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "High CPU while the Music app was open. One Monterey user saw the process go away when Music quit and the load return when Music reopened.",
+   "url": "https://forums.macrumors.com/threads/facetime-memory-leak.2321051/",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403, so its content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "High CPU together with soagent. A 2015 bug report for Mac OS X 10.10.2 describes both processes often hanging at full load.",
+   "url": "https://www.openradar.appspot.com/20449610",
+   "verdict": "unreachable",
+   "why": "The cited www host failed with a certificate name mismatch. The same address without www returned only a robots.txt that disallows crawlers, not the bug report.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If CPU use stays high, try removing the Google account in the Internet Accounts settings, then add it again. This helped some users on an older macOS version. Risk: Contacts, calendars and mail from that account leave the Mac until you add it again. Items not yet synced could be lost.",
+   "url": "https://discussions.apple.com/thread/250717802",
+   "verdict": "unreachable",
+   "why": "The Apple discussion thread redirects (301) to the support.apple.com home page. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If CPU use is high while Music is open, quit Music and check whether the load drops. This is a test from one user's report, not a confirmed fix. Risk: Playback stops. The load may return when Music opens again.",
+   "url": "https://forums.macrumors.com/threads/facetime-memory-leak.2321051/",
+   "verdict": "unreachable",
+   "why": "The MacRumors page returned HTTP 403, so its content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2015-3785, Telephony, A local attacker can place phone calls without the user's knowledge when using Continuity, fixed in OS X El Capitan 10.11, names-component",
+   "url": "https://support.apple.com/en-us/103562",
+   "verdict": "supported",
+   "why": "Apple's OS X El Capitan v10.11 security page lists CVE-2015-3785 under Telephony, with the same impact: a local attacker can place phone calls without the user's knowledge when using Continuity.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"rdar://20449610: Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage\" (2015) is about this process (score 2/2). Public copy of a bug report to Apple about high CPU in callservicesd and soagent. Quote: Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage",
+   "url": "https://www.openradar.appspot.com/20449610",
+   "verdict": "unreachable",
+   "why": "The cited www host failed with a certificate name mismatch. The same address without www returned only a robots.txt that disallows crawlers, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Monterey's memory leak and how to avoid it\" (2021-11-15) is about this process (score 0/2). A reader comment reports the memory growth after FaceTime. The article itself covers a different leak. Quote: After finishing up a moderately long facetime call, callservicesd ends up using multiple gigabytes of ram",
+   "url": "https://eclecticlight.co/2021/11/15/montereys-memory-leak-and-how-to-avoid-it/",
+   "verdict": "supported",
+   "why": "The quote appears in a reader comment. The article covers a different leak, tied to custom pointer size and colors, so the description and the score of 0 are fair.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "windowmanager",
+ "pairs": [
+  [
+   "Runs Stage Manager, which keeps the current app's windows in the center and recent apps at the side. Its settings also cover window tiling and click wallpaper to show desktop.",
+   "Runs Stage Manager, which centers the current app's windows; its settings also cover window tiling and click wallpaper to show desktop."
+  ],
+  [
+   "WindowManager is a per-user agent that launchd keeps alive. It is a different process from WindowServer. Eclectic Light describes Stage Manager as joint work between WindowManagement, Launch Services, SkyLight, RunningBoard and other parts of macOS. The preference domain com.apple.WindowManager holds the switches for Stage Manager, tiling by dragging, and hiding desktop items or widgets.",
+   "This per-user agent, kept alive by launchd, is not WindowServer. Eclectic Light describes Stage Manager as joint work between WindowManagement, Launch Services, SkyLight, RunningBoard and other parts of macOS."
+  ],
+  [
+   "Stage Manager came to the Mac with macOS Ventura in 2022, and WindowManager is reported on Ventura 13.",
+   "Stage Manager came with macOS Ventura in 2022, and WindowManager is reported on Ventura 13."
+  ],
+  [
+   "System Settings > Desktop & Stage Manager > Stage Manager (off). Control Center has the same switch. This turns off Stage Manager only, not window tiling.",
+   "System Settings > Desktop & Stage Manager > Stage Manager (off), or the same switch in Control Center. Window tiling stays on."
+  ],
+  [
+   "Moving windows. The same user saw its CPU use rise whenever they dragged a window.",
+   "Dragging windows, which raised CPU use for the same user."
+  ],
+  [
+   "Open Mission Control and count the desktops. Close the ones you did not create. This solved high CPU use for one user on macOS 13.3.1.",
+   "Open Mission Control, count the desktops and close those you did not create. This solved high CPU use for one user on macOS 13.3.1."
+  ],
+  [
+   "Windows on a closed desktop move to another desktop, so your layout changes.",
+   "Windows on a closed desktop move to another."
+  ],
+  [
+   "If Stage Manager stalls after you minimize a Help window, turn Stage Manager off, close the Help window, then turn Stage Manager on. Reported for macOS 13.1 and 13.2 on Apple silicon.",
+   "If Stage Manager stalls after you minimize a Help window, turn it off, close the Help window, then turn it on. Reported for macOS 13.1 and 13.2 on Apple silicon."
+  ],
+  [
+   "Your windows are rearranged while Stage Manager is off.",
+   "Windows are rearranged while it is off."
+  ],
+  [
+   "If windows resize when you drag them, open System Settings > Desktop & Dock and turn off the options for dragging windows to screen edges and to the menu bar.",
+   "If windows resize when dragged, turn off the options for dragging windows to screen edges and to the menu bar in System Settings > Desktop & Dock."
+  ],
+  [
+   "You lose tiling by dragging to those places.",
+   "No tiling by dragging there."
+  ],
+  [
+   "Follows a Stage Manager stall through log entries and gives a workaround.",
+   "Traces a Stage Manager stall in the log and gives a workaround."
+  ],
+  [
+   "Shows which log subsystems to watch and how they work together when windows change.",
+   "Shows which log subsystems to watch and how they interact when windows change."
+  ],
+  [
+   "For admins: the com.apple.WindowManager preference key, its true and false values, and a profile that enforces the setting.",
+   "For admins: the com.apple.WindowManager preference key, its true and false values, and an enforcing profile."
+  ]
+ ]
+}

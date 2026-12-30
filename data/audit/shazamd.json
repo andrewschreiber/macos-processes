@@ -1,0 +1,100 @@
+{
+ "slug": "shazamd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If you do not use Music Recognition, remove its control from both the menu bar and Control Center, then restart the Mac or end shazamd in Activity Monitor. A MacRumors forum user suggests this. Risk: You lose quick access to song identification. Apple does not document this as a way to turn the process off, and it may start again.",
+   "url": "https://forums.macrumors.com/threads/anyone-know-if-music-recognition-can-be-permanently-disabled-in-sequoia.2441753",
+   "verdict": "unreachable",
+   "why": "The MacRumors forum thread returned HTTP 403 on two attempts, so the post could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If identified songs do not sync, open System Settings, click your name, then iCloud. Click See All next to Saved to iCloud and confirm that Music Recognition is on. Risk: Identified songs then sync to other devices on the same Apple Account. Deleting a song on one device removes it from the others.",
+   "url": "https://support.apple.com/en-mide/guide/shazam/deva59a13320/web",
+   "verdict": "overstated",
+   "why": "The page supports the steps: System Settings, your name, iCloud, See All next to Saved to iCloud, confirm Music Recognition is on. It says iCloud keeps songs updated across devices signed in to the same Apple Account. It says nothing about deleting a song, so the deletion part of the risk is not supported by this source.",
+   "fix": "If identified songs do not sync, open System Settings, click your name, then iCloud. Click See All next to Saved to iCloud and confirm that Music Recognition is on.",
+   "risk": "Identified songs then sync to other devices signed in to the same Apple Account.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "For developers: if a sandboxed app gets ShazamKit error 202, look for a sandbox denial of com.apple.shazamd in the log. One developer saw it only in a child process that inherits its parent's sandbox. Risk: Reading the log changes nothing. The developer's workaround was a temporary-exception entitlement, and we could not confirm that Apple endorses it.",
+   "url": "https://developer.apple.com/forums/thread/837008",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums URL returned only a security verification page on two attempts, with no thread content.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Song matching in apps that use ShazamKit. A developer reports error 202 when the app cannot connect to com.apple.shazamd.",
+   "url": "https://developer.apple.com/forums/thread/837008",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums URL returned only a security verification page on two attempts, with no thread content.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ShazamKit under the App Sandbox on macOS — sanctioned way to reach com.apple.shazamd? (error 202)\" (null) is about this process (score 2/2). Shows how the App Sandbox can block an app from this daemon, with the log denial and a workaround. Quote: ShazamKit under the App Sandbox on macOS — sanctioned way to reach com.apple.shazamd? (error 202)",
+   "url": "https://developer.apple.com/forums/thread/837008",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums URL returned only a security verification page, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Anyone know if Music Recognition can be permanently disabled in Sequoia?\" (null) is about this process (score 2/2). A user names the process and suggests how to stop it from running on Sequoia. Quote: /System/Library/Frameworks/ShazamKit.framework/shazamd",
+   "url": "https://forums.macrumors.com/threads/anyone-know-if-music-recognition-can-be-permanently-disabled-in-sequoia.2441753",
+   "verdict": "unreachable",
+   "why": "The MacRumors forum thread returned HTTP 403 on two attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to Shazam Music From Your Mac's Menu Bar\" (2023-12-19) is about this process (score 0/2). Explains the Mac feature, its song history and how deletions sync. It does not name the process. Quote: has finally come to Mac",
+   "url": "https://www.macrumors.com/how-to/shazam-music-on-your-mac/",
+   "verdict": "supported",
+   "why": "The title, the date (December 19, 2023) and the quote match. The article covers the Mac menu bar feature, its song history and deletion across devices, and does not mention shazamd. It treats the feature in depth, so the score should be 1 rather than 0.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

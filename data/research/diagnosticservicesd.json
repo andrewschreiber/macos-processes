@@ -1,0 +1,21 @@
+{
+ "slug": "diagnosticservicesd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "A background service from Apple that supports reporting analytics and diagnostics.",
+ "summary_basis": "documented",
+ "role": "Apple's man page gives only one line of description and does not say which data the service handles. launchd runs it as a system daemon under its own account, _diagnosticservicesd, not as root. Other processes can reach it through the Mach service com.apple.diagnosticservicesd. It is a separate program from diagnosticd, which has a similar name.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "safariconfigurationsubscriber",
+ "pairs": [
+  [
+   "Applies Safari settings that an organization sends to a managed Mac through declarative device management, such as rules for Safari extensions.",
+   "Applies Safari settings, such as extension rules, that an organization sends to a managed Mac through declarative device management."
+  ],
+  [
+   "It appears by name in macOS Sequoia (15) logs published in August 2025. Apple lists the Safari extension declaration as available from macOS 15, and the Safari settings and bookmarks declarations from macOS 26.",
+   "It appears in macOS Sequoia (15) logs published in August 2025. Apple lists the Safari extension declaration from macOS 15, and the settings and bookmarks declarations from macOS 26."
+  ],
+  [
+   "In a macOS Sequoia log, a normal run shows WBSSafariExtensionsConfigurationApplicator starting and then finishing in user scope, followed by \\\"Fetching complete.\\\" The lines are under the com.apple.remotemanagementd subsystem.",
+   "In a macOS Sequoia log, under the com.apple.remotemanagementd subsystem, WBSSafariExtensionsConfigurationApplicator starts and finishes in user scope, followed by \\\"Fetching complete.\\\""
+  ],
+  [
+   "A short run when Safari extension configurations are fetched and processed. In one macOS Sequoia log this took a fraction of a second, close to a periodic management sync.",
+   "Fetching and processing Safari extension configurations, which took a fraction of a second in one macOS Sequoia log, close to a periodic management sync."
+  ],
+  [
+   "If managed extension rules do not apply, have the MDM admin check the declaration against Apple's schema. State must be AlwaysOn without a space, and * matches all extensions or all domains.",
+   "If managed extension rules do not apply, have the MDM admin check the declaration against Apple's schema: State must be AlwaysOn without a space, and * matches all extensions or domains."
+  ],
+  [
+   "A corrected rule takes effect for every user it targets. A * entry can turn all Safari extensions on or off.",
+   "Affects every targeted user; a * entry can turn all Safari extensions on or off."
+  ],
+  [
+   "Read only. The output can be long and can include details of the organization's management setup.",
+   "Read only; long output may include details of the organization's management setup."
+  ],
+  [
+   "Safari extension rules sent by an organization would probably not be applied or updated.",
+   "An organization's Safari extension rules would probably not be applied or updated."
+  ],
+  [
+   "Declaration type, macOS 15 or later. Controls Safari extension state, private browsing use and allowed or denied domains. On Mac it needs supervision and user scope. Logs show this process handling it.",
+   "Controls Safari extension state, private browsing use and allowed or denied domains on macOS 15 or later. On Mac it needs supervision and user scope. Logs show this process handling it."
+  ],
+  [
+   "Declaration type, macOS 26 or later. Sets the Safari start page, some restrictions and website privacy defaults. Probably handled by this process, but not confirmed.",
+   "Sets the Safari start page, some restrictions and website privacy defaults on macOS 26 or later. Probably handled by this process, but not confirmed."
+  ],
+  [
+   "Declaration type, macOS 26 or later. Adds managed bookmarks to Safari. Probably handled by this process, but not confirmed.",
+   "Adds managed Safari bookmarks on macOS 26 or later. Probably handled by this process, but not confirmed."
+  ],
+  [
+   "Full log output that shows this process at work, with the commands to collect the same logs.",
+   "Full log output showing this process at work, with the commands to collect it."
+  ],
+  [
+   "An Apple engineer lists the mistakes in a Safari extension declaration that did not work.",
+   "An Apple engineer lists the mistakes in a failed Safari extension declaration."
+  ]
+ ]
+}

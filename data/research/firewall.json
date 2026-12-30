@@ -1,0 +1,100 @@
+{
+ "slug": "firewall",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles user authentication for the macOS Application Firewall, the built-in firewall that controls incoming connections to apps.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says it controls Application Firewall user authentication and is not meant to be invoked directly. It is a launchd agent, com.apple.alf.useragent, that runs as the logged-in user. A macOS internals book says the firewall daemon may start it for user authorizations through that Mach service. The same book says the daemon creates its own pop-up dialogs, so this helper may not be what draws the allow or deny alert.",
+ "features": [
+  "Firewall in System Settings > Network",
+  "Application Firewall"
+ ],
+ "busy": [
+  {
+   "trigger": "The firewall daemon needs a user authorization and starts this helper.",
+   "basis": "reported",
+   "source_url": "https://newosxbook.com/bonus/vol1ch16.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If an app keeps triggering the firewall prompt after its developer changed signing certificates, remove its old entries from the firewall app list, then reinstall the app.",
+   "risk": "The app loses its saved allow or block choice, so you must decide again.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/757989"
+  },
+  {
+   "step": "If the prompt returns at each launch of an unsigned command-line binary that you trust, sign it locally with codesign. One user reported that the firewall choice then persisted.",
+   "risk": "Re-signing replaces any existing signature on the file. Do it only for a binary whose origin you know.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/740747?answerId=770566022"
+  }
+ ],
+ "setting": "System Settings > Network > Firewall. This turns off the whole firewall, so the Mac loses its filter on incoming connections.",
+ "breaks": [
+  {
+   "what": "User authorization requests from the Application Firewall would probably fail or go unanswered.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.security.firewall: EnableFirewall",
+   "effect": "Controls whether the firewall is on. The payload must be in a system-scoped profile. It configures the firewall, not this helper directly.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/firewall.md"
+  },
+  {
+   "key": "com.apple.security.firewall: Applications",
+   "effect": "Lists apps by BundleID, each with an Allowed value that permits or blocks incoming connections.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/firewall.md"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://newosxbook.com/bonus/vol1ch16.html",
+   "title": "*OS Internals::User Space, bonus chapter 16",
+   "site": "newosxbook.com",
+   "date": null,
+   "adds": "Explains how the firewall daemon, this helper and the pop-up dialogs fit together.",
+   "quote": "The daemon may also start Firewall(8) for user authorizations through com.apple.alf.useragent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/757989",
+   "title": "Accept incoming network connections?",
+   "site": "Apple Developer Forums",
+   "date": "2024",
+   "adds": "Traces a repeating firewall prompt to a changed developer certificate, with replies from Apple support engineering.",
+   "quote": "We have changed the developer certificate",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/740747?answerId=770566022",
+   "title": "How to block incoming connections for a Mach-O 64-bit x86_64 executable on macOS",
+   "site": "Apple Developer Forums",
+   "date": "2023",
+   "adds": "Shows why a firewall choice did not stick for an unsigned binary on macOS 12.7.1.",
+   "quote": "the self-sign worked and the firewall choice became persistent",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

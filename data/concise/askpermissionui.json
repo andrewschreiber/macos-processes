@@ -1,0 +1,37 @@
+{
+ "slug": "askpermissionui",
+ "pairs": [
+  [
+   "Probably shows the windows for Ask to Buy, where a child asks a parent in the family group to approve an App Store purchase or download.",
+   "Probably shows the Ask to Buy windows, where a child asks a parent to approve an App Store purchase or download."
+  ],
+  [
+   "It is an app inside Apple's private AskPermission framework. launchd runs it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.AskPermissionUI. It links StoreKit, AppleMediaServicesUI and AuthKitUI, and has entitlements for Apple Accounts and in-app payments, which fits a purchase approval and sign-in screen. No Apple page that names this process was found.",
+   "launchd runs this app from Apple's private AskPermission framework as an agent for the logged-in user, reachable through the Mach service com.apple.AskPermissionUI. It links StoreKit, AppleMediaServicesUI and AuthKitUI and has entitlements for Apple Accounts and in-app payments, which fits a purchase approval and sign-in screen, but no Apple page naming it was found."
+  ],
+  [
+   "System Settings > Family > the child's name > Ask To Buy > Require Purchase Approval. This controls Ask to Buy, not the process itself. In some regions it cannot be turned off for a child under 18.",
+   "System Settings > Family > the child's name > Ask To Buy > Require Purchase Approval controls Ask to Buy, not the process itself. In some regions it cannot be turned off for a child under 18."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. The servers it contacts are not documented.",
+   "Its entitlements allow outgoing connections, but the servers it contacts are not documented."
+  ],
+  [
+   "If Ask to Buy requests do not arrive, check that the child is signed in with their own Child Account and that the organizer or a parent is in the child's contacts.",
+   "If Ask to Buy requests do not arrive, check that the child uses their own Child Account and has the organizer or a parent in their contacts."
+  ],
+  [
+   "Low. This only checks account and contact details. Apple's advice covers Ask to Buy and does not name this process.",
+   "Low. Apple's advice covers Ask to Buy and does not name this process."
+  ],
+  [
+   "Low. Other time-sensitive notifications may also come through during that Focus.",
+   "Low. Other time-sensitive notifications may also come through."
+  ],
+  [
+   "Ask to Buy request or approval windows on this Mac would probably not appear.",
+   "Ask to Buy windows on this Mac would probably not appear."
+  ]
+ ]
+}

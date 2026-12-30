@@ -1,0 +1,37 @@
+{
+ "slug": "appleqemuguestagent",
+ "pairs": [
+  [
+   "Apple's guest agent for macOS running inside a virtual machine. It handles QMP commands and events, the message format used by the QEMU virtualization software.",
+   "Apple's guest agent for macOS virtual machines. It handles commands and events in QMP, the QEMU virtualization software's message format."
+  ],
+  [
+   "launchd runs it as root and keeps it alive. Apple's man page says it works only as a launchd job and should not be run from the command line. A third-party guest agent project reports that it uses the VirtIO console channel on hosts built on Apple's Virtualization framework. The same project says it does not launch in macOS guests under plain QEMU/KVM, such as Proxmox.",
+   "launchd runs it as root and keeps it alive; Apple's man page says it works only as a launchd job and should not be run from the command line. A third-party guest agent project reports that it uses the VirtIO console channel on hosts built on Apple's Virtualization framework, but does not launch in macOS guests under plain QEMU/KVM, such as Proxmox."
+  ],
+  [
+   "Its man page is dated June 12, 2018 and is listed with macOS 10.14 Mojave. Users reported the process in the 10.14.1 beta in October 2018.",
+   "Its man page is dated June 12, 2018 and listed with macOS 10.14 Mojave. Users reported it in the 10.14.1 beta in October 2018."
+  ],
+  [
+   "On macOS 10.14.1 beta in 2018, it could not open its serial port, exited, and was restarted by launchd about every second. This flooded the logs.",
+   "On macOS 10.14.1 beta in 2018, it could not open its serial port, exited, and was restarted by launchd about every second, flooding the logs."
+  ],
+  [
+   "In a macOS virtual machine, host tools that send commands to Apple's guest agent would probably get no answer.",
+   "In a macOS virtual machine, host tools that send it commands would probably get no answer."
+  ],
+  [
+   "Log file where users saw its version line and serial port errors on macOS 10.14.1 beta in 2018. Not confirmed for current macOS.",
+   "Log where users saw its version line and serial port errors on macOS 10.14.1 beta in 2018. Not confirmed for current macOS."
+  ],
+  [
+   "Shows the serial port error and the launchd restart messages side by side.",
+   "Shows the serial port error alongside the launchd restart messages."
+  ],
+  [
+   "Web copy of Apple's man page.",
+   "Web copy of the man page."
+  ]
+ ]
+}

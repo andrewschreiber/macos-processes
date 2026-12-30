@@ -1,0 +1,113 @@
+{
+ "slug": "transparencyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Checks that the iMessage public keys your Mac receives match Apple's auditable key log. It does this for identityservicesd and apps such as Messages.",
+ "summary_basis": "documented",
+ "role": "The man page says the daemon performs automatic verification as part of the key transparency feature. That feature underlies iMessage Contact Key Verification, which is meant to reveal a wrong or added key in a conversation. launchd starts it as an agent for the logged-in user. It is not about window transparency or App Tracking Transparency.",
+ "features": [
+  "Messages (iMessage)",
+  "Contact Key Verification",
+  "Apple Account",
+  "iCloud Keychain"
+ ],
+ "busy": [
+  {
+   "trigger": "Messages are sent with Contact Key Verification in use. Apple says the sender's device queries the Key Transparency service and checks the keys received for the recipient. Apple's post does not name the daemon.",
+   "basis": "inferred",
+   "source_url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+  },
+  {
+   "trigger": "Periodic self-checks. Apple says each of a user's devices periodically queries the identity service for its own account information. Apple's post does not name the daemon.",
+   "basis": "inferred",
+   "source_url": "https://security.apple.com/blog/imessage-contact-key-verification/"
+  },
+  {
+   "trigger": "Scheduled maintenance. A network monitor vendor that read the launchd job reports wakes about every 4, 8 and 24 hours. A wake does not always mean traffic.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/transparencyd/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If System Settings shows a Contact Key Verification Issue alert, check Settings on all your devices. Resolve that alert first, then any other Apple Account alerts.",
+   "risk": "Low. An alert can also mean an unfamiliar device or an attack, so read the details before you clear it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/118247"
+  },
+  {
+   "step": "If the issue stays, turn off Contact Key Verification on all your devices, then turn it back on.",
+   "risk": "iMessage key alerts do not protect you while it is off. Contacts who use the feature can get an alert that you turned it off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/118247"
+  },
+  {
+   "step": "If one device cannot be fixed, sign out of iMessage on that device or remove it from your Apple Account.",
+   "risk": "That device stops sending and receiving iMessages.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/118247"
+  },
+  {
+   "step": "If the problem persists, sign in at account.apple.com, open Sign-In & Security, and select Reset Contact Key Verification if it is offered.",
+   "risk": "Contacts who saved your Public Verification Code may get alerts and need to verify you again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/118247"
+  }
+ ],
+ "setting": "System Settings > your name > Contact Key Verification > Verification in iMessage. This switches the user-facing feature for all devices on the Apple Account. No source found says that the daemon stops when it is off.",
+ "breaks": [
+  {
+   "what": "Automatic checks of iMessage keys against Apple's transparency log would probably stop, so Contact Key Verification could not warn about a wrong key or an unknown device.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple describes queries to its identity service (IDS) and Key Transparency service, plus an end-to-end encrypted CloudKit container that holds the user's own key records. The daemon's entitlements also cover CloudKit and Apple push notifications. No published list of its host names was found.",
+ "mdm": [],
+ "history": "The daemon was already present in macOS 13.5, where a user reported daily crashes in July 2023. Contact Key Verification, the feature that uses key transparency, requires macOS 14.2 or later.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://security.apple.com/blog/imessage-contact-key-verification/",
+   "title": "Advancing iMessage security: iMessage Contact Key Verification",
+   "site": "Apple Security Research",
+   "date": "2023-10-27",
+   "adds": "Apple's full design of the key log, the device checks and the CloudKit records. It does not name the daemon.",
+   "quote": "their devices automatically and cryptographically verify that the data presented by IDS is included in the KT map",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/118247",
+   "title": "If you get an alert from iMessage Contact Key Verification",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Explains each alert and what to do when verification codes do not match. It does not name the daemon.",
+   "quote": "Turn off Contact Key Verification on all devices, then turn it back on.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2023/07/24/macos-13-5/",
+   "title": "macOS 13.5",
+   "site": "Michael Tsai",
+   "date": "2023-07-24",
+   "adds": "First-hand report of repeated crashes after the 13.5 update. No cause or fix is given.",
+   "quote": "Since updating to macOS 13.5, I get at least one crash of transparencyd per day.",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

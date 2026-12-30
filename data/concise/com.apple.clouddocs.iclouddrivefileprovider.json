@@ -1,0 +1,89 @@
+{
+ "slug": "com.apple.clouddocs.iclouddrivefileprovider",
+ "pairs": [
+  [
+   "Apple's File Provider extension for iCloud Drive. It connects iCloud Drive to the macOS system that shows, downloads and uploads cloud files in Finder.",
+   "Apple's File Provider extension for iCloud Drive, connecting it to the macOS system that shows, downloads and uploads cloud files in Finder."
+  ],
+  [
+   "A standard iCloud setup has two separate file providers: this one for iCloud Drive and another for the Photos library. In Apple's File Provider design, an extension handles uploads, downloads and remote changes, while the system handles local changes and the Finder view. Apple has not published a description of this specific extension, so its exact split of work with fileproviderd, bird and cloudd is not confirmed. It has no launchd job of its own and ships inside the private CloudDocs framework.",
+   "The Photos library has a separate file provider. This extension ships inside the private CloudDocs framework without its own launchd job, and its exact split of work with fileproviderd, bird and cloudd is not confirmed."
+  ],
+  [
+   "iCloud Drive switched to the File Provider framework in macOS Sonoma (14), according to The Eclectic Light Company. No source found says when this extension itself first shipped.",
+   "iCloud Drive switched to File Provider in macOS Sonoma (14), according to The Eclectic Light Company; no source found says when this extension first shipped."
+  ],
+  [
+   "Probably Apple's iCloud servers, for iCloud Drive data. It links CloudKit and ApplePushService and has iCloud entitlements. No source confirms which connections this process makes itself and which go through cloudd.",
+   "Probably Apple's iCloud servers. It links CloudKit and ApplePushService and has iCloud entitlements, but no source confirms which connections it makes itself and which go through cloudd."
+  ],
+  [
+   "Probably many iCloud Drive files being uploaded, downloaded or changed on another device, since a File Provider extension handles those transfers.",
+   "Probably many iCloud Drive files being uploaded, downloaded or changed on another device."
+  ],
+  [
+   "This is a system update. It addresses that dialog bug, not iCloud sync problems in general.",
+   "System update; addresses only that dialog bug, not iCloud sync problems in general."
+  ],
+  [
+   "For iCloud Drive trouble with constant fileproviderd load, one user turned iCloud Drive off, kept a copy of the files, rebooted and turned it on again. He then also had to sign out of his Apple Account and back in.",
+   "For constant fileproviderd load, one user turned iCloud Drive off, kept a copy of the files, rebooted and turned it on again, then also had to sign out of his Apple Account and back in."
+  ],
+  [
+   "Changes that have not uploaded may be at risk, so back up first. Files must sync again, and signing out affects other iCloud features too.",
+   "Changes not yet uploaded may be at risk, so back up first. Files must sync again, and signing out affects other iCloud features."
+  ],
+  [
+   "To look for sync inconsistencies, run: fileproviderctl check -v -o [outputFilePath]",
+   "To find sync inconsistencies, run: fileproviderctl check -v -o [outputFilePath]"
+  ],
+  [
+   "The results are hard to interpret. In one December 2026 test, some reported errors did not match what iCloud Drive showed, and the matching repair command left most of them in place.",
+   "Hard to interpret: in one December 2026 test, some reported errors did not match what iCloud Drive showed, and the matching repair command left most in place."
+  ],
+  [
+   "Probably iCloud Drive files stop uploading, downloading and updating on this Mac.",
+   "Probably iCloud Drive files stop syncing on this Mac."
+  ],
+  [
+   "Probably Desktop and Documents stop syncing, if those folders are stored in iCloud Drive.",
+   "Probably Desktop and Documents stop syncing, if stored in iCloud Drive."
+  ],
+  [
+   "The user's iCloud Drive files. These are real documents, not a cache.",
+   "The user's real iCloud Drive documents, not a cache."
+  ],
+  [
+   "Holds folders with UUID names for File Provider data. A user's trace linked one of them to iCloud Drive.",
+   "Holds UUID-named folders for File Provider data; a user's trace linked one to iCloud Drive."
+  ],
+  [
+   "In com.apple.applicationaccess. If false, the system disables document and key-value syncing to iCloud. macOS 10.11 and later.",
+   "In com.apple.applicationaccess. False disables document and key-value syncing to iCloud. macOS 10.11 and later."
+  ],
+  [
+   "In com.apple.applicationaccess. If false, the system disables iCloud Desktop and Documents services. macOS 10.12.4 and later.",
+   "In com.apple.applicationaccess. False disables iCloud Desktop and Documents services. macOS 10.12.4 and later."
+  ],
+  [
+   "An Apple engineer explains the cause of the dialog lag and names the build that fixes it.",
+   "An Apple engineer explains the dialog lag and names the build that fixes it."
+  ],
+  [
+   "Follows one user's long hunt for constant fileproviderd load, including the steps that failed.",
+   "One user's long hunt for constant fileproviderd load, including failed steps."
+  ],
+  [
+   "Shows log messages from a stuck iCloud Drive Desktop sync on macOS 26.5.2. It had no replies when checked.",
+   "Log messages from a stuck iCloud Drive Desktop sync on macOS 26.5.2; no replies when checked."
+  ],
+  [
+   "Uses logs to show how bird and fileproviderd act during sync, and how brief throttling looks.",
+   "Logs show how bird and fileproviderd act during sync, and how brief throttling looks."
+  ],
+  [
+   "Explains what changed when iCloud Drive moved to File Provider, and how files are evicted.",
+   "Explains what the move to File Provider changed and how files are evicted."
+  ]
+ ]
+}

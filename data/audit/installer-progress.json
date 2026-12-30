@@ -1,0 +1,48 @@
+{
+ "slug": "installer-progress",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macos11.3b5install.log\" (2021-03-28) is about this process (score 1/2). Full install log of a macOS 11.3 beta that shows the process moving through its phases. Quote: Installer Progress[57]: IASSetCurrentInstallPhase: Current phase name set to \"OS Installer\"",
+   "url": "https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e",
+   "verdict": "supported",
+   "why": "The gist is an install log for macOS 11.3 build 20E5217a. It has many Installer Progress[57] lines moving from Boot 1 to Language Chooser to OS Installer, and it contains the exact quote.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"system.log from 11-29-2018\" (2018-11-29) is about this process (score 1/2). Startup log that shows loginwindow calling the process and registering boot phases with it. Quote: caller = /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+   "url": "https://gist.github.com/catbeardprime/ec18889e037aef85e550e39b027d4cc2",
+   "verdict": "supported",
+   "why": "The gist is a 2018 system.log. Installer Progress[77] logs loginwindow as the caller and registers process 97 (loginwindow) for the phases loginwindow Boot and IOKit Boot. The quote is present.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"macOS 10.13.3 Update FAIL\" (2018) is about this process (score 1/2). Log of a failed update. The crash report in it names macOS Installer, not this process. Quote: This is the Install Environment, adding Boot 1 and Language Chooser phase",
+   "url": "https://gist.github.com/johngrimes/3822c94c60c6c5babc6d42c2dff9fd89",
+   "verdict": "supported",
+   "why": "The gist describes a failed 10.13.3 update with log entries from April 2018. It has Installer Progress lines and the quoted text, and its crash report names macOS Installer, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

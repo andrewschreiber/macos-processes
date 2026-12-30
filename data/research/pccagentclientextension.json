@@ -1,0 +1,63 @@
+{
+ "slug": "pccagentclientextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the Mac-side client for PCC Agent, the part of Apple's Private Cloud Compute that runs multi-step Apple Intelligence workflows on Apple's servers.",
+ "summary_basis": "inferred",
+ "role": "It is an ExtensionKit extension with no launchd job of its own, so another process probably starts it on demand. Its entitlements cover sending and prefetching Private Cloud Compute requests, model inference and the model catalog. Apple's security guide describes PCC Agent as server software that runs workflows on proxy nodes and coordinates tool calls across nodes. No source found names this extension, so the link between the two is an inference from its name, entitlements and frameworks.",
+ "features": [
+  "Apple Intelligence",
+  "Private Cloud Compute"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an Apple Intelligence request that is sent to Private Cloud Compute, or prepared ahead of time. Its entitlements cover both requests and prefetch requests.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably Apple Intelligence requests that need the agent workflows of Private Cloud Compute. Which features use it is not documented.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably involved in requests to Apple's Private Cloud Compute, because it holds the entitlement for them. Whether it opens connections itself or hands requests to another process is not known.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://security.apple.com/documentation/private-cloud-compute",
+   "title": "Private Cloud Compute Security Guide",
+   "site": "security.apple.com",
+   "date": null,
+   "adds": "Apple's description of the server-side PCC Agent and its worker nodes. It does not name this Mac extension.",
+   "quote": "PCC Agent executes application-specific workflows on proxy nodes, coordinating tool invocations across PCC nodes.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/guide/mac-help/mchlfc0d4779",
+   "title": "Apple Intelligence and privacy on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Shows how to export a report of requests your Mac sent to Private Cloud Compute. It does not name this process.",
+   "quote": "The data being processed in Private Cloud Compute is not stored or made accessible to Apple.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

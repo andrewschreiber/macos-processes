@@ -1,0 +1,33 @@
+{
+ "slug": "watchlistd",
+ "pairs": [
+  [
+   "Support daemon for the Apple TV app. It runs in the background for the logged-in user.",
+   "Background support daemon for the Apple TV app, run for the logged-in user."
+  ],
+  [
+   "Apple's man page says only that it provides support for the Apple TV app. The tldr pages project says it manages the app's watch list and should not be started by hand. Its launchd job registers services for Apple push messages and for notifications of the TV app (com.apple.tv). It links Apple's frameworks for accounts, TV provider subscriptions and now-playing media, but Apple does not explain how it uses them.",
+   "The tldr pages project says it manages the app's watch list and should not be started by hand. Its launchd job also registers for notifications of the TV app (com.apple.tv), and it links Apple's frameworks for accounts, TV provider subscriptions and now-playing media, though Apple does not explain how it uses them."
+  ],
+  [
+   "Its man page is dated December 1, 2020. That is not necessarily when the process first appeared.",
+   "Its man page is dated December 1, 2020, not necessarily when the process first appeared."
+  ],
+  [
+   "Probably receives messages through Apple's push service, because its launchd job registers push service names. The servers it contacts are not documented.",
+   "Probably receives Apple push messages, because its launchd job registers push service names. Its servers are not documented."
+  ],
+  [
+   "Probably the Watchlist in the Apple TV app stops updating, and notifications from the app may not arrive. No source confirms this.",
+   "Probably the Watchlist in the Apple TV app stops updating, and app notifications may not arrive; no source confirms this."
+  ],
+  [
+   "Short reference note that names the watch list as its job, which the man page does not.",
+   "Short note that names the watch list as its job, unlike the man page."
+  ],
+  [
+   "Web copy of Apple's man page, for reading it without a Mac.",
+   "Web copy of Apple's man page."
+  ]
+ ]
+}

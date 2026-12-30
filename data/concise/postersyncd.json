@@ -1,0 +1,21 @@
+{
+ "slug": "postersyncd",
+ "pairs": [
+  [
+   "It is a launchd agent inside Apple's Contacts framework and runs as the logged-in user. It offers a service named com.apple.contacts.poster.api, which suggests that other system software can ask it for poster data. Its entitlements cover iCloud (CloudKit), Apple push notifications and access to the address book. The man page says it is not meant to be started by hand.",
+   "This launchd agent in Apple's Contacts framework runs as the logged-in user and has an address book entitlement; the man page says not to start it by hand. Its service, com.apple.contacts.poster.api, suggests that other system software can request poster data."
+  ],
+  [
+   "Its entitlements and its push service name point to iCloud (CloudKit) for syncing and to the Apple Push Notification service, probably to learn about changes. No source lists the exact hosts.",
+   "Its entitlements and push service name point to iCloud (CloudKit) for syncing and Apple Push Notification service, probably to learn about changes. No source lists the exact hosts."
+  ],
+  [
+   "Probably when contact posters or images change and have to sync through iCloud.",
+   "Probably when changed contact posters or images sync through iCloud."
+  ],
+  [
+   "Contact posters and related contact visuals would probably stop syncing on this Mac.",
+   "Contact posters and related visuals would probably stop syncing on this Mac."
+  ]
+ ]
+}

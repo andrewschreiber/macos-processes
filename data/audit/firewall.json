@@ -1,0 +1,113 @@
+{
+ "slug": "firewall",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The firewall daemon needs a user authorization and starts this helper.",
+   "url": "https://newosxbook.com/bonus/vol1ch16.html",
+   "verdict": "overstated",
+   "why": "The book says only that the daemon \"may also start Firewall(8) for user authorizations through com.apple.alf.useragent\". The claim drops the \"may\".",
+   "fix": "The firewall daemon may start this helper for user authorizations.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If an app keeps triggering the firewall prompt after its developer changed signing certificates, remove its old entries from the firewall app list, then reinstall the app. Risk: The app loses its saved allow or block choice, so you must decide again.",
+   "url": "https://developer.apple.com/forums/thread/757989",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on three attempts, so the steps and the risk could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the prompt returns at each launch of an unsigned command-line binary that you trust, sign it locally with codesign. One user reported that the firewall choice then persisted. Risk: Re-signing replaces any existing signature on the file. Do it only for a binary whose origin you know.",
+   "url": "https://developer.apple.com/forums/thread/740747?answerId=770566022",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on three attempts, with and without the answerId, so the codesign report could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.security.firewall: EnableFirewall: Controls whether the firewall is on. The payload must be in a system-scoped profile. It configures the firewall, not this helper directly.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/firewall.md",
+   "verdict": "supported",
+   "why": "The page says the payload \"needs to exist in a system-scoped profile\" and shows EnableFirewall in its example. The JSON data for the same page says \"If true, the system enables the firewall.\"",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.security.firewall: Applications: Lists apps by BundleID, each with an Allowed value that permits or blocks incoming connections.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/firewall.md",
+   "verdict": "overstated",
+   "why": "The page shows Applications entries with BundleID and Allowed. Apple's property text says only that Allowed, if true, \"allows connections for the app\". It does not say incoming.",
+   "fix": "Lists apps by BundleID, each with an Allowed value that sets whether the firewall allows connections for the app.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"*OS Internals::User Space, bonus chapter 16\" (null) is about this process (score 1/2). Explains how the firewall daemon, this helper and the pop-up dialogs fit together. Quote: The daemon may also start Firewall(8) for user authorizations through com.apple.alf.useragent",
+   "url": "https://newosxbook.com/bonus/vol1ch16.html",
+   "verdict": "supported",
+   "why": "The quote is on the page. The chapter also describes socketfilterfw and how the daemon calls CFUserNotificationCreate to create a pop-up dialog. This helper is one of several subjects in a long chapter.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Accept incoming network connections?\" (2024) is about this process (score 0/2). Traces a repeating firewall prompt to a changed developer certificate, with replies from Apple support engineering. Quote: We have changed the developer certificate",
+   "url": "https://developer.apple.com/forums/thread/757989",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on three attempts, so the quote, date and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How to block incoming connections for a Mach-O 64-bit x86_64 executable on macOS\" (2023) is about this process (score 0/2). Shows why a firewall choice did not stick for an unsigned binary on macOS 12.7.1. Quote: the self-sign worked and the firewall choice became persistent",
+   "url": "https://developer.apple.com/forums/thread/740747?answerId=770566022",
+   "verdict": "unreachable",
+   "why": "The forum thread returned HTTP 429 on three attempts, so the quote, date, macOS version and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "uarpupdaterservicelegacyaudio",
+ "pairs": [
+  [
+   "Probably a helper that handles firmware updates for some Apple audio accessories, such as AirPods, through the UARP accessory update system.",
+   "Probably handles firmware updates for some Apple audio accessories, such as AirPods, through the UARP accessory update system."
+  ],
+  [
+   "It is an XPC service inside Apple's private MobileAccessoryUpdater framework, so it runs when another process asks for it and has no launchd job of its own. It links CoreUARP, UARPUpdaterService and MobileAssetUpdater, which points to accessory firmware work. Its entitlements cover showing all external accessories, reading certain system assets and talking to the CoreSpeech service. Apple does not document it, and we found no source that says which audio devices \"legacy\" covers.",
+   "This XPC service in Apple's private MobileAccessoryUpdater framework runs on request, has no launchd job, and links CoreUARP, UARPUpdaterService and MobileAssetUpdater; its entitlements cover showing all external accessories, reading certain system assets and talking to CoreSpeech. Apple does not document it, and we found no source that says which audio devices \"legacy\" covers."
+  ],
+  [
+   "Firmware updates from this Mac to some Apple audio accessories would probably stop. Apple says AirPods can also get updates from a nearby iPhone or iPad.",
+   "Firmware updates from this Mac to some Apple audio accessories would probably stop, though Apple says a nearby iPhone or iPad can also update AirPods."
+  ],
+  [
+   "Shows which macOS processes to watch in the unified log during an AirPods firmware check, with clear limits.",
+   "Shows which processes to watch in the unified log during an AirPods firmware check, with clear limits."
+  ]
+ ]
+}

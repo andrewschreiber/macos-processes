@@ -1,0 +1,48 @@
+{
+ "slug": "cameracaptured",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On a virtualized iPadOS 26.6.2 guest, while the daemon crash-looped, the first process to touch the AVCapture defaults blocked waiting for it. This is not confirmed on macOS.",
+   "url": "https://github.com/Lakr233/vphone-cli/pull/565",
+   "verdict": "supported",
+   "why": "The PR describes cameracaptured dying at every boot on an iPadOS 26.6.2 guest with launchd throttling restarts, and says the first process to touch the AVCapture defaults blocks on a synchronous XPC to it. It does not mention macOS behavior, so the caveat is fair.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Skip cameracaptured's GPU prewarm on the paravirtual Metal driver\" (2026-10-04) is about this process (score 2/2). Traces a boot-time crash loop in virtualized iPadOS to the paravirtual Metal driver. Useful background for VM builders; not about macOS. Quote: Stops cameracaptured crash-looping at every boot on iPadOS 26.x guests",
+   "url": "https://github.com/Lakr233/vphone-cli/pull/565",
+   "verdict": "supported",
+   "why": "Title, date (Oct 4, 2026) and quote match. The PR blames a bug in the paravirtual Metal driver for the boot-time crash loop, and cameracaptured is the main subject.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs\" (null) is about this process (score 2/2). A developer's iPhone report: when the daemon crashes, the app gets a media services reset error. Includes a workaround. Quote: iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs",
+   "url": "https://developer.apple.com/forums/thread/843969",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a security verification page, and two retries returned HTTP 429. The post text, quote, media services reset error and workaround could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

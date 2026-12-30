@@ -1,0 +1,76 @@
+{
+ "slug": "mbfloagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper for Setup Assistant. It runs Apple's First Login Optimization plug-ins as the user who is logging in.",
+ "summary_basis": "documented",
+ "role": "It is a launch agent stored inside Setup Assistant.app, and it runs as the logged-in user. Apple's man page says it is not meant to be invoked directly. Its entitlements cover Photos library upgrades and write access for the photo library migration utility. This suggests that preparing a photo library is one of its tasks, but Apple's man page does not list the plug-ins.",
+ "features": [
+  "Setup Assistant",
+  "First login to a user account",
+  "Photos library upgrade"
+ ],
+ "busy": [
+  {
+   "trigger": "First Login Optimization plug-ins run for the user through Setup Assistant.",
+   "basis": "documented",
+   "source_url": "https://manp.gs/mac/8/mbfloagent"
+  },
+  {
+   "trigger": "Probably the upgrade of an older photo library, because the process is entitled to allow Photos library upgrades.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If iPhoto says the library is in use by mbfloagent and asks you to quit it, restart the Mac, then open the library again. One user in the OS X El Capitan era said this solved it.",
+   "risk": "Unsaved work in open apps can be lost. A library upgrade that is still running would be interrupted.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7331341"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the First Login Optimization plug-ins would not run for that user.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/7331341",
+   "title": "mbfloagent?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users whose iPhoto library was reported as in use by mbfloagent, and the restart that cleared it.",
+   "quote": "the iPhoto Library is being used by 'mbfloagent' and asks me to quit mbfloagent.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions-cn-prz.apple.com/thread/253610941",
+   "title": "mbfloagent wants to make changes",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user saw a permission prompt from mbfloagent after a Safari and Big Sur update. No definitive answer.",
+   "quote": "mbfloagent wants to make changes",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

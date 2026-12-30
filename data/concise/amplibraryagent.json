@@ -1,0 +1,61 @@
+{
+ "slug": "amplibraryagent",
+ "pairs": [
+  [
+   "Manages the user's media library for the Music and TV apps. It runs in the background as the logged-in user.",
+   "Manages the user's media library for the Music and TV apps, in the background as the logged-in user."
+  ],
+  [
+   "Apple's man page calls it the media library agent for Music.app and TV.app, and says users should not run it manually. It has no configuration options. launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach services for the library and for sharing. It can keep working after you quit Music, according to user reports.",
+   "launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach services for the library and for sharing; Apple's man page says users should not run it manually, and it has no configuration options. User reports say it can keep working after you quit Music."
+  ],
+  [
+   "A Music library that is not fully indexed yet. Serato links heavy CPU use by this process to that state.",
+   "A Music library that is not fully indexed yet, which Serato links to heavy CPU use by this process."
+  ],
+  [
+   "The first period after a macOS upgrade. Users described this after moving to Catalina.",
+   "The first period after a macOS upgrade, as users described after moving to Catalina."
+  ],
+  [
+   "A Music library on an external drive. A user saw the process access the drive continuously, even after quitting Music.",
+   "A Music library on an external drive, which one user saw it access continuously, even after quitting Music."
+  ],
+  [
+   "If an external drive with your Music library will not eject, quit Music, log out, log in again, then eject the drive.",
+   "If an external drive with your Music library will not eject, quit Music, log out and back in, then eject it."
+  ],
+  [
+   "Logging out closes all open apps, so save your work first. This is one user's workaround.",
+   "Closes all open apps, so save first. One user's workaround."
+  ],
+  [
+   "If CPU use stays high, turn off Media Sharing in System Settings > General > Sharing, then restart. One user turned it on again later without the problem returning.",
+   "If CPU use stays high, turn off Media Sharing in System Settings > General > Sharing, then restart. One user later turned it back on without the problem returning."
+  ],
+  [
+   "Other devices cannot reach your shared library while it is off. The report dates from the Catalina era.",
+   "Other devices cannot reach your shared library while it is off. Catalina-era report."
+  ],
+  [
+   "Probably library access in the Music and TV apps, because this agent manages the media library for both.",
+   "Probably library access in the Music and TV apps."
+  ],
+  [
+   "If false, disables the Music service and the Music app reverts to classic mode. Apple does not say that it stops this agent. macOS 10.12 or later.",
+   "If false, disables the Music service and reverts the Music app to classic mode. Apple does not say it stops this agent. macOS 10.12 or later."
+  ],
+  [
+   "A user report that combines a drive that will not eject with high CPU use.",
+   "A user reports a drive that will not eject together with high CPU use."
+  ],
+  [
+   "Explains external music storage. The comments discuss the eject problem and switching to a second library.",
+   "Explains external music storage; comments discuss the eject problem and switching to a second library."
+  ],
+  [
+   "Vendor page for a tool that stops the agents before ejecting. Its claims were not tested here.",
+   "Vendor page for a tool that stops the agents before ejecting; claims not tested here."
+  ]
+ ]
+}

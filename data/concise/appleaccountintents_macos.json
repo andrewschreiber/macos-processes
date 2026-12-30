@@ -1,0 +1,13 @@
+{
+ "slug": "appleaccountintents_macos",
+ "pairs": [
+  [
+   "Probably an Apple extension that offers actions related to the signed-in Apple Account to the system through the App Intents framework.",
+   "Probably an Apple extension that offers the system actions for the signed-in Apple Account through App Intents."
+  ],
+  [
+   "It is an ExtensionKit extension in the system folder, and no launchd job for it is known. It links the App Intents, Accounts and Apple ID sign-on frameworks. Its entitlements are sandboxed, but include private access to all accounts and private App Intents attribution rights. No public source was found that lists its actions or says which app or feature calls it.",
+   "This sandboxed ExtensionKit extension in the system folder has no known launchd job, links the App Intents, Accounts and Apple ID sign-on frameworks, and has private entitlements for all accounts and App Intents attribution. No public source was found that lists its actions or says what calls it."
+  ]
+ ]
+}

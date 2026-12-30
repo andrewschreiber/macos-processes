@@ -1,0 +1,21 @@
+{
+ "slug": "contentlinkingd",
+ "pairs": [
+  [
+   "Probably handles the links between notes and the webpages or app content they refer to, including the Quick Note reminder that appears when you return to linked content.",
+   "Probably links notes to the webpages or app content they refer to, including the Quick Note reminder on returning."
+  ],
+  [
+   "It is a launchd agent inside Apple's private Synapse framework. Its Mach services cover adding link context, backlinks, backlink indicator usage, Notes activation and document workflows. Its entitlements let it look up the current user activity, search Spotlight internally and present system notes. Apple has no man page for it, so its exact duties are inferred from these names.",
+   "This launchd agent in Apple's private Synapse framework has Mach services for adding link context, backlinks, backlink indicator usage, Notes activation and document workflows, and entitlements to look up the current user activity, search Spotlight internally and present system notes. Apple has no man page for it, so its exact duties are inferred from these names."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. Which servers it contacts, and why, is not known yet.",
+   "Its entitlements allow outgoing connections; which servers it contacts, and why, is not known yet."
+  ],
+  [
+   "Probably the Quick Note thumbnail that appears when you return to linked content, and adding links to webpages or app content to a Quick Note.",
+   "Probably the Quick Note thumbnail on returning to linked content, and adding webpage or app links to a Quick Note."
+  ]
+ ]
+}

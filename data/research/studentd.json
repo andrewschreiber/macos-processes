@@ -1,0 +1,146 @@
+{
+ "slug": "studentd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the student side of Apple's Classroom app, which lets a teacher guide, view or lock student Macs. It can run even when no classes are set up.",
+ "summary_basis": "documented",
+ "role": "studentd is a launchd agent that runs as the logged-in user and is kept alive. Apple's man page calls it Classroom's student control agent and says not to invoke it directly. Through Classroom, a teacher can lock a student Mac or an app on it, view its screen, and send its screen to an Apple TV with AirPlay. What the teacher can do without asking depends on the student's Classroom settings or on device management.",
+ "features": [
+  "Classroom app",
+  "Classroom settings in System Settings",
+  "AirPlay and View Screen by a teacher",
+  "Locking a student Mac or app"
+ ],
+ "busy": [
+  {
+   "trigger": "Login: in macOS 10.14.4 it checked for, and if needed created, a security certificate for the user.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/"
+  },
+  {
+   "trigger": "Bluetooth browsing for nearby classes. In Mojave its log showed it starting and stopping these scans, also on a Mac not used with Classroom.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2019/07/24/studentd-and-its-self-signed-certificate-are-permanent-fixtures-in-mojave/"
+  }
+ ],
+ "normal": "Its presence alone is not a sign of a problem or of school management. The man page says it might be running without classes configured. In Mojave, log lines such as \\\"studentd is unconfigured because the device is unsupervised\\\" were seen on a Mac not connected to Classroom.",
+ "fixes": [
+  {
+   "step": "If a teacher sees only one student from a set of cloned Macs, check for copies of AdHocConfiguration.plist and AdHocEnrollmentRecords.plist in ~/Library/studentd. One admin fixed this by deleting both files for each user.",
+   "risk": "This is one admin's report, not Apple advice. The files hold Classroom setup, so students may have to join their classes again. Back them up first.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/classroom-teacher-app-only-showing-1-student-at-at-time-on-add/td-p/217426"
+  },
+  {
+   "step": "If nearby classes do not connect, check that Bluetooth is on, that Wi-Fi allows client-to-client traffic, and that ports 3284 and 3285 are open. Port 3283 no longer works for Classroom.",
+   "risk": "Allowing client-to-client traffic lets devices on that Wi-Fi network reach each other. Limit it to the school network.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-au/guide/classroom/apdd491bf924/mac"
+  }
+ ],
+ "setting": "System Settings > Classroom: select a class, then click Remove Class. This leaves the class but is not documented to stop studentd. The pane appears only on a Mac managed by a school or institution, and classes installed by device management cannot be removed there.",
+ "breaks": [
+  {
+   "what": "The Mac would probably stop working as a student device in Classroom, so a teacher could not view, lock or guide it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/studentd/AdHocConfiguration.plist",
+   "note": "Configuration keys, including AutoAssistEnabled and CloudSyncingEnabled. Seen in macOS 10.14.4.",
+   "source_url": "https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/"
+  },
+  {
+   "path": "~/Library/studentd/Events/LogEvents.db",
+   "note": "SQLite database of logged events. In macOS 10.14.4 it did not appear to be used unless Classroom was configured.",
+   "source_url": "https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/"
+  },
+  {
+   "path": "~/Library/studentd/AdHocEnrollmentRecords.plist",
+   "note": "Named by an admin as one of two files that caused trouble when copied to cloned Macs.",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/classroom-teacher-app-only-showing-1-student-at-at-time-on-add/td-p/217426"
+  },
+  {
+   "path": "Login keychain",
+   "note": "In Mojave it added a self-signed certificate whose name starts with \"member:\". It is generated on the Mac and not trusted by default.",
+   "source_url": "https://eclecticlight.co/2019/03/30/mojave-10-14-4s-strange-new-security-certificate/"
+  }
+ ],
+ "network": "Apple's Classroom guide says nearby classes need Bluetooth, Wi-Fi with client-to-client traffic, and open ports 3284 (document sharing) and 3285 (Classroom communication). Remote classes need only internet access. The guide describes the Classroom app and does not name studentd.",
+ "mdm": [
+  {
+   "key": "allowRemoteScreenObservation",
+   "effect": "When false, blocks remote screen observation by the Classroom app and turns off the Screen Sharing service on macOS. Available since macOS 10.14.4.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "forceClassroomAutomaticallyJoinClasses",
+   "effect": "When true, gives permission to the teacher's requests without prompting the student. Needs a supervised Mac with macOS 10.14.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "forceClassroomUnpromptedAppAndDeviceLock",
+   "effect": "When true, lets the teacher lock apps or the device without prompting the student. Needs a supervised Mac with macOS 10.14.4 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "It first appeared in macOS 10.14.4, the update that launched alongside Classroom 2.0, and was not in 10.14.3, according to The Eclectic Light Company. It was still present in 10.14.6.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/",
+   "title": "Back to school: studentd and Classroom in Mojave 10.14.4",
+   "site": "The Eclectic Light Company",
+   "date": "2019-04-01",
+   "adds": "Detailed look at its files, log messages, certificate and behavior on a Mac not used with Classroom.",
+   "quote": "`studentd` is active on Macs even when they're not connected to Classroom.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2019/03/30/mojave-10-14-4s-strange-new-security-certificate/",
+   "title": "Mojave 10.14.4's strange new security certificate",
+   "site": "The Eclectic Light Company",
+   "date": "2019-03-30",
+   "adds": "Traces an unexpected login keychain certificate to studentd. Comments report what happened after people removed it.",
+   "quote": "This certificate is being generated by the `studentd` service",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2019/07/24/studentd-and-its-self-signed-certificate-are-permanent-fixtures-in-mojave/",
+   "title": "studentd and its self-signed certificate are permanent fixtures in Mojave",
+   "site": "The Eclectic Light Company",
+   "date": "2019-07-24",
+   "adds": "Follow-up on macOS 10.14.6, concluding that the process is meant to run on every Mojave Mac.",
+   "quote": "studentd and its self-signed certificate are back",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/classroom-teacher-app-only-showing-1-student-at-at-time-on-add/td-p/217426",
+   "title": "Classroom Teacher App only showing 1 student at at time on Add",
+   "site": "Jamf Nation",
+   "date": null,
+   "adds": "For people who clone Macs: an admin links duplicate student entries to copied studentd files.",
+   "quote": "/Library/studentd/AdHocConfiguration.plist",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

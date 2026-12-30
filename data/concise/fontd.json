@@ -1,0 +1,53 @@
+{
+ "slug": "fontd",
+ "pairs": [
+  [
+   "Registers fonts and makes them available to the system and to apps.",
+   "Registers fonts and makes them available to the system and apps."
+  ],
+  [
+   "Apple's manual page calls fontd the system font registration manager. launchd starts it from the job com.apple.xtyped, as the logged-in user, and it offers the Mach service com.apple.fonts. It has no configuration options, and Apple says users should not run it by hand. The companion command atsutil lists fonts, checks that fontd responds and removes its databases.",
+   "launchd starts it from the job com.apple.xtyped as the logged-in user, and it offers the Mach service com.apple.fonts. It has no configuration options, and Apple says users should not run it by hand."
+  ],
+  [
+   "fontd first appeared in Mac OS X 10.6, where it replaced the ATSServer daemon, according to its manual page.",
+   "Its manual page says fontd first appeared in Mac OS X 10.6, replacing the ATSServer daemon."
+  ],
+  [
+   "Adobe Creative Cloud apps are running. One macOS Sequoia user saw fontd climb to 100% CPU within seconds of opening one. The thread has no confirmed cause.",
+   "One macOS Sequoia user saw fontd reach 100% CPU within seconds of opening an Adobe Creative Cloud app; no cause is confirmed."
+  ],
+  [
+   "Creative Cloud loads its fonts while Firefox is open. Users report Firefox hangs with fontd CPU spikes at the same time. A flood of font-change notifications is suspected, not confirmed.",
+   "Users report Firefox hangs and fontd CPU spikes when Creative Cloud loads its fonts; a flood of font-change notifications is suspected, not confirmed."
+  ],
+  [
+   "If the load starts with Creative Cloud, open Manage fonts in the Creative Cloud app, then Uploaded fonts, and uninstall the fonts there. One user suggests this. Nobody in the thread confirmed it.",
+   "If the load starts with Creative Cloud, uninstall the fonts under Manage fonts, Uploaded fonts in the Creative Cloud app. One user suggests this; nobody in the thread confirmed it."
+  ],
+  [
+   "Documents that use those fonts will miss them until you add the fonts again.",
+   "Documents miss those fonts until you add them again."
+  ],
+  [
+   "To reset fontd's databases for your user, run \"atsutil databases -removeUser\" in Terminal, then log out or restart. New databases are built from the standard font folders.",
+   "To reset your user's fontd databases, run \"atsutil databases -removeUser\" in Terminal, then log out or restart. They are rebuilt from the standard font folders."
+  ],
+  [
+   "Text can be drawn wrongly and apps can crash. The atsutil manual page gives this warning about shutting down the font server. A new fontd starts after a shutdown.",
+   "The atsutil manual page warns that shutting down the font server can cause wrongly drawn text and app crashes. A new fontd starts afterward."
+  ],
+  [
+   "An Apple Community post says Font Book uses this file to track fonts it has deactivated. The link to fontd is not confirmed by Apple.",
+   "An Apple Community post says Font Book tracks deactivated fonts here; Apple has not confirmed the link to fontd."
+  ],
+  [
+   "Hang and CPU reports from macOS 27.2.1, with a possible cause. The bug is still open and unconfirmed.",
+   "Hang and CPU reports from macOS 27.2.1, with a possible cause; the bug is open and unconfirmed."
+  ],
+  [
+   "Advisory that ties CVE-2016-1797 to fontd and gives the disclosure dates.",
+   "Ties CVE-2016-1797 to fontd and gives the disclosure dates."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "iomfb_bics_daemon",
+ "pairs": [
+  [
+   "Probably manages burn-in compensation data for Apple OLED displays, working with the display framebuffer driver. Apple does not document it.",
+   "Probably manages burn-in compensation data for Apple OLED displays, with the display framebuffer driver. Apple does not document it."
+  ],
+  [
+   "It is an Apple daemon that launchd starts at load and runs as root. It offers two Mach services, one named control and one named migration. It links IOMobileFramebuffer and has private entitlements for that display driver, for display state, and for storage hardware such as SPI NAND and NVMe. The OLED link is indirect: a December 2026 OrchardLinux m1n1 pull request says the iOS display driver uses the name BICS for a hardware block, and ties that block to OLED burn-in compensation data. That page does not mention this daemon.",
+   "Launchd starts it at load as root; it offers two Mach services, control and migration, links IOMobileFramebuffer, and has private entitlements for that driver, display state, and storage hardware such as SPI NAND and NVMe. The OLED link is indirect: a December 2026 OrchardLinux m1n1 pull request, which does not mention this daemon, says the iOS display driver uses the name BICS for a hardware block and ties it to OLED burn-in compensation data."
+  ]
+ ]
+}

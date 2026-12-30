@@ -1,0 +1,73 @@
+{
+ "slug": "cups-lpd",
+ "pairs": [
+  [
+   "Receives print jobs from older computers that use the LPD network printing protocol, passes them to the Mac's print system, and reports printer status back.",
+   "Receives print jobs from older computers over the LPD protocol, passes them to CUPS, and reports printer status back."
+  ],
+  [
+   "It is a small server that belongs to CUPS, the macOS printing system. It does not listen on the network by itself. launchd can start it when a client connects, and each connection gets its own process, which runs as the _lp user. Apple's man page marks it as deprecated and recommends the native IPP support in CUPS for large setups.",
+   "launchd can start it when a client connects, and it runs as the _lp user. Apple's man page marks it as deprecated."
+  ],
+  [
+   "A user guide shows it in use on Mac OS X 10.2, started by xinetd. PaperCut says Macs have not supported serving printers over LPD since OS X 10.7. The program and its launchd job are still present in macOS 27.3.",
+   "A user guide shows xinetd starting it on Mac OS X 10.2. PaperCut says Macs have not supported serving printers over LPD since OS X 10.7, but the program and its launchd job are still in macOS 27.3."
+  ],
+  [
+   "It handles LPD connections, one process per connection. The man page says standard CUPS does not enable it. If it runs on a Mac that serves no LPD clients, find out who enabled it and which computer connects.",
+   "One process runs per LPD connection. The man page says standard CUPS does not enable it. If it runs on a Mac that serves no LPD clients, find out who enabled it and which computer connects."
+  ],
+  [
+   "Accepts incoming LPD connections, which use TCP port 515, and may do reverse DNS lookups on clients. It has no access control of its own. If enabled, any computer that can reach it can print. The -h option can point it at another CUPS server.",
+   "Accepts LPD connections on TCP port 515 and may do reverse DNS lookups on clients. It has no access control, so if enabled, any computer that can reach it can print. The -h option can point it at another CUPS server."
+  ],
+  [
+   "Many LPD clients or print jobs at once. Each connection creates a new process, and each process queries the printing system before every job.",
+   "Many LPD clients or print jobs at once, because each process queries the printing system before every job."
+  ],
+  [
+   "Reverse DNS lookups. It normally tries to find the host name of each client, unless it is started with the -n option.",
+   "Reverse DNS lookups, which it normally tries for each client unless started with -n."
+  ],
+  [
+   "Legacy clients that can use only LPD may lose access to the shared printer.",
+   "LPD-only clients may lose access to the shared printer."
+  ],
+  [
+   "If LPD jobs print as garbage, check whether the service is started with -o document-format=application/octet-stream. This makes CUPS detect the file type and filter the job.",
+   "If LPD jobs print as garbage, check whether the service starts with -o document-format=application/octet-stream, which makes CUPS detect the file type and filter the job."
+  ],
+  [
+   "It applies to all print queues. The report that it helped is from Mac OS X 10.2, where the service was set up differently.",
+   "Applies to all print queues. The report that it helped is from Mac OS X 10.2, where the service was set up differently."
+  ],
+  [
+   "To see whether the job is loaded, run: sudo launchctl print system/org.cups.cups-lpd",
+   "To see if the job is loaded, run: sudo launchctl print system/org.cups.cups-lpd"
+  ],
+  [
+   "None expected. The command only reads the state of the job.",
+   "None expected; it only reads the job's state."
+  ],
+  [
+   "Legacy clients cannot send print jobs to this Mac over LPD or read printer status over LPD.",
+   "Legacy clients cannot print to this Mac or read printer status over LPD."
+  ],
+  [
+   "Printing from this Mac to its own printers should not depend on it, because it only serves incoming LPD clients.",
+   "Printing from this Mac to its own printers should not depend on it."
+  ],
+  [
+   "The launchd job for the service, listed in the man page.",
+   "The launchd job, listed in the man page."
+  ],
+  [
+   "Shows an old LPD setup on Mac OS X 10.2 and 10.4, and how garbled print jobs were fixed.",
+   "Shows an old LPD setup on Mac OS X 10.2 and 10.4 and a fix for garbled print jobs."
+  ],
+  [
+   "Covers Mac print server problems for admins, including failed LPD connections to a Mac.",
+   "Covers Mac print server problems, including failed LPD connections to a Mac."
+  ]
+ ]
+}

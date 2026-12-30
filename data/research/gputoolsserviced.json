@@ -1,0 +1,81 @@
+{
+ "slug": "gputoolsserviced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Advertises services that Apple's GPU Debugger uses. Developer tools connect to it to capture and inspect the Metal graphics work of an app.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it a user agent for the GPU Debugger that takes no arguments and should not be launched by hand. The gpucapture command line tool can create GPU trace files for processes that can connect to this agent. When capture is enabled for a process, the GPUToolsCapture framework in that process tries to connect to the agent once a Metal device is created. The launchd job also advertises a separate service whose name ends in \"simulator\".",
+ "features": [
+  "Xcode Metal debugger",
+  "GPU Frame Capture in Xcode",
+  "gpucapture command line tool"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a GPU capture in progress, started from Xcode or with gpucapture.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "In Xcode: Edit Scheme > Run > Options > GPU Frame Capture > Disabled. This turns off capture for that scheme only. Apple does not say that it stops this agent.",
+ "breaks": [
+  {
+   "what": "Probably GPU trace capture with gpucapture, because the target process must be able to connect to this agent.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html"
+  },
+  {
+   "what": "Probably the parts of the Xcode Metal debugger that rely on the services it advertises.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page says it first appeared in macOS 14.0 and iOS 17.0.",
+ "cves": [
+  {
+   "id": "CVE-2026-132542",
+   "component": "GPUTools",
+   "impact": "An app may be able to cause a denial-of-service",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132543",
+   "component": "GPUTools",
+   "impact": "Unpacking a maliciously crafted archive may lead to unexpected app termination or arbitrary code execution",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  },
+  {
+   "id": "CVE-2026-132544",
+   "component": "GPUTools",
+   "impact": "Unpacking a maliciously crafted archive may lead to unexpected app termination or arbitrary code execution",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/gpucapture.1.html",
+   "title": "gpucapture(1) General Commands Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Copy of the Xcode man page. Shows how a process connects to the agent and which environment variables enable capture.",
+   "quote": "will attempt to connect to gputoolsserviced if a MTLDevice is ever created within the process",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

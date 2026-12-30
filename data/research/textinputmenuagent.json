@@ -1,0 +1,129 @@
+{
+ "slug": "textinputmenuagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Owns the Input menu in the menu bar, which switches between keyboard layouts and input methods and opens the Keyboard Viewer and Character Viewer.",
+ "summary_basis": "reported",
+ "role": "It is a per-user agent that launchd starts at login and keeps alive. It registers the Mach service com.apple.tsm.uiserver. Developers of menu bar tools report that it only owns the menu item, while the icon shown belongs to the selected input source. That is why some of these tools show a blank or generic icon for it.",
+ "features": [
+  "Input menu in the menu bar",
+  "System Settings > Keyboard > Text Input",
+  "Input sources (keyboard layouts and input methods)",
+  "Keyboard Viewer",
+  "Character Viewer"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS Catalina 10.15.2, users reported that it stopped responding. Together with a process they wrote as \"disnoted\", it used about 90% of the CPU. No root cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://laowangblog.com/macos-catalina-textinputmenuagent-disnoted-high-cpu.html"
+  },
+  {
+   "trigger": "In October 2019, a Catalina user linked runaway activity to enabled Chinese handwriting input. Another user saw it with handwriting installed but not active.",
+   "basis": "reported",
+   "source_url": "https://community.folivora.ai/t/bettertouchtool-freezing-up-macbook-pro-on-lockscreen/11354?page=2"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it runs away, remove the built-in Chinese Pinyin or handwriting input source in Keyboard settings. Catalina users reported that this stopped the problem.",
+   "risk": "You cannot type with that input source until you add it again. The reports are from 2019 and 2020, and one user turned handwriting back on without new freezes.",
+   "basis": "reported",
+   "source_url": "https://www.cnblogs.com/anliux/p/12359454.html"
+  },
+  {
+   "step": "Force quit TextInputMenuAgent in Activity Monitor when it is not responding. launchd starts it again.",
+   "risk": "The Input menu may disappear for a moment. Users reported that the high CPU use can come back.",
+   "basis": "reported",
+   "source_url": "https://laowangblog.com/macos-catalina-textinputmenuagent-disnoted-high-cpu.html"
+  },
+  {
+   "step": "If the menu bar still shows an old icon after you update an input method, run: killall TextInputMenuAgent",
+   "risk": "The Input menu may disappear for a moment while the agent starts again. This advice comes from the release notes of one input method.",
+   "basis": "reported",
+   "source_url": "https://github.com/tett23/NablaSKK/releases/tag/v1.2.2"
+  }
+ ],
+ "setting": "System Settings > Keyboard > Text Input > Edit > \"Show Input menu in menu bar\". This controls the menu. No source says that it stops the process.",
+ "breaks": [
+  {
+   "what": "The Input menu would probably be missing from the menu bar, along with its shortcuts to input sources, Keyboard Viewer and Character Viewer.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "User reports about this process go back to macOS Catalina in October 2019. No source found says which version introduced it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/teddychan/ice-2-macos/pull/194",
+   "title": "fix: 显示当前输入法的图标和名称 (Pull Request #194)",
+   "site": "GitHub",
+   "date": "2026-11-24",
+   "adds": "Shows how a menu bar tool finds the real input source icon instead of the agent's icon. Partly in Chinese.",
+   "quote": "TextInputMenuAgent is only the owner of the menu item; resolve the selected TIS input source instead",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/Seb-GRAF/StableBar/issues/323",
+   "title": "Menu bar items row shows blank, shared and garbled icons (Issue #323)",
+   "site": "GitHub",
+   "date": "2026-10-26",
+   "adds": "Explains why menu bar tools show a blank icon for this agent and other system agents.",
+   "quote": "Items drawn by system agents, such as the input menu (TextInputMenuAgent), show macOS's blank app icon.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.folivora.ai/t/bettertouchtool-freezing-up-macbook-pro-on-lockscreen/11354?page=2",
+   "title": "BetterTouchTool freezing up MacBook Pro on lockscreen (page 2)",
+   "site": "BetterTouchTool Community",
+   "date": "2019-10-19",
+   "adds": "Several users compare runaway cases on Catalina, with and without Chinese handwriting input.",
+   "quote": "One of the runaway processes was `TextInputMenuAgent`.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://laowangblog.com/macos-catalina-textinputmenuagent-disnoted-high-cpu.html",
+   "title": "macOS Catalina 出现 TextInputMenuAgent 和 disnoted 未响应，占用 90% CPU，发烫、疯狂掉电问题",
+   "site": "老王博客",
+   "date": "2019-12-14",
+   "adds": "A Chinese write-up of the Catalina CPU problem, with a later update after removing the second input source.",
+   "quote": "TextInputMenuAgent 未响应，disnoted 也是占用了大量的 CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://forum.keyboardmaestro.com/t/show-keyboard-viewer/32242",
+   "title": "Show keyboard viewer",
+   "site": "Keyboard Maestro Discourse",
+   "date": "2023-06-08",
+   "adds": "Includes a script that uses this process to work with the Input menu, and explains its two menu bars.",
+   "quote": "I was thrown for a while, not realising that TextInputMenuAgent has two menu bars",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "slug": "rpcsvchost",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Hosts DCE/RPC services, the remote procedure calls that Windows networking uses. It loads each service as a plugin and answers requests sent to it.",
+ "summary_basis": "documented",
+ "role": "launchd has six separate jobs for it: echosvc, lsarpc, mdssvc, netlogon, srvsvc and wkssvc. The wkssvc job runs as nobody and the others run as root, so more than one copy can be present. Cisco Talos reports that other computers can reach these services through SMB, with authentication required by default. Talos also says that mdssvc is specific to Apple and implements Spotlight search, and that the default services support Active Directory operations.",
+ "features": [
+  "SMB file sharing",
+  "Active Directory domain membership",
+  "Spotlight search over SMB"
+ ],
+ "busy": [
+  {
+   "trigger": "TeamViewer was installed. One user traced heavy CPU use to it, and uninstalling it ended the problem. The report is from 2021 or earlier.",
+   "basis": "reported",
+   "source_url": "https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/"
+  },
+  {
+   "trigger": "Trusteer Rapport, a banking security app, was installed. Some users reported very high CPU use with it. The report is from 2021 or earlier.",
+   "basis": "reported",
+   "source_url": "https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/"
+  },
+  {
+   "trigger": "Cause unknown: one writer saw about 150% CPU and 5 GB of memory after installing macOS 27.0.1. The writer said a third-party app could be the cause.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If its memory or CPU use keeps growing, quit rpcsvchost in Activity Monitor. The writer who did this says that it launches again by itself.",
+   "risk": "Requests in progress from other computers or domain services may fail. The problem can return if an app causes it.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/"
+  },
+  {
+   "step": "If TeamViewer is installed, uninstall it and see if the CPU use drops. This worked for one user.",
+   "risk": "You lose TeamViewer remote access to this Mac. Do not do this on a Mac that you can only reach through TeamViewer.",
+   "basis": "reported",
+   "source_url": "https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Active Directory operations on a Mac that is joined to a domain would probably fail, because the hosted services support them.",
+   "basis": "inferred",
+   "source_url": "https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/"
+  },
+  {
+   "what": "Spotlight searches that other computers send to this Mac over SMB would probably fail, because mdssvc handles search.",
+   "basis": "inferred",
+   "source_url": "https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/usr/lib/rpcsvc",
+   "note": "Folder with the service plugins that it loads, such as lsarpc, mdssvc, netlogon, srvsvc and wkssvc. These are system files, not user data.",
+   "source_url": "https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/"
+  }
+ ],
+ "network": "It listens for requests and opens local UNIX sockets for its services. Cisco Talos says the services are not directly exposed to the network but can be reached through SMB, with authentication required by default.",
+ "mdm": [],
+ "history": "The man page says that rpcsvchost first appeared in Mac OS 10.7.",
+ "cves": [
+  {
+   "id": "CVE-2023-27953",
+   "component": "dcerpc",
+   "impact": "A remote user may be able to cause unexpected system termination or corrupt kernel memory.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120945"
+  },
+  {
+   "id": "CVE-2023-27958",
+   "component": "dcerpc",
+   "impact": "A remote user may be able to cause unexpected system termination or corrupt kernel memory.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120945"
+  },
+  {
+   "id": "CVE-2023-27934",
+   "component": "dcerpc",
+   "impact": "A remote attacker may be able to cause unexpected app termination or arbitrary code execution.",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/120945"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/",
+   "title": "Weaknesses in macOS and VMware MSRPC implementations",
+   "site": "Cisco Talos",
+   "date": "2023-07-13",
+   "adds": "Explains how macOS hosts RPC services, how they are reached, and which flaws Talos found.",
+   "quote": "On macOS, RPC services are hosted by rpcsvchost system service which is governed by launchd.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/",
+   "title": "Fix rpcsvchost Process Using Excess RAM & CPU on MacOS",
+   "site": "OS X Daily",
+   "date": "2026-10-10",
+   "adds": "A recent report of runaway memory and CPU use on macOS 27.0.1, with the writer's workaround.",
+   "quote": "I noticed an issue with rpcsvchost after installing MacOS 27.0.1",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1688",
+   "title": "TALOS-2022-1688",
+   "site": "Cisco Talos",
+   "date": "2023-07-13",
+   "adds": "Technical report on CVE-2023-27953, with the disclosure timeline and the link to mdssvc.",
+   "quote": "DCERPC framework is employed by rpcsvchost binary",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/",
+   "title": "What is 'rpcsvchost' and Why is it running on my Mac?",
+   "site": "Appuals",
+   "date": "2021-07-22",
+   "adds": "Collects older user reports that tie high CPU use to TeamViewer and Trusteer Rapport.",
+   "quote": "TeamViewer was causing rpcsvchost to consume tons of processing power.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "previewshellmac",
+ "pairs": [
+  [
+   "The macOS agent for Xcode Previews, the feature that shows live previews of an app's interface while a developer edits code in Xcode.",
+   "The macOS agent for Xcode Previews, which shows live previews of an app's interface while a developer edits code."
+  ],
+  [
+   "It is part of macOS, not of the Xcode app bundle, and launchd runs it as the logged-in user under the job com.apple.dt.previewsviewservice. Apple's man page says it has no configuration options and that users should not run it manually. Its entitlements let it launch and terminate other processes, so it probably manages the processes that host previews. Its widget-related entitlements (chronoservices, chrono-extension-host) suggest that it also handles widget previews.",
+   "Part of macOS, not the Xcode app bundle, it is run by launchd as the logged-in user under the job com.apple.dt.previewsviewservice; Apple's man page says it has no configuration options and users should not run it manually. Its entitlements let it launch and terminate other processes, so it probably manages preview hosts, and its widget-related ones (chronoservices, chrono-extension-host) suggest it also handles widget previews."
+  ],
+  [
+   "Apple's man page for it is dated January 6, 2021.",
+   "Apple's man page is dated January 6, 2021."
+  ],
+  [
+   "One developer saw it hold more than 10 GB of memory, even after quitting Xcode. The post gives no confirmed cause.",
+   "One developer saw it hold more than 10 GB of memory, even after quitting Xcode, with no confirmed cause."
+  ],
+  [
+   "Probably active while Xcode shows or refreshes a preview.",
+   "Probably while Xcode shows or refreshes a preview."
+  ],
+  [
+   "Xcode Previews would probably fail to load, at least for previews that run on the Mac.",
+   "Xcode Previews would probably fail to load, at least those that run on the Mac."
+  ],
+  [
+   "First-hand report, in Chinese, of very high memory use that continued after Xcode was closed.",
+   "First-hand report, in Chinese, of the high memory use."
+  ]
+ ]
+}

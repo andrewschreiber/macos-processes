@@ -1,0 +1,53 @@
+{
+ "slug": "keyboardservicesd",
+ "pairs": [
+  [
+   "Probably manages your text replacements, the short typed codes that expand into longer text, and keeps them in sync through iCloud.",
+   "Probably manages your text replacements, short typed codes that expand into longer text, and syncs them through iCloud."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and offers a text replacement service to other processes. Its entitlements cover CloudKit, Apple push notifications and account access, which fits iCloud sync. The same job also registers a Data Delivery Services asset service. What that service delivers is not publicly explained.",
+   "This launchd agent runs for the logged-in user and offers text replacements to other processes. Its job also registers a Data Delivery Services asset service, whose content is not publicly explained."
+  ],
+  [
+   "In September 2017 Apple told John Gruber of Daring Fireball that text replacement sync was moving to CloudKit for macOS 10.13 High Sierra and iOS 11. In December 2017 he reported that the change had arrived. These reports cover the feature and do not name the process.",
+   "In September 2017 Apple told John Gruber of Daring Fireball that text replacement sync was moving to CloudKit for macOS 10.13 High Sierra and iOS 11; in December 2017 he reported that the change had arrived. Neither report names the process."
+  ],
+  [
+   "Its CloudKit and push notification entitlements suggest that it contacts Apple's iCloud servers to sync text replacements and receives push notices about changes. This is inferred from the entitlements, not from observed traffic.",
+   "Its CloudKit, push notification and account access entitlements suggest, though no traffic was observed, that it syncs text replacements with Apple's iCloud servers and receives push notices about changes."
+  ],
+  [
+   "Text replacements changed on this Mac or another device, which probably starts an iCloud sync.",
+   "Text replacements changed on this Mac or another device, probably starting an iCloud sync."
+  ],
+  [
+   "If text replacements do not sync, check that iCloud Drive is set up and that every device is signed in to the same Apple Account.",
+   "If text replacements do not sync, check that iCloud Drive is set up and every device uses the same Apple Account."
+  ],
+  [
+   "Turning on iCloud Drive or changing the account may also affect other iCloud data on that device. The Apple page does not mention this.",
+   "May also affect other iCloud data on that device; the Apple page does not mention this."
+  ],
+  [
+   "Before other changes, back up your entries: open System Settings > Keyboard > Text Replacements, select all, and drag them to the desktop. Drag the file back into that window to import it.",
+   "First back up your entries: in System Settings > Keyboard > Text Replacements, select all and drag them to the desktop. Drag the file back to import it."
+  ],
+  [
+   "The exported property list file can be opened in TextEdit, so anyone who gets it can read your entries.",
+   "Anyone who gets the exported property list file can read your entries, for example in TextEdit."
+  ],
+  [
+   "Apps that ask this service for text replacements may not get them.",
+   "Apps that request text replacements may not get them."
+  ],
+  [
+   "SQLite database that holds the text replacements, according to a developer forum answer. The answer does not name this process; the link to it is inferred.",
+   "SQLite database of text replacements, according to a developer forum answer; its link to this process is inferred."
+  ],
+  [
+   "Background on why text replacement sync was unreliable and on its move to CloudKit. Does not name the process.",
+   "Explains why text replacement sync was unreliable and its move to CloudKit, without naming the process."
+  ]
+ ]
+}

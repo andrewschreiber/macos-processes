@@ -1,0 +1,49 @@
+{
+ "slug": "audiovisualthumbnailextension",
+ "pairs": [
+  [
+   "Probably makes the thumbnail images that Finder and other apps show for video and audio files. It is a Quick Look extension built into macOS.",
+   "Built-in Quick Look extension that probably makes the video and audio thumbnails shown in Finder and other apps."
+  ],
+  [
+   "It is an app extension in the system ExtensionKit folder, not a launchd job. Its signing identifier places it under Quick Look thumbnails, and it holds a private Quick Look entitlement for video. It links Apple's media frameworks, including AVFoundation and VideoToolbox. No Apple page that describes this process by name was found.",
+   "It is an app extension in the system ExtensionKit folder, not a launchd job, with a private Quick Look entitlement for video and links to AVFoundation and VideoToolbox. No Apple page describing it by name was found."
+  ],
+  [
+   "Probably a folder with many video or audio files is shown and their thumbnails are not made yet.",
+   "Probably a folder with many video or audio files that have no thumbnails yet is shown."
+  ],
+  [
+   "If a volume will not unmount, wait a couple of minutes for Quick Look and Spotlight to finish with its files.",
+   "If a volume will not unmount, wait a couple of minutes for Quick Look and Spotlight to finish."
+  ],
+  [
+   "No risk to data. The volume stays mounted while you wait.",
+   "No risk to data; the volume stays mounted."
+  ],
+  [
+   "If the volume is still blocked, quit the AudiovisualThumbnailExtension process, then eject again.",
+   "If it is still blocked, quit AudiovisualThumbnailExtension, then eject again."
+  ],
+  [
+   "Thumbnails that are being made at that moment may be lost and stay generic until they are requested again.",
+   "Thumbnails in progress may be lost and stay generic until requested again."
+  ],
+  [
+   "Any app that is still writing to the volume can lose data. Close open files and stop copies first.",
+   "Apps still writing to the volume can lose data. Close open files and stop copies first."
+  ],
+  [
+   "Video and audio files would probably show generic icons instead of thumbnails.",
+   "Video and audio files would probably show generic icons."
+  ],
+  [
+   "The developer of a video thumbnail add-on explains blocked volumes, missing thumbnails and Spotlight load.",
+   "A video thumbnail add-on's developer explains blocked volumes, missing thumbnails and Spotlight load."
+  ],
+  [
+   "Explains how Finder requests thumbnails, how they are cached, and why some files get generic icons. Does not name this process.",
+   "Explains how Finder requests and caches thumbnails and why some files get generic icons. Does not name this process."
+  ]
+ ]
+}

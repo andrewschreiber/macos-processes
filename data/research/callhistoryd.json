@@ -1,0 +1,54 @@
+{
+ "slug": "callhistoryd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably manages the call history on your Mac, the list of recent phone and FaceTime calls, and gives other Apple software access to it.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private CallHistory framework and runs as the logged-in user. It offers two Mach services, com.apple.callhistoryd.service and com.apple.conversation.history, which other processes can connect to. Its entitlements cover reading and writing call history, access to contacts, and call history sync. Apple has no man page for it, so its exact duties are inferred from these facts.",
+ "features": [
+  "Phone app recent calls",
+  "FaceTime recent calls",
+  "iCloud sync for Phone & FaceTime"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "No switch for the process itself is known. iCloud sync of call history is controlled in System Settings > [your name] > iCloud > See All, under Phone & FaceTime or FaceTime. The label varies by version. With sync off, calls are stored only on the device.",
+ "breaks": [
+  {
+   "what": "Probably the recent calls lists in Phone and FaceTime, which may fail to load or update.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/CallHistoryDB/CallHistory.storedata",
+   "note": "Call history database (SQLite), with -wal and -shm files beside it. It holds call times, durations, direction and participants. The source does not name the process that writes it.",
+   "source_url": "https://kb-macfor-io.pages.dev/docs/communication/facetime"
+  }
+ ],
+ "network": "Apple says call history syncs through iCloud when Phone & FaceTime is set up for it. No source found shows whether this process makes those connections itself or leaves them to another process.",
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-43517",
+   "component": "Call History",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Tahoe 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  },
+  {
+   "id": "CVE-2025-43357",
+   "component": "Call History",
+   "impact": "An app may be able to fingerprint the user",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125110"
+  }
+ ],
+ "attack": [],
+ "links": []
+}

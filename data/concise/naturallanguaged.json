@@ -1,0 +1,25 @@
+{
+ "slug": "naturallanguaged",
+ "pairs": [
+  [
+   "Checks text that you write. Apps send it post-editing requests, and it handles them in the background.",
+   "Handles post-editing requests from apps to check text that you write."
+  ],
+  [
+   "Apple's man page calls it the system post editing daemon. It runs as a launchd agent for the logged-in user, and apps reach it through the Mach service com.apple.naturallanguaged. Its entitlements cover linguistic data assets, Apple's model catalog, model inference and generative text composition. This suggests that it uses on-device language models, and it is probably related to Writing Tools, but no Apple page found confirms that link.",
+   "Apple's man page calls this launchd agent the system post editing daemon; apps reach it through the Mach service com.apple.naturallanguaged. Its entitlements (linguistic data assets, Apple's model catalog, model inference, generative text composition) suggest on-device language models and probably a relation to Writing Tools, but no Apple page found confirms that link."
+  ],
+  [
+   "An app asks it to check user text.",
+   "An app asks it to check text."
+  ],
+  [
+   "Probably when it runs a language model on text, because it holds model inference and Neural Engine entitlements.",
+   "Probably when it runs a language model, because it holds model inference and Neural Engine entitlements."
+  ],
+  [
+   "Text checks that apps request from this service would probably fail or be unavailable.",
+   "Text checks that apps request would probably fail or be unavailable."
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "ecosystemd",
+ "pairs": [
+  [
+   "Tracks when apps use certain macOS functionality, can have the user notified about it, and collects information that Apple uses to improve its products.",
+   "Tracks when apps use certain macOS functionality, can have the user notified, and collects information Apple uses to improve products."
+  ],
+  [
+   "It runs as root and is started by launchd. Its man page says it can inform the user through ecosystemagent, a companion process that displays information to the current user. Its launchd job registers services named for Rosetta, supported Rosetta usage, unsupported apps and deprecation warnings. It therefore probably plays a part in the warnings about Intel-based apps, but no source found says so directly.",
+   "Started by launchd as root, it can inform the user through ecosystemagent, according to its man page. Its launchd job registers services named for Rosetta, supported Rosetta usage, unsupported apps and deprecation warnings, so it probably plays a part in Intel app warnings, but no source found says so directly."
+  ],
+  [
+   "The man page says ecosystemd first appeared in macOS 16. Apple released no version with that number; macOS 26 Tahoe followed macOS 15.",
+   "The man page says it first appeared in macOS 16, a number Apple never released; macOS 26 Tahoe followed macOS 15."
+  ],
+  [
+   "An app uses system functionality that the daemon tracks. The man page does not list which functionality.",
+   "An app uses functionality that the daemon tracks; the man page does not list which."
+  ],
+  [
+   "Probably when an Intel-based app opens through Rosetta, because the daemon registers Rosetta usage services.",
+   "Probably when an Intel-based app opens through Rosetta, given the daemon's Rosetta usage services."
+  ],
+  [
+   "Notices that ecosystemagent shows on behalf of this daemon would probably not appear.",
+   "Notices that ecosystemagent shows for this daemon would probably not appear."
+  ],
+  [
+   "Restrictions key that controls the notices shown when users open apps that need Rosetta, from macOS 26.4. Apple does not name ecosystemd here; the link is inferred from its service names.",
+   "Controls the notices shown when users open apps that need Rosetta, from macOS 26.4. Apple does not name ecosystemd here; the link is inferred from its service names."
+  ],
+  [
+   "Man page of the companion process that shows this daemon's messages to the user.",
+   "Man page of the companion process that shows this daemon's messages."
+  ],
+  [
+   "Sample configuration profile that turns off Rosetta notices. It does not name ecosystemd.",
+   "Sample profile that turns off Rosetta notices; does not name ecosystemd."
+  ],
+  [
+   "Explains the Intel app notice and where macOS 27 lists Intel-based apps. It does not name ecosystemd.",
+   "Explains the Intel app notice and where macOS 27 lists Intel-based apps; does not name ecosystemd."
+  ]
+ ]
+}

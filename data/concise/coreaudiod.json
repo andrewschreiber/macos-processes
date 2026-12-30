@@ -1,0 +1,93 @@
+{
+ "slug": "coreaudiod",
+ "pairs": [
+  [
+   "The Core Audio system daemon. It hosts the audio service that apps use to reach speakers, microphones, audio plug-ins and sound settings.",
+   "The Core Audio system daemon, which connects apps to speakers, microphones, audio plug-ins and sound settings."
+  ],
+  [
+   "Apple's man page says only that it is a daemon for Core Audio purposes. Google Project Zero describes its Mach service, com.apple.audio.audiohald, as the interface to the Hardware Abstraction Layer, through which apps work with audio devices, plug-ins and settings. launchd runs it as the _coreaudiod user, not as root. Its entitlements and service names also point to AirPlay, Bluetooth audio, voice trigger and virtual machine sound.",
+   "Google Project Zero describes its Mach service, com.apple.audio.audiohald, as the interface to the Hardware Abstraction Layer. launchd runs it as the _coreaudiod user, not root, and its entitlements and service names also point to AirPlay, Bluetooth audio, voice trigger and virtual machine sound."
+  ],
+  [
+   "The man page says it was introduced with Mac OS X 10.4. Since macOS 14.4, users and driver developers report that launchctl kickstart can no longer restart it.",
+   "Introduced with Mac OS X 10.4, per its man page. Users and driver developers report that launchctl kickstart can no longer restart it since macOS 14.4."
+  ],
+  [
+   "A browser or app keeps an audio stream open. A Firefox bug describes coreaudiod staying active after the tab that played audio was closed.",
+   "An app keeps an audio stream open. A Firefox bug describes coreaudiod staying active after the tab that played audio was closed."
+  ],
+  [
+   "A crashed Bluetooth daemon. A MacStadium customer saw high CPU in coreaudiod and launchd until blued ran again. The macOS version is not stated.",
+   "A crashed Bluetooth daemon. A MacStadium customer saw high CPU in coreaudiod and launchd until blued ran again (macOS version not stated)."
+  ],
+  [
+   "If sound stops completely, run: sudo killall coreaudiod. This restarts Core Audio. The cited guide gives this command for macOS 14.4 and later, and a launchctl kickstart command for earlier versions.",
+   "If sound stops completely, restart Core Audio with: sudo killall coreaudiod. The cited guide gives this for macOS 14.4 and later, and a launchctl kickstart command for earlier versions."
+  ],
+  [
+   "Sound cuts out in all apps, and active calls or recordings can be interrupted. The problem can come back if its cause remains.",
+   "Cuts sound in all apps and can interrupt calls or recordings. The problem can return if its cause remains."
+  ],
+  [
+   "For crackling while Xcode simulators run on macOS 26, reduce the load by deleting unused virtual devices in Xcode.",
+   "For crackling while Xcode simulators run on macOS 26, delete unused virtual devices in Xcode."
+  ],
+  [
+   "Deleting a simulator device also deletes the apps and data in it.",
+   "Also deletes the apps and data in the simulator."
+  ],
+  [
+   "If it stays active with no sound playing, quit Firefox and other apps that use audio one at a time, and see when it settles.",
+   "If it stays active with no sound playing, quit Firefox and other audio apps one at a time until it settles."
+  ],
+  [
+   "Unsaved work in those apps can be lost.",
+   "Unsaved work can be lost."
+  ],
+  [
+   "If trouble began after installing an audio driver, look in /Library/Audio/Plug-Ins/HAL and remove that driver with its vendor's uninstaller, then reboot.",
+   "If trouble began after installing an audio driver, find it in /Library/Audio/Plug-Ins/HAL, remove it with its vendor's uninstaller, then reboot."
+  ],
+  [
+   "The virtual device disappears, and apps that depend on it lose that input or output.",
+   "Apps that depend on the virtual device lose that input or output."
+  ],
+  [
+   "Sound playback and recording in apps that use Core Audio.",
+   "Playback and recording in apps that use Core Audio."
+  ],
+  [
+   "Audio devices supplied by third-party drivers in the HAL plug-in folder.",
+   "Audio devices from third-party HAL plug-in drivers."
+  ],
+  [
+   "Install location for Audio Server driver plug-ins, which add virtual audio devices. Apple's sample says to reboot after installing one.",
+   "Holds Audio Server driver plug-ins, which add virtual audio devices. Apple's sample says to reboot after installing one."
+  ],
+  [
+   "Saved audio device settings. Google Project Zero names this file in its 2026 research on coreaudiod.",
+   "Saved audio device settings, named in Google Project Zero's 2026 research on coreaudiod."
+  ],
+  [
+   "Explains the daemon's Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found.",
+   "Explains the Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found."
+  ],
+  [
+   "Tracks why Firefox can hold audio streams open, with reports up to macOS 26.6.2.",
+   "Tracks why Firefox can hold streams open, with reports up to macOS 26.6.2."
+  ],
+  [
+   "Shows how an audio driver installer handled the macOS 14.4 restart change.",
+   "Shows how a driver installer handled the macOS 14.4 restart change."
+  ],
+  [
+   "French report on crackling sound when iPhone simulators overload the Mac on macOS 26.",
+   "French report on crackling when iPhone simulators overload the Mac on macOS 26."
+  ],
+  [
+   "One hosted Mac case that links high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS.",
+   "One hosted Mac case linking high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS."
+  ]
+ ]
+}

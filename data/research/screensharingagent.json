@@ -1,0 +1,149 @@
+{
+ "slug": "screensharingagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gives a remote viewer access to a logged-in user's session during Screen Sharing or Remote Management. It works together with the system daemon screensharingd.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user, not as root. Apple's man page says it should not be run directly and that you use it by enabling Screen Sharing or Remote Management. Developers who tested it report that it needs the Screen Recording permission to show the screen and the PostEvent permission to pass on mouse and keyboard input. Its entitlements also cover virtual displays, audio capture and the shared clipboard.",
+ "features": [
+  "Screen Sharing",
+  "Remote Management",
+  "Apple Remote Desktop",
+  "VNC viewers that connect to the Mac"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably an active remote session, because the process captures the screen and links Apple's video encoding frameworks.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "A High Performance session. Apple says this type needs 75 megabits per second for a single 4K display. Which process carries that traffic is not stated.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/screen-sharing-type-options-on-mac-mchl1883115d/mac"
+  }
+ ],
+ "normal": "Black physical displays can be normal. Apple says a High Performance session blanks the displays connected to the remote Mac when you sign in as its logged-in user.",
+ "fixes": [
+  {
+   "step": "If viewers get a black screen, ignored input or \"Screen Sharing is disabled\" after setup by script, turn the feature on in System Settings > General > Sharing instead. One developer reports that only this switch adds the agent's permissions.",
+   "risk": "It opens the Mac to remote viewing and control. Limit who has access with \"Allow access for\".",
+   "basis": "reported",
+   "source_url": "https://github.com/vaclavik-xyz/noglass/pull/10"
+  },
+  {
+   "step": "On managed Macs where a remote user can see but not control, deploy a privacy profile that allows PostEvent for com.apple.screensharing.agent. Admins reported that this worked on macOS 10.14.",
+   "risk": "It lets remote sessions send mouse and keyboard input without a local approval. The reports are from 2018 and 2019, so test on current macOS.",
+   "basis": "reported",
+   "source_url": "https://community.jamf.com/general-discussions-2/enable-remote-management-full-control-in-mojave-13648/index3.html"
+  },
+  {
+   "step": "Check the screensharingd log for the screenCapture and postEvents flags. A value of 0 was reported when the agent lacked that permission.",
+   "risk": "None, this only reads the log.",
+   "basis": "reported",
+   "source_url": "https://github.com/vaclavik-xyz/noglass/pull/10"
+  }
+ ],
+ "setting": "System Settings > General > Sharing: turn off Screen Sharing and Remote Management. Only one of the two can be on at a time.",
+ "breaks": [
+  {
+   "what": "Remote access to the user's session through Screen Sharing or Remote Management, which the man page says this process provides.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "If it runs without the Screen Recording permission, viewers see only black.",
+   "basis": "reported",
+   "source_url": "https://github.com/sibson/vncdotool/pull/600"
+  },
+  {
+   "what": "If it runs without the PostEvent permission, remote clicks and keys do nothing.",
+   "basis": "reported",
+   "source_url": "https://github.com/madarco/agentbox/pull/674"
+  }
+ ],
+ "files": [],
+ "network": "Screen Sharing uses TCP port 5900 by default. High Performance sessions also need UDP ports 5900, 5901 and 5902 between the two Macs. The agent has network client and server entitlements, but Apple does not say which ports it handles itself.",
+ "mdm": [
+  {
+   "key": "PostEvent (Privacy Preferences Policy Control payload, com.apple.TCC.configuration-profile-policy)",
+   "effect": "Allows a specified app to send input events to the system. Set for com.apple.screensharing.agent, admins report that it enables remote control.",
+   "source_url": "https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web"
+  },
+  {
+   "key": "ScreenCapture (Privacy Preferences Policy Control payload, com.apple.TCC.configuration-profile-policy)",
+   "effect": "Can deny a specified app access to the screen contents. Apple describes it as a deny setting, so a profile cannot grant this access.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/privacypreferencespolicycontrol/services-data.dictionary"
+  }
+ ],
+ "history": "Since macOS 10.14, using the kickstart tool gives view-only Screen Sharing access. Since macOS 12.1, kickstart can no longer enable Screen Sharing. Apple's guide points to the Sharing settings or device management instead.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/sibson/vncdotool/pull/600",
+   "title": "Grant Screen Sharing screen capture and event posting on the macOS runner",
+   "site": "GitHub",
+   "date": "2026-12-12",
+   "adds": "Tests each permission separately on macOS 26.7 and shows which ones fix black captures and ignored input.",
+   "quote": "kickstart turns Remote Management on but doesn't grant com.apple.screensharing.agent ScreenCapture or PostEvent.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/madarco/agentbox/pull/674",
+   "title": "fix(vz): grant Screen Sharing Screen Recording and input at the vz-macos bake",
+   "site": "GitHub",
+   "date": "2026-12-06",
+   "adds": "For VM image builders: black screen cause on macOS 27.2.1, with log flags before and after the fix.",
+   "quote": "Screen Sharing's ScreensharingAgent had no Screen Recording grant, and kickstart cannot give one.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/vaclavik-xyz/noglass/pull/10",
+   "title": "feat(doctor): flag Screen Sharing without agent TCC grants",
+   "site": "GitHub",
+   "date": "2026-12-12",
+   "adds": "Explains the \"Screen Sharing is disabled\" message after login and the log line that reveals it.",
+   "quote": "screenCapture flag 0 postEvents flag 0",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/enable-remote-management-full-control-in-mojave-13648/index3.html",
+   "title": "Enable remote management (full control) in Mojave??",
+   "site": "Jamf Nation",
+   "date": "2018-09-02",
+   "adds": "Admins share and confirm a privacy profile that restores remote control on macOS 10.14.",
+   "quote": "/System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/MacOS/ScreensharingAgent",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/jamf/PPPC-Utility/issues/10",
+   "title": "Support ARDagent / kickstart",
+   "site": "GitHub",
+   "date": "2019-01-24",
+   "adds": "Shows how to build the PostEvent profile for this process with Jamf's PPPC Utility.",
+   "quote": "You can drag and drop the ScreensharingAgent.bundle into the PPPC Utility",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

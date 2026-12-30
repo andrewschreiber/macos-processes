@@ -1,0 +1,53 @@
+{
+ "slug": "lskdd",
+ "pairs": [
+  [
+   "Handles FairPlay Streaming keys, which copy-protected streams need for playback, according to developers who have examined it. Apple does not describe it publicly.",
+   "Handles FairPlay Streaming keys for playing copy-protected streams, according to developers who examined it; Apple does not describe it publicly."
+  ],
+  [
+   "It existed by November 2020, when a WebKit change adjusted how the Mac web content process gets access to com.apple.lskdd.",
+   "It existed by November 2020, when a WebKit change adjusted the Mac web content process's access to com.apple.lskdd."
+  ],
+  [
+   "On non-Apple hardware it can exit with code 92 right after each start. launchd then starts it again about every 10 seconds, and one user saw a short stutter each time.",
+   "On non-Apple hardware it can exit with code 92 right after each start; launchd restarts it about every 10 seconds, and one user saw a short stutter each time."
+  ],
+  [
+   "To check for a restart loop, run: sudo launchctl print system/com.apple.lskdd. Look at the number of runs and the last exit code. One affected machine showed 209 runs and exit code 92.",
+   "To check for a restart loop, run: sudo launchctl print system/com.apple.lskdd. Check the number of runs and last exit code; one affected machine showed 209 and 92."
+  ],
+  [
+   "None. The command only reads the job's state.",
+   "None; it only reads the job's state."
+  ],
+  [
+   "On non-Apple hardware with the exit code 92 loop, one user turned off the com.apple.lskdd job with launchctl, and the stutter stopped. To undo it, run: sudo launchctl enable system/com.apple.lskdd, then reboot.",
+   "On non-Apple hardware with the exit code 92 loop, one user stopped the stutter by turning off the com.apple.lskdd job with launchctl. To undo it, run: sudo launchctl enable system/com.apple.lskdd, then reboot."
+  ],
+  [
+   "Copy-protected streaming probably needs this job. On the Raspberry Pi 5 in this report, it was not expected to work with the job on or off, and nobody had tested it. This was not reported on a Mac.",
+   "Probably breaks copy-protected streaming. On the Raspberry Pi 5 in this report, that was not expected to work either way, and nobody had tested it. Not reported on a Mac."
+  ],
+  [
+   "Apple Music streaming can stall at 0:00 when lskdd cannot get a key request made. This was seen on non-Apple hardware where the device activation service was turned off.",
+   "Apple Music streaming can stall at 0:00 when lskdd cannot get a key request made, as seen on non-Apple hardware with the device activation service turned off."
+  ],
+  [
+   "Matches the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step.",
+   "Ties the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step."
+  ],
+  [
+   "Traces an Apple Music stall through lskdd to the device activation service, with error codes.",
+   "Traces an Apple Music stall through lskdd to device activation, with error codes."
+  ],
+  [
+   "Shows that WebKit treats it as a media service and planned to limit web content's access to it.",
+   "Shows WebKit treats it as a media service and planned to limit web content's access."
+  ],
+  [
+   "Describes an exit code 92 crash loop on Android hardware and how it hung HLS video playback, such as Twitter/X video.",
+   "Describes an exit code 92 crash loop on Android hardware that hung HLS video, such as on Twitter/X."
+  ]
+ ]
+}

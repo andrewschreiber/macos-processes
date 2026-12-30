@@ -1,0 +1,33 @@
+{
+ "slug": "wifianalyticsd",
+ "pairs": [
+  [
+   "Collects Wi-Fi diagnostic data. Logs also show it judging connection health and asking the Mac to rejoin the Wi-Fi network after DNS trouble.",
+   "Collects Wi-Fi diagnostic data. Logs also show it judging connection health and requesting a Wi-Fi rejoin after DNS trouble."
+  ],
+  [
+   "It is a root daemon that launchd starts on demand. In user logs from February 2025, launchd spawned it after airportd opened a connection to its Mach service. In the same logs, a recovery engine inside it recommended \"Reassoc\" for DNS symptoms and then triggered a Wi-Fi reassociation. It links Apple's WiFiAnalytics, CoreAnalytics and Core ML frameworks, but no Apple document describing its purpose was found.",
+   "In user logs from February 2025, a recovery engine inside this root daemon recommended \"Reassoc\" for DNS symptoms. It links Apple's WiFiAnalytics, CoreAnalytics and Core ML frameworks, but no Apple document describing its purpose was found."
+  ],
+  [
+   "DNS trouble on the Wi-Fi link makes it check the connection and decide whether to reassociate.",
+   "DNS trouble on Wi-Fi makes it check the connection and decide whether to reassociate."
+  ],
+  [
+   "Path from an iOS forensics list, not confirmed on macOS. The list links to an iLEAPP forensic parser for this store.",
+   "From an iOS forensics list that links to an iLEAPP parser for this store; not confirmed on macOS."
+  ],
+  [
+   "Path from the same iOS forensics list, not confirmed on macOS. The list does not describe its contents.",
+   "From the same iOS list, which does not describe its contents; not confirmed on macOS."
+  ],
+  [
+   "Duplicate post by the same author, with extra log lines showing the reassociation request itself.",
+   "Duplicate post by the same author, with extra log lines showing the reassociation request."
+  ],
+  [
+   "For forensic examiners: which tables and fields the network store holds, and the limits of reading them.",
+   "For forensic examiners: the network store's tables and fields, and the limits of reading them."
+  ]
+ ]
+}

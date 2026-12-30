@@ -1,0 +1,113 @@
+{
+ "slug": "systemkeychain",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "To check automatic unlocking, run: sudo systemkeychain -v -t. The -t option tests unlocking the system keychain, and -v prints details. Risk: In Apple's older source, the test locks the keychain and then unlocks it. If automatic unlocking is broken, a passphrase prompt may appear and the keychain may stay locked.",
+   "url": "https://unix.com/man-page/mojave/8/systemkeychain/",
+   "verdict": "supported",
+   "why": "The man page gives the form systemkeychain [-v] [-k filename] [-t]. It says -t tests unlocking the system keychain and -v turns on verbose mode. The risk is not in the man page, but Apple's older source (opened) shows the test calls lock() then unlock() and prints 'If you are prompted for a passphrase, cancel'. That the keychain may stay locked is a hedged inference from this.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If System keychain items vanish after a restart, look in /Library/Keychains for renamed System.keychain files with a date suffix. Copy them elsewhere before you change anything. Risk: Copies can hold secrets, so protect them. One admin reported that putting the old files back did not stop the problem.",
+   "url": "https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353",
+   "verdict": "supported",
+   "why": "The poster describes files such as System.keychain.2016-12-09.13/44/34 after each restart, with an empty System.keychain in their place. The poster also asks why it still does not work after putting the backups back, and why the contents are deleted after every restart. The advice to copy the files first is ordinary caution.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Keychains/System.keychain: The default keychain that the tool creates, tests, or changes.",
+   "url": "https://unix.com/man-page/mojave/8/systemkeychain/",
+   "verdict": "supported",
+   "why": "The man page lists /Library/Keychains/System.keychain under FILES and as the default file that -k overrides.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "/var/db/SystemKey: Unlock key for the System keychain. The tool writes it when it creates the keychain. Treat it as a secret.",
+   "url": "https://www.oreilly.com/library/view/mac-os-x/0596009437/re249.html",
+   "verdict": "unreachable",
+   "why": "The O'Reilly page returned HTTP 403 on two attempts. The man page does not mention /var/db/SystemKey, and the source uses only the constant kSystemUnlockFile, so no opened page confirms the path.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "files",
+   "i": 2,
+   "basis": null,
+   "claim": "/var/run/systemkeychaincheck.socket: Socket that starts the launchd job, as seen in an older Apple source release.",
+   "url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/com.apple.systemkeychain.plist",
+   "verdict": "supported",
+   "why": "The plist sets SockPathName to /var/run/systemkeychaincheck.socket under the Listener socket, for the job that runs /usr/sbin/systemkeychain -d.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "files",
+   "i": 3,
+   "basis": null,
+   "claim": "/var/run/systemkeychaincheck.done: Marker file that the background mode writes, as seen in an older Apple source release.",
+   "url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp",
+   "verdict": "supported",
+   "why": "The source builds the done file by replacing .socket with .done in the launchd socket path. The full path is not written out in this file, but it follows directly from the socket path /var/run/systemkeychaincheck.socket in the plist of the same project.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"security_systemkeychain/src/systemkeychain.cpp\" (null) is about this process (score 2/2). Mirror of older Apple source. Shows each option, the background mode, and the exact log messages. Quote: System unlock is NOT working",
+   "url": "https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp",
+   "verdict": "supported",
+   "why": "This is the source code of the tool. It holds the option parsing, the -d mode, the log strings, and the quote 'System unlock is NOT working'.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"System keychain is renamed and all contents deleted after reboot\" (2016-12-09) is about this process (score 1/2). Admins describe a System keychain replaced at every restart, with the log line. No fix except re-imaging. Quote: Recreating System.keychain because it cannot unlock; see /usr/libexec/security-checksystem",
+   "url": "https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353",
+   "verdict": "supported",
+   "why": "The thread, dated December 9, 2016, describes the keychain being replaced at each restart and holds the quoted log line. A second user reports the same issue in 2018. The poster found no fix and re-imaged the Mac.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

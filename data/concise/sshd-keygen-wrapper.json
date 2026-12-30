@@ -1,0 +1,101 @@
+{
+ "slug": "sshd-keygen-wrapper",
+ "pairs": [
+  [
+   "Starts the Mac's SSH server for Remote Login. It creates any missing SSH host keys, then hands over to sshd.",
+   "Starts the SSH server for Remote Login, creating any missing host keys before handing over to sshd."
+  ],
+  [
+   "launchd listens for SSH connections and starts this wrapper, not sshd directly. Apple's source shows that it checks for ECDSA, Ed25519 and RSA host keys, runs ssh-keygen for any that are missing, then replaces itself with sshd. It also stores encrypted copies of the host keys on the Preboot volume. When the Mac is running from the base system, before the data volume is unlocked, it starts sshd with those keys and a banner that says the system is locked.",
+   "Apple's source shows that it replaces itself with sshd and stores encrypted copies of the host keys on the Preboot volume. In the base system, before the data volume is unlocked, it starts sshd with those keys and a banner that says the system is locked."
+  ],
+  [
+   "Apple's source includes a man page for it dated April 14, 2017. Its Full Disk Access entry drew attention in macOS 10.14 Mojave. macOS 26 added FileVault unlock over SSH, which the current source supports.",
+   "Its man page in Apple's source is dated April 14, 2017. Its Full Disk Access entry drew attention in macOS 10.14 Mojave. macOS 26 added FileVault unlock over SSH, which the current source supports."
+  ],
+  [
+   "Seeing it in the Full Disk Access list is expected on a Mac where Remote Login has been turned on. Mac admins also report it as the parent process of SSH sessions.",
+   "It is expected in the Full Disk Access list if Remote Login has been turned on. Mac admins also report it as the parent process of SSH sessions."
+  ],
+  [
+   "launchd listens on the ssh service port and advertises ssh and sftp-ssh over Bonjour. The wrapper starts sshd, which serves the incoming connection. The Apple source files read for this entry show no outgoing connections by the wrapper.",
+   "launchd listens on the ssh service port and advertises ssh and sftp-ssh over Bonjour; sshd serves the connection. The Apple source files read for this entry show no outgoing connections by the wrapper."
+  ],
+  [
+   "An SSH or SFTP client connects. The launchd job is socket activated and handles connections in inetd style, with a limit of 42 instances.",
+   "An SSH or SFTP client connects. The launchd job is socket activated, inetd style, with a limit of 42 instances."
+  ],
+  [
+   "Host keys are missing, so it runs ssh-keygen once for each missing key type.",
+   "It runs ssh-keygen once for each missing host key type."
+  ],
+  [
+   "If scripts run over SSH cannot read protected files, turn on \"Allow full disk access for remote users\" in the Remote Login panel under System Settings > General > Sharing.",
+   "If scripts run over SSH cannot read protected files, turn on \"Allow full disk access for remote users\" under System Settings > General > Sharing > Remote Login."
+  ],
+  [
+   "Anyone who can log in over SSH can then reach protected data on this Mac.",
+   "Anyone who can log in over SSH can then reach protected data."
+  ],
+  [
+   "If Full Disk Access cannot be granted to it on macOS 26.1, update to macOS 26.3 or later. A tester reported the problem resolved in 26.3 beta 1.",
+   "If it cannot be granted Full Disk Access on macOS 26.1, update to macOS 26.3 or later. A tester reported the problem resolved in 26.3 beta 1."
+  ],
+  [
+   "This is a system update. The report covers the beta, not the final release.",
+   "System update; the report covers the beta, not the final release."
+  ],
+  [
+   "To keep SSH sessions away from protected data, leave the entry in the Full Disk Access list but untick it. Do not remove it.",
+   "To keep SSH sessions away from protected data, untick the entry in the Full Disk Access list, but do not remove it."
+  ],
+  [
+   "Remote scripts and management tools that need protected files will fail. The advice was tested on macOS 10.14 and repeated in 2020, so check it on your version.",
+   "Remote scripts and management tools that need protected files will fail. Tested on macOS 10.14 and repeated in 2020, so check it on your version."
+  ],
+  [
+   "Incoming SSH and SFTP connections to this Mac, because the launchd job starts sshd only through this wrapper.",
+   "Incoming SSH and SFTP connections, because the launchd job starts sshd only through this wrapper."
+  ],
+  [
+   "Unlocking FileVault over SSH after a restart, on Apple silicon with macOS 26 or later. This needs Remote Login to be on.",
+   "Unlocking FileVault over SSH after a restart, on Apple silicon with macOS 26 or later and Remote Login on."
+  ],
+  [
+   "Automatic creation of missing SSH host keys.",
+   "Creation of missing SSH host keys."
+  ],
+  [
+   "Private and public host keys for ECDSA, Ed25519 and RSA. It creates a key only if the private key file does not exist.",
+   "Private and public ECDSA, Ed25519 and RSA host keys. A key is created only if the private key file does not exist."
+  ],
+  [
+   "Public host keys, encrypted copies of the private keys (.enc and .refkey), and sshd-fvunlock.plist.",
+   "Public host keys, encrypted private keys (.enc and .refkey), and sshd-fvunlock.plist."
+  ],
+  [
+   "Login banner written only in the base system. It tells the user that the system is locked and how to unlock it.",
+   "Login banner, written only in the base system, that says the system is locked and how to unlock it."
+  ],
+  [
+   "Full Disk Access could not be granted on macOS 26.1. Includes a reply from Apple developer support and the reported fix.",
+   "Full Disk Access failure on macOS 26.1, with a reply from Apple developer support and the reported fix."
+  ],
+  [
+   "Apple's Swift source for the wrapper, with the full host key and base system logic.",
+   "Apple's Swift source for the wrapper."
+  ],
+  [
+   "Tests on Mojave of what unticking the entry does compared with removing it.",
+   "Mojave tests of unticking the entry versus removing it."
+  ],
+  [
+   "A Jamf employee explains why remote management sessions depend on this process and its Full Disk Access.",
+   "A Jamf employee on why remote management sessions depend on this process and its Full Disk Access."
+  ],
+  [
+   "Short plain explanation for users who found it in Privacy settings.",
+   "Short explanation for users who found it in Privacy settings."
+  ]
+ ]
+}

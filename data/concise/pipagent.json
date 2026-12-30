@@ -1,0 +1,61 @@
+{
+ "slug": "pipagent",
+ "pairs": [
+  [
+   "Provides picture in picture for macOS: the small floating video window that stays on top of other windows while you use other apps.",
+   "Provides picture in picture: the small floating video window that stays on top while you use other apps."
+  ],
+  [
+   "launchd runs it as an agent for the logged-in user. Apps reach it through the Mach service com.apple.PIPAgent. One developer who examined it reports that the floating window belongs to PIPAgent, not to the app that plays the video. Apple's man page says it has no options and that users should not run it manually.",
+   "launchd runs it as an agent for the logged-in user, and one developer who examined it reports that it owns the floating window, not the app playing the video. Apple's man page says it has no options and that users should not run it manually."
+  ],
+  [
+   "The man page is dated July 4, 2018, and it appears in a public copy of the macOS Mojave man pages. This does not show when the process first appeared.",
+   "The man page, in a public copy of the macOS Mojave set, is dated July 4, 2018, which does not show when the process first appeared."
+  ],
+  [
+   "If an empty Picture in Picture window stays on screen, quit the app that opened it. Infuse users on macOS 26 report that this was the only way to clear the window.",
+   "If an empty Picture in Picture window stays on screen, quit the app that opened it. Infuse users on macOS 26 report that only this cleared it."
+  ],
+  [
+   "Playback stops, and unsaved work in that app can be lost. The window can come back the next time you use the feature.",
+   "Playback stops, unsaved work in that app can be lost, and the window can come back."
+  ],
+  [
+   "Low. It only helps with Infuse, not with other apps.",
+   "Low; only helps with Infuse."
+  ],
+  [
+   "For developers: if PIPAgent crashes when the Picture in Picture window closes, clear pictureInPictureActive in willStop, and keep didStop as a fallback. One project saw no crashes in 14 runs after this change.",
+   "For developers: if PIPAgent crashes when the window closes, clear pictureInPictureActive in willStop and keep didStop as a fallback. One project then saw no crashes in 14 runs."
+  ],
+  [
+   "Needs a code change and testing. It avoids the trigger but does not repair the bug in PIPAgent.",
+   "Needs a code change and testing; avoids the trigger but does not repair the PIPAgent bug."
+  ],
+  [
+   "It widens the app's sandbox, and App Review may refuse a temporary exception.",
+   "Widens the app's sandbox; App Review may refuse a temporary exception."
+  ],
+  [
+   "Picture in Picture does not start in an app that cannot reach the agent. In one logged case, no PIPAgent process ran and the app never entered Picture in Picture.",
+   "Picture in Picture does not start in an app that cannot reach the agent; in one logged case, no PIPAgent process ran."
+  ],
+  [
+   "Crash stack, trigger and tested workaround for PIPAgent aborting as its window closes on macOS 27.0.",
+   "Crash stack, trigger and tested workaround for the abort on window close on macOS 27.0."
+  ],
+  [
+   "Explains, with logs and a sandbox check, why a sandboxed app can be refused access to the agent.",
+   "Logs and a sandbox check showing why a sandboxed app can be refused access."
+  ],
+  [
+   "A second project that hit the same sandbox block, and the entitlement that fixed it.",
+   "A second project with the same sandbox block, and the entitlement that fixed it."
+  ],
+  [
+   "Many user reports of stuck windows in Infuse on macOS 26, with developer replies. It does not name PIPAgent.",
+   "Many user reports of stuck Infuse windows on macOS 26, with developer replies; does not name PIPAgent."
+  ]
+ ]
+}

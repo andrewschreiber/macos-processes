@@ -1,0 +1,77 @@
+{
+ "slug": "usbmuxd",
+ "pairs": [
+  [
+   "Manages the connection between your Mac and iPhones, iPads and other iOS devices, over USB cable or Wi-Fi.",
+   "Connects your Mac to iPhones, iPads and other iOS devices over USB or Wi-Fi."
+  ],
+  [
+   "The pymobiledevice3 project says devices up to iOS 16 communicated over TCP, with usbmuxd handling USB. It says iOS 17 introduced a new system based on RemoteXPC, in which a connected iPhone creates a network device.",
+   "The pymobiledevice3 project says devices up to iOS 16 communicated over TCP, with usbmuxd handling USB, while iOS 17 introduced a RemoteXPC-based system in which a connected iPhone creates a network device."
+  ],
+  [
+   "The man page says it supports Wi-Fi connections to iOS devices, found through Bonjour, so local network traffic is expected. Apple lists TCP port 62078 for device pairing, sync and backup, but that list does not name usbmuxd.",
+   "Local network traffic is expected, as the man page says it finds iOS devices on Wi-Fi through Bonjour. Apple lists TCP port 62078 for device pairing, sync and backup, without naming usbmuxd."
+  ],
+  [
+   "Probably large transfers to or from a connected device, such as a sync or backup, because it carries device traffic.",
+   "Probably large transfers to or from a connected device, such as a sync or backup."
+  ],
+  [
+   "One developer saw it at 99% CPU in 2015 on OS X 10.11.1 while Xcode did not recognize devices. The thread did not establish a cause.",
+   "One developer saw 99% CPU in 2015 on OS X 10.11.1 while Xcode did not recognize devices; no cause was established."
+  ],
+  [
+   "To see which programs are using a connected device, set DebugLevel to 7 in /Library/Preferences/com.apple.usbmuxd.plist, then filter for usbmuxd in Console. The write-up is from 2018.",
+   "To see which programs use a connected device, set DebugLevel to 7 in /Library/Preferences/com.apple.usbmuxd.plist, then filter for usbmuxd in Console, according to a 2018 write-up."
+  ],
+  [
+   "Adds log output until you remove the setting. It may not work the same way on current macOS.",
+   "Adds log output until you remove the setting; may not work the same way on current macOS."
+  ],
+  [
+   "If a device does not appear in Xcode, one developer in 2017 ended the usbmuxd process manually and reported only occasional success.",
+   "If a device does not appear in Xcode, one developer in 2017 ended usbmuxd manually, with only occasional success."
+  ],
+  [
+   "Probably interrupts any sync, backup or debugging session in progress. Finish those first.",
+   "Probably interrupts any sync, backup or debugging in progress; finish those first."
+  ],
+  [
+   "Communication with iOS devices that relies on it, over USB or Wi-Fi. This probably includes syncing and backup in Finder.",
+   "iOS device communication that relies on it, over USB or Wi-Fi, probably including syncing and backup in Finder."
+  ],
+  [
+   "Programs that reach an iPhone through the /var/run/usbmuxd socket would probably lose that route.",
+   "Programs that reach an iPhone through /var/run/usbmuxd would probably lose that route."
+  ],
+  [
+   "Local socket that programs on the Mac open to reach a connected device.",
+   "Local socket that Mac programs open to reach a connected device."
+  ],
+  [
+   "Pairing records between the Mac and iOS devices, according to the open-source usbmuxd project.",
+   "Mac and iOS device pairing records, according to the open-source usbmuxd project."
+  ],
+  [
+   "Optional file that sets the debug level, according to a 2018 write-up. You create it yourself.",
+   "Optional file you create to set the debug level, according to a 2018 write-up."
+  ],
+  [
+   "Shows how to log which programs on the Mac access a connected device.",
+   "Shows how to log which Mac programs access a connected device."
+  ],
+  [
+   "Explains what changed in Mac to iPhone communication with iOS 17, and the role of remoted.",
+   "Explains how iOS 17 changed Mac to iPhone communication, and the role of remoted."
+  ],
+  [
+   "An Apple engineer points to wrong ownership of system directories. Restarting usbmuxd was among the steps already tried.",
+   "An Apple engineer points to wrong ownership of system directories; restarting usbmuxd had already been tried."
+  ],
+  [
+   "Describes the socket and how programs on the Mac connect through it.",
+   "Describes the socket and how Mac programs connect through it."
+  ]
+ ]
+}

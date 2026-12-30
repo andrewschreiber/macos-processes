@@ -1,0 +1,116 @@
+{
+ "slug": "managedappdistributiond",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Installs managed apps: the apps that an employer or school assigns to a Mac through device management. macOS uses it during those installations.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root and belongs to Apple's ManagedAppDistribution framework. Apple's man page says it should not be invoked manually. Its entitlements and linked frameworks cover package installs, uninstalls, managed app configuration and Apple media services. This suggests that it also handles removal and App Store apps, but Apple's man page does not say so.",
+ "features": [
+  "Apps assigned by an employer or school",
+  "Device management (MDM) enrollment",
+  "Declarative app management",
+  "Self-service apps from a device management service"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when a device management service assigns a required app or package. The Mac then downloads and installs it without the user asking.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/installing-packages.md"
+  },
+  {
+   "trigger": "Probably when a user starts the installation of an optional managed app or package.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/deployment/dep575bfed86"
+  },
+  {
+   "trigger": "Possibly during update checks. Apple says devices check the App Store or the manifest file for new app versions, typically every 24 hours, but does not name this process.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/deployment/dep575bfed86"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For admins: if a declarative package does not install, read the package.list status item in the management service. A failed state includes a reasons key.",
+   "risk": "None. This only reads status.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/installing-packages.md"
+  },
+  {
+   "step": "For admins: if an install command fails for an app, check whether a declarative configuration also manages it. The configuration takes precedence and makes the command fail.",
+   "risk": "Checking is harmless. Removing the app configuration can remove the app from the Mac.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep575bfed86"
+  },
+  {
+   "step": "For admins: if a declarative package does not update, change bundle-version in the manifest and ServerToken in the configuration. Packages do not update automatically.",
+   "risk": "The new package version is installed on the Macs that receive the configuration.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/installing-packages.md"
+  },
+  {
+   "step": "For admins: check that the package is signed with a certificate that the Mac can verify. The device installs only signed packages.",
+   "risk": "None for the check. A newly signed package must be tested and distributed again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/installing-packages.md"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Installation of managed apps would probably fail or wait, because macOS uses this daemon during that work.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Removal of managed apps and packages may also be affected. The daemon has entitlements for the system uninstall service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Apple does not document this daemon's own connections. For declarative installs, the Mac downloads a manifest and package from URLs set by the organization, and checks the App Store or manifest for app updates. This daemon probably takes part. It also links Apple's AssetCacheServices framework.",
+ "mdm": [
+  {
+   "key": "com.apple.configuration.app.managed",
+   "effect": "Declarative configuration, not a classic profile payload. Installs and manages an app on macOS 26 or later. Apple does not name this daemon on the page.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/appmanaged.md"
+  },
+  {
+   "key": "com.apple.configuration.package",
+   "effect": "Declarative configuration that installs a signed package on a supervised Mac with macOS 26 or later. Apple does not name this daemon on the page.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/package.md"
+  }
+ ],
+ "history": "The man page is dated September 11, 2023. Apple lists declarative app management for iOS 17.2 and later, and for the Mac from macOS 26.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/deployment/dep575bfed86",
+   "title": "Distribute managed apps to Apple devices",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple's rules for required and optional apps, updates and removal. It covers the feature, not the daemon by name.",
+   "quote": "a unified interface can be used to initiate the installation of an app using the ManagedAppDistribution framework.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/documentation/devicemanagement/installing-packages.md",
+   "title": "Installing packages",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "How admins build, sign, update, remove and monitor declarative packages. It does not name the daemon.",
+   "quote": "Use declarative package management to install and remove packages in macOS.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

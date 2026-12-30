@@ -1,0 +1,65 @@
+{
+ "slug": "com.apple.appleuserhiddrivers",
+ "pairs": [
+  [
+   "Apple's built-in driver extension for standard input devices such as USB mice and keyboards. It reads their reports and passes them to macOS as input events.",
+   "Apple's driver extension for standard input devices such as USB mice and keyboards, passing their reports to macOS as input events."
+  ],
+  [
+   "This is a DriverKit extension, so it runs as a user process and not inside the kernel. Logs posted by users show it hosting AppleUserUSBHostHIDDevice, which attaches to USB input devices, and AppleUserHIDEventDriver, which handles their events. Several devices can share one running copy. Its entitlements cover HID devices, HID event services and USB transport.",
+   "This DriverKit extension runs as a user process, not in the kernel, and one copy can serve several devices. User logs show it hosting AppleUserUSBHostHIDDevice, which attaches to USB input devices, and AppleUserHIDEventDriver, which handles their events; its entitlements cover HID devices, HID event services and USB transport."
+  ],
+  [
+   "It has existed since at least macOS Catalina. A panic log from macOS 10.15.3, posted in March 2020, shows its shortened process name.",
+   "It has existed since at least macOS Catalina: a macOS 10.15.3 panic log posted in March 2020 shows its shortened process name."
+  ],
+  [
+   "A connected keyboard. One Ultimate Hacking Keyboard owner saw 6 to 10% CPU use on Big Sur and Monterey until the device was unplugged.",
+   "A connected keyboard. One Ultimate Hacking Keyboard owner saw 6 to 10% CPU use on Big Sur and Monterey until unplugging it."
+  ],
+  [
+   "Moving a mouse. One Apple Community user reported high CPU use while moving a wireless Mac mouse.",
+   "Moving a mouse. One Apple Community user reported high CPU use with a wireless Mac mouse."
+  ],
+  [
+   "Unplug USB input devices one at a time and watch this process in Activity Monitor. If the load drops, the last device you removed is the likely trigger.",
+   "Unplug USB input devices one at a time while watching this process in Activity Monitor. If the load drops, the last one removed is the likely trigger."
+  ],
+  [
+   "You lose that device while it is unplugged. Keep another way to control the Mac.",
+   "You lose the unplugged device, so keep another way to control the Mac."
+  ],
+  [
+   "This rests on a few user reports about test builds. The page does not confirm the result for the final release.",
+   "Based on a few user reports about test builds; not confirmed for the final release."
+  ],
+  [
+   "If the Mac panics with an 8BitDo Micro controller on USB-C while Anki is open, try the controller over Bluetooth, or close Anki.",
+   "If the Mac panics with an 8BitDo Micro controller on USB-C while Anki is open, use Bluetooth or close Anki."
+  ],
+  [
+   "This is not a confirmed fix. It rests on early tests by one user.",
+   "Not a confirmed fix; based on one user's early tests."
+  ],
+  [
+   "Input from the mice, keyboards and other devices that it drives would probably stop until it runs again.",
+   "Input from the devices it drives would probably stop until it runs again."
+  ],
+  [
+   "The whole Mac can go down. If the driver crashes repeatedly, macOS panics with the message that it \"has crashed too many times\".",
+   "If the driver crashes repeatedly, the whole Mac panics with the message that it \"has crashed too many times\"."
+  ],
+  [
+   "Collects panic reports from several Macs on macOS 15, with triggers and panic strings. No confirmed cause.",
+   "Panic reports from several Macs on macOS 15, with triggers and panic strings. No confirmed cause."
+  ],
+  [
+   "Mainly about a KVM switch problem, traced to a keyboard firmware change. Two users report lower CPU use with test builds.",
+   "Mainly a KVM switch problem, traced to a keyboard firmware change. Two users report lower CPU use with test builds."
+  ],
+  [
+   "First-hand account of the panic with a USB-C game controller, and the Bluetooth workaround.",
+   "First-hand account of the USB-C game controller panic and the Bluetooth workaround."
+  ]
+ ]
+}

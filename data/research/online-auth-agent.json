@@ -1,0 +1,76 @@
+{
+ "slug": "online-auth-agent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reported to ask an Apple server whether a developer-signed app and its provisioning profile are still allowed to run. The reports come from iPhones, not Macs.",
+ "summary_basis": "reported",
+ "role": "On macOS 27.3 it is a launchd daemon that runs as root and offers one Mach service, com.apple.online-auth-agent.xpc. Its entitlements let it write provisioning profile data, set trust, and set a denylist for AMFI, the part of macOS that enforces code signing. A developer who studied iPhone logs says it sends the device, profile, app and team IDs to Apple. The server's answer can authorize the app or reject the profile. How often a Mac uses it is not documented.",
+ "features": [
+  "Apps signed with a development, ad hoc or enterprise provisioning profile",
+  "Developer and enterprise app trust checks"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably the first launch of an app signed with a development or ad hoc profile. Apple documents an online check at that moment for iOS, iPadOS and tvOS apps, but does not name this process.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow connections to https://ppq.apple.com.",
+   "risk": "Opens one more outbound Apple host in the firewall. It does not help if Apple's server rejects the profile.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/"
+  },
+  {
+   "step": "For short offline work on iOS, iPadOS or tvOS apps, create an offline provisioning profile in Certificates, Identifiers & Profiles. Apple offers it to teams created after June 6, 2021.",
+   "risk": "The profile is valid for only 7 days, so you must create a new one and sign the app again after that.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably the online check of provisioning profiles. Apple says a development or ad hoc signed iOS, iPadOS or tvOS app may not launch if this check cannot connect. The effect on Mac apps is not known.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/"
+  }
+ ],
+ "files": [],
+ "network": "Reported to contact ppq.apple.com to check profiles and apps. Apple lists that host on TCP port 443 for \"Enterprise App validation\" on macOS, iOS, iPadOS, tvOS and visionOS, without naming this process.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/nab138/iloader/issues/653",
+   "title": "0xe8008024 / 0xe8008018: not certificate revocation, and enforced locally on the device",
+   "site": "GitHub",
+   "date": "2026-09-04",
+   "adds": "iPhone logs show the server's reply and the rejected profile. Users discuss where the device keeps the rejection.",
+   "quote": "That leads to the other new daemon on newer versions, online-auth-agent which seems to now speak to ppq.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/vincentkoc/handkite-wda/pull/6",
+   "title": "perf(wda): expose compact foreground state and stage timings",
+   "site": "GitHub",
+   "date": "2026-11-20",
+   "adds": "A test runner was denied launch on a device while this process had no network route. The author calls it a likely cause.",
+   "quote": "the online-authentication agent reported `unsatisfied (No network route)`",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "textthumbnailextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app or Finder asks for a thumbnail of a plain text file.",
+   "url": "https://github.com/skadauke/redlines/pull/1660",
+   "verdict": "supported",
+   "why": "The PR's probe asked QLThumbnailGenerator for a thumbnail, as Finder does, and a .txt control file launched TextThumbnailExtension. Finder itself was not run.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Quick Look: the thumbnail extension stays: Finder draws its page for .qmd and .Rmd where the type is listed\" (2026-11-30) is about this process (score 1/2). Tests on macOS 27.0.1 of which text file types launch this extension and which go to a third-party one. Quote: On macOS 27 the system's own text thumbnailer (an ExtensionKit extension on the",
+   "url": "https://github.com/skadauke/redlines/pull/1660",
+   "verdict": "supported",
+   "why": "The quote is in the message of commit c8065c7, which was later reverted. The PR tests on macOS 27.0.1 which file types launch TextThumbnailExtension and which launch the Redlines extension.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Quick Look: Finder's thumbnails of Markdown files come from macOS's text thumbnailer, never Redlines'\" (2026-11-29) is about this process (score 2/2). Names the process for a Markdown file. A later correction says the result could not be reproduced. Quote: launches Apple's `TextThumbnailExtension` (`com.apple.quicklook.thumbnail.TextExtension`)",
+   "url": "https://github.com/skadauke/redlines/issues/1560",
+   "verdict": "supported",
+   "why": "The issue names TextThumbnailExtension and its bundle ID for .md files. A Dec 1 comment says the result could not be reproduced.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Quick Look: a Markdown file's Finder thumbnail is Redlines', measured\" (2026-11-30) is about this process (score 1/2). Follow-up test where a third-party extension, not Apple's, made the Markdown thumbnail. Quote: Redlines' extension is asked and macOS's text thumbnailer is not launched.",
+   "url": "https://github.com/skadauke/redlines/pull/1737",
+   "verdict": "supported",
+   "why": "The quote is on the page. The tests on macOS 27.0.1 launched md.redlines.editor.thumbnail for Markdown files, not macOS's text thumbnailer.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"feat: video export notice and Finder thumbnails\" (2026-12-25) is about this process (score 0/2). Reports that GPX and TCX workout files also go to this extension on macOS 27. Quote: macOS 27 sends GPX and TCX files to its own text thumbnail extension (`com.apple.quicklook.thumbnail.TextExtension`)",
+   "url": "https://github.com/shenghaoc/runplay-studio/pull/454",
+   "verdict": "supported",
+   "why": "The PR description has the quote and says GPX and TCX go to the system extension because the types conform to public.text.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

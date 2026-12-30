@@ -1,0 +1,85 @@
+{
+ "slug": "corethreadcommissionerserviced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background helper behind Apple's ThreadNetwork framework. It appears to let apps store and read credentials for Thread, the low-power mesh network used by smart home devices.",
+ "summary_basis": "inferred",
+ "role": "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.ThreadNetwork.xpc. Developer error logs show the ThreadNetwork class THClient connecting to that service. Apple says ThreadNetwork apps store Thread credentials in iCloud Keychain, where the system manages and protects them. No Apple page found describes this process by name.",
+ "features": [
+  "Thread smart home networks",
+  "Thread Border Routers, such as HomePod mini and Apple TV 4K",
+  "Apps that use the ThreadNetwork framework",
+  "iCloud Keychain"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that use the ThreadNetwork framework would probably fail to store or read Thread credentials, because this job provides the service they connect to.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing and incoming connections, multicast, and browsing for local services. This probably serves to find Thread Border Routers on the local network. No source found confirms its actual connections.",
+ "mdm": [],
+ "history": "Apple lists the ThreadNetwork framework as available from macOS 14.0 and iOS 15.0. No source found says when this process first appeared on the Mac.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/776089",
+   "title": "How to test application using Thread networking on MacOS?",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Shows the error a Mac developer got when the connection to this process's service was interrupted.",
+   "quote": "connection to service named com.apple.ThreadNetwork.xpc",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/775559",
+   "title": "Thread Network API not working",
+   "site": "Apple Developer Forums",
+   "date": "2025",
+   "adds": "Shows error 4099, where the connection to this process's service was invalidated.",
+   "quote": "The connection to service with pid 414 named com.apple.ThreadNetwork.xpc was invalidated from this process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/documentation/threadnetwork/managing-thread-network-credentials.md",
+   "title": "Managing Thread network credentials",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Apple explains where Thread credentials are kept and when an app needs a person's consent to read them.",
+   "quote": "Your app stores Thread network credentials in iCloud Keychain, where the system manages and protects them.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/765080",
+   "title": "THClient \"storeCredentials\" error: \"Can not store frozen credentials\"",
+   "site": "Apple Developer Forums",
+   "date": "2024-09",
+   "adds": "Covers a credential storage error and one user's workaround, which deletes saved Thread credentials in Keychain Access.",
+   "quote": "Can not store frozen credentials",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "universalaccessd",
+ "pairs": [
+  [
+   "Provides the system services behind macOS accessibility features, which Apple formerly called Universal Access. It runs in the background for each logged-in user.",
+   "Provides the system services behind macOS accessibility features, formerly called Universal Access by Apple, for each logged-in user."
+  ],
+  [
+   "launchd starts it as an agent when the user's session loads, so it runs even if no accessibility feature was turned on by hand. Apple's man page says that it has no configuration options and that users should not run it manually. Its entitlements refer to motion cues, name recognition, touch accommodations and accessibility visuals, which suggests that it supports several features. It is also entitled to read and change privacy (TCC) permissions, so that ability alone is not a sign of tampering.",
+   "launchd starts it as an agent at session load, even if no accessibility feature was turned on by hand, and Apple's man page says it has no configuration options and should not be run manually. Its entitlements refer to motion cues, name recognition, touch accommodations and accessibility visuals, which suggests it supports several features, and also let it read and change privacy (TCC) permissions, so that ability alone is not a sign of tampering."
+  ],
+  [
+   "The man page is dated October 6, 2011, so the process has been part of macOS since at least that time.",
+   "The man page is dated October 6, 2011, so the process dates back at least that far."
+  ],
+  [
+   "On macOS Sonoma, bringing another window to the front or switching apps set off CPU bursts of a few seconds. The author saw it get worse in 14.4.",
+   "On macOS Sonoma, switching windows or apps set off CPU bursts of a few seconds, which the author saw get worse in 14.4."
+  ],
+  [
+   "Custom pointer size and color settings were linked to memory growth by a user in a thread from the Monterey period.",
+   "A user in a Monterey-period thread linked custom pointer size and color settings to memory growth."
+  ],
+  [
+   "Repeated zooming in and out of the screen was reported to make its memory use grow.",
+   "Repeatedly zooming the screen in and out was reported to increase memory use."
+  ],
+  [
+   "If its memory keeps growing and you use a custom pointer, go to System Settings > Accessibility > Display. Set the pointer size to normal and reset the pointer colors. Then log out and back in.",
+   "If its memory keeps growing and you use a custom pointer, set the pointer size to normal and reset its colors in System Settings > Accessibility > Display, then log out and back in."
+  ],
+  [
+   "You lose your custom pointer, which may be harder to see. The evidence is one user's report from the Monterey period, so it may not help on newer versions.",
+   "Pointer may be harder to see; based on one user's Monterey-period report, so may not help on newer versions."
+  ],
+  [
+   "Accessibility features that rely on it would probably stop working or behave unreliably. No source found lists exactly which ones.",
+   "Accessibility features that rely on it would probably stop working or become unreliable; no source found lists exactly which."
+  ],
+  [
+   "Accessibility preferences of the user. That this process uses the file is inferred from the matching name and its universalaccess storage entitlement.",
+   "The user's accessibility preferences. Use by this process is inferred from the matching name and its universalaccess storage entitlement."
+  ],
+  [
+   "Turns on the keyboard shortcuts for Zoom. It configures the feature, not the process itself.",
+   "Turns on the Zoom keyboard shortcuts, not the process itself."
+  ],
+  [
+   "Sets the pointer size. It configures the feature, not the process itself.",
+   "Sets the pointer size; does not configure the process itself."
+  ],
+  [
+   "Turns on Sticky Keys. It configures the feature, not the process itself.",
+   "Turns on Sticky Keys; does not configure the process itself."
+  ],
+  [
+   "Shows the log messages that come with the CPU bursts. Readers add reports from other Macs. No confirmed fix.",
+   "Shows log messages accompanying the CPU bursts, plus reader reports from other Macs. No confirmed fix."
+  ]
+ ]
+}

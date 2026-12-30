@@ -1,0 +1,133 @@
+{
+ "slug": "powerchime",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Plays the chime you hear when you connect a power adapter to a Mac laptop.",
+ "summary_basis": "reported",
+ "role": "PowerChime is an Apple app in CoreServices with no man page. launchd runs it as an agent for the logged-in user. The sound is a file named connect_power.aif inside the app bundle. Its entitlements cover dark wake control, lid-closed power assertions and notification wake audio, which probably let it play the chime while the Mac sleeps or the lid is closed.",
+ "features": [
+  "Charging sound on MacBook",
+  "Power adapter connection",
+  "Battery charging"
+ ],
+ "busy": [
+  {
+   "trigger": "On a MacBook Air with macOS 14.8, one user saw it hold more than 100 open IPv6 TCP connections to a link-local address. The count grew until the process was killed. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256213471"
+  },
+  {
+   "trigger": "On a 2010 MacBook Pro with High Sierra, launchd logged a PowerChime respawn message every 10 seconds while the power cord was disconnected.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/250099511"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To silence the chime, run in Terminal: defaults write com.apple.PowerChime ChimeOnNoHardware -bool true && killall PowerChime. To undo it, run the same command with false.",
+   "risk": "You lose the audible sign that power is connected. Apple does not document this key, and some users say the chime came back or the command did not work.",
+   "basis": "reported",
+   "source_url": "https://www.karltarvas.com/macos-disable-charger-plug-in-sound/"
+  },
+  {
+   "step": "Mute the system volume. One developer reports that since macOS Big Sur the chime follows the system volume and stays silent when the Mac is muted.",
+   "risk": "All other sound from the Mac is muted too.",
+   "basis": "reported",
+   "source_url": "https://github.com/artginzburg/powerchime"
+  },
+  {
+   "step": "If the chime repeats while the charger is plugged in, check for a loose or failing cable or charger, lint in the port, or a hub in the path.",
+   "risk": "No risk to data. Charging stops while you swap cables.",
+   "basis": "reported",
+   "source_url": "https://lidshutter.com/blog/macbook-charging-sound"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Mac probably makes no sound when you connect a charger. Charging itself should not depend on this process.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/CoreServices/PowerChime.app/Contents/Resources/connect_power.aif",
+   "note": "The chime sound, as reported in 2015.",
+   "source_url": "https://osxdaily.com/2015/04/15/play-chime-sound-effect-when-macbook-power-connects"
+  }
+ ],
+ "network": "No internet use is documented. One user on macOS 14.8 reported many IPv6 TCP connections to a link-local address, with no confirmed cause. The app links Apple's RemoteXPC and RemoteServiceDiscovery frameworks, so such traffic is possibly local device communication, but this is not confirmed.",
+ "mdm": [],
+ "history": "A 2015 OS X Daily article says the chime feature needs OS X Yosemite 10.10.3 or later. It says the MacBook line played the chime by default, while MacBook Air and MacBook Pro needed a Terminal command.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/256213471",
+   "title": "PowerChime.app Leaking 100+ ESTABLISHED IPv6 TCP Connections to Remote Link-Local Address",
+   "site": "Apple Community",
+   "date": "2025",
+   "adds": "Detailed report of unexpected connections on macOS 14.8. Useful if you saw this process in network telemetry.",
+   "quote": "PowerChime.app Leaking 100+ ESTABLISHED IPv6 TCP Connections to Remote Link-Local Address",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://lidshutter.com/blog/macbook-charging-sound",
+   "title": "MacBook Keeps Making Charging Sound? Fix or Turn Off Chime",
+   "site": "LidShutter",
+   "date": "2026-12-30",
+   "adds": "Compares the two preference keys and lists causes of a repeating chime. Written by a Mac app vendor.",
+   "quote": "ChimeOnNoHardware set to true is the setting that turns it off.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2015/04/15/play-chime-sound-effect-when-macbook-power-connects",
+   "title": "How to Play a Power Charging Sound Effect in Mac OS X When a MacBook is Plugged in (Like iOS)",
+   "site": "OS X Daily",
+   "date": "2015-04-15",
+   "adds": "Shows how to turn the chime on and test it. Comments cover repeated chimes and settings lost at reboot.",
+   "quote": "defaults write com.apple.PowerChime ChimeOnAllHardware -bool true; open /System/Library/CoreServices/PowerChime.app &",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/250099511",
+   "title": "com.apple.PowerChime error repeats every 10 seconds",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Log messages from launchd about PowerChime respawning on High Sierra, tied to the power cord being disconnected.",
+   "quote": "com.apple.PowerChime error repeats every 10 seconds",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/artginzburg/powerchime",
+   "title": "powerchime: The missing macOS' PowerChime switcher",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains how chime volume behaves before and after Big Sur. Read the script before you run it.",
+   "quote": "the loudness of PowerChime depends on your system's volume",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

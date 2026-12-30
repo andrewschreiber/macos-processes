@@ -1,0 +1,87 @@
+{
+ "slug": "tznotify",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the time zone message appears, connect the Mac to the internet, then restart it to install the new time zone definitions. Risk: A restart closes open apps. Save your work first.",
+   "url": "https://macreports.com/updated-time-zone-information-available-fix/",
+   "verdict": "supported",
+   "why": "The page says to make sure the Mac is connected to the Internet and then restart it to install the update. The risk note is ordinary restart advice, not taken from the page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "The restart prompt for new time zone data would probably not appear. The download and installation are the work of a separate daemon, tzd.",
+   "url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate",
+   "verdict": "unreachable",
+   "why": "The Apple Wiki returned HTTP 403 for the page and its raw version, and the web archive could not be fetched.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/timezone/tz: Holds the downloaded time zone data, with one folder per version. This is the data the prompt is about, not a private store of tznotify.",
+   "url": "https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/",
+   "verdict": "overstated",
+   "why": "The message lists version folders (2020d.1.0, 2020f.1.0, 2021a.1.0) under /var/db/timezone/tz and links them to over-the-air updates. It does not mention tznotify or the restart prompt, so the second sentence is not backed by it.",
+   "fix": "Holds time zone data that arrives through over-the-air updates, with one folder per version.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"com.apple.MobileAsset.TimeZoneUpdate\" (null) is about this process (score 1/2). Names tznotify and explains the update asset, the alert list and the tzd daemon. Quote: agent will show the user a notification asking them to reboot the device",
+   "url": "https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate",
+   "verdict": "unreachable",
+   "why": "The Apple Wiki returned HTTP 403 for the page and its raw version, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Updated Time Zone Information Available, Fix\" (2022-08-26) is about this process (score 1/2). Explains the Mac message, why time zone rules change and how to install the update. Quote: Updated Time Zone Information Available. Restart to apply new time zone definitions.",
+   "url": "https://macreports.com/updated-time-zone-information-available-fix/",
+   "verdict": "supported",
+   "why": "The page quotes this exact Mac message, is dated August 26, 2022, explains why time zone rules change and gives the steps to install the update. It does not name tznotify, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Apple Sends Overnight Time Zone Fix to Canadian iPhones. Here's Why\" (2026-05-27) is about this process (score 1/2). A recent case where a rule change in Canada triggered the prompt. Mostly about iPhone. Quote: The notification likely also showed up on your Mac, iPad and Apple TV as well.",
+   "url": "https://www.iphoneincanada.ca/2026/05/27/apple-iphone-time-zone-update-canada/",
+   "verdict": "supported",
+   "why": "The title and quote match. The article ties the restart prompt to the B.C. and Alberta time changes and is mostly about iPhone. It does not name tznotify, and the description does not claim that it does.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

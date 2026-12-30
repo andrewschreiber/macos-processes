@@ -1,0 +1,17 @@
+{
+ "slug": "mediacontinuityd",
+ "pairs": [
+  [
+   "Handles coexistence between Continuity features, the functions that let a Mac work together with other Apple devices.",
+   "Handles coexistence between Continuity features, which let a Mac work together with other Apple devices."
+  ],
+  [
+   "Its man page calls it a daemon that supports Continuity features, but does not say which features it covers or how it coordinates them. It is a launchd agent that runs as the logged-in user, and launchd manages it, so users should not start it by hand. It offers one Mach service, com.apple.mediacontinuitykit.coex, and links Apple's MediaContinuityKit framework.",
+   "Its man page does not say which Continuity features it covers or how it coordinates them. This launchd agent runs as the logged-in user, should not be started by hand, offers one Mach service, com.apple.mediacontinuitykit.coex, and links Apple's MediaContinuityKit framework."
+  ],
+  [
+   "The man page, dated January 31, 2025, says it first appeared in macOS 16.0. Apple released no macOS 16: the version after macOS 15 shipped as macOS 26.",
+   "The man page, dated January 31, 2025, says it first appeared in macOS 16.0, but macOS 15's successor shipped as macOS 26."
+  ]
+ ]
+}

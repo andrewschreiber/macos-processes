@@ -1,0 +1,89 @@
+{
+ "slug": "lsd",
+ "pairs": [
+  [
+   "Runs the Launch Services database, which records installed apps and the document types and links they can open. Other apps and system frameworks query it.",
+   "Runs the Launch Services database of installed apps and the document types and links they can open."
+  ],
+  [
+   "App files inside a developer build folder. One user found lsd at 100% CPU, apparently creating signatures for apps in Elixir projects.",
+   "App files in a developer build folder. One user found lsd at 100% CPU, apparently creating signatures for apps in Elixir projects."
+  ],
+  [
+   "A damaged Launch Services database, which one blog author says makes lsd read and check data again and again.",
+   "A damaged database, which one blog author says makes lsd read and check data repeatedly."
+  ],
+  [
+   "Very large entries in the database. Tenable found in 2019 that entries had no apparent size limit and that oversized ones could crash lsd.",
+   "Very large database entries. Tenable found in 2019 that entries had no apparent size limit and oversized ones could crash lsd."
+  ],
+  [
+   "Run sudo lsof -p PID with the process ID of lsd to see which files it has open. If they belong to a project's build folder, delete that build output.",
+   "Run sudo lsof -p PID with lsd's process ID to see its open files. If they belong to a project's build folder, delete that build output."
+  ],
+  [
+   "The project must be built again. Check that the folder holds only generated files. This rests on one user's report.",
+   "Requires a rebuild. Check that the folder holds only generated files. Based on one user's report."
+  ],
+  [
+   "To reset the Launch Services database, run lsregister -delete and restart the Mac right after. The database must then be created again.",
+   "To reset the database, run lsregister -delete and restart the Mac right after. The database must then be created again."
+  ],
+  [
+   "Destructive. It deletes the Launch Services database file, and the Mac must be restarted afterward.",
+   "Destructive: deletes the database file and requires a restart."
+  ],
+  [
+   "Do not follow older guides that reset the database with lsregister -kill.",
+   "Do not follow older guides that use lsregister -kill."
+  ],
+  [
+   "In a Sonoma virtual machine it stopped System Settings from opening its window, and many settings icons were still missing after a restart.",
+   "In a Sonoma virtual machine, System Settings could not open its window, and many settings icons were still missing after a restart."
+  ],
+  [
+   "Services that CoreServices frameworks depend on. Apple's man page says lsd must not be terminated.",
+   "Services for CoreServices frameworks. Apple's man page says lsd must not be terminated."
+  ],
+  [
+   "Probably app translocation for the logged-in user, because the user copy of lsd registers that service.",
+   "Probably app translocation for the logged-in user."
+  ],
+  [
+   "The Launch Services database, one for each user, in an undocumented Apple format. DARWIN_USER_DIR is a per-user folder under /private/var/folders.",
+   "The per-user database, in an undocumented Apple format. DARWIN_USER_DIR is a per-user folder under /private/var/folders."
+  ],
+  [
+   "Named as the lsd identifiers file in an error message quoted in an old Apple Community thread. Not confirmed on current macOS.",
+   "Named as the lsd identifiers file in an error message in an old Apple Community thread. Not confirmed on current macOS."
+  ],
+  [
+   "Explains which lsregister and lsappinfo commands still work in Sequoia and Tahoe, and their limits.",
+   "Which lsregister and lsappinfo commands still work in Sequoia and Tahoe, and their limits."
+  ],
+  [
+   "Covers how apps get registered, how to dump the database, and why resetting it is risky.",
+   "How apps get registered, how to dump the database, and why resetting it is risky."
+  ],
+  [
+   "Shows how one developer traced high lsd CPU use to app files in a build folder.",
+   "How one developer traced high lsd CPU use to app files in a build folder."
+  ],
+  [
+   "Documents an lsd crash caused by oversized database entries, which Apple disputed as a security issue.",
+   "An lsd crash caused by oversized database entries, which Apple disputed as a security issue."
+  ],
+  [
+   "Research notes on the database format and where it is stored for each user.",
+   "Research notes on the database format and its location for each user."
+  ],
+  [
+   "Log excerpts show the part lsd plays when a quarantined app is run from a random folder.",
+   "Log excerpts showing lsd's part when a quarantined app runs from a random folder."
+  ],
+  [
+   "Shows WebKit blocking its web content process from one of the lsd services as hardening.",
+   "WebKit blocking its web content process from one lsd service as hardening."
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "batteriesavocadowidgetextension",
+ "pairs": [
+  [
+   "Probably supplies the content of Apple's Batteries widget, which shows battery levels for the Mac and connected Bluetooth devices on the desktop or in Notification Center.",
+   "Probably supplies Apple's Batteries widget, which shows Mac and connected Bluetooth device battery levels on the desktop or in Notification Center."
+  ],
+  [
+   "It is a sandboxed app extension inside Apple's Batteries.app in CoreServices. It links WidgetKit, SwiftUI and BatteryCenterUI, which fits a widget that draws battery status. Its entitlements cover precise battery data and the name the user gave the device. No launchd job for it is known. No public page that names this process was found.",
+   "This sandboxed extension inside Batteries.app in CoreServices links WidgetKit, SwiftUI and BatteryCenterUI, and its entitlements cover precise battery data and the user-assigned device name. No launchd job for it is known, and no public page naming it was found."
+  ],
+  [
+   "To remove the Batteries widget, Control-click it and choose Remove Widget. Apple documents this for widgets in general. Whether it stops this process is not confirmed.",
+   "To remove the widget, Control-click it and choose Remove Widget, which Apple documents for widgets in general; whether this stops the process is not confirmed."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. What it connects to, if anything, is not known.",
+   "Its entitlements allow outgoing connections; what it connects to, if anything, is not known."
+  ],
+  [
+   "The Batteries widget would probably stop updating or show no content.",
+   "The widget would probably stop updating or show no content."
+  ],
+  [
+   "Apple's steps to add, move and remove the Batteries widget. It does not name this process.",
+   "Apple's steps to add, move and remove the widget, without naming this process."
+  ]
+ ]
+}

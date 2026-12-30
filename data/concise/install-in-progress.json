@@ -1,0 +1,33 @@
+{
+ "slug": "install-in-progress",
+ "pairs": [
+  [
+   "Shows a message that software is being installed and that the Mac cannot be restarted yet, then says when a restart is okay.",
+   "Tells the user that software is being installed and the Mac cannot be restarted yet, then when a restart is okay."
+  ],
+  [
+   "It is an app inside macOS, started by a launchd agent that runs as the logged-in user. Its private entitlement is for a connection to system_installd, and it links to PackageKit and SoftwareUpdate. This suggests that it reports on installs that other processes carry out, and does not install packages itself.",
+   "A launchd agent starts it as the logged-in user. Its private entitlement for a connection to system_installd, and its links to PackageKit and SoftwareUpdate, suggest that it reports on installs by other processes and does not install packages itself."
+  ],
+  [
+   "The app has its own completion message: \\\"The install is complete. It is okay to restart your computer now.\\\" The genuine app is in /System/Library/CoreServices. A window that looks similar is not proof, because other apps can imitate system messages.",
+   "Its completion message is \"The install is complete. It is okay to restart your computer now.\" The genuine app is in /System/Library/CoreServices, but a similar window is not proof, because other apps can imitate system messages."
+  ],
+  [
+   "Software is being installed when the user tries to restart. The app contains the message \"Your computer can't be restarted now, because software is being installed.\"",
+   "The user tries to restart during an install. The app contains the message \"Your computer can't be restarted now, because software is being installed.\""
+  ],
+  [
+   "Automatic updates may install software in the background. One user saw the app at a time when Microsoft AutoUpdate had run, but the link was not proven.",
+   "Automatic updates may install software in the background. One user saw the app when Microsoft AutoUpdate had run, but the link was not proven."
+  ],
+  [
+   "Probably the messages that tell the user to wait for an install, and that a restart is okay again, would not appear.",
+   "Probably the messages to wait for an install, and that a restart is okay again, would not appear."
+  ],
+  [
+   "Lists messages stored in the app and discusses whether a window like this can be trusted.",
+   "Lists messages stored in the app and discusses whether such a window can be trusted."
+  ]
+ ]
+}

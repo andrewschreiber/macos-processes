@@ -1,0 +1,37 @@
+{
+ "slug": "amfid",
+ "pairs": [
+  [
+   "Checks the integrity of files running on the system. It is the background daemon of Apple Mobile File Integrity (AMFI), which checks app signatures, entitlements and provisioning profiles.",
+   "Background daemon of Apple Mobile File Integrity (AMFI), which checks app signatures, entitlements and provisioning profiles."
+  ],
+  [
+   "AMFI has two parts: a kernel extension and this daemon. launchd starts amfid as root when the system loads its jobs, and Apple says it is not meant to be run directly. According to The Eclectic Light Company, amfid calls trustd to evaluate trust in certificates. Its log entries appear early in the launch of a program, before the Gatekeeper assessment.",
+   "AMFI also has a kernel extension; launchd starts amfid when the system loads its jobs, and Apple says it is not meant to be run directly. According to The Eclectic Light Company, amfid calls trustd to evaluate trust in certificates, and its log entries appear early in a program's launch, before the Gatekeeper assessment."
+  ],
+  [
+   "A 2018 log shows trustd, not amfid itself, fetching a certificate revocation list from crl.apple.com on behalf of amfid.",
+   "A 2018 log shows trustd, not amfid itself, fetching a certificate revocation list from crl.apple.com for amfid."
+  ],
+  [
+   "A program is launched and its signature is checked. One log comparison found this step slower in Sequoia 15.4.1 than in Ventura 13.4.1, probably because hashes were recomputed.",
+   "A launched program's signature is checked. One log comparison found this slower in Sequoia 15.4.1 than in Ventura 13.4.1, probably because hashes were recomputed."
+  ],
+  [
+   "For developers: if amfid logs error -413 \"No matching profile found\", check that the embedded provisioning profile covers the bundle ID of the exact app or extension that fails. One report proposes this for a system extension.",
+   "For developers: if amfid logs error -413 \"No matching profile found\", check that the embedded provisioning profile covers the bundle ID of the exact app or extension that fails, as one report proposes for a system extension."
+  ],
+  [
+   "Probably the launch of programs that need a signature, entitlement or provisioning profile check from this daemon.",
+   "Probably the launch of programs that need this daemon's signature, entitlement or provisioning profile check."
+  ],
+  [
+   "Explains both parts of AMFI and shows log entries from passed and failed checks.",
+   "Explains both parts of AMFI, with log entries from passed and failed checks."
+  ],
+  [
+   "Compares launch checks step by step in Ventura and Sequoia, with times from the log.",
+   "Compares launch checks in Ventura and Sequoia step by step, with log times."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "keychainstasher",
+ "pairs": [
+  [
+   "Holds a temporary copy of the key that unlocks your login keychain. securityd hands it the key to store, then asks for it back later.",
+   "Temporarily holds a copy of the key that unlocks your login keychain, for securityd to store and load back later."
+  ],
+  [
+   "This is based on Apple's published Security source code, which may differ from the version in macOS 27. securityd contacts this per-user agent to store or load the login keychain's master key. The agent keeps the key as an item labeled \"loginstash\" in the data protection keychain, readable only on this device while unlocked, with syncing turned off. After it returns the key, it tries to delete the stored copy.",
+   "Per Apple's published Security source, which may differ from macOS 27, this per-user agent keeps the master key as an item labeled \"loginstash\" in the data protection keychain, readable only on this device while unlocked, with syncing off. After returning the key, it tries to delete the stored copy."
+  ],
+  [
+   "Comments in Apple's published source describe this agent as a new stash. securityd stored the key both here and in the older securityd_service stash \"during transition\". The source pages read do not give a macOS version.",
+   "Comments in Apple's published source call this agent a new stash, with securityd also storing the key in the older securityd_service stash \"during transition\". The source pages read give no macOS version."
+  ],
+  [
+   "Apple's launchd job file lets the system stop this agent under memory pressure and registers it as an on-request service. It is therefore probably normal for it to be absent much of the time.",
+   "It is probably normal for it to be absent much of the time: Apple's launchd job file registers it as an on-request service and lets the system stop it under memory pressure."
+  ],
+  [
+   "securityd cannot store or load the login keychain key through this agent. In the published source it also tries an older stash in securityd_service, and the operation fails only if both fail.",
+   "securityd cannot store or load the login keychain key through this agent. In the published source, the operation fails only if the older securityd_service stash fails too."
+  ],
+  [
+   "The agent's own code: how it stores, returns and deletes the key, and which failures it logs.",
+   "The agent's code: how it stores, returns and deletes the key, and which failures it logs."
+  ],
+  [
+   "Shows when securityd calls the agent, and the exact log messages for stash failures.",
+   "When securityd calls the agent, and the exact log messages for stash failures."
+  ],
+  [
+   "The agent's sandbox profile. Useful to defenders who want to know what it is allowed to touch.",
+   "The agent's sandbox profile, showing defenders what it may touch."
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "ionodecache",
+ "pairs": [
+  [
+   "Keeps an on-disk cache of device memory mappings that can help find the cause of a system crash.",
+   "Caches device memory mappings on disk, which can help find the cause of a system crash."
+  ],
+  [
+   "Apple's manual page calls it the IOKit node caching daemon. IOKit is the macOS framework for devices and drivers. launchd starts it as root when the job loads, and the manual page says it is not meant to be invoked directly.",
+   "Apple's manual page calls it the IOKit node caching daemon, after the macOS framework for devices and drivers. launchd starts it as root when the job loads, and the manual page says it is not meant to be invoked directly."
+  ],
+  [
+   "Users reported it on macOS 10.12 Sierra in 2016. The macOS Mojave manual page has the same description as the current one and the same date, May 10, 2017.",
+   "Users reported it on macOS 10.12 Sierra in 2016. The Mojave manual page has the same description and date, May 10, 2017, as the current one."
+  ],
+  [
+   "On macOS Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry.",
+   "On Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry."
+  ],
+  [
+   "USB devices shared through that software stop being available. The reports are from 2016 and may not apply to current macOS.",
+   "USB devices shared through it become unavailable. The 2016 reports may not apply to current macOS."
+  ],
+  [
+   "The cache of device memory mappings would probably go stale or be missing, which could make some system crashes harder to diagnose.",
+   "The cache would probably go stale or be missing, which could make some system crashes harder to diagnose."
+  ],
+  [
+   "Cached device tree, as reported by a macOS Sierra user in 2016. Not confirmed on current macOS.",
+   "Cached device tree, reported by a Sierra user in 2016. Not confirmed on current macOS."
+  ],
+  [
+   "Users trace the high CPU use to USB sharing software and compare what ended it.",
+   "Users trace the high CPU use to USB sharing software and compare fixes."
+  ],
+  [
+   "One user's account of removing USB Network Gate by hand. It deletes system-level files, so read it with care.",
+   "One user's manual removal of USB Network Gate. It deletes system-level files, so read it with care."
+  ],
+  [
+   "Another Sierra-era report of the same symptom, with constant fan noise. No cause is established.",
+   "Another Sierra-era report of high CPU use, with constant fan noise and no established cause."
+  ]
+ ]
+}

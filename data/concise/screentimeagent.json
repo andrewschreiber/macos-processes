@@ -1,0 +1,49 @@
+{
+ "slug": "screentimeagent",
+ "pairs": [
+  [
+   "Runs in the background for Apple's Screen Time feature, which tracks app and website use and applies downtime and app limits.",
+   "Supports Apple's Screen Time, which tracks app and website use and applies downtime and app limits."
+  ],
+  [
+   "Apple's man page says only that it supports the Screen Time feature. It is a launchd agent that runs as the logged-in user. Its Mach services cover downtime, communication, requests for more time and stored data. Its entitlements include access to usage tracking, Family Sharing data, managed settings and CloudKit.",
+   "This launchd agent runs as the logged-in user. Its Mach services cover downtime, communication, requests for more time and stored data, and its entitlements include usage tracking, Family Sharing data, managed settings and CloudKit."
+  ],
+  [
+   "Probably iCloud (CloudKit), Apple push notifications and Apple's device messaging service (IDS), to sync Screen Time data and family requests. This is inferred from its entitlements and frameworks.",
+   "Probably iCloud (CloudKit), Apple push notifications and Apple's device messaging service (IDS), to sync Screen Time data and family requests, inferred from its entitlements and frameworks."
+  ],
+  [
+   "Users on Apple Community report long periods of high CPU use, in one case on an idle Mac. We found no confirmed cause.",
+   "Users on Apple Community report long periods of high CPU use, one on an idle Mac, with no confirmed cause found."
+  ],
+  [
+   "Probably syncing Screen Time data between devices when Share across devices is on. It has CloudKit and push notification entitlements.",
+   "Probably syncing Screen Time data when Share across devices is on, given its CloudKit and push notification entitlements."
+  ],
+  [
+   "Usage tracking stops, and downtime and app limits no longer work.",
+   "Usage tracking, downtime and app limits stop."
+  ],
+  [
+   "Screen Time reports no longer combine this Mac with your other devices.",
+   "Reports no longer include your other devices."
+  ],
+  [
+   "Probably requests for more screen time between a child and a parent. The agent hosts the ask-for-time service.",
+   "Probably a child's requests to a parent for more screen time, as the agent hosts the ask-for-time service."
+  ],
+  [
+   "Local Screen Time database, seen in a list of the agent's open files. A forensic tool documents settings, downtime schedules, and notification and pickup counts in this database, but gives a different folder.",
+   "Local Screen Time database, seen among the agent's open files. A forensic tool documents settings, downtime schedules, and notification and pickup counts in it, but gives a different folder."
+  ],
+  [
+   "Cache database, seen in a list of the agent's open files.",
+   "Cache database, seen among the agent's open files."
+  ],
+  [
+   "Lists the agent's open files and collects notes on where Screen Time data is stored.",
+   "Lists the agent's open files and notes where Screen Time data is stored."
+  ]
+ ]
+}

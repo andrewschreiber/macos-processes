@@ -1,0 +1,65 @@
+{
+ "slug": "suggestd",
+ "pairs": [
+  [
+   "Reads content from Spotlight, Mail, Messages and other apps to detect contacts, events and names. macOS uses the results for suggestions and personalization.",
+   "Reads content from Spotlight, Mail, Messages and other apps to detect contacts, events and names for suggestions and personalization."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, from the private CoreSuggestions framework. Its man page says it powers Found in Apps, Proactive QuickType, and Keyboard, Siri and News personalization. Its launchd job also registers services for Spotlight content, smart replies, summarization and the PersonalizationPortrait system. Its entitlements cover sensitive data such as call history, health data and the pasteboard, so its name can appear next to such access in telemetry.",
+   "This per-user launchd agent from the private CoreSuggestions framework also registers services for Spotlight content, smart replies, summarization and the PersonalizationPortrait system. Its entitlements cover sensitive data such as call history, health data and the pasteboard, so its name can appear next to such access in telemetry."
+  ],
+  [
+   "System Settings > Siri > Suggestions, on or off for each app. This controls the suggestions. Apple does not say that it stops the suggestd process.",
+   "System Settings > Siri > Suggestions turns suggestions on or off for each app. Apple does not say that it stops suggestd."
+  ],
+  [
+   "Its connections are not documented. It has entitlements for Apple push notifications and iCloud and links CloudKit, so it can probably contact those Apple services.",
+   "Its connections are not documented, but it has entitlements for Apple push notifications and iCloud and links CloudKit, so it can probably contact those services."
+  ],
+  [
+   "New content arrives from Spotlight, Mail, Messages or other apps and has to be processed. A large mail import or sync probably causes a long burst of work.",
+   "New app content has to be processed; a large mail import or sync probably causes a long burst of work."
+  ],
+  [
+   "Users reported high CPU use on macOS Monterey. A reply in that thread said that the update to 12.2 helped.",
+   "Users reported high CPU use on macOS Monterey; a reply said that the update to 12.2 helped."
+  ],
+  [
+   "Turn off suggestions for a single app, such as Mail, in System Settings > Siri > Suggestions. This probably reduces the work for that app's content, but Apple does not say that it stops suggestd.",
+   "Turn off suggestions for a single app, such as Mail, in System Settings > Siri > Suggestions. This probably reduces the work for that app's content."
+  ],
+  [
+   "You no longer get suggested actions in that app.",
+   "No suggested actions in that app."
+  ],
+  [
+   "To stop found events in Calendar, open System Settings > Siri > Siri Suggestions & Privacy > Calendar and turn off Show Siri Suggestions in application.",
+   "To stop found events in Calendar, turn off Show Siri Suggestions in application in System Settings > Siri > Siri Suggestions & Privacy > Calendar."
+  ],
+  [
+   "Unconfirmed event suggestions are deleted and the Siri Suggestions calendar is hidden.",
+   "Deletes unconfirmed event suggestions and hides the Siri Suggestions calendar."
+  ],
+  [
+   "Found in Apps, Proactive QuickType, and Keyboard, Siri and News personalization probably stop getting new data, because the man page says that suggestd powers them.",
+   "Found in Apps, Proactive QuickType, and Keyboard, Siri and News personalization, which the man page says suggestd powers, probably stop getting new data."
+  ],
+  [
+   "Calendar probably stops getting new events that Siri finds in apps such as Mail.",
+   "Calendar probably gets no new events that Siri finds in apps such as Mail."
+  ],
+  [
+   "Follows the 2019 Suggestions database problem from discovery to the reported fix in macOS 10.15.3.",
+   "Follows the 2019 database problem from discovery to the reported fix in macOS 10.15.3."
+  ],
+  [
+   "Gives Apple's response and the setting that stopped new Mail text from being stored.",
+   "Gives Apple's response and the setting that stopped storage of new Mail text."
+  ],
+  [
+   "User reports of high CPU use on Monterey, with a reply that 12.2 helped.",
+   "User reports of high CPU use on Monterey and the 12.2 reply."
+  ]
+ ]
+}

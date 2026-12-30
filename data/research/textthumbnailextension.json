@@ -1,0 +1,95 @@
+{
+ "slug": "textthumbnailextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Makes the small preview icons (thumbnails) of plain text files, which Finder and other apps show in place of a generic file icon.",
+ "summary_basis": "reported",
+ "role": "It is a Quick Look thumbnail extension that ships inside macOS, not part of an app you installed. Developers who tested on macOS 27 saw the system launch it for files whose type conforms to plain text, such as .txt. Results for Markdown files varied: it ran in some tests, and a third-party extension ran in others. Apple has no public page about this process by name.",
+ "features": [
+  "Finder icon previews",
+  "Quick Look thumbnails",
+  "Plain text files"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or Finder asks for a thumbnail of a plain text file.",
+   "basis": "reported",
+   "source_url": "https://github.com/skadauke/redlines/pull/1660"
+  },
+  {
+   "trigger": "Probably also when you open a folder with many text files whose thumbnails are not cached yet.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "In Finder, choose View > Show View Options and clear \"Show icon preview\". This turns off thumbnails for all file types in that view, not only text. Other apps can still ask for thumbnails.",
+ "breaks": [
+  {
+   "what": "Plain text files would probably show a generic icon in place of a thumbnail of their contents.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/skadauke/redlines/pull/1660",
+   "title": "Quick Look: the thumbnail extension stays: Finder draws its page for .qmd and .Rmd where the type is listed",
+   "site": "GitHub",
+   "date": "2026-11-30",
+   "adds": "Tests on macOS 27.0.1 of which text file types launch this extension and which go to a third-party one.",
+   "quote": "On macOS 27 the system's own text thumbnailer (an ExtensionKit extension on the",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/skadauke/redlines/issues/1560",
+   "title": "Quick Look: Finder's thumbnails of Markdown files come from macOS's text thumbnailer, never Redlines'",
+   "site": "GitHub",
+   "date": "2026-11-29",
+   "adds": "Names the process for a Markdown file. A later correction says the result could not be reproduced.",
+   "quote": "launches Apple's `TextThumbnailExtension` (`com.apple.quicklook.thumbnail.TextExtension`)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/skadauke/redlines/pull/1737",
+   "title": "Quick Look: a Markdown file's Finder thumbnail is Redlines', measured",
+   "site": "GitHub",
+   "date": "2026-11-30",
+   "adds": "Follow-up test where a third-party extension, not Apple's, made the Markdown thumbnail.",
+   "quote": "Redlines' extension is asked and macOS's text thumbnailer is not launched.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/shenghaoc/runplay-studio/pull/454",
+   "title": "feat: video export notice and Finder thumbnails",
+   "site": "GitHub",
+   "date": "2026-12-25",
+   "adds": "Reports that GPX and TCX workout files also go to this extension on macOS 27.",
+   "quote": "macOS 27 sends GPX and TCX files to its own text thumbnail extension (`com.apple.quicklook.thumbnail.TextExtension`)",
+   "about": 0,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

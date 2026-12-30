@@ -1,0 +1,81 @@
+{
+ "slug": "coreservicesuiagent",
+ "pairs": [
+  [
+   "Shows system dialogs for Launch Services and Gatekeeper, such as the check on a newly downloaded app, app launch errors and the prompt to change the default browser.",
+   "Shows Launch Services and Gatekeeper dialogs, such as new download checks, app launch errors and the default browser prompt."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Other system frameworks send it messages through two Mach services, one for code evaluation and one for quarantine. A 2019 analysis of macOS 10.15.2 found that it coordinates quarantine malware checks, shows dialogs, and does some Launch Services work for sandboxed apps, such as opening other apps. The same analysis found that it passes the malware scan to the XProtect service.",
+   "This launchd agent runs as the logged-in user and takes messages from other system frameworks through two Mach services, for code evaluation and quarantine. A 2019 analysis of macOS 10.15.2 found that it coordinates quarantine malware checks, passes the scan to the XProtect service, and does some Launch Services work for sandboxed apps, such as opening other apps."
+  ],
+  [
+   "A verifying window for a newly downloaded app is normal. A window that stays stuck, with high CPU use for a long time, is not, according to OS X Daily.",
+   "A verifying window for a new download is normal, but one that stays stuck with high CPU use for a long time is not, according to OS X Daily."
+  ],
+  [
+   "Checking a package installer or disk image that you have just tried to open.",
+   "Checking a package installer or disk image that you just tried to open."
+  ],
+  [
+   "A check that stalls. OS X Daily suggests a damaged or incomplete download as the cause, and says the process can then use a lot of CPU for a long time.",
+   "A stalled check, which can use a lot of CPU for a long time; OS X Daily suggests a damaged or incomplete download as the cause."
+  ],
+  [
+   "If the verifying window is stuck, select CoreServicesUIAgent in Activity Monitor and force quit it.",
+   "If the verifying window is stuck, force quit CoreServicesUIAgent in Activity Monitor."
+  ],
+  [
+   "It ends the check, and one reader notes that the app does not open afterward. Any other dialog the process is showing would probably close too.",
+   "Ends the check; one reader notes that the app does not open afterward. Other open dialogs from the process would probably close too."
+  ],
+  [
+   "If the same file sticks again, download a new copy and try again.",
+   "If the same file sticks again, download a new copy."
+  ],
+  [
+   "Low. The page mentions no risk for this step.",
+   "Low; the page mentions none."
+  ],
+  [
+   "The app is saved as an exception to your security settings. Apple warns that software that is not signed and notarized may expose your Mac to malware.",
+   "Saves the app as a security exception. Apple warns that software that is not signed and notarized may expose your Mac to malware."
+  ],
+  [
+   "Gatekeeper and quarantine dialogs for downloaded apps would probably not appear, so those apps may not open.",
+   "Gatekeeper and quarantine dialogs would probably not appear, so downloaded apps may not open."
+  ],
+  [
+   "The confirmation to change the default browser would probably not appear.",
+   "The default browser confirmation would probably not appear."
+  ],
+  [
+   "Some sandboxed apps could probably not open other apps through Launch Services.",
+   "Some sandboxed apps could probably not open other apps."
+  ],
+  [
+   "The launchd job that defines the agent and its two Mach services. This is configuration, not user data.",
+   "The launchd job that defines the agent and its Mach services; not user data."
+  ],
+  [
+   "Configures the Gatekeeper policy for app assessments. It controls the policy behind the dialogs, not this process itself.",
+   "Configures the Gatekeeper policy for app assessments, not this process itself."
+  ],
+  [
+   "Configures whether the Finder contextual menu can bypass the system policy. It does not control this process itself.",
+   "Configures whether the Finder contextual menu can bypass the system policy, not this process itself."
+  ],
+  [
+   "Lists each message handler, who calls it and which ones sandboxed apps may use, as of macOS 10.15.2.",
+   "Lists each message handler, its callers and which ones sandboxed apps may use, as of macOS 10.15.2."
+  ],
+  [
+   "Steps for a stuck verifying window, with reader comments that confirm the force quit.",
+   "Steps for a stuck verifying window; reader comments confirm the force quit."
+  ],
+  [
+   "Shows how a managed Chrome default browser policy can trigger confirmation prompts during automated screenshots, and one way to avoid them.",
+   "Shows how a managed Chrome default browser policy can trigger prompts during automated screenshots, and one way to avoid them."
+  ]
+ ]
+}

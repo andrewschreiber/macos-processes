@@ -1,0 +1,113 @@
+{
+ "slug": "com.apple.podcasts.spotlightindexextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the part of Apple Podcasts that adds shows and episodes to the Spotlight index, so that searches on the Mac can find them.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Podcasts.app and links the Core Spotlight framework. Apple describes reindexing extensions as the way an app rebuilds its search index when the app is not running. That would explain why this process can appear while Podcasts is closed. It runs in the app sandbox and has no launchd job of its own.",
+ "features": [
+  "Podcasts",
+  "Spotlight"
+ ],
+ "busy": [
+  {
+   "trigger": "The system asks an app's reindexing extension to regenerate the index when it is missing or needs updated data and the app is not running.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md"
+  },
+  {
+   "trigger": "Users report that it stays near 100% CPU for days, even with no podcasts downloaded. Reports mention macOS 15 and macOS 26. No cause is confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256060162"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "In System Settings > Spotlight, turn off Podcasts under Results from Apps, if it is listed.",
+   "risk": "Podcasts content no longer shows in Spotlight results. Apple describes this as a results filter, not an indexing switch, and some users say a similar step did not lower CPU use.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256060162"
+  },
+  {
+   "step": "In the Podcasts app's Advanced settings, turn off Show Siri Suggestions.",
+   "risk": "You lose Siri suggestions from Podcasts. At least one user said it did not help.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256060162"
+  },
+  {
+   "step": "Last resort: one user looked up the process's open files in Activity Monitor, then removed the Podcasts folders under Library/Containers and Library/Group Containers. Back up first.",
+   "risk": "This can erase downloads, settings and local library data. It worked for some users, but another said the Podcasts app itself then used 100% CPU.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256060162"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Podcasts results in Spotlight may be missing or out of date, at least until the Podcasts app updates the index itself.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. What it connects to, and why, is not documented.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/256060162",
+   "title": "com.apple.podcasts.SpotlightIndexExtension is using approx 100% cpu continuously",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Several users compare what did and did not stop the CPU use, with reports from macOS 15 and 26.",
+   "quote": "com.apple.podcasts.SpotlightIndexExtension is using approx 100% cpu continuously",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256139811",
+   "title": "I can't get rid of process com.apple.podcasts.SpotlightIndexExtension. Uses 100% CPU all the time",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A macOS 15.7 report, with a suggestion to exclude the Podcasts group container in Spotlight Privacy.",
+   "quote": "I can't get rid of process com.apple.podcasts.SpotlightIndexExtension. Uses 100% CPU all the time",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256228797",
+   "title": "Podcasts Spotlight index extension uses 99% CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Another user report of the same sustained CPU use.",
+   "quote": "Podcasts Spotlight index extension uses 99% CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md",
+   "title": "Regenerating your app's indexes on demand",
+   "site": "Apple Developer",
+   "date": null,
+   "adds": "Apple explains when the system runs an app's reindexing extension. It does not name Podcasts.",
+   "quote": "The system can also ask your app to regenerate the index if it's missing or needs updated data.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

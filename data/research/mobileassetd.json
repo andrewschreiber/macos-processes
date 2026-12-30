@@ -1,0 +1,154 @@
+{
+ "slug": "mobileassetd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Downloads and manages the system assets that macOS gets separately, such as Siri voices, Apple Intelligence models and other feature components. It also takes part in macOS updates.",
+ "summary_basis": "reported",
+ "role": "An Apple engineer says it is basically just handling the requests it gets, so other parts of macOS decide what is needed. During a macOS update, softwareupdated waits while mobileassetd works out which assets also need updating. It runs as root and launchd keeps it alive, so seeing it at all times is expected. Its launchd job also registers services for push notifications and cache deletion.",
+ "features": [
+  "Software Update",
+  "Siri and its voices",
+  "Apple Intelligence",
+  "Quick Look",
+  "iOS Simulator (runs its own copy)"
+ ],
+ "busy": [
+  {
+   "trigger": "A macOS update. It downloads asset catalogs and works out which of a long list of assets need updating.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/"
+  },
+  {
+   "trigger": "A new Mac or a newly built virtual machine that is still downloading system assets, for example Siri text-to-speech.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/830210"
+  },
+  {
+   "trigger": "A profile that redirects Apple Intelligence model downloads to a dead address. The blocked downloads are retried again and again.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  },
+  {
+   "trigger": "First boot of a new iOS Simulator device. The simulator's own copy downloaded about 1 GB of Siri and speech assets in a December 2026 test.",
+   "basis": "reported",
+   "source_url": "https://github.com/koji-1009/boot-simctl/pull/11"
+  }
+ ],
+ "normal": "Downloads around a macOS update or on a new system fit its job. An idle mobileassetd does not by itself show that a download failed, according to one user's diagnosis on macOS 27.0.1.",
+ "fixes": [
+  {
+   "step": "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove it in System Settings > General > Device Management, then restart. One user needed both steps to finish updating to 27.3.",
+   "risk": "The blocked models download again and take up disk space. On a managed Mac, ask the administrator before removing a profile.",
+   "basis": "reported",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  },
+  {
+   "step": "For virtual machine images, let download activity settle before you save the image. An Apple engineer says there is no central way to make sure everything is downloaded.",
+   "risk": "Image builds take longer, and later boots can still download new assets.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/830210"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Siri voices, Apple Intelligence models and other separately delivered assets would probably not download or update.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "macOS updates would probably stall or fail, because softwareupdated waits for its asset check.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/AssetsV2/",
+   "note": "Downloaded assets, in one folder per asset type, for example com_apple_MobileAsset_UAF_Siri_TextToSpeech.",
+   "source_url": "https://developer.apple.com/forums/thread/830210"
+  },
+  {
+   "path": "/System/Library/AssetsV2/com_apple_MobileAsset_MacSoftwareUpdate/",
+   "note": "Where the main macOS update was saved during download on macOS 26.",
+   "source_url": "https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/"
+  },
+  {
+   "path": "/Library/Managed Preferences/com.apple.MobileAsset.plist",
+   "note": "Exists when a profile sets MobileAsset preferences. One third-party profile used it to redirect model downloads.",
+   "source_url": "https://github.com/jithin-sabu/purge-app/issues/570"
+  }
+ ],
+ "network": "A log study from January 2023 shows it fetching an asset catalog from mesu.apple.com. Apple lists that host for software update catalogs, on TCP ports 443 and 80.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/830210",
+   "title": "`mobileassetd` network activity",
+   "site": "Apple Developer Forums",
+   "date": "2026-06",
+   "adds": "An Apple engineer answers whether a VM image build can wait for its downloads to finish.",
+   "quote": "mobileassetd is basically just handling the requests it gets",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/jithin-sabu/purge-app/issues/570",
+   "title": "Confirmed (#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB",
+   "site": "GitHub",
+   "date": "2026-12-16",
+   "adds": "Log evidence of how blocked model downloads stalled an update, and what cleared it.",
+   "quote": "automatically resumed downloading the previously blocked Apple Intelligence sets in the background",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/",
+   "title": "How macOS 26 Tahoe updates: 3 Catalogues and preparing to download",
+   "site": "The Eclectic Light Company",
+   "date": "2026-03-09",
+   "adds": "Follows the log through an update and shows where the asset check fits.",
+   "quote": "mobileassetd determines a potentially long list of mobile assets to be updated.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/01/20/demonstrating-causal-connections-using-the-log/",
+   "title": "Demonstrating causal connections using the log",
+   "site": "The Eclectic Light Company",
+   "date": "2023-01-20",
+   "adds": "Uses log entries to trace a catalog download back to a Quick Look request.",
+   "quote": "The trigger for this came from a query raised by part of QuickLook.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/koji-1009/boot-simctl/pull/11",
+   "title": "Stop asset downloads by default and build a missing dyld cache before boot",
+   "site": "GitHub",
+   "date": "2026-12-05",
+   "adds": "Measures asset downloads, boot time and CPU in the iOS Simulator with its copy stopped and running.",
+   "quote": "boot now disables and boots out the device's mobileassetd while it boots",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "slug": "mediasharingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages sharing of your media library, the feature behind Media Sharing and Home Sharing. It runs separately for each logged-in user.",
+ "summary_basis": "documented",
+ "role": "launchd starts it when the user logs in and keeps it alive, so its presence alone does not show that sharing is on. Security benchmarks read and write the Home Sharing state in its preference domain, com.apple.amp.mediasharingd. Apple's man page says it has no configuration options and that users should not run it manually. It is a different process from mediaanalysisd, which analyzes photos, and from sharingd.",
+ "features": [
+  "Media Sharing in System Settings",
+  "Home Sharing",
+  "Share media with guests",
+  "Music app library sharing",
+  "Share photos with Apple TV"
+ ],
+ "busy": [],
+ "normal": "Several users report a brief firewall prompt at startup or login that asks whether mediasharingd may accept incoming connections. The process at Apple's system path is part of macOS.",
+ "fixes": [
+  {
+   "step": "If you do not share your library, open System Settings > General > Sharing and turn off Media Sharing.",
+   "risk": "Other devices and guests on your network can no longer open this Mac's media library.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/set-up-media-sharing-on-mac-mchlp13371337/mac"
+  },
+  {
+   "step": "If the firewall prompt flashes at startup, turn a Media Sharing option on and off again so the prompt stays open. Choose Allow or Deny to save a rule.",
+   "risk": "Deny can block library sharing from this Mac. Sharing is on for a short time. Some users say the prompt came back.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/252913330"
+  },
+  {
+   "step": "If the firewall rule for mediasharingd reverts after a restart, turn on the option that requires an administrator password for systemwide settings, then set the rule again.",
+   "risk": "You must then enter an administrator password to change systemwide settings. This is one user's workaround.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254551313"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Media Sharing (off)",
+ "breaks": [
+  {
+   "what": "Home Sharing of this Mac's media library to your other devices would probably stop.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Sharing the library with guests on the same network would probably stop.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.amp.mediasharingd.plist",
+   "note": "Per-user preferences. The home-sharing-enabled key holds the Home Sharing state: 1 is on, 0 is off.",
+   "source_url": "https://www.automox.com/worklets/disable-media-sharing-mac"
+  }
+ ],
+ "network": "When Media Sharing is on, the Mac runs a listening service that offers the media library to other devices on the local network. Home Sharing needs all devices on the same Wi-Fi or Ethernet network.",
+ "mdm": [
+  {
+   "key": "allowMediaSharingModification (com.apple.applicationaccess)",
+   "effect": "If false, prevents changes to the Media Sharing settings. Requires macOS 15.1 or later.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated December 10, 2018. The CIS benchmark says Apple has provided the Media Sharing control since macOS 10.15.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/252913330",
+   "title": "Mediasharingd pop-up",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users discuss how to save a firewall choice so the prompt stops, with mixed results.",
+   "quote": "Mediasharingd pop-up",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.automox.com/worklets/disable-media-sharing-mac",
+   "title": "disable media sharing mac",
+   "site": "Automox",
+   "date": null,
+   "adds": "Shows admins how to check and turn off Home Sharing for each user.",
+   "quote": "A mediasharingd process running on a managed Mac advertises an inbound service on the local network",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/253126748",
+   "title": "Importing Music Gives: Do you want the application \"mediasharingd\" to accept incoming connections?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user saw the firewall prompt begin after importing MP3 files into Music.",
+   "quote": "Do you want the application \"mediasharingd\" to accept incoming connections?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://tenable.com/audits/items/NIST_macOS_Catalina_800-171_v1.5.0.audit:1f44462cfce6d1cbb72079132c1a2e12",
+   "title": "Catalina - Disable Media Sharing - com.apple.amp.mediasharingd",
+   "site": "Tenable",
+   "date": null,
+   "adds": "Lists the separate preference keys for Home Sharing and guest sharing on Catalina.",
+   "quote": "defaults write com.apple.amp.mediasharingd public-sharing-enabled -int 0",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

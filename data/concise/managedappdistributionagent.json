@@ -1,0 +1,73 @@
+{
+ "slug": "managedappdistributionagent",
+ "pairs": [
+  [
+   "Helps macOS install managed apps, the apps that a company or school assigns to a Mac through its device management service.",
+   "Helps macOS install apps that a company or school assigns to a Mac through its device management service."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and ships inside Apple's ManagedAppDistribution framework. Apple's man page says the system uses it during managed app installation and that it should not be invoked manually. Apple also names it, next to managedappdistributiond, in a log filter for checking the servers used in device management and app installation. Its entitlements cover app installation, package receipts, uninstalling and App Store services.",
+   "This launchd agent runs as the logged-in user, ships inside Apple's ManagedAppDistribution framework and, per its man page, should not be invoked manually. Its entitlements cover app installation, package receipts, uninstalling and App Store services."
+  ],
+  [
+   "The man page is dated September 11, 2023. In December 2023, users reported repeated \"quit unexpectedly\" alerts for this process in the macOS 14.2 beta 4 and first release candidate. Forum reports on whether the second release candidate fixed it are mixed. Apple brought declarative app management to the Mac in macOS 26 and lists the public ManagedAppDistribution framework for macOS 26.4 or later.",
+   "The man page is dated September 11, 2023. In December 2023, users reported repeated \"quit unexpectedly\" alerts in the macOS 14.2 beta 4 and first release candidate; reports on whether the second fixed it are mixed. Declarative app management came to the Mac in macOS 26, and Apple lists the public ManagedAppDistribution framework for macOS 26.4 or later."
+  ],
+  [
+   "Apple includes this process in a log filter that finds connections to servers with outdated TLS during app installation and device management. Apple does not publish a host list for this process. Managed apps can come from the App Store or from a manifest URL set by the organization, so it probably contacts those servers.",
+   "Apple publishes no host list for this process, but names it and managedappdistributiond in a log filter that finds servers with outdated TLS during app installation and device management. It probably contacts the App Store or a manifest URL set by the organization, since managed apps can come from either."
+  ],
+  [
+   "Probably when a management service applies a configuration with a required app. Apple says the Mac then installs the app immediately.",
+   "Probably when a management service applies a configuration with a required app, which Apple says the Mac installs immediately."
+  ],
+  [
+   "Probably when a user starts an optional managed app install from a management app.",
+   "Probably when a user installs an optional managed app from a management app."
+  ],
+  [
+   "Probably during update checks for managed apps. Apple says these typically run every 24 hours when automatic updates apply.",
+   "Probably during managed app update checks, which Apple says typically run every 24 hours when automatic updates apply."
+  ],
+  [
+   "If managed apps fail to install on macOS 27, run the log check in Apple's TLS article on a Mac with macOS 26.4 or later, but earlier than 27. Its filter includes this process. Non-compliant servers need TLS 1.2 or later, ATS-compliant ciphers and valid certificates.",
+   "If managed apps fail to install on macOS 27, run the log check in Apple's TLS article on a Mac with macOS 26.4 or later, but earlier than 27. Non-compliant servers need TLS 1.2 or later, ATS-compliant ciphers and valid certificates."
+  ],
+  [
+   "The check needs a logging profile and a restart. A sysdiagnose archive can hold private data. Changing a server's TLS settings can cut off old clients.",
+   "Needs a logging profile and a restart. A sysdiagnose archive can hold private data. Changing a server's TLS settings can cut off old clients."
+  ],
+  [
+   "If an app download fails behind a company proxy, exempt Apple's listed hosts from HTTPS inspection. Apple says its services fail any connection that is intercepted.",
+   "If an app download fails behind a company proxy, exempt Apple's listed hosts from HTTPS inspection, since Apple says its services fail any intercepted connection."
+  ],
+  [
+   "Your proxy can no longer inspect traffic to those hosts. This needs a network admin.",
+   "Your proxy can no longer inspect that traffic. Needs a network admin."
+  ],
+  [
+   "Probably the installation of apps that an organization assigns to the Mac, since the man page ties the process to that task.",
+   "Probably the installation of apps that an organization assigns, since the man page ties the process to that task."
+  ],
+  [
+   "Declaration that installs and manages an app on macOS 26 or later. InstallBehavior sets how and when the app installs. UpdateBehavior sets how the device updates it.",
+   "Installs and manages an app on macOS 26 or later. InstallBehavior sets how and when it installs, and UpdateBehavior how it updates."
+  ],
+  [
+   "Declaration that installs a package on a supervised Mac with macOS 26 or later. Apple does not say which process carries it out.",
+   "Installs a package on a supervised Mac with macOS 26 or later. Apple does not say which process does this."
+  ],
+  [
+   "Apple's full log command, which names this process, and the TLS rules that app servers must meet from version 27.0.",
+   "Apple's full log command and the TLS rules that app servers must meet from version 27.0."
+  ],
+  [
+   "An Intune admin walks through Apple's sysdiagnose check step by step and shows a clean result.",
+   "An Intune admin walks through Apple's sysdiagnose check and shows a clean result."
+  ],
+  [
+   "Reader comments from two people who saw the repeated crash alerts in the macOS 14.2 release candidate.",
+   "Comments from two people who saw the repeated crash alerts in the macOS 14.2 release candidate."
+  ]
+ ]
+}

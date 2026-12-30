@@ -1,0 +1,102 @@
+{
+ "slug": "ecosystemagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows notices to the logged-in user on behalf of the system daemon ecosystemd. One known notice warns that an Intel-based app will not open in a future macOS.",
+ "summary_basis": "documented",
+ "role": "It is the user-facing half of a pair. Its man page says it displays information for ecosystemd, which tracks when apps use certain system functionality. It runs as a launchd agent in the user's session. In one user's log from macOS 26.6.2, it added a notification request as the \"Support Ending for Intel-based Apps\" notice appeared. Its launchd job also lists Mach services for a Rosetta preference and an unsupported application list.",
+ "features": [
+  "Support Ending for Intel-based Apps notification",
+  "Rosetta",
+  "Intel-based Apps list in System Settings > General > About (related, link to this process not confirmed)"
+ ],
+ "busy": [
+  {
+   "trigger": "Launching an Intel-based app, or an app that uses an Intel-based component, can lead it to post a notification.",
+   "basis": "reported",
+   "source_url": "https://github.com/stavxyz/graftpunk/issues/356"
+  }
+ ],
+ "normal": "A notification request from this process right after an Intel-based app starts matches a logged case on macOS 26.6.2. An Apple engineer suggests reading its system log entries to learn more. Many are at the debug level, which you must turn on.",
+ "fixes": [
+  {
+   "step": "If the Intel notice names an app, install a Universal or Apple silicon version from the App Store or the developer. Update its plug-ins and extensions too.",
+   "risk": "Older Intel plug-ins may not load in the new version. Check for updated plug-ins first.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102527"
+  },
+  {
+   "step": "To find affected apps, open System Settings > General > About and click Details next to Intel-based Apps.",
+   "risk": "Viewing the list changes nothing. The same list can move an app to the Trash, so click with care.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102527"
+  },
+  {
+   "step": "On managed Macs, deploy a restrictions profile with allowRosettaUsageAwareness set to false to stop the Intel app message.",
+   "risk": "Users get no warning about apps that will stop opening in a future macOS. Track those apps another way.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Notices that ecosystemd wants to show the user, such as the Intel app warning, would probably not appear.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowRosettaUsageAwareness",
+   "effect": "Restrictions key that controls the notification shown when a user launches an app that uses Rosetta. Apple describes it for macOS 26.4. Apple's page does not name this process.",
+   "source_url": "https://support.apple.com/en-us/124963"
+  }
+ ],
+ "history": "The man page says it first appeared in macOS 16 and is dated February 6, 2025. Apple added the Rosetta app notifications in macOS Tahoe 26.4.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/818906",
+   "title": "macOS Tahoe 26.4 Beta 4: Rosetta deprecation warning not shown — bug or intended behavior?",
+   "site": "Apple Developer Forums",
+   "date": "2026-03",
+   "adds": "An Apple engineer names this process as the one to watch in the log. A user posts related ecosystemd log lines.",
+   "quote": "You might be able to learn more as to what's actually going on by monitoring the system log entries from the ecosystemagent process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/stavxyz/graftpunk/issues/356",
+   "title": "stealth: undetected-chromedriver fetches the Intel (mac-x64) chromedriver on Apple Silicon, so stealth Chrome runs under Rosetta",
+   "site": "GitHub",
+   "date": "2026-10-30",
+   "adds": "Log timeline ties this process to the Intel app notice, and shows how an Intel helper tool caused it.",
+   "quote": "ecosystemagent Adding notification request 17FD-F0F5 (the Intel-app notice)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/",
+   "title": "Disabling Rosetta awareness messages on macOS Tahoe",
+   "site": "Der Flounder",
+   "date": "2026-03-25",
+   "adds": "Gives admins the preference domain, key and a sample profile for the Intel app message. Does not name the process.",
+   "quote": "setting a boolean value of false will prevent the message from being displayed.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "nexusd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's Nexus daemon. Its man page says only that it enables communication between devices. Apple does not say which devices or features use it.",
+ "summary_basis": "documented",
+ "role": "It runs as a launchd agent for the logged-in user and offers the Mach service com.apple.nexus. Its entitlements cover HomeKit, device pairing, Companion Link, Bluetooth, peer-to-peer Wi-Fi, and media playback. These show what it is allowed to use, not what it does on a given Mac. One third-party catalog, macosbin.com, links it to Apple TV and HomePod features, but we found no Apple page that confirms this.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": "Its entitlements allow outgoing and incoming network connections and multicast. The man page says it handles communication between devices. No source found names the hosts, ports, or protocols it uses.",
+ "mdm": [],
+ "history": "The man page is dated December 15, 2019. No source found says which macOS version first included it.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://macosbin.com/bin/nexusd",
+   "title": "What is nexusd on macOS?",
+   "site": "macosbin.com",
+   "date": null,
+   "adds": "Short catalog entry that links the daemon to Apple TV and HomePod features, without showing evidence.",
+   "quote": "Daemon that enables interaction between devices and processes for AppleTV and HomePod-related features.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

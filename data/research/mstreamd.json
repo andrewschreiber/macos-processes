@@ -1,0 +1,95 @@
+{
+ "slug": "mstreamd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles Shared Albums for the Photos app. Its man page calls it the photo stream agent and also lists My Photo Stream, a service Apple shut down in 2023.",
+ "summary_basis": "documented",
+ "role": "mstreamd is a launchd agent that runs as the logged-in user, and launchd keeps it alive. It is part of Apple's private MediaStream framework. Its man page points to cloudphotod and photolibraryd as related processes. Its entitlements cover iCloud, push notifications, Apple's IDS messaging service, contacts and Photos storage.",
+ "features": [
+  "Photos",
+  "Shared Albums in iCloud",
+  "My Photo Stream (shut down in 2023)"
+ ],
+ "busy": [
+  {
+   "trigger": "Opening a shared album in Photos while iCloud is still syncing. One writer saw this on the macOS Catalina beta in 2019.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html"
+  },
+  {
+   "trigger": "The period right after a macOS installation. The same writer says the load usually ends over time.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html"
+  }
+ ],
+ "normal": "One writer did not find it running on a macOS 26.6 Mac that uses no Shared Albums. Another says high load after a macOS installation usually ends over time. Both are single observations.",
+ "fixes": [
+  {
+   "step": "If you do not use Shared Albums on this Mac, open Photos, choose Photos > Settings, click iCloud, and deselect Shared Albums. That mstreamd's load then drops is an inference from its documented role.",
+   "risk": "You can no longer use shared albums on this Mac. They stay available on your other devices that have the feature on.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/photos/pht013f36be9"
+  },
+  {
+   "step": "Force quit mstreamd in Activity Monitor. One writer did this to stop high CPU use on the Catalina beta.",
+   "risk": "It is not a lasting fix, because launchd keeps the process alive and starts it again. Shared Albums sync may be interrupted.",
+   "basis": "reported",
+   "source_url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html"
+  }
+ ],
+ "setting": "Photos > Settings > iCloud > Shared Albums (deselect the checkbox)",
+ "breaks": [
+  {
+   "what": "Shared Albums in Photos on this Mac would probably stop updating, because the man page makes mstreamd responsible for them.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/mstreamd.8.html"
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's iCloud and push notification services for Shared Albums. This is inferred from its entitlements (network client, iCloud services, push, IDS messaging). No source found lists its server names.",
+ "mdm": [],
+ "history": "The man page is dated December 18, 2018. Apple shut down My Photo Stream, one of the two services it names, on July 26, 2023.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://coreguard.app/insights/what-is-photolibraryd-mac/",
+   "title": "What Is photolibraryd on Mac? The Photos Library Agent",
+   "site": "coreguard.app",
+   "date": "2026-08-13",
+   "adds": "Compares the Photos background processes on macOS 26.6. The publisher sells a Mac monitoring app.",
+   "quote": "Wasn't running here at all",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html",
+   "title": "Overload CPU macOS Catalina - mstreamd [HowTo Fix]",
+   "site": "ihowto.tips",
+   "date": "2019-07-12",
+   "adds": "First-hand report of high CPU use on the Catalina beta. Old, with no reader confirmation.",
+   "quote": "the process \"mstreamd\" is the one that causes a marked heating of the processor",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/mstreamd.8.html",
+   "title": "mstreamd(8)",
+   "site": "keith.github.io",
+   "date": "2018-12-18",
+   "adds": "Web copy of Apple's man page, the only Apple description of this process found.",
+   "quote": "mstreamd is the photo stream agent. It is responsible for My Photo Stream and Shared Albums for Photos.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

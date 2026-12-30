@@ -1,0 +1,37 @@
+{
+ "slug": "mediaremoted",
+ "pairs": [
+  [
+   "Tracks which app is playing media on the Mac and passes play, pause, skip and volume commands to that app.",
+   "Tracks which app is playing media and passes it play, pause, skip and volume commands."
+  ],
+  [
+   "It is the system daemon of Apple's private MediaRemote framework. launchd runs it as root and keeps it alive. Commands reportedly reach it from Control Center, media keys, headphone buttons and AirPlay devices. Its entitlements also cover Bluetooth, HomeKit, group sessions and nearby devices, which suggests a part in remote and shared playback.",
+   "Part of Apple's private MediaRemote framework, it reportedly receives commands from Control Center, media keys, headphone buttons and AirPlay devices. Its entitlements also cover Bluetooth, HomeKit, group sessions and nearby devices, which suggests a part in remote and shared playback."
+  ],
+  [
+   "Developers report that since macOS 15.4 (2025) the daemon checks entitlements before it shares Now Playing data. Many third-party tools that read this data through the private framework stopped working. We found no Apple statement about the change.",
+   "Developers report that since macOS 15.4 (2025) it checks entitlements before sharing Now Playing data, which broke many third-party tools using the private framework. We found no Apple statement about this."
+  ],
+  [
+   "It is normal to see it when nothing is playing, because its launchd job is kept alive. If it quits, launchd starts it again. The Apple copy runs as root from the MediaRemote.framework path and has the signing identifier com.apple.mediaremoted.",
+   "It runs even when nothing is playing, and launchd restarts it if it quits. The Apple copy runs as root from the MediaRemote.framework path with the signing identifier com.apple.mediaremoted."
+  ],
+  [
+   "Its launchd job registers Apple Push Notification service names, and it holds a push entitlement, so it can probably receive pushes from Apple. NetMute, a firewall vendor, reported no network connections from it during checks on one macOS 26.6 Mac.",
+   "It can probably receive pushes from Apple, as its launchd job registers Apple Push Notification service names and it holds a push entitlement. NetMute, a firewall vendor, reported no network connections from it during checks on one macOS 26.6 Mac."
+  ],
+  [
+   "Media keys and headphone buttons would probably stop reaching the app that is playing.",
+   "Media keys and headphone buttons would probably stop reaching the playing app."
+  ],
+  [
+   "Signature, launchd, memory and network checks on one macOS 26.6 Mac. The author sells a firewall app.",
+   "Signature, launchd, memory and network checks on one macOS 26.6 Mac, by a firewall app seller."
+  ],
+  [
+   "Automation developers discuss which tools the macOS 15.4 change affects. It does not name the daemon.",
+   "Automation developers discuss which tools the macOS 15.4 change affects, without naming the daemon."
+  ]
+ ]
+}

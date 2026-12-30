@@ -1,0 +1,131 @@
+{
+ "slug": "com.apple.bkagentservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Background helper for Apple Books. Its container holds the Books library on disk, and Books shows its errors when a book fails to open.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private BookKit framework, and it runs in the app sandbox. Its entitlements cover iCloud containers, the book store part of CommerceKit, and FairPlay (fpsd). This suggests that it handles purchased books, book downloads and iCloud storage for Books. Apple does not document the process.",
+ "features": [
+  "Apple Books",
+  "Purchased books and audiobooks",
+  "Books in iCloud Drive"
+ ],
+ "busy": [
+  {
+   "trigger": "Signing out of a user account. One user on OS X 10.11.6 saw it pass 100% CPU after each sign-out. It sometimes stopped after a few minutes. No cause was confirmed.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7630503"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For BKAgentServiceErrorDomain error 8: quit Books. Move the files inside ~/Library/Containers/com.apple.BKAgentService/Data/Documents/iBooks/Updates to the Desktop. Leave the Updates folder in place. Restart the Mac and open Books again.",
+   "risk": "The folder sits inside the Books library. Keep the moved files until your books open, and do not touch the Books folder next to it.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/"
+  },
+  {
+   "step": "If the error stays: quit Books, select com.apple.BKAgentService in Activity Monitor, quit it, then open Books again.",
+   "risk": "Quitting it may interrupt a book download or sync that is in progress.",
+   "basis": "reported",
+   "source_url": "https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/"
+  }
+ ],
+ "setting": "For iCloud syncing of Books only: System Settings > your name > iCloud > Drive > See All > Books. No source says that this stops the process.",
+ "breaks": [
+  {
+   "what": "Opening books in Apple Books would probably fail, because Books reports this service's errors when a book does not open.",
+   "basis": "inferred",
+   "source_url": "https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Containers/com.apple.BKAgentService/Data/Documents/iBooks/Books",
+   "note": "Book files and Books.plist. Changing, renaming or deleting items here in Finder may break the Books library.",
+   "source_url": "https://www.idownloadblog.com/2018/05/24/ibooks-library-location-mac/"
+  },
+  {
+   "path": "~/Library/Containers/com.apple.BKAgentService/Data/Documents/iBooks/Updates",
+   "note": "Files left here have been linked to error 8 when opening books.",
+   "source_url": "https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/"
+  }
+ ],
+ "network": "Probably iCloud and Apple's book store, judging by its entitlements. No source found lists the hosts that it contacts.",
+ "mdm": [],
+ "history": "It is at least as old as OS X El Capitan: a user reported it running on 10.11.6. When it first appeared is not known.",
+ "cves": [
+  {
+   "id": "CVE-2019-8774",
+   "component": "Books",
+   "impact": "Parsing a maliciously crafted iBooks file may lead to a persistent denial-of-service",
+   "fixed_in": "macOS Catalina 10.15",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103107"
+  },
+  {
+   "id": "CVE-2019-8789",
+   "component": "Books",
+   "impact": "Parsing a maliciously crafted iBooks file may lead to disclosure of user information",
+   "fixed_in": "macOS Catalina 10.15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103110"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/",
+   "title": "The Operation Couldn't Be Completed. (BKAgentServiceErrorDomain Error 8.); Fix",
+   "site": "macreports.com",
+   "date": "2019-11-26",
+   "adds": "Full steps for error 8 when books do not open.",
+   "quote": "The operation couldn't be completed. (BKAgentServiceErrorDomain error 8.)",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7630503",
+   "title": "com.apple.BKAgentService running at >100% CPU",
+   "site": "discussions.apple.com",
+   "date": null,
+   "adds": "High CPU after sign-out, with a log line about the com.apple.bird service. No confirmed fix.",
+   "quote": "com.apple.BKAgentService running at >100% CPU",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://tnahs.github.io/readstor/latest/apple-books/macos/archive-restore-library.html",
+   "title": "macOS - Archive/Restore Library",
+   "site": "tnahs.github.io",
+   "date": null,
+   "adds": "How to archive and restore the Books containers, and why the username and Books version must match.",
+   "quote": "~/Library/Containers/com.apple.BKAgentService",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.idownloadblog.com/2018/05/24/ibooks-library-location-mac/",
+   "title": "How to see where Apple Books are stored on Mac and get their EPUB files",
+   "site": "idownloadblog.com",
+   "date": "2018-05-24",
+   "adds": "Shows how to find book files in the container, with a warning about changing them.",
+   "quote": "~/Library/Containers/com.apple.BKAgentService/Data/Documents/iBooks",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

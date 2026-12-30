@@ -1,0 +1,49 @@
+{
+ "slug": "diagnostics_agent",
+ "pairs": [
+  [
+   "Collects diagnostics and usage data in your user session, logs it, and periodically starts sending it to Apple if you agreed to share analytics.",
+   "Collects and logs diagnostics and usage data in your user session, and periodically starts sending it to Apple if you agreed."
+  ],
+  [
+   "It is a launchd agent, so each logged-in user has a copy. It starts at load and launchd keeps it alive. Apple's man page says automatic reporting is off unless the user opts in, and it points to SubmitDiagInfo as a related tool. It also registers a cache-delete service and links the CacheDelete framework, so it probably helps macOS clear old analytics files when space is low.",
+   "Apple's man page points to SubmitDiagInfo as a related tool. The agent also registers a cache-delete service and links the CacheDelete framework, so it probably helps macOS clear old analytics files when space is low."
+  ],
+  [
+   "A 2014 write-up says that before OS X 10.10 the same function was in a UserEventAgent. The man page is dated October 25, 2016 and still refers to System Preferences.",
+   "A 2014 write-up says a UserEventAgent did this before OS X 10.10. The man page, dated October 25, 2016, still refers to System Preferences."
+  ],
+  [
+   "launchd starts it at load and keeps it alive, so seeing it run all the time is expected, even if you do not share analytics.",
+   "launchd starts it at load and keeps it alive for each logged-in user, even if you do not share analytics."
+  ],
+  [
+   "It periodically starts the process that submits logs to Apple. The man page says nothing is sent unless the user opted in. No source found names the servers.",
+   "The man page says nothing is sent to Apple unless the user opted in. No source found names the servers."
+  ],
+  [
+   "Its periodic run, when it collects diagnostics and usage data and starts the log submission process.",
+   "Its periodic data collection and start of log submission."
+  ],
+  [
+   "To stop sending reports to Apple, open System Settings > Privacy & Security > Analytics & Improvements and turn off Share Mac Analytics.",
+   "To stop sending reports to Apple, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements."
+  ],
+  [
+   "Apple no longer gets automatic crash and usage reports from this Mac.",
+   "Apple gets no automatic crash and usage reports from this Mac."
+  ],
+  [
+   "Probably the collection of usage data for that user, and the periodic start of log submission to Apple.",
+   "Probably that user's usage data collection and the periodic log submission to Apple."
+  ],
+  [
+   "When set to false, the device does not automatically send diagnostic reports to Apple. Available on macOS 10.13 and later.",
+   "False stops the device from automatically sending diagnostic reports to Apple. Requires macOS 10.13 or later."
+  ],
+  [
+   "Shows which app usage fields the agent logged in OS X 10.10, with sample log messages. Old, but detailed.",
+   "Shows which app usage fields the agent logged in OS X 10.10, with sample messages. Old, but detailed."
+  ]
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "slug": "cgpdfservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles PDF work for other processes as a helper inside Core Graphics. Spotlight's indexing workers use it to get text out of PDF files.",
+ "summary_basis": "reported",
+ "role": "It is a small XPC service inside the CoreGraphics framework, so it starts when another process connects to it. Howard Oakley of The Eclectic Light Company saw Spotlight's mdworker and mdworker_shared processes connect to it when a PDF is created or saved. He found that it can extract a PDF's text layer, but not text that exists only as an image. Several copies can run at the same time.",
+ "features": [
+  "Spotlight search",
+  "PDF files"
+ ],
+ "busy": [
+  {
+   "trigger": "Spotlight is indexing PDF files that were just created or saved.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/"
+  },
+  {
+   "trigger": "Spotlight does index housekeeping after startup and login. Several copies can run under high load for many minutes.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/"
+  },
+  {
+   "trigger": "One or a few PDF files repeatedly cause it trouble.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2024/02/07/cgpdfservice/"
+  }
+ ],
+ "normal": "Several copies next to mdworker and mds_stores after startup, or after PDFs are saved, fit reported Spotlight indexing. Sandbox errors about reading global preference files were also seen in the log at startup on macOS 14.",
+ "fixes": [
+  {
+   "step": "If only a few PDFs cause the load, move them to one folder and add that folder to the Spotlight Privacy list.",
+   "risk": "Spotlight no longer finds anything in that folder. Finding the PDF that causes the load can be slow.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2024/02/07/cgpdfservice/"
+  },
+  {
+   "step": "Turn off PDF Documents in the Spotlight search results list in System Settings.",
+   "risk": "PDF files no longer appear in Spotlight results. Some users in Apple Community threads say this did not fully stop the process.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/"
+  },
+  {
+   "step": "Add the folder or volume that holds your PDF library to the Spotlight Privacy list.",
+   "risk": "Spotlight no longer finds any file in that folder or volume, not only PDFs.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/"
+  }
+ ],
+ "setting": "No switch for the process itself is known. For its Spotlight work, turn off PDF Documents in System Settings > Siri & Spotlight (the macOS 14 location; the name and place may differ in later versions).",
+ "breaks": [
+  {
+   "what": "Spotlight would probably not index the text inside new or changed PDF files.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It first appeared in macOS 14 Sonoma, according to The Eclectic Light Company. Apple did not explain why it was added.",
+ "cves": [
+  {
+   "id": "CVE-2026-112611",
+   "component": "CoreGraphics",
+   "impact": "Processing a maliciously crafted PDF file may lead to memory corruption",
+   "fixed_in": "macOS Tahoe 26.7.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149522"
+  },
+  {
+   "id": "CVE-2026-112610",
+   "component": "CoreGraphics",
+   "impact": "Processing a maliciously crafted PDF file may lead to memory corruption",
+   "fixed_in": "macOS Tahoe 26.7.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/149522"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/",
+   "title": "Why is my Mac working so hard after startup? What's CGPDFService?",
+   "site": "The Eclectic Light Company",
+   "date": "2024-02-07",
+   "adds": "Follows the process through the log and shows how it works with Spotlight, with ways to reduce the load.",
+   "quote": "for many minutes after you logged in",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2024/02/07/cgpdfservice/",
+   "title": "CGPDFService",
+   "site": "Michael Tsai",
+   "date": "2024-02-07",
+   "adds": "Short summary, with comments on how hard it is to find the PDF that causes the trouble.",
+   "quote": "is to figure out what PDF makes the process choke!",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255190277",
+   "title": "Since updating MacBook Air to Sonoma I had multiple processes called 'CGPDFService'",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User reports of many copies running after the update to macOS 14.",
+   "quote": "Since updating MacBook Air to Sonoma I had multiple processes called 'CGPDFService'",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255441609",
+   "title": "CGPDFService problem, sky high memory pressure and usage",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "User reports of very high memory use by the process.",
+   "quote": "CGPDFService problem, sky high memory pressure and usage",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256227109",
+   "title": "CGPDFService high CPU usage on macOS Tahoe",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A report of high CPU use on macOS 26.",
+   "quote": "CGPDFService high CPU usage on macOS Tahoe",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

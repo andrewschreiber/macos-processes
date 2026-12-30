@@ -1,0 +1,102 @@
+{
+ "slug": "bookdatastored",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A crash loop on macOS Ventura: one user reported that it could not create a directory, crashed, restarted and tried again.",
+   "url": "https://developer.apple.com/forums/thread/718732",
+   "verdict": "supported",
+   "why": "The post says bookdatastored on macOS Ventura tries to create a directory, can't, crashes, restarts and tries again. The report is from macOS 13.0, by one user, with no replies.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If Books data does not sync, open System Settings, click your name, then iCloud, then Drive. Turn on Sync this Mac, click See All, and turn on Books. Risk: Books content then syncs through iCloud and uses iCloud storage.",
+   "url": "https://support.apple.com/en-au/118661",
+   "verdict": "supported",
+   "why": "The page gives these Mac steps: System Settings, your name, iCloud, Drive, Sync this Mac, See All, Books. It also says Books content syncs through iCloud and needs enough iCloud storage.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "In Books, choose Books > Settings > General, then select Home and \"Collections, bookmarks, and highlights\". Risk: Your reading activity, collections and highlights then appear on your other Apple devices.",
+   "url": "https://support.apple.com/en-au/118661",
+   "verdict": "overstated",
+   "why": "The page supports the step. It does not say that reading activity appears on other devices. It only says that Books content syncs with all your devices when you use iCloud.",
+   "fix": "In Books, choose Books > Settings > General, then select Home and \"Collections, bookmarks and highlights\".",
+   "risk": "Books content, such as collections, bookmarks and highlights, then syncs with your other devices through iCloud.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Group Containers/group.com.apple.iBooks/CRDTModelLocalFile/ReadingHistoryModel: Books reading history. The author says that Books and bookdatastored can keep this history in memory.",
+   "url": "https://dev.to/kaleman15/i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak-1mh4",
+   "verdict": "supported",
+   "why": "The article gives this exact path as the history file involved and says \"Books and bookdatastored can keep history in memory.\"",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"bookdatastored is crashing endless macOS Ventura\" (2022) is about this process (score 2/2). Report of a crash loop on Ventura, with a backtrace. Also seen in the first 13.1 beta. Quote: bookdatastored is crashing endless macOS Ventura",
+   "url": "https://developer.apple.com/forums/thread/718732",
+   "verdict": "supported",
+   "why": "The title and the October 2022 date match. The post holds a bookdatastored crash report with a backtrace and says the bug also occurred in the first 13.1 beta.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"I used AI to cheat my way to a 156-day reading streak\" (2026-10-13) is about this process (score 1/2). Shows where Books keeps reading history and how the running helper affects that file. Quote: Books and bookdatastored can keep history in memory.",
+   "url": "https://dev.to/kaleman15/i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak-1mh4",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The article gives the history file path and warns that a later write by Books or bookdatastored can replace edits. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"bookdatastored crashes when closing simulator\" (2021-05) is about this process (score 2/2). Crash report for the watchOS Simulator's own copy of the process, not the macOS one. No fix given. Quote: I'm getting repeated crash reports in the console from bookdatastored. It seems to occur each time I quit out of the Simulator in Xcode",
+   "url": "https://developer.apple.com/forums/thread/679369",
+   "verdict": "unreachable",
+   "why": "The page returned HTTP 429 on all three attempts, so the quote, date and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [
+  "Role: \"runs as the logged-in user\" is too absolute. The crash report at developer.apple.com/forums/thread/718732 shows bookdatastored on macOS 13.0 running with User ID 248, which is in the range for system accounts, not a normal user account (these start at 501)."
+ ],
+ "summary_fix": null,
+ "role_fix": "It is a launchd agent that ships inside Apple's private BookDataStore framework. It normally runs as the logged-in user, but one macOS 13.0 crash report shows it under user ID 248, probably a system account. It offers a Mach service named com.apple.iBooks.BookDataStoreService, which other Books components probably use to reach it. Its entitlements cover iCloud containers, CloudKit and push notifications, so it probably also handles sync changes that arrive from other devices. Apple publishes no man page for it."
+}

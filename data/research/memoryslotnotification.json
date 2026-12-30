@@ -1,0 +1,124 @@
+{
+ "slug": "memoryslotnotification",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the macOS notification about memory installed in the wrong slots, known as \"Memory Modules Misconfigured\", on the Mac Pro (2019) and systems that identify as one.",
+ "summary_basis": "reported",
+ "role": "It is a per-user launchd agent that starts at login. Apple says macOS notifies Mac Pro (2019) owners when memory modules should move to other slots for best performance, but does not name this process. The developers of RestrictEvents, a third-party kernel extension, tie that notification to this file. Its ExpansionSlotSupport framework and notification entitlements fit that role.",
+ "features": [
+  "Memory Modules Misconfigured notification",
+  "Mac Pro (2019) memory slots",
+  "Memory information in About This Mac",
+  "macOS virtual machines that identify as MacPro7,1"
+ ],
+ "busy": [],
+ "normal": "On a real Mac Pro (2019), the notification means macOS recommends other slots for the installed modules. On a virtual machine that identifies as MacPro7,1, one VM project calls the warning cosmetic.",
+ "fixes": [
+  {
+   "step": "On a Mac Pro (2019), move the memory modules to the slots that macOS recommends. Apple says a 6 or 12 module configuration gives maximum performance.",
+   "risk": "This is hardware work. Apple says you cannot mix R-DIMMs and LR-DIMMs, and LR-DIMMs of mixed capacities stop the computer from starting up.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-al/101639"
+  },
+  {
+   "step": "In a VMware virtual machine that identifies as MacPro7,1, check that the VM configuration also sets a board-id for that model. One user reported that the message stopped after adding it.",
+   "risk": "One user's result on ESX 9.1 with a Sequoia guest. Changing the identity of a VM can affect services tied to that identity.",
+   "basis": "reported",
+   "source_url": "https://github.com/DrDonk/OC4VM/discussions/99"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New notifications about memory slot configuration do not appear. A VM project that blocks this process says notifications already delivered stay until cleared.",
+   "basis": "reported",
+   "source_url": "https://github.com/lucid-fabrics/osx-proxmox-next"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-al/101639",
+   "title": "Install and replace memory in your Mac Pro (2019)",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's slot layouts, supported module types, and how to check memory status.",
+   "quote": "If your DIMMs should be configured in different slots to maximize performance, macOS notifies you",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/acidanthera/RestrictEvents",
+   "title": "RestrictEvents",
+   "site": "github.com",
+   "date": null,
+   "adds": "Names this file's full path and the preference domain that holds the memory badge count.",
+   "quote": "/System/Library/CoreServices/MemorySlotNotification",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/lucid-fabrics/osx-proxmox-next",
+   "title": "osx-proxmox-next",
+   "site": "github.com",
+   "date": null,
+   "adds": "The FAQ explains why Proxmox VMs that identify as MacPro7,1 show the warning.",
+   "quote": "blocks the MemorySlotNotification and ExpansionSlotNotification processes",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://dev.to/lucidfabrics/5-macos-on-proxmox-bugs-that-no-guide-warns-you-about-56b6",
+   "title": "I Spent 150 Commits Fixing These 5 macOS-on-Proxmox Bugs",
+   "site": "dev.to",
+   "date": "2026-07-31",
+   "adds": "Explains the warning at every VM boot and why a commonly suggested boot argument does nothing.",
+   "quote": "'Memory Modules Misconfigured' on every single boot",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/DrDonk/OC4VM/discussions/99",
+   "title": "Memory Modules Misconfigured",
+   "site": "github.com",
+   "date": "2026-07-14",
+   "adds": "A VMware user on Sequoia reports which configuration line stopped the message.",
+   "quote": "When I added board-id i no longer get the message",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://deomkds.github.io/OpenCore-Post-Install/universal/memory.html",
+   "title": "Fixing MacPro7,1 Memory Errors",
+   "site": "deomkds.github.io",
+   "date": null,
+   "adds": "Shows screenshots of the notification and the matching About This Mac error on non-Apple hardware.",
+   "quote": "On macOS Catalina and newer, users of the MacPro7,1 SMBIOS will experience this error on each boot",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

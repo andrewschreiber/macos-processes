@@ -1,0 +1,17 @@
+{
+ "slug": "managedsettingsagent",
+ "pairs": [
+  [
+   "Stores the managed settings currently in effect for the logged-in user and notifies other software when those settings change.",
+   "Stores the managed settings in effect for the logged-in user and notifies other software when they change."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and ships inside Apple's ManagedSettings framework. Apple describes that framework as a way for apps, with the user's permission, to restrict settings and features such as media, app purchases and passcode settings. Its entitlements also cover reading device configuration data and access to the protected storage class of remotemanagementd. That suggests a link to device management, but no source found confirms how the two work together.",
+   "This launchd agent ships inside Apple's ManagedSettings framework, which Apple says lets apps, with the user's permission, restrict settings and features such as media, app purchases and passcode settings. Its entitlements to read device configuration data and access remotemanagementd's protected storage class suggest a link to device management, but no source found confirms how the two work together."
+  ],
+  [
+   "Probably, changes to managed settings would not be saved, and software that relies on them would not be told about changes.",
+   "Probably, changes to managed settings would not be saved or reported to software that relies on them."
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "parsec-fbf",
+ "pairs": [
+  [
+   "Periodically flushes and uploads analytics data about Siri Search to Apple. It is a background helper that runs as the logged-in user.",
+   "Background helper that periodically flushes and uploads Siri Search analytics data to Apple, running as the logged-in user."
+  ],
+  [
+   "It is part of Apple's private CoreParsec framework. launchd runs it as a user agent, and it offers a Mach service named com.apple.feedbacklogger. Its man page says it has no configuration options and that users should not run it manually. It is an Apple component, not part of the Parsec remote desktop app.",
+   "Part of Apple's private CoreParsec framework, not the Parsec remote desktop app, it is a launchd user agent offering the Mach service com.apple.feedbacklogger. Its man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "The man page is dated February 25, 2018, and a copy from macOS Mojave (10.14) is online. In January 2020, a forum user reported that its flush task blocked idle sleep on macOS 10.15.2.",
+   "The man page is dated February 25, 2018; a macOS Mojave (10.14) copy is online. In January 2020, a forum user reported that its flush task blocked idle sleep on macOS 10.15.2."
+  ],
+  [
+   "It uploads Siri Search analytics data, according to its man page. The man page does not name the servers.",
+   "The man page says it uploads Siri Search analytics data but does not name the servers."
+  ],
+  [
+   "A periodic flush and upload of Siri Search analytics data.",
+   "A periodic flush and upload of analytics data."
+  ],
+  [
+   "On macOS 10.15.2, a background task named com.apple.parsec-fbf.flush was reported to keep some Macs from idle sleep.",
+   "On macOS 10.15.2, its background task com.apple.parsec-fbf.flush was reported to keep some Macs from idle sleep."
+  ],
+  [
+   "If the Mac does not go to sleep when idle, run pmset -g assertions in Terminal. Look for com.apple.parsec-fbf.flush in the list.",
+   "If the Mac does not sleep when idle, run pmset -g assertions in Terminal and look for com.apple.parsec-fbf.flush."
+  ],
+  [
+   "None. The command only shows what is holding the Mac awake.",
+   "None; it only shows what keeps the Mac awake."
+  ],
+  [
+   "Siri Search analytics data would probably not be flushed and uploaded.",
+   "Siri Search analytics data would probably not be uploaded."
+  ],
+  [
+   "Lists the same process on iOS, where it runs as the mobile user.",
+   "Lists the process on iOS, where it runs as the mobile user."
+  ]
+ ]
+}

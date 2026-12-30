@@ -1,0 +1,57 @@
+{
+ "slug": "com.apple.notes.widgetextension",
+ "pairs": [
+  [
+   "Probably supplies the content of the Apple Notes widgets, which show a note or a folder on the Mac desktop or in Notification Center.",
+   "Probably supplies the content of Apple Notes widgets, which show a note or folder on the desktop or in Notification Center."
+  ],
+  [
+   "Apple says a widget extension is not continually active, even when its widget is on screen. Short, repeated activity fits that design. Constant activity over a long time does not.",
+   "Apple says a widget extension is not continually active, even when its widget is on screen. Short, repeated activity fits that design; long, constant activity does not."
+  ],
+  [
+   "No switch for Notes widgets alone was found. System Settings > Desktop & Dock > Widgets > Show Widgets hides all widgets on the desktop. To stop using a Notes widget, remove it.",
+   "No switch for Notes widgets alone was found. System Settings > Desktop & Dock > Widgets > Show Widgets hides all desktop widgets."
+  ],
+  [
+   "A widget reload. The system reloads widgets through the day within a budget, typically 40 to 70 refreshes a day for a widget that is viewed often.",
+   "A widget reload. The system budgets these, typically 40 to 70 a day for a widget that is viewed often."
+  ],
+  [
+   "Several Notes widgets in use. Each widget that the user adds has its own reload budget.",
+   "Several Notes widgets in use, as each has its own reload budget."
+  ],
+  [
+   "Probably edits to notes, because an app can ask the system to reload its widgets when its data changes.",
+   "Probably edits to notes, because an app can request a widget reload when its data changes."
+  ],
+  [
+   "Remove the Notes widget from the desktop: click the wallpaper, choose Edit Widgets, then click the Remove button on the widget. You can add it again later.",
+   "Remove the Notes widget from the desktop: click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose the quick view of that note or folder, and must choose it again if you add the widget back.",
+   "You lose the quick view and must choose the note or folder again if you add the widget back."
+  ],
+  [
+   "Remove the Notes widget from Notification Center: open Notification Center, Control-click the widget, then choose Remove Widget.",
+   "Open Notification Center, Control-click the Notes widget, then choose Remove Widget."
+  ],
+  [
+   "The note or folder no longer shows in Notification Center.",
+   "The note or folder no longer shows there."
+  ],
+  [
+   "Notes widgets on the desktop and in Notification Center would probably stop updating or show no content.",
+   "Notes widgets would probably stop updating or show no content."
+  ],
+  [
+   "Apple's own page on the Folder and Note widgets. It does not name the process.",
+   "Apple's page on the Folder and Note widgets; does not name the process."
+  ],
+  [
+   "Explains when the system wakes any widget extension and how it limits reloads. It does not name this process.",
+   "Explains when the system wakes widget extensions and how it limits reloads; does not name this process."
+  ]
+ ]
+}

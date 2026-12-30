@@ -1,0 +1,17 @@
+{
+ "slug": "cdsanddvdssettingsintents",
+ "pairs": [
+  [
+   "Probably makes the CDs & DVDs settings available as App Intents actions, so system features such as Siri, Spotlight or Shortcuts can use them.",
+   "Probably offers the CDs & DVDs settings as App Intents actions for system features such as Siri, Spotlight or Shortcuts."
+  ],
+  [
+   "It is a sandboxed app extension in the system ExtensionKit folder, and it links Apple's AppIntents framework. Its signing identifier places it with the CD and DVD settings. It also links IOKit, possibly to check for an optical drive, but no source confirms this. No public description of this process was found.",
+   "This sandboxed app extension in the system ExtensionKit folder links Apple's AppIntents framework and IOKit, the latter possibly to check for an optical drive, though no source confirms this. No public description of this process was found."
+  ],
+  [
+   "Probably only the App Intents actions for CDs & DVDs settings. No source describes the effect.",
+   "Probably only these App Intents actions; no source describes the effect."
+  ]
+ ]
+}

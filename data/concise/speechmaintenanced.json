@@ -1,0 +1,25 @@
+{
+ "slug": "speechmaintenanced",
+ "pairs": [
+  [
+   "Probably does background upkeep for Apple's on-device speech recognition, which Siri and Dictation use. Apple does not document it.",
+   "Probably does background upkeep for Apple's on-device speech recognition, used by Siri and Dictation; Apple does not document it."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It ships inside Apple's private CoreEmbeddedSpeechRecognition framework and links Apple's Speech and SpeechEngine frameworks. Its entitlements cover assistant settings, downloadable system assets, the model catalog and scheduled background activity. No public source found explains its exact tasks.",
+   "This per-user launchd agent ships inside Apple's private CoreEmbeddedSpeechRecognition framework and links the Speech and SpeechEngine frameworks. Its entitlements cover assistant settings, downloadable system assets, the model catalog and scheduled background activity."
+  ],
+  [
+   "Dictation may stop working. One script author lists this process with corespeechd and DictationIM as parts of Dictation lost when all are disabled. The effect of stopping this process alone is not described.",
+   "Dictation may stop working: one script author lists this process with corespeechd and DictationIM as parts of Dictation lost when all are disabled. The effect of stopping it alone is not described."
+  ],
+  [
+   "Shows what a macOS 27.3 user lost after disabling the Siri and Dictation services as a group.",
+   "What a macOS 27.3 user lost after disabling the Siri and Dictation services as a group."
+  ],
+  [
+   "A service-disabling script that deliberately leaves this process alone. Its author groups it with speech synthesis and voice and Dictation asset installers.",
+   "A service-disabling script that deliberately leaves this process alone, grouping it with speech synthesis and voice and Dictation asset installers."
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "metrickitd",
+ "pairs": [
+  [
+   "The man page is dated October 29, 2018. Apple lists the MetricKit framework for macOS 12 and later. Sentry's documentation says metric payloads on macOS are delivered only from macOS 26, to apps built with Xcode 26 or later.",
+   "The man page is dated October 29, 2018. Apple lists MetricKit for macOS 12 and later, but Sentry's documentation says macOS delivers metric payloads only from macOS 26, to apps built with Xcode 26 or later."
+  ],
+  [
+   "For developers: a gap in metric reports is not proof of a fault. Apple says metric reports come at most once per day, and an Apple engineer describes the background activity behind delivery as best effort.",
+   "For developers: a gap in metric reports is not proof of a fault, as an Apple engineer describes the background activity behind delivery as best effort."
+  ],
+  [
+   "A maintenance-priority background activity in its launchd job. The job requires the screen to be asleep and allows battery power.",
+   "A maintenance-priority background activity in its launchd job, which requires the screen to be asleep and allows battery power."
+  ],
+  [
+   "Relaunch of a MetricKit app after it crashed. The diagnostic report is delivered promptly after the relaunch.",
+   "Relaunch of a MetricKit app after a crash, which promptly delivers the diagnostic report."
+  ],
+  [
+   "For developers whose app gets no reports: make a test build crash, then relaunch it. A diagnostic report should arrive promptly if the basic setup works.",
+   "For developers whose app gets no reports: crash a test build, then relaunch it. A diagnostic report should arrive promptly if the basic setup works."
+  ],
+  [
+   "The crash loses unsaved data in the test app. It does not prove that daily metric reports will arrive.",
+   "Loses unsaved data in the test app; does not prove daily metric reports will arrive."
+  ],
+  [
+   "Apps that use MetricKit would probably stop receiving metric and diagnostic reports.",
+   "Apps using MetricKit would probably stop receiving metric and diagnostic reports."
+  ],
+  [
+   "Lists the macOS and Xcode versions an app needs to receive MetricKit metric reports.",
+   "Lists macOS and Xcode versions required for MetricKit metric reports."
+  ]
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "slug": "authtrampoline",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts other programs as root on behalf of an app or script, after authorization. Developers report that AppleScript commands run \"with administrator privileges\" go through it.",
+ "summary_basis": "reported",
+ "role": "It is a root daemon that launchd starts. Apple's Security source code shows an internal function that connects to the com.apple.security.authtrampoline service and asks it to create a process. It is separate from /usr/libexec/security_authtrampoline, the older helper that the same source runs directly for the public, deprecated AuthorizationExecuteWithPrivileges call. Detection rules that name security_authtrampoline may therefore not match this process.",
+ "features": [
+  "AppleScript and osascript commands run \"with administrator privileges\"",
+  "Administrator password prompts from apps and scripts that use this route"
+ ],
+ "busy": [],
+ "normal": "Developers report that it runs as a launchd daemon with parent process 1, and that commands started through osascript with administrator privileges show it as their responsible process.",
+ "fixes": [
+  {
+   "step": "For developers: if a root command started through osascript fails with \"Operation not permitted\" on a removable disk, run the helper as the user and open the raw disk with Apple's authopen tool.",
+   "risk": "Needs a code change, and still asks for a password. Raw disk writes to the wrong device destroy data.",
+   "basis": "reported",
+   "source_url": "https://github.com/pcavadas/tmp-nam/pull/13"
+  },
+  {
+   "step": "For developers: look in the unified log for tccd refusals that name authtrampoline. They show that privacy permissions, not root rights, blocked the command.",
+   "risk": "None. This only reads logs.",
+   "basis": "reported",
+   "source_url": "https://github.com/pcavadas/tmp-nam/pull/13"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Requests to start a root process through this service return an error. In Apple's source, this route does not fall back to the older helper.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_authorization/lib/trampolineClient.cpp"
+  },
+  {
+   "what": "AppleScript commands that use \"with administrator privileges\" would probably fail, because developers report that they use this service.",
+   "basis": "inferred",
+   "source_url": "https://github.com/qwts/managed-machine/pull/208"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/pcavadas/tmp-nam/pull/13",
+   "title": "fix(sdcard): write macOS cards through authopen",
+   "site": "GitHub",
+   "date": "2026-10-05",
+   "adds": "Shows log evidence of removable disk access being refused, and a fix tested on macOS 12.7.6 and 26.7.1.",
+   "quote": "On macOS that hands the command to the `authtrampoline` launch daemon, which becomes its responsible process.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/qwts/managed-machine/pull/208",
+   "title": "fix(elevate): run approved plans via caller-tree sudo handoff for macOS App Management TCC",
+   "site": "GitHub",
+   "date": "2026-10-14",
+   "adds": "Explains why root commands started this way can be denied changes to apps in the Applications folder.",
+   "quote": "spawns root commands through the launchd daemon com.apple.security.authtrampoline (parent PID 1)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_authorization/lib/trampolineClient.cpp",
+   "title": "trampolineClient.cpp",
+   "site": "GitHub (Apple open source)",
+   "date": null,
+   "adds": "Apple's client code for both routes: this daemon and the older security_authtrampoline helper.",
+   "quote": "xpc_connection_create_mach_service(\"com.apple.security.authtrampoline\", NULL, XPC_CONNECTION_MACH_SERVICE_PRIVILEGED);",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

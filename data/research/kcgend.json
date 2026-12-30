@@ -1,0 +1,35 @@
+{
+ "slug": "kcgend",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps build or install macOS kernel collections, the files that hold the kernel and its extensions for startup. Apple does not describe it.",
+ "summary_basis": "inferred",
+ "role": "launchd starts it as root when its job loads, and the job offers no Mach services. Its entitlements name kernel collection building, boot policy, system NVRAM, the boot device, FileVault keys and the Preboot volume. That set suggests work on startup files, but no source found confirms what it does or when. Apple's kernelmanagerd man page covers the auxiliary kext collection and does not mention kcgend.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "A March 2024 test of launchd daemons around macOS 14.4 already lists com.apple.kcgend. On that Mac, launchctl could not find the service in the system domain.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.kevinmcox.com/2024/03/changes-to-launchctl-kickstart-in-macos-14-4/",
+   "title": "Changes to launchctl kickstart in macOS 14.4",
+   "site": "kevinmcox.com",
+   "date": "2024-03",
+   "adds": "Shows the launchctl kickstart result for this job among many Apple daemons. It does not explain the process.",
+   "quote": "Could not find service \"com.apple.kcgend\" in domain for system",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

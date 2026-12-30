@@ -1,0 +1,165 @@
+{
+ "slug": "airportd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the Mac's Wi-Fi interfaces. It handles network scans and answers Wi-Fi requests from apps and other parts of macOS.",
+ "summary_basis": "documented",
+ "role": "Apple's manual page calls it the airport daemon and says not to run it directly. launchd keeps it running as root. Its launchd job registers the CoreWLAN and CoreWiFi services, so apps that use those frameworks reach Wi-Fi through it. Published logs show it receiving scan and transmit rate requests, and recording which process sent each one.",
+ "features": [
+  "Wi-Fi",
+  "Wi-Fi settings in System Settings",
+  "Wi-Fi status menu in the menu bar",
+  "Apps that show Wi-Fi name, signal or speed"
+ ],
+ "busy": [
+  {
+   "trigger": "The Stats menu bar app on macOS 27. Users logged about 13,700 rejected connections per second in airportd. Reports continued in December 2026 with Stats 3.1.5.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/3629"
+  },
+  {
+   "trigger": "OrbStack with network_bridge on. One user on macOS 26.4.1 saw about 100% CPU while airportd kept listing bridge interfaces.",
+   "basis": "reported",
+   "source_url": "https://github.com/orbstack/orbstack/issues/2461"
+  },
+  {
+   "trigger": "A live scan started by system_profiler SPAirPortDataType. One user measured about 7.6 seconds over 97 channels, with packet loss during calls.",
+   "basis": "reported",
+   "source_url": "https://github.com/pokowaka/stats/issues/1"
+  },
+  {
+   "trigger": "Repeated network configuration changes. One user on macOS 15.7.7 traced airportd CPU spikes to a DNS option in wg-quick, a WireGuard tool.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/3536"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Stats is running on macOS 27, quit it and see whether airportd calms down. Users report that quitting and reopening Stats ends the loop.",
+   "risk": "You lose the Stats readings while it is closed. The loop can come back after you reopen it.",
+   "basis": "reported",
+   "source_url": "https://github.com/exelban/stats/issues/3629"
+  },
+  {
+   "step": "If OrbStack is installed, run: orb config set network_bridge false. Then run orb stop and orb start.",
+   "risk": "Running containers stop. Direct access to container IP addresses, and container domains that need it, stop working. Localhost port forwarding still works.",
+   "basis": "reported",
+   "source_url": "https://github.com/orbstack/orbstack/issues/2461"
+  },
+  {
+   "step": "Look in the system log for airportd lines that say \"SCAN request received from pid\". They name the process that asked for the scan.",
+   "risk": "Reading the log changes nothing. The log can contain private details, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://github.com/pokowaka/stats/issues/1"
+  }
+ ],
+ "setting": "System Settings > Wi-Fi, then turn Wi-Fi off. This turns off Wi-Fi itself. launchd is set to keep airportd running.",
+ "breaks": [
+  {
+   "what": "Probably Wi-Fi scanning, joining and network changes, because airportd manages the wireless interfaces.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably Wi-Fi details in apps that use CoreWLAN, because airportd registers the CoreWLAN service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.wifi.known-networks.plist",
+   "note": "Known Wi-Fi networks on macOS 11 and later, with security type, timestamps and auto-join state. The source does not say which process writes it.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/network-wifi/"
+  },
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.airport.preferences.plist",
+   "note": "Remembered networks, last connection and security type. The source does not say which process writes it.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/network-wifi/"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "RequireAdminForAirPortNetworkChange (com.apple.MCX)",
+   "effect": "By its name, requires an administrator to switch Wi-Fi networks. Apple's page lists the key in an example without describing it.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/wifimanagedsettings.md"
+  },
+  {
+   "key": "RequireAdminToTurnAirPortOnOff (com.apple.MCX)",
+   "effect": "By its name, requires an administrator to turn Wi-Fi on or off. Apple's page lists the key in an example without describing it.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/wifimanagedsettings.md"
+  }
+ ],
+ "history": "The airportd manual page that ships with macOS 27.3 still carries the date July 5, 2006.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/exelban/stats/issues/3629",
+   "title": "[Network] Stats drives airportd into a ~13,700/s XPC rejection loop on macOS 27 (Network module disabled)",
+   "site": "GitHub",
+   "date": "2026-09-20",
+   "adds": "Log lines, affected macOS and Stats versions, and several users testing the cause.",
+   "quote": "airportd[683] (libxpc.dylib) Peer connection was rejected by the listener (xpc_connection_cancel())",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/orbstack/orbstack/issues/2461",
+   "title": "`network_bridge=true` creates macOS bridge interfaces that trigger sustained `airportd` high CPU via Apple SystemConfiguration/IOKit",
+   "site": "GitHub",
+   "date": "2026-05-12",
+   "adds": "Process samples that show where airportd spends its time, plus a workaround and its cost.",
+   "quote": "`network_bridge=true` creates macOS bridge interfaces that trigger sustained `airportd` high CPU",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/pokowaka/stats/issues/1",
+   "title": "[Bug] system_profiler SPAirPortDataType fallback triggers 7.6s 97-channel active Wi-Fi scans (causing WebRTC packet loss & 5s timeouts) and always returns <redacted>",
+   "site": "GitHub",
+   "date": "2026-09-29",
+   "adds": "Shows how one command makes airportd run a full live scan, with timings per band.",
+   "quote": "airportd: SCAN request received from pid 83169 (system_profiler) with priority=2",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/exelban/stats/issues/3536",
+   "title": "[Network] Stats polls airportd 3x per sec for GET TX RATE in background",
+   "site": "GitHub",
+   "date": "2026-08-14",
+   "adds": "The reporter first blamed Stats, then traced the spikes to a wg-quick DNS option.",
+   "quote": "Nevermind, the airportd CPU spikes are due to a kSCDynamicStoreDomainSetup storm caused by a DNS option in wg-quick.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/773863",
+   "title": "[MacOS] regular disconnections in enterprise network",
+   "site": "Apple Developer Forums",
+   "date": "2025-02",
+   "adds": "Log lines that show airportd contacting the Wi-Fi analytics daemon around disconnections. No fix.",
+   "quote": "the process is being spawned by `launchd` on `airportd` request:",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

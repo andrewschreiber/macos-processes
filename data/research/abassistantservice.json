@@ -1,0 +1,23 @@
+{
+ "slug": "abassistantservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a background helper for contacts data, used by Apple's older AddressBook framework. Apple does not document what it does.",
+ "summary_basis": "inferred",
+ "role": "It is a helper app inside Apple's AddressBook framework. launchd defines it as an agent that runs as the logged-in user and offers the Mach service com.apple.AddressBook.AssistantService, so other processes can contact it. It links Core Data and holds a private Apple entitlement for privacy-protected access (com.apple.private.tcc.allow). No source found says which apps call it or what work it does for them.",
+ "features": [
+  "Contacts"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It is not new. A May 2020 post on the macosx.com forum lists ABAssistantService.app inside AddressBook.framework on a Mac that the poster says ran El Capitan.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

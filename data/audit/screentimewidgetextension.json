@@ -1,0 +1,22 @@
+{
+ "slug": "screentimewidgetextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Remove the Screen Time widget. In Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. Risk: You lose the usage view at a glance. Whether this stops the process is not confirmed.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "supported",
+   "why": "The page's removal steps match: in Notification Center, Control-click the widget and choose Remove Widget; on the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. The page covers widgets in general and does not name Screen Time, but the claim is marked inferred and says the effect on the process is not confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

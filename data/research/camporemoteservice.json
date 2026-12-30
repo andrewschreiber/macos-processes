@@ -1,0 +1,143 @@
+{
+ "slug": "camporemoteservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Draws parts of the Siri AI interface inside other apps, such as the Ask Siri field in a context menu. The Write with Siri hover prompt also connects to it.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside Apple's private CampoUIServices framework. A TextMate crash report says it draws the Ask Siri field through ViewBridge, the system that shows one process's view inside another app. A cmux log shows apps opening a connection to it when the pointer hovers over text. Its entitlements cover text composition, contacts and calendars, but no source found explains how it uses that access.",
+ "features": [
+  "Siri AI",
+  "Write with Siri",
+  "Writing Tools",
+  "Ask Siri in context menus"
+ ],
+ "busy": [
+  {
+   "trigger": "Moving the pointer over text. One developer's log shows a new connection to this service on each hover.",
+   "basis": "reported",
+   "source_url": "https://github.com/manaflow-ai/cmux/issues/87041"
+  },
+  {
+   "trigger": "Right-clicking selected text to use Ask Siri. The field in that menu is drawn by this process.",
+   "basis": "reported",
+   "source_url": "https://github.com/textmatelives/textmate/issues/94"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a Tauri or tao based app crashes on hover with NSCampoLightweightUIController in the log, update that app. VelaTerm fixed it in 0.3.7 by moving to tao 0.37.3.",
+   "risk": "The update only helps that app. The AppKit exception can still occur, but it no longer aborts the app.",
+   "basis": "reported",
+   "source_url": "https://github.com/vlinx-io/VelaTerm/issues/187"
+  },
+  {
+   "step": "App developers: use a WKWebView subclass that answers NO to allowsWritingToolsAffordance. In one project's test, writingToolsBehavior = none did not suppress the button.",
+   "risk": "Users of that app lose the Siri button in its web views. It was tested by one project on macOS 27.0.",
+   "basis": "reported",
+   "source_url": "https://github.com/diffplug/dormouse/pull/825"
+  }
+ ],
+ "setting": "System Settings > Siri > Turn Off Siri. To keep Siri without Siri AI, click Turn On Siri, then select Use Siri Classic. No source confirms that either choice stops this process.",
+ "breaks": [
+  {
+   "what": "The Ask Siri field in the context menu for selected text would probably not appear.",
+   "basis": "inferred",
+   "source_url": "https://github.com/textmatelives/textmate/issues/94"
+  },
+  {
+   "what": "The Write with Siri prompt that appears on hover would probably not work.",
+   "basis": "inferred",
+   "source_url": "https://github.com/manaflow-ai/cmux/issues/87041"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "AllowSiriAI (com.apple.configuration.siri.settings)",
+   "effect": "If false, disables the features specific to Siri AI. Available from macOS 27.0. Apple does not mention this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "Enabled (com.apple.configuration.siri.settings)",
+   "effect": "If false, disables Siri. Available from macOS 26.4. Apple does not mention this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml"
+  },
+  {
+   "key": "AllowWritingTools (com.apple.configuration.intelligence.settings)",
+   "effect": "If false, disables Writing Tools. Available from macOS 26.4 on supervised devices. Apple does not mention this process.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/intelligence.settings.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/manaflow-ai/cmux/issues/87041",
+   "title": "Crash on mouse hover on macOS 27: Writing Tools (NSCampoLightweightUIController.m:1429) exception escapes sendEvent:",
+   "site": "GitHub (manaflow-ai/cmux)",
+   "date": "2026-12-19",
+   "adds": "Log lines and stack frames that link hover connections to this service with app crashes, plus other affected apps.",
+   "quote": "Each hover opens an XPC connection to `com.apple.CampoRemoteService`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/textmatelives/textmate/issues/94",
+   "title": "Right-click \"Ask Siri\" aborts on an unsatisfiable layout constraint",
+   "site": "GitHub (textmatelives/textmate)",
+   "date": "2026-09-29",
+   "adds": "Reproducible crash with a crash report. Explains the service's part in the Ask Siri menu field.",
+   "quote": "The XPC voucher on that call is `CampoRemoteService`.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/heraisys-sas/reprise-harness/issues/395",
+   "title": "Exploration : Siri AI (macOS 27) comme canal de Reprise, sans accessibilité",
+   "site": "GitHub (heraisys-sas/reprise-harness)",
+   "date": "2026-12-08",
+   "adds": "French research notes on the Siri AI app, its launch agent, private frameworks and link to this service.",
+   "quote": "`com.apple.CampoRemoteService` (XPC via CampoServices, retry codé : « connection unavailable (attempt %lu/%lu) »)",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/vlinx-io/VelaTerm/issues/187",
+   "title": "[BUG] macOS 27.0.1 crash (SIGABRT) when Writing Tools CampoLightweightUI NSException hits TaoApp::sendEvent: nounwind",
+   "site": "GitHub (vlinx-io/VelaTerm)",
+   "date": "2026-11-19",
+   "adds": "Explains why Rust based apps abort on the related hover exception, and which update fixed it.",
+   "quote": "Tearing down remote view connection if it existed.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/diffplug/dormouse/pull/825",
+   "title": "Keep macOS's Siri affordance off Dormouse's webviews",
+   "site": "GitHub (diffplug/dormouse)",
+   "date": "2026-09-28",
+   "adds": "Measured which developer settings suppress the Siri button in web views and which do not.",
+   "quote": "macOS 27 shows a Siri button, AppKit's Writing Tools affordance, whenever an editable field's caret sits still.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

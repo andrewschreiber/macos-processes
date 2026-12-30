@@ -1,0 +1,48 @@
+{
+ "slug": "bootinstalld",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "The Mac starts up and system-provided installer packages are waiting to be installed.",
+   "url": "https://www.unix.com/man-page/mojave/8/bootinstalld/",
+   "verdict": "supported",
+   "why": "The man page describes a boot-time installation daemon that installs system-provided installer packages at startup, together with system_installd and softwareupdated.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/install/boot-install.db: State file for the boot-time installation mechanism.",
+   "url": "https://www.unix.com/man-page/mojave/8/bootinstalld/",
+   "verdict": "supported",
+   "why": "The FILES section lists /private/var/install/boot-install.db as the state file for the boot-time installation mechanism.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Was ist bootinstalld und warum läuft dieser Prozess auf meinem Mac?\" (2024-10-10) is about this process (score 2/2). German explainer for Mac users who noticed the process in Activity Monitor. It says the process is not malware. Quote: Ein manueller Start oder manuelle Veränderungen an bootinstalld werden nicht empfohlen.",
+   "url": "https://www.sir-apfelot.de/was-ist-bootinstalld-und-warum-laeuft-dieser-prozess-auf-meinem-mac-62972/",
+   "verdict": "supported",
+   "why": "The German article is dated October 10, 2024 and is entirely about bootinstalld. It contains the exact quote, says there is no need to fear malware, and refers to Activity Monitor.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

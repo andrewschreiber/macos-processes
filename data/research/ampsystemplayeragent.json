@@ -1,0 +1,50 @@
+{
+ "slug": "ampsystemplayeragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages the MediaPlayer system player, a per-user service. Apple describes the system player as the way other apps play music by controlling the Music app.",
+ "summary_basis": "documented",
+ "role": "Its man page calls it the agent for the MediaPlayer system player. launchd runs it as the logged-in user, and it offers two Mach services: com.apple.amp.SystemPlayer and com.apple.Music.MPMusicPlayerControllerInternal. Apple's developer pages list the system music player for Mac Catalyst apps, and it shares the Music app's playback state, repeat mode and shuffle mode. The agent is sandboxed, with read-only access to the Music folder and permission to make outgoing network connections.",
+ "features": [
+  "Music app",
+  "Mac Catalyst apps that control playback in the Music app"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app uses the system music player to read or control playback in the Music app.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps that play music through the system music player would probably lose control of the Music app.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller.md"
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. No source found says which servers it contacts or why.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.real-world-systems.com/docs/launchctl.pc.html",
+   "title": "launchctl.pc",
+   "site": "real-world-systems.com",
+   "date": null,
+   "adds": "Shows an older launchd job for the agent, including its Adaptive process type and EnablePressuredExit setting.",
+   "quote": "\"/System/Library/LaunchAgents/com.apple.AMPSystemPlayerAgent.plist\"",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

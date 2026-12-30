@@ -1,0 +1,29 @@
+{
+ "slug": "screentimewidgetextension",
+ "pairs": [
+  [
+   "Probably supplies the Screen Time widgets that show app and device usage in Notification Center and on the desktop.",
+   "Probably supplies the Screen Time widgets for app and device usage in Notification Center and on the desktop."
+  ],
+  [
+   "It is an app extension inside Apple's Screen Time app in CoreServices, and it links WidgetKit, SwiftUI and Charts. Its entitlements cover Screen Time data, usage tracking and Family Sharing information. Apple's guide says a Screen Time widget can show your own usage or a child's, and that clicking it opens the app usage view in Screen Time settings. No launchd job was found for it.",
+   "This extension inside Apple's Screen Time app in CoreServices links WidgetKit, SwiftUI and Charts, with entitlements for Screen Time data, usage tracking and Family Sharing information; no launchd job was found. Apple's guide says a widget can show your own usage or a child's, and clicking it opens the app usage view in Screen Time settings."
+  ],
+  [
+   "To stop usage tracking for yourself: System Settings > Screen Time > App & Website Activity, then turn it off. This turns off the tracking, not only the widget.",
+   "To stop all usage tracking for yourself, not only the widget, turn off System Settings > Screen Time > App & Website Activity."
+  ],
+  [
+   "Remove the Screen Time widget. In Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button.",
+   "In Notification Center, Control-click the Screen Time widget and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button."
+  ],
+  [
+   "You lose the usage view at a glance. Whether this stops the process is not confirmed.",
+   "You lose the at-a-glance usage view; not confirmed to stop the process."
+  ],
+  [
+   "Screen Time widgets would probably stop updating or appear blank.",
+   "Screen Time widgets would probably stop updating or go blank."
+  ]
+ ]
+}

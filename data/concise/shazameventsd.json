@@ -1,0 +1,29 @@
+{
+ "slug": "shazameventsd",
+ "pairs": [
+  [
+   "Apple's background process that manages Shazam Events services, according to its man page. Apple does not explain what those services are.",
+   "Manages Shazam Events services, according to its man page; Apple does not explain what those services are."
+  ],
+  [
+   "It is a launchd agent, so it runs as the logged-in user, not as root. Other processes reach it through the Mach service com.apple.shazameventsd. The man page says that users cannot use it directly. Its entitlements allow outgoing network connections and include private access to Apple's media services, which suggests that it exchanges data with Apple's servers.",
+   "It is a launchd agent that runs as the logged-in user, reached through the Mach service com.apple.shazameventsd; the man page says users cannot use it directly. Its entitlements include private access to Apple's media services, which suggests that it exchanges data with Apple's servers."
+  ],
+  [
+   "The third-party mac-os-debloat project lists its launchd job in a release about services that macOS 27 has and macOS 26 does not. Apple has not confirmed this. The man page is dated November 9, 2020.",
+   "The third-party mac-os-debloat project lists its launchd job among services that macOS 27 has and macOS 26 does not; Apple has not confirmed this. The man page is dated November 9, 2020."
+  ],
+  [
+   "It holds the entitlement for outgoing network connections. One firewall project's log shows it asking for apple-relay.cloudflare.com three times from November 6, 2026. The project calls that host a relay. The purpose of the connections is not known.",
+   "Its entitlements allow outgoing connections. One firewall project's log shows it asking for apple-relay.cloudflare.com, which the project calls a relay, three times from November 6, 2026. The purpose is not known."
+  ],
+  [
+   "Firewall log findings that name a host this process tried to reach.",
+   "Firewall log naming a host this process tried to reach."
+  ],
+  [
+   "Lists it among launchd jobs new in macOS 27. It does not explain the process.",
+   "Lists it among launchd jobs new in macOS 27, without explaining it."
+  ]
+ ]
+}

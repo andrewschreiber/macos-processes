@@ -1,0 +1,33 @@
+{
+ "slug": "sirisuggestionsbookkeepingservice",
+ "pairs": [
+  [
+   "Probably keeps the stored records behind Siri's suggestions up to date. Apple does not document this process.",
+   "Probably keeps the stored records behind Siri's suggestions up to date, but Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private SiriSuggestionsSupport framework, and no launchd job was found for it. It links to the SiriSuggestions, SiriRemembers and SiriAutoComplete frameworks. Its entitlements cover Biome data, Siri inference storage and Shortcuts storage. The exact records it keeps are not publicly described.",
+   "This XPC service in Apple's private SiriSuggestionsSupport framework has no launchd job that was found, and links to the SiriSuggestions, SiriRemembers and SiriAutoComplete frameworks. Its entitlements cover Biome data, Siri inference storage and Shortcuts storage."
+  ],
+  [
+   "System Settings > Apple Intelligence & Siri (or Siri): turn off Siri. The same pane lets you choose which apps you get Siri Suggestions for. Apple does not say how either choice affects this process.",
+   "System Settings > Apple Intelligence & Siri (or Siri): turn off Siri, or choose which apps you get Siri Suggestions for. Apple does not say how either affects this process."
+  ],
+  [
+   "Its entitlements allow outgoing network connections. Which servers it contacts, if any, is not documented.",
+   "Its entitlements allow outgoing connections, but which servers it contacts, if any, is not documented."
+  ],
+  [
+   "One user saw very high CPU use from it in October 2025, apparently on macOS 26, while troubleshooting Obsidian freezes. The cause of the CPU use was not established.",
+   "One user saw very high CPU use in October 2025, apparently on macOS 26, while troubleshooting Obsidian freezes; the cause was not established."
+  ],
+  [
+   "Turn off Siri in System Settings > Apple Intelligence & Siri (or Siri). One user reported that the process went away after this.",
+   "Turn off Siri in System Settings > Apple Intelligence & Siri (or Siri); one user reported that the process then went away."
+  ],
+  [
+   "A first-hand report of high CPU use, with the wider iCloud and Obsidian troubleshooting around it.",
+   "A first-hand report of high CPU use, with wider iCloud and Obsidian troubleshooting."
+  ]
+ ]
+}

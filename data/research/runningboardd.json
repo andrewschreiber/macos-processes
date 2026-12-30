@@ -1,0 +1,158 @@
+{
+ "slug": "runningboardd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks running apps and services through \"assertions\", which are requests to keep a process in a given state. macOS uses it to launch, monitor and, for some apps, limit processes.",
+ "summary_basis": "documented",
+ "role": "It is the root daemon of the RunningBoard subsystem. LaunchServices passes app launch requests to it, and it then follows the app until it exits. Eclectic Light found that it mainly supervises ordinary Mac apps, but sets memory limits and can deny GPU access for Catalyst and iPad apps. It also sets the memory priority (Jetsam priority) of some background services, which decides what macOS quits first when memory is short.",
+ "features": [
+  "Opening and quitting apps",
+  "iPhone and iPad apps on a Mac",
+  "Mac Catalyst apps",
+  "Widgets"
+ ],
+ "busy": [
+  {
+   "trigger": "PerfPowerServices asks it about nearly every running service. One observed burst lasted several seconds and wrote over 10,000 log entries. The reason is unknown.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/"
+  },
+  {
+   "trigger": "An app launches. RunningBoard creates assertions, writes a job description and starts to monitor the app.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/"
+  },
+  {
+   "trigger": "Widget extensions and other XPC services start, update their data and are suspended again.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/"
+  }
+ ],
+ "normal": "Many log entries are normal, even during a successful app launch. Eclectic Light says high CPU use, sometimes seen together with PerfPowerServices, should settle by itself. Its name in a crash report does not by itself mean that it caused the crash.",
+ "fixes": [
+  {
+   "step": "In Activity Monitor, check whether PerfPowerServices is busy at the same time. If it is, give both time to settle.",
+   "risk": "None. This only observes the system.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/"
+  },
+  {
+   "step": "If the load continues, read the log entries of the subsystem com.apple.runningboard and look for one app or service that appears again and again. That process may be the real cause.",
+   "risk": "Reading the log changes nothing. The output is long and can contain app names.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "App launches would probably fail or stall, because LaunchServices hands launch requests to RunningBoard.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/"
+  },
+  {
+   "what": "Processes would probably no longer be kept in the state that their assertions ask for.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "It appeared in macOS 10.15 Catalina and iOS 13. Eclectic Light describes it as the replacement for the older assertiond service. Before Catalina, LaunchServices coordinated much of the app launch work.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/",
+   "title": "What does RunningBoard do? 2 Managed apps",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-15",
+   "adds": "Shows log evidence for limits on Catalyst and iPad apps, and covers the high CPU reports.",
+   "quote": "Some users have reported RunningBoard using high CPU %, sometimes associated with high levels from PerfPowerServices.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/",
+   "title": "What does RunningBoard do? 1 App launching",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-10",
+   "adds": "Follows an app launch through the log and explains entries that look alarming but are normal.",
+   "quote": "RunningBoard has come to monitor and manage the entire life cycle of apps, from launch to exit.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/31/what-does-runningboard-do-4-assertions/",
+   "title": "What does RunningBoard do? 4 Assertions",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-31",
+   "adds": "Explains how to read assertion IDs and what they do to memory priority.",
+   "quote": "Since macOS Catalina, assertions have been at the centre of RunningBoard",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/",
+   "title": "What does RunningBoard do? 5 Log insights",
+   "site": "The Eclectic Light Company",
+   "date": "2025-08-07",
+   "adds": "Gives search terms that find app launches and extension runs in the log. Useful for investigators.",
+   "quote": "RunningBoard entries can readily provide accurate waypoints for many events in the log.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/",
+   "title": "What does RunningBoard do? 3 XPC services, chronod and widget timelines",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-21",
+   "adds": "Covers its work with background services and widget updates.",
+   "quote": "RunningBoard oversees and manages resources for a great many processes",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2019/11/07/runningboard-a-new-subsystem-in-catalina-to-detect-errors/",
+   "title": "RunningBoard: a new subsystem in Catalina to detect errors",
+   "site": "The Eclectic Light Company",
+   "date": "2019-11-07",
+   "adds": "Early description of the daemon, its private frameworks and its start after boot.",
+   "quote": "This sub-system doesn't exist in Mojave, nor in iOS 12.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/06/22/whodunnit-the-housekeeper-that-killed-an-app/",
+   "title": "Whodunnit? The housekeeper that killed an app",
+   "site": "The Eclectic Light Company",
+   "date": "2022-06-22",
+   "adds": "Case study of an app that was force quit with RunningBoard named in the crash report.",
+   "quote": "the crash report mentioned OS_REASON_RUNNINGBOARD as the reason for the app's termination.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  }
+ ]
+}

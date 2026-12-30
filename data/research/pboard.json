@@ -1,0 +1,134 @@
+{
+ "slug": "pboard",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the pasteboard server, the shared clipboard of macOS. It holds what you cut or copy and passes it to the app where you paste.",
+ "summary_basis": "documented",
+ "role": "Apps reach it through the NSPasteboard class and exchange XPC messages with it. It manages several pasteboards, including the general one for copy and paste and separate ones for drag and drop and for find text. An app can promise data in a format and supply it only when another app asks for it. launchd runs it as an agent for the logged-in user, and its man page says users should not run it manually.",
+ "features": [
+  "Copy and paste",
+  "Drag and drop",
+  "Services menu",
+  "Universal Clipboard"
+ ],
+ "busy": [
+  {
+   "trigger": "Copying on a nearby iOS device. Two users of the macOS Sierra betas in 2016 saw pboard take all CPU after this. The thread gives no cause.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/51870"
+  },
+  {
+   "trigger": "Probably copying very large items, because the pasteboard server keeps copied data in its own memory, outside the apps.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/PasteboardGuide106/Articles/pbConcepts.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "First try Copy and Paste from the Edit menu. If the menu works and the keys do not, look for a shortcut conflict or a keyboard problem, not a pboard problem.",
+   "risk": "None known. It only tells you where the problem is.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/?p=71249"
+  },
+  {
+   "step": "If copy and paste is stuck in all apps, quit the affected apps, then run killall pboard in Terminal or force quit pboard in Activity Monitor. Then reopen the app and test.",
+   "risk": "Expect to lose what is on the clipboard. Results are mixed: some readers say it worked, others say it did not or that the problem came back. Two Sierra beta users said the clipboard misbehaved afterward.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/?p=71249"
+  },
+  {
+   "step": "If the trouble starts when you copy on another Apple device, turn off Handoff on the Mac as a test. Universal Clipboard needs Handoff.",
+   "risk": "Handoff and Universal Clipboard stop working on this Mac until you turn it on again.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/102430"
+  }
+ ],
+ "setting": "No switch for copy and paste itself. To stop only Universal Clipboard, turn off \"Allow Handoff between this Mac and your iCloud devices\" in System Settings > General > AirDrop & Handoff (AirDrop & Continuity in newer versions). This also turns off Handoff.",
+ "breaks": [
+  {
+   "what": "Cut, copy and paste, within and between apps. NSPasteboard is the only way for apps to reach the pasteboard server.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/appkit/nspasteboard.md"
+  },
+  {
+   "what": "Drag and drop and data exchange with Services menu items, which also use pasteboards.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/appkit/nspasteboard.md"
+  },
+  {
+   "what": "Probably Universal Clipboard on this Mac, because it works through the general pasteboard.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/appkit/nspasteboard.md"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated July 1, 2005. Apple says the general pasteboard takes part in Universal Clipboard since macOS 10.12.",
+ "cves": [
+  {
+   "id": "CVE-2026-84569",
+   "component": "Foundation",
+   "impact": "An app may be able to access sensitive user data. Apple added sandbox restrictions on the system pasteboards. The entry does not name pboard, which is the process that manages those pasteboards.",
+   "fixed_in": "macOS Golden Gate 27",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/149035"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2020/05/12/cut-copy-paste-inside-the-pasteboard-clipboard/",
+   "title": "Cut-Copy-Paste: Inside the Pasteboard/Clipboard",
+   "site": "The Eclectic Light Company",
+   "date": "2020-05-12",
+   "adds": "Follows a copy and a paste through the log, and lists the requests that pboard supports.",
+   "quote": "It’s all run by a tiny background service or daemon /usr/libexec/pboard, with which each app communicates using XPC messages.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/PasteboardGuide106/Articles/pbConcepts.html",
+   "title": "Pasteboard Concepts",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Apple's explanation of named pasteboards, promised data and memory. This old guide calls the server process pbs.",
+   "quote": "The pasteboard server maintains an arbitrary number of individual pasteboards to distinguish among several concurrent data transfers.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/?p=71249",
+   "title": "Copy Paste Not Working on Mac? Here’s How to Fix a Stuck Clipboard",
+   "site": "OSXDaily",
+   "date": "2018-02-02",
+   "adds": "Steps for restarting pboard, with years of reader comments on when it helped and when it did not.",
+   "quote": "Force quitting pboard in Activity Monitor worked for me.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/51870",
+   "title": "pboard taking all CPU on Beta 2",
+   "site": "Apple Developer Forums",
+   "date": "2016-07",
+   "adds": "Two users link the CPU spike to copying on an iOS 10 device. No reply from Apple.",
+   "quote": "Anybody else experiencing strange pboard service suddenly spiking to take all CPU? Mine does not stop without a force quit.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

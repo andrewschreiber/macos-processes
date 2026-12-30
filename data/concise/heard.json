@@ -1,0 +1,77 @@
+{
+ "slug": "heard",
+ "pairs": [
+  [
+   "Apple's hearing accessibility agent. User reports and scripts tie it to Background Sounds, and its entitlements suggest that it also supports Bluetooth hearing devices.",
+   "Apple's hearing accessibility agent, tied by user reports and scripts to Background Sounds; entitlements suggest Bluetooth hearing device support too."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, from the private HearingCore framework. Community scripts change the Background Sounds preference and then signal heard to reload it. Its Bluetooth, audio accessory and HearingModeService entitlements suggest work with hearing aids and AirPods. One of its Mach service names refers to sound detection notifications, but no source found explains what it does with them on a Mac.",
+   "It is a per-user launchd agent from the private HearingCore framework, and its Bluetooth, audio accessory and HearingModeService entitlements suggest work with hearing aids and AirPods. One Mach service name refers to sound detection notifications, but no source found explains its use on a Mac."
+  ],
+  [
+   "A missing heard process is not by itself a fault. A Raycast extension fix notes that it can already have exited right after Background Sounds is turned off.",
+   "A missing heard is not by itself a fault: a Raycast extension fix notes that it can already have exited right after Background Sounds is turned off."
+  ],
+  [
+   "For Background Sounds only: System Settings > Accessibility > Audio > Background sounds. No supported switch for heard as a whole was found.",
+   "System Settings > Accessibility > Audio > Background sounds controls that feature only. No supported switch for all of heard was found."
+  ],
+  [
+   "No source describes its traffic. Its entitlements allow Apple push notifications, iCloud (CloudKit) and Apple device-to-device messaging, so it can probably sync or relay hearing data between a user's devices.",
+   "No source describes its traffic. Entitlements for Apple push notifications, iCloud (CloudKit) and Apple device-to-device messaging mean it can probably sync or relay hearing data between a user's devices."
+  ],
+  [
+   "On modified iOS-based firmware with the Bluetooth audio accessory service removed, heard retried a missing service without pause. With launchd it used about two cores. The report does not cover standard Macs.",
+   "On modified iOS-based firmware without the Bluetooth audio accessory service, heard retried it without pause, using about two cores with launchd. The report does not cover standard Macs."
+  ],
+  [
+   "Ambient sound stops. Other hearing features keep their own settings, so heard may still run.",
+   "Ambient sound stops, but heard may still run for other hearing features."
+  ],
+  [
+   "If a paired hearing device misbehaves, open System Settings > Accessibility > Hearing Devices, click Forget this device, then pair it again.",
+   "If a paired hearing device misbehaves, click Forget this device in System Settings > Accessibility > Hearing Devices, then pair it again."
+  ],
+  [
+   "The device stays disconnected from the Mac until you pair it again. The link between this problem and heard is inferred.",
+   "The device stays disconnected until paired again. The link to heard is inferred."
+  ],
+  [
+   "Background Sounds changes made by scripts may not take effect, because those scripts rely on heard to reload the setting.",
+   "Background Sounds changes made by scripts may not take effect, because the scripts need heard to reload the setting."
+  ],
+  [
+   "Probably the connection to, and controls for, paired Made for iPhone hearing devices.",
+   "Probably the connection to and controls for paired Made for iPhone hearing devices."
+  ],
+  [
+   "Holds the Background Sounds on or off state. Community scripts write it and then signal heard to reload.",
+   "Holds the Background Sounds on or off state. Community scripts write it, then signal heard to reload."
+  ],
+  [
+   "The launchd job definition, as given in a community list of launchd services.",
+   "The launchd job definition, per a community list of launchd services."
+  ],
+  [
+   "Users trace heard on a Mac to Background Sounds and show a log filter for the com.apple.Hearing subsystem.",
+   "Users trace heard to Background Sounds and show a log filter for the com.apple.Hearing subsystem."
+  ],
+  [
+   "Explains why a Background Sounds toggle showed an error when heard was not running, although the setting was saved.",
+   "Explains why a Background Sounds toggle showed an error when heard was not running, though the setting was saved."
+  ],
+  [
+   "iOS logs show heard tracking calls for Background Sounds and shutting itself down when not needed.",
+   "iOS logs show heard tracking calls for Background Sounds and shutting down when not needed."
+  ],
+  [
+   "Shows the dependency on audioaccessoryd and the retry loop when it is removed. Modified firmware, not a standard Mac.",
+   "Shows the audioaccessoryd dependency and the retry loop without it, on modified firmware, not a standard Mac."
+  ],
+  [
+   "Script that shows the preference keys behind Background Sounds and the signal sent to heard.",
+   "Script showing the Background Sounds preference keys and the signal sent to heard."
+  ]
+ ]
+}

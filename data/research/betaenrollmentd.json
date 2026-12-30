@@ -1,0 +1,58 @@
+{
+ "slug": "betaenrollmentd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Reads and sets whether this Mac is enrolled in an Apple beta software program. It is a background daemon for Apple's Seeding framework.",
+ "summary_basis": "documented",
+ "role": "It runs as root and offers a Mach service named com.apple.seeding.enrollment-helper, through which other software can reach it. Its entitlements cover software update preferences, software update assets and outgoing network connections. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Beta updates in Software Update settings",
+  "Apple Beta Software Program",
+  "AppleSeed for IT"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably active when someone turns beta updates on or off, or picks another beta program.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably active when a device management service enrolls the Mac in a beta program or removes it from one.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > General > Software Update > Info button next to Beta updates > Off. This stops beta updates. No source says that it stops the daemon.",
+ "breaks": [
+  {
+   "what": "Reading or changing the Mac's beta enrollment would probably fail, including the Beta updates choice in Software Update settings.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It has the entitlement for outgoing network connections. Apple says a managed device checks its beta token with the Apple Seeding Server and receives an updated software update configuration. This daemon probably takes part, but Apple does not name it there.",
+ "mdm": [
+  {
+   "key": "Beta.ProgramEnrollment (SoftwareUpdateSettings declaration)",
+   "effect": "On supervised Macs, Allowed lets users enroll in betas. AlwaysOn lets the organization offer or require programs. AlwaysOff blocks enrollment and unenrolls the Mac.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  },
+  {
+   "key": "Beta.RequireProgram (SoftwareUpdateSettings declaration)",
+   "effect": "Enrolls a supervised Mac automatically in one beta program when ProgramEnrollment is AlwaysOn. It needs a description and an organization token.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  },
+  {
+   "key": "Beta.OfferPrograms (SoftwareUpdateSettings declaration)",
+   "effect": "Lists the organization's beta programs that users can choose to join. This is the only one of the three that works on unsupervised devices.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/enrolling-a-device-in-a-beta-program.md"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

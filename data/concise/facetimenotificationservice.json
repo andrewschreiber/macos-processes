@@ -1,0 +1,21 @@
+{
+ "slug": "facetimenotificationservice",
+ "pairs": [
+  [
+   "Helps show FaceTime's incoming call notification on the Mac, according to one third-party developer project. Apple does not document this process.",
+   "Helps show FaceTime's incoming call notification, according to one third-party developer project. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private FaceTimeNotification framework. The facetime-bridge project says that on macOS 26 the incoming call card is hosted by Phone, FaceTimeNotificationExtension, FaceTimeNotificationViewBridgeService and this process. How the work is split between them is not known. It has no launchd job of its own and no entitlements.",
+   "This XPC service in Apple's private FaceTimeNotification framework has no launchd job of its own and no entitlements. The facetime-bridge project says that on macOS 26 it hosts the incoming call card with Phone, FaceTimeNotificationExtension and FaceTimeNotificationViewBridgeService, but how they split the work is not known."
+  ],
+  [
+   "System Settings > Notifications > FaceTime > turn off Allow notifications. This turns off FaceTime notifications. No source says whether it also stops this process.",
+   "System Settings > Notifications > FaceTime > turn off Allow notifications. No source says whether this also stops the process."
+  ],
+  [
+   "Notes on which processes host the incoming call card on macOS 26, and when Accessibility cannot see it.",
+   "Lists the processes that host the call card on macOS 26, and when Accessibility cannot see it."
+  ]
+ ]
+}

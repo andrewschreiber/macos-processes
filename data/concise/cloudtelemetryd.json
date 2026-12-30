@@ -1,0 +1,25 @@
+{
+ "slug": "cloudtelemetryd",
+ "pairs": [
+  [
+   "Apple's Cloud Telemetry Daemon. It handles telemetry events for the whole system in the background.",
+   "Apple's Cloud Telemetry Daemon, which handles system-wide telemetry events in the background."
+  ],
+  [
+   "launchd starts it as a system daemon that runs as root, and other processes reach it through the Mach service com.apple.cloudtelemetryd. Its man page says it has no configuration options and that users should not run it manually. Apple does not say there which events it handles or where they go. Its entitlements and linked frameworks suggest that it schedules background work, reads analytics settings and can open network connections.",
+   "launchd runs it as root, with the Mach service com.apple.cloudtelemetryd; its man page lists no configuration options, says users should not run it manually, and does not say which events it handles. Its entitlements and linked frameworks suggest that it schedules background work and reads analytics settings."
+  ],
+  [
+   "The man page in macOS 27.3 is dated February 20, 2023. A comparison of iOS 27.2 builds shows that iOS also contains a cloudtelemetryd binary.",
+   "The macOS 27.3 man page is dated February 20, 2023. A comparison of iOS 27.2 builds shows a cloudtelemetryd binary there too."
+  ],
+  [
+   "It has the entitlement for outgoing network connections and links Apple's Network framework. Its destinations are not documented. Probably it uploads telemetry to Apple.",
+   "It has the outgoing network entitlement and links Apple's Network framework. It probably uploads telemetry to Apple, but its destinations are not documented."
+  ],
+  [
+   "Shows small binary changes to the iOS copy between two 27.2 builds. It does not explain what they do.",
+   "Shows small, unexplained binary changes to the iOS copy between two 27.2 builds."
+  ]
+ ]
+}

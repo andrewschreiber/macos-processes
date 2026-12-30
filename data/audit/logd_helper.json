@@ -1,0 +1,48 @@
+{
+ "slug": "logd_helper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/var/db/uuidtext/dsc: Shared cache strings used to rebuild log messages. It belongs to the logging system. A developer's note about iOS 27 links logd and logd_helper to the shared caches behind it; not confirmed for macOS.",
+   "url": "https://github.com/x86sim/iDroid/pull/9",
+   "verdict": "supported",
+   "why": "The page says logd composes messages from shared cache images using /private/var/db/uuidtext/dsc/<cache UUID>, and that logd and logd_helper walk the installed caches. The notes concern an emulated iPhone 14 on 27.3.1, and the claim says it is not confirmed for macOS. The page also says this file was missing on the test device.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Please don't delete your logs\" (2025-01-28) is about this process (score 1/2). Explains how logd maintains the log files, limits their size and removes old entries, and why to leave them alone. Quote: Look down through the list of active processes in Activity Monitor and you'll see two, logd and logd_helper,",
+   "url": "https://eclecticlight.co/2025/01/28/please-dont-delete-your-logs/",
+   "verdict": "supported",
+   "why": "The quote is on the page, dated January 28, 2025. The article explains how logd maintains the log files, keeps their size fairly constant and removes expired entries. It names logd_helper only once, as always running alongside logd; the maintenance is credited to logd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"proc_pidinfo: p_uuid, the main executable's LC_UUID\" (2025-12-25) is about this process (score 0/2). Developer notes from iOS 27.3.1 under emulation, not macOS, on how the logging daemons use shared caches. Quote: logd and logd_helper walk the installed caches",
+   "url": "https://github.com/x86sim/iDroid/pull/9",
+   "verdict": "overstated",
+   "why": "The quote and the description match the page, but the listed date has the wrong year. The commits are dated December 25, 2026, and the pull request was opened and merged on December 26, 2026 (UTC), not in 2025. The date field needs correcting to 2026-12-26. The page mentions logd_helper only in passing.",
+   "fix": "Developer notes from December 2026 on iOS 27.3.1 under emulation, not macOS. They briefly mention logging daemons and shared caches.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "avbdeviced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"man page avbdeviced section 1\" (2012-08-19) is about this process (score 2/2). Older man page with the per-interface options that the current man page no longer lists. Quote: The avbdeviced is a daemon used for discovering, configuring and controlling Ethernet AVB devices.",
+   "url": "https://www.manpagez.com/man/1/avbdeviced/",
+   "verdict": "overstated",
+   "why": "The page is the avbdeviced(1) man page for OS X 10.8, dated August 19, 2012. The quote is exact, and it lists --enable-interface, --disable-interface and --list-interfaces. The page cannot support the statement that the current man page no longer lists these options, and no other source is cited for it.",
+   "fix": "Man page from OS X 10.8, with options to list AVB-capable interfaces and enable or disable AVB on each one.",
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

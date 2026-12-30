@@ -1,0 +1,77 @@
+{
+ "slug": "secd",
+ "pairs": [
+  [
+   "Controls access to and changes of keychain items for the logged-in user. Apps that read or save passwords, keys and tokens in the keychain talk to it.",
+   "Controls access to and changes of the logged-in user's keychain items, such as passwords, keys and tokens."
+  ],
+  [
+   "It runs as a per-user launchd agent, and Apple's man page calls it the \"centralised keychain agent\". Its Mach services include names for CKKS, Octagon, SOS, escrow updates and keychain sharing. Together with its CloudKit and push entitlements, that points to iCloud Keychain sync work as well as local requests. It is a separate process from securityd, which has a similar name.",
+   "This per-user launchd agent, which Apple's man page calls the \"centralised keychain agent\", is separate from securityd. Its Mach services include names for CKKS, Octagon, SOS, escrow updates and keychain sharing, which with its CloudKit and push entitlements points to iCloud Keychain sync work as well as local requests."
+  ],
+  [
+   "The data protection keychain and iCloud Keychain came to the Mac in OS X 10.9, according to The Eclectic Light Company. That article does not say when secd itself first appeared. The secd man page is dated November 2, 2016.",
+   "The data protection keychain and iCloud Keychain came to the Mac in OS X 10.9, according to The Eclectic Light Company, which does not say when secd first appeared. Its man page is dated November 2, 2016."
+  ],
+  [
+   "Probably iCloud (CloudKit) to sync keychain items, and Apple's push service to learn about changes. This is inferred from its entitlements, frameworks and the com.apple.securityd.aps service.",
+   "Probably iCloud (CloudKit) to sync keychain items and Apple's push service to learn about changes, inferred from its entitlements, frameworks and the com.apple.securityd.aps service."
+  ],
+  [
+   "iCloud Keychain sync that appears stuck. One user saw 98% of a CPU, and it stopped after the Keychain option in iCloud preferences was changed (2018).",
+   "iCloud Keychain sync that appears stuck. One user's 98% CPU use stopped after changing the Keychain option in iCloud preferences (2018)."
+  ],
+  [
+   "A local keychain database that keeps growing. One macOS 10.13 user saw it reach 300 to 500 MB while secd used over 100% of a CPU.",
+   "A growing local keychain database. One macOS 10.13 user saw it reach 300 to 500 MB while secd used over 100% of a CPU."
+  ],
+  [
+   "Heavy disk writes together with constant CPU use. One user reported gigabytes written within seconds. The cause was not confirmed.",
+   "Heavy disk writes with constant CPU use. One user reported gigabytes written within seconds; the cause was not confirmed."
+  ],
+  [
+   "In System Settings, click your name, then iCloud, then Passwords (Passwords & Keychain in Sonoma or earlier). Turn on Sync this Mac if it is off. A user fixed high CPU by turning on the older version of this switch.",
+   "In System Settings, click your name, iCloud, then Passwords (Passwords & Keychain in Sonoma or earlier), and turn on Sync this Mac if it is off. A user fixed high CPU with the older version of this switch."
+  ],
+  [
+   "This starts iCloud Keychain sync on this Mac. The user had to enter a password, a security code and an SMS code.",
+   "Starts iCloud Keychain sync on this Mac. The user had to enter a password, a security code and an SMS code."
+  ],
+  [
+   "If passwords do not sync, check that Sync this Mac is on under System Settings, your name, iCloud, Passwords.",
+   "If passwords do not sync, check that Sync this Mac is on in the same settings."
+  ],
+  [
+   "Turning it on starts iCloud Keychain sync on this Mac. Apple's page does not list a specific risk for this step.",
+   "Starts iCloud Keychain sync on this Mac. Apple's page lists no specific risk."
+  ],
+  [
+   "Apps cannot read or change keychain items that go through secd. The man page says anyone who needs the keychain talks to this agent.",
+   "Apps cannot read or change keychain items that go through secd."
+  ],
+  [
+   "Probably iCloud Keychain sync and shared password groups, because the sync services are registered by this launchd job.",
+   "Probably iCloud Keychain sync and shared password groups, because this launchd job registers the sync services."
+  ],
+  [
+   "If false, the system disables iCloud Keychain synchronization. Default is true. Available from macOS 10.12.",
+   "If false, disables iCloud Keychain synchronization. Default is true. Available from macOS 10.12."
+  ],
+  [
+   "Log lines and database sizes from a case where secd used a full CPU. It has no replies.",
+   "Log lines and database sizes from a case where secd used a full CPU. No replies."
+  ],
+  [
+   "Reports heavy disk writes, and warns that deleting the keychain folder also wipes local items such as Touch ID configuration.",
+   "Reports heavy disk writes and warns that deleting the keychain folder also wipes local items such as Touch ID configuration."
+  ],
+  [
+   "Short account of high CPU that ended after changing the iCloud Keychain option.",
+   "High CPU that ended after changing the iCloud Keychain option."
+  ],
+  [
+   "Explains how the data protection keychain is stored and queried. It does not name secd.",
+   "Explains data protection keychain storage and queries, without naming secd."
+  ]
+ ]
+}

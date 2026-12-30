@@ -1,0 +1,37 @@
+{
+ "slug": "gamecontrollerd",
+ "pairs": [
+  [
+   "Manages access to connected game controllers and shares them among apps that use Apple's GameController framework.",
+   "Shares connected game controllers among apps that use Apple's GameController framework."
+  ],
+  [
+   "It is a system daemon that launchd runs under its own account, _gamecontrollerd, not as the logged-in user. Its launchd job offers separate services for apps, drivers, haptics and a system button. Its entitlements cover Bluetooth and protected input devices, and also let it show the screenshot interface. The man page says it has no configuration options and that users should not run it by hand.",
+   "launchd runs it under its own account, _gamecontrollerd, with separate services for apps, drivers, haptics and a system button. Its entitlements cover Bluetooth, protected input devices and showing the screenshot interface, and the man page says it has no configuration options and users should not run it by hand."
+  ],
+  [
+   "Starting Chrome or an Electron app such as Slack. A user reports that the process appears then, even without a game running.",
+   "A user reports that it appears when Chrome or an Electron app such as Slack starts, even without a game running."
+  ],
+  [
+   "Probably a connected controller in active use, because the daemon sits between the hardware and the apps.",
+   "Probably a connected controller in active use."
+  ],
+  [
+   "Probably, apps that use the GameController framework lose controller input, because this daemon arbitrates their access to the hardware.",
+   "Apps that use the GameController framework probably lose controller input."
+  ],
+  [
+   "Probably, controller vibration in those apps stops, because the daemon provides a haptics service.",
+   "Controller vibration in those apps probably stops."
+  ],
+  [
+   "The user's game controller settings. The man page says not to edit this file directly.",
+   "The user's game controller settings, which the man page says not to edit directly."
+  ],
+  [
+   "Two users saw ReiKey flag the process as a keyboard listener. Nobody answered.",
+   "Two users saw ReiKey flag it as a keyboard listener, with no answer."
+  ]
+ ]
+}

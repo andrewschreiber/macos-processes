@@ -1,0 +1,134 @@
+{
+ "slug": "homed",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The home services daemon. It manages the state of your home and controls HomeKit accessories.",
+ "summary_basis": "documented",
+ "role": "homed runs as a launchd agent for the logged-in user and is kept alive, so it is expected to be present even when the Home app is closed. Its launchd job offers services to other processes under HomeKit and Matter names, and it can receive Apple push notifications. Its man page says that it has no options and that users should not run it manually.",
+ "features": [
+  "Home app",
+  "HomeKit accessories",
+  "Matter accessories",
+  "Home in iCloud settings"
+ ],
+ "busy": [
+  {
+   "trigger": "A corrupted home in iCloud. A developer saw homed and cloudd retry failed CloudKit fetches at once, without a pause, which caused constant activity and battery drain.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/756724"
+  },
+  {
+   "trigger": "Repeated changes to its CloudKit database files. One user on macOS 13.4 saw about 50% CPU while two files in the BLECache folder kept changing size.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254922619"
+  }
+ ],
+ "normal": "One reported sign of the iCloud fault is homed logging the same few errors in Console, in batches, every second, together with constant high use on all devices of the same account.",
+ "fixes": [
+  {
+   "step": "Look at homed messages in Console. If the same CloudKit errors repeat every second on several devices, contact Apple. In one case, only an Apple engineer could remove the corrupted home from iCloud.",
+   "risk": "Looking at the log changes nothing. If Apple removes a broken home, expect to lose that home's setup.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/756724"
+  },
+  {
+   "step": "Sign out of your Apple Account and check whether the CPU use of homed drops, before you delete any HomeKit files. A forum user suggested this order.",
+   "risk": "Signing out stops iCloud services on this Mac and can remove local copies of iCloud data. It did not help in the corrupted home case.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/254922619"
+  }
+ ],
+ "setting": "System Settings > your name > iCloud > See All (next to Saved to iCloud) > Home. On macOS 14 or earlier, Home is under Apps Using iCloud. This turns off Home on this Mac. No source says that homed then stops running.",
+ "breaks": [
+  {
+   "what": "Control of HomeKit accessories from this Mac, because homed is the daemon that manages home state and controls them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Matter features in apps on this Mac probably fail too, because homed provides the Matter services in its launchd job.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/HomeKit/core.sqlite",
+   "note": "The main HomeKit database. A developer who reads it reports that it is a Core Data store and that Terminal needs Full Disk Access to open it.",
+   "source_url": "https://community.home-assistant.io/t/homekit-extractor-export-your-entire-homekit-setup-including-shortcut-automations-to-home-assistant/994062"
+  },
+  {
+   "path": "~/Library/HomeKit/BLECache",
+   "note": "A user found core-cloudkit.sqlite-wal and core-cloudkit-shared.sqlite-wal here. After deletion they came back at the next restart.",
+   "source_url": "https://discussions.apple.com/thread/254922619"
+  }
+ ],
+ "network": "It syncs home data with iCloud through CloudKit, as a developer's report about homed and cloudd shows. Its launchd job also has push notification services. Apple says a Mac can control accessories on the same Wi-Fi network directly, and that remote control needs a home hub.",
+ "mdm": [],
+ "history": "The man page is dated June 26, 2018.",
+ "cves": [
+  {
+   "id": "CVE-2020-9978",
+   "component": "HomeKit",
+   "impact": "An attacker in a privileged network position may be able to unexpectedly alter application state.",
+   "fixed_in": "Security Update 2020-001 Catalina, Security Update 2020-007 Mojave",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/103052"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/756724",
+   "title": "Bricked com.apple.homekit.config CloudKit container",
+   "site": "Apple Developer Forums",
+   "date": "2024-06",
+   "adds": "Follows constant homed activity to a corrupted home in iCloud, with failed attempts and the final fix by Apple.",
+   "quote": "The homed/cloudd daemons do not have a backoff policy and retry fetching the CloudKit database instantly on failure.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254922619",
+   "title": "homed service using 50% of CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A macOS 13.4 user ties high CPU use to two CloudKit database files. A reply suggests signing out first.",
+   "quote": "homed dropped back to its 0% so it seems to have been a malfunction in the iCloud",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions-cn-prz.apple.com/thread/256171356",
+   "title": "Daily com.apple.homed.plist corruption on 2017 iMac with Ventura",
+   "site": "Apple Community",
+   "date": "2025-10-23",
+   "adds": "Reports a homed preference file that becomes corrupted at the same time each day on macOS 13.7.8.",
+   "quote": "Every day between 8:09 PM and 8:11PM the com.apple.homed.plist is corrupted.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.home-assistant.io/t/homekit-extractor-export-your-entire-homekit-setup-including-shortcut-automations-to-home-assistant/994062",
+   "title": "HomeKit Extractor: export your entire HomeKit setup, including Shortcut automations, to Home Assistant",
+   "site": "Home Assistant Community",
+   "date": "2026-03-08",
+   "adds": "Describes how homed stores home data on a Mac and what access is needed to read it.",
+   "quote": "Apple's homed daemon stores everything in a CoreData SQLite database, encoded in binary plists and protobuf.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

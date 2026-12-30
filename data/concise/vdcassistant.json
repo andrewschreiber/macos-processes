@@ -1,0 +1,45 @@
+{
+ "slug": "vdcassistant",
+ "pairs": [
+  [
+   "Provides video capture from some Apple FaceTime cameras and external USB webcams. It lets several apps use the same camera at the same time.",
+   "Captures video from some Apple FaceTime cameras and external USB webcams, and lets several apps share one camera."
+  ],
+  [
+   "It is the helper process for a CoreMediaIO Device Abstraction Layer plug-in, VDC.plugin. Apps reach these cameras through the AVFoundation capture APIs. launchd runs it as a daemon under the _cmiodalassistants account, not as the logged-in user. Its man page says it covers only some camera models, and Apple also provides a separate extension for standard USB video class cameras.",
+   "It is the helper for a CoreMediaIO Device Abstraction Layer plug-in, VDC.plugin, which apps reach through AVFoundation, and launchd runs it as a daemon under the _cmiodalassistants account. Its man page says it covers only some camera models, and Apple provides a separate extension for standard USB video class cameras."
+  ],
+  [
+   "In 2021, a tester of a USB webcam project saw VDCAssistant handle the camera in some configurations and Apple's uvcassistantextension handle it in others. Apple deprecated DAL plug-ins in macOS 12.3 in favor of camera extensions. VDCAssistant is still present in macOS 27.3.",
+   "In 2021, a tester of a USB webcam project saw VDCAssistant handle the camera in some configurations and Apple's uvcassistantextension in others. Apple deprecated DAL plug-ins in macOS 12.3 in favor of camera extensions, but VDCAssistant is still present in macOS 27.3."
+  ],
+  [
+   "Probably when one or more apps capture video from a camera that this process serves.",
+   "Probably when apps capture video from a camera it serves."
+  ],
+  [
+   "If apps report no camera, quit all apps that use the camera, then run: sudo killall VDCAssistant. Users report that the process starts again by itself.",
+   "If apps report no camera, quit all apps that use it, then run: sudo killall VDCAssistant. Users report that it restarts by itself."
+  ],
+  [
+   "Any video capture through this process stops. Users say the camera problem can return later. It may not help if another process handles your camera.",
+   "Stops video capture through this process. Users say the problem can return. May not help if another process handles your camera."
+  ],
+  [
+   "Video capture from the FaceTime and USB cameras that this process serves, and sharing one of those cameras between apps.",
+   "Video capture from the cameras it serves, and sharing one between apps."
+  ],
+  [
+   "When set to false in a Restrictions profile (com.apple.applicationaccess), the system disables the camera. It controls the camera, not this process by name. Available on macOS 10.11 and later.",
+   "When false in a Restrictions profile (com.apple.applicationaccess), disables the camera, not this process by name. Requires macOS 10.11 or later."
+  ],
+  [
+   "Logs and a confirmed fix for a USB webcam that Monterey rejected. Shows two different Apple camera processes at work.",
+   "Logs and a confirmed fix for a USB webcam that Monterey rejected, with two Apple camera processes at work."
+  ],
+  [
+   "One user describes what happens to external cameras when the process is killed. The system is a hackintosh.",
+   "One hackintosh user describes what happens to external cameras when the process is killed."
+  ]
+ ]
+}

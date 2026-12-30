@@ -1,0 +1,77 @@
+{
+ "slug": "replayd",
+ "pairs": [
+  [
+   "Runs the capture, recording and broadcast features of ReplayKit. Apps that capture the screen with ScreenCaptureKit also depend on it.",
+   "Runs ReplayKit's capture, recording and broadcast features, and serves apps that capture the screen with ScreenCaptureKit."
+  ],
+  [
+   "The man page says replayd first appeared in macOS 10.15. A script author reports that since macOS 15.1 it updates an app's approval date each time the app asks for screen capture.",
+   "First appeared in macOS 10.15, per the man page. A script author reports that since macOS 15.1 it updates an app's approval date at each screen capture request."
+  ],
+  [
+   "System Settings > Privacy & Security > Screen & System Audio Recording turns capture on or off for each listed app. It does not turn replayd itself off.",
+   "System Settings > Privacy & Security > Screen & System Audio Recording turns capture on or off per listed app, not replayd itself."
+  ],
+  [
+   "Window switchers that show live thumbnails. AltTab users reported replayd memory growing from megabytes to several gigabytes over hours or days.",
+   "Window switchers with live thumbnails. AltTab users reported replayd memory growing from megabytes to several gigabytes over hours or days."
+  ],
+  [
+   "The BetterTouchTool Notch Bar. One user on macOS 26.4.1 saw replayd reach about 6 GB, and growth stopped after turning the Notch Bar off.",
+   "The BetterTouchTool Notch Bar. One user on macOS 26.4.1 saw replayd reach about 6 GB until the Notch Bar was turned off."
+  ],
+  [
+   "Several apps or processes that start capture streams or ask for the list of shareable windows again and again. A developer reported that replayd then seems to stop responding.",
+   "Several apps or processes that repeatedly start capture streams or request the list of shareable windows. A developer reported that replayd then seems to stop responding."
+  ],
+  [
+   "You lose the Notch Bar. Memory already in use was not released when BetterTouchTool quit.",
+   "You lose the Notch Bar. Quitting BetterTouchTool did not release memory already in use."
+  ],
+  [
+   "If replayd holds gigabytes of memory, force quit it in Activity Monitor. One user reports that it comes back at a normal memory level.",
+   "If replayd holds gigabytes of memory, force quit it in Activity Monitor. One user reports that it returns at a normal level."
+  ],
+  [
+   "If capture streams stop in every app, end replayd for the user and then reopen the capturing apps. A developer found that reopening the apps alone did not help.",
+   "If capture streams stop in every app, end replayd for the user, then reopen the capturing apps. A developer found that reopening alone did not help."
+  ],
+  [
+   "If screen sharing drops in Tuple, free up disk space. Tuple says macOS ends its connection when replayd has no space to write its cache, and asks for at least 32 GB free.",
+   "If screen sharing drops in Tuple, free up disk space. Tuple asks for at least 32 GB free and says macOS ends its connection when replayd cannot write its cache."
+  ],
+  [
+   "None from the check itself. Take care about which files you delete.",
+   "None from the check itself; take care which files you delete."
+  ],
+  [
+   "Capture streams in ScreenCaptureKit apps. A developer reports that output stops when replayd seems to stop responding, without an error to the app.",
+   "Capture streams in ScreenCaptureKit apps. A developer reports that output stops without an error to the app when replayd seems to stop responding."
+  ],
+  [
+   "Reported to store the screen capture approval dates behind the repeated permission prompts in macOS 15.",
+   "Reported to store the approval dates behind macOS 15's repeated screen capture prompts."
+  ],
+  [
+   "If false, the system disables saving a screenshot of the display and capturing a screen recording. Available since macOS 10.14.4.",
+   "If false, disables saving screenshots and capturing screen recordings. Available since macOS 10.14.4."
+  ],
+  [
+   "If true, the system does not present the screen capture alert. Available since macOS 15.1, default false.",
+   "If true, the screen capture alert is not shown. Available since macOS 15.1, default false."
+  ],
+  [
+   "Many users' memory figures over 18 months, including one user without AltTab installed. Closed with no confirmed cause.",
+   "Many users' memory figures over 18 months, including one without AltTab installed. Closed with no confirmed cause."
+  ],
+  [
+   "Shows how one user traced the growth to a single feature, with replies from the app's developer.",
+   "One user traces the growth to a single feature, with replies from the app's developer."
+  ],
+  [
+   "Has a small test program, the error log and results on macOS 13.6, 14.4 and 15.1.",
+   "Small test program, error log and results on macOS 13.6, 14.4 and 15.1."
+  ]
+ ]
+}

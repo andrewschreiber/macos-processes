@@ -1,0 +1,99 @@
+{
+ "slug": "netauthagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows the dialogs for connecting to a network file server: it asks for your name and password and lets you select the shares to mount.",
+ "summary_basis": "documented",
+ "role": "NetAuthAgent is the visible half of a pair. NetAuthSysAgent, in the same app bundle, mounts the network shares and calls NetAuthAgent when a dialog is needed. For SMB, an Apple engineer says it handles the authentication side, while the smbfs kernel extension does the actual networking. launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root.",
+ "features": [
+  "Finder: Go > Connect to Server",
+  "Network file shares such as SMB",
+  "Server passwords saved in the keychain"
+ ],
+ "busy": [],
+ "normal": "A request to click Connect before a server reconnects can be normal. Since macOS 10.12, Apple asks for this confirmation on volumes that need a name and password, even when they are saved in the keychain.",
+ "fixes": [
+  {
+   "step": "If macOS asks you to confirm every reconnection to a server, an admin can run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES. Apple's article for this is archived and covers macOS 10.12 and later.",
+   "risk": "Removes a check that helps keep your login from being sent to an unintended server. Apple says to delete the key to restore the more secure default.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/HT207112"
+  },
+  {
+   "step": "If a mount request does nothing and no dialog appears, the partner process NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent.",
+   "risk": "Any mount request in progress will probably fail and need to be repeated.",
+   "basis": "reported",
+   "source_url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably no login or share selection dialog when you connect to a file server, so connections that need your input could not finish.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.NetworkAuthorization.plist",
+   "note": "Holds the AllowUnknownServers key if an admin set it. The key controls the confirmation shown before connecting to a server.",
+   "source_url": "https://support.apple.com/HT207112"
+  }
+ ],
+ "network": "For SMB, it handles the authentication side. The smbfs kernel extension carries the actual file sharing traffic, so that traffic appears under kernel_task, according to an Apple engineer.",
+ "mdm": [],
+ "history": "macOS Sequoia 15.1 added entitlement checks to the NetAuth component, after a flaw that could let a malicious app leak a user's credentials.",
+ "cves": [
+  {
+   "id": "CVE-2024-54471",
+   "component": "NetAuth",
+   "impact": "A malicious application may be able to leak a user's credentials",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121564"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/724560",
+   "title": "SMB traffic not received for App Proxy on macOS",
+   "site": "Apple Developer Forums",
+   "date": "2023-02",
+   "adds": "An Apple engineer explains why per-app VPN and proxy rules for this process do not catch SMB traffic.",
+   "quote": "NetAuthAgent handles the authentication side of SMB",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://nsm.faumac.rrze.fau.de/docs/troubleshooting/",
+   "title": "Troubleshooting",
+   "site": "FAUmac Network Share Mounter",
+   "date": null,
+   "adds": "Mac support team notes on mount requests that never run because the partner process is stuck.",
+   "quote": "It may display dialogs using NetAuthAgent when necessary.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/61951",
+   "title": "NetAuthSysAgent wants to use the \"login\" keychain",
+   "site": "Apple Developer Forums",
+   "date": "2016-09",
+   "adds": "Several macOS Sierra users describe repeated keychain prompts from the partner process with scripted NAS mounts.",
+   "quote": "Since I switched to Sierra, I keep getting the message that \"NetAuthSysAgent wants to use the \"login\" keychain\".",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

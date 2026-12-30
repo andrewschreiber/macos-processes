@@ -1,0 +1,61 @@
+{
+ "slug": "dtfetchsymbolsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Developer/Xcode/iOS DeviceSupport/: Where Xcode on the host keeps symbols copied from iOS devices, in one folder per iOS version and architecture. This is Xcode's storage on the receiving side, not this daemon's own data.",
+   "url": "https://sweetpad.hyzyla.dev/blog/2025/08/03/what-is-symbols/",
+   "verdict": "supported",
+   "why": "The page gives ~/Library/Developer/Xcode/iOS DeviceSupport/[iOS Version] [Device Architecture]/Symbols/ on the Mac and says each iOS version for each architecture creates its own directory. It never mentions the daemon, so the closing remark that this is not the daemon's own data is the writer's clarification, consistent with the page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"pymobiledevice3/services/dtfetchsymbols.py\" (null) is about this process (score 1/2). Open source client for the related device service. Shows how files are listed and sent. Quote: Client for the `com.apple.dt.fetchsymbols` developer service.",
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/dtfetchsymbols.py",
+   "verdict": "supported",
+   "why": "The class docstring contains the exact quote, and the code lists files and downloads them from com.apple.dt.fetchsymbols. It covers the related device service and does not name dtfetchsymbolsd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Copying Shared Cache Symbols in Xcode\" (2025-08-03) is about this process (score 1/2). Explains why Xcode copies symbols, when it happens and where they are stored. Does not name the daemon. Quote: Xcode stores these symbols in a special directory on your Mac",
+   "url": "https://sweetpad.hyzyla.dev/blog/2025/08/03/what-is-symbols/",
+   "verdict": "supported",
+   "why": "Title, date (August 3, 2025) and quote match. The page explains why Xcode copies symbols, when it happens and where they are stored, and does not name the daemon.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Failed to start remote service fetchsymbols, Xcode 12.5.1, TVOS 15\" (2021-09) is about this process (score 1/2). A user's report of the related service failing on an Apple TV. The thread has no confirmed fix. Quote: Failed to start remote service \"com.apple.dt.fetchsymbols\" on device.",
+   "url": "https://developer.apple.com/forums/thread/689588",
+   "verdict": "unreachable",
+   "why": "Repeated attempts returned only Apple's browser security verification page or HTTP 429, so the thread's title, date, quote and replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

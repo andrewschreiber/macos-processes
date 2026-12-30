@@ -1,0 +1,85 @@
+{
+ "slug": "centaurid",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Starts and looks after Apple's N1 wireless chip, which handles Wi-Fi, Bluetooth and Thread on Macs that have it. It sends the chip its firmware during startup.",
+ "summary_basis": "reported",
+ "role": "Independent researchers logged a startup of an M6 Mac mini on macOS 27.0.1. centaurid recorded the chip in a ROM state, sent the firmware package, then recorded it as running. They found that it does not check the signature on the firmware manifest itself, and concluded that the chip does those checks. Its frameworks and entitlements suggest that it also decodes chip crash logs and writes diagnostic reports.",
+ "features": [
+  "Wi-Fi",
+  "Bluetooth",
+  "Thread"
+ ],
+ "busy": [
+  {
+   "trigger": "Mac startup, when it sends the firmware package (about 30 MB on the M6 Mac mini studied) to the N1 chip.",
+   "basis": "reported",
+   "source_url": "https://almamatertech.com/notes/n1-1-meet-n1/"
+  },
+  {
+   "trigger": "Probably a crash of the wireless chip, because it links a crash log decoder and may write diagnostic logs.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On a Mac with the N1 chip, Wi-Fi, Bluetooth and Thread would probably not come up after a startup, because this process sends the chip its firmware.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Volumes/Preboot/<volume>/restore/Firmware/t2026macG2/Release/ftab.bin",
+   "note": "N1 firmware package, as found on an M6 Mac mini with macOS 27.0.1. The path may differ on other models.",
+   "source_url": "https://almamatertech.com/notes/n1-1-meet-n1/"
+  },
+  {
+   "path": "/System/Volumes/Preboot/<volume>/boot/<hash>/usr/standalone/firmware/Centauri/ftab.bin",
+   "note": "Another location of the N1 firmware package on the same Mac.",
+   "source_url": "https://almamatertech.com/notes/n1-1-meet-n1/"
+  },
+  {
+   "path": "/System/Volumes/iSCPreboot/SFR/current/Centauri/ftab.bin",
+   "note": "Firmware path that appears in the startup log of the same Mac.",
+   "source_url": "https://almamatertech.com/notes/n1-1-meet-n1/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://almamatertech.com/notes/n1-1-meet-n1/",
+   "title": "Meet N1: Apple's wireless chip",
+   "site": "Almamater Technologies",
+   "date": "2026-10-21",
+   "adds": "Shows the N1 startup log, the firmware package layout and how macOS talks to the chip.",
+   "quote": "In the boot we logged, centaurid sent N1 its firmware, the package we split earlier.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/themmm/geekbridge-phone/issues/3",
+   "title": "How bluetoothd boots and owns the N1, and what a transport override does to it",
+   "site": "GitHub",
+   "date": "2026-11-27",
+   "adds": "Separates the jobs of centaurid and bluetoothd, from a static reading of the Mac's binaries.",
+   "quote": "Firmware and boot belong to centaurid",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

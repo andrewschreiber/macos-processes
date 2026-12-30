@@ -1,0 +1,17 @@
+{
+ "slug": "peakpowermanagerd",
+ "pairs": [
+  [
+   "Probably helps manage short peaks in the power the Mac draws, and reports power telemetry to the system. Apple does not describe it publicly.",
+   "Probably helps manage short peaks in the Mac's power draw and reports power telemetry. Apple does not describe it publicly."
+  ],
+  [
+   "It is an Apple daemon that runs as root and starts when its launchd job loads. Its job registers a Mach service for telemetry notifications. It links the PowerLog framework and holds a data donation entitlement for PerfPowerServices, so it probably passes power data to that service. Its IOKit entitlement suggests that it also talks to a hardware driver, but the available facts do not show which one.",
+   "This root daemon starts when its launchd job loads, registers a Mach service for telemetry notifications, links the PowerLog framework, and probably passes power data to PerfPowerServices, for which it holds a data donation entitlement. Its IOKit entitlement suggests that it also talks to a hardware driver, but the available facts do not show which one."
+  ],
+  [
+   "A mobile forensics reference that lists the same path and root user on iOS. It does not explain the process.",
+   "A mobile forensics reference that lists the same path and root user on iOS, without explaining the process."
+  ]
+ ]
+}

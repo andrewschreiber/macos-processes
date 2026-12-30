@@ -1,0 +1,100 @@
+{
+ "slug": "airplay-receiver",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If you do not stream to this Mac, turn off AirPlay Receiver in System Settings > General > AirDrop & Continuity. Risk: Other devices can no longer stream or mirror to this Mac. No source found confirms that the process itself then exits.",
+   "url": "https://support.apple.com/guide/mac-help/mchld7e543a0",
+   "verdict": "supported",
+   "why": "The page gives the path System Settings > General > AirDrop & Continuity and the AirPlay Receiver switch, which allows streaming to the Mac. It words the step as turning it on; turning it off is the same switch.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "If strangers can see this Mac in their AirPlay list, set \"Allow AirPlay for\" to Current User. Risk: Devices that are not signed in to your Apple Account can no longer stream to this Mac.",
+   "url": "https://support.apple.com/guide/mac-help/mchl6a407f99/mac",
+   "verdict": "supported",
+   "why": "The page says that with Current User only devices signed in to your Apple Account can see and use AirPlay to stream to this Mac.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "documented",
+   "claim": "To keep access open to other people, turn on \"Require password\" in the AirPlay Receiver options and set a password. Risk: People who stream to this Mac may have to enter the password on their device.",
+   "url": "https://support.apple.com/guide/mac-help/mchl6a407f99/mac",
+   "verdict": "supported",
+   "why": "The page describes Require password for streaming to this Mac, with a Set button to enter the password. The risk follows from that and is hedged.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowAirPlayIncomingRequests (com.apple.applicationaccess): If false, the system disables incoming AirPlay requests. The default is true. Available on macOS 12.3 and later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The entry for allowAirPlayIncomingRequests says that if false, the system disables incoming AirPlay requests. It gives default true and macOS 12.3.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"AirBorne\" (2025) is about this process (score 1/2). Explains the 2025 AirPlay flaws and which receiver settings exposed a Mac. It covers the feature, not this process. Quote: causing the ControlCenter process to crash",
+   "url": "https://oligo.security/blog/airborne",
+   "verdict": "supported",
+   "why": "The April 29, 2025 article holds the quoted words and explains which AirPlay Receiver settings exposed Macs. It treats the feature in depth and does not present this process, so score 1 fits.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Disabling AirPlay Receiver\" (2021-12-20) is about this process (score 2/2). Admins compare a profile that users could undo with the restrictions key that blocks the feature. Quote: works as intended",
+   "url": "https://community.jamf.com/t5/jamf-pro/disabling-airplay-receiver/m-p/254690",
+   "verdict": "overstated",
+   "why": "The description and quote match the thread, but it discusses the AirPlay Receiver feature and does not name this process. The score should be 1, not 2.",
+   "fix": "Admins compare a profile that users could undo with the restrictions key for the AirPlay Receiver feature.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"The macOS system must disable Airplay Receiver\" (2026-02-11) is about this process (score 2/2). Gives the compliance check and the profile fix for macOS 26. Quote: Support for Airplay Receiver is nonessential and must be disabled.",
+   "url": "https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277124",
+   "verdict": "overstated",
+   "why": "The quote, check and profile fix are on the page, but it covers the AirPlay Receiver feature and does not name this process. The score should be 1, not 2. The page's own date field was read as 2026-09-01, while 2026-02-11 is the version in the URL.",
+   "fix": "Gives the compliance check and the profile fix that disable the AirPlay Receiver feature on macOS 26.",
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

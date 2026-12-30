@@ -1,0 +1,35 @@
+{
+ "slug": "com.apple.cloudphotosconfiguration",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowCloudPhotoLibrary: In the com.apple.applicationaccess payload, false disables iCloud Photos, the feature this helper serves. Photos not fully downloaded are removed from local storage. macOS 10.12 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "Apple's schema lists allowCloudPhotoLibrary as a boolean, introduced in macOS 10.12. If false, the system disables iCloud Photo Library, and photos not fully downloaded are removed from local storage. The page does not name this helper; the link to it is the writer's own.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"cloudphotosconfiguration quit unexpectedly\" (null) is about this process (score 2/2). Crash report from a macOS Sierra beta that shows which functions the process was running. Quote: cloudphotosconfiguration quit unexpectedly",
+   "url": "https://forums.macrumors.com/threads/cloudphotosconfiguration-quit-unexpectedly.1991325/",
+   "verdict": "unreachable",
+   "why": "The forum page returned HTTP 403 Forbidden, so the quote, the macOS Sierra beta version and the crash report contents could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

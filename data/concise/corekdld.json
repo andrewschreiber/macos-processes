@@ -1,0 +1,17 @@
+{
+ "slug": "corekdld",
+ "pairs": [
+  [
+   "Supports Apple Pay and FairPlay, Apple's copy protection for media, in the background. Apple's manual says it is not meant to be started by hand.",
+   "Supports Apple Pay and FairPlay, Apple's media copy protection. Apple's manual says it is not meant to be started by hand."
+  ],
+  [
+   "corekdld is the daemon of Apple's private CoreKDL framework, and launchd runs it as root. Its entitlements name a MobileAsset type called KextDenyList, so it probably reads a list of denied kernel extensions that Apple delivers as a system asset. The Asahi Linux project also reads KDL as \"kext deny list\" and lists a CoreKDL endpoint in the Secure Enclave. Apple does not publish how the list is used for Apple Pay or FairPlay.",
+   "launchd runs this daemon of Apple's private CoreKDL framework as root; its entitlements name a MobileAsset type called KextDenyList, so it probably reads a list of denied kernel extensions that Apple delivers as a system asset. The Asahi Linux project also reads KDL as \"kext deny list\", but Apple does not publish how the list is used for Apple Pay or FairPlay."
+  ],
+  [
+   "Apple Pay and playback of FairPlay protected media may be affected, because the man page says the daemon supports both. No source describes the exact failure.",
+   "Apple Pay and playback of FairPlay protected media may be affected, but no source describes the exact failure."
+  ]
+ ]
+}

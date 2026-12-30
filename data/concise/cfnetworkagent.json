@@ -1,0 +1,65 @@
+{
+ "slug": "cfnetworkagent",
+ "pairs": [
+  [
+   "Runs proxy auto-configuration (PAC) scripts for apps that use Apple's networking code. Apple's man page calls it the network compatibility daemon.",
+   "Runs proxy auto-configuration (PAC) scripts for apps using Apple's networking code. Apple's man page calls it the network compatibility daemon."
+  ],
+  [
+   "The man page says it probes networks for compatibility with system networking mechanisms, and that users should not run it manually. A 2017 WebKit bug report says it processes PAC JavaScript files on behalf of apps that use NSURLSession. On macOS 27.3 it links JavaScriptCore, Apple's JavaScript engine, which fits that role. It runs as root from a launchd daemon job.",
+   "The man page says it probes networks for compatibility with system networking mechanisms and that users should not run it manually. It runs as root from a launchd daemon job and on macOS 27.3 links JavaScriptCore, Apple's JavaScript engine, while a 2017 WebKit bug report says it processes PAC files for apps that use NSURLSession."
+  ],
+  [
+   "The man page is dated October 25, 2016. In July 2017 WebKit changed its network process sandbox to allow access to this daemon.",
+   "The man page is dated October 25, 2016. In July 2017 WebKit changed its network process sandbox to allow access to it."
+  ],
+  [
+   "System Settings > Network > (network service) > Details > Proxies: Auto proxy discovery and Automatic proxy configuration. These control automatic proxies. No switch for the process itself is known.",
+   "System Settings > Network > (network service) > Details > Proxies: Auto proxy discovery and Automatic proxy configuration. No switch for the process itself is known."
+  ],
+  [
+   "It connects to the server that hosts the configured PAC file to download it. A 2021 user log shows these fetches, and their failures, under this process name.",
+   "It downloads the configured PAC file from its host server. A 2021 user log shows these fetches and their failures under this process name."
+  ],
+  [
+   "The PAC file's server name cannot be found. A 2021 log from macOS 10.13.6 shows repeated \"PAC Fetch failed\" messages from this process, with new fetch attempts seconds apart.",
+   "The PAC file's server name cannot be found. A 2021 log from macOS 10.13.6 shows repeated \"PAC Fetch failed\" messages, with new attempts seconds apart."
+  ],
+  [
+   "If the log shows \"PAC Fetch failed\", open the Proxies settings of the network service in use. Check that the automatic proxy configuration URL is correct and reachable.",
+   "If the log shows \"PAC Fetch failed\", check in the Proxies settings of the network service in use that the automatic proxy configuration URL is correct and reachable."
+  ],
+  [
+   "Checking changes nothing. A wrong URL can break web access on networks that need the proxy.",
+   "Checking changes nothing. A wrong URL can break web access where the proxy is needed."
+  ],
+  [
+   "If your network does not use a proxy, turn off Automatic proxy configuration and Auto proxy discovery for that network service.",
+   "If your network does not use a proxy, turn off Automatic proxy configuration and Auto proxy discovery for that service."
+  ],
+  [
+   "On a work or school network that needs a proxy, sites and apps may stop connecting. Ask the network administrator first.",
+   "Sites and apps may stop connecting on work or school networks that need a proxy. Ask the network administrator first."
+  ],
+  [
+   "Network loads may fail on networks that rely on a PAC file. WebKit had this problem in some enterprise and education environments when its sandbox blocked access to this process.",
+   "Network loads may fail on networks that rely on a PAC file, as in some enterprise and education environments when WebKit's sandbox blocked access to this process."
+  ],
+  [
+   "Turns on automatic proxy configuration. It controls the PAC feature, not the process directly.",
+   "Turns on automatic proxy configuration, not the process directly."
+  ],
+  [
+   "Sets the URL of the PAC file for a global HTTP proxy. From macOS 10.15, only http:// and https:// URLs are allowed.",
+   "Sets the PAC file URL for a global HTTP proxy. From macOS 10.15, only http:// and https:// URLs are allowed."
+  ],
+  [
+   "States what the process does and includes the WebKit sandbox patch that allowed access to it.",
+   "States what the process does and includes the WebKit sandbox patch."
+  ],
+  [
+   "Shows real log lines from this process when a PAC file cannot be fetched. The thread is about an app crash.",
+   "Shows real log lines from failed PAC fetches, in a thread about an app crash."
+  ]
+ ]
+}

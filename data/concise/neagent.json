@@ -1,0 +1,49 @@
+{
+ "slug": "neagent",
+ "pairs": [
+  [
+   "Hosts Network Extension plugins, such as VPN and content filter app extensions, so that macOS can run them.",
+   "Hosts Network Extension plugins, such as VPN and content filter app extensions."
+  ],
+  [
+   "neagent is part of Apple's Network Extension framework. Its man page says it hosts plugins, including NEProvider app extensions from apps. It runs as a launchd agent for the logged-in user. In developer logs, it is the process that reports whether a provider app extension started or failed to start.",
+   "Its man page says the plugins include NEProvider app extensions from apps. It runs as a launchd agent for the logged-in user and, in developer logs, reports whether a provider app extension started or failed to start."
+  ],
+  [
+   "Probably heavy traffic through a VPN or content filter plugin that it hosts.",
+   "Probably heavy traffic through a hosted VPN or content filter plugin."
+  ],
+  [
+   "If neagent asks for keychain access when an IKEv2 VPN connects, and you recognize the VPN, choose Always Allow. Some users report that the prompt still returns.",
+   "If neagent asks for keychain access when an IKEv2 VPN you recognize connects, choose Always Allow. Some users report that the prompt still returns."
+  ],
+  [
+   "neagent can then read that VPN credential without asking again. If you choose Deny, the VPN cannot connect.",
+   "neagent can then read that VPN credential without asking; Deny prevents the VPN from connecting."
+  ],
+  [
+   "If a provider app extension does not start, read the log in Terminal: log stream --predicate 'subsystem == \"com.apple.networkextension\"'. Look for neagent lines that say Failed to start extension.",
+   "If a provider app extension does not start, run this in Terminal: log stream --predicate 'subsystem == \"com.apple.networkextension\"'. Look for neagent lines that say Failed to start extension."
+  ],
+  [
+   "This only reads the log and changes nothing. The output can name your VPN or filter apps, so check it before you share it.",
+   "Read-only, but the output can name your VPN or filter apps, so check it before sharing."
+  ],
+  [
+   "VPN connections and content filters whose plugins are hosted by neagent would probably stop working.",
+   "VPN connections and content filters with plugins hosted by neagent would probably stop working."
+  ],
+  [
+   "Sets up VPN connections, including IKEv2, IPsec and third-party or custom VPN apps. It configures the feature, not neagent itself.",
+   "Sets up VPN connections, including IKEv2, IPsec and third-party or custom VPN apps, not neagent itself."
+  ],
+  [
+   "Configures web content filters, including settings for a vendor's filter plug-in. It configures the feature, not neagent itself.",
+   "Configures web content filters, including settings for a vendor's filter plug-in, not neagent itself."
+  ],
+  [
+   "Shows neagent log lines for an extension that fails to start, with packaging advice from an Apple engineer.",
+   "Shows neagent log lines for an extension that fails to start, with an Apple engineer's packaging advice."
+  ]
+ ]
+}

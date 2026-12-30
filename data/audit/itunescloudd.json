@@ -1,0 +1,61 @@
+{
+ "slug": "itunescloudd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Open Music and look at the bottom of the sidebar for Updating Cloud Library. If it is there, a library sync is still running, which may explain activity in this process. Risk: None. This is only a check.",
+   "url": "https://support.apple.com/en-us/HT204925",
+   "verdict": "supported",
+   "why": "The Mac section says to wait for the library to sync and, to check the status, go to the bottom of the sidebar and click Updating Cloud Library. The link to this process is worded as an inference (may).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "If you do not need your music library on other devices, turn off Sync Library in Music > Settings > General. This may reduce its work, but it is not known to stop the process. Risk: Your library no longer syncs with your other devices. Songs that exist only in the cloud may become unavailable on this Mac, so back up the library first.",
+   "url": "https://support.apple.com/en-us/HT204925",
+   "verdict": "overstated",
+   "why": "The page gives the Sync Library setting in Music > Settings > General, but only for turning it on. It does not describe turning it off or say that cloud-only songs may become unavailable. It does say that Apple Music is not a backup service and to back up the library before making changes.",
+   "fix": "If you do not need your music library on other devices, clear Sync Library in Music > Settings > General. This may reduce its work, but it is not known to stop the process.",
+   "risk": "Your library will probably stop syncing with your other devices. Apple says to back up your music library before you make any changes.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowMusicService (com.apple.applicationaccess): If false, the system disables the Music service and the Music app reverts to classic mode. macOS 10.12 and later. Apple does not say whether this stops itunescloudd.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The allowMusicService entry says that if false, the system disables the Music service and the Music app reverts to classic mode. macOS is listed as introduced in 10.12. The entry as read does not mention itunescloudd.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Blocked Internet access to MacOS daemons & agents\" (2023-04-02) is about this process (score 0/2). One user blocked many Apple services, this one included, and noticed no critical loss. No effect specific to it is given. Quote: itunescloudd com.apple.itunescloudd /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "verdict": "supported",
+   "why": "The April 2, 2023 post lists itunescloudd with this label and path among many blocked services. The author says the Mac still works fine and no critical functionality seems affected yet. No effect specific to itunescloudd is given.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

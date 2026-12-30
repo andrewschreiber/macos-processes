@@ -1,0 +1,77 @@
+{
+ "slug": "storagekitd",
+ "pairs": [
+  [
+   "Root helper daemon for Apple's StorageKit framework. It keeps track of disk state and does privileged disk work for macOS clients such as diskutil.",
+   "Root daemon of Apple's StorageKit framework that tracks disk state and does privileged disk work for clients such as diskutil."
+  ],
+  [
+   "The man page says various macOS clients use it and that it is not meant to be run directly. Kandji's researchers found that diskutil sends mount requests to storagekitd, which then calls diskarbitrationd. Microsoft found that some operations, such as disk repair, start directly under storagekitd, so file system tools can appear as its child processes. These can include third-party tools, for example NTFS or ExtFS tools from Paragon or Tuxera.",
+   "Kandji's researchers found that diskutil sends it mount requests, which it passes on by calling diskarbitrationd. Microsoft found that some operations, such as disk repair, start directly under it, so file system tools, including third-party ones such as NTFS or ExtFS tools from Paragon or Tuxera, can appear as its child processes."
+  ],
+  [
+   "During an APFS shrink, diskutil at 0% CPU does not prove that work has stopped. Users saw kernel disk activity continue while diskutil waited. Check disk activity and free space before you decide that it is stuck.",
+   "During an APFS shrink, diskutil at 0% CPU does not prove that work has stopped, as users saw kernel disk activity continue. Check disk activity and free space first."
+  ],
+  [
+   "Shrinking an APFS container. The daemon waits on the kernel while data is moved, and in one logged case this ran for many minutes.",
+   "Shrinking an APFS container: the daemon waits while the kernel moves data, for many minutes in one logged case."
+  ],
+  [
+   "Software that polls the disk list. On hosted macOS build VMs, an agent's regular disk polling made storagekitd hold a disk open briefly, and ejects failed as busy.",
+   "Software that polls the disk list. On hosted macOS build VMs, an agent's polling made storagekitd briefly hold a disk open, and ejects failed as busy."
+  ],
+  [
+   "If diskutil hangs at 0% CPU during an APFS shrink, first check with df and iostat whether data is still moving. If disk activity stays low for about ten minutes, restart macOS normally.",
+   "If diskutil hangs at 0% CPU during an APFS shrink, check with df and iostat whether data is still moving. If disk activity stays low for about ten minutes, restart macOS normally."
+  ],
+  [
+   "The container can end up smaller than its partition, so some space looks missing until it is reclaimed.",
+   "The container can end up smaller than its partition, hiding some space until it is reclaimed."
+  ],
+  [
+   "If a stalled shrink left the container smaller than its partition, restart first. Then use diskutil apfs resizeContainer to resize to 1 GiB under the partition size, and run it again with size 0.",
+   "If a stalled shrink left the container smaller than its partition, restart, then use diskutil apfs resizeContainer to resize to 1 GiB under the partition size, and again with size 0."
+  ],
+  [
+   "This changes the live disk layout. One attempt without a restart stalled again. The first step can fail if the container has under about 1 GiB free.",
+   "Changes the live disk layout. One attempt without a restart stalled again. The first step can fail with under about 1 GiB free in the container."
+  ],
+  [
+   "If hdiutil fails with a busy disk while a script creates an image, create a blank image, attach it once with -nomount, then format and mount it as separate steps.",
+   "If hdiutil fails with a busy disk in an image creation script, create a blank image, attach it once with -nomount, then format and mount it separately."
+  ],
+  [
+   "Privileged disk operations by StorageKit clients would probably fail or wait, because the daemon performs them.",
+   "Privileged disk operations by StorageKit clients would probably fail or wait."
+  ],
+  [
+   "Killing it in the middle of an APFS shrink leaves diskutil hanging at 0% CPU. A developer reproduced this on macOS 27.2.1.",
+   "Killing it during an APFS shrink leaves diskutil hanging at 0% CPU, as a developer reproduced on macOS 27.2.1."
+  ],
+  [
+   "A sandboxed app on macOS 26.3 hung while it waited for a command it had started. A temporary sandbox exception for com.apple.storagekitd, suggested by an Apple engineer, got around it.",
+   "A sandboxed app on macOS 26.3 hung waiting for a command it had started. A temporary sandbox exception for com.apple.storagekitd, suggested by an Apple engineer, got around it."
+  ],
+  [
+   "Logs, a reproduction and recovery steps for the stalled APFS shrink on macOS 27.",
+   "Logs, reproduction and recovery steps for the stalled APFS shrink on macOS 27."
+  ],
+  [
+   "Explains why macOS can end the daemon as idle while it is still working.",
+   "Why macOS can end the daemon as idle while it is still working."
+  ],
+  [
+   "Shows defenders why child processes of this daemon deserve monitoring.",
+   "Why defenders should monitor this daemon's child processes."
+  ],
+  [
+   "Explains how diskutil, storagekitd and diskarbitrationd work together on mounts, and flaws Apple has fixed.",
+   "How diskutil, storagekitd and diskarbitrationd handle mounts, and flaws Apple has fixed."
+  ],
+  [
+   "An Apple engineer confirms a bug and discusses a sandbox exception for the daemon.",
+   "An Apple engineer confirms a bug and discusses a sandbox exception."
+  ]
+ ]
+}

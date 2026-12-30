@@ -1,0 +1,100 @@
+{
+ "slug": "vtencoderxpcservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app is encoding video. A Vuo user saw high CPU use when recording to formats other than H.264, such as ProRes and JPEG.",
+   "url": "https://community.vuo.org/t/vtencoderxpcservice-chews-cpu-when-recording-to-formats-other-than-h264/6776",
+   "verdict": "unreachable",
+   "why": "The Vuo community page returned HTTP 406 on every attempt, so its content could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Microsoft Teams video calls. In 2024 one user with an M1 Pro MacBook saw a single instance reach about 20 GB of memory.",
+   "url": "https://techcommunity.microsoft.com/discussions/microsoftteams/teams-for-mac-causes-vtencoderxpcservice-to-use-large-amounts-of-memory-during-v/4117771/replies/4146799",
+   "verdict": "supported",
+   "why": "The 2024 thread is by a user with a MacBook M1 Pro. The user reports one VTEncoderXPCService process with 20 GByte during Teams video calls.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "reported",
+   "claim": "An app never ends its encoding session. The iOS Simulator helper in older Claude Desktop versions kept the encoder running after the simulator was shut down.",
+   "url": "https://github.com/anthropics/claude-code/issues/94520",
+   "verdict": "supported",
+   "why": "The issue says the claude-ios-sim helper kept encoding after its simulator was shut down. The maintainer says the user was on 1.52386.6, before the fix.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you use the iOS Simulator view in Claude Desktop, update the app. The leak fix is in 2.110.0, and from 2.7032.0 the live view ends when the simulator shuts down. Risk: The update restarts Claude Desktop. It does not help if another app is using the encoder.",
+   "url": "https://github.com/anthropics/claude-code/issues/94520",
+   "verdict": "overstated",
+   "why": "The page supports the step and both version numbers. It does not say that the update restarts Claude Desktop, only that auto-update will pick it up. The maintainer says the fixed leak fits the report, and the reporter did not confirm the result.",
+   "fix": "If you use the iOS Simulator view in Claude Desktop, update the app. The leak fix is in 2.110.0, and from 2.7032.0 the live view ends when the simulator shuts down.",
+   "risk": "The page names no risk. The update does not help if another app is using the encoder.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"iOS Simulator panel helper keeps encoding forever after the simulator is shut down: unbounded VTEncoderXPCService growth\" (2026-09-15) is about this process (score 2/2). Log evidence that ties encoder memory to the client app, with a fix confirmed by the app's maintainer. Quote: The encoder is a child of the helper's lifetime, not an independent leak",
+   "url": "https://github.com/anthropics/claude-code/issues/94520",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The issue ties the encoder's memory to the helper process, and a maintainer states that a fix shipped.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Teams for Mac causes VTEncoderXPCService to use large amounts of memory during video calls\" (2024-04-18) is about this process (score 2/2). Compares memory use in two Teams versions. The root cause was not found. Quote: Instead of one process of VTEncoderXPCService with 20 GByte I had ca, 10 of them, largest with 80 MByte.",
+   "url": "https://techcommunity.microsoft.com/discussions/microsoftteams/teams-for-mac-causes-vtencoderxpcservice-to-use-large-amounts-of-memory-during-v/4117771/replies/4146799",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The user compares the latest Teams with Teams Classic 1.6.00.34263 and only guesses at a root cause.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Encode in software during tests to avoid a hardware encoder kernel panic\" (2026-10) is about this process (score 1/2). A developer's analysis of a kernel panic on an M3 Pro with macOS 27.0.1, linked to an orphaned encoder session. Quote: an orphaned hardware encoder session kept timing out frames in VTEncoderXPCService",
+   "url": "https://github.com/dixmcmillan/markclip/pull/5",
+   "verdict": "supported",
+   "why": "The pull request of 2026-10-13 describes a kernel panic on an M3 Pro with macOS 27.0.1 and contains the quote about the orphaned encoder session. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

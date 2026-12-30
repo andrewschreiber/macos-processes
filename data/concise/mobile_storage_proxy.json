@@ -1,0 +1,13 @@
+{
+ "slug": "mobile_storage_proxy",
+ "pairs": [
+  [
+   "It is a launchd daemon that runs as root and offers the Mach service com.apple.mobile.storage_mounter_proxy. It links Apple's MobileStorage, DiskImages2 and RemoteXPC frameworks, and holds entitlements for mobile storage and Apple image signing. This suggests that it handles image requests that arrive over a remote service connection, but no Apple page found confirms this. In iPhone logs from 2012, a process with the same name reports failed disk image lookups and mounts next to MobileStorageMounter.",
+   "This root launchd daemon offers the Mach service com.apple.mobile.storage_mounter_proxy, links MobileStorage, DiskImages2 and RemoteXPC, and holds entitlements for mobile storage and Apple image signing. This suggests that it handles image requests arriving over a remote service connection, but no Apple page found confirms this."
+  ],
+  [
+   "A process with the same name appears in iPhone 4S logs posted in November 2012. No source was found for when it came to macOS.",
+   "The name appears in iPhone 4S logs posted in November 2012; no source was found for its arrival in macOS."
+  ]
+ ]
+}

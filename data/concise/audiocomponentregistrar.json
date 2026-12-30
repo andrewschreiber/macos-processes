@@ -1,0 +1,101 @@
+{
+ "slug": "audiocomponentregistrar",
+ "pairs": [
+  [
+   "Keeps the system's list of installed audio components, such as Audio Unit plug-ins, and gives that list to apps that ask for it.",
+   "Keeps the system's list of installed audio components, such as Audio Unit plug-ins, for apps that ask."
+  ],
+  [
+   "Developers report that it watches the system and user Audio Unit folders and adds valid plug-ins to an internal database. Apps reach it through system audio calls, so an app without plug-ins of its own can still wait on it. macOS runs it both as an agent for the logged-in user and as a daemon for root. Reports say that it starts on demand and exits on its own.",
+   "Developers report that it adds valid plug-ins to an internal database, and that it starts on demand and exits on its own. macOS runs it both as an agent for the logged-in user and as a daemon for root, and even an app without plug-ins can wait on it through system audio calls."
+  ],
+  [
+   "A developer who tested several versions reported in 2020 that macOS 10.12 and earlier have no process with this name. Users reported that new Audio Units needed a restart or new login to appear from macOS 10.13.",
+   "A developer who tested several versions reported in 2020 that macOS 10.12 and earlier lack this process. Users reported that from macOS 10.13, new Audio Units needed a restart or new login to appear."
+  ],
+  [
+   "Short scans of a few seconds, with the process leaving and coming back during the day, match what developers measured. In one report on macOS 27.0.1, a scan took almost 4 minutes and blocked an app's microphone start. There, the log showed a long gap between \\\"Scanning for bundles\\\" and \\\"Finished scanning\\\".",
+   "Scans of a few seconds, with the process leaving and returning during the day, match what developers measured. In one report on macOS 27.0.1, a scan took almost 4 minutes and blocked an app's microphone start, with a long log gap between \\\"Scanning for bundles\\\" and \\\"Finished scanning\\\"."
+  ],
+  [
+   "It scans for audio components each time it comes back after exiting. One developer measured 1.1 to 2.8 seconds per scan.",
+   "It rescans each time it comes back after exiting; one developer measured 1.1 to 2.8 seconds per scan."
+  ],
+  [
+   "A new plug-in appears in one of the Audio Unit Components folders.",
+   "A new plug-in appears in an Audio Unit Components folder."
+  ],
+  [
+   "If problems with an Audio Unit plug-in persist, log out and log back in.",
+   "If Audio Unit plug-in problems persist, log out and back in."
+  ],
+  [
+   "Logging out closes your open apps, so save your work first.",
+   "Closes your open apps; save your work first."
+  ],
+  [
+   "If macOS does not find a newly installed Audio Unit, try: killall -9 AudioComponentRegistrar. Some plug-in developers run it after installation.",
+   "If macOS does not find a new Audio Unit, try: killall -9 AudioComponentRegistrar. Some plug-in developers run it after installation."
+  ],
+  [
+   "It does not always help: one user on macOS 10.15.6 still needed a restart of the Mac.",
+   "Does not always help: one user on macOS 10.15.6 still needed a restart."
+  ],
+  [
+   "In an installer script, check with pgrep that the process exists before you call killall, and end the script with exit 0.",
+   "In an installer script, check with pgrep that the process exists before calling killall, and end with exit 0."
+  ],
+  [
+   "Without the check, killall returns an error when the process is not running, and the installation can fail.",
+   "Without the check, killall returns an error if the process is not running, and the installation can fail."
+  ],
+  [
+   "Newly installed Audio Unit plug-ins would probably not appear in audio apps.",
+   "New Audio Unit plug-ins would probably not appear in audio apps."
+  ],
+  [
+   "Apps can stall when they open the microphone if it does not answer. One report describes a synchronous call with no timeout.",
+   "Apps can stall when opening the microphone if it does not answer; one report describes a synchronous call with no timeout."
+  ],
+  [
+   "One app lost its first sound because it gave up after about 2 seconds, before this process had started and answered.",
+   "One app lost its first sound because it gave up after about 2 seconds, before this process had answered."
+  ],
+  [
+   "Audio Unit plug-ins for one user. It reads this folder too.",
+   "Audio Unit plug-ins for one user, which it also reads."
+  ],
+  [
+   "System-wide cache location named in the same post. Not confirmed for current macOS.",
+   "System-wide cache location from the same post; not confirmed for current macOS."
+  ],
+  [
+   "Log times and a stack sample show a scan of almost 4 minutes that waited on the file events service.",
+   "Log times and a stack sample show the almost 4-minute scan waiting on the file events service."
+  ],
+  [
+   "Timed logs of two cold starts, a reproduction, and a proposed longer timeout for the app.",
+   "Timed logs of two cold starts, a reproduction, and a proposed longer app timeout."
+  ],
+  [
+   "Plug-in developers compare results of the killall command, including a case where only a restart helped.",
+   "Plug-in developers compare killall results, including a case where only a restart helped."
+  ],
+  [
+   "Explains why an installer script that kills the process can fail, with a safer form of the command.",
+   "Explains why an installer script that kills the process can fail, with a safer command."
+  ],
+  [
+   "Shows how to check with auval whether a plug-in is registered and valid.",
+   "Shows how to check with auval if a plug-in is registered and valid."
+  ],
+  [
+   "For app developers: requests the component list at launch so that the user does not wait later.",
+   "For app developers: requests the component list at launch to avoid a later wait."
+  ],
+  [
+   "WebKit developers work on removing sandbox access to this service from the browser's GPU process.",
+   "WebKit developers work on removing the browser GPU process's sandbox access to this service."
+  ]
+ ]
+}

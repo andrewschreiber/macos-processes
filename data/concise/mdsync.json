@@ -1,0 +1,45 @@
+{
+ "slug": "mdsync",
+ "pairs": [
+  [
+   "Probably a Spotlight helper that scans disks and folders so the search index matches the files on them. Apple does not describe it publicly.",
+   "Probably a Spotlight helper that scans disks and folders to keep the search index current. Apple does not describe it publicly."
+  ],
+  [
+   "It sits inside Apple's Metadata framework, and launchd runs it as root under the job com.apple.metadata.mds.scan. The job name points to scanning work for mds, the Spotlight daemon. Its entitlements cover file system event watching, volume snapshots and Time Machine backup sessions. It also links the TimeMachine framework, so its work probably includes backup disks.",
+   "Part of Apple's Metadata framework, it is run as root by launchd under the job com.apple.metadata.mds.scan, a name that points to scanning for mds, the Spotlight daemon. Its entitlements cover file system event watching, volume snapshots and Time Machine backup sessions, and it links the TimeMachine framework, so its work probably includes backup disks."
+  ],
+  [
+   "Apple says Spotlight indexing can take hours or even days, depending on the amount of data. Later updates to the index are much faster. Apple does not give a figure for mdsync itself.",
+   "Apple says Spotlight indexing can take hours or even days, depending on the amount of data, and later updates are much faster. It gives no figure for mdsync."
+  ],
+  [
+   "Spotlight indexes the Mac after first setup and after a software update or upgrade. Apple does not name mdsync, but it probably takes part.",
+   "Spotlight is indexing after first setup or a software update or upgrade. Apple does not name mdsync, but it probably takes part."
+  ],
+  [
+   "A Time Machine backup is running. An Apple Community user linked mdsync activity to backups but did not confirm the cause.",
+   "A Time Machine backup is running. One Apple Community user linked this to mdsync activity but did not confirm the cause."
+  ],
+  [
+   "Exclude a disk or folder that you do not need to search. Add it in System Settings > Spotlight > Search Privacy. This probably reduces the work for mdsync.",
+   "Add a disk or folder you do not need to search in System Settings > Spotlight > Search Privacy. This probably reduces the work for mdsync."
+  ],
+  [
+   "Spotlight no longer finds files there. You may miss update notices for some apps. If you exclude the whole internal disk, you get no update notices.",
+   "Spotlight no longer finds files there, and you may miss update notices for some apps. Excluding the whole internal disk stops all update notices."
+  ],
+  [
+   "Spotlight results would probably become incomplete or out of date.",
+   "Spotlight results would probably be incomplete or outdated."
+  ],
+  [
+   "Time Machine could be affected. Apple says Spotlight indexing of the backup disk is necessary for Time Machine to work properly, but does not name mdsync.",
+   "Time Machine could be affected. Apple says it needs Spotlight indexing of the backup disk to work properly, but does not name mdsync."
+  ],
+  [
+   "Hidden folder at the top of each volume that holds the Spotlight index. The source ties it to mds and its helpers and does not name mdsync.",
+   "Hidden folder at the top of each volume that holds the Spotlight index. The source ties it to mds and its helpers, not to mdsync by name."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "applessdstatistics",
+ "pairs": [
+  [
+   "Gathers statistics about the Mac's internal storage device. It is a background daemon that comes with macOS.",
+   "A background daemon included with macOS that gathers statistics about the Mac's internal storage device."
+  ],
+  [
+   "It runs as root from the launchd job com.apple.applessdstatistics. Apple's man page does not say which statistics it collects or where they go. It links against the CoreAnalytics and APFS frameworks, so it probably reports storage data to Apple's analytics system, but no source found confirms that. It also holds a private CacheDelete entitlement, whose purpose here is not documented.",
+   "It runs as root from the launchd job com.apple.applessdstatistics and holds a private CacheDelete entitlement, whose purpose here is not documented. Apple's man page does not say what it collects or where that goes; it links against the CoreAnalytics and APFS frameworks, so it probably reports storage data to Apple's analytics system, but no source found confirms that."
+  ],
+  [
+   "Its man page is dated April 6, 2010. A 2017 study of the macOS Sierra 10.12.5 startup log lists applessdstatistics.activity among scheduled activities that run infrequently.",
+   "Its man page is dated April 6, 2010. A 2017 study of the macOS Sierra 10.12.5 startup log lists applessdstatistics.activity among infrequent scheduled activities."
+  ],
+  [
+   "After an update to macOS Sierra in 2016, a user with a 2009 iMac and a conventional hard disk reported that it read from the disk constantly. No report for current macOS versions was found.",
+   "After a 2016 update to macOS Sierra, a user with a 2009 iMac and a conventional hard disk reported constant disk reads. No report for current macOS versions was found."
+  ],
+  [
+   "Shows where its scheduled activity sits among the other background activities in a Sierra startup log.",
+   "Shows its scheduled activity among other background activities in a Sierra startup log."
+  ]
+ ]
+}

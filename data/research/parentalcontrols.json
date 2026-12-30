@@ -1,0 +1,24 @@
+{
+ "slug": "parentalcontrols",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the per-user helper app for Screen Time and the older Parental Controls, handling windows and requests in the logged-in user's session.",
+ "summary_basis": "inferred",
+ "role": "It is an app inside Apple's private FamilyControls framework, started by launchd as an agent for the logged-in user. It links to AppKit and several Screen Time interface frameworks, so it can probably show windows. Its entitlements cover private Screen Time settings and the asktod service, which suggests a part in permission requests. No Apple description of it was found, and it is not the same process as parentalcontrolsd.",
+ "features": [
+  "Screen Time",
+  "Parental Controls (older macOS versions)"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Screen Time > Manage Screen Time > turn off App & Website Activity. This turns off Screen Time tracking, downtime and app limits. No source confirms that it stops this process.",
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The launchd job com.apple.familycontrols.useragent is older than Screen Time on the Mac. It appears in a public launchctl listing posted in February 2016, and in a list of macOS 10.15 launch agents.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

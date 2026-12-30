@@ -1,0 +1,69 @@
+{
+ "slug": "securityuploadd",
+ "pairs": [
+  [
+   "Uploads analytics about the keychain, keychain syncing and related security features to Apple. It runs on demand and checks the Mac's analytics sharing settings first.",
+   "Uploads analytics about the keychain, its syncing and related security features to Apple, after checking the Mac's analytics sharing settings."
+  ],
+  [
+   "Apple's man page calls it a keychain metrics uploader. Apple split it out from the main keychain daemons so that those daemons do not need network access. In Apple's published source, it gathers metrics on key syncing, cloud services, certificate trust, networking and transparency. It runs in its own sandbox profile.",
+   "Apple split it out from the main keychain daemons so that they do not need network access. In Apple's published source, its metrics also cover cloud services, certificate trust, networking and transparency."
+  ],
+  [
+   "The man page is dated October 10, 2017. Users in Apple's forum asked about the process after upgrading to macOS High Sierra.",
+   "The man page is dated October 10, 2017. Users in Apple's forum asked about it after upgrading to macOS High Sierra."
+  ],
+  [
+   "Short, occasional runs are expected. The published source says it is launched in response to client activity and should not sit idle. About five seconds after launch, it asks to exit once its work is done.",
+   "Short, occasional runs are expected. The published source says client activity launches it and it should not sit idle; about five seconds after launch, it asks to exit once its work is done."
+  ],
+  [
+   "It fetches an upload configuration from an Apple server, then posts metrics as JSON. The server can tell it not to send. After the High Sierra upgrade, a user in Apple's forum reported Little Snitch alerts for connections to xp.apple.com.",
+   "It fetches an upload configuration from an Apple server, which can tell it not to send, then posts metrics as JSON. After the High Sierra upgrade, a user in Apple's forum reported Little Snitch alerts for connections to xp.apple.com."
+  ],
+  [
+   "A periodic upload is due. The published source sets the default interval to three days for customers and one day for beta seed builds.",
+   "A periodic upload is due, by default every three days for customers and every day for beta seed builds, per the published source."
+  ],
+  [
+   "A client process connects to it, or its scheduled background activity starts it.",
+   "A client process connects, or its scheduled background activity starts it."
+  ],
+  [
+   "To limit its uploads, turn off analytics sharing for both the Mac and iCloud. In the published source, each metrics client requires one of these two consents.",
+   "To limit its uploads, turn off analytics sharing for both the Mac and iCloud. In the published source, each metrics client requires one of these consents."
+  ],
+  [
+   "These settings are not specific to this process, so Apple may also stop getting other analytics. The process can still launch.",
+   "Apple may also stop getting other analytics. The process can still launch."
+  ],
+  [
+   "Keychain and security analytics from this Mac probably do not reach Apple. The man page describes no role for it in storing or syncing keychain items.",
+   "Keychain and security analytics from this Mac probably do not reach Apple. The man page describes no role in storing or syncing keychain items."
+  ],
+  [
+   "Keychain analytics folder. The sandbox profile allows it to read and write here.",
+   "Keychain analytics folder, which the sandbox profile lets it read and write."
+  ],
+  [
+   "Analytics database for the client named pcs.",
+   "Analytics database for the pcs client."
+  ],
+  [
+   "Its cache folder. The sandbox profile allows it to read and write here.",
+   "Its cache folder, which the sandbox profile lets it read and write."
+  ],
+  [
+   "Shows the metrics groups, the consent each one needs, the upload intervals and the server's off switch.",
+   "Shows the metrics groups, their required consents, the upload intervals and the server's off switch."
+  ],
+  [
+   "A readable copy of Apple's man page, with Apple's reason for making it a separate process.",
+   "A readable copy of Apple's man page, with the reason for the separate process."
+  ],
+  [
+   "Lists the files, preference domains and services it may use. Helpful for checking telemetry.",
+   "Lists the files, preference domains and services it may use."
+  ]
+ ]
+}

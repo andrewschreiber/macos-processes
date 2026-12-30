@@ -1,0 +1,29 @@
+{
+ "slug": "categoriesservice",
+ "pairs": [
+  [
+   "Probably looks up which category an app belongs to, using Apple's media services, and supplies the answer to other parts of macOS.",
+   "Probably looks up an app's category through Apple's media services for other parts of macOS."
+  ],
+  [
+   "It is an XPC service inside Apple's private Categories framework, with the signing identifier com.apple.ctcategories.service. Its entitlements let it act as a network client, use Apple's private media services and map the Launch Services database, which records installed apps. No launchd job is known for it, so another process probably starts it on request. No Apple document found describes its purpose.",
+   "This XPC service in Apple's private Categories framework (signing identifier com.apple.ctcategories.service) is entitled to use private media services and map the Launch Services database, which records installed apps. It has no known launchd job, so another process probably starts it on request, and no Apple document found describes its purpose."
+  ],
+  [
+   "Cache folder named after the service's signing identifier. Users report finding it there.",
+   "Cache folder named after the signing identifier, as reported by users."
+  ],
+  [
+   "HTTP storage under the same identifier. A forum reply that lists the process's open files includes cache and HTTP storage paths.",
+   "HTTP storage under the same identifier; a forum reply listing the process's open files includes cache and HTTP storage paths."
+  ],
+  [
+   "A reply calls it a normal Apple process and lists the files it has open.",
+   "A reply calls it a normal Apple process and lists its open files."
+  ],
+  [
+   "Discusses the service's cache folder. A reply says the process that made a cache will typically recreate it.",
+   "On the service's cache folder, a reply says the process that made a cache will typically recreate it."
+  ]
+ ]
+}

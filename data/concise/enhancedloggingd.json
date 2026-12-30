@@ -1,0 +1,61 @@
+{
+ "slug": "enhancedloggingd",
+ "pairs": [
+  [
+   "Collects diagnostic files from users who report issues to Apple Support. On macOS 27 it also runs the log collection sessions that an organization starts for an AppleCare case.",
+   "Collects diagnostic files for Apple Support and, on macOS 27, runs log collection sessions that organizations start for AppleCare cases."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. Its Mach services include one for bug session status and one for file uploads. In a published test on macOS 27, mdmclient received the management command, then enhancedloggingd ran the session and posted the consent request. On a Mac, Apple requires the interactive mode, so the user is asked to agree to both the collection and the upload.",
+   "This launchd agent runs as the logged-in user, with Mach services that include bug session status and file uploads. In a published test on macOS 27, mdmclient received the management command, then enhancedloggingd ran the session and posted the consent request."
+  ],
+  [
+   "The man page is dated March 14, 2025. The device management commands that start and cancel enhanced log collection arrived with macOS 27. They require a supervised Mac.",
+   "The man page is dated March 14, 2025. The device management commands to start and cancel enhanced log collection arrived with macOS 27 and require a supervised Mac."
+  ],
+  [
+   "A managed session on a Mac needs a token from AppleCare and the user's consent. If you see a request to share logs that you did not expect, ask your IT team whether an AppleCare case is open. You can decline the collection or the upload.",
+   "A managed session on a Mac needs an AppleCare token and the user's consent to both collection and upload; you can decline either. If a request is unexpected, ask your IT team whether an AppleCare case is open."
+  ],
+  [
+   "Apple says the finished logs are uploaded to Apple and attached to the AppleCare ticket. In one test with Apple's test tokens, the process saved session events to a CloudKit container through gateway.icloud.com. The tester could not tell which Apple host receives a real log bundle.",
+   "Apple says finished logs are uploaded to Apple and attached to the AppleCare ticket. In one test with Apple's test tokens, session events went to a CloudKit container through gateway.icloud.com; the tester could not tell which Apple host receives a real log bundle."
+  ],
+  [
+   "An enhanced log collection session is active. The Mac collects logs, compresses them and uploads them.",
+   "An active enhanced log collection session is collecting, compressing and uploading logs."
+  ],
+  [
+   "If the session cannot be set up and the log shows a request that failed with status 400, check the AppleCare token for typing errors or stray spaces. Then ask AppleCare for a new token.",
+   "If session setup fails and the log shows a request that failed with status 400, check the AppleCare token for typing errors or stray spaces, then ask AppleCare for a new one."
+  ],
+  [
+   "None known for the Mac. The AppleCare case waits until a valid token is sent.",
+   "None known for the Mac; the AppleCare case waits for a valid token."
+  ],
+  [
+   "The session ends, so AppleCare may not get the logs it asked for.",
+   "AppleCare may not get the logs it asked for."
+  ],
+  [
+   "Enhanced log collection for an AppleCare case would probably fail, because this process runs the session.",
+   "Enhanced log collection for an AppleCare case would probably fail."
+  ],
+  [
+   "Follows a test session through the Mac's logs, with the processes, prompts and error messages.",
+   "Follows a test session through the Mac's logs, with processes, prompts and errors."
+  ],
+  [
+   "Apple's guide for administrators, with the support agreement and token requirements.",
+   "Apple's administrator guide, with support agreement and token requirements."
+  ],
+  [
+   "Steps to start, cancel and monitor a collection from Intune, with the required permissions.",
+   "How to start, cancel and monitor a collection from Intune, with required permissions."
+  ],
+  [
+   "Explains how support log collection worked before macOS 27 and why the change helps IT teams.",
+   "Covers support log collection before macOS 27 and why the change helps IT teams."
+  ]
+ ]
+}

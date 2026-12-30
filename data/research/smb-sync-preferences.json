@@ -1,0 +1,100 @@
+{
+ "slug": "smb-sync-preferences",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Synchronizes the Mac's SMB server preferences when they are modified. SMB is the protocol behind File Sharing.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as root through the job com.apple.smb.preferences, and the man page says it is used by launchd only. An older Apple source header says that software changes SMB server settings through the SystemConfiguration preferences API, and that a launchd job then synchronizes them to the SMB configuration. The header also names this tool as the way to run that synchronization explicitly. It is separate from smbd, the SMB server itself.",
+ "features": [
+  "File Sharing",
+  "SMB server settings"
+ ],
+ "busy": [
+  {
+   "trigger": "It runs when SMB server preferences are modified.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/smb-sync-preferences/"
+  },
+  {
+   "trigger": "Its launchd job also starts when the job is loaded, so a run without any settings change can be expected.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > General > Sharing > File Sharing turns SMB file sharing off. It is not confirmed that this also stops the synchronization job.",
+ "breaks": [
+  {
+   "what": "Changes to SMB server settings would probably not be synchronized to the SMB server's configuration.",
+   "basis": "inferred",
+   "source_url": "https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.smb.server.plist",
+   "note": "Main configuration of the SMB stack. The smbd man page says system services update it and it should not be edited by hand. An older version of the sync job watched this file for changes.",
+   "source_url": "https://manp.gs/mac/8/smbd"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 3, 2011. Older Apple source calls the launchd job com.apple.smb.server.preferences. In macOS 27.3 the job is com.apple.smb.preferences.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h",
+   "title": "smb_preferences.h",
+   "site": "GitHub (mirror of Apple open source)",
+   "date": null,
+   "adds": "Apple's own comments on how SMB server preferences are changed and synchronized. The code is old.",
+   "quote": "Path to the tool that can be run to explicitly control preferences synchronization.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/HT205926",
+   "title": "Apple Support article on SMB packet signing (archived)",
+   "site": "Apple Support",
+   "date": "2024-01-02",
+   "adds": "Shows Apple running the tool by hand after a settings change on macOS Server. Applies to macOS 10.13.3 and earlier.",
+   "quote": "sudo /usr/libexec/smb-sync-preferences",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/unofficial-opensource-apple/samba/blob/master/tools/com.apple.smb.server.preferences.plist",
+   "title": "com.apple.smb.server.preferences.plist",
+   "site": "GitHub (mirror of Apple open source)",
+   "date": null,
+   "adds": "An early launchd job for the tool, with the file it watched and its timeout.",
+   "quote": "Run synchronize-preferences when the SMB server preferences are modified.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.hashicorp.com/vagrant/docs/synced-folders/smb",
+   "title": "SMB synced folders",
+   "site": "HashiCorp Vagrant documentation",
+   "date": null,
+   "adds": "Explains why Vagrant may load this launchd job on a Mac that hosts SMB synced folders.",
+   "quote": "Cmnd_Alias VAGRANT_SMB_PLOAD = /bin/launchctl load -w /System/Library/LaunchDaemons/com.apple.smb.preferences.plist",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

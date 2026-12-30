@@ -1,0 +1,65 @@
+{
+ "slug": "xscertd-helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper for xscertd, the macOS daemon that signs certificate requests and distributes certificate revocation lists over the SCEP protocol.",
+ "summary_basis": "documented",
+ "role": "Its man page says only that xscertd uses it for various functions and that it should not be invoked directly. launchd defines it as a daemon that runs as root and offers the Mach service com.apple.xscertd.helper. An archived Apple article for macOS Server 5.3 and earlier lists it among the tools that need access to the private keys of the Open Directory root and intermediate certificate authorities.",
+ "features": [
+  "macOS Server",
+  "Open Directory certificate authority",
+  "SCEP certificate signing"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "On macOS Server 5.3 or earlier, if logs mention getCACerts, open Keychain Access. Check that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control.",
+   "risk": "This changes which programs can use the certificate authority's private keys. Add only the exact paths that Apple lists. The article is archived and does not cover current macOS.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-mo/101266"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On a Mac that runs an Open Directory certificate authority, xscertd would probably fail at certificate tasks that depend on this helper.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-mo/101266",
+   "title": "Verify your certificates for macOS Server 5.3 and earlier",
+   "site": "support.apple.com",
+   "date": "2024-06-07",
+   "adds": "Apple's full steps for checking which tools can use the Open Directory certificate authority keys.",
+   "quote": "For the xscertd-helper item, enter the path /usr/libexec/xscertd-helper",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.unix.com/man-page/mojave/8/xscertd/",
+   "title": "mojave man page for xscertd",
+   "site": "unix.com",
+   "date": "2019-06-01",
+   "adds": "Man page of the parent daemon that this helper serves.",
+   "quote": "xscertd is a daemon which signs certificate requests and distributes CRLs using the SCEP protocol.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

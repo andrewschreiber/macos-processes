@@ -1,0 +1,138 @@
+{
+ "slug": "assetcachemanagerservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages Content Caching, the Sharing feature that lets a Mac keep local copies of Apple software and iCloud content for other devices.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root. Its man page says it has no configuration options and that users should not run it manually. It logs to the subsystem com.apple.AssetCacheServices, category Manager. The man page lists the cache itself, AssetCache, and the command line tool, AssetCacheManagerUtil, separately.",
+ "features": [
+  "Content Caching in System Settings > General > Sharing",
+  "AssetCacheManagerUtil command line tool"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Content Caching is turned on or off, or its settings change, because this service manages the cache.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Possibly when the cache is moved, imported or flushed. Apple says an import continues in the background, but does not name the process that does the work.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/AssetCacheManagerUtil.8.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Check the state of the cache with AssetCacheManagerUtil status, and check eligibility with AssetCacheManagerUtil canActivate.",
+   "risk": "These commands only report. They do not change the cache.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web"
+  },
+  {
+   "step": "If activation times out, look for RegistrationError in the status output. In one 2025 case it showed a 500 error from Apple's registration server, and caching worked again the next day.",
+   "risk": "Waiting changes nothing on the Mac. This is one administrator's report, and Apple did not confirm the cause.",
+   "basis": "reported",
+   "source_url": "https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html"
+  },
+  {
+   "step": "If the cache uses too much disk space, set a smaller cache size in the Content Caching options, or empty it with sudo AssetCacheManagerUtil flushCache.",
+   "risk": "Flushing removes all cached content. Devices will need to download that content again.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web"
+  },
+  {
+   "step": "If this Mac does not need to serve other devices, turn off Content Caching in Sharing settings, or run sudo AssetCacheManagerUtil deactivate.",
+   "risk": "Other devices can no longer get content from this Mac's cache. A management profile can prevent turning it off.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-by/guide/mac-help/mchl3b6c3720/mac"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Content Caching",
+ "breaks": [
+  {
+   "what": "Probably turning Content Caching on or off and changing its settings, because this service manages the cache.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Application Support/Apple/AssetCache/Data",
+   "note": "Cached content. The default location is on the startup volume. An administrator can move it to another volume.",
+   "source_url": "https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web"
+  },
+  {
+   "path": "/Library/Application Support/Apple/AssetCache/Metrics",
+   "note": "Content Caching metrics. They stay here even when the cached content is moved.",
+   "source_url": "https://support.apple.com/en-hk/guide/deployment/dep0504346e1/web"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.AssetCache.plist",
+   "note": "Content Caching settings.",
+   "source_url": "https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html"
+  }
+ ],
+ "network": "The Content Caching feature downloads a signed configuration from Apple over HTTP on port 80. It registers the Mac's private IP address and listening port with Apple, and refreshes this every hour or when the network changes. Apple does not say which process makes these connections.",
+ "mdm": [
+  {
+   "key": "allowContentCaching (com.apple.applicationaccess)",
+   "effect": "If false, the system disables content caching. The declarative equivalent is DenyActivation, with the opposite value.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "AutoActivation (com.apple.AssetCache.managed)",
+   "effect": "If true, the system turns on the content cache when possible and prevents turning it off.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml"
+  },
+  {
+   "key": "CacheLimit (com.apple.AssetCache.managed)",
+   "effect": "Sets the maximum number of bytes of disk space for the cache. 0 means unlimited.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml"
+  }
+ ],
+ "history": "The man page is dated May 1, 2017. Apple lists the restriction that controls Content Caching as introduced in macOS 10.13.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html",
+   "title": "Troubleshooting Apple Content Cache Registration Failures: A Deep Dive",
+   "site": "a6n.co.uk",
+   "date": "2025-11-05",
+   "adds": "Follows a failed activation on macOS 26.0 with status output and a packet capture. It also deletes the settings file.",
+   "quote": "Failed to activate content caching: Error Domain=NSPOSIXErrorDomain Code=60 \"Operation timed out\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/",
+   "title": "Inside the Content Caching server: performance and troubleshooting",
+   "site": "The Eclectic Light Company",
+   "date": "2021-06-15",
+   "adds": "Explains the cache's log entries, including the summary it writes every five minutes.",
+   "quote": "subsystem == \"com.apple.AssetCache\"",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://georgegarside.com/blog/macos/high-sierra-content-caching/",
+   "title": "Content Caching server in macOS",
+   "site": "George Garside",
+   "date": "2017-09-23",
+   "adds": "Covers the \"temporarily unavailable\" error and how to test the connection to Apple's registration server.",
+   "quote": "Content Caching is temporarily unavailable",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

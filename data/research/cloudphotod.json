@@ -1,0 +1,139 @@
+{
+ "slug": "cloudphotod",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs iCloud Photos on the Mac. It handles all iCloud Photos activity, including keeping the photo library in sync with iCloud.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the iCloud Photos agent, responsible for all iCloud Photos activity. launchd runs it as the logged-in user, not as root. Its launchd job registers push notification services for Photos, and its entitlements cover CloudKit and Apple push. The man page points to photolibraryd and mstreamd as related processes.",
+ "features": [
+  "Photos app",
+  "iCloud Photos",
+  "System Settings > Apple Account > iCloud > Photos"
+ ],
+ "busy": [
+  {
+   "trigger": "iCloud Photos was just turned on. Apple says the first upload can take a while, depending on the size of the collection and the internet speed.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-il/108782"
+  },
+  {
+   "trigger": "Many photos were edited or deleted at once in iCloud Photos.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/"
+  },
+  {
+   "trigger": "The Mac or another device was offline and is catching up.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/"
+  },
+  {
+   "trigger": "macOS was just updated.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/"
+  },
+  {
+   "trigger": "An orphaned iCloud Shared Library zone made sync fail and retry in a loop. One user showed this with logs on macOS 26.4.1.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0"
+  }
+ ],
+ "normal": "Compare its activity with the sync status in Photos: select Library, click All Photos, and scroll to the bottom. Apple says syncing can pause for several reasons, such as Low Power Mode, Low Data Mode or full iCloud storage.",
+ "fixes": [
+  {
+   "step": "Pause syncing for one day. In Photos, select Library, click All Photos, scroll down and click Pause.",
+   "risk": "New photos and edits do not sync during the pause. Pause may not be offered, depending on the library status.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-il/108782"
+  },
+  {
+   "step": "If syncing is stalled, read the status message at the bottom of All Photos in Photos and act on it, for example when iCloud storage is full. Leave iCloud Photos on.",
+   "risk": "Apple warns that turning iCloud Photos off restarts the syncing process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-gb/101559"
+  },
+  {
+   "step": "To stop syncing on this Mac, open System Settings, click your name, then iCloud, then Photos, and turn off Sync this Mac.",
+   "risk": "Edits, uploads and deletions stop syncing with this Mac. Choosing Remove from Mac leaves no local copy of photos that were not downloaded.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ae/102179"
+  }
+ ],
+ "setting": "System Settings > [your name] > iCloud > Photos > Sync this Mac",
+ "breaks": [
+  {
+   "what": "iCloud Photos on this Mac. New photos, edits and deletions would not sync with iCloud or other devices.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Photo libraries can end up mismatched between devices if the process is stopped during a sync.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/"
+  }
+ ],
+ "files": [],
+ "network": "It connects to iCloud to sync photos and uses Apple push notifications. Apple publishes no host list for this process. Its general iCloud list includes *.icloud.com, *.icloud-content.com and *.apple-cloudkit.com on port 443.",
+ "mdm": [
+  {
+   "key": "allowCloudPhotoLibrary (com.apple.applicationaccess)",
+   "effect": "When false, disables iCloud Photo Library and removes photos not fully downloaded from local storage. macOS 10.12 and later. Support on unsupervised devices and with Managed Apple Accounts is deprecated.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page that ships with macOS 27.3 is dated December 18, 2018.",
+ "cves": [
+  {
+   "id": "CVE-2023-40434",
+   "component": "iCloud Photo Library",
+   "impact": "An app may be able to access a user's Photos Library",
+   "fixed_in": "macOS Sonoma 14",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-gu/120950"
+  },
+  {
+   "id": "CVE-2022-46710",
+   "component": "iCloud Photo Library",
+   "impact": "Location data may be shared via iCloud links even if Location metadata is disabled via the Share Sheet",
+   "fixed_in": "macOS Ventura 13.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/102808"
+  },
+  {
+   "id": "CVE-2022-32849",
+   "component": "iCloud Photo Library",
+   "impact": "An app may be able to access sensitive user information",
+   "fixed_in": "macOS Monterey 12.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/102891"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0",
+   "title": "Fix iCloud Photos stuck on \"Syncing X items\" caused by orphan Shared Library zone",
+   "site": "GitHub Gist",
+   "date": "2026-05-03",
+   "adds": "Logs and cause of one sync loop. Its fix is unsupported, cannot be undone, and can lose photos if misused.",
+   "quote": "cloudphotod transitioned from `Exit-SharedSync` failure loop to active",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/",
+   "title": "Explaining cloudd, photolibraryd, & cloudphotod Processes in MacOS",
+   "site": "OSXDaily",
+   "date": "2025-06-02",
+   "adds": "Explains how it differs from cloudd and photolibraryd, and when each gets busy.",
+   "quote": "handles iCloud Photo Library syncing and related processing tasks",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "slug": "diagnosticd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Delivers live log messages to Console and to the log stream command. It is the real-time viewing part of the macOS unified logging system.",
+ "summary_basis": "documented",
+ "role": "Apps and system processes write messages through os_log. The separate logd daemon handles stored log data, while diagnosticd manages and delivers messages to tools that watch the log live. It runs as root from the launchd job com.apple.diagnosticd.",
+ "features": [
+  "Console app (live streaming)",
+  "log stream command",
+  "Xcode Simulator and Playgrounds"
+ ],
+ "busy": [
+  {
+   "trigger": "Console or log stream is actively showing live data. Apple's man page says diagnosticd and os_log calls then need extra resources such as CPU.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "An iPhone or watchOS Simulator is running. Users of Xcode 9 to 11 reported heavy CPU use that ended when the Simulator was closed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/81939"
+  },
+  {
+   "trigger": "An Xcode Playground is open. Several Xcode 9.3 users saw two diagnosticd processes use heavy CPU, along with homed.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/81939"
+  }
+ ],
+ "normal": "Extra CPU use while Console or log stream is showing live data is expected, according to Apple's man page.",
+ "fixes": [
+  {
+   "step": "Stop the live stream in Console, and end any log stream command still running in Terminal or in a script.",
+   "risk": "You stop seeing new messages live. A script or tool that reads the stream stops getting data.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "If the load began with Xcode, close the Playground and quit Xcode and the Simulator.",
+   "risk": "Running tests and debugging sessions end.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/81939"
+  },
+  {
+   "step": "If the load returns with each Simulator launch, choose Erase All Content and Settings in the Simulator, then quit and reopen it. Two users on Xcode 11.2.1 said this worked.",
+   "risk": "Deletes all apps and data in that simulated device.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/81939"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Live log viewing in Console and with the log stream command would probably stop, because diagnosticd delivers that data.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/Logging/com.apple.diagnosticd.filter.plist",
+   "note": "Filter file for diagnosticd. One forum user reported that a corrupted copy left only kernel messages in log stream. Its format was not found in Apple documentation.",
+   "source_url": "https://developer.apple.com/forums/thread/746049"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/81939",
+   "title": "Watch and iPhone Simulator diagnosticd hogging CPU and Memory",
+   "site": "Apple Developer Forums",
+   "date": "2017",
+   "adds": "Many user reports from Xcode 9 to 11, with workarounds for Simulator and Playground load.",
+   "quote": "I regularly see two instances of diagnosticd from the simulator package hogging on the CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/108952",
+   "title": "Xcode 10.0 diagnosticd high CPU w/iPhone XR Simulator",
+   "site": "Apple Developer Forums",
+   "date": "2018",
+   "adds": "A case tied to one simulated device, the iPhone XR, but not the XS or XS Max.",
+   "quote": "Xcode 10.0 diagnosticd high CPU w/iPhone XR Simulator",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2017/10/10/inside-the-macos-log-logd-and-the-files-that-it-manages/",
+   "title": "Inside the macOS log: logd and the files that it manages",
+   "site": "The Eclectic Light Company",
+   "date": "2017-10-10",
+   "adds": "Explains the stored log files and how logd and diagnosticd fit together.",
+   "quote": "Another daemon involved is diagnosticd, which can feed a live log stream",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.crowdstrike.com/en-us/blog/how-to-leverage-apple-unified-log-for-incident-response/",
+   "title": "How to Leverage Apple Unified Log for Incident Response",
+   "site": "CrowdStrike",
+   "date": "2020-08-25",
+   "adds": "Shows defenders how messages move from process buffers to logd and diagnosticd.",
+   "quote": "The diagnosticd daemon begins grabbing the messages out of Process B's buffer.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

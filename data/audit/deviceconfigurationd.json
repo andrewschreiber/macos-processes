@@ -1,0 +1,35 @@
+{
+ "slug": "deviceconfigurationd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On iPhone and iPad firmware, a developer reports that disabling this job and DeviceConfigurationAgent leaves their configuration services unavailable, even on request. The effect on a Mac is not confirmed.",
+   "url": "https://github.com/tiann/iDroid/pull/4110",
+   "verdict": "supported",
+   "why": "The PR says that on iPhone and iPad the tool removes both jobs from the launchd cache and records them as disabled, and that this 'leaves their configuration services unavailable even on an explicit request.' The page covers iPhone and iPad firmware only, so the caveat about the Mac is fair.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fwprep: keep DeviceConfiguration services available on demand\" (2026-12-21) is about this process (score 2/2). Covers iOS, not macOS. Discusses a possible link between the disabled job and a profile install failure, which remains unproven. Quote: removes both com.apple.deviceconfigurationd and com.apple.DeviceConfigurationAgent from the launchd cache",
+   "url": "https://github.com/tiann/iDroid/pull/4110",
+   "verdict": "supported",
+   "why": "The title, the date (opened and merged Dec 21, 2026) and the quote match. The PR is mainly about keeping this job and its companion agent available. It says the logs do not establish whether the missing services explain the entire profile install report, so 'unproven' is fair.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

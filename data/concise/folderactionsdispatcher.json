@@ -1,0 +1,93 @@
+{
+ "slug": "folderactionsdispatcher",
+ "pairs": [
+  [
+   "Watches folders that have Folder Actions attached and starts the matching script or Automator workflow when something changes. It also controls access to Folder Actions settings.",
+   "Starts the attached script or Automator workflow when a watched folder changes, and controls access to Folder Actions settings."
+  ],
+  [
+   "It is a per-user launchd agent that starts at load and is kept alive, so it can be present even if you never set up a Folder Action. Folder Actions can respond to items being added or removed, or to a folder window opening or closing. In a 2019 test, the script itself ran in osascript under com.apple.foundation.UserScriptService, not as a direct child of this process. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This per-user launchd agent starts at load and is kept alive, so it can be present even if you never set up a Folder Action. Actions can respond to items being added or removed, or a folder window opening or closing; in a 2019 test, the script ran in osascript under com.apple.foundation.UserScriptService, not as a direct child, and Apple's man page lists no configuration options and says users should not run the process manually."
+  ],
+  [
+   "A user reported this process on OS X Yosemite in January 2015. Since macOS Mojave (10.14), Folder Actions Setup has needed direct user approval for access.",
+   "A user reported it on OS X Yosemite in January 2015. Since macOS Mojave (10.14), Folder Actions Setup has needed direct user approval for access."
+  ],
+  [
+   "Control-click a folder in Finder, open Folder Actions Setup, then clear Enable Folder Actions. This turns off the feature. No source found says whether the process then exits.",
+   "Control-click a folder in Finder, open Folder Actions Setup, then clear Enable Folder Actions to turn off the feature. No source found says whether the process then exits."
+  ],
+  [
+   "Processed files stay in the watched folder. Apple's older AppleScript guide says emptying the folder avoids repeated work on the same files and is more efficient.",
+   "Processed files stay in the watched folder. Apple's older AppleScript guide says emptying it avoids repeated work and is more efficient."
+  ],
+  [
+   "Open Folder Actions Setup and look for folders or scripts you did not add. Turn off or remove those entries.",
+   "In Folder Actions Setup, turn off or remove folders or scripts you did not add."
+  ],
+  [
+   "Any automation tied to that folder stops. An app that added the entry may lose a feature.",
+   "Stops automation tied to that folder; an app that added the entry may lose a feature."
+  ],
+  [
+   "If an action does not run, check in Folder Actions Setup that Enable Folder Actions is on, and that the folder and its script are checked.",
+   "If an action does not run, check in Folder Actions Setup that Enable Folder Actions, the folder and its script are all checked."
+  ],
+  [
+   "Turning on the main switch can also activate other attached scripts. Review the list first.",
+   "The main switch can also activate other attached scripts; review the list first."
+  ],
+  [
+   "The permission is given to FolderActionsDispatcher, so other Folder Actions may be able to use it too.",
+   "Other Folder Actions may be able to use the permission too."
+  ],
+  [
+   "If actions still do not run, log out and back in to restart the dispatcher.",
+   "If actions still do not run, log out and back in to restart the process."
+  ],
+  [
+   "Logging out closes open apps, so save your work first.",
+   "Closes open apps; save your work first."
+  ],
+  [
+   "Scripts attached to folders probably do not start automatically.",
+   "Attached scripts probably do not start automatically."
+  ],
+  [
+   "Folder Actions settings may not be readable or changeable, because this process controls access to them.",
+   "Folder Actions settings may not be readable or changeable."
+  ],
+  [
+   "Stores the watched folders and attached scripts as nested, base64-encoded binary plists, as seen in 2019.",
+   "Stores watched folders and attached scripts as nested, base64-encoded binary plists, as seen in 2019."
+  ],
+  [
+   "Compiled scripts for the current user only.",
+   "Compiled scripts for the current user."
+  ],
+  [
+   "Compiled scripts available to all users.",
+   "Compiled scripts for all users."
+  ],
+  [
+   "Folder Action workflows saved from Automator.",
+   "Workflows saved from Automator."
+  ],
+  [
+   "Shows defenders the process tree, the settings file and the permission prompts seen when Folder Actions are abused.",
+   "Shows defenders the process tree, settings file and permission prompts seen in Folder Actions abuse."
+  ],
+  [
+   "Walks through building a Folder Action workflow and explains the one-time approval prompt.",
+   "Walks through building a workflow and explains the one-time approval prompt."
+  ],
+  [
+   "First-hand report of runaway memory after an app attached folder actions to the Trash.",
+   "First-hand report of the runaway memory linked to the Trash."
+  ],
+  [
+   "Apple's archived guide to writing, attaching and removing the scripts this process starts.",
+   "Apple's archived guide to writing, attaching and removing scripts."
+  ]
+ ]
+}

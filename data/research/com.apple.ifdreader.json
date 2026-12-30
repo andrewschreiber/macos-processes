@@ -1,0 +1,124 @@
+{
+ "slug": "com.apple.ifdreader",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads the driver bundle for a connected USB smart card reader, so that macOS can talk to the reader and its card.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that launchd starts as root and keeps alive. Its man page calls it the SmartCard reader daemon and says it loads PCSClite driver bundles. Since macOS Sonoma, Apple's own CCID driver is used by default, and third-party guides name that driver's process as usbsmartcardreaderd. Bundle drivers, such as the CCID driver by Ludovic Rousseau that ships with macOS, are the other route.",
+ "features": [
+  "USB smart card readers",
+  "Smart card and USB token drivers from third parties",
+  "Digital signature and ID card software that uses a reader"
+ ],
+ "busy": [
+  {
+   "trigger": "A USB smart card reader is plugged in, and the daemon looks for a matching driver bundle to load.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a reader fails on macOS Sonoma or later, switch to the bundled CCID driver: sudo defaults write /Library/Preferences/com.apple.security.smartcard useIFDCCID -bool yes. Unplug the reader, restart the Mac, then plug it in again.",
+   "risk": "The setting affects every smart card reader on the Mac. The bundled driver is an old version (1.5.1) and may not know newer readers. Set the value to no to go back.",
+   "basis": "reported",
+   "source_url": "https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue"
+  },
+  {
+   "step": "After you change a driver's configuration, stop the daemon with sudo killall -SIGKILL -m '.*com.apple.ifdreader', then plug the reader in again so that it reloads.",
+   "risk": "Probably cuts off any app that is using a card through this daemon at that moment. The advice dates from OS X Yosemite, but a newer guide repeats the command.",
+   "basis": "reported",
+   "source_url": "https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Readers and tokens that depend on a driver bundle would probably stop being available to apps. Readers handled by Apple's own CCID driver may not be affected.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/usr/local/libexec/SmartCardServices/drivers/",
+   "note": "Folder where third-party reader driver bundles are installed.",
+   "source_url": "https://github.com/stricker67-ai/dsc-signer"
+  },
+  {
+   "path": "/usr/libexec/SmartCardServices/drivers/ifd-ccid.bundle",
+   "note": "The CCID driver bundle that ships with macOS. Path as given in a 2015 article.",
+   "source_url": "https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.security.smartcard.plist",
+   "note": "Smart card preferences. Holds the useIFDCCID driver choice if someone has set it.",
+   "source_url": "https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue"
+  },
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.ifdreader.plist",
+   "note": "The launchd job that starts the daemon.",
+   "source_url": "https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The process was already present in OS X Yosemite, according to a February 2015 article. Its man page is dated November 16, 2016. Since macOS Sonoma in 2023, Apple's own CCID driver is the default for readers.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html",
+   "title": "Debug a smart card reader driver on Yosemite",
+   "site": "Ludovic Rousseau's blog",
+   "date": "2015-02-13",
+   "adds": "The CCID driver's author shows how the daemon starts, restarts and logs driver messages.",
+   "quote": "After you changed the driver configuration it may be needed to restart the com.apple.ifdreader process.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/frankmorgner/vsmartcard/issues/303",
+   "title": "Failed to register IFD/CCID driver after installing vsmartcard 0.9 on Mac OS 15.3.2",
+   "site": "GitHub",
+   "date": "2025-03-16",
+   "adds": "Logs of the daemon failing to register a driver, with device ID experiments that got it loading.",
+   "quote": "com.apple.ifdreader: [com.apple.CryptoTokenKit:smartcard] Failed to register IFD/CCID driver (error: -98 bundleURL: <private>)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/stricker67-ai/dsc-signer",
+   "title": "dsc-signer: Sign PDFs with an Indian Class-3 DSC USB token",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Explains the conflict between Apple's driver and a vendor driver on macOS 27, and how to check logs.",
+   "quote": "sudo killall -9 usbsmartcardreaderd com.apple.ifdreader",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue",
+   "title": "Mac OSX Sonoma and higher Smart-card reader issue",
+   "site": "T1C documentation",
+   "date": null,
+   "adds": "Step-by-step driver switch, how to undo it, and commands to list readers, cards and logs.",
+   "quote": "sudo killall -SIGKILL -m '.*com.apple.ifdreader'",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

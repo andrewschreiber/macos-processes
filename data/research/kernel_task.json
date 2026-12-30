@@ -1,0 +1,222 @@
+{
+ "slug": "kernel_task",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The macOS kernel, shown as a process. It runs the core of the system, and it takes up CPU time on purpose when the processor needs to cool down.",
+ "summary_basis": "documented",
+ "role": "Apple describes the kernel environment as Mach, BSD, the I/O Kit, file systems and networking. Work done there, such as driver, disk and network activity, can therefore show up as kernel_task time. Apple also says kernel_task helps manage CPU temperature by making the CPU less available to processes that use it intensely. In that case it responds to heat and does not cause it.",
+ "features": [
+  "Activity Monitor",
+  "Cooling and fan noise",
+  "Drivers and connected devices",
+  "Disk and network activity",
+  "Virtual machines"
+ ],
+ "busy": [
+  {
+   "trigger": "The CPU is hot, or conditions could make it hot. kernel_task then limits the CPU time that intensive processes get, even if the Mac does not feel hot.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/102172"
+  },
+  {
+   "trigger": "Heavy network or disk traffic. In one test on a Mac mini M4 with macOS 27.2.1, a large download raised kernel_task while the Mac was not under thermal pressure.",
+   "basis": "reported",
+   "source_url": "https://computingforgeeks.com/?p=195547"
+  },
+  {
+   "trigger": "Running virtual machines. Their disk and network traffic passes through the host kernel, so part of the load can appear as kernel_task.",
+   "basis": "reported",
+   "source_url": "https://computingforgeeks.com/?p=195547"
+  },
+  {
+   "trigger": "Dust in the air ducts, direct sunlight or poor airflow, which keep the Mac hot.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2024/07/11/why-is-kernel_task-taking-so-much-cpu/"
+  },
+  {
+   "trigger": "On some Intel MacBook Pro models, charging through the left ports with other devices also attached on the left.",
+   "basis": "reported",
+   "source_url": "https://www.imore.com/heres-why-you-should-probably-charge-your-macbook-using-ports-its-right-side"
+  }
+ ],
+ "normal": "If heat is the reason, its activity drops by itself when the CPU cools, Apple says. To tell heat from workload, one guide checks thermal pressure with: sudo powermetrics --samplers thermal,cpu_power -i 2000 -n 1. A busy kernel_task with pressure at Nominal points to workload such as network or disk traffic, not heat.",
+ "fixes": [
+  {
+   "step": "In Activity Monitor, choose View > All Processes and sort by CPU. Quit the app that uses the most CPU, not kernel_task. kernel_task falls when the CPU cools.",
+   "risk": "Unsaved work in the app you quit can be lost.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-nz/102172"
+  },
+  {
+   "step": "Cool the Mac: clear the vents, move it out of sunlight and improve airflow. Leave it on so the fans keep running.",
+   "risk": "No data risk. Opening the case to remove dust can damage parts.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/07/22/kernel_task-and-summer-heat/"
+  },
+  {
+   "step": "On an Intel MacBook Pro that charges on the left side, move the charger to a right-side port. In one report kernel_task went away within about 15 seconds.",
+   "risk": "None known. Reports date from 2020 and concern models with ports on both sides.",
+   "basis": "reported",
+   "source_url": "https://www.imore.com/heres-why-you-should-probably-charge-your-macbook-using-ports-its-right-side"
+  },
+  {
+   "step": "If the load is high without heat, compare in safe mode. If it is gone there, add login items and extensions back one at a time to find the cause.",
+   "risk": "Some features and third-party extensions do not work in safe mode. This is a test, not a repair.",
+   "basis": "reported",
+   "source_url": "https://computingforgeeks.com/?p=195547"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Everything. This is the kernel, so macOS cannot run without it.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "It cannot be quit from Activity Monitor. Its limiting of the CPU is deliberate and protects against heat.",
+   "basis": "reported",
+   "source_url": "https://computingforgeeks.com/?p=195547"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2026-132463",
+   "component": "Kernel",
+   "impact": "A remote attacker may be able to cause unexpected system termination or corrupt kernel memory",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-bn/150143"
+  },
+  {
+   "id": "CVE-2026-132460",
+   "component": "Kernel",
+   "impact": "A remote attacker may be able to cause unexpected system termination or corrupt kernel memory",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-bn/150143"
+  },
+  {
+   "id": "CVE-2026-132409",
+   "component": "Kernel",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-bn/150143"
+  },
+  {
+   "id": "CVE-2026-132491",
+   "component": "Kernel",
+   "impact": "Connecting to a malicious NFS server may lead to kernel memory corruption",
+   "fixed_in": "macOS 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-bn/150143"
+  },
+  {
+   "id": "CVE-2025-46285",
+   "component": "Kernel",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS 26.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/125886"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-nz/102172",
+   "title": "If kernel_task is using a large percentage of your Mac CPU",
+   "site": "Apple Support",
+   "date": "2025-03-18",
+   "adds": "Apple's own short explanation of why kernel_task uses CPU.",
+   "quote": "If kernel_task is using a large percentage of your Mac CPU",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://computingforgeeks.com/?p=195547",
+   "title": "kernel_task and WindowServer High CPU on Mac: Diagnose and Fix",
+   "site": "ComputingForGeeks",
+   "date": "2026-11-26",
+   "adds": "Commands and measurements that separate heat from network or virtual machine load on macOS 27.",
+   "quote": "kernel_task and WindowServer High CPU on Mac: Diagnose and Fix",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2024/07/11/why-is-kernel_task-taking-so-much-cpu/",
+   "title": "Why is kernel_task taking so much CPU?",
+   "site": "The Eclectic Light Company",
+   "date": "2024-07-11",
+   "adds": "Causes of overheating, and the rare cases where a sensor is at fault.",
+   "quote": "There are rare occasions when fans blow full on and kernel_task goes wild without any thermal problem.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2025/07/22/kernel_task-and-summer-heat/",
+   "title": "kernel_task and summer heat",
+   "site": "The Eclectic Light Company",
+   "date": "2025-07-22",
+   "adds": "Practical ways to cool a Mac in hot weather, with useful reader comments.",
+   "quote": "kernel_task and summer heat",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2020/04/25/why-is-kernel_task-eating-my-cpu/",
+   "title": "Why is kernel_task eating my CPU?",
+   "site": "The Eclectic Light Company",
+   "date": "2020-04-25",
+   "adds": "Discusses the thermal sensor near the left USB-C ports of many MacBook Pro models.",
+   "quote": "kernel_task isn't causing the thermal problem, it's part of your Mac's response to it.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.imore.com/heres-why-you-should-probably-charge-your-macbook-using-ports-its-right-side",
+   "title": "Here's why you should probably charge your MacBook Pro using the ports on its right side",
+   "site": "iMore",
+   "date": "2020-04-24",
+   "adds": "Summarizes the Stack Exchange tests on charging side and kernel_task.",
+   "quote": "high CPU usage thanks to a process called kernel_task",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.macworld.com/article/2999630/macos-tahoe-freezing-crashing-macbook-pro-fix.html",
+   "title": "macOS Tahoe was a nightmare of freezes on my MacBook. Here's how I finally fixed it",
+   "site": "Macworld",
+   "date": "2025-12-19",
+   "adds": "A macOS 26 case where high kernel_task came with a Spotlight problem, and changing Spotlight settings helped.",
+   "quote": "corespotlightd and kernel_task–were regularly using over 100 percent of the CPU",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

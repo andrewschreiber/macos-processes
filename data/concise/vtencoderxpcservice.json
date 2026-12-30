@@ -1,0 +1,61 @@
+{
+ "slug": "vtencoderxpcservice",
+ "pairs": [
+  [
+   "Encodes video for apps that use Apple's VideoToolbox framework, for example during video calls, screen recording or video export.",
+   "Encodes video for apps that use Apple's VideoToolbox framework, for example during video calls, screen recording or export."
+  ],
+  [
+   "It is an XPC service inside VideoToolbox.framework, and macOS starts it when an app needs it. The app that asked for the encoding is therefore the real source of its load. Its entitlements name com.apple.aveservice and proreshw, which probably give it access to the hardware video encoder and ProRes hardware. It also has the entitlement that disables library validation, so it may load code that Apple did not sign.",
+   "macOS starts this service, part of VideoToolbox.framework, when an app needs it. Its entitlements name com.apple.aveservice and proreshw, probably for access to the hardware video encoder and ProRes hardware, and disable library validation, so it may load code that Apple did not sign."
+  ],
+  [
+   "Load should follow an app that is encoding video. In one logged case the problem sign was an encoder that kept running with an input of 0 frames per second after its source was gone.",
+   "Load should follow an app that is encoding video. In one logged problem case, the encoder kept running at 0 input frames per second after its source was gone."
+  ],
+  [
+   "An app is encoding video. A Vuo user saw high CPU use when recording to formats other than H.264, such as ProRes and JPEG.",
+   "An app is encoding video. A Vuo user saw high CPU use when recording to non-H.264 formats such as ProRes and JPEG."
+  ],
+  [
+   "Microsoft Teams video calls. In 2024 one user with an M1 Pro MacBook saw a single instance reach about 20 GB of memory.",
+   "Microsoft Teams video calls. In 2024 one M1 Pro MacBook user saw a single instance reach about 20 GB of memory."
+  ],
+  [
+   "An app never ends its encoding session. The iOS Simulator helper in older Claude Desktop versions kept the encoder running after the simulator was shut down.",
+   "An app never ends its encoding session, as the iOS Simulator helper in older Claude Desktop versions did after simulator shutdown."
+  ],
+  [
+   "Find the app that is recording, exporting or in a video call. Finish or stop that work, then quit the app if the process stays busy.",
+   "Finish or stop the recording, export or video call, then quit the app responsible if the process stays busy."
+  ],
+  [
+   "Quitting during an export or recording can lose the unfinished file. Quitting during a call ends the call.",
+   "Quitting can lose an unfinished export or recording, or end a call."
+  ],
+  [
+   "If you use the iOS Simulator view in Claude Desktop, update the app. The leak fix is in 2.110.0, and from 2.7032.0 the live view ends when the simulator shuts down.",
+   "If you use the iOS Simulator view in Claude Desktop, update the app: 2.110.0 fixes the leak, and from 2.7032.0 the live view ends when the simulator shuts down."
+  ],
+  [
+   "The page names no risk. The update does not help if another app is using the encoder.",
+   "No risk named; does not help if another app is using the encoder."
+  ],
+  [
+   "Video exports, recordings or outgoing call video that use this service would probably fail or stop.",
+   "Video exports, recordings or outgoing call video that use it would probably fail or stop."
+  ],
+  [
+   "Log evidence that ties encoder memory to the client app, with a fix confirmed by the app's maintainer.",
+   "Logs tying encoder memory to the client app, with a fix confirmed by the app's maintainer."
+  ],
+  [
+   "Compares memory use in two Teams versions. The root cause was not found.",
+   "Compares memory use in two Teams versions; root cause not found."
+  ],
+  [
+   "A developer's analysis of a kernel panic on an M3 Pro with macOS 27.0.1, linked to an orphaned encoder session.",
+   "A developer's analysis of an M3 Pro kernel panic on macOS 27.0.1, linked to an orphaned encoder session."
+  ]
+ ]
+}

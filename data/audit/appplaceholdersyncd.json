@@ -1,0 +1,22 @@
+{
+ "slug": "appplaceholdersyncd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The list of iPhone apps in the Mac's notification settings may be empty. One user on macOS 27.3 linked this to the agent holding no app placeholders. Apple has not confirmed the cause.",
+   "url": "https://forums.macrumors.com/threads/iphone-notification-app-list-keeps-disappearing-even-after-factory-resets-and-updating-both-devices-to-27-3.2496712/",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 Forbidden, so the page content could not be read or compared with the claim.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

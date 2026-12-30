@@ -1,0 +1,17 @@
+{
+ "slug": "loginuserservice",
+ "pairs": [
+  [
+   "Probably looks up user account information in Open Directory for Apple's private login framework. Apple does not describe it publicly.",
+   "Probably looks up Open Directory account information for Apple's private login framework; Apple does not describe it publicly."
+  ],
+  [
+   "It is an XPC service inside login.framework, a private Apple framework. It links the OpenDirectory framework, runs in the App Sandbox, and holds a private entitlement for opendirectoryd, the directory service. That points to work with account records, but no source found confirms the exact task. It has no launchd job of its own, which fits an XPC service that starts when a client asks for it.",
+   "This sandboxed XPC service in login.framework links the OpenDirectory framework and holds a private entitlement for opendirectoryd, which points to work with account records, but no source found confirms the exact task. It has no launchd job of its own, which fits an XPC service that starts when a client asks for it."
+  ],
+  [
+   "It is at least as old as macOS Mojave. The title of an Apple Community thread reports it crashing at every restart on 10.14.6. When it first appeared is not known.",
+   "It dates back to at least macOS Mojave: an Apple Community thread title reports it crashing at every restart on 10.14.6. Its first appearance is not known."
+  ]
+ ]
+}

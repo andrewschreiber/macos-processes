@@ -1,0 +1,17 @@
+{
+ "slug": "calendarintentsextension",
+ "pairs": [
+  [
+   "Probably runs Calendar's App Intents, the actions and event data that Calendar offers to system features such as Siri and Shortcuts, outside the main Calendar app.",
+   "Probably runs Calendar's App Intents, the actions and event data it offers to Siri, Shortcuts and other system features."
+  ],
+  [
+   "It is a sandboxed app extension inside Calendar.app, and it links Apple's AppIntents, EventKit and Contacts frameworks. Its entitlements cover calendar data, suggested events and read-only views of the private Intelligence Platform. Apple describes App Intents as the way apps offer content and actions to Apple Intelligence, Siri, Spotlight, Shortcuts and widgets. No public Apple page that describes this extension itself was found.",
+   "This sandboxed extension inside Calendar.app links AppIntents, EventKit and Contacts, with entitlements for calendar data, suggested events and read-only views of the private Intelligence Platform. Apple says App Intents also serve Apple Intelligence, Spotlight and widgets, but no public Apple page describing this extension was found."
+  ],
+  [
+   "Calendar actions in Shortcuts and Siri would probably fail or be missing.",
+   "Calendar actions in Shortcuts and Siri would probably fail or disappear."
+  ]
+ ]
+}

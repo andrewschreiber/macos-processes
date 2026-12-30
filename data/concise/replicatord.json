@@ -1,0 +1,65 @@
+{
+ "slug": "replicatord",
+ "pairs": [
+  [
+   "Syncs data for remote widgets, such as iPhone widgets shown on a Mac, and supplies remote device data to iPhone Mirroring.",
+   "Syncs data for remote widgets, such as iPhone widgets on a Mac, and supplies remote device data to iPhone Mirroring."
+  ],
+  [
+   "It runs as a per-user agent, so each logged-in user has their own copy. One user's logs show iPhone Mirroring asking the ReplicatorServices framework, which this agent backs, for the paired iPhone before it connects. The same user found that the agent keeps pairing records and synced widget data in a local SQLite database.",
+   "It runs as a per-user agent and backs the ReplicatorServices framework, which one user's logs show iPhone Mirroring asking for the paired iPhone before it connects."
+  ],
+  [
+   "One author measured only seconds of processor time per day on macOS 27.0.1, and says error lines in its log also appear on a healthy Mac. In the one detailed problem report, CPU use stayed high from login and iPhone Mirroring timed out.",
+   "One author measured only seconds of processor time per day on macOS 27.0.1 and says error lines in its log also appear on a healthy Mac. In the one detailed problem report, CPU use stayed high from login."
+  ],
+  [
+   "System Settings > Desktop & Dock > Widgets > Use iPhone widgets. This covers the widgets only, not iPhone Mirroring.",
+   "System Settings > Desktop & Dock > Widgets > Use iPhone widgets. This does not cover iPhone Mirroring."
+  ],
+  [
+   "It holds the entitlement for outgoing network connections. One author saw a UDP socket and local IPv6 traffic to an iPhone over awdl0, Apple's direct device-to-device wireless interface. Its entitlements also cover Apple's IDS messaging and push services.",
+   "Its entitlements cover outgoing connections and Apple's IDS messaging and push services. One author saw a UDP socket and local IPv6 traffic to an iPhone over awdl0, Apple's direct device-to-device wireless interface."
+  ],
+  [
+   "A corrupt local database. On macOS 27.0.1, one user saw it stay near 100% CPU after login. Its last log line was \"Vacuuming\", and an integrity check on a copy of the database found errors.",
+   "A corrupt local database. On macOS 27.0.1, one user saw it stay near 100% CPU after login, with \"Vacuuming\" as its last log line; an integrity check on a database copy found errors."
+  ],
+  [
+   "Xcode simulators can add extra copies of the process. One author saw two more, from iOS 27.0 and 27.1 simulator runtimes.",
+   "Xcode simulators can add extra copies. One author saw two, from iOS 27.0 and 27.1 simulator runtimes."
+  ],
+  [
+   "iPhone widgets are no longer available on the Mac. No source confirms that this cures high CPU use from a damaged database.",
+   "Removes iPhone widgets from the Mac; not confirmed to cure high CPU use from a damaged database."
+  ],
+  [
+   "iPhone Mirroring can fail with \"Timed Out\". One user traced this to a stuck replicatord that did not answer the request for the paired iPhone.",
+   "iPhone Mirroring can fail with \"Timed Out\", which one user traced to a stuck replicatord not answering the request for the paired iPhone."
+  ],
+  [
+   "iPhone widgets on the Mac would probably stop updating, because this process syncs their data.",
+   "iPhone widgets on the Mac would probably stop updating."
+  ],
+  [
+   "SQLite database with pairing records and synced data. It has companion -wal and -shm files.",
+   "SQLite database with pairing records and synced widget data, plus -wal and -shm files."
+  ],
+  [
+   "In com.apple.applicationaccess. If false, iPhone Mirroring is prohibited. On a Mac (macOS 15 or later), the Mac cannot mirror any iPhone. It controls the feature, not the process.",
+   "In com.apple.applicationaccess. If false, a Mac (macOS 15 or later) cannot mirror any iPhone. It controls the feature, not the process."
+  ],
+  [
+   "Full diagnosis with logs, a process sample and database checks, plus a second, separate iPhone Mirroring bug.",
+   "Full diagnosis with logs, a process sample and database checks, plus a separate iPhone Mirroring bug."
+  ],
+  [
+   "Measurements from one Mac on 27.0.1: CPU time, memory, sockets and log volume. The site promotes its own app.",
+   "CPU time, memory, sockets and log volume from one Mac on 27.0.1. The site promotes its own app."
+  ],
+  [
+   "Explains why it withdrew its database reset advice, and what to record for Apple Support.",
+   "Explains why it withdrew its database reset advice and what to record for Apple Support."
+  ]
+ ]
+}

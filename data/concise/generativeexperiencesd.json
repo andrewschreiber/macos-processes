@@ -1,0 +1,69 @@
+{
+ "slug": "generativeexperiencesd",
+ "pairs": [
+  [
+   "Runs behind Apple Intelligence features such as summaries and text composition. Researchers found it is the first stop for Apple Intelligence requests from any app.",
+   "Powers Apple Intelligence features such as summaries and text composition. Researchers found it receives every app's Apple Intelligence requests first."
+  ],
+  [
+   "It runs as an agent for the logged-in user. Researchers who studied macOS 15.5 found that it tries local models first and passes a request to privatecloudcomputed only when they cannot handle that request type. Its launchd job also registers services for feature availability, external AI providers and the provider credentials. Its entitlements cover model inference and the model catalog.",
+   "It runs as an agent for the logged-in user, with entitlements for model inference and the model catalog. Its launchd job also registers services for feature availability, external AI providers and their credentials."
+  ],
+  [
+   "On macOS 27: System Settings > Screen Time > Content & Privacy > Intelligence & Siri, then turn off Apple Intelligence. This blocks Writing Tools, Image Creation and Intelligence Extensions. No source confirms that it stops the process itself.",
+   "On macOS 27: System Settings > Screen Time > Content & Privacy > Intelligence & Siri, then turn off Apple Intelligence. This blocks Writing Tools, Image Creation and Intelligence Extensions; no source confirms that it stops the process."
+  ],
+  [
+   "Researchers found that it hands requests that local models cannot handle to privatecloudcomputed, which manages the exchange with Apple's Private Cloud Compute. No source found lists the hosts this daemon contacts itself.",
+   "Researchers found that it passes requests local models cannot handle to privatecloudcomputed, which manages the exchange with Apple's Private Cloud Compute. No source found lists the hosts it contacts itself."
+  ],
+  [
+   "An app sends an Apple Intelligence request. The daemon receives it first and tries to handle it with local models.",
+   "An app sends an Apple Intelligence request, which the daemon first tries to handle with local models."
+  ],
+  [
+   "If Siri AI (com.apple.campo) shows constant high CPU on macOS 27, check whether a debloat script disabled this agent. Re-enable it with: launchctl enable gui/$(id -u)/com.apple.generativeexperiencesd. Then start the agent and restart Siri AI.",
+   "If Siri AI (com.apple.campo) shows constant high CPU on macOS 27, check whether a debloat script disabled this agent. Re-enable it with: launchctl enable gui/$(id -u)/com.apple.generativeexperiencesd. Then start it and restart Siri AI."
+  ],
+  [
+   "This undoes the script's change, so the agent runs again. The same loop occurs if com.apple.GenerativeFunctions.agentstored is disabled, so check that one too.",
+   "Undoes the script's change. Disabling com.apple.GenerativeFunctions.agentstored causes the same loop, so check that too."
+  ],
+  [
+   "On macOS 27, Siri AI can retry the missing service in a tight loop. One test measured about 117% CPU with this agent and agentstored disabled, and 0% with both enabled.",
+   "On macOS 27, Siri AI can retry the missing service in a tight loop: one test measured about 117% CPU with this agent and agentstored disabled, 0% with both enabled."
+  ],
+  [
+   "Summaries and text composition would probably fail, because the man page says this daemon powers them.",
+   "Summaries and text composition would probably fail, as the man page says this daemon powers them."
+  ],
+  [
+   "Declarative setting for macOS 26.4 and later that controls whether Writing Tools is available. It controls the feature, not the process.",
+   "Declarative setting for macOS 26.4 and later that controls Writing Tools availability, not the process."
+  ],
+  [
+   "Declarative setting for macOS 26.4 and later. Set to false, it disables external intelligence integrations.",
+   "Declarative setting for macOS 26.4 and later that disables external intelligence integrations when false."
+  ],
+  [
+   "Restriction that can disable Writing Tools. Introduced in macOS 15.0 and deprecated in 26.4 in favor of the declarative setting.",
+   "Can disable Writing Tools. Introduced in macOS 15.0, deprecated in 26.4 in favor of the declarative setting."
+  ],
+  [
+   "The original report on macOS 27.2, with the steps that fixed it for the reporter.",
+   "The original report on macOS 27.2, with the reporter's fix."
+  ],
+  [
+   "Traces how requests move from this daemon to privatecloudcomputed, studied mainly on macOS 15.5.",
+   "Traces requests from this daemon to privatecloudcomputed, mainly on macOS 15.5."
+  ],
+  [
+   "For people who build iOS simulator images: why the Apple Intelligence banner appears after first boot.",
+   "For iOS simulator image builders: why the Apple Intelligence banner appears after first boot."
+  ],
+  [
+   "A second, separate account of the readiness banner on iOS 26 simulators, with a log line.",
+   "A second, separate account of the iOS 26 simulator readiness banner, with a log line."
+  ]
+ ]
+}

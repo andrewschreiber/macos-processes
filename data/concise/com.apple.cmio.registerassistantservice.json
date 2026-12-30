@@ -1,0 +1,53 @@
+{
+ "slug": "com.apple.cmio.registerassistantservice",
+ "pairs": [
+  [
+   "Launches third-party camera extensions and sits between them and apps. It enforces camera permission and tells the system which app is using which camera.",
+   "Launches third-party camera extensions, relays their video to apps, enforces camera permission and reports which app uses which camera."
+  ],
+  [
+   "This is a root daemon inside the Core Media I/O framework. It finds a camera extension by its CMIOExtensionMachServiceName and launches it under the role account _cmiodalassistants. Video from the extension passes through this service, which stops it if the user denied the app camera access. The man page, dated 2020, describes its older job: registering capture plug-ins for the Core Media I/O Device Abstraction Layer.",
+   "This root daemon in the Core Media I/O framework finds an extension by its CMIOExtensionMachServiceName and launches it under the role account _cmiodalassistants. Its man page describes an older job: registering capture plug-ins for the Core Media I/O Device Abstraction Layer (DAL)."
+  ],
+  [
+   "An app may be using a camera from a camera extension. The service sits between the extension and the app.",
+   "An app may be using a camera from a camera extension."
+  ],
+  [
+   "If a camera extension vanishes after an update, run systemextensionsctl list. If old copies show \"terminated waiting to uninstall on reboot\", reboot to finish the removal. One developer reported that this fixed it on macOS 12.3.",
+   "If a camera extension vanishes after an update, run systemextensionsctl list. If old copies show \"terminated waiting to uninstall on reboot\", reboot; one developer reported that this fixed it on macOS 12.3."
+  ],
+  [
+   "The reboot closes open apps. This is one report from 2022, and the cause was not confirmed.",
+   "Closes open apps. One report from 2022, cause not confirmed."
+  ],
+  [
+   "If a camera stopped appearing after macOS 14.1, ask its maker for a version that uses a modern system extension.",
+   "If a camera stopped appearing after macOS 14.1, ask its maker for a version with a modern system extension."
+  ],
+  [
+   "Older devices may have no updated software. Apple's Recovery command for legacy plug-ins stops the menu bar camera indicator from showing for those cameras.",
+   "Older devices may have no update. Apple's Recovery command for legacy plug-ins stops the menu bar camera indicator from showing for those cameras."
+  ],
+  [
+   "Camera extensions, including virtual cameras, probably would not launch, because this service starts them.",
+   "Camera extensions, including virtual cameras, probably would not launch."
+  ],
+  [
+   "Apps would probably get no video from camera extensions, because this service is their proxy.",
+   "Apps would probably get no video from camera extensions."
+  ],
+  [
+   "Apple explains how the service launches extensions, handles consent and attributes camera use to apps.",
+   "Apple explains how the service launches extensions, handles consent and attributes camera use."
+  ],
+  [
+   "Shows the service's log error when launchd refuses an extension, and the reboot that cleared it.",
+   "Shows the log error when launchd refuses an extension, and the reboot that cleared it."
+  ],
+  [
+   "Explains why a WebKit sandbox rule that named this service had no effect in 2020.",
+   "Explains why a WebKit sandbox rule naming this service had no effect in 2020."
+  ]
+ ]
+}

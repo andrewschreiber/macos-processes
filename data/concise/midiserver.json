@@ -1,0 +1,85 @@
+{
+ "slug": "midiserver",
+ "pairs": [
+  [
+   "Runs the shared MIDI service on a Mac. It loads MIDI driver plug-ins and passes MIDI data between music apps and drivers.",
+   "Shared MIDI service that loads driver plug-ins and passes MIDI data between music apps and drivers."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. One instance serves every app that uses the CoreMIDI framework. Its entitlements turn off library validation, which lets it load driver plug-ins signed by other developers. They also cover access to DriverKit drivers and Bluetooth.",
+   "A launchd agent running as the logged-in user, with one instance serving every CoreMIDI app. Its entitlements cover DriverKit and Bluetooth access and turn off library validation, so it can load driver plug-ins signed by other developers."
+  ],
+  [
+   "It starts when an app first uses CoreMIDI and stops after the last such app quits. One developer measured about 5.4 seconds for that stop on macOS 27. So its absence with no MIDI app open is expected.",
+   "It starts when an app first uses CoreMIDI and stops after the last such app quits (about 5.4 seconds on macOS 27, by one developer's measurement), so its absence with no MIDI app open is expected."
+  ],
+  [
+   "No fixed servers are known. Audio MIDI Setup can create Network MIDI 2.0 or RTP sessions that share MIDI with other computers. Apple's guide does not say which process carries that traffic.",
+   "No fixed servers are known. Audio MIDI Setup can create Network MIDI 2.0 or RTP sessions with other computers, but Apple's guide does not say which process carries that traffic."
+  ],
+  [
+   "An audio interface's control app. One user on macOS 10.14 saw a steady 56% CPU while RME TotalMix FX was open. The load stopped when TotalMix quit.",
+   "An audio interface's control app: one user on macOS 10.14 saw a steady 56% CPU until RME TotalMix FX quit."
+  ],
+  [
+   "Quit the apps that use MIDI one at a time and watch MIDIServer in Activity Monitor. If the load stops with one app, look at that app or its device.",
+   "Quit MIDI apps one at a time while watching MIDIServer in Activity Monitor. If the load stops with one, check that app or its device."
+  ],
+  [
+   "MIDI input and output stop in each app you quit. Save your work first.",
+   "MIDI stops in each app you quit. Save first."
+  ],
+  [
+   "After adding or removing a MIDI driver, quit every app that uses MIDI, then open one again. MIDIServer keeps the old drivers in memory until it restarts.",
+   "After adding or removing a MIDI driver, quit every MIDI app, then open one again, because MIDIServer keeps old drivers in memory until it restarts."
+  ],
+  [
+   "MIDI stops in all apps until you reopen them.",
+   "No MIDI in any app until you reopen it."
+  ],
+  [
+   "A firmware update can fail if it is interrupted. A new driver may not suit older apps or macOS versions.",
+   "An interrupted firmware update can fail. A new driver may not suit older apps or macOS versions."
+  ],
+  [
+   "If an app gets CoreMIDI error -304 at launch, quit it, wait several seconds, then open it again. The app may have started while MIDIServer was shutting down.",
+   "If an app gets CoreMIDI error -304 at launch, quit it, wait several seconds, then reopen it. It may have started while MIDIServer was shutting down."
+  ],
+  [
+   "Unsaved work in that app is lost if you do not save first.",
+   "Unsaved work in that app is lost."
+  ],
+  [
+   "Apps that use CoreMIDI cannot exchange MIDI data with drivers and their devices.",
+   "CoreMIDI apps cannot exchange MIDI data with drivers and their devices."
+  ],
+  [
+   "An app that makes its first CoreMIDI call while MIDIServer is shutting down gets error -304. Later CoreMIDI calls in that app fail too, until it is relaunched.",
+   "An app whose first CoreMIDI call comes while MIDIServer is shutting down gets error -304, and its later calls fail until it is relaunched."
+  ],
+  [
+   "Usual place for third-party MIDI driver plug-ins. MIDIServer loads them when it starts.",
+   "Usual place for third-party MIDI driver plug-ins, loaded when MIDIServer starts."
+  ],
+  [
+   "Configurations made in Audio MIDI Setup, according to a 2008 article. Not checked on current macOS.",
+   "Audio MIDI Setup configurations, according to a 2008 article. Not checked on current macOS."
+  ],
+  [
+   "Measures the shutdown delay on macOS 27 and shows app crashes before and after a workaround.",
+   "Measures the macOS 27 shutdown delay and shows app crashes before and after a workaround."
+  ],
+  [
+   "For developers: failure counts for error -304 and a helper process that keeps the server running.",
+   "For developers: error -304 failure counts and a helper process that keeps the server running."
+  ],
+  [
+   "Links the load to one app and to the order in which devices were powered on.",
+   "Links the load to one app and the order in which devices were powered on."
+  ],
+  [
+   "Old but clear explanation of how the server starts, loads drivers and quits.",
+   "Old but clear explanation of server startup, driver loading and quitting."
+  ]
+ ]
+}

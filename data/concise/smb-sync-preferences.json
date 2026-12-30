@@ -1,0 +1,49 @@
+{
+ "slug": "smb-sync-preferences",
+ "pairs": [
+  [
+   "Synchronizes the Mac's SMB server preferences when they are modified. SMB is the protocol behind File Sharing.",
+   "Synchronizes the Mac's SMB server preferences, used by File Sharing, when they are modified."
+  ],
+  [
+   "launchd runs it as root through the job com.apple.smb.preferences, and the man page says it is used by launchd only. An older Apple source header says that software changes SMB server settings through the SystemConfiguration preferences API, and that a launchd job then synchronizes them to the SMB configuration. The header also names this tool as the way to run that synchronization explicitly. It is separate from smbd, the SMB server itself.",
+   "launchd runs it as root, and the man page says it is used by launchd only. An older Apple source header says software changes SMB server settings through the SystemConfiguration preferences API, a launchd job then synchronizes them to the SMB configuration, and this tool runs that synchronization explicitly."
+  ],
+  [
+   "The man page is dated February 3, 2011. Older Apple source calls the launchd job com.apple.smb.server.preferences. In macOS 27.3 the job is com.apple.smb.preferences.",
+   "The man page is dated February 3, 2011. The launchd job is com.apple.smb.server.preferences in older Apple source and com.apple.smb.preferences in macOS 27.3."
+  ],
+  [
+   "It runs when SMB server preferences are modified.",
+   "SMB server preferences are modified."
+  ],
+  [
+   "Its launchd job also starts when the job is loaded, so a run without any settings change can be expected.",
+   "Its launchd job also starts when loaded, so a run without any settings change can be expected."
+  ],
+  [
+   "Changes to SMB server settings would probably not be synchronized to the SMB server's configuration.",
+   "SMB server settings changes would probably not reach the server's configuration."
+  ],
+  [
+   "Main configuration of the SMB stack. The smbd man page says system services update it and it should not be edited by hand.",
+   "Main SMB configuration. The smbd man page says system services update it and it should not be edited by hand."
+  ],
+  [
+   "Apple's own comments on how SMB server preferences are changed and synchronized. The code is old.",
+   "Apple's comments on how SMB server preferences are changed and synchronized, in old code."
+  ],
+  [
+   "Shows Apple running the tool by hand after a settings change on macOS Server. Applies to macOS 10.13.3 and earlier.",
+   "Shows Apple running the tool by hand after a settings change on macOS Server, for macOS 10.13.3 and earlier."
+  ],
+  [
+   "An early launchd job for the tool, with the file it watched and its timeout.",
+   "An early launchd job for the tool, with its watched file and timeout."
+  ],
+  [
+   "Vagrant's sample sudoers rules for macOS hosts include a command that loads this launchd job.",
+   "Vagrant's sample sudoers rules for macOS hosts include a command that loads this job."
+  ]
+ ]
+}

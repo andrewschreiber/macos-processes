@@ -1,0 +1,113 @@
+{
+ "slug": "fairplayd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If iPhone or iPad apps do not open and the log shows EXEC_EXIT_REASON_FAIRPLAY_DECRYPT, one guide renames the folder /private/var/db/fpsd/SC Info as a backup, restarts, then opens the app twice. Risk: It changes a system database with sudo. The rebuild needs internet and an App Store login. The author verified it on one Mac with macOS 15.7.7. Keep the renamed folder so you can undo it.",
+   "url": "https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac",
+   "verdict": "supported",
+   "why": "The page gives the same log line, the sudo mv rename of SC Info, the reboot, and two launches. It also states the internet and App Store login needs, one tested Mac on 15.7.7, and the rollback.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Encrypted iPhone and iPad apps from the App Store would probably not open. They are reported to fail when FairPlay is unavailable, for example with SIP off on Apple silicon.",
+   "url": "https://mjtsai.com/blog/2020/12/04/ios-apps-on-mac-require-system-integrity-protection",
+   "verdict": "supported",
+   "why": "The post says iOS apps will not run with SIP off on Apple silicon because FairPlay support is lost, and that store apps are encrypted with FairPlay. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Playback of FairPlay-protected streams would probably fail.",
+   "url": "https://www.sir-apfelot.de/was-ist-fairplayd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61197/",
+   "verdict": "supported",
+   "why": "The article says fairplayd helps control FairPlay DRM for streamed films, series and music. It does not say what happens if the process stops, but the claim is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/private/var/db/fpsd/SC Info/SC Info.sidb: FairPlay key database for iPhone and iPad apps, according to one troubleshooting guide. The guide does not name fairplayd. The link to this daemon is inferred from its fpsd storage entitlement.",
+   "url": "https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac",
+   "verdict": "supported",
+   "why": "The page gives this exact path and calls it the FairPlay keybag database for iOS apps. It does not name fairplayd, as the claim says.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2021-1791, FairPlay, A malicious application may be able to disclose kernel memory., fixed in macOS Big Sur 11.2, names-component",
+   "url": "https://support.apple.com/HT212147",
+   "verdict": "supported",
+   "why": "Apple's page for macOS Big Sur 11.2 lists CVE-2021-1791 under FairPlay with this exact impact.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Was ist fairplayd und warum läuft dieser Prozess auf meinem Mac?\" (2024-07-17) is about this process (score 2/2). German explainer about this process, the _fpsd user and black images in screen recordings. Quote: Im Hintergrund wird dies u. a. durch den fairplayd Prozess gesteuert.",
+   "url": "https://www.sir-apfelot.de/was-ist-fairplayd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61197/",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The article is about fairplayd and covers the _fpsd user and black images in screen recordings.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Fix: iOS apps won't launch / do nothing when clicked on Apple Silicon Macs\" (2026) is about this process (score 1/2). Log lines, cause, full commands and rollback for a corrupt FairPlay database. It does not name fairplayd. Quote: A corrupt machine-level FairPlay keybag database",
+   "url": "https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac",
+   "verdict": "supported",
+   "why": "The title matches the GitHub page title and the quote is in the TL;DR. The page has log lines, cause, commands and rollback, and does not name fairplayd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"iOS Apps on Mac Require System Integrity Protection\" (2020-12-04) is about this process (score 0/2). Discusses why FairPlay and iPhone apps stop working with SIP off. It does not name fairplayd. Quote: If you disable SIP on an Apple Silicon Mac, you lose support for the Apple DRM. (FairPlay)",
+   "url": "https://mjtsai.com/blog/2020/12/04/ios-apps-on-mac-require-system-integrity-protection",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The post discusses FairPlay and iOS apps failing with SIP off, and never names fairplayd.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

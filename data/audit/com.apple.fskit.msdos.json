@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.fskit.msdos",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.diskmanagement.settings: Restrictions.ExternalStorage: Declaration for supervised Macs, macOS 15 or later. The value Disallowed prevents the use of external storage in any format, including FAT drives. It does not target this process itself.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/diskmanagementsettings.md",
+   "verdict": "overstated",
+   "why": "The page confirms the declaration type, macOS 15.0 or later, supervised enrollment, and an example with ExternalStorage set to Disallowed that prevents the use of external storage. It says nothing about formats or FAT drives.",
+   "fix": "Declaration for supervised Macs, macOS 15 or later. The value Disallowed prevents the use of external storage devices. It does not target this process itself.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Pruebas: fallo de macOS al leer FAT16 (copy fat16 32 1 8)\" (2026-12) is about this process (score 2/2). Spanish. Reproduces wrong file contents on FAT12 and FAT16 volumes in macOS 26.7.3 and traces the cause in Apple's source. Quote: macOS leía el contenido de un fichero como si fuera el de otro",
+   "url": "https://github.com/dsancalm/xfdefrag/pull/3",
+   "verdict": "supported",
+   "why": "The pull request, opened and merged December 13, 2026, covers wrong contents read on FAT12 and FAT16 in macOS 26.7.3. It traces the cause to the item cache in Apple's msdos_appex source. The quote is present.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"FAT32 short name collisions in macOS FSKit can cause file loss on other devices\" (null) is about this process (score 2/2). Developer report of files copied to FAT32 going missing on other devices, traced to short name allocation, with a proposed fix. Quote: FAT32 short name collisions in macOS FSKit can cause file loss on other devices",
+   "url": "https://developer.apple.com/forums/thread/864236",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a browser security check, and two retries returned HTTP 429. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How file systems can change in Sequoia with FSKit\" (2024-06-26) is about this process (score 1/2). Explains how the MS-DOS and exFAT file systems moved out of the kernel, and what FSKit changes. Quote: these file systems are now provided by services running in user-space instead of by kernel extensions",
+   "url": "https://eclecticlight.co/2024/06/26/how-file-systems-can-change-in-sequoia-with-fskit/",
+   "verdict": "supported",
+   "why": "The article covers the msdos and exfat move from kernel extensions to user-space services, and FSKit. The quoted sentence is there, cited from Apple's Sonoma release notes.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Which local file systems does macOS 26 support?\" (2025-11-18) is about this process (score 1/2). Compares FAT with the other formats macOS 26 supports, and lists which FAT types diskutil can create. Quote: are implemented in user-space using FSKit",
+   "url": "https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/",
+   "verdict": "supported",
+   "why": "The article covers FAT and ExFAT among the supported file systems, says they are implemented in user-space using FSKit, and says diskutil offers FAT, FAT12 and FAT16.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"Apple Developer Forums thread 776322 on FSKit sample code\" (2025-03) is about this process (score 1/2). An Apple engineer explains how the published msdos.appex source relates to the current FSKit API. Quote: While the `msdos.appex` target is based on FSKit technology, the FSKit API evolved quite a bit",
+   "url": "https://developer.apple.com/forums/thread/776322",
+   "verdict": "supported",
+   "why": "The March 2025 reply by an Apple DTS engineer contains the quote and warns that the published msdos.appex source may differ from the current FSKit API.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 5,
+   "basis": null,
+   "claim": "Page \"apple-oss-distributions/msdosfs\" (null) is about this process (score 2/2). Apple's published source for the FAT file system, including the extension, the older kernel extension and the disk tools. Quote: msdos_appex",
+   "url": "https://github.com/apple-oss-distributions/msdosfs",
+   "verdict": "supported",
+   "why": "The repository is Apple's msdosfs source. It lists msdos_appex, msdosfs.kextproj, and the fsck, newfs and mount tools.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

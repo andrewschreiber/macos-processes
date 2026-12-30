@@ -1,0 +1,65 @@
+{
+ "slug": "remotemanagementagent",
+ "pairs": [
+  [
+   "Handles declarative device management for the logged-in user. It talks to an organization's management server, processes the configuration it receives, and reports status back.",
+   "Handles declarative device management for the logged-in user, processing configuration from an organization's management server and reporting status back."
+  ],
+  [
+   "This is the per-user counterpart of the system daemon remotemanagementd. In published logs it fetches declarations that arrive on the user channel and they apply in user scope. Declarations are settings and rules that a device management service defines, and the Mac works to maintain that state on its own. Its launchd job also registers Apple push notification services.",
+   "The per-user counterpart of the system daemon remotemanagementd, it fetches user-channel declarations, which published logs show applying in user scope. Declarations are settings and rules, defined by a device management service, that the Mac works to maintain on its own."
+  ],
+  [
+   "The man page is dated May 7, 2020. Apple lists the declarative management check-in request as available on macOS from version 13.",
+   "The man page is dated May 7, 2020. Apple lists the declarative management check-in request as available from macOS 13."
+  ],
+  [
+   "The log message \\\"Last declarations token received matches last one processed; ignoring fetch declaration items\\\" means it skipped a fetch because nothing had changed. It is not an error by itself.",
+   "The log message \\\"Last declarations token received matches last one processed; ignoring fetch declaration items\\\" means nothing had changed, and is not an error by itself."
+  ],
+  [
+   "It uses HTTP to talk to the organization's Remote Management server, to get configuration and send status. Its launchd job also registers production and development Apple push notification services.",
+   "It uses HTTP to get configuration from the organization's Remote Management server and send status. Its launchd job also registers production and development Apple push notification services."
+  ],
+  [
+   "The management service sends new or changed declarations for the user, and the agent fetches them.",
+   "The agent fetches new or changed declarations for the user."
+  ],
+  [
+   "The agent starts and runs migration checks on its local database. A macOS Sequoia log shows this lasting under a second.",
+   "At start, it runs migration checks on its local database, which took under a second in a macOS Sequoia log."
+  ],
+  [
+   "Status reports: declarative management sends one when a relevant status item changes, and a full report every 24 hours.",
+   "Status reports are sent when a relevant status item changes, with a full report every 24 hours."
+  ],
+  [
+   "Watch its log while the problem happens: log stream --predicate 'senderImagePath contains \"RemoteManagement.framework\"'",
+   "Watch its log during the problem: log stream --predicate 'senderImagePath contains \"RemoteManagement.framework\"'"
+  ],
+  [
+   "Read-only. The output can include organization identifiers, so review it before you share it.",
+   "Read-only, but review the output for organization identifiers before sharing."
+  ],
+  [
+   "Declarations sent on the user channel would probably not be fetched or updated for the logged-in user.",
+   "User-channel declarations would probably not be fetched or updated."
+  ],
+  [
+   "The management server would probably stop receiving declarative status reports for that user.",
+   "The management server would probably stop receiving the user's declarative status reports."
+  ],
+  [
+   "The launchd job, listed in the man page.",
+   "The launchd job, per the man page."
+  ],
+  [
+   "Its Core Data database, as seen in a macOS Sequoia log. The location may differ in later versions.",
+   "Its Core Data database, as seen in a macOS Sequoia log; later versions may differ."
+  ],
+  [
+   "Gives log commands for declarative management and a long sample that includes this agent starting.",
+   "Gives log commands for declarative management and a long sample showing this agent starting."
+  ]
+ ]
+}

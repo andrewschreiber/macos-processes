@@ -1,0 +1,181 @@
+{
+ "slug": "sharingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs AirDrop, Handoff and Instant Hotspot discovery on the Mac. It also lets the Finder connect to shared computers and Remote Discs.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as an agent for the logged-in user and keeps it alive, so it comes back after it quits. Its Mach services cover AirDrop, Handoff advertising and scanning, the share sheet, Classroom transfers and Auto Unlock hints. A June 2026 security report says the same service also handles AirPlay, Universal Clipboard, Continuity Camera and NameDrop.",
+ "features": [
+  "AirDrop",
+  "Handoff and Universal Clipboard",
+  "Instant Hotspot",
+  "Shared computers and Remote Disc in the Finder",
+  "Share sheet"
+ ],
+ "busy": [
+  {
+   "trigger": "Some users report long periods of high CPU use, even with sharing options turned off. No confirmed cause was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251263573"
+  },
+  {
+   "trigger": "On macOS Ventura, sharingd and CMFSyncAgent were seen busy together. One user linked it to blank or very large entries in iCloud contacts.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/m1-macbook-pro-ventura-process-cpu-usage.2367409/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If CPU use stays high, turn off Handoff in System Settings > General > AirDrop & Continuity and see if it drops. Users report mixed results.",
+   "risk": "You lose Handoff and copy and paste between your Apple devices until you turn it on again.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/251263573"
+  },
+  {
+   "step": "If CMFSyncAgent is busy at the same time, look in iCloud contacts for blank entries or entries with very many phone numbers, and correct them.",
+   "risk": "Deleted contacts disappear from all devices that use the same iCloud account. Export a copy first. Only one user reported this fix.",
+   "basis": "reported",
+   "source_url": "https://forums.macrumors.com/threads/m1-macbook-pro-ventura-process-cpu-usage.2367409/"
+  },
+  {
+   "step": "On macOS Tahoe, install 26.5 or later. It fixes an AirDrop flaw that lets an attacker on the network cause a denial of service.",
+   "risk": "This is a system update, so back up first. The June 2026 report said two related crash bugs were not yet publicly resolved.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/127115"
+  }
+ ],
+ "setting": "No single switch turns off everything it does. Handoff and AirDrop receiving are in System Settings > General > AirDrop & Continuity (AirDrop & Handoff in some earlier versions).",
+ "breaks": [
+  {
+   "what": "AirDrop, Handoff, Instant Hotspot discovery, and access to shared computers and Remote Discs in the Finder, which the man page says it enables.",
+   "basis": "documented",
+   "source_url": "https://www.unix.com/man-page/mojave/8/sharingd/"
+  },
+  {
+   "what": "AirPlay, Universal Clipboard, Continuity Camera and NameDrop. A security report says one crash of sharingd disables all of them.",
+   "basis": "reported",
+   "source_url": "https://thehackernews.com/2026/06/airdrop-and-quick-share-flaws-let.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "com.apple.sharingd.plist",
+   "note": "Preferences file. A forensic article that focuses on iOS says it holds the AirDrop ID and the discoverability mode. The full path on macOS was not confirmed.",
+   "source_url": "https://mac4n6.com/blog/2020/6/5/analysis-of-apple-unified-logs-quarantine-edition-entry-11-airdropping-some-knowledge"
+  }
+ ],
+ "network": "It finds and talks to nearby Apple devices for AirDrop, Handoff and Instant Hotspot. Its entitlements also cover Bluetooth, Apple push notifications and iCloud (CloudKit).",
+ "mdm": [
+  {
+   "key": "allowAirDrop",
+   "effect": "If false, the system disables AirDrop. Available from macOS 10.13.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowActivityContinuation",
+   "effect": "If false, the system disables activity continuation (Handoff). Available from macOS 10.15. Use on unsupervised devices is deprecated.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowAutoUnlock",
+   "effect": "If false, the system disallows auto unlock. Available from macOS 10.12. Use on unsupervised devices is deprecated.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page says sharingd first appeared in Mac OS X 10.9 and iOS 7.",
+ "cves": [
+  {
+   "id": "CVE-2026-43667",
+   "component": "AirDrop",
+   "impact": "An attacker in a privileged network position may be able to cause a denial-of-service",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/127115"
+  },
+  {
+   "id": "CVE-2025-24097",
+   "component": "AirDrop",
+   "impact": "An app may be able to read arbitrary file metadata",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-30463",
+   "component": "Handoff",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://thehackernews.com/2026/06/airdrop-and-quick-share-flaws-let.html",
+   "title": "AirDrop and Quick Share Flaws Let Nearby Attackers Trigger Crashes and Bypass Checks",
+   "site": "The Hacker News",
+   "date": "2026-06",
+   "adds": "Explains three AirDrop bugs that crash sharingd, the versions tested, and the fix status in June 2026.",
+   "quote": "they take down sharingd, the background service on macOS and iOS that handles AirDrop",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/824472",
+   "title": "[macOS 26.4.x, iOS 26.4.x] Handoff broken?",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Shows sharingd log errors when Handoff fails. Replies disagree on whether 26.5 fixed it.",
+   "quote": "Service does not have a bonjour name",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://mac4n6.com/blog/2020/6/5/analysis-of-apple-unified-logs-quarantine-edition-entry-11-airdropping-some-knowledge",
+   "title": "Analysis of Apple Unified Logs: Quarantine Edition [Entry 11] – AirDropping Some Knowledge",
+   "site": "mac4n6",
+   "date": "2020-06-05",
+   "adds": "Gives log queries for AirDrop activity, useful to defenders. It focuses on iOS.",
+   "quote": "A quick query for this is to look for 'SharingDaemon' which contains some sharingd metadata information.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://forums.macrumors.com/threads/m1-macbook-pro-ventura-process-cpu-usage.2367409/",
+   "title": "m1 macbook pro ventura process cpu usage",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A Ventura user ties high CPU in sharingd and CMFSyncAgent to bad iCloud contacts.",
+   "quote": "it seems to have stopped CMFSyncAgent and SharingD",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/251263573",
+   "title": "stopping sharingd from loading / consuming 100% of CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Older user reports of high CPU use with sharing options off.",
+   "quote": "stopping sharingd from loading / consuming 100% of CPU",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "triald_system",
+ "pairs": [
+  [
+   "Probably the system-wide half of Trial, Apple's private system for delivering experiments, settings and machine learning resources to macOS features. It runs as root, alongside the per-user triald.",
+   "Probably the system-wide half of Trial, Apple's private system for delivering experiments, settings and machine learning resources to macOS features."
+  ],
+  [
+   "Its launchd job runs as root and links Apple's private TrialServer framework. Its Mach services cover push messages, status, namespace management, cache deletion, sysdiagnose and messages from an agent. Its entitlements include CloudKit access as a system service. Published research covers the per-user triald, not this daemon, so how the two divide the work is not known.",
+   "Its launchd job runs as root, links the private TrialServer framework, and has Mach services for push messages, status, namespace management, cache deletion, sysdiagnose and messages from an agent. Published research covers only the per-user triald, so how the two divide the work is not known."
+  ],
+  [
+   "The Trial frameworks first appeared in macOS 11 Big Sur, according to The Eclectic Light Company. No source was found for when triald_system itself was added.",
+   "The Trial frameworks first appeared in macOS 11 Big Sur, according to The Eclectic Light Company. No source was found for when triald_system was added."
+  ],
+  [
+   "Probably when a push message arrives or when experiment data is fetched from CloudKit. The push service name and the CloudKit entitlements point to this.",
+   "Probably when a push message arrives or experiment data is fetched from CloudKit, judging by its push service name and entitlements."
+  ],
+  [
+   "Possibly when macOS asks it to free disk space. It has a Mach service named for cache deletion.",
+   "Possibly when macOS asks it to free disk space, as it has a cache deletion Mach service."
+  ],
+  [
+   "Features that use Trial would probably stop getting new experiments and resources, and keep old or default values. No test of this on triald_system was found.",
+   "Features that use Trial would probably get no new experiments or resources and keep old or default values. No test on triald_system was found."
+  ],
+  [
+   "Covers the per-user triald: its frameworks, CloudKit use, nightly maintenance, log subsystems and disk use. Does not mention triald_system.",
+   "Covers the per-user triald: frameworks, CloudKit use, nightly maintenance, log subsystems and disk use. Does not mention triald_system."
+  ],
+  [
+   "Argues that Trial delivers machine learning models to macOS, outside the Software Update settings.",
+   "Argues that Trial delivers machine learning models outside the Software Update settings."
+  ]
+ ]
+}

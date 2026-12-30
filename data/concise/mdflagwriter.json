@@ -1,0 +1,13 @@
+{
+ "slug": "mdflagwriter",
+ "pairs": [
+  [
+   "Probably a small helper of Spotlight's metadata system that writes flags on files for other processes. Apple does not document it.",
+   "Probably a small Spotlight metadata helper that writes flags on files for other processes; Apple does not document it."
+  ],
+  [
+   "It ships inside Apple's Metadata framework, which is part of CoreServices. launchd defines it as a per-user agent, so it runs as the logged-in user and not as root. It registers one Mach service, com.apple.metadata.mdflagwriter, through which other processes can reach it. Which flags it writes, and which processes call it, is not known from public sources.",
+   "Part of the Metadata framework in CoreServices, it is a launchd per-user agent that runs as the logged-in user, not root, and registers one Mach service, com.apple.metadata.mdflagwriter. Which flags it writes and which processes call it is not known from public sources."
+  ]
+ ]
+}

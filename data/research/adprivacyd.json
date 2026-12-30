@@ -1,0 +1,121 @@
+{
+ "slug": "adprivacyd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages privacy for Apple's own advertising on the Mac and handles opting out of targeted ads.",
+ "summary_basis": "documented",
+ "role": "launchd runs it as an agent for the logged-in user. Its Mach service names cover opt-out, attribution, an ID manager and push messages. Its entitlements include access to Apple Account data, CloudKit and the push service. The setting it relates to covers ads that Apple shows in its own apps, not ads on websites.",
+ "features": [
+  "Personalized Ads setting",
+  "Mac App Store",
+  "Apple News",
+  "Stocks"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably periodic updates of ad segment data. A published listing of the com.apple.AdLib preferences has adprivacyd segment interval keys and a segment address at Apple.",
+   "basis": "inferred",
+   "source_url": "https://github.com/rmonin/MacOS-Settings/blob/master/docs/defaults/com.apple.AdLib.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To stop ad targeting, turn off Personalized Ads in System Settings > Privacy & Security > Apple Advertising. The option appears only after Apple News or Stocks has asked for permission.",
+   "risk": "You may see the same number of ads, but they may be less relevant. Apple does not say that this stops the process.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/guide/mac-help/mchl211c911f/mac"
+  },
+  {
+   "step": "On managed Macs, set allowApplePersonalizedAdvertising to false in a Restrictions profile, instead of scripting the com.apple.AdLib preferences.",
+   "risk": "The restriction applies to everyone the profile covers. Apple lists it for macOS 12 and later, and not for User Enrollment.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Apple Advertising > Personalized Ads. This turns off ad targeting. It is not documented to stop the process.",
+ "breaks": [
+  {
+   "what": "Probably the handling of the opt-out from targeted ads, because the man page gives that job to this daemon.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.ap.adprivacyd",
+   "note": "Cache folder. A Catalina user reported that macOS refused permission to delete it.",
+   "source_url": "https://www.mac-forums.com/threads/the-inaccessible-com-apple-ap-adprivacyd.363016/"
+  },
+  {
+   "path": "~/Library/Preferences/com.apple.AdLib.plist",
+   "note": "Preferences for Apple's ad settings, including the personalized ads choice. An admin suspects that adprivacyd rewrites these values from memory.",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/macos-quot-limit-ad-tracking-quot/td-p/217001"
+  }
+ ],
+ "network": "Its entitlements allow Apple push notifications and CloudKit. A published listing of the com.apple.AdLib preferences has a segment address at partiality.itunes.apple.com. It is probably used by this process, but no source confirms that.",
+ "mdm": [
+  {
+   "key": "allowApplePersonalizedAdvertising",
+   "effect": "If false, the system limits Apple personalized advertising. Restrictions payload (com.apple.applicationaccess), macOS 12.0 and later, not allowed with User Enrollment.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page is dated July 2, 2018. A Jamf Community post from October 2018 already includes the process in a script for the Limit Ad Tracking setting.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/macos-quot-limit-ad-tracking-quot/td-p/217001",
+   "title": "macOS \"Limit Ad Tracking\"",
+   "site": "Jamf Community",
+   "date": "2018-10-26",
+   "adds": "Admins compare scripts and profiles for the ad setting, and report that scripted values do not always stick.",
+   "quote": "I suspect there is something in the adprivacyd that is writing the last setting in memory to the files on a timer.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.mac-forums.com/threads/the-inaccessible-com-apple-ap-adprivacyd.363016/",
+   "title": "The Inaccessible 'com.apple.ap.adprivacyd'",
+   "site": "Mac-Forums",
+   "date": "2021-03-10",
+   "adds": "Shows the permission error on the cache folder. Some replies misidentify the process, so read them with care.",
+   "quote": "“com.apple.ap.adprivacyd” couldn’t be removed because you don’t have permission to access it.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/rmonin/MacOS-Settings/blob/master/docs/defaults/com.apple.AdLib.md",
+   "title": "com.apple.AdLib.md",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Lists the ad preference keys, including two named after this process. The author marks the script as not tested.",
+   "quote": "adprivacydSegmentInterval = 54766;",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223",
+   "title": "Blocked Internet access to MacOS daemons & agents",
+   "site": "Privacy Guides Community",
+   "date": "2023-04-02",
+   "adds": "One user blocked network access for many Apple services, including this one, and describes the overall result.",
+   "quote": "/usr/libexec/adprivacyd",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

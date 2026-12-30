@@ -1,0 +1,113 @@
+{
+ "slug": "uasysagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A disk eject fails because a process still uses the volume. In a 2015 log, UASysAgent appears about a minute before the dialog from UnmountAssistantAgent.",
+   "url": "https://groups.google.com/d/topic/comp.sys.mac.system/g747zXlE4FM",
+   "verdict": "supported",
+   "why": "The log shows UASysAgent at 8:23:05 and the UnmountAssistantAgent in-use message and dialog buttons at 8:24:10 on 10/27/15, about a minute later. The volume was in use by mds_stores.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a disk will not eject, open Console and search for UnmountAssistantAgent. Its messages can name the process that holds the volume. Risk: None to your data. This only reads the log.",
+   "url": "https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed",
+   "verdict": "supported",
+   "why": "The page says to open Console and search for UnmountAssistantAgent, and its example message names mds_stores as the process that blocks the eject.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the log names mds_stores, add the backup volume to the Spotlight Privacy list. Risk: Spotlight no longer finds files on that volume. One user in 2015 reported that the drive did not stay in the list.",
+   "url": "https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed",
+   "verdict": "overstated",
+   "why": "The step is on the page, but the risk is not. The page says only that the change disables Spotlight indexing on that volume and is reversible. The 2015 report of the drive leaving the list is in the Google Groups thread, not on this page.",
+   "fix": "If the log names mds_stores, add the backup volume to the Spotlight Privacy list.",
+   "risk": "Spotlight stops indexing that volume. You can undo this by removing the volume from the list.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "Run sudo lsof /Volumes/VolumeName in Terminal to list open files on the volume, then quit the app that holds them. Risk: The command only reads. Save your work before you quit the app.",
+   "url": "https://eclecticlight.co/2025/01/24/what-to-do-when-macos-wont-let-you-unmount-a-volume/",
+   "verdict": "overstated",
+   "why": "The page gives the sudo lsof command, but it does not say to quit the app. It says to identify the process and stop it in Activity Monitor, and warns against doing so blindly.",
+   "fix": "Run sudo lsof /Volumes/VolumeName in Terminal to list open files on the volume, then stop the process that holds them in Activity Monitor.",
+   "risk": "The command only reads. Do not stop a process blindly, because your Mac may need it.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Disk not ejecting\" (2015-10-27) is about this process (score 1/2). Real log lines from UASysAgent and UnmountAssistantAgent during a failed eject of a backup drive. Quote: UASysAgent(8293) System Policy: deny mach-priv-task-port",
+   "url": "https://groups.google.com/d/topic/comp.sys.mac.system/g747zXlE4FM",
+   "verdict": "supported",
+   "why": "The thread contains the quoted UASysAgent sandbox line and the UnmountAssistantAgent lines from a failed eject of a backup volume.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Why can't I eject the destination volume after the backup task has completed?\" (2021-04-21) is about this process (score 1/2). Steps to find the blocking process in Console. Covers the parent app, not UASysAgent by name. Quote: Type or paste UnmountAssistantAgent into the Search field in the toolbar",
+   "url": "https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed",
+   "verdict": "supported",
+   "why": "The quote is on the page, the date is April 21, 2021, and the steps use Console to find the blocking process. The description says that UASysAgent is not named.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"UnmountAssistantAgent(8)\" (2017-04-20) is about this process (score 1/2). Apple's man page for the parent app, which explains the eject dialog and the force option. Quote: Provides help when a disk can't be ejected.",
+   "url": "https://manp.gs/mac/8/UnmountAssistantAgent",
+   "verdict": "supported",
+   "why": "The man page is dated April 20, 2017, holds the quote, and describes the dialog and the force eject option. It does not mention UASysAgent, and the description says it is for the parent app.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"Another volume of the disk can be unmounted when ejecting one fails\" (2026-12-27) is about this process (score 0/2). A macOS 27.3 report, seen once, of a second volume unmounting after the parent app's force eject dialog. Quote: UnmountAssistantAgent of macOS showed its dialog for forcing the ejection and tried to eject the volume",
+   "url": "https://github.com/yk4to/EjectKey/issues/48",
+   "verdict": "supported",
+   "why": "The issue, opened December 27, 2026, holds the quote. It reports macOS 27.3, a second volume unmounted right after the dialog and eject attempt, and no repeat in six more tries.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

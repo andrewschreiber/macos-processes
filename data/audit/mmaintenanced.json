@@ -1,0 +1,48 @@
+{
+ "slug": "mmaintenanced",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Predator iOS Spyware: Undocumented Anti-Analysis Techniques\" (2026-01-14) is about this process (score 1/2). For defenders: reports that Predator spyware on iOS kills this daemon to hinder memory forensics. It is not about macOS. Quote: When a crash report filename contains \"SystemMemory,\" the handler immediately locates and kills the mmaintenanced process",
+   "url": "https://www.jamf.com/blog/predator-spyware-anti-analysis-techniques-ios-error-codes-detection/",
+   "verdict": "supported",
+   "why": "The page has a section headed 'Memory forensics suppression: killing mmaintenanced' and contains the quote. It says the kill prevents investigators from capturing memory dumps. The daemon is one of several subjects, and the article covers iOS only.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"About iOS's Overnight Reboots\" (2019-01-23) is about this process (score 2/2). Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices to this daemon. It is not about macOS. Quote: It appears mmaintenanced unregisters an xpc activity \"com.apple.memory-maintenance.userspace_reboot\"",
+   "url": "https://gist.github.com/coolstar/6c84a47a7a007de8bedeaf6d9eda4f6d",
+   "verdict": "supported",
+   "why": "The gist contains the quote and calls /usr/libexec/mmaintenanced the culprit for overnight userspace reboots. It covers iOS 9 to 11.4 (possibly also 12.x) and jailbroken devices.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"mmaintenanced \"OOM\"\" (2016-02-03) is about this process (score 2/2). Raw iOS 9.0.2 log in which the daemon records a high water mark activity and starts a userspace reboot. Quote: Userspace reboot initiated by: mmaintenanced.24143<-launchd.1",
+   "url": "https://pastebin.com/FetvitZ4",
+   "verdict": "supported",
+   "why": "The log is from iPhone OS 9.0.2 (13A452). It shows mmaintenanced logging 'Launched system high water mark activity', then the quoted userspace reboot line.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

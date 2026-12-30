@@ -1,0 +1,65 @@
+{
+ "slug": "ioupsd",
+ "pairs": [
+  [
+   "Tracks the state of an uninterruptible power supply (UPS) connected to the Mac. macOS starts it when a supported UPS is connected.",
+   "Tracks the state of an uninterruptible power supply (UPS). macOS starts it when a supported UPS is connected."
+  ],
+  [
+   "The man page says the PowerManagement plugin of configd launches it when a UPS is connected. Most HID-compliant USB UPS devices get basic support, and anything more must come from the manufacturer. If the UPS is unsupported, macOS does not launch it automatically. On macOS 27.3 it also has a launchd job, com.apple.ioupsd, that runs as root.",
+   "The man page says configd's PowerManagement plugin launches it and that most HID-compliant USB UPS devices get basic support, with anything more left to the manufacturer. On macOS 27.3 it also has a launchd job, com.apple.ioupsd, that runs as root."
+  ],
+  [
+   "The man page is dated October 25, 2005, so the daemon goes back at least to the Mac OS X releases of that time.",
+   "The man page is dated October 25, 2005, so the daemon is at least that old."
+  ],
+  [
+   "It is expected on a Mac with a supported UPS connected. The man page says macOS launches it at that point.",
+   "Expected on a Mac with a supported UPS connected."
+  ],
+  [
+   "Run pmset -g ps in Terminal. It shows the status of batteries and UPS devices, so you can compare it with the display on the UPS.",
+   "Run pmset -g ps in Terminal to see battery and UPS status, and compare it with the UPS display."
+  ],
+  [
+   "None. The command only reads status.",
+   "None. It only reads status."
+  ],
+  [
+   "On a desktop Mac, open System Settings > Energy > UPS Options and check the shutdown conditions. The Mac shuts down when the first selected condition is met.",
+   "On a desktop Mac, check the shutdown conditions in System Settings > Energy > UPS Options. The Mac shuts down when the first selected condition is met."
+  ],
+  [
+   "A wrong threshold can shut the Mac down too early, or too late to finish before the UPS battery runs out.",
+   "A wrong threshold can shut the Mac down too early, or too late to finish on UPS battery."
+  ],
+  [
+   "If macOS does not see the UPS and apcupsd is installed, check for a conflict. NUT says apcupsd's default install adds a kernel extension that blocks macOS. To use NUT's driver, it says to run apcupsd-uninstall and reboot.",
+   "If macOS does not see the UPS and apcupsd is installed, NUT says apcupsd's default install adds a kernel extension that blocks macOS. To use NUT's driver, it says to run apcupsd-uninstall and reboot."
+  ],
+  [
+   "You lose apcupsd's monitoring and any shutdown rules set there. The advice may not fit current apcupsd or macOS versions.",
+   "You lose apcupsd's monitoring and shutdown rules. The advice may not fit current apcupsd or macOS versions."
+  ],
+  [
+   "macOS would probably stop getting current battery and power status from the UPS.",
+   "macOS would probably stop getting current UPS battery and power status."
+  ],
+  [
+   "Automatic shutdown on UPS power would probably not work, because its conditions depend on UPS battery level and remaining time.",
+   "Automatic shutdown on UPS power would probably not work, because it depends on UPS battery level and remaining time."
+  ],
+  [
+   "Where pmset saves power settings. This is a system power management file, not one shown to belong to ioupsd itself.",
+   "Where pmset saves power settings; a system file, not one shown to belong to ioupsd."
+  ],
+  [
+   "A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS connected by USB.",
+   "A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS on USB."
+  ],
+  [
+   "Web copy of Apple's man page, with links to related tools.",
+   "Web copy of Apple's man page, with related links."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "smb-sync-preferences",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "It runs when SMB server preferences are modified.",
+   "url": "https://www.unix.com/man-page/mojave/8/smb-sync-preferences/",
+   "verdict": "supported",
+   "why": "The man page says the tool synchronizes preferences when the SMB server preferences are modified, and that only launchd should run it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Changes to SMB server settings would probably not be synchronized to the SMB server's configuration.",
+   "url": "https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h",
+   "verdict": "supported",
+   "why": "The header says preference changes are synchronized back to the SMB configuration file and names this tool as the one that does it. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/Library/Preferences/SystemConfiguration/com.apple.smb.server.plist: Main configuration of the SMB stack. The smbd man page says system services update it and it should not be edited by hand. An older version of the sync job watched this file for changes.",
+   "url": "https://manp.gs/mac/8/smbd",
+   "verdict": "overstated",
+   "why": "The smbd man page supports the main configuration, updated by system services and do not edit parts. It says nothing about a sync job watching the file. That comes from the old Samba launchd plist, which is not the cited page.",
+   "fix": "Main configuration of the SMB stack. The smbd man page says system services update it and it should not be edited by hand.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"smb_preferences.h\" (null) is about this process (score 1/2). Apple's own comments on how SMB server preferences are changed and synchronized. The code is old. Quote: Path to the tool that can be run to explicitly control preferences synchronization.",
+   "url": "https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h",
+   "verdict": "supported",
+   "why": "The header holds the quote, defines the path /usr/libexec/smb-sync-preferences, and explains how preferences are changed and synchronized.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Apple Support article on SMB packet signing (archived)\" (2024-01-02) is about this process (score 0/2). Shows Apple running the tool by hand after a settings change on macOS Server. Applies to macOS 10.13.3 and earlier. Quote: sudo /usr/libexec/smb-sync-preferences",
+   "url": "https://support.apple.com/HT205926",
+   "verdict": "supported",
+   "why": "The archived article, dated January 2, 2024, lists the command after a defaults write in the macOS Server steps. It says it applies to macOS 10.13.3 and earlier.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"com.apple.smb.server.preferences.plist\" (null) is about this process (score 2/2). An early launchd job for the tool, with the file it watched and its timeout. Quote: Run synchronize-preferences when the SMB server preferences are modified.",
+   "url": "https://github.com/unofficial-opensource-apple/samba/blob/master/tools/com.apple.smb.server.preferences.plist",
+   "verdict": "supported",
+   "why": "The plist is a launchd job that runs smb-sync-preferences, then at /usr/libexec/samba/. It watches com.apple.smb.server.plist and has a 120 second timeout. The comment matches the quote.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"SMB synced folders\" (null) is about this process (score 0/2). Explains why Vagrant may load this launchd job on a Mac that hosts SMB synced folders. Quote: Cmnd_Alias VAGRANT_SMB_PLOAD = /bin/launchctl load -w /System/Library/LaunchDaemons/com.apple.smb.preferences.plist",
+   "url": "https://developer.hashicorp.com/vagrant/docs/synced-folders/smb",
+   "verdict": "overstated",
+   "why": "The quote is on the page, but only as one line of a sudoers example. The page does not explain why Vagrant loads this particular job.",
+   "fix": "Vagrant's sample sudoers rules for macOS hosts include a command that loads this launchd job.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

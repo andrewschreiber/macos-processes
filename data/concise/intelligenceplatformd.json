@@ -1,0 +1,57 @@
+{
+ "slug": "intelligenceplatformd",
+ "pairs": [
+  [
+   "Analyzes content on the Mac to help build a knowledge graph about the device and its user, and answers queries about that graph from other parts of macOS.",
+   "Analyzes content on the Mac to help build a knowledge graph about the device and its user, and answers queries."
+  ],
+  [
+   "It works together with knowledgeconstructiond, which performs some of the heavy processing. It runs as an agent for the logged-in user and offers separate Mach services, including ones named EntityResolution, EventLog and Knosis. Its entitlements cover contacts, calendar suggestions, photo analysis, location visits, HomeKit, Wallet and usage tracking. An entitlement shows what it may access, not what it reads on a given Mac.",
+   "It runs as an agent for the logged-in user, with Mach services including EntityResolution, EventLog and Knosis, while knowledgeconstructiond does some of the heavy processing. Its entitlements, which show what it may access, not what it reads on a given Mac, cover contacts, calendar suggestions, photo analysis, location visits, HomeKit, Wallet and usage tracking."
+  ],
+  [
+   "Eighth Rank reports that this daemon and knowledgeconstructiond have shipped with every Mac since macOS 13. The man page is dated June 6, 2022.",
+   "Eighth Rank reports that both daemons have shipped with every Mac since macOS 13. The man page is dated June 6, 2022."
+  ],
+  [
+   "It has the entitlement for outgoing network connections. No source found says what it connects to. Eighth Rank reports that the graph is built on the device.",
+   "It is entitled to make outgoing connections, but no source found says to what. Eighth Rank reports that the graph is built on the device."
+  ],
+  [
+   "Analyzing content on the Mac, together with knowledgeconstructiond, to build the knowledge graph.",
+   "Analyzing content to build the knowledge graph, together with knowledgeconstructiond."
+  ],
+  [
+   "Answering knowledge graph queries from other parts of macOS.",
+   "Answering graph queries from other parts of macOS."
+  ],
+  [
+   "Other parts of macOS probably cannot query the knowledge graph, so features that rely on it may give poorer results. No source lists the affected features.",
+   "Other parts of macOS probably cannot query the graph, so features that rely on it may give poorer results. No source lists them."
+  ],
+  [
+   "Knowledge graph data in SQLite databases. Eighth Rank reports that they are plaintext and that Full Disk Access protection guards the folder.",
+   "Knowledge graph data in SQLite databases, which Eighth Rank reports are plaintext in a folder guarded by Full Disk Access protection."
+  ],
+  [
+   "The graph database, according to Macwelt. It can hold personal details about the user and other people.",
+   "The graph database, according to Macwelt. It can hold personal details about the user and others."
+  ],
+  [
+   "Original analysis of the databases, data sources and family scoring, based on data from macOS 26.",
+   "Original analysis of the databases, data sources and family scoring, using macOS 26 data."
+  ],
+  [
+   "Static analysis on iOS 26.1 of Knosis, the query service for the system's knowledge graph. It does not cover macOS.",
+   "Static analysis of Knosis, the graph's query service, on iOS 26.1, not macOS."
+  ],
+  [
+   "German overview of both daemons. It says macOS offers no settings to turn them off.",
+   "German overview of both daemons that says macOS has no settings to turn them off."
+  ],
+  [
+   "Long discussion of the Eighth Rank analysis. One user reports that the graph building continues with Siri features off.",
+   "Long discussion of the Eighth Rank analysis. One user reports that graph building continues with Siri features off."
+  ]
+ ]
+}

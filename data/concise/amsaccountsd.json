@@ -1,0 +1,29 @@
+{
+ "slug": "amsaccountsd",
+ "pairs": [
+  [
+   "Probably looks after the signed-in user's Apple media account, the one used for the App Store and other Apple media services, and keeps its state in sync.",
+   "Probably looks after the signed-in user's Apple media account, used for the App Store and other media services, and syncs its state."
+  ],
+  [
+   "It is a launchd agent inside Apple's private AppleMediaServices framework. It runs as the logged-in user and starts at load, so it can be present before any store app is opened. Its entitlements cover Apple accounts, in-app purchase information, payment cards, push notifications and CloudKit. Apple has no man page for it, and its exact duties are not publicly documented.",
+   "This launchd agent in Apple's private AppleMediaServices framework runs as the logged-in user and starts at load, so it can be present before any store app is opened. Its entitlements also cover in-app purchase information and payment cards, but Apple has no man page for it and its exact duties are not publicly documented."
+  ],
+  [
+   "Probably wakes when Apple sends it a push message. Its launchd job registers Mach services for Apple Push Notification service.",
+   "Probably wakes on an Apple push message, as its launchd job registers Mach services for Apple Push Notification service."
+  ],
+  [
+   "Probably media account sign-in, account updates and purchase features in Apple's store apps. No source we found tested this.",
+   "Probably media account sign-in, account updates and store app purchases, but no source we found tested this."
+  ],
+  [
+   "One user blocked network access for a long list of daemons, including this one, and saw no critical loss at that time. The effect of blocking this one alone was not reported.",
+   "One user blocked network access for many daemons, including this one, and saw no critical loss at that time. The effect of blocking it alone was not reported."
+  ],
+  [
+   "A user's firewall list of blocked Apple daemons that includes this one, with a general note on the effect.",
+   "A user's firewall blocklist of Apple daemons, including this one, with a general note on the effect."
+  ]
+ ]
+}

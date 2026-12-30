@@ -1,0 +1,125 @@
+{
+ "slug": "internetsharing",
+ "pairs": [
+  [
+   "Sets up Internet Sharing, which lets a Mac pass its internet connection to other devices. It also builds the shared networks that many virtual machine apps use.",
+   "Shares a Mac's internet connection with other devices and builds the shared networks that many virtual machine apps use."
+  ],
+  [
+   "launchd runs it as root through the com.apple.NetworkSharing job. An older version of its man page calls it a NAT and router configuration daemon that sets up network interfaces, the DHCP server (bootpd) and DNS for clients. Developer reports show it also handles vmnet networks for virtual machines and containers. There it creates bridge interfaces such as bridge100 and applies port forwarding.",
+   "launchd runs it as root through the com.apple.NetworkSharing job. An older version of its man page calls it a NAT and router configuration daemon; developer reports show it also applies port forwarding for vmnet networks, including those of containers."
+  ],
+  [
+   "On macOS 27.2.1, starting one vmnet network could delete the bridge of another that was running. The reporter confirmed that macOS 27.3 fixed this.",
+   "On macOS 27.2.1, starting one vmnet network could delete another's running bridge; the reporter confirmed that macOS 27.3 fixed this."
+  ],
+  [
+   "It can run while Internet Sharing looks switched off. Multipass says this is normal when its instances use the network. A virtual machine that hangs at start or gets no IP address points to a problem.",
+   "It can run while Internet Sharing looks off; Multipass says this is normal when its instances use the network. A virtual machine that hangs at start or gets no IP address points to a problem."
+  ],
+  [
+   "It sets up local networks on bridge interfaces such as bridge100, so clients and virtual machines can reach the internet through the Mac. No source found describes a remote server that the daemon itself contacts.",
+   "It connects clients and virtual machines to the internet through bridge interfaces such as bridge100. No source found describes a remote server that the daemon itself contacts."
+  ],
+  [
+   "The last interface on a vmnet network detaches, for example when a container stops, so the network's bridge is destroyed.",
+   "The last interface on a vmnet network detaches, for example when a container stops, so its bridge is destroyed."
+  ],
+  [
+   "Internet Sharing is turned on, so the daemon configures interfaces, DHCP and DNS for client devices.",
+   "Internet Sharing is turned on, so it configures interfaces, DHCP and DNS for clients."
+  ],
+  [
+   "If a running virtual machine loses its network when another one starts, update to macOS 27.3 or later. A reporter confirmed that 27.3 stops the daemon from deleting a bridge already in use.",
+   "If a running virtual machine loses its network when another starts, update to macOS 27.3 or later, which a reporter confirmed fixes this."
+  ],
+  [
+   "A system update needs a restart and stops running virtual machines.",
+   "Needs a restart, which stops running virtual machines."
+  ],
+  [
+   "If new vmnet networks hang, check for a stuck rtadvd process that the daemon is waiting on. One developer ended it with sudo kill -9 and the daemon resumed.",
+   "If new vmnet networks hang, check for a stuck rtadvd process. One developer ended it with sudo kill -9 and the daemon resumed."
+  ],
+  [
+   "This force-ends the IPv6 router advertisement process. The report covers one Intel Mac on macOS 26.7.3.",
+   "Force-ends IPv6 router advertisement. Reported on one Intel Mac on macOS 26.7.3."
+  ],
+  [
+   "If virtual machines hang at start, one user cleared it with sudo killall -9 InternetSharing. launchd starts the daemon again on demand.",
+   "If virtual machines hang at start, one user cleared it with sudo killall -9 InternetSharing; launchd restarts the daemon on demand."
+  ],
+  [
+   "Shared connections and virtual machine networks can drop. The user says the problem came back within an hour.",
+   "Shared connections and virtual machine networks can drop. The user says the problem returned within an hour."
+  ],
+  [
+   "If bridge100 is never created, turn Internet Sharing on and off again in System Settings. One project lists this as a known reset, but not as a verified remedy.",
+   "If bridge100 is never created, turn Internet Sharing on and off again. One project lists this as a known reset, but not as a verified remedy."
+  ],
+  [
+   "While it is on, the Mac shares its connection with other devices.",
+   "Shares the Mac's connection while on."
+  ],
+  [
+   "Internet Sharing: other devices cannot use the Mac's connection.",
+   "Other devices cannot use the Mac's connection."
+  ],
+  [
+   "Virtual machines on shared networking get no bridge interface, so they get no IP address by DHCP.",
+   "Virtual machines on shared networking get no bridge interface, so no IP address by DHCP."
+  ],
+  [
+   "Commands of Apple's container tool can hang when the daemon stops responding.",
+   "Apple's container tool commands can hang when the daemon stops responding."
+  ],
+  [
+   "Internet Sharing settings, according to an older version of the man page.",
+   "Internet Sharing settings, per an older man page."
+  ],
+  [
+   "DHCP server configuration. A report shows a subnet entry in it with com.apple.NetworkSharing as creator.",
+   "DHCP server (bootpd) configuration. A report shows a subnet entry created by com.apple.NetworkSharing."
+  ],
+  [
+   "Holds DHCP reservations for vmnet networks. A developer saw it emptied when the network stopped.",
+   "DHCP reservations for vmnet networks. A developer saw it emptied when the network stopped."
+  ],
+  [
+   "When false, users cannot change the Internet Sharing setting in System Settings. Requires macOS 14 or later. Apple's text does not say that it turns sharing off.",
+   "When false, users cannot change the Internet Sharing setting. Requires macOS 14 or later. Apple's text does not say that it turns sharing off."
+  ],
+  [
+   "Traces a daemon hang to a stuck rtadvd child process, with a spindump analysis and a workaround.",
+   "Traces a daemon hang to a stuck rtadvd child process, with a spindump and workaround."
+  ],
+  [
+   "Shows the log lines for the bridge name collision and the recheck on macOS 27.3.",
+   "Log lines for the bridge name collision and the macOS 27.3 recheck."
+  ],
+  [
+   "Describes the symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100.",
+   "Symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100."
+  ],
+  [
+   "Gives a small reproduction of lost DHCP reservations and port forwarding rules, useful to virtual machine developers.",
+   "A small reproduction of lost DHCP reservations and port forwarding rules."
+  ],
+  [
+   "Explains how bridges are destroyed and reused, and why subnets can stay stranded.",
+   "How bridges are destroyed and reused, and why subnets can stay stranded."
+  ],
+  [
+   "Compares logs of a healthy host with a host where the daemon never creates the bridge.",
+   "Compares logs of a healthy host and one where the bridge is never created."
+  ],
+  [
+   "Covers DHCP and port 53 conflicts that break virtual machine networking on a Mac.",
+   "DHCP and port 53 conflicts that break virtual machine networking."
+  ],
+  [
+   "Shows a subnet clash on macOS 26.1 and the DHCP configuration behind it.",
+   "A subnet clash on macOS 26.1 and the DHCP configuration behind it."
+  ]
+ ]
+}

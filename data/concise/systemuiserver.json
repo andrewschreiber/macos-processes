@@ -1,0 +1,85 @@
+{
+ "slug": "systemuiserver",
+ "pairs": [
+  [
+   "Presents status items at the upper right of the menu bar. It also appears to take part in screenshots.",
+   "Presents status items at the upper right of the menu bar and appears to take part in screenshots."
+  ],
+  [
+   "It runs as an agent for the logged-in user, and launchd keeps it alive. On current macOS it shares the menu bar with Control Center, which draws some of the status items. Its launchd job registers a screen capture service, and its entitlements include system screen recording without a prompt. That fits the common advice to restart it after changing screenshot settings.",
+   "It runs as an agent for the logged-in user, kept alive by launchd, and shares the menu bar with Control Center, which draws some status items on current macOS. Its entitlements include system screen recording without a prompt, which fits the common advice to restart it after changing screenshot settings."
+  ],
+  [
+   "Older macOS versions showed the screen sharing indicator in SystemUIServer. A 2026 article reports that Control Center draws it on current Macs. Apple deprecated the media management payload com.apple.systemuiserver as of macOS 11.",
+   "Older macOS versions showed the screen sharing indicator here; a 2026 article reports that Control Center draws it on current Macs. Apple deprecated the media management payload com.apple.systemuiserver as of macOS 11."
+  ],
+  [
+   "Menus opening, status items updating, or a screenshot being taken.",
+   "Opening menus, updating status items, or taking a screenshot."
+  ],
+  [
+   "Memory that keeps growing. A 2015 article names a leak in an app or background process that uses the menu bar as the likely cause.",
+   "Growing memory: a 2015 article names a leak in an app or background process that uses the menu bar as the likely cause."
+  ],
+  [
+   "If the right side of the menu bar is frozen, run: killall SystemUIServer. launchd starts it again.",
+   "If the right side of the menu bar is frozen, run: killall SystemUIServer. launchd restarts it."
+  ],
+  [
+   "The menu bar blanks for a moment.",
+   "The menu bar blanks briefly."
+  ],
+  [
+   "If a screenshot setting changed with defaults write com.apple.screencapture has no effect, run: killall SystemUIServer.",
+   "If a change made with defaults write com.apple.screencapture has no effect, run: killall SystemUIServer."
+  ],
+  [
+   "The changed setting stays until you change it back.",
+   "The setting stays until you change it back."
+  ],
+  [
+   "If its memory keeps growing, start the Mac in safe mode and compare. If the growth stops, suspect third-party software that uses the menu bar.",
+   "If its memory keeps growing, compare in safe mode. If the growth stops there, suspect third-party menu bar software."
+  ],
+  [
+   "Third-party startup items do not load in safe mode, so some apps will not work until you restart normally.",
+   "Some apps will not work until you restart normally, because third-party startup items do not load."
+  ],
+  [
+   "The status items that it presents in the menu bar.",
+   "Its menu bar status items."
+  ],
+  [
+   "Probably parts of the screenshot feature, because its launchd job registers the service com.apple.systemuiserver.screencapture.",
+   "Probably parts of the screenshot feature, because its launchd job registers com.apple.systemuiserver.screencapture."
+  ],
+  [
+   "Apple's own menu extras. This is part of the system, not user data.",
+   "Apple's own menu extras, part of the system, not user data."
+  ],
+  [
+   "Controls volume mounting. Apple lists the payload for macOS 10.7 to 11.0 and marks it deprecated as of macOS 11.",
+   "Controls volume mounting. Apple lists the payload for macOS 10.7 to 11.0, deprecated as of macOS 11."
+  ],
+  [
+   "Controls volume unmounting. Same payload, deprecated as of macOS 11.",
+   "Controls volume unmounting. Same deprecated payload."
+  ],
+  [
+   "Lists volumes to eject when the user logs out. Same payload, deprecated as of macOS 11.",
+   "Lists volumes to eject at logout. Same deprecated payload."
+  ],
+  [
+   "Explains how a leak in menu bar software can show up as SystemUIServer memory use. Old, but specific.",
+   "Explains how leaks in menu bar software can show up as SystemUIServer memory use. Old, but specific."
+  ],
+  [
+   "Shows the Activity Monitor and Terminal ways to restart a frozen menu bar.",
+   "Shows how to restart a frozen menu bar with Activity Monitor or Terminal."
+  ],
+  [
+   "Explains why a screenshot setting needs a restart of this process, and how to undo the setting.",
+   "Explains why a screenshot setting needs this restart, and how to undo the setting."
+  ]
+ ]
+}

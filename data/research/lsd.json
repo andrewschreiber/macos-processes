@@ -1,0 +1,222 @@
+{
+ "slug": "lsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the Launch Services database, which records installed apps and the document types and links they can open. Other apps and system frameworks query it.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that lsd provides various services for CoreServices frameworks and must not be terminated. One copy runs as root and another runs for the logged-in user. Its Mach service names cover reading and changing the database, opening items and URLs, app extensions, and advertising identifiers. The user copy also registers the app translocation service, and a published macOS 13.3.1 log shows lsd creating the random folder that a quarantined app runs from. It is separate from launchservicesd, which answers queries about running apps.",
+ "features": [
+  "Open With menu in the Finder",
+  "Default apps for documents and links",
+  "Opening documents by double-click",
+  "App extensions",
+  "App translocation of downloaded apps"
+ ],
+ "busy": [
+  {
+   "trigger": "App files inside a developer build folder. One user found lsd at 100% CPU, apparently creating signatures for apps in Elixir projects.",
+   "basis": "reported",
+   "source_url": "https://elixirforum.com/t/macos-usr-libexec-lsd-using-100-cpu/65113"
+  },
+  {
+   "trigger": "A damaged Launch Services database, which one blog author says makes lsd read and check data again and again.",
+   "basis": "reported",
+   "source_url": "https://www.logcg.com/en/archives/3382.html"
+  },
+  {
+   "trigger": "Very large entries in the database. Tenable found in 2019 that entries had no apparent size limit and that oversized ones could crash lsd.",
+   "basis": "reported",
+   "source_url": "https://ar.tenable.com/security/research/tra-2019-38"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run sudo lsof -p PID with the process ID of lsd to see which files it has open. If they belong to a project's build folder, delete that build output.",
+   "risk": "The project must be built again. Check that the folder holds only generated files. This rests on one user's report.",
+   "basis": "reported",
+   "source_url": "https://elixirforum.com/t/macos-usr-libexec-lsd-using-100-cpu/65113"
+  },
+  {
+   "step": "As a last resort for a damaged database, run lsregister -delete and restart the Mac right after. macOS then creates the database again.",
+   "risk": "Destructive. It deletes the Launch Services database file, and the Mac must be restarted afterward. File associations you chose may be lost.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/08/04/fix-launchservices-problems-with-command-tools/"
+  },
+  {
+   "step": "Do not follow older guides that use lsregister -kill. The option was removed in macOS Tahoe.",
+   "risk": "On Sonoma it stopped System Settings from opening its window, and some settings icons were still missing after a restart.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/10/11/launchservices-problems-in-sonoma-14-0/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Services that CoreServices frameworks depend on. Apple's man page says lsd must not be terminated.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Probably finding the right app for a document or link, and the Open With list.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably app translocation for the logged-in user, because the user copy of lsd registers that service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "DARWIN_USER_DIR/com.apple.LaunchServices.dv/com.apple.LaunchServices-<VERSION>-v2.csstore",
+   "note": "The Launch Services database, one for each user, in an undocumented Apple format. DARWIN_USER_DIR is a per-user folder under /private/var/folders.",
+   "source_url": "https://awesome.ecosyste.ms/projects/github.com%2Fjjtech0130%2Flaunchservices"
+  },
+  {
+   "path": "/private/var/db/lsd/com.apple.lsdschemes.plist",
+   "note": "Named as the lsd identifiers file in an error message quoted in an old Apple Community thread. Not confirmed on current macOS.",
+   "source_url": "https://discussions.apple.com/thread/7270354"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The lsd man page is dated August 22, 2012.",
+ "cves": [
+  {
+   "id": "CVE-2026-28983",
+   "component": "LaunchServices",
+   "impact": "A remote attacker may be able to cause a denial of service",
+   "fixed_in": "macOS Tahoe 26.5",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/127115"
+  },
+  {
+   "id": "CVE-2025-24119",
+   "component": "LaunchServices",
+   "impact": "An app may be able to execute arbitrary code out of its sandbox or with certain elevated privileges",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  },
+  {
+   "id": "CVE-2025-24094",
+   "component": "LaunchServices",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  },
+  {
+   "id": "CVE-2025-24115",
+   "component": "LaunchServices",
+   "impact": "An app may be able to read files outside of its sandbox",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  },
+  {
+   "id": "CVE-2025-24116",
+   "component": "LaunchServices",
+   "impact": "An app may be able to bypass Privacy preferences",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/08/04/fix-launchservices-problems-with-command-tools/",
+   "title": "Fix LaunchServices problems with command tools",
+   "site": "The Eclectic Light Company",
+   "date": "2026-08-04",
+   "adds": "Explains which lsregister and lsappinfo commands still work in Sequoia and Tahoe, and their limits.",
+   "quote": "The one remaining destructive command is lsregister -delete",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2025/03/27/controlling-launchservices-in-macos-sequoia/",
+   "title": "Controlling LaunchServices in macOS Sequoia",
+   "site": "The Eclectic Light Company",
+   "date": "2025-03-27",
+   "adds": "Covers how apps get registered, how to dump the database, and why resetting it is risky.",
+   "quote": "Apps are registered there automatically, and their details are updated each time they're run.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://elixirforum.com/t/macos-usr-libexec-lsd-using-100-cpu/65113",
+   "title": "MacOS /usr/libexec/lsd using 100% CPU",
+   "site": "Elixir Programming Language Forum",
+   "date": "2024-07-24",
+   "adds": "Shows how one developer traced high lsd CPU use to app files in a build folder.",
+   "quote": "I found that lsd was trying to create a signature for apps in my Elixir projects.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://ar.tenable.com/security/research/tra-2019-38",
+   "title": "TRA-2019-38",
+   "site": "Tenable",
+   "date": "2019-08-02",
+   "adds": "Documents an lsd crash caused by oversized database entries, which Apple disputed as a security issue.",
+   "quote": "This service is used to determine various behaviors during the launch of a given file or application.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://awesome.ecosyste.ms/projects/github.com%2Fjjtech0130%2Flaunchservices",
+   "title": "jjtech0130/launchservices",
+   "site": "ecosyste.ms",
+   "date": "2024-11-20",
+   "adds": "Research notes on the database format and where it is stored for each user.",
+   "quote": "lsd, the LaunchServices daemon, is responsible for most of the heavy lifting.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/05/09/what-causes-app-translocation",
+   "title": "What causes App Translocation?",
+   "site": "The Eclectic Light Company",
+   "date": "2023-05-09",
+   "adds": "Log excerpts show the part lsd plays when a quarantined app is run from a random folder.",
+   "quote": "SecWarning lsd Security SecTranslocateCreateSecureDirectoryForURL: created /private/var/folders/",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=209814",
+   "title": "[macOS] Deny mach-lookup access to \"com.apple.lsd.mapdb\" in sandbox",
+   "site": "WebKit Bugzilla",
+   "date": "2020-03-31",
+   "adds": "Shows WebKit blocking its web content process from one of the lsd services as hardening.",
+   "quote": "The WebContent sandbox should deny mach-lookup access to \"com.apple.lsd.mapdb\" on macOS.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

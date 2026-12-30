@@ -1,0 +1,134 @@
+{
+ "slug": "ctkahp",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The smart card agent of Apple's CryptoTokenKit. It performs smart card tasks for users and provides authentication hints to other parts of macOS.",
+ "summary_basis": "documented",
+ "role": "The same program has two launchd jobs: an agent that runs as the logged-in user and a daemon that runs as root. Both offer a service named AuthenticationHintsProvider, and the daemon also offers one named IntermediateKey. In a developer's log, its events link a user name to a token when a card is inserted or removed. Its entitlements also cover FileVault, secure tokens and Platform SSO storage, so it probably takes part in those sign-in paths too.",
+ "features": [
+  "Smart card login and screen unlock",
+  "Smart card pairing",
+  "PIV security keys used as smart cards",
+  "Apps with CryptoTokenKit token extensions"
+ ],
+ "busy": [
+  {
+   "trigger": "A smart card or token is inserted or removed. A developer's log on macOS 13 shows it sending an event for each change.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/717504"
+  },
+  {
+   "trigger": "A token extension does not answer. One log shows repeated connection attempts for about 34 seconds before it gives up with CryptoTokenKit error -7.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/content/attachment/ed1eb1e3-ef65-42ce-a012-475a2010c469"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To see what it does with a card, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true. Then filter for ctkahp in Console.",
+   "risk": "Log entries can contain user names and token identifiers. Set the value back to false when done.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  },
+  {
+   "step": "If macOS asks to pair each time a card or key is inserted, turn off the prompt: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool FALSE",
+   "risk": "Users no longer get the pairing dialog, so new cards need another way to be paired. Existing pairings still work.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  },
+  {
+   "step": "For developers whose token extension fails: check that the extension's bundle ID is an immediate child of the container app's bundle ID.",
+   "risk": "Changing a bundle ID affects signing and provisioning. This fixed the extension for two developers, but the thread does not tie it to the ctkahp symptoms.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/717504"
+  }
+ ],
+ "setting": "Set allowSmartCard to false in a com.apple.security.smartcard configuration profile, then restart. This turns off smart cards for login, authorization and screen saver unlock. Apple does not say that it stops this process.",
+ "breaks": [
+  {
+   "what": "Smart card login, authorization and screen unlock would probably fail or lose the link between card and user.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "With its jobs disabled in a macOS guest, SecurityAgent logged repeated failed lookups of the daemon's service at login. Enabling the jobs did not remove that system's two-minute login delay.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/issues/2894"
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/com.apple.security.smartcard.plist",
+   "note": "System-wide smart card settings, such as pairing prompt, enforcement and logging. Not confirmed as a file that this process itself reads.",
+   "source_url": "https://support.apple.com/guide/deployment/dep7b2ede1e3/web"
+  },
+  {
+   "path": "/private/etc/SmartcardLogin.plist",
+   "note": "Optional admin file for attribute mapping and the group exempt from enforcement. Not confirmed as a file that this process itself reads.",
+   "source_url": "https://support.apple.com/guide/deployment/depfce8de48b/web"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.security.smartcard: allowSmartCard",
+   "effect": "If false, smart cards are disabled for logins, authorizations and screen saver unlocking. Other uses, such as signing email, still work. Needs a restart.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/smartcard.json"
+  },
+  {
+   "key": "com.apple.security.smartcard: UserPairing",
+   "effect": "If false, users do not get the pairing dialog. Existing pairings still work.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/smartcard.json"
+  },
+  {
+   "key": "com.apple.security.smartcard: enforceSmartCard",
+   "effect": "If true, a user can only log in or authenticate with a smart card. Users without a working card can be locked out.",
+   "source_url": "https://developer.apple.com/tutorials/data/documentation/devicemanagement/smartcard.json"
+  }
+ ],
+ "history": "Its man page is dated November 2, 2016, and a copy from macOS Mojave has the same text.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/717504",
+   "title": "CryptoTokenKit not working on Ventura",
+   "site": "Apple Developer Forums",
+   "date": "2023",
+   "adds": "Shows ctkahp log output while a token's certificates go missing, plus a bundle ID fix for a related extension failure.",
+   "quote": "I enabled smart card logging, and I see this from ctkahp in the Console",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/tiann/iDroid/issues/2894",
+   "title": "macOS login screen delayed ~2 minutes on official main beta (0.9-243-g48aa587)",
+   "site": "GitHub",
+   "date": "2026-12-17",
+   "adds": "For VM builders: tests a slow guest login with this process's jobs disabled and enabled. The blocking call was not traced.",
+   "quote": "failed lookup: name = com.apple.CryptoTokenKit.AuthenticationHintsProvider.daemon.libxpc, requestor = SecurityAgent[112]",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/770714",
+   "title": "CryptoTokenKit",
+   "site": "Apple Developer Forums",
+   "date": "2024-12",
+   "adds": "Token extension stays broken after a crash, even after a restart. The attached log shows the error coming from ctkahp.",
+   "quote": "Unable to connect to com.intereidas.dniMac.mac.TKExt:DniMac even after retries.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

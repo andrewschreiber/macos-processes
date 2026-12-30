@@ -1,0 +1,64 @@
+{
+ "slug": "schelper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Makes privileged changes to network and system configuration preferences for apps that cannot write those files themselves. It checks the caller's authorization or entitlement first.",
+ "summary_basis": "documented",
+ "role": "SCHelper is the root side of Apple's SystemConfiguration framework. When an app opens configuration preferences with an authorization and lacks file permission, the framework passes the work to this helper. Apple's source shows that it can open, read, lock, commit and apply preferences, refresh a network interface's configuration, and read, set or remove system keychain password items. Requests that need authorization are refused if the caller has neither the right nor the entitlement.",
+ "features": [
+  "Network settings",
+  "Network locations",
+  "VPN configurations"
+ ],
+ "busy": [
+  {
+   "trigger": "An app or tool opens, reads, changes or applies system configuration preferences through the SystemConfiguration framework with an authorization.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c"
+  }
+ ],
+ "normal": "It is normal for it to appear and then go away. In Apple's source, its main loop wakes about every 15 seconds and the process exits once no client sessions remain.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps without direct write permission would probably fail to save network or VPN configuration changes, even after the user authorizes them.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/apple-oss-distributions/configd/blob/main/SystemConfiguration.fproj/helper/SCHelper_server.c",
+   "title": "SCHelper_server.c",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's source for the helper: every command it accepts, its access checks and its denial log messages.",
+   "quote": "SCHelper-%4d-%02d-%02d-%02d%02d%02d.log",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/helper/SCHelper_client.c",
+   "title": "SCHelper_client.c",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Shows how apps reach the helper and which messages are logged when it cannot be contacted or started.",
+   "quote": "sandbox restricting SCHelper access",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

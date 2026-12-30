@@ -1,0 +1,113 @@
+{
+ "slug": "photoanalysisd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Many images were added or changed since the Mac last had a session on mains power.",
+   "url": "https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/",
+   "verdict": "supported",
+   "why": "The page says photoanalysisd services can flood the E cores, particularly when many images have been added or modified since the last session on mains.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A laptop is left awake and connected to mains power. Some of its background services do not run on battery, so the work collects until then.",
+   "url": "https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/",
+   "verdict": "supported",
+   "why": "The page lists photoanalysisd background services among those unlikely to run on battery, and says they can flood the E cores when a laptop is left connected to mains power. It describes such sessions as catching up.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "documented",
+   "claim": "The Photos app is closed. Apple says Photos on the Mac can detect pet photos as long as you are not using the app.",
+   "url": "https://support.apple.com/105081",
+   "verdict": "supported",
+   "why": "Apple says: Photos on your Mac can detect these photos as long as you aren't using the app. The page is about pet photos, and the claim says so.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Leave the laptop awake, on mains power, and with Photos closed, so that the waiting analysis can finish. Risk: The Mac can be busy during this time, and Spotlight indexing may follow. No source gives a reliable finish time.",
+   "url": "https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/",
+   "verdict": "overstated",
+   "why": "The page supports leaving the laptop awake on mains power to catch up, and the Spotlight follow-on. The need to close Photos appears only in a reader comment there, and the step is not worded as an inference.",
+   "fix": "Leave the laptop awake, on mains power, and with Photos closed. This will probably let the waiting analysis catch up.",
+   "risk": "The Mac can be busy during this time, and Spotlight indexing may follow. No source gives a reliable finish time.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If you need the CPU now, open Photos and keep it open. A 2022 article reports that photoanalysisd is held back while Photos is running. Risk: This only delays the work. People, Memories and search results stay incomplete until the analysis runs. The report predates current macOS versions.",
+   "url": "https://eclecticlight.co/2022/10/07/is-apple-scanning-the-images-on-my-mac/",
+   "verdict": "supported",
+   "why": "The 2022 article says the service is suppressed when the Photos app is running, and that one way to stop the analysis is to leave Photos open at all times. The risk text is a fair caution.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Which tasks require mains power?\" (2026-05-27) is about this process (score 1/2). Explains which background services wait for mains power on macOS 26.5, and why photoanalysisd fills the E cores. Quote: Of these the most noticeable are photoanalysisd services",
+   "url": "https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/",
+   "verdict": "supported",
+   "why": "The quote is on the page. It lists services that wait for mains power, refers to macOS 26.5, and explains when photoanalysisd floods the E cores. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Is Apple scanning the images on my Mac?\" (2022-10-07) is about this process (score 1/2). Separates photoanalysisd from Visual Look Up and Spotlight image indexing, and covers the privacy question. Quote: Simple observation shows that photoanalysisd is only active on images in Photos libraries",
+   "url": "https://eclecticlight.co/2022/10/07/is-apple-scanning-the-images-on-my-mac/",
+   "verdict": "supported",
+   "why": "The quote is on the page. The article treats Photos analysis, Visual Look Up and Spotlight image indexing separately, and addresses the fear that Apple scans users' images.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Does your MacBook Pro or Air need a lunchbreak?\" (2025-01-27) is about this process (score 1/2). Shows which services are restricted on battery, including two parts of photoanalysisd. Quote: two parts of com.apple.photoanalysisd, used to analyse media content",
+   "url": "https://eclecticlight.co/2025/01/27/does-your-macbook-pro-or-air-need-a-lunchbreak/",
+   "verdict": "supported",
+   "why": "The quote is on the page, in a list of services that are not allowed on battery. The process is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

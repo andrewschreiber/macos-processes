@@ -1,0 +1,33 @@
+{
+ "slug": "managementtestsubscriber",
+ "pairs": [
+  [
+   "Probably handles the test configuration of Apple's declarative device management, which lets a management server check that the management system on a Mac works.",
+   "Probably handles Apple's declarative device management test, which lets a management server check that management on a Mac works."
+  ],
+  [
+   "It is an XPC service inside the private RemoteManagement framework. Logs from macOS Sequoia show it loading as a configuration subscriber and fetching configurations of type com.apple.configuration.management.test. Apple describes that type as a declaration to configure a declarative device management test. The test carries a text that is echoed back in a status response, and the server can choose which status is returned.",
+   "This XPC service in the private RemoteManagement framework loads as a configuration subscriber and fetches configurations of type com.apple.configuration.management.test, according to macOS Sequoia logs. The test's text is echoed back in a status response, and the server can choose which status is returned."
+  ],
+  [
+   "Apple lists the test configuration as available from macOS 13.0. The process itself appears in a process list from a GitHub Actions Mac published in October 2023.",
+   "Apple lists the test configuration as available from macOS 13.0; the process appears in a GitHub Actions Mac process list published in October 2023."
+  ],
+  [
+   "In a published macOS Sequoia log, it starts, fetches its configurations, processes them and logs \"Fetching complete.\" within milliseconds. Two copies can run at once: a process list shows one under _rmd and one under the logged-in user.",
+   "In a published macOS Sequoia log, it fetches and processes its configurations and logs \"Fetching complete.\" within milliseconds. Two copies can run at once: one process list shows one under _rmd and one under the logged-in user."
+  ],
+  [
+   "Test configurations sent by a management server would probably not be processed or answered.",
+   "Test configurations from a management server would probably go unprocessed or unanswered."
+  ],
+  [
+   "Shows the log entries of this process next to the other management subscribers, and how to read them.",
+   "Log entries of this and the other management subscribers, and how to read them."
+  ],
+  [
+   "Process list from a hosted build Mac, with one copy under _rmd and one under the user.",
+   "Process list from a hosted build Mac, showing both copies."
+  ]
+ ]
+}

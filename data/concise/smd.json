@@ -1,0 +1,57 @@
+{
+ "slug": "smd",
+ "pairs": [
+  [
+   "Does the work behind Apple's ServiceManagement framework, which apps use to register login items, launch agents, launch daemons and helper tools.",
+   "Backs Apple's ServiceManagement framework, which apps use to register login items, launch agents, launch daemons and helper tools."
+  ],
+  [
+   "The man page is dated March 10, 2014. macOS 13 added SMAppService, which replaces SMLoginItemSetEnabled and the installation of property lists in the LaunchAgents and LaunchDaemons folders.",
+   "The man page is dated March 10, 2014. macOS 13 added SMAppService, replacing SMLoginItemSetEnabled and property lists installed in the LaunchAgents and LaunchDaemons folders."
+  ],
+  [
+   "An app registers a launch agent. The smd log shows the registration, the job submission and the Background Task Management lookups.",
+   "An app registers a launch agent; the smd log shows the registration, job submission and Background Task Management lookups."
+  ],
+  [
+   "If a helper does not start, it may not be registered. Open System Settings > General > Login Items and check whether its item is listed.",
+   "If a helper does not start, it may not be registered: check for its item in System Settings > General > Login Items."
+  ],
+  [
+   "Viewing the list changes nothing.",
+   "None from viewing."
+  ],
+  [
+   "Run sfltool dumpbtm in Terminal to print the current status of login and background items, including loaded service management payloads.",
+   "Run sfltool dumpbtm in Terminal to print the status of login and background items, including loaded service management payloads."
+  ],
+  [
+   "It only prints status. The output lists installed background software, so review it before sharing.",
+   "Read-only, but the output lists installed background software; review before sharing."
+  ],
+  [
+   "It only reads logs. They can contain app names and paths.",
+   "Read-only, but logs can contain app names and paths."
+  ],
+  [
+   "Apps would probably be unable to register or remove login items, launch agents and launch daemons through the ServiceManagement framework.",
+   "Apps probably could not register or remove login items, launch agents and launch daemons through ServiceManagement."
+  ],
+  [
+   "An Apple engineer gives the full log command for smd and explains why login item entries persist.",
+   "An Apple engineer gives the full smd log command and explains why login item entries persist."
+  ],
+  [
+   "Detailed smd log of a registration that fails when the app is installed through MDM. No confirmed cause.",
+   "Detailed smd log of a failed registration when the app is installed through MDM; no confirmed cause."
+  ],
+  [
+   "Shows the smd log line for a launch daemon that is blocked after a reboot on macOS 15.",
+   "The smd log line for a launch daemon blocked after a reboot on macOS 15."
+  ],
+  [
+   "Abstract of the conference talk that ties CVE-2023-32405 to smd.",
+   "Conference talk abstract that ties CVE-2023-32405 to smd."
+  ]
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "nfsd",
+ "pairs": [
+  [
+   "The man page says that nfsd and mountd first appeared in 4.4BSD. The mountd function was merged into nfsd in Darwin 9.",
+   "The man page says nfsd and mountd first appeared in 4.4BSD. mountd was merged into nfsd in Darwin 9."
+  ],
+  [
+   "nfsd is expected on a Mac that shares folders over NFS. Run \\\"nfsd status\\\" to see if the service is enabled and running, and read /etc/exports to see what is shared. If you did not set up an export, find out which tool wrote that file.",
+   "It is expected on a Mac that shares folders over NFS. Run \"nfsd status\" to see if the service is enabled and running, and read /etc/exports to see what is shared. If you did not set up an export, find out which tool wrote that file."
+  ],
+  [
+   "sudo nfsd disable turns the service off across restarts. sudo nfsd stop stops the running daemon. To turn it on again, use sudo nfsd enable.",
+   "sudo nfsd disable turns the service off across restarts, and sudo nfsd enable turns it on again. sudo nfsd stop stops the running daemon."
+  ],
+  [
+   "It listens for NFS clients on port 2049 by default. MOUNT requests use any available port, registered with portmap, unless a fixed port is set. An option in nfs.conf controls whether the service is advertised with Bonjour.",
+   "It listens on port 2049 by default. MOUNT requests use any available port, registered with portmap, unless a fixed port is set. An nfs.conf option controls Bonjour advertising."
+  ],
+  [
+   "NFS clients read, write or mount folders that this Mac exports. nfsd uses several threads to serve these requests.",
+   "NFS clients read, write or mount exported folders, which nfsd serves with several threads."
+  ],
+  [
+   "A virtual machine or container uses a project folder over NFS, for example with Vagrant or Docker, and does a lot of file work.",
+   "A virtual machine or container, for example with Vagrant or Docker, does a lot of file work in a project folder over NFS."
+  ],
+  [
+   "Run \"nfsd checkexports\" to find errors in /etc/exports. After you correct the file, run \"sudo nfsd update\" to reload it.",
+   "Run \"nfsd checkexports\" to find errors in /etc/exports, correct them, then run \"sudo nfsd update\" to reload the file."
+  ],
+  [
+   "The check changes nothing. The update applies the new export list, so clients can lose access to folders that you removed.",
+   "The check changes nothing. After the update, clients can lose access to folders you removed."
+  ],
+  [
+   "If a mount fails because nfsd has no read access to the folder, give /sbin/nfsd Full Disk Access in System Settings > Privacy & Security, then restart the nfsd service.",
+   "If a mount fails because nfsd cannot read the folder, give /sbin/nfsd Full Disk Access in System Settings > Privacy & Security, then restart the service."
+  ],
+  [
+   "nfsd can then read protected data, and an export that is too wide can expose it to the network.",
+   "nfsd can then read protected data, and too wide an export can expose it to the network."
+  ],
+  [
+   "If an NFS share from this Mac hangs after about 5 idle minutes on macOS 15.5 or later, have the client list the folder at least every 5 minutes.",
+   "If a share from this Mac hangs after about 5 idle minutes on macOS 15.5 or later, have the client list the folder at least every 5 minutes."
+  ],
+  [
+   "This only avoids the hang. It causes regular network and disk activity, and the cause is not known.",
+   "This only avoids the hang, whose cause is not known, and adds regular network and disk activity."
+  ],
+  [
+   "Other computers, virtual machines and containers cannot mount or use folders that this Mac exports over NFS.",
+   "Other computers, virtual machines and containers cannot mount or use this Mac's NFS exports."
+  ],
+  [
+   "Vagrant environments that use NFS synced folders cannot mount them.",
+   "Vagrant environments cannot mount NFS synced folders."
+  ],
+  [
+   "The list of exported file systems. It must exist for the Mac to act as an NFS server.",
+   "The export list, required for the Mac to act as an NFS server."
+  ],
+  [
+   "NFS settings, such as ports, thread count, TCP or UDP, Bonjour and log level.",
+   "NFS settings, such as ports, threads, TCP or UDP, Bonjour and log level."
+  ],
+  [
+   "The process ID of the running nfsd.",
+   "The running nfsd's process ID."
+  ],
+  [
+   "The current list of outstanding mounts served to clients.",
+   "Outstanding mounts served to clients."
+  ],
+  [
+   "An Apple engineer ties the panic to kernel mbuf management, not to NFS itself.",
+   "An Apple engineer ties the panic to kernel mbuf management, not NFS itself."
+  ],
+  [
+   "Explains why Vagrant could not restart nfsd after macOS 14.4, with workarounds and the merged fix.",
+   "Explains why Vagrant could not restart nfsd after macOS 14.4, with workarounds and the fix."
+  ],
+  [
+   "Copy of the macOS 15.2 man page that lists every NFS server setting.",
+   "macOS 15.2 man page copy listing every NFS server setting."
+  ],
+  [
+   "Shows how a developer sets up nfsd for Docker volumes, and why.",
+   "Shows how and why a developer sets up nfsd for Docker volumes."
+  ]
+ ]
+}

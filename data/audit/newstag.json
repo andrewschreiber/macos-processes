@@ -1,0 +1,74 @@
+{
+ "slug": "newstag",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "The widget gallery may start it to show a live preview, even when no News widget is in use. This is a forum poster's suggestion.",
+   "url": "https://forums.macrumors.com/threads/newstoday2.2280304",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both URL forms tried, so the claim could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Remove News widgets from Notification Center: open it, Control-click the News widget, then choose Remove Widget. Whether this keeps NewsTag from running is not confirmed. Risk: You lose the headlines in that widget. You can add the widget again later.",
+   "url": "https://support.apple.com/guide/mac-help/mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The Apple page says to open Notification Center, Control-click the widget, then choose Remove Widget. The claim says the effect on NewsTag is not confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Remove News widgets from the desktop: Control-click the wallpaper, choose Edit Widgets, then click the Remove button on the News widget. The effect on NewsTag is not confirmed. Risk: You lose that widget and its topic choice. You can add it again later.",
+   "url": "https://support.apple.com/guide/mac-help/mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The Apple page gives Edit Widgets and then the Remove button for desktop widgets. Its removal steps say to click the wallpaper, and its add steps say to Control-click the wallpaper to reach the same Edit Widgets command. The effect on NewsTag is marked as not confirmed.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"NewsToday2\" (null) is about this process (score 2/2). A user finds NewsTag and NewsToday2 in Activity Monitor, and others discuss why they run. Quote: /System/Applications/News.app/Contents/PlugIns/NewsTag.appex/Contents/MacOS/NewsTag",
+   "url": "https://forums.macrumors.com/threads/newstoday2.2280304",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both URL forms tried, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"NewsToday2: What it is & How to Disable NewsToday2 on Mac\" (2024-03-27) is about this process (score 0/2). Covers the sibling process NewsToday2 and widget removal. NewsTag appears only in a reader's question. Quote: What about the similar processes: NewsTodayIntents, NewsTag, and newsd?",
+   "url": "https://osxdaily.com/2024/03/27/disable-newstoday2-mac/",
+   "verdict": "supported",
+   "why": "Title and date match. The article covers NewsToday2 and removing News widgets. The only NewsTag mention found is the quoted reader comment of March 29, 2024.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

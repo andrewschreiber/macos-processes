@@ -1,0 +1,61 @@
+{
+ "slug": "diskarbitrationagent",
+ "pairs": [
+  [
+   "Shows the disk alerts you see on screen, such as \\\"Disk Not Ejected Properly\\\" and the message that an attached disk is not readable.",
+   "Shows on-screen disk alerts, such as \"Disk Not Ejected Properly\" and the message that an attached disk is not readable."
+  ],
+  [
+   "The system daemon diskarbitrationd detects the disk event and sends this agent a message in the session of the logged-in user. Apple's published source has three alerts: a disk removed without ejecting, a disk that is not readable, and a disk that macOS can't repair. The not readable alert has Eject and Ignore buttons, and an Initialize button that opens Disk Utility if the media is writable. The agent shows the alert and carries out the button you choose. It does not detect the problem, so the cause usually lies with the disk, its connection or its file system.",
+   "The system daemon diskarbitrationd detects the disk event and messages this agent in the logged-in user's session, so the cause usually lies with the disk, its connection or its file system. Apple's published source also has an alert for a disk that macOS can't repair, and the not readable alert has Eject, Ignore and, if the media is writable, an Initialize button that opens Disk Utility."
+  ],
+  [
+   "A blog post from April 2015 already describes this agent as the source of the disk removal warning in OS X Yosemite.",
+   "An April 2015 blog post already names this agent as the source of the disk removal warning in OS X Yosemite."
+  ],
+  [
+   "In Apple's published source, the agent waits for messages from diskarbitrationd and has no idle timer of its own. Seeing it in the process list with no alert on screen is therefore not a sign of a problem.",
+   "In Apple's published source, the agent waits for messages and has no idle timer, so seeing it with no alert on screen is not a sign of a problem."
+  ],
+  [
+   "If \"Disk Not Ejected Properly\" appears after sleep, look at the drive, not this agent. Forum users report that a different cable, or turning off the setting that puts hard disks to sleep, stopped the alerts.",
+   "If \"Disk Not Ejected Properly\" appears after sleep, look at the drive. Forum users report that a different cable, or turning off the setting that puts hard disks to sleep, stopped the alerts."
+  ],
+  [
+   "Drives that do not sleep use more power. These are user reports, not a confirmed fix for every drive.",
+   "Drives that do not sleep use more power. User reports, not a confirmed fix for every drive."
+  ],
+  [
+   "This hides the warning only. The author takes no responsibility for damage to cards or data, and says a macOS update may reset the setting.",
+   "Hides the warning only. The author takes no responsibility for damage to cards or data, and says a macOS update may reset the setting."
+  ],
+  [
+   "The alerts for disks removed without ejecting, disks that are not readable and disks that can't be repaired would probably not appear.",
+   "The alerts for improperly removed, unreadable and unrepairable disks would probably not appear."
+  ],
+  [
+   "The Eject and Initialize choices in the not readable alert would probably be missing. You would have to open Disk Utility yourself.",
+   "The not readable alert's Eject and Initialize choices would probably be missing, so you would have to open Disk Utility yourself."
+  ],
+  [
+   "Preferences of the daemon diskarbitrationd, not of this agent. Users set DADisableEjectNotification here to hide the removal alert.",
+   "Preferences of diskarbitrationd, not of this agent. Users set DADisableEjectNotification here."
+  ],
+  [
+   "Apple's code for all three alerts, with the exact text, the buttons and what each button does.",
+   "Apple's code for all three alerts, with their exact text, buttons and button actions."
+  ],
+  [
+   "Shows how the daemon reaches the agent, and the three preferences that suppress each alert.",
+   "How the daemon reaches the agent, and the three preferences that suppress each alert."
+  ],
+  [
+   "The agent's main program: its Mach service listener and the three actions it accepts.",
+   "The agent's main program: its Mach service listener and three accepted actions."
+  ],
+  [
+   "Developers porting Disk Arbitration map which daemon code triggers each of the agent's alerts.",
+   "Developers porting Disk Arbitration map which daemon code triggers each alert."
+  ]
+ ]
+}

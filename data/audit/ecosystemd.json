@@ -1,0 +1,87 @@
+{
+ "slug": "ecosystemd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "An app uses system functionality that the daemon tracks. The man page does not list which functionality.",
+   "url": "https://manp.gs/mac/8/ecosystemd",
+   "verdict": "supported",
+   "why": "The man page says ecosystemd tracks when applications use certain system functionality, and names none of it.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Notices that ecosystemagent shows on behalf of this daemon would probably not appear.",
+   "url": "https://manp.gs/mac/8/ecosystemagent",
+   "verdict": "supported",
+   "why": "The page says ecosystemagent displays information to the current user on behalf of ecosystemd. The claim is a reasonable inference and is worded with 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowRosettaUsageAwareness: Restrictions key that controls the notices shown when users open apps that need Rosetta, from macOS 26.4. Apple does not name ecosystemd here; the link is inferred from its service names.",
+   "url": "https://support.apple.com/en-us/124963",
+   "verdict": "supported",
+   "why": "Under macOS Tahoe 26.4, Apple says users are notified when they launch apps that use Rosetta, and that the allowRosettaUsageAwareness restrictions key controls the notification experience. The link to ecosystemd is marked as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"ECOSYSTEMAGENT(8)\" (2025-02-06) is about this process (score 1/2). Man page of the companion process that shows this daemon's messages to the user. Quote: will display information to the current user on behalf of ecosystemd",
+   "url": "https://manp.gs/mac/8/ecosystemagent",
+   "verdict": "supported",
+   "why": "The page is dated February 6, 2025, contains the quoted words, and describes the companion agent that displays information for ecosystemd.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Disabling Rosetta awareness messages on macOS Tahoe\" (2026-03-25) is about this process (score 0/2). Sample configuration profile that turns off Rosetta notices. It does not name ecosystemd. Quote: This setting can be managed by a configuration profile.",
+   "url": "https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/",
+   "verdict": "supported",
+   "why": "Title and date match, and the post includes an example profile that stops the Rosetta message. The quoted words are there, but the sentence continues after 'profile' with a comma, so the final period is not in the original. The post does not mention ecosystemd.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Using Intel-based apps on a Mac with Apple silicon\" (null) is about this process (score 0/2). Explains the Intel app notice and where macOS 27 lists Intel-based apps. It does not name ecosystemd. Quote: When opening an Intel-based app, you might be notified that support is ending for Intel-based apps.",
+   "url": "https://support.apple.com/en-us/102527",
+   "verdict": "supported",
+   "why": "The article has the Intel app notice and says macOS 27 or later lists the apps in System Settings > General > About > Intel-based Apps. The quoted words are there, but the sentence continues after 'Intel-based apps', so the final period is not in the original. The page showed a published date of September 21, 2026. No mention of ecosystemd was seen.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,220 @@
+{
+ "slug": "windowserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Draws the Mac's screen. It manages windows, combines them into the image on each display, and routes keyboard, mouse and trackpad events to apps.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as a system daemon. Apple's man page says that users do not start it and that it has no options. It sits between the apps that draw windows and the display drivers. It works from the moment the login window appears, and it is part of the private SkyLight framework.",
+ "features": [
+  "Windows and the desktop",
+  "External displays",
+  "Spaces and Stage Manager",
+  "Keyboard, mouse and trackpad input",
+  "Screenshots and screen sharing"
+ ],
+ "busy": [
+  {
+   "trigger": "Many open windows and tabs, several Spaces, or multiple displays. Windows and tabs that are not visible still have to be managed.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/"
+  },
+  {
+   "trigger": "Stage Manager, which can substantially increase its CPU and memory demands.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/"
+  },
+  {
+   "trigger": "Apps with an old Electron version on macOS 26. Electron overrode a private AppKit method for window corners, which kept the GPU busy when window shadows were on.",
+   "basis": "reported",
+   "source_url": "https://releases.electronjs.org/pr/48376"
+  },
+  {
+   "trigger": "Photoshop 27.5 and later on macOS 26 and 27, with Application Frame on. Users report high WindowServer GPU use.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index1.html"
+  }
+ ],
+ "normal": "It runs all the time, and its work grows with windows, Spaces and displays. Repeated WindowServer crashes are not normal. The Eclectic Light Company says that they suggest a graphics driver or hardware problem.",
+ "fixes": [
+  {
+   "step": "Update Electron apps such as Slack or Discord. The shadow fix is in Electron 36.9.2, 37.6.0, 38.2.0 and 39.0.0-alpha.7. A blogger reported that the macOS 26.2 betas also fixed the conflict.",
+   "risk": "Little risk. Each app must ship the newer Electron version itself.",
+   "basis": "reported",
+   "source_url": "https://releases.electronjs.org/pr/48376"
+  },
+  {
+   "step": "Reduce its work: close windows and tabs, use fewer Spaces, turn off Stage Manager, and quit apps that you do not need.",
+   "risk": "You lose that window layout. Save open work before you quit apps.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/"
+  },
+  {
+   "step": "If Photoshop triggers it, turn off Window > Application Frame, or set the display to 60 Hz.",
+   "risk": "Changes the Photoshop window layout or makes motion less smooth. Users say that Application Frame is grayed out in some later versions.",
+   "basis": "reported",
+   "source_url": "https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index1.html"
+  },
+  {
+   "step": "If a display arrangement stays wrong, reset the saved display configuration with Plugable's steps. They remove the WindowServer preference files and then restart the Mac.",
+   "risk": "You must set resolution, position and rotation again. Plugable advises a full backup first. The page is from 2024 and names no macOS version.",
+   "basis": "reported",
+   "source_url": "https://kb.plugable.com/macos-related/how-do-i-remove-display-configurations-or-reset-display-persistence-in-macos"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Everything on the displays freezes.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/"
+  },
+  {
+   "what": "Clicks, taps and other input no longer reach apps.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/"
+  },
+  {
+   "what": "The Mac can panic and restart. The panic report says \"userspace watchdog timeout: no successful checkins from WindowServer\".",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/852960"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/ByHost/com.apple.windowserver.*.plist",
+   "note": "Display configuration for one user, according to Plugable.",
+   "source_url": "https://kb.plugable.com/macos-related/how-do-i-remove-display-configurations-or-reset-display-persistence-in-macos"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.windowserver.plist",
+   "note": "Display configuration for the whole system, according to Plugable. Forum users report a newer file named com.apple.windowserver.displays.plist.",
+   "source_url": "https://kb.plugable.com/macos-related/how-do-i-remove-display-configurations-or-reset-display-persistence-in-macos"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The Eclectic Light Company says that it began as the Quartz Compositor, later was part of Core Graphics, and is now part of SkyLight.",
+ "cves": [
+  {
+   "id": "CVE-2025-43310",
+   "component": "WindowServer",
+   "impact": "An app may be able to trick a user into copying sensitive data to the pasteboard",
+   "fixed_in": "macOS Tahoe 26",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/125110"
+  },
+  {
+   "id": "CVE-2025-24247",
+   "component": "WindowServer",
+   "impact": "An attacker may be able to cause unexpected app termination",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/122373"
+  },
+  {
+   "id": "CVE-2025-24241",
+   "component": "WindowServer",
+   "impact": "An app may be able to trick a user into copying sensitive data to the pasteboard",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/122373"
+  },
+  {
+   "id": "CVE-2024-54539",
+   "component": "WindowServer",
+   "impact": "An app may be able to capture keyboard events from the lock screen",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  },
+  {
+   "id": "CVE-2023-42940",
+   "component": "WindowServer",
+   "impact": "A user who shares their screen may unintentionally share the incorrect content",
+   "fixed_in": "macOS Sonoma 14.2.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/HT214048"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2025/12/13/explainer-windowserver-2/",
+   "title": "Explainer: WindowServer",
+   "site": "The Eclectic Light Company",
+   "date": "2025-12-13",
+   "adds": "Clear overview of its work, what adds load, and what happens when it fails.",
+   "quote": "From the moment the login window appears during startup, WindowServer is hard at work, and remains so until you shut your Mac down.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://releases.electronjs.org/pr/48376",
+   "title": "Electron pull request 48376",
+   "site": "Electron Releases",
+   "date": "2025-09-26",
+   "adds": "The code change behind the Electron fix, with its cause and every release that contains it.",
+   "quote": "excessive WindowServer GPU usage on macOS Tahoe 26",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index1.html",
+   "title": "P: (MacOS26) Photoshop v27.5 & later extremely high GPU usage from the WindowServer process",
+   "site": "Adobe Community",
+   "date": "2026-04-19",
+   "adds": "Users' GPU measurements on macOS 26 and 27, workarounds, and replies from Adobe staff.",
+   "quote": "Photoshop v27.5 & later extremely high GPU usage from the WindowServer process",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://mjtsai.com/blog/2025/09/30/electron-apps-causing-system-wide-lag-on-tahoe/",
+   "title": "Electron Apps Causing System-Wide Lag on Tahoe",
+   "site": "Michael Tsai",
+   "date": "2025-09-30",
+   "adds": "Collects the cause, workarounds, scripts that find old Electron apps, and the reported fix in the macOS 26.2 betas.",
+   "quote": "I believe I've found the root cause of the WindowServer GPU spike on macOS 26 when shadows are enabled.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2020/06/08/windowserver-display-compositor-and-input-event-router/",
+   "title": "WindowServer: display compositor and input event router",
+   "site": "The Eclectic Light Company",
+   "date": "2020-06-08",
+   "adds": "Covers its history and the log subsystems to check for display problems.",
+   "quote": "WindowServer: display compositor and input event router",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/852960",
+   "title": "Repeated WindowServer watchdog kernel panics with DCP immediate_swap_denied on macOS 27.0.1",
+   "site": "Apple Developer Forums",
+   "date": "2026-10",
+   "adds": "Detailed panic timeline and log lines from a Mac mini. It had no replies when checked.",
+   "quote": "userspace watchdog timeout: no successful checkins from WindowServer in 120 seconds",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

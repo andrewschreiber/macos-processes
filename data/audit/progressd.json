@@ -1,0 +1,22 @@
+{
+ "slug": "progressd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fix(delivery): exempt sealed macOS system daemons from the worker-stall process guard\" (2026-10-07) is about this process (score 1/2). Shows a developer tool stalled because progressd refuses open-file inspection, even by its owner, and launchd relaunches it on demand. Quote: reporting \"1 process (progressd)\"",
+   "url": "https://github.com/maba-pag/owlbear/pull/411",
+   "verdict": "supported",
+   "why": "The pull request, dated Oct 7, 2026, names the full ClassKit progressd path. It says such daemons refuse open_files() even to their owner and that launchd relaunches them on demand, which left worker-stall-wait blocked for about 15 hours. The quote \"1 process (progressd)\" is on the page. The main subject is the tool's guard, with progressd as the named example.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

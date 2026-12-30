@@ -1,0 +1,41 @@
+{
+ "slug": "diskunmountwatcher",
+ "pairs": [
+  [
+   "Watches for volumes being unmounted, then removes the cached credentials that were kept to support that mount point.",
+   "Removes the cached credentials kept for a mount point when its volume is unmounted."
+  ],
+  [
+   "It is a small helper inside Apple's private KerberosHelper framework. launchd starts it in the logged-in user's graphical session when Disk Arbitration reports that a disk has disappeared. Apple's published source shows that it reads the volume path from the event, builds a label from that path, and releases the network authentication entry with that label.",
+   "Part of Apple's private KerberosHelper framework, it runs in the logged-in user's graphical session. Apple's published source shows that it builds a label from the event's volume path and releases the network authentication entry with that label."
+  ],
+  [
+   "It has existed since at least OS X 10.9: a January 2014 bug report from a 10.9.1 system shows it running from the same path. Its man page is dated December 1, 2016.",
+   "It has existed since at least OS X 10.9: a January 2014 bug report from 10.9.1 shows it at the same path. Its man page is dated December 1, 2016."
+  ],
+  [
+   "Seeing it appear after a disk or share goes away is expected, because Apple's launchd job starts it on that event.",
+   "It is expected to appear after a disk or share goes away."
+  ],
+  [
+   "A disk or volume disappears. Apple's launchd job uses the Disk Arbitration DiskDisappeared event to start it.",
+   "A disk or volume disappears, and launchd starts it on the Disk Arbitration DiskDisappeared event."
+  ],
+  [
+   "Cached credentials for an unmounted volume would probably stay in the user's session longer than needed.",
+   "Cached credentials for an unmounted volume would probably stay in the session longer than needed."
+  ],
+  [
+   "Apple's source code shows how an unmount event leads to the release of a credential entry.",
+   "Apple's source code for releasing a credential entry after an unmount."
+  ],
+  [
+   "The launchd job, with its disk event trigger, background spawn type and session limit.",
+   "The launchd job: disk event trigger, background spawn type and session limit."
+  ],
+  [
+   "Shows the helper starting in a job account's session on a host during a macOS VM install.",
+   "Shows it starting in a job account's session on a host during a macOS VM install."
+  ]
+ ]
+}

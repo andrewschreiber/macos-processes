@@ -1,0 +1,45 @@
+{
+ "slug": "managedclientagent",
+ "pairs": [
+  [
+   "Handles device enrollment and notifications for ManagedClient, the part of macOS that applies device management. It runs in the logged-in user's session.",
+   "Handles device enrollment and notifications for ManagedClient, which applies device management in macOS, in the logged-in user's session."
+  ],
+  [
+   "The man page is dated January 3, 2017, and was already included in macOS 10.14 Mojave.",
+   "The man page, dated January 3, 2017, was already in macOS 10.14 Mojave."
+  ],
+  [
+   "If a Mac owned by an organization keeps asking to enroll, complete the enrollment. On macOS 13.5 or earlier, this needs a local administrator name and password.",
+   "If an organization's Mac keeps asking to enroll, complete the enrollment; macOS 13.5 or earlier needs a local administrator name and password."
+  ],
+  [
+   "Enrollment puts the Mac under the organization's management. On macOS 14 or later the prompt is full screen and can be postponed only once, for eight hours.",
+   "The organization will manage the Mac. On macOS 14 or later, the full-screen prompt can be postponed only once, for eight hours."
+  ],
+  [
+   "If users miss the password policy notice, deploy a notification settings profile for com.apple.ManagedClient.PasscodeUserNotification2 with AlertType 2, so that it stays on screen until dismissed.",
+   "If users miss the password policy notice, deploy a notification settings profile for com.apple.ManagedClient.PasscodeUserNotification2 with AlertType 2, which keeps it on screen until dismissed."
+  ],
+  [
+   "This changes only how the notice is shown. The new password policy still applies, and the user may still have to change the password.",
+   "Only the notice changes; the new policy still applies and may still require a password change."
+  ],
+  [
+   "Prompts to enroll an organization's Mac in device management would probably not work correctly.",
+   "Prompts to enroll an organization's Mac would probably not work correctly."
+  ],
+  [
+   "The notice that a new password policy has arrived would probably not appear or respond, because this process registers its notification service.",
+   "The new password policy notice would probably not appear or respond."
+  ],
+  [
+   "Explains the password policy notice and gives the full profile settings that keep it on screen.",
+   "Explains the password policy notice and gives the full profile settings to keep it on screen."
+  ],
+  [
+   "Background on device supervision, including Mac enrollment prompts, how long they can be postponed, and limits on the profiles command.",
+   "Covers device supervision, Mac enrollment prompts, how long they can be postponed, and limits on the profiles command."
+  ]
+ ]
+}

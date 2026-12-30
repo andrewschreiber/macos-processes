@@ -1,0 +1,61 @@
+{
+ "slug": "podcastswidget",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Scheduled widget reloads. Apple says reloading widgets uses system resources through extra networking and processing.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says reloading widgets consumes system resources and causes battery drain due to additional networking and processing. It also describes scheduled timeline reloads.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Probably more reloads while Podcasts is in the foreground or playing audio. WidgetKit does not count reloads against the widget's budget then.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page lists the containing app being in the foreground, and having an active audio session, as cases where reloads do not count against the budget. The claim is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Remove the Podcasts widget: Control-click it on the desktop or in Notification Center, then choose Remove Widget. This should reduce the reasons for the extension to run. Risk: You lose the widget's view of episodes and its playback shortcut until you add it again.",
+   "url": "https://support.apple.com/108996",
+   "verdict": "supported",
+   "why": "The Customize widgets section says to Control-click a widget and choose Remove Widget, without limiting it to one location. The Notification Center section repeats this step. The dedicated desktop section uses Edit Widgets and the Remove button instead, which is another method. The effect on the extension is worded as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Use the Podcasts widget on Mac\" (null) is about this process (score 1/2). Apple's guide to the Podcasts widgets. It does not name the process. Quote: You can use Podcasts widgets to keep track of podcasts and episodes at a glance.",
+   "url": "https://support.apple.com/guide/podcasts/podd2d9d8f5c/1.1.0/mac/15.0",
+   "verdict": "supported",
+   "why": "The title and quote match the page. It covers the Podcasts widgets in depth, and the description correctly says that it does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

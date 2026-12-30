@@ -1,0 +1,61 @@
+{
+ "slug": "ntalkd",
+ "pairs": [
+  [
+   "Server for the old Unix talk command. It tells a logged-in user that someone wants to start a terminal chat. Apple's manual says it is off by default.",
+   "Server for the old Unix talk command that tells a logged-in user someone wants to start a terminal chat."
+  ],
+  [
+   "The daemon keeps a table of chat invitations. A caller's talk client first asks it whether an invitation is already waiting. If not, the client asks it to post an announcement on the terminals where the other person is logged in. When that person answers, the daemon hands over the address, and the two talk clients then connect to each other directly.",
+   "The daemon keeps a table of chat invitations, which a caller's talk client checks before asking it to post an announcement on the other person's terminals. When that person answers, the daemon hands over the address."
+  ],
+  [
+   "Apple's manual says talkd appeared in 4.3BSD. The manual page is dated August 21, 2008.",
+   "Apple's manual, dated August 21, 2008, says talkd appeared in 4.3BSD."
+  ],
+  [
+   "Apple's manual says the job is disabled by default and the daemon is never invoked. If it runs, check whether someone enabled the job on this Mac.",
+   "Apple's manual says the job is disabled by default and the daemon is never invoked. If it runs, check whether someone enabled it."
+  ],
+  [
+   "Off by default through the Disabled key in ntalk.plist. The manual documents only the command that turns it on.",
+   "Off by default through the Disabled key in ntalk.plist. The manual documents only the command to enable it."
+  ],
+  [
+   "When enabled, it answers requests from talk clients. A Columbia University page on the talk protocol gives UDP port 518 for the daemon. The chat itself uses a separate TCP connection between the two clients.",
+   "When enabled, it answers talk clients, on UDP port 518 according to a Columbia University page. The chat itself uses a separate TCP connection between the two clients."
+  ],
+  [
+   "If you need the talk command to reach users on this Mac, enable the daemon as root: launchctl load -w /System/Library/LaunchDaemons/ntalk.plist",
+   "To let the talk command reach users on this Mac, run as root: launchctl load -w /System/Library/LaunchDaemons/ntalk.plist"
+  ],
+  [
+   "This turns on a communication service that is off by default. It lets callers post announcements on the terminals of logged-in users.",
+   "Lets callers post announcements on the terminals of logged-in users."
+  ],
+  [
+   "If the job was enabled and you do not need it, return it to its default disabled state as root: launchctl unload -w /System/Library/LaunchDaemons/ntalk.plist",
+   "If the job was enabled and you do not need it, disable it again as root: launchctl unload -w /System/Library/LaunchDaemons/ntalk.plist"
+  ],
+  [
+   "Other people can no longer start talk sessions with users on this Mac.",
+   "Others can no longer start talk sessions with users on this Mac."
+  ],
+  [
+   "The talk command cannot announce a chat request to users on this Mac or look up waiting invitations.",
+   "The talk command cannot announce chat requests to users on this Mac or look up waiting invitations."
+  ],
+  [
+   "The launchd property list that manages the daemon. By default it has the Disabled key set to true.",
+   "The launchd property list for the daemon, with the Disabled key set to true by default."
+  ],
+  [
+   "Explains the talk protocol step by step, including its ports and how the two clients connect.",
+   "Explains the talk protocol step by step, including ports and client connections."
+  ],
+  [
+   "Web copy of Apple's manual page, with the default state and the command that enables the daemon.",
+   "Web copy of Apple's manual page, with the default state and enable command."
+  ]
+ ]
+}

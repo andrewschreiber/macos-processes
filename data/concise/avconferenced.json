@@ -1,0 +1,57 @@
+{
+ "slug": "avconferenced",
+ "pairs": [
+  [
+   "Handles camera, audio and video streams for FaceTime calls. Probably also serves other features built on Apple's AVConference framework, such as Sidecar and iPhone Mirroring.",
+   "Handles camera, audio and video streams for FaceTime calls, and probably other AVConference features such as Sidecar and iPhone Mirroring."
+  ],
+  [
+   "It is a per-user launchd agent that offers Mach services for video conferencing, its camera and its audio devices. It links Apple's private AVConference framework. An Apple job posting says the AVConference, ScreenCaptureKit and ReplayKit team supports FaceTime screen sharing, AirPlay screen mirroring, iPhone Mirroring, Sidecar and Continuity Camera. Its entitlements cover camera access, screen capture without a prompt, push connections, and speech translation, so those abilities alone are not a sign of tampering.",
+   "This per-user launchd agent offers Mach services for video conferencing, its camera and its audio devices, and links Apple's private AVConference framework. Its entitlements cover camera access, screen capture without a prompt, push connections and speech translation, so those abilities alone are not a sign of tampering."
+  ],
+  [
+   "Apple lists these FaceTime ports: TCP 80, 443 and 5223, and UDP 3478 to 3497, 16384 to 16387, and 16393 to 16402. Apple does not say which process opens each port. This process probably carries the call media.",
+   "Apple lists TCP 80, 443 and 5223, and UDP 3478 to 3497, 16384 to 16387, and 16393 to 16402 for FaceTime, but not which process opens each. This one probably carries the call media."
+  ],
+  [
+   "FaceTime use. One user saw its memory grow by about 5 to 10 MB every few minutes.",
+   "FaceTime use. One user saw memory grow by about 5 to 10 MB every few minutes."
+  ],
+  [
+   "Sidecar on an M1 Mac. One user saw it reach 33 GB of memory, with heavy swap use.",
+   "Sidecar on an M1 Mac. One user saw 33 GB of memory and heavy swap use."
+  ],
+  [
+   "If its memory keeps growing while an iPad is a Sidecar display, disconnect Sidecar. One M1 Mac user said this made the Mac responsive again.",
+   "If its memory keeps growing during Sidecar use, disconnect Sidecar. One M1 Mac user said this made the Mac responsive again."
+  ],
+  [
+   "The iPad stops being a display, and its windows move back to the Mac.",
+   "The iPad stops being a display, and its windows move to the Mac."
+  ],
+  [
+   "If FaceTime calls fail after you refused a prompt about avconferenced, check that the file is /usr/libexec/avconferenced and signed by Apple, then allow it in the tool that asked.",
+   "If FaceTime calls fail after you refused a prompt about avconferenced, check that the file is /usr/libexec/avconferenced and signed by Apple, then allow it in that tool."
+  ],
+  [
+   "The process can then make or accept the connections that the tool was blocking.",
+   "The process can then make or accept the blocked connections."
+  ],
+  [
+   "Probably also Sidecar, iPhone Mirroring and Continuity Camera, because Apple ties these features to the AVConference framework.",
+   "Probably also Sidecar, iPhone Mirroring and Continuity Camera, which Apple ties to the AVConference framework."
+  ],
+  [
+   "Allow iPhone mirroring: When this is restricted on a supervised Mac with macOS 15 or later, that Mac cannot mirror an iPhone.",
+   "Allow iPhone mirroring: Restricting this on a supervised Mac with macOS 15 or later stops it from mirroring an iPhone."
+  ],
+  [
+   "Describes FaceTime failing in both directions after a prompt about this process was declined.",
+   "Describes FaceTime failing in both directions after the prompt was declined."
+  ],
+  [
+   "Shows security software asking about this process again and again.",
+   "Shows security software repeatedly asking about this process."
+  ]
+ ]
+}

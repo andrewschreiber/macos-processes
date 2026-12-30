@@ -1,0 +1,61 @@
+{
+ "slug": "wifiagent",
+ "pairs": [
+  [
+   "Performs Wi-Fi tasks for the logged-in user on behalf of airportd, the system Wi-Fi daemon.",
+   "Performs Wi-Fi tasks in the user session for airportd, the system Wi-Fi daemon."
+  ],
+  [
+   "Apple's man page calls it the Wi-Fi user agent and says it must not be invoked directly. launchd keeps it running in each user's session. Its job registers notification services named join, recommend, autohotspot and diagnostics, so it probably handles the Wi-Fi notifications for those cases. Its entitlements also cover Wi-Fi keychain items, known networks and Personal Hotspot browsing and connection.",
+   "Apple's man page says it must not be invoked directly. Its job registers notification services named join, recommend, autohotspot and diagnostics, so it probably handles those Wi-Fi notifications, and its entitlements also cover Wi-Fi keychain items, known networks and Personal Hotspot browsing and connection."
+  ],
+  [
+   "The man page is dated November 10, 2016. A log posted in September 2017 shows the agent running on macOS build 16G29.",
+   "The man page is dated November 10, 2016, and a log posted in September 2017 shows the agent on macOS build 16G29."
+  ],
+  [
+   "launchd is set to keep it alive, so one instance per logged-in user, and a new one after it exits, is expected. Apple's copy is at /System/Library/CoreServices/WiFiAgent.app with the signing identifier com.apple.wifi.WiFiAgent.",
+   "launchd keeps it alive, so expect one instance per logged-in user and a new one after it exits. Apple's copy is /System/Library/CoreServices/WiFiAgent.app, signed as com.apple.wifi.WiFiAgent."
+  ],
+  [
+   "No supported switch for the agent itself was found. System Settings > Wi-Fi has Ask to join networks (Off, Notify, Ask) and Ask to join hotspots (Never, Ask To Join, Automatic).",
+   "No supported switch for the agent was found. System Settings > Wi-Fi has Ask to join networks (Off, Notify, Ask) and Ask to join hotspots (Never, Ask To Join, Automatic)."
+  ],
+  [
+   "Browsing for Personal Hotspot devices. A 2017 Wi-Fi log shows WiFiAgent sending requests to start and stop browsing for tether devices.",
+   "Browsing for Personal Hotspot devices, as requests in a 2017 Wi-Fi log show."
+  ],
+  [
+   "Repeated relaunching on a non-Apple PC with no Wi-Fi card. The user saw a respawn message in the system log every 30 seconds.",
+   "Relaunching on a non-Apple PC with no Wi-Fi card; one user saw a respawn message in the system log every 30 seconds."
+  ],
+  [
+   "For unwanted network or hotspot prompts, open System Settings > Wi-Fi. Set Ask to join networks to Off and Ask to join hotspots to Never.",
+   "To stop network or hotspot prompts, in System Settings > Wi-Fi set Ask to join networks to Off and Ask to join hotspots to Never."
+  ],
+  [
+   "The Mac no longer notifies you about new networks or joins an available Personal Hotspot automatically. You must choose them yourself.",
+   "No new-network notifications or automatic Personal Hotspot joining; you must choose them yourself."
+  ],
+  [
+   "Wi-Fi tasks that airportd hands to the user session probably fail, such as join and hotspot notifications.",
+   "Wi-Fi tasks airportd hands to the user session, such as join and hotspot notifications, probably fail."
+  ],
+  [
+   "Joining an iPhone Personal Hotspot. A macOS Mojave user reported that this and other Wi-Fi connections failed while WiFiAgent was quitting unexpectedly.",
+   "A macOS Mojave user reported that joining an iPhone Personal Hotspot and other Wi-Fi connections failed while WiFiAgent was quitting unexpectedly."
+  ],
+  [
+   "A respawn loop on a PC without Wi-Fi, which the reporter says ended after a corrected USB map.",
+   "Respawn loop on a PC without Wi-Fi, which the reporter says ended after a corrected USB map."
+  ],
+  [
+   "General MacBook Pro Wi-Fi log from 2017. A few lines show WiFiAgent requests to start and stop hotspot browsing.",
+   "MacBook Pro Wi-Fi log from 2017 with a few WiFiAgent requests to start and stop hotspot browsing."
+  ],
+  [
+   "Crash popups on an unsupported Mac upgraded with OpenCore Legacy Patcher. No replies and no fix.",
+   "Crash popups on an unsupported Mac upgraded with OpenCore Legacy Patcher; no replies or fix."
+  ]
+ ]
+}

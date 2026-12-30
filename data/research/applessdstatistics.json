@@ -1,0 +1,41 @@
+{
+ "slug": "applessdstatistics",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gathers statistics about the Mac's internal storage device. It is a background daemon that comes with macOS.",
+ "summary_basis": "documented",
+ "role": "It runs as root from the launchd job com.apple.applessdstatistics. Apple's man page does not say which statistics it collects or where they go. It links against the CoreAnalytics and APFS frameworks, so it probably reports storage data to Apple's analytics system, but no source found confirms that. It also holds a private CacheDelete entitlement, whose purpose here is not documented.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "After an update to macOS Sierra in 2016, a user with a 2009 iMac and a conventional hard disk reported that it read from the disk constantly. No report for current macOS versions was found.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/7798092"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Its man page is dated April 6, 2010. A 2017 study of the macOS Sierra 10.12.5 startup log lists applessdstatistics.activity among scheduled activities that run infrequently.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2017/06/03/exploring-sierra-10-12-5-startup-in-the-log-2-dispatch/",
+   "title": "Exploring Sierra 10.12.5 startup in the log 2 Dispatch",
+   "site": "The Eclectic Light Company",
+   "date": "2017-06-03",
+   "adds": "Shows where its scheduled activity sits among the other background activities in a Sierra startup log.",
+   "quote": "applessdbgrefresh.activity and applessdstatistics.activity, which are run infrequently",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

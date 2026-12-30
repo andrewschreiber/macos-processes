@@ -1,0 +1,61 @@
+{
+ "slug": "servicesuiagent",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If an Automator Quick Action that controls another app's interface is refused, an administrator can add /System/Library/CoreServices/ServicesUIAgent to the Accessibility list in Privacy & Security. The source is undated and describes an older settings layout. Risk: The permission belongs to the agent, not to one workflow. Other workflows that run through it may also be able to control apps.",
+   "url": "https://www.macosxautomation.com/automator/accessibility.html",
+   "verdict": "supported",
+   "why": "The page tells an administrator to add ServicesUIAgent from /System/Library/CoreServices to the Accessibility list in the Privacy tab, so that Automator scripts can control app interfaces. It shows no date and uses the older System Preferences layout. It describes no specific error, but says approval is required. The risk is cautiously worded and follows from the approval being given to the agent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Automator actions with scripts that use the Accessibility frameworks may fail, because an automation site says this agent executes them.",
+   "url": "https://www.macosxautomation.com/automator/accessibility.html",
+   "verdict": "supported",
+   "why": "The page says Automator actions with scripts targeting the Accessibility frameworks are executed by the ServicesUIAgent application. The claim builds on that fact and is worded as an inference with 'may'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Automator Quick Actions: Assistive Access\" (null) is about this process (score 2/2). Illustrated steps for giving the agent Accessibility access. The page is marked as under construction. Quote: Automator actions that contain scripts targeting the Accessibility frameworks, are executed by the ServicesUIAgent application",
+   "url": "https://www.macosxautomation.com/automator/accessibility.html",
+   "verdict": "supported",
+   "why": "The title and quote match the page. Its steps center on adding ServicesUIAgent to the Accessibility list, and the page is marked as under construction.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Correct Accessibility Permissions? (Automator with Applescript)\" (2021-04-05) is about this process (score 0/2). A macOS 10.13 user could not find the agent and gave Finder the Accessibility permission instead. Quote: recommends /System/Library/CoreServices/ServicesUIAgent but that doesn't appear to be on 10.13",
+   "url": "https://www.macscripter.net/t/correct-accessibility-permissions-automator-with-applescript/72996",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The poster on macOS 10.13 did not find the agent and gave Finder the permission instead. The agent is only mentioned in passing.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

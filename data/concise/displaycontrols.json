@@ -1,0 +1,17 @@
+{
+ "slug": "displaycontrols",
+ "pairs": [
+  [
+   "Probably supplies the display-related controls that Control Center shows, such as brightness. No Apple documentation or outside write-up of it was found.",
+   "Probably supplies Control Center's display-related controls, such as brightness. No Apple documentation or outside write-up was found."
+  ],
+  [
+   "It is an app extension stored inside ControlCenter.app, not a standalone app, and no launchd job is known for it. It links WidgetKit, SwiftUI and AppIntents, along with Apple's private CoreBrightness, SkyLight and ControlCenter frameworks. It runs in the app sandbox with listed exceptions and holds a private SkyLight display control entitlement. This suggests that it both draws controls and changes display state, but which controls it provides is not confirmed.",
+   "This sandboxed app extension inside ControlCenter.app has no known launchd job and links WidgetKit, SwiftUI, AppIntents and Apple's private CoreBrightness, SkyLight and ControlCenter frameworks. Its sandbox exceptions and private SkyLight display control entitlement suggest that it both draws controls and changes display state, but which controls it provides is not confirmed."
+  ],
+  [
+   "Display-related controls in Control Center would probably fail to load, update or respond.",
+   "Display controls in Control Center would probably fail to load, update or respond."
+  ]
+ ]
+}

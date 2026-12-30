@@ -1,0 +1,49 @@
+{
+ "slug": "recentsd",
+ "pairs": [
+  [
+   "Keeps track of email addresses, phone numbers and locations you used recently, so Mail, Messages and other apps can offer them again.",
+   "Remembers recently used email addresses, phone numbers and locations so Mail, Messages and other apps can offer them again."
+  ],
+  [
+   "Apple says the Previous Recipients list is shared between devices on the same Apple Account when Contacts is on in iCloud settings. A developer who sent mail with Contacts off still saw connections to gateway.icloud.com. They came from cloudd and nsurlsessiond, not from recentsd, and he concluded that Mail was trying to sync this list.",
+   "Apple says Previous Recipients is shared between devices on the same Apple Account when Contacts is on in iCloud settings. With Contacts off, a developer who sent mail still saw cloudd and nsurlsessiond, not recentsd, connect to gateway.icloud.com, and concluded that Mail was trying to sync the list."
+  ],
+  [
+   "One user of macOS Sierra 10.12.3 saw recentsd at 96% CPU with 3.63 GB of memory. We found no confirmed cause, and no similar reports for recent macOS versions.",
+   "One user of macOS Sierra 10.12.3 saw 96% CPU and 3.63 GB of memory. We found no confirmed cause and no similar reports for recent macOS versions."
+  ],
+  [
+   "If Mail suggests an old or wrong address, open Mail, choose Window > Previous Recipients, select the address and click Remove From List.",
+   "If Mail suggests an old or wrong address, choose Window > Previous Recipients in Mail, select it and click Remove From List."
+  ],
+  [
+   "Mail stops suggesting that address. The list is shared through iCloud when Contacts is on, so the removal may also reach your other devices.",
+   "Mail stops suggesting the address, possibly on your other devices too if Contacts is on in iCloud."
+  ],
+  [
+   "Mail, Messages and other apps would probably stop remembering recently used addresses and phone numbers that are not in your contacts.",
+   "Mail, Messages and other apps would probably stop remembering recent addresses and phone numbers not in your contacts."
+  ],
+  [
+   "Holds an SQLite database that lists Mail's previous recipient addresses. This is personal data.",
+   "SQLite database of Mail's previous recipient addresses, which are personal data."
+  ],
+  [
+   "Holds iCloud sync state for the recents of Mail, Calendar, FaceTime and others. A developer found no apparent personal data in these files.",
+   "iCloud sync state for the recents of Mail, Calendar, FaceTime and others. A developer found no apparent personal data here."
+  ],
+  [
+   "Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and log messages.",
+   "Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and logs."
+  ],
+  [
+   "Apple's steps for removing addresses, and the condition under which the list is shared between devices.",
+   "Apple's steps for removing addresses, and when the list is shared between devices."
+  ],
+  [
+   "Shows how two people sharing one iCloud account end up with one list. No confirmed way to stop only that sync.",
+   "Shows how two people sharing one iCloud account get one list, with no confirmed way to stop only that sync."
+  ]
+ ]
+}

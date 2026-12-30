@@ -1,0 +1,155 @@
+{
+ "slug": "backupd-helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helps the Time Machine backup daemon, backupd, by scheduling backups and starting them when appropriate.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs as root. The copying itself is done by a separate process, backupd. In macOS 26.5.2 logs, the helper read the backup settings after a backup and set the timing of the com.apple.backupd-auto activity to match. It also registers a service named com.apple.TMCacheDelete and links the CacheDelete framework, so it probably has a part in freeing space used by Time Machine.",
+ "features": [
+  "Time Machine",
+  "System Settings > General > Time Machine"
+ ],
+ "busy": [
+  {
+   "trigger": "A Time Machine backup is running. One article says CPU and memory load then rises for both backupd and backupd-helper.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/en/?p=58095"
+  },
+  {
+   "trigger": "Low-priority throttling was turned off with the sysctl debug.lowpri_throttle_enabled to speed up backups. Background processes can then use noticeably more CPU and memory.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/en/?p=58095"
+  }
+ ],
+ "normal": "It is normal to see it when Time Machine is not set up. A 2026 test found backupd and backupd-helper present with Time Machine off, using a little CPU and about 5 MB of memory together.",
+ "fixes": [
+  {
+   "step": "If automatic backups stop, extract the scheduler log entries with the DAS Scheduling button in the free app Mints. Check whether com.apple.backupd-auto is being scheduled and run.",
+   "risk": "Low. It only reads the log, but it needs a third-party app.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/"
+  },
+  {
+   "step": "Start a backup by hand with Back Up Now in the Time Machine menu while you look for the cause. Do not kill the scheduling services.",
+   "risk": "This is a stopgap. It does not repair the schedule. The source warns that killing related services usually makes matters worse.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/"
+  },
+  {
+   "step": "If you turned off low-priority throttling to speed up backups, turn it back on: sudo sysctl debug.lowpri_throttle_enabled=1",
+   "risk": "Backups run slower again. The setting affects all low-priority work, not only Time Machine.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/en/?p=58095"
+  }
+ ],
+ "setting": "System Settings > General > Time Machine > Options > Backup Frequency: choose manual backups. This stops automatic backups, but the process can still be present.",
+ "breaks": [
+  {
+   "what": "Automatic Time Machine backups would probably not start on schedule, because this helper schedules and initiates them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.MCX.TimeMachine: AutoBackup",
+   "effect": "If true, which is the default, Time Machine performs automatic backups at regular intervals.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  },
+  {
+   "key": "com.apple.MCX.TimeMachine: BackupDestURL",
+   "effect": "Sets the URL of the backup destination. This key is required.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  },
+  {
+   "key": "com.apple.MCX.TimeMachine: MobileBackups",
+   "effect": "If true, which is the default, the Mac creates local backup snapshots when it is not connected to the network.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.MCX.TimeMachine.yaml"
+  }
+ ],
+ "history": "It was already part of Time Machine in macOS 10.12 Sierra. Before macOS 14 Sonoma, its launchd job set a backup interval of 3600 seconds. Since Sonoma the default is 1800 seconds, which is then adjusted to the user's setting.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/",
+   "title": "How DAS starts up and loads 700 background activities",
+   "site": "eclecticlight.co",
+   "date": "2026-07-20",
+   "adds": "Follows log entries that show how the backup interval is reset to match the user's setting.",
+   "quote": "backupd-helper then set the criteria for com.apple.backupd-auto to comply with that setting",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/",
+   "title": "Can you slim macOS down?",
+   "site": "eclecticlight.co",
+   "date": "2026-01-21",
+   "adds": "Explains why the process stays when Time Machine is off, and why its launchd job cannot be edited.",
+   "quote": "they still take a little % CPU even when Time Machine is completely disabled",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/",
+   "title": "Fix background activities that don't run",
+   "site": "eclecticlight.co",
+   "date": "2026-07-16",
+   "adds": "Gives steps to diagnose scheduled activities that stop, with Time Machine as the example.",
+   "quote": "Its configuration file com.apple.backupd-helper.plist schedules an XPC service com.apple.backupd-auto",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2020/10/17/what-happens-when-background-scheduling-fails/",
+   "title": "What happens when background scheduling fails",
+   "site": "eclecticlight.co",
+   "date": "2020-10-17",
+   "adds": "Shows the helper's log message when it skips a backup, and an old scheduling bug in Sierra.",
+   "quote": "backupd-helper: Not starting scheduled Time Machine backup: Less than 10 minutes since last backup",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/11/02/time-machine-in-sonoma-automatic-backups/",
+   "title": "Time Machine in Sonoma: Automatic backups",
+   "site": "eclecticlight.co",
+   "date": "2023-11-02",
+   "adds": "Walks through a full automatic backup in the log, from trigger to cleanup.",
+   "quote": "backupd-auto in turn kicks off backupd-helper to start the backup.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2017/02/14/how-time-machine-backups-are-launched-in-sierra/",
+   "title": "How Time Machine backups are launched in Sierra",
+   "site": "eclecticlight.co",
+   "date": "2017-02-14",
+   "adds": "Describes the three Time Machine processes and how they were launched in Sierra.",
+   "quote": "backupd-helper, a service which is left running in the background at all times",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

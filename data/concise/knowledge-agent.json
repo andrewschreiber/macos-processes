@@ -1,0 +1,29 @@
+{
+ "slug": "knowledge-agent",
+ "pairs": [
+  [
+   "Probably manages the logged-in user's store of device and app activity for Apple's CoreDuet framework, and helps suggest people for apps such as FaceTime, Calendar and Reminders.",
+   "Probably manages the user's device and app activity for Apple's CoreDuet framework, and helps suggest people for FaceTime, Calendar and Reminders."
+  ],
+  [
+   "It is a launchd agent that starts at load and runs as the logged-in user. Its Mach services cover CoreDuet knowledge and people data, plus suggestion requests for FaceTime, calendar and reminder interactions. It links the CoreDuetSync and PeopleSuggester frameworks and holds entitlements for contacts, Screen Time, Biome and the CoreDuet knowledge store. No Apple description of the process was found, so its exact duties are inferred from these facts.",
+   "This launchd agent starts at load, links the CoreDuetSync and PeopleSuggester frameworks, and holds entitlements for contacts, Screen Time, Biome and the CoreDuet knowledge store. No Apple description was found, so its exact duties are inferred from these facts and its Mach services."
+  ],
+  [
+   "Its entitlements allow Apple push notifications, CloudKit (iCloud) and CompanionLink. Together with the CoreDuetSync framework and a sync push service, this suggests it syncs activity data between a user's devices. No source confirms its actual connections.",
+   "Entitlements for Apple push notifications, CloudKit (iCloud) and CompanionLink, plus a sync push service, suggest it syncs activity data between a user's devices. No source confirms its actual connections."
+  ],
+  [
+   "Suggestions of people for FaceTime, calendar events and reminders would probably be missing or out of date, because this job provides those suggestion services.",
+   "Suggestions of people for FaceTime, calendar events and reminders would probably be missing or out of date."
+  ],
+  [
+   "User activity database, described for macOS 10.13. Its link to this process is inferred from the CoreDuet entitlements; the source does not name a process.",
+   "User activity database, described for macOS 10.13. The link to this process is inferred from the CoreDuet entitlements, not named in the source."
+  ],
+  [
+   "One user's system report on macOS 13.4 with repeated high CPU events for this process. It gives no cause or fix.",
+   "One user's macOS 13.4 system report with repeated high CPU events for this process, without cause or fix."
+  ]
+ ]
+}

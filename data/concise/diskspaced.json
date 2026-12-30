@@ -1,0 +1,29 @@
+{
+ "slug": "diskspaced",
+ "pairs": [
+  [
+   "Checks free disk space and shows the notifications that warn you when your disk is almost full or full.",
+   "Checks free disk space and shows the notifications that your disk is almost full or full."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user, inside the app sandbox. It is part of Apple's private StorageManagement framework and has a private Notification Center entitlement. Help output that a user posted in the macOS Sierra era listed limits for disk size, free space and purgeable space. It also listed an option to check all volumes, which was off by default.",
+   "A launchd agent in Apple's private StorageManagement framework, it runs as the logged-in user in the app sandbox, with a private Notification Center entitlement. Help output a user posted in the macOS Sierra era listed limits for disk size, free space and purgeable space, and an option, off by default, to check all volumes."
+  ],
+  [
+   "Users have linked it to disk warnings since macOS Sierra, and one posted log output from it dated August 2017. On Mojave, users reported warnings every few seconds or minutes. One said 10.14.1 seemed to fix this.",
+   "Users have linked it to disk warnings since macOS Sierra; one posted its log output from August 2017. On Mojave, users reported warnings every few seconds or minutes, which one said 10.14.1 seemed to fix."
+  ],
+  [
+   "If the warning repeats on a small disk, users lowered its limit to 10 GB with: defaults write com.apple.diskspaced minFreeSpace 10. The agent reads this only when it starts.",
+   "If the warning repeats on a small disk, users lowered its limit to 10 GB with: defaults write com.apple.diskspaced minFreeSpace 10. The agent reads this only at startup."
+  ],
+  [
+   "You get less warning before the disk fills up. The key is not documented by Apple. The advice is from the Sierra era, another user believed the key was already gone, and we found no test on current macOS.",
+   "Less warning before the disk fills up. The key is undocumented by Apple, the advice is from the Sierra era, another user believed the key was already gone, and we found no test on current macOS."
+  ],
+  [
+   "The almost full disk notification may stop, as a user reported on Sierra. Another saw no effect on Mojave.",
+   "The almost full notification may stop, as a user reported on Sierra; another saw no effect on Mojave."
+  ]
+ ]
+}

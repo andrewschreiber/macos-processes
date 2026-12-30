@@ -1,0 +1,30 @@
+{
+ "slug": "familynotificationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably shows Family Sharing notifications on the Mac for the logged-in user, on behalf of Apple's private family frameworks.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent inside Apple's private FamilyNotification framework and runs as the logged-in user. It offers one Mach service to other processes and a second one registered as the notification delegate for com.apple.familynotifications. It links the FamilyCircle and UserNotifications frameworks and holds a private Family Circle entitlement. No Apple description was found, so its exact duties are inferred from these facts.",
+ "features": [
+  "Family Sharing",
+  "Notifications"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Family Sharing notifications would probably not appear on this Mac, or would not respond when clicked.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

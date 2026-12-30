@@ -1,0 +1,74 @@
+{
+ "slug": "osduihelper",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "On macOS 15 and earlier, the built-in volume and brightness overlays do not appear. A developer killed the process for this reason, to show his own overlays.",
+   "url": "https://developer.apple.com/forums/thread/804054",
+   "verdict": "supported",
+   "why": "The poster says that until Sequoia they killed OSDUIHelper, which displays the default volume and brightness HUDs, and replaced it with their app's own HUDs.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 1,
+   "basis": "inferred",
+   "claim": "Third-party tools that ask this helper to draw the square overlay probably cannot show it.",
+   "url": "https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md",
+   "verdict": "supported",
+   "why": "The README says the tool shows its square bezel HUD through com.apple.OSDUIHelper. The claim builds on that fact and is worded as an inference with 'probably'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What is the new name of the OSDUIHelper process on macOS Tahoe?\" (2025-10) is about this process (score 2/2). An Apple engineer explains why apps should not kill this process or rely on its name or behavior. Quote: Till Sequoia I used to kill the OSDUIHelper process (which displays the default macOS Volume and Brightness control HUDs)",
+   "url": "https://developer.apple.com/forums/thread/804054",
+   "verdict": "supported",
+   "why": "Title, October 2025 date and quote match. An Apple DTS engineer replies that killing system processes is unsupported and that their name, location and behavior are implementation details.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"How to hide or replace the volume and brightness pop-up on a Mac (2026)\" (2026-11-03) is about this process (score 1/2). Compares replacement overlay apps and explains why pausing this helper no longer hides the macOS 26 pop-up. Quote: the volume pop-up is drawn by Control Center rather than by the old OSDUIHelper process",
+   "url": "https://egemertbalcik.com/notes/replace-volume-brightness-hud-mac/",
+   "verdict": "supported",
+   "why": "Title, date (last updated 3 November 2026) and quote match. The page compares ten replacement apps and says that pausing OSDUIHelper no longer hides the Tahoe volume pop-up.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"mac-hardware-volume-control README\" (null) is about this process (score 1/2). Describes how a tool still uses this helper on recent macOS, and why it cannot show the newer banner. Quote: Uses the native com.apple.OSDUIHelper square bezel HUD.",
+   "url": "https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md",
+   "verdict": "supported",
+   "why": "The README's limitations section says the app uses the native com.apple.OSDUIHelper square bezel HUD, and that the Liquid Glass banner is entitlement-gated and ignores its calls.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

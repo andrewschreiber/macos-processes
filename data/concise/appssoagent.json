@@ -1,0 +1,89 @@
+{
+ "slug": "appssoagent",
+ "pairs": [
+  [
+   "Runs single sign-on extensions for the logged-in user and handles Platform SSO registration, which links a Mac account to a work or school identity provider.",
+   "Runs single sign-on extensions for the logged-in user and registers Platform SSO, which links a Mac account to a work or school identity provider."
+  ],
+  [
+   "Published logs show it loading SSO extensions, such as the one in Microsoft Company Portal, and passing authorization requests to them. Developers also see it post the Platform SSO registration notifications. It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.login, runs it as _securityagent with a Platform SSO login service. Microsoft says it and a companion process, AppSSODaemon, both update the Platform SSO device configuration.",
+   "It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.login, runs it as _securityagent with a Platform SSO login service. Microsoft says it and a companion process, AppSSODaemon, both update the Platform SSO device configuration."
+  ],
+  [
+   "Apple lists the Extensible SSO payload for macOS 10.15 and later, and Platform SSO for macOS 13 and later. Platform SSO status in System Settings needs macOS 14. No source found says when AppSSOAgent itself first appeared.",
+   "Apple lists Extensible SSO for macOS 10.15 and later, Platform SSO for macOS 13 and later; its status in System Settings needs macOS 14. No source found says when AppSSOAgent first appeared."
+  ],
+  [
+   "On a Mac with Platform SSO, run app-sso platform -s in Terminal to see the current state. On macOS 15.0 to 15.2, repeated registration prompts with the log error \\\"Error deserializing device config\\\" point to a known bug, not normal work.",
+   "With Platform SSO, run app-sso platform -s in Terminal to see the current state. On macOS 15.0 to 15.2, repeated registration prompts with the log error \\\"Error deserializing device config\\\" point to a known bug."
+  ],
+  [
+   "It has the network client entitlement. Platform SSO as a whole contacts the organization's identity provider for registration and sign-in. Sources do not say which connections come from this process itself.",
+   "It has the network client entitlement. Platform SSO contacts the organization's identity provider for registration and sign-in, but sources do not say which connections come from this process."
+  ],
+  [
+   "An app or website sign-in is handed to an SSO extension. Logs show the agent starting and finishing the authorization request.",
+   "An app or website sign-in is handed to an SSO extension, as logs show."
+  ],
+  [
+   "Platform SSO registration is incomplete. A developer saw repeated registration cycles and duplicate notifications from the agent.",
+   "Platform SSO registration is incomplete; a developer saw repeated registration cycles and duplicate notifications."
+  ],
+  [
+   "For unexpected registration prompts on macOS 15, update to macOS 15.3 or later. Microsoft says Apple confirmed the fix is in 15.3.",
+   "For unexpected registration prompts on macOS 15, update to 15.3 or later, where Microsoft says Apple confirmed the fix."
+  ],
+  [
+   "The prompts may continue on 15.3 or later. Microsoft then says to contact Apple support and share the logs.",
+   "The prompts may continue; Microsoft then says to contact Apple support and share the logs."
+  ],
+  [
+   "On macOS 14, repair the device registration: System Settings > Users & Groups, click Edit next to Network Account Server, then click Repair.",
+   "On macOS 14, repair the device registration: in System Settings > Users & Groups, click Edit next to Network Account Server, then Repair."
+  ],
+  [
+   "You go through device registration again, so you need working organization credentials and a connection to the identity provider.",
+   "Requires registering again, with working organization credentials and a connection to the identity provider."
+  ],
+  [
+   "Ending the agent may interrupt a sign-in or token refresh in progress. Microsoft notes the reset does not always work.",
+   "May interrupt a sign-in or token refresh; Microsoft notes the reset does not always work."
+  ],
+  [
+   "Platform SSO registration, its notifications and its repair would probably stop working.",
+   "Platform SSO registration, notifications and repair would probably stop working."
+  ],
+  [
+   "Configures an app extension that performs single sign-on. On macOS it requires user-approved MDM.",
+   "Configures an SSO app extension; on macOS it requires user-approved MDM."
+  ],
+  [
+   "Dictionary in the com.apple.extensiblesso payload that configures Platform SSO. It requires Type to be set to Redirect.",
+   "Configures Platform SSO within the com.apple.extensiblesso payload; requires Type set to Redirect."
+  ],
+  [
+   "Gives the full log error for the macOS 15 bug, domains to exempt from TLS inspection, and log capture steps.",
+   "Gives the full macOS 15 log error, domains to exempt from TLS inspection, and log capture steps."
+  ],
+  [
+   "Shows real AppSSOAgent log lines for registration, extension loading and authorization, useful for comparing with your own logs.",
+   "Shows real AppSSOAgent log lines for registration, extension loading and authorization to compare with your own."
+  ],
+  [
+   "A developer describes the agent's repeated registration cycles and asks whether they are expected.",
+   "A developer asks whether the agent's repeated registration cycles are expected."
+  ],
+  [
+   "Shows an AppSSOAgent authorization log from macOS 27. Apple staff pointed a duplicate thread here.",
+   "Shows a macOS 27 authorization log; Apple staff pointed a duplicate thread here."
+  ],
+  [
+   "Covers network checks and TLS inspection problems that stop the SSO extension from working.",
+   "Covers network checks and TLS inspection problems that stop the SSO extension."
+  ],
+  [
+   "Reports login needing many Return presses on Macs where the agent or daemon was not invoked.",
+   "Reports login needing many Return presses when the agent or daemon was not invoked."
+  ]
+ ]
+}

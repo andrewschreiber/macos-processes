@@ -1,0 +1,33 @@
+{
+ "slug": "wifivelocityd",
+ "pairs": [
+  [
+   "Background helper for Apple's WiFiVelocity framework. It performs actions for that framework that need system-level access.",
+   "Background helper that performs actions needing system-level access for Apple's WiFiVelocity framework."
+  ],
+  [
+   "It is a launchd daemon that runs as root and takes requests from other processes over XPC. Its entitlements cover Wi-Fi management, live Wi-Fi scans, Wi-Fi log capture, sysdiagnose and network symptom data, so its work is probably Wi-Fi diagnostics. A security researcher reported in 2021 that sysdiagnose and the Wi-Fi diagnostics app trigger it, and that macOS also starts it periodically to test Wi-Fi. Apple's man page does not say which apps use it.",
+   "This launchd daemon runs as root, takes requests over XPC, and is probably for Wi-Fi diagnostics, as its entitlements cover Wi-Fi management, live scans, log capture, sysdiagnose and network symptom data. A security researcher reported in 2021 that the Wi-Fi diagnostics app also triggers it and that macOS starts it periodically to test Wi-Fi; Apple's man page does not say which apps use it."
+  ],
+  [
+   "A user on macOS Ventura reported that it called traceroute against captive.apple.com, a host Apple devices use for connectivity checks. Its entitlements allow both outgoing and incoming connections. No Apple page found lists its connections.",
+   "A user on macOS Ventura reported that it called traceroute against captive.apple.com, Apple's connectivity check host. Its entitlements allow outgoing and incoming connections, but no Apple page found lists them."
+  ],
+  [
+   "A sysdiagnose is being collected. A security researcher reported in 2021 that sysdiagnose runs this daemon to test Wi-Fi.",
+   "A sysdiagnose is being collected, which runs this daemon to test Wi-Fi, a security researcher reported in 2021."
+  ],
+  [
+   "Network tests are running. A Mac user on macOS Ventura reported seeing it call traceroute against captive.apple.com.",
+   "Network tests are running, such as the traceroute one macOS Ventura user reported."
+  ],
+  [
+   "Wi-Fi tests and Wi-Fi data in diagnostic reports are probably incomplete, because the WiFiVelocity framework relies on this daemon for actions that need system access.",
+   "Wi-Fi tests and Wi-Fi data in diagnostic reports are probably incomplete."
+  ],
+  [
+   "A user's report of the daemon calling traceroute on macOS Ventura, useful if you saw the same in telemetry.",
+   "A user's report of the daemon calling traceroute on macOS Ventura."
+  ]
+ ]
+}

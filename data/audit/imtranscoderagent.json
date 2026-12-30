@@ -1,0 +1,74 @@
+{
+ "slug": "imtranscoderagent",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2021-30860, CoreGraphics, Processing a maliciously crafted PDF may lead to arbitrary code execution. Apple was aware of a report of active exploitation. Citizen Lab tied the exploit files to IMTranscoderAgent crashes on a phone., fixed in macOS Big Sur 11.6, names-component",
+   "url": "https://support.apple.com/en-us/103147",
+   "verdict": "supported",
+   "why": "Apple's macOS Big Sur 11.6 page lists CVE-2021-30860 under CoreGraphics with the same PDF impact, the note on reported active exploitation, and credit to The Citizen Lab. The page does not name IMTranscoderAgent. The crash sentence is backed by the Citizen Lab report cited in claim 3, not by this page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"A deep dive into an NSO zero-click iMessage exploit\" (2021-12-15) is about this process (score 1/2). Explains what the process did with received GIF files on iOS and how Apple changed it. Quote: completely removed the GIF code path from IMTranscoderAgent starting in iOS 15.0",
+   "url": "https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html",
+   "verdict": "supported",
+   "why": "The post, dated December 15, 2021, says iMessage handled received .gif files in the IMTranscoderAgent process outside BlastDoor. It also says Apple limited ImageIO formats in iOS 14.8.1 and removed the GIF code path in iOS 15.0. The quote matches.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild\" (2021-09-13) is about this process (score 1/2). Original report linking crashes of this process to malicious attachments, with the affected Mac versions. Quote: Each copy of this file caused an IMTranscoderAgent crash on the device.",
+   "url": "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
+   "verdict": "supported",
+   "why": "The September 13, 2021 report contains the exact quote about IMTranscoderAgent crashes and lists the affected Mac versions: before Big Sur 11.6, and Catalina without Security Update 2021-005. The process is named only once, but its crashes are key evidence in the report.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Messages MCP reports send timestamp for JPEG that fails with iMessage error 34\" (2026-11-09) is about this process (score 1/2). Logs from macOS 27.2 show the process failing to open an image that another tool passed to Messages. Quote: IMTranscoderAgent: can't open",
+   "url": "https://github.com/openai/codex/issues/60415",
+   "verdict": "overstated",
+   "why": "The quote, date and macOS 27.2 are correct, but the process appears in a single log line. The issue is about a Codex Messages tool reporting success for a failed send, so the page only mentions the process. The log also says the file did not exist.",
+   "fix": "Bug report about a failed Messages send on macOS 27.2. One log line shows the process could not open a missing image.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"FORCEDENTRY: Sandbox Escape\" (2022-03-31) is about this process (score 1/2). Background on the process's sandbox on iOS and how attackers got out of it. Quote: The attackers have escaped the IMTranscoderAgent sandbox",
+   "url": "https://projectzero.google/2022/03/forcedentry-sandbox-escape.html",
+   "verdict": "supported",
+   "why": "The March 31, 2022 post explains how the exploit left the IMTranscoderAgent sandbox on iOS, including the CommCenter service reachable from it. The quote is in the closing section.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

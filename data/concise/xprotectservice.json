@@ -1,0 +1,85 @@
+{
+ "slug": "xprotectservice",
+ "pairs": [
+  [
+   "Scans apps and other code for known malware with Apple's XProtect YARA rules, and returns the result to syspolicyd during Gatekeeper checks.",
+   "Scans apps and other code for known malware with Apple's XProtect YARA rules and reports to syspolicyd during Gatekeeper checks."
+  ],
+  [
+   "It is an XPC service inside Apple's private XprotectFramework, and it links the yara framework. Published logs from Ventura and Sequoia show it running a \"direct malware and dylib scan\" on launched code, with the results then logged by syspolicyd. Apple says XProtect checks an app at first launch, after the app changes on disk, and when XProtect signatures update. This is the on-demand scanner, separate from XProtect Remediator, which runs scheduled background scans.",
+   "This on-demand XPC service in Apple's private XprotectFramework links the yara framework and is separate from XProtect Remediator, which runs scheduled background scans. Ventura and Sequoia logs show it running a \"direct malware and dylib scan\" on launched code, with syspolicyd then logging the results."
+  ],
+  [
+   "Before Catalina, XProtect ran only in Gatekeeper first-run checks. Catalina widened the checks. Sequoia moved the rules used for scans to /var/protected/xprotect. In tests, Tahoe 26.0 skipped the reported XProtect scan when a notarized app first ran in quarantine.",
+   "Before Catalina, which widened the checks, XProtect ran only in Gatekeeper first-run checks. Sequoia moved the scan rules to /var/protected/xprotect. In tests, Tahoe 26.0 skipped the reported XProtect scan when a notarized app first ran in quarantine."
+  ],
+  [
+   "Expect activity around a first launch, an app update or a signature update. In one test on Sequoia 15.7, the XProtect scan of a quarantined app took 5.33 seconds. A scan of a translocated app took 0.15 seconds.",
+   "Expect activity around a first launch, an app update or a signature update. In one Sequoia 15.7 test, scanning a quarantined app took 5.33 seconds and a translocated app 0.15 seconds."
+  ],
+  [
+   "An app is launched for the first time, or has changed on disk since the last check.",
+   "An app is launched for the first time or has changed on disk since the last check."
+  ],
+  [
+   "Apple has updated the XProtect signatures, so apps are checked again.",
+   "Apple has updated the XProtect signatures, so apps are rechecked."
+  ],
+  [
+   "The rule set has grown. One comparison found a 147 KB rules file in a Ventura test and a 947 KB file in a Sequoia test, with a longer scan in Sequoia.",
+   "The rule set has grown: one comparison found 147 KB of rules in a Ventura test and 947 KB in a Sequoia test, with a longer scan in Sequoia."
+  ],
+  [
+   "If one large app is slow to open, launch it early in each session so that the security checks finish before you need it.",
+   "If a large app opens slowly, launch it early in each session so the security checks finish before you need it."
+  ],
+  [
+   "Low. It moves the delay and does not remove it. The source describes slow launches in general, not this process by name.",
+   "Low; it only moves the delay. The source describes slow launches in general, not this process."
+  ],
+  [
+   "For developers whose app hangs when it runs AppleScript on a background thread: run a trivial NSAppleScript on the main thread at app start.",
+   "For developers whose app hangs running AppleScript on a background thread: run a trivial NSAppleScript on the main thread at app start."
+  ],
+  [
+   "Needs a code change and testing. An Apple engineer offered it as a possible workaround for an XprotectFramework bug, not as a fix for this service.",
+   "Needs a code change and testing. An Apple engineer offered it as a possible workaround for an XprotectFramework bug, not a fix for this service."
+  ],
+  [
+   "Probably the on-demand XProtect malware check of apps at launch, including the results that syspolicyd uses for Gatekeeper.",
+   "Probably the on-demand XProtect malware check at app launch, including the results syspolicyd uses for Gatekeeper."
+  ],
+  [
+   "The copy of the XProtect data used for scans since Sequoia. A com.apple.xprotect log entry shows the path of its XProtect.yara rules file.",
+   "The XProtect data used for scans since Sequoia. A com.apple.xprotect log entry shows the path of its XProtect.yara file."
+  ],
+  [
+   "The original location of the XProtect data, updated by softwareupdated.",
+   "The original XProtect data location, updated by softwareupdated."
+  ],
+  [
+   "If false, Gatekeeper does not prompt the user to upload blocked malware to Apple. It does not turn scanning off. Listed as available in macOS 15 and later.",
+   "If false, Gatekeeper does not prompt the user to upload blocked malware to Apple; scanning stays on. Listed for macOS 15 and later."
+  ],
+  [
+   "Log extracts with timings show this service at work in Ventura and Sequoia.",
+   "Timed log extracts show this service in Ventura and Sequoia."
+  ],
+  [
+   "An Apple engineer explains a hang in XprotectFramework and suggests a workaround for developers.",
+   "An Apple engineer explains an XprotectFramework hang and suggests a developer workaround."
+  ],
+  [
+   "Tests on Tahoe 26.6 show what the spctl command and profiles still change.",
+   "Tahoe 26.6 tests show what spctl and profiles still change."
+  ],
+  [
+   "Explains the two copies of the rules, how each is updated, and why versions can differ.",
+   "Explains the two rule copies, how each is updated, and why versions can differ."
+  ],
+  [
+   "A plain overview for users who see it in Activity Monitor, with reader comments.",
+   "A plain overview for Activity Monitor users, with reader comments."
+  ]
+ ]
+}

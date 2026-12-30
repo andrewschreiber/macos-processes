@@ -1,0 +1,96 @@
+{
+ "slug": "reversetemplated",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Analyzes content that suggestd passes to it, to help detect events for the Found in Apps feature.",
+ "summary_basis": "documented",
+ "role": "It is a helper to suggestd, not an app that you open. launchd runs it as an agent for the logged-in user, under the job com.apple.reversetemplated. The program is part of Apple's private CoreSuggestions framework.",
+ "features": [
+  "Siri Suggestions in Calendar",
+  "Events Found in Apps"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably a large amount of new content for suggestd to pass on for event detection. No source found confirms a specific trigger for the high CPU use that users report.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Turn off Show Siri Suggestions in application for Calendar in System Settings. This may reduce its event work, but Apple does not say that it stops this process.",
+   "risk": "Apple says unconfirmed event suggestions are deleted and the Siri Suggestions calendar is hidden.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/guide/calendar/iclc121e66ee/mac"
+  }
+ ],
+ "setting": "System Settings > Siri > Siri Suggestions & Privacy > Calendar > Show Siri Suggestions in application. This turns off suggested events in Calendar. Apple does not say that it stops the process.",
+ "breaks": [
+  {
+   "what": "Detection of events in app content, and so some suggested events in Calendar, would probably stop or become less complete.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. No source found says what it connects to or why.",
+ "mdm": [],
+ "history": "Its man page is dated June 26, 2017. A copy from macOS Mojave has the same description as the one in macOS 27.3.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://discussions.apple.com/thread/253981483",
+   "title": "\"reversetemplated\" won't stop running",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user reports very high CPU use with no obvious app that triggers it.",
+   "quote": "\"reversetemplated\" won't stop running",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/254587053",
+   "title": "reversetemplated occupying CPU on Macbook…",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Another user report of high CPU use, on a MacBook.",
+   "quote": "reversetemplated occupying CPU on Macbook",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/250082967",
+   "title": "what's the 'reversedtemplate' process ?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user reports more than 2 GB of memory use. A reply corrects the name and quotes the man page.",
+   "quote": "what's the 'reversedtemplate' process ?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/7887388",
+   "title": "Reversetemplated process quits",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "An older thread about the process quitting, not about high CPU use.",
+   "quote": "Reversetemplated process quits",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

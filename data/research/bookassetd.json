@@ -1,0 +1,80 @@
+{
+ "slug": "bookassetd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background agent that downloads Apple Books purchases and manages the book files for the Books app.",
+ "summary_basis": "inferred",
+ "role": "It runs as the logged-in user and offers the Mach service com.apple.ibooks.BLService. Its entitlements cover media downloads, in-app payments, Apple Accounts and iCloud containers, which fits store purchases and downloads. It also registers a push service, a notification service for the Books app, and a cache cleanup service. A security researcher who studied the iOS version described it as managing the download and handling of iBooks on the device.",
+ "features": [
+  "Apple Books app",
+  "Book Store purchases and downloads",
+  "Audiobooks in Books",
+  "Automatic download of new book purchases"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when books or audiobooks download, including purchases made on other devices if automatic downloads are on.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably when macOS runs low on space and asks it to free Books cache, since it registers a cache_delete service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If it seems to download books you did not ask for on this Mac, open Books > Settings > General and turn off \"Download new purchases automatically\".",
+   "risk": "Books bought on your other devices no longer arrive on this Mac by themselves. You must download them by hand.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/en-my/guide/books/ibks888f2d84/mac"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On iOS, a developer reported that with the service disabled, opening a local EPUB in Apple Books failed with an invalidated XPC connection. The same test on macOS was not found.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/2015"
+  },
+  {
+   "what": "Probably book and audiobook downloads in the Books app.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Probably connects to Apple's store and download servers for books and audiobooks, and to Apple's push service. It links AssetCacheServices, so it may also use a content cache on the local network. This is inferred from its entitlements, frameworks and Mach services.",
+ "mdm": [
+  {
+   "key": "allowBookstore",
+   "effect": "If false, removes the Book Store tab from the Books app. Listed for macOS 15.0 and later. Apple does not say that it stops bookassetd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "allowBookstoreErotica",
+   "effect": "If false, prevents download of Apple Books media tagged as erotica. Listed for macOS 15.0 and later. Apple does not name bookassetd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "In November 2025 a researcher described a sandbox escape that used the iOS version of bookassetd, on iOS 26.2 beta 1 and earlier. The post does not list macOS as affected.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/tiann/iDroid/pull/2015",
+   "title": "fwprep: keep com.apple.bookassetd on demand for Apple Books",
+   "site": "GitHub",
+   "date": "2026-12-14",
+   "adds": "Shows what fails in Books on iOS 27 when this service is disabled, and that it can start on demand.",
+   "quote": "Apple Books depends on com.apple.bookassetd's Mach service",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

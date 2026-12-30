@@ -1,0 +1,35 @@
+{
+ "slug": "inputanalyticsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowDiagnosticSubmission (com.apple.applicationaccess): If false, the Mac does not automatically submit diagnostic reports to Apple. Apple's text does not name this process or say that local collection stops.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The entry says that if false, the system prevents the device from automatically submitting diagnostic reports to Apple. macOS support starts at 10.13. The entry does not mention local collection, and inputanalyticsd was not found in the file.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"inputanalyticsd(8)\" (2023-11-08) is about this process (score 2/2). Web copy of Apple's man page, for readers without a Mac at hand. Quote: collects diagnostics and usage data on user input locally for users that have opted in",
+   "url": "https://manp.gs/mac/8/inputanalyticsd",
+   "verdict": "supported",
+   "why": "The page is the inputanalyticsd(8) man page, dated November 8, 2023. Its DESCRIPTION contains the quoted phrase word for word.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

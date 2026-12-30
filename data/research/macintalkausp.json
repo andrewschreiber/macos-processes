@@ -1,0 +1,109 @@
+{
+ "slug": "macintalkausp",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the speech extension that supplies Apple's MacinTalk text-to-speech voices, such as Fred, to macOS and turns text into audio for them.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension that links Apple's MacinTalk framework and carries an entitlement named for system voice providers. Apple documents a type of speech extension that receives text and a voice, then returns audio buffers. The system scans such extensions for voices and offers them to apps and to features like VoiceOver. No Apple page found describes this process by name.",
+ "features": [
+  "Read & Speak (Accessibility settings)",
+  "VoiceOver",
+  "System voice",
+  "Apps that read text aloud"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when an app or accessibility feature speaks text with a MacinTalk voice.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "Probably when the system or an app loads the list of available voices. Apple says the system scans speech extensions for their voices.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/documentation/avfaudio/avspeechsynthesisprovideraudiounit.md"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For repeated crashes of MacinTalkAUSP together with MauiAUSP and axassetsd, a user on macOS 14.5 removed ~/Library/Preferences/com.apple.SpeakSelection.plist. Move the file to another folder so you can put it back.",
+   "risk": "Saved Speak Selection preferences are probably lost. The reports date from macOS 14 and 15, and no Apple confirmation was found.",
+   "basis": "reported",
+   "source_url": "https://mastodon.social/@davewoodx/112571421141601149"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "MacinTalk voices would probably be missing or silent in apps and accessibility features. Voices from other speech extensions should not depend on it.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.SpeakSelection.plist",
+   "note": "Speak Selection preferences, not this process's own data. Users linked a bad copy to crashes of the speech extensions.",
+   "source_url": "https://mastodon.social/@davewoodx/112571421141601149"
+  }
+ ],
+ "network": "Probably none. Apple says network access is not allowed in speech synthesizer extensions, and this sandboxed process has no network entitlement in its list.",
+ "mdm": [],
+ "history": "The process is named in user crash reports from macOS 14.5. The MacinTalk voices are much older: Wikipedia lists Fred, Albert and Zarvox under MacinTalk 3 and says these voices are still in macOS.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mastodon.social/@davewoodx/112571421141601149",
+   "title": "Dave Wood: PSA: If your Mac is constantly crashing",
+   "site": "mastodon.social",
+   "date": null,
+   "adds": "Short report that ties the crashes to one preference file after the macOS 14.5 upgrade.",
+   "quote": "PSA: If your Mac is constantly crashing, giving you crash reports for: axassetsd, MauiAUSP, MacinTalkAUSP",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255655882",
+   "title": "TextToSpeech crashing Safari?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Browser crashes on macOS 14.5 with a crash report that points to loading the voice list.",
+   "quote": "The crash occurred during the process of loading voices for the speech synthesis framework, specifically in the -[BabelFish allVoices] method.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/255684326",
+   "title": "text to speech api calls crashing in system",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Shows the process name appearing in Console when Chrome crashes on text-to-speech calls.",
+   "quote": "When Chrome dies, the process name in the console variously says \"AccessibilitySettingsExtension\", \"MauiAUSP\", or \"MacinTalkAUSP\".",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/zotero/zotero/pull/6071",
+   "title": "Read Aloud: Work around macOS 27 speech synthesis memory leak",
+   "site": "GitHub",
+   "date": "2026-10-13",
+   "adds": "Measures a macOS 27 memory leak in the sibling MauiAUSP and compares it with a MacinTalk voice.",
+   "quote": "Fred (MacinTalk) ~3 MB",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

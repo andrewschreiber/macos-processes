@@ -1,0 +1,29 @@
+{
+ "slug": "journalwidgetssecure",
+ "pairs": [
+  [
+   "Probably supplies widgets for Apple's Journal app. It is an extension inside Journal.app that uses the WidgetKit framework.",
+   "Probably supplies widgets for Apple's Journal app, as a WidgetKit extension inside Journal.app."
+  ],
+  [
+   "This entry is based on the file's path, entitlements and linked frameworks, because no page that describes the process was found. It runs in the App Sandbox and has application group entitlements, which let apps and extensions share data. It also has a default data protection entitlement and links MobileKeyBag, so its work may depend on whether protected data is available. What separates it from any other Journal widget extension is not known.",
+   "No page describing the process was found, so this entry rests on its path, entitlements (App Sandbox, application groups, default data protection) and linked frameworks. It links MobileKeyBag, so its work may depend on whether protected data is available, and what separates it from any other Journal widget extension is not known."
+  ],
+  [
+   "The Journal app came to the Mac with macOS 26 Tahoe. No source found says when this extension was added.",
+   "Journal came to the Mac with macOS 26 Tahoe; no source found says when this extension was added."
+  ],
+  [
+   "If you have a Journal widget on the desktop, Control-click the desktop, choose Edit Widgets, then click the Remove button on that widget. In Notification Center, Control-click the widget and choose Remove Widget.",
+   "Control-click the desktop, choose Edit Widgets, then click the Remove button on the Journal widget. In Notification Center, Control-click the widget and choose Remove Widget."
+  ],
+  [
+   "You lose that widget until you add it again. Apple documents the removal steps, but no source confirms that they stop this process.",
+   "You lose the widget until you add it again. Apple documents the steps, but no source confirms they stop this process."
+  ],
+  [
+   "Journal widgets would probably stop updating or show no content.",
+   "Journal widgets would probably stop updating or appear empty."
+  ]
+ ]
+}

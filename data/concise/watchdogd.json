@@ -1,0 +1,73 @@
+{
+ "slug": "watchdogd",
+ "pairs": [
+  [
+   "Checks that macOS stays healthy and responsive. If the system hangs, it tries corrective action and may force a kernel panic so the Mac can restart.",
+   "Checks that macOS stays responsive. If the system hangs, it tries corrective action and may force a kernel panic to restart."
+  ],
+  [
+   "watchdogd works together with a kernel extension, the Watchdog KEXT. An Apple engineer explains that certain critical daemons must check in regularly to prove that user space still responds. If check-ins stop, the watchdog panics the kernel to clear the hang and collect diagnostic data. The panic message names the daemon that failed to check in, such as WindowServer, logd or watchdogd itself.",
+   "It works with the Watchdog KEXT, and an Apple engineer explains that certain critical daemons must check in regularly to prove user space responds. If check-ins stop, the panic clears the hang, collects diagnostic data and names the silent daemon, such as WindowServer, logd or watchdogd itself."
+  ],
+  [
+   "A man page dated November 2013 already describes watchdogd as part of the watchdog infrastructure that triggers a reboot when the kernel or user space is stuck. The current man page, dated November 2018, adds that it attempts corrective action before a possible panic.",
+   "A November 2013 man page already describes watchdogd as triggering a reboot when the kernel or user space is stuck. The current one, dated November 2018, adds corrective action before a possible panic."
+  ],
+  [
+   "It is normal for watchdogd to run all the time, because launchd keeps it alive. Its name in a panic report does not make it the culprit. Apple's engineer says such panics come from a disruption in user space, not from a specific kernel problem.",
+   "It runs all the time because launchd keeps it alive. Its name in a panic report does not make it the culprit: Apple's engineer says such panics come from a disruption in user space, not a specific kernel problem."
+  ],
+  [
+   "Read the first line of the panic report. The name after \"no checkins from\" or \"no successful checkins from\" is the daemon that stopped responding. Investigate that one first.",
+   "In the first line of the panic report, find the name after \"no checkins from\" or \"no successful checkins from\" and investigate that daemon first."
+  ],
+  [
+   "None, this only reads a report. If the name is watchdogd itself, Apple's engineer says it is not much of a hint.",
+   "None, read-only. Apple's engineer says the name watchdogd itself is not much of a hint."
+  ],
+  [
+   "If the panics come during heavy network transfers, limit bandwidth with Apple's Network Link Conditioner and see whether they stop. An Apple engineer suggested this test in one WindowServer case.",
+   "If panics come during heavy network transfers, see whether limiting bandwidth with Apple's Network Link Conditioner stops them, as an Apple engineer suggested in one WindowServer case."
+  ],
+  [
+   "Network traffic is slower while the limit is on. This is a test, not a fix.",
+   "Slower network while the limit is on. A test, not a fix."
+  ],
+  [
+   "If the panic names logd during long, heavy disk writes, look at the software doing the writes. One developer traced it to sustained writes into a large cloned APFS file.",
+   "If the panic names logd during long, heavy disk writes, check the software doing them. One developer traced it to sustained writes into a large cloned APFS file."
+  ],
+  [
+   "Pausing that software interrupts its work. The cause comes from one developer's case.",
+   "Pausing that software interrupts its work. Based on one developer's case."
+  ],
+  [
+   "The report can contain details about your Mac and its software. A fix is not guaranteed.",
+   "The report can contain details about your Mac and its software. No guaranteed fix."
+  ],
+  [
+   "macOS probably loses some or all of its automatic recovery from hangs, so a stuck system could stay stuck.",
+   "macOS probably loses some or all automatic recovery from hangs, so it could stay stuck."
+  ],
+  [
+   "An Apple engineer explains watchdog panics, why the kernel backtrace rarely helps, and how to narrow down the cause.",
+   "An Apple engineer on why the kernel backtrace rarely helps and how to narrow down the cause."
+  ],
+  [
+   "An Apple engineer explains why the kernel panics on purpose when WindowServer stops checking in.",
+   "An Apple engineer on why the kernel panics on purpose when WindowServer stops checking in."
+  ],
+  [
+   "Detailed analysis of a watchdog panic naming configd on macOS 27. The cause is not confirmed by Apple.",
+   "Analysis of a watchdog panic naming configd on macOS 27; cause not confirmed by Apple."
+  ],
+  [
+   "For VM builders: log lines that show why watchdogd does not stay loaded in a macOS guest.",
+   "For VM builders: log lines showing why watchdogd does not stay loaded in a macOS guest."
+  ],
+  [
+   "An older developer discussion of how watchdogd relates to the kernel watchdog timer and the earlier watchdogtimerd.",
+   "Older developer discussion of watchdogd, the kernel watchdog timer and the earlier watchdogtimerd."
+  ]
+ ]
+}

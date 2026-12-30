@@ -1,0 +1,74 @@
+{
+ "slug": "accountsubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.account.exchange: Declaration that configures an Exchange account, on macOS 13 and later. The link to this process is inferred.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/accountexchange.md",
+   "verdict": "supported",
+   "why": "The page gives com.apple.configuration.account.exchange as the declaration type, 'to configure an Exchange account', with macOS 13.0.0 and later. The link to the process is stated as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.account.caldav: Declaration that configures a Calendar account, on macOS 13 and later. The link to this process is inferred.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/accountcaldav.md",
+   "verdict": "supported",
+   "why": "The page gives com.apple.configuration.account.caldav as the declaration type, 'to configure a Calendar account', with macOS 13.0.0 and later. The link to the process is stated as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.configuration.account.carddav: Declaration that configures a Contacts account, on macOS 13 and later. The link to this process is inferred.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/accountcarddav.md",
+   "verdict": "supported",
+   "why": "The page gives com.apple.configuration.account.carddav as the declaration type, 'to configure a Contacts account', with macOS 13.0.0 and later. The link to the process is stated as inferred.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"AccountScubcriber Process and User _ rmd\" (2022-12-17) is about this process (score 2/2). A user asks about the process and the _rmd user. A reply says both are part of macOS. Quote: AccountSubscriber is part of macOS, as is the _rmd user.",
+   "url": "https://discussions.apple.com/thread/254473419",
+   "verdict": "unreachable",
+   "why": "The thread URL returned a 301 redirect to the support.apple.com home page on two attempts (with and without a query string). The home page has nothing about AccountSubscriber or _rmd, so the quote, date and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"ios: a data-driven slim profile: measure which daemons cost a clone's settle and disable the safe ones\" (2026-11-28) is about this process (score 1/2). iOS 27.2 test measurements, not macOS. Lists it as a remotemanagementd subscriber and records its CPU time after boot. Quote: The remotemanagementd subscribers that were running: AccountSubscriber 2.0",
+   "url": "https://github.com/auto-mobile-oss/simee/issues/199",
+   "verdict": "supported",
+   "why": "The issue covers iOS 27.2 and a comment contains the quote 'The remotemanagementd subscribers that were running: AccountSubscriber 2.0', in CPU seconds. The process is one of several measured. The page tool showed the issue as opened Nov 27, 2026, with the measurements in Nov 28 and Dec 4 comments, so the listed date may be one day off.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

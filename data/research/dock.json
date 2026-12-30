@@ -1,0 +1,175 @@
+{
+ "slug": "dock",
+ "researched": "2026-12-30",
+ "model": "claude-haiku-5-5",
+ "summary": "Provides the Dock, the bar of app, folder and window icons on the desktop. It also hosts Mission Control and takes part in switching between Spaces.",
+ "summary_basis": "reported",
+ "role": "Apple's man page says only that Dock provides the Dock interface and that users should not run it manually. launchd starts it as the logged-in user and keeps it alive, so it comes back after it quits. Its job also registers services named for Spaces, full screen, the desktop picture, downloads, Launchpad and Sidecar, so its work probably goes well beyond the icon bar. Its entitlements include private access to the window system, wallpaper and screen capture.",
+ "features": [
+  "The Dock",
+  "Mission Control",
+  "Spaces (multiple desktops)",
+  "System Settings > Desktop & Dock"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If Mission Control shows graphical glitches or Spaces are assigned wrongly, run \"killall Dock\" in Terminal. The Dock and Mission Control start again on their own.",
+   "risk": "The Dock and Mission Control are gone until the process is back. One developer found that the fix was only temporary for a Spaces problem.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion"
+  },
+  {
+   "step": "If the Dock stops responding each time you connect or disconnect a display, remove network (SMB) shares from the Dock.",
+   "risk": "You lose the Dock shortcuts to those shares. This comes from one user's report, not a confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256243770"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Dock itself is not available.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Mission Control is not available, because it runs as part of the Dock.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion"
+  },
+  {
+   "what": "Switching between Spaces probably fails or does not redraw windows correctly.",
+   "basis": "inferred",
+   "source_url": "https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.dock.plist",
+   "note": "Per-user preferences. Controls which apps appear in the Dock.",
+   "source_url": "https://attack.mitre.org/techniques/T1647/"
+  },
+  {
+   "path": "/System/Library/CoreServices/Dock.app/Contents/Resources/com.apple.dockfixup.plist",
+   "note": "Apple's list of Dock changes that a macOS update can apply.",
+   "source_url": "https://support.apple.com/en-us/100755"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.dockfixup.plist",
+   "note": "Optional modified copy placed by an admin. Used when a profile sets AllowDockFixupOverride.",
+   "source_url": "https://support.apple.com/en-us/100755"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "contents-immutable (com.apple.dock)",
+   "effect": "If true, disables changes to the Dock.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.dock.yaml"
+  },
+  {
+   "key": "static-only (com.apple.dock)",
+   "effect": "If true, the Dock uses only the static-apps and static-others lists and ignores the persistent lists.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.dock.yaml"
+  },
+  {
+   "key": "AllowDockFixupOverride (com.apple.dock)",
+   "effect": "If true, uses the fixup file in /Library/Preferences for new or migrated users at login. It has no effect on existing users. Device channel only.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.dock.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-43420",
+   "component": "Dock",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/125634"
+  },
+  {
+   "id": "CVE-2025-43198",
+   "component": "Dock",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Sequoia 15.6",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/124149"
+  },
+  {
+   "id": "CVE-2025-31187",
+   "component": "Dock",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2025-30455",
+   "component": "Dock",
+   "impact": "A malicious app may be able to access private information",
+   "fixed_in": "macOS Sequoia 15.4",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/122373"
+  },
+  {
+   "id": "CVE-2024-54547",
+   "component": "Dock",
+   "impact": "An app may be able to access protected user data",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1647",
+   "relation": "abused",
+   "sentence": "For example, adversaries can add a malicious application path to the ~/Library/Preferences/com.apple.dock.plist file, which controls apps that appear in the Dock.",
+   "url": "https://attack.mitre.org/techniques/T1647/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux",
+   "title": "When the Stars Align (Redux)",
+   "site": "Jorvik Software",
+   "date": "2026-04-11",
+   "adds": "A developer's tests of how the Dock tracks Spaces on one display and on several. Apple has not confirmed the cause.",
+   "quote": "This is, in essence, a bug in macOS 16's Dock.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-us/100755",
+   "title": "Prevent changes to the Dock during macOS system updates",
+   "site": "Apple Support",
+   "date": "2023-08-25",
+   "adds": "Apple's archived steps for admins who want to keep Dock contents unchanged through macOS updates.",
+   "quote": "Your Mac has a property list file (plist) that controls what appears in your Dock.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion",
+   "title": "How to Restart Mission Control in Mac OS X",
+   "site": "OSXDaily",
+   "date": "2011-11-23",
+   "adds": "Explains why restarting the Dock also restarts Mission Control, and which glitches it can clear.",
+   "quote": "The Dock and all subprocesses will restart themselves automatically, including Mission Control.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

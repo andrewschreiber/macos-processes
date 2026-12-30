@@ -1,0 +1,41 @@
+{
+ "slug": "tznotify",
+ "pairs": [
+  [
+   "Shows the notification that updated time zone information is available and asks you to restart the Mac to apply it.",
+   "Notifies you that updated time zone information is available and asks you to restart the Mac to apply it."
+  ],
+  [
+   "The Apple Wiki says tznotify alerts the user when the Mac's current time zone is on the alert list of the time zone version being installed. A separate daemon, tzd, downloads and installs the time zone data. On this Mac, tznotify is a launchd agent that runs as the logged-in user. Its launchd job registers a user notification service for com.apple.TimeZoneUpdates.",
+   "The Apple Wiki says it alerts the user when the Mac's current time zone is on the alert list of the version being installed. On this Mac, it is a launchd agent that runs as the logged-in user and registers a user notification service for com.apple.TimeZoneUpdates."
+  ],
+  [
+   "A message that says \\\"Updated Time Zone Information Available\\\" and asks for a restart is expected after time zone rules change. MacReports says it is not caused by a virus and typically stays away after a restart until another update is released.",
+   "An \\\"Updated Time Zone Information Available\\\" message is expected after time zone rules change. MacReports says it is not caused by a virus and typically stays away after a restart until another update is released."
+  ],
+  [
+   "If the time zone message appears, connect the Mac to the internet, then restart it to install the new time zone definitions.",
+   "If the message appears, connect the Mac to the internet, then restart it to install the new time zone definitions."
+  ],
+  [
+   "A restart closes open apps. Save your work first.",
+   "Closes open apps; save your work first."
+  ],
+  [
+   "The restart prompt for new time zone data would probably not appear. The download and installation are the work of a separate daemon, tzd.",
+   "The restart prompt would probably not appear. A separate daemon, tzd, downloads and installs the data."
+  ],
+  [
+   "Holds time zone data that arrives through over-the-air updates, with one folder per version.",
+   "Holds time zone data from over-the-air updates, one folder per version."
+  ],
+  [
+   "Explains the Mac message, why time zone rules change and how to install the update.",
+   "Explains the message, why time zone rules change and how to install the update."
+  ],
+  [
+   "A recent case where a rule change in Canada triggered the prompt. Mostly about iPhone.",
+   "A recent rule change in Canada that triggered the prompt; mostly about iPhone."
+  ]
+ ]
+}

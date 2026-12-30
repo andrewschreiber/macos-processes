@@ -1,0 +1,82 @@
+{
+ "slug": "appleh13camerad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the built-in camera on Apple silicon Macs. It powers the camera on and off, processes the image, and passes video to apps.",
+ "summary_basis": "reported",
+ "role": "A developer who examined the daemon says it owns the camera's image signal processor (ISP). In a log from an M2 MacBook Air, it powers the camera on and registers \"FaceTime HD Camera\" as a CoreMediaIO device. The same developer reports that it runs a software image stage with a noise reduction model on the Neural Engine. It is a launchd daemon that runs as the _cmiodalassistants user, not as root.",
+ "features": [
+  "Built-in FaceTime HD camera",
+  "Video calls and other apps that use the built-in camera"
+ ],
+ "busy": [
+  {
+   "trigger": "An app has the built-in camera open. The daemon then runs image processing on the video, including a noise reduction model on the Neural Engine.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59"
+  }
+ ],
+ "normal": "A log from an M2 MacBook Air shows launchd start the daemon, then the camera power on and off again within seconds. A short run like this can be ordinary camera setup.",
+ "fixes": [
+  {
+   "step": "If no camera is found, quit camera apps and run in Terminal: sudo killall appleh13camerad. Then open the camera app again. launchd starts the daemon again when an app uses the camera.",
+   "risk": "Any call or recording that uses the built-in camera loses its video. This is a third-party tip, not Apple guidance, and it may not help.",
+   "basis": "reported",
+   "source_url": "https://www.howtoisolve.com/fix-camera-not-working-on-macbook-pro-air/"
+  },
+  {
+   "step": "If the picture turns soft about 3 seconds after the camera opens, one developer turned off three com.apple.coremedia preferences for the _cmiodalassistants user. The linked page has the commands and how to undo them.",
+   "risk": "Not supported by Apple. It changes the picture in every app that uses the built-in camera and adds visible noise in low light. Tested by one person on macOS 27.0.1 with an M1 Pro.",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps would probably get no video from the built-in camera, because this daemon powers it on and registers it as a camera device.",
+   "basis": "inferred",
+   "source_url": "https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowCamera (com.apple.applicationaccess)",
+   "effect": "When false, turns off use of the camera. Available on macOS 10.11 and later. Apple's entry covers the camera as a whole and does not describe the effect on this daemon.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59",
+   "title": "Disabling FaceTime HD camera post-processing on macOS",
+   "site": "GitHub Gist",
+   "date": "2026-10-19",
+   "adds": "Explains why the picture softens after a few seconds, with commands, measurements and steps to undo the change.",
+   "quote": "appleh13camerad is the daemon that owns the camera ISP.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170",
+   "title": "apple-m2-air-camera.log",
+   "site": "GitHub Gist",
+   "date": "2023-08-30",
+   "adds": "Long raw log of the daemon starting, powering the camera and registering it. Useful to compare with your own log.",
+   "quote": "appleh13camerad: PowerOnCamera : ISP_PowerOnCamera: powered on camera",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

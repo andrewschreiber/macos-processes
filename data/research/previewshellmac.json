@@ -1,0 +1,55 @@
+{
+ "slug": "previewshellmac",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The macOS agent for Xcode Previews, the feature that shows live previews of an app's interface while a developer edits code in Xcode.",
+ "summary_basis": "documented",
+ "role": "It is part of macOS, not of the Xcode app bundle, and launchd runs it as the logged-in user under the job com.apple.dt.previewsviewservice. Apple's man page says it has no configuration options and that users should not run it manually. Its entitlements let it launch and terminate other processes, so it probably manages the processes that host previews. Its widget-related entitlements (chronoservices, chrono-extension-host) suggest that it also handles widget previews.",
+ "features": [
+  "Xcode Previews",
+  "SwiftUI previews in the Xcode canvas"
+ ],
+ "busy": [
+  {
+   "trigger": "One developer saw it hold more than 10 GB of memory, even after quitting Xcode. The post gives no confirmed cause.",
+   "basis": "reported",
+   "source_url": "https://x.com/tualatrix/status/1919600701380145654"
+  },
+  {
+   "trigger": "Probably active while Xcode shows or refreshes a preview.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Xcode Previews would probably fail to load, at least for previews that run on the Mac.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "Apple's man page for it is dated January 6, 2021.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://x.com/tualatrix/status/1919600701380145654",
+   "title": "Post by 图拉鼎 (tualatrix) on PreviewShellMac memory use",
+   "site": "X",
+   "date": "2025",
+   "adds": "First-hand report, in Chinese, of very high memory use that continued after Xcode was closed.",
+   "quote": "PreviewShellMac 这个进程占了 10GB+内存",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

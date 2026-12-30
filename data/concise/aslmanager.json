@@ -1,0 +1,77 @@
+{
+ "slug": "aslmanager",
+ "pairs": [
+  [
+   "Cleans up old Apple System Log (ASL) data. It archives or deletes log files written by syslogd once they pass their age or size limits. It can also compress rotated log files.",
+   "Archives or deletes Apple System Log (ASL) files written by syslogd past their age or size limits; can compress rotated logs."
+  ],
+  [
+   "syslogd starts it automatically at various times, and root can also run it from the command line. It first checks the ASL database in /var/log/asl, then the files and directories named in /etc/asl.conf and the modules in /etc/asl. By default, the database keeps data for 7 days and is limited to 150,000,000 bytes. When the database is over its limit, the oldest files are removed first.",
+   "It first checks the database in /var/log/asl, then the files and directories named in /etc/asl.conf and the modules in /etc/asl. By default, the database keeps data for 7 days, and the oldest files are removed first when it is over its size limit."
+  ],
+  [
+   "The man page says aslmanager appeared in Mac OS X 10.6. Management of log files and ASL directories was added in OS X 10.9.",
+   "The man page says it appeared in Mac OS X 10.6 and gained management of log files and ASL directories in OS X 10.9."
+  ],
+  [
+   "syslogd starts it to process the ASL database and rotated log files. It may compress, copy or delete files during that pass.",
+   "During a pass over the ASL database and rotated log files, it may compress, copy or delete files."
+  ],
+  [
+   "Users of old Mac OS X versions reported aslmanager at about 99% CPU. No recent reports of this were found.",
+   "Users of old Mac OS X versions reported about 99% CPU; no recent reports were found."
+  ],
+  [
+   "Another process that writes very many log messages probably gives it more data to scan and remove.",
+   "Another process logging very many messages probably gives it more data to scan and remove."
+  ],
+  [
+   "Run \"sudo aslmanager -dd\" to do a dry run. It prints what the tool would do without doing it. Add a level from 1 to 3 for more detail.",
+   "Run \"sudo aslmanager -dd\" for a dry run that prints what the tool would do. Add a level from 1 to 3 for more detail."
+  ],
+  [
+   "Low. The man page says no actions are performed. Use -dd, not -d, because -d performs the real cleanup.",
+   "Low: the man page says no actions are performed. Use -dd, not -d, which performs the real cleanup."
+  ],
+  [
+   "If the ASL database is too large, check store_ttl and max_store_size in /etc/asl.conf. A value of zero turns that limit off.",
+   "If the ASL database is too large, check store_ttl and max_store_size in /etc/asl.conf; zero turns that limit off."
+  ],
+  [
+   "Lower limits delete older log data sooner. An unlimited size can let a runaway process fill the disk.",
+   "Lower limits delete older logs sooner; with no size limit, a runaway process can fill the disk."
+  ],
+  [
+   "If install.log must be kept longer, edit /etc/asl/com.apple.install. Set ttl to 365 or more and remove the all_max setting from the file line, as the CIS benchmark advises.",
+   "To keep install.log longer, edit the file line in /etc/asl/com.apple.install: set ttl to 365 or more and remove all_max, as the CIS benchmark advises."
+  ],
+  [
+   "Without all_max, the logs have no total size limit and can use much more disk space.",
+   "Without all_max, logs have no total size limit and can use much more disk space."
+  ],
+  [
+   "Old ASL data and rotated log files would probably stay on disk past their age and size limits, and use more space over time.",
+   "Old ASL data and rotated logs would probably stay past their limits and use more space over time."
+  ],
+  [
+   "Rotated logs whose rules ask for compression would probably stay uncompressed.",
+   "Rotated logs set to be compressed would probably stay uncompressed."
+  ],
+  [
+   "Default location of the ASL database that it scans and trims.",
+   "Default location of the ASL database."
+  ],
+  [
+   "Output module configuration files, with options such as ttl, all_max, rotate and compress.",
+   "Output module settings, such as ttl, all_max, rotate and compress."
+  ],
+  [
+   "Archive folder used when the -a flag is given without another path.",
+   "Archive folder used when -a is given without a path."
+  ],
+  [
+   "Copy of Apple's man page with all options, default limits and the rules for output modules.",
+   "Copy of Apple's man page with all options, default limits and output module rules."
+  ]
+ ]
+}

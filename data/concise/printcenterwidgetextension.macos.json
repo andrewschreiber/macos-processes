@@ -1,0 +1,29 @@
+{
+ "slug": "printcenterwidgetextension.macos",
+ "pairs": [
+  [
+   "Probably draws the print job status that Print Center shows outside its own window, as a widget or Live Activity.",
+   "Probably draws Print Center's print job status outside the app's own window, as a widget or Live Activity."
+  ],
+  [
+   "It is an app extension inside Apple's Print Center app, the utility that shows printers and print jobs. It uses WidgetKit and ActivityKit, Apple's frameworks for widgets and Live Activities. It runs in the app sandbox and has an app group entitlement, which allows it to share data with related Apple code. No Apple page that describes this extension was found.",
+   "This sandboxed app extension inside Apple's Print Center uses WidgetKit and ActivityKit, and an app group entitlement lets it share data with related Apple code. No Apple page describing it was found."
+  ],
+  [
+   "Probably a print job that starts, makes progress or finishes, because the displayed status then has to be redrawn.",
+   "Probably a print job starting, progressing or finishing, which requires redrawing the status."
+  ],
+  [
+   "Print status shown as a widget or Live Activity would probably be missing or out of date.",
+   "The print status widget or Live Activity would probably be missing or out of date."
+  ],
+  [
+   "Users compare a print icon that stays in the menu bar. The thread does not name this process.",
+   "Users compare a print icon that stays in the menu bar; the process is not named."
+  ],
+  [
+   "Apple's guide to the parent app on macOS 27. It does not mention the extension.",
+   "Apple's guide to the parent app on macOS 27, without mention of the extension."
+  ]
+ ]
+}

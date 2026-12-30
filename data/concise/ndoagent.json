@@ -1,0 +1,37 @@
+{
+ "slug": "ndoagent",
+ "pairs": [
+  [
+   "Probably fetches and stores the warranty and AppleCare coverage status of your Mac and related devices, and handles AppleCare notices.",
+   "Probably fetches and stores warranty and AppleCare coverage status for your Mac and related devices, and handles AppleCare notices."
+  ],
+  [
+   "ndoagent is a per-user launchd agent inside Apple's private NewDeviceOutreach framework. Its launchd job registers a push handler named com.apple.aps.applecare.push.handler, which ties it to AppleCare push messages. It also has entitlements for Apple accounts, follow-up notices, Bluetooth and device identifiers. Apple has no man page for it, so its exact duties are not confirmed.",
+   "This per-user launchd agent sits inside Apple's private NewDeviceOutreach framework and has entitlements for Apple accounts, follow-up notices, Bluetooth and device identifiers. Apple has no man page for it, so its exact duties are not confirmed."
+  ],
+  [
+   "Its launchd job and entitlements show that it uses the Apple Push Notification service for AppleCare messages. It probably also asks Apple servers for coverage data. No source found names the hosts.",
+   "Its launchd job and entitlements show that it uses the Apple Push Notification service. It probably also asks Apple servers for coverage data, but no source found names the hosts."
+  ],
+  [
+   "An AppleCare push message arrives. The launchd job registers a handler for these messages.",
+   "An AppleCare push message arrives."
+  ],
+  [
+   "An Apple Account is added, a Bluetooth device is paired, or the system language changes. One third-party page lists these triggers, based on its own review of the binary.",
+   "An Apple Account is added, a Bluetooth device is paired, or the system language changes, according to one third-party page's review of the binary."
+  ],
+  [
+   "Warranty and AppleCare coverage details in System Settings may be missing or out of date.",
+   "Warranty and AppleCare coverage in System Settings may be missing or outdated."
+  ],
+  [
+   "Holds warranty data, including the coverage end date. Admins report that it is missing on some Macs. The folder matches the framework name, but no source confirms that ndoagent writes it.",
+   "Holds warranty data, including the coverage end date. Admins report it missing on some Macs. The folder matches the framework name, but no source confirms that ndoagent writes it."
+  ],
+  [
+   "Admins share a script that reads the coverage end date and discuss why the file is missing on some Macs.",
+   "Admins share a script that reads the coverage end date and discuss why the file is sometimes missing."
+  ]
+ ]
+}

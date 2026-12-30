@@ -1,0 +1,49 @@
+{
+ "slug": "accessoryaccessd",
+ "pairs": [
+  [
+   "Manages exclusive access to connected accessories on behalf of users. It backs the AccessoryAccess framework, which lets apps such as virtual machine hosts claim USB devices.",
+   "Manages exclusive access to USB accessories for the AccessoryAccess framework, which lets apps such as virtual machine hosts claim them."
+  ],
+  [
+   "launchd starts this root daemon on demand, and apps reach it only through the AccessoryAccess framework. An app registers interest in certain USB devices, and a person then chooses in a menu bar item which app gets a device. Developers report that the daemon becomes the exclusive owner of a device once it is granted to an app. Apps need the com.apple.developer.accessory-access.usb entitlement to use the framework.",
+   "launchd starts this root daemon on demand, and apps reach it only through the framework, which requires the com.apple.developer.accessory-access.usb entitlement. Apps register interest in certain USB devices, a person picks the app in a menu bar item, and developers report that the daemon then becomes the device's exclusive owner."
+  ],
+  [
+   "Apple lists the AccessoryAccess framework as available from macOS 27.0. The macOS 27 release notes list fixes for its use inside App Sandbox and inside a macOS virtual machine.",
+   "Apple lists AccessoryAccess as available from macOS 27.0, and the macOS 27 release notes list fixes for its use inside App Sandbox and a macOS virtual machine."
+  ],
+  [
+   "Apple shows the accessory menu bar icon appearing when a matching USB device is connected and an interested app is running. A drive attached to a virtual machine is unmounted from the Mac until it is released.",
+   "Apple shows the menu bar icon appearing when a matching USB device is connected and an interested app is running. A drive attached to a virtual machine is unmounted from the Mac until released."
+  ],
+  [
+   "If a USB device is missing from the Mac because a virtual machine app holds it, open Virtual Machine Accessories in the menu bar and choose Use with this Mac.",
+   "If a virtual machine app holds a USB device missing from the Mac, open Virtual Machine Accessories in the menu bar and choose Use with this Mac."
+  ],
+  [
+   "The virtual machine can no longer use the device.",
+   "The virtual machine loses the device."
+  ],
+  [
+   "This is one reporter's workaround. In libusb it needs a code change, and the reporter says the master branch also needs locking changes.",
+   "One reporter's workaround; libusb needs a code change, and the reporter says its master branch also needs locking changes."
+  ],
+  [
+   "Apps that use the AccessoryAccess framework would probably be unable to claim USB devices, including for passthrough to virtual machines.",
+   "Apps using AccessoryAccess would probably be unable to claim USB devices, including for virtual machine passthrough."
+  ],
+  [
+   "Apple demonstrates the accessory menu, attaching a USB drive to a virtual machine, and releasing it.",
+   "Apple demonstrates the menu and attaching and releasing a USB drive."
+  ],
+  [
+   "Apple's reference for the framework's main class, including the entitlement and the Dock app requirement.",
+   "Apple's reference for the main class, including the entitlement and Dock app requirement."
+  ],
+  [
+   "Describes the menu rows, how macOS remembers one app per device, and the entitlement limits.",
+   "Covers the menu rows, how macOS remembers one app per device, and entitlement limits."
+  ]
+ ]
+}

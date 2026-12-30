@@ -1,0 +1,33 @@
+{
+ "slug": "storeaccountd",
+ "pairs": [
+  [
+   "Probably handles the signed-in store account for the Mac App Store and other Apple media purchases, as a background agent in Apple's CommerceKit framework.",
+   "Background agent in Apple's CommerceKit framework that probably handles the signed-in account for Mac App Store and other Apple media purchases."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.storeaccountd. Its entitlements give it full access to Apple Account data, all accounts on the system, Apple media services and shared keychain groups. It is a different process from accountsd, which manages accounts for the whole system. No Apple document describing it was found.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.storeaccountd, and has entitlements for full access to Apple Account data, all system accounts, Apple media services and shared keychain groups. It is separate from accountsd, which manages accounts system-wide, and no Apple document describing it was found."
+  ],
+  [
+   "User reports show that it already existed in OS X Yosemite 10.10.1.",
+   "User reports show it already existed in OS X Yosemite 10.10.1."
+  ],
+  [
+   "On OS X Yosemite 10.10.1, a user saw it hold about 100% CPU while iBooks was open and the Mac had no Wi-Fi connection.",
+   "On OS X Yosemite 10.10.1, a user saw about 100% CPU while iBooks was open without Wi-Fi."
+  ],
+  [
+   "If it is busy while Books is open and the Mac is offline, connect to Wi-Fi or quit Books. One user on Yosemite 10.10.1 said either one stopped the load.",
+   "If it is busy while Books is open offline, connect to Wi-Fi or quit Books; one user on Yosemite 10.10.1 said either stopped the load."
+  ],
+  [
+   "Quitting Books closes your open book. The report is old and may not apply to current macOS.",
+   "Closes your open book; the old report may not apply to current macOS."
+  ],
+  [
+   "Probably store sign-in, and purchases or downloads that need the store account.",
+   "Probably store sign-in, and purchases or downloads needing the store account."
+  ]
+ ]
+}

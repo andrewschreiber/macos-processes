@@ -1,0 +1,57 @@
+{
+ "slug": "usernotificationsd",
+ "pairs": [
+  [
+   "Probably the per-user background service behind the UserNotifications framework. It appears to handle app notification requests and notification settings for usernoted and other system parts.",
+   "Probably the per-user service behind the UserNotifications framework; appears to handle notification requests and settings for usernoted and other system parts."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and is part of Apple's private UserNotificationsCore framework. Its launchd job registers services for notification settings, alert coordination, listeners and subscribers. In a bug report from macOS 27.2.1, usernoted was waiting on the settings service that this process hosts. It is a separate process from usernoted, which many older articles describe.",
+   "This launchd agent is part of Apple's private UserNotificationsCore framework and registers services for notification settings, alert coordination, listeners and subscribers. It is separate from usernoted, which many older articles describe."
+  ],
+  [
+   "No switch for the process itself is known. To stop one app's notifications: System Settings > Notifications > select the app > turn off Allow notifications.",
+   "No switch for the process is known. To stop one app's notifications: System Settings > Notifications > select the app > turn off Allow notifications."
+  ],
+  [
+   "No observed connections are documented. Its entitlements suggest that it can use Apple's push notification service and Apple's device-to-device messaging (IDS), probably for remote notifications and notifications shared between devices.",
+   "No observed connections are documented. Its entitlements suggest it can use Apple's push notification service and device-to-device messaging (IDS), probably for remote notifications and those shared between devices."
+  ],
+  [
+   "Sampling does not fix the freeze. Sample files can contain app names and file paths, so check them before you share them.",
+   "Does not fix the freeze. Check sample files for app names and file paths before sharing."
+  ],
+  [
+   "In that same case, the reporter ended the system contactsd, usernoted and usernotificationsd together to clear the freeze. Restarting usernoted alone held for only about 10 minutes.",
+   "In that case, the reporter cleared the freeze by ending the system contactsd, usernoted and usernotificationsd together. Restarting usernoted alone held for only about 10 minutes."
+  ],
+  [
+   "This is one person's workaround, not Apple advice. Notifications and contact lookups are interrupted, and alerts that arrive meanwhile may be missed.",
+   "One person's workaround, not Apple advice. Interrupts notifications and contact lookups; alerts arriving meanwhile may be missed."
+  ],
+  [
+   "In a simulator started for automated tests, unloading the com.apple.usernotificationsd job stopped every notification banner until the next boot. This was not tested on a Mac desktop.",
+   "In an automated-test simulator, unloading the com.apple.usernotificationsd job stopped all notification banners until the next boot. This was not tested on a Mac desktop."
+  ],
+  [
+   "Apps that call the notification framework on their main thread can freeze if this process stalls. This was reported on an iOS 27.0 simulator.",
+   "Apps that call the notification framework on their main thread can freeze if this process stalls, as reported on an iOS 27.0 simulator."
+  ],
+  [
+   "com.apple.notificationsettings: This payload configures notifications. Apple's example sets NotificationSettings > NotificationsEnabled to false for the app named in BundleIdentifier. The page does not mention this process. Available from macOS 10.15.",
+   "com.apple.notificationsettings configures notifications from macOS 10.15. Apple's example sets NotificationSettings > NotificationsEnabled to false for the app in BundleIdentifier. The page does not mention this process."
+  ],
+  [
+   "Samples and logs show how usernoted, usernotificationsd and contactsd interact when notifications hang.",
+   "Samples and logs of usernoted, usernotificationsd and contactsd when notifications hang."
+  ],
+  [
+   "For developers: why blocking notification calls freeze an app, with a reproduction on an iOS 27.0 simulator.",
+   "For developers: why blocking notification calls freeze an app, reproduced on an iOS 27.0 simulator."
+  ],
+  [
+   "Shows the effect of unloading the job in a disposable test simulator.",
+   "Shows the effect of unloading the job in a test simulator."
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "assistant_service",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Siri is invoked. How-To Geek saw a small rise in CPU use in 2018.",
+   "url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/",
+   "verdict": "supported",
+   "why": "The page, dated June 7, 2018, says both services' CPU usage goes up just a little bit when Siri is invoked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Spotlight is searched for something like a contact or a calendar appointment.",
+   "url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/",
+   "verdict": "supported",
+   "why": "The page says CPU usage also rises when Spotlight is searched for something like a contact or calendar appointment.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If it keeps using a lot of CPU, turn off Siri in System Settings > Siri. How-To Geek suggests this for CPU spikes. Risk: Siri stops working. Apple says that you may need to set up Siri again if you turn it back on.",
+   "url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/",
+   "verdict": "overstated",
+   "why": "The page only says to consider disabling Siri entirely if the processes spike CPU usage. It gives no System Settings path, and it does not say that Siri may need to be set up again or attribute that to Apple.",
+   "fix": "If it keeps using a lot of CPU, consider turning off Siri entirely. How-To Geek suggests this for CPU spikes.",
+   "risk": "Siri stops working.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.siri.settings: Enabled: If false, disables Siri. Declarative configuration for supervised Macs, macOS 26.4 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml",
+   "verdict": "supported",
+   "why": "The YAML has Enabled, where false disables Siri. For macOS it was introduced in 26.4 and is allowed for supervised enrollment.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.siri.settings: AllowSiriAI: Controls only the Siri AI features, not Siri itself. If false, disables them. macOS 27.0 or later.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/declarative/declarations/configurations/siri.settings.yaml",
+   "verdict": "supported",
+   "why": "The YAML has AllowSiriAI, introduced in macOS 27.0. False disables the Siri AI-specific features, while Enabled is the separate key for Siri itself.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "mdm",
+   "i": 2,
+   "basis": null,
+   "claim": "com.apple.applicationaccess: allowAssistant: If false, the system disables Siri. macOS 14.0 or later. Deprecated in 26.4 in favor of the declarative Siri configuration.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The YAML says false disables Siri, introduced in macOS 14.0 and deprecated in 26.4, and points to com.apple.configuration.siri.settings instead.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What Are assistant_service and assistantd, and Why Are They Running on my Mac?\" (2018-06-07) is about this process (score 2/2). Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's requests for Contacts access. Quote: these process are both part of macOS, and help make features like Siri and dictation possible.",
+   "url": "https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/",
+   "verdict": "supported",
+   "why": "The title, date and quote match. The article is about both processes, links them to Siri and Spotlight, and covers assistantd's Contacts access prompts.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

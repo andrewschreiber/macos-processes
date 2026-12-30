@@ -1,0 +1,113 @@
+{
+ "slug": "apfsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Automatic defragmentation of files on an APFS volume. One user on macOS 15.8 found the apfsd worker thread almost constantly in a defragmentation call.",
+   "url": "https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/",
+   "verdict": "supported",
+   "why": "A user on 15.8 posted a process sample and says the worker thread is almost constantly in fsctl under com.apple.apfs.defrag.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A backup app that works on an external drive. One user on macOS 15.8 saw high CPU use with each backup, and it ended when the drive was unmounted.",
+   "url": "https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/",
+   "verdict": "overstated",
+   "why": "The user reports high CPU use with each backup and relief after unmounting, but calls the drive a hard drive with media files and a second disk. The page never says it is external.",
+   "fix": "A backup app that works on a second drive. One user on macOS 15.8 saw high CPU use with each backup, and it ended when the drive was unmounted.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "documented",
+   "claim": "Encrypting or decrypting an APFS volume. The apfsd man page gives it control of this work, and diskutil says it may proceed in the background.",
+   "url": "https://keith.github.io/xcode-man-pages/diskutil.8.html",
+   "verdict": "supported",
+   "why": "The diskutil page says encryption and decryption may proceed in the background. It does not name apfsd, but the apfsd man page, also opened, gives it control of volume encryption and decryption.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If the load began with an external drive, let backups and copies finish, then eject the drive in Finder and see if apfsd calms down. Risk: Apps and backups that use the drive stop until you connect it again. Do not unplug it before it is ejected.",
+   "url": "https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/",
+   "verdict": "overstated",
+   "why": "The user says the load was gone after unmounting a second hard drive. The page does not say the drive was external and does not mention ejecting in Finder.",
+   "fix": "If the load began with a second drive, let backups and copies finish, then unmount the drive and see if apfsd calms down.",
+   "risk": "Apps and backups that use the drive stop until you mount it again. Do not unplug it before it is unmounted.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Check whether defragmentation is on for the volume: diskutil apfs defragment <volume device> status Risk: None expected. This only reads the setting.",
+   "url": "https://keith.github.io/xcode-man-pages/diskutil.8.html",
+   "verdict": "supported",
+   "why": "The page documents diskutil apfs defragment with a container or volume device and the status verb.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "inferred",
+   "claim": "If it is on and apfsd stays busy, turn it off for that volume: diskutil apfs defragment <volume device> disable Risk: Files on that volume are no longer defragmented automatically. No source confirms that this cures high CPU use.",
+   "url": "https://keith.github.io/xcode-man-pages/diskutil.8.html",
+   "verdict": "supported",
+   "why": "The page documents the disable verb for automatic background defragmentation at volume level. The text states that no source confirms a cure for high CPU use.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"[Release] macOS Sequoia 15.8\" (2026-09) is about this process (score 1/2). Has a process sample that points to defragmentation, and a user who traced the load to a backup drive. Quote: the worker thread is almost constantly sitting in fsctl under com.apple.apfs.defrag",
+   "url": "https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/",
+   "verdict": "supported",
+   "why": "The quote is on the page, with a process sample, and another user links the load to a drive used for backups. apfsd is one of several subjects in a release thread.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Enabling Defragmentation on APFS Hard Drives\" (2019-10-28) is about this process (score 1/2). A 2025 comment discusses what apfsd may do and gives a command to watch its log. Quote: Unfortunately, Apple fails to fully document what apfsd is doing internally.",
+   "url": "https://mjtsai.com/blog/2019/10/28/enabling-defragmentation-on-apfs-hard-drives",
+   "verdict": "supported",
+   "why": "The quote is in a comment of September 14, 2025, which discusses apfsd and gives a log stream command filtered on it.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

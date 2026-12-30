@@ -1,0 +1,61 @@
+{
+ "slug": "gsscred",
+ "pairs": [
+  [
+   "Stores and manages the sign-in credentials that apps use through GSS-API, such as Kerberos tickets. It controls which sessions can use them and renews them.",
+   "Stores, renews and controls session access to the sign-in credentials that apps use through GSS-API, such as Kerberos tickets."
+  ],
+  [
+   "GSSCred is part of Apple's version of Heimdal, a Kerberos implementation. Apple's published source registers handlers for Kerberos, NTLM and SCRAM credentials. By default, access follows the audit session, so a sudo session can use the same credentials. When a login session ends, the daemon removes that session's credentials.",
+   "Part of Apple's version of Heimdal, a Kerberos implementation, it also handles NTLM and SCRAM credentials in Apple's published source. By default, access follows the audit session, so a sudo session can use the same credentials, and a login session's credentials are removed when it ends."
+  ],
+  [
+   "More than one GSSCred process can be normal. Apple's published launchd job allows multiple instances. In the published source, a helper instance exits when its connection closes, and a new one starts later.",
+   "More than one process can be normal, as Apple's published launchd job allows multiple instances. In the published source, a helper instance exits when its connection closes, and a new one starts later."
+  ],
+  [
+   "In Apple's published source, its helper code contacts the Kerberos server (KDC) of the credential's realm to get new tickets and renew existing ones.",
+   "In Apple's published source, its helper code contacts the realm's Kerberos server (KDC) to get and renew tickets."
+  ],
+  [
+   "Credential renewal. The default interval is 2 hours.",
+   "Credential renewal, every 2 hours by default."
+  ],
+  [
+   "Apps that query, create or delete credentials. Each request goes to this daemon.",
+   "Apps that query, create or delete credentials."
+  ],
+  [
+   "If the same user cannot see their tickets from another session, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred use-uid-matching -bool true",
+   "If a user cannot see their tickets from another session, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred use-uid-matching -bool true"
+  ],
+  [
+   "Every session of that user can then use the credentials, not only the session that got them. This weakens the separation between sessions.",
+   "Weakens session separation: every session of that user can then use the credentials."
+  ],
+  [
+   "To change how often credentials renew, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred renew-interval -int 7200, with your own number of seconds.",
+   "To change the renewal interval, run this with your own number of seconds: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred renew-interval -int 7200"
+  ],
+  [
+   "A shorter interval probably means more requests to the Kerberos server. An interval longer than the ticket lifetime could let tickets expire.",
+   "Shorter probably means more Kerberos server requests; longer than the ticket lifetime could let tickets expire."
+  ],
+  [
+   "Single sign-on to company websites and file servers that rely on those tickets would probably fail or ask for a password.",
+   "Single sign-on to company websites and file servers using those tickets would probably fail or ask for a password."
+  ],
+  [
+   "Credential store archive, as named in Apple's published source. Not confirmed on macOS 27.3. Treat it as sensitive.",
+   "Sensitive credential store archive, as named in Apple's published source. Not confirmed on macOS 27.3."
+  ],
+  [
+   "Holds the use-uid-matching and renew-interval settings, if an admin has set them.",
+   "Holds use-uid-matching and renew-interval, if an admin has set them."
+  ],
+  [
+   "Apple's source for the daemon. Shows its sandbox, preferences, credential types and session cleanup.",
+   "Apple's daemon source, showing its sandbox, preferences, credential types and session cleanup."
+  ]
+ ]
+}

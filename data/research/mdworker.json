@@ -1,0 +1,196 @@
+{
+ "slug": "mdworker",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Spotlight's indexing worker. The metadata server, mds, uses it to scan and index files when a volume is mounted or a file changes.",
+ "summary_basis": "documented",
+ "role": "mdworker checks the type of a changed file and picks a matching importer plugin (.mdimporter), which extracts text and metadata. The results go into the Spotlight index of that volume. Microsoft describes mdworker as heavily sandboxed. It can appear as several copies at once: in one test on macOS 27, each new file got its own mdworker process.",
+ "features": [
+  "Spotlight search",
+  "System Settings > Spotlight",
+  "mdfind, mdls and mdutil commands",
+  "Spotlight importer plugins (.mdimporter)"
+ ],
+ "busy": [
+  {
+   "trigger": "A volume is mounted or files change, so their contents need indexing.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "A full index is being built. Apple says this can take hours or even days, depending on how much data there is.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102321"
+  },
+  {
+   "trigger": "A malformed file or a faulty importer makes mdworker crash and restart again and again.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/"
+  },
+  {
+   "trigger": "Software builds create many files. On build machines, mds and mdworker then compete with the build for CPU and disk.",
+   "basis": "reported",
+   "source_url": "https://github.com/ruby/ruby/pull/21238"
+  },
+  {
+   "trigger": "Indexing after login or startup. Some macOS upgrades have made this phase longer.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/"
+  }
+ ],
+ "normal": "Several short-lived copies after file changes are expected. Long indexing is not by itself a fault, and Apple says a full index can take hours or days. Repeated crashes and restarts of mdworker in the log point to a problem file or importer.",
+ "fixes": [
+  {
+   "step": "Rebuild the index of one disk or folder. In System Settings > Spotlight > Search Privacy, add it to the list, wait a few seconds, then remove it and click Done.",
+   "risk": "Search results for that location are incomplete until indexing ends. The rebuild itself adds load and can take hours or days.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102321"
+  },
+  {
+   "step": "Keep a busy folder, such as build output, out of the index. Leave it in the Search Privacy list, or add the suffix .noindex to its name.",
+   "risk": "Spotlight no longer finds files in that folder. Renaming a folder can break apps or scripts that use its path.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/"
+  },
+  {
+   "step": "If mdworker keeps crashing, run mdimport -L to list the installed importers. Then update or uninstall the app that supplies a faulty one.",
+   "risk": "Without its importer, the contents of that app's files may no longer be searchable.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/"
+  },
+  {
+   "step": "On a build machine or VM image that does not need search, turn indexing off with: sudo mdutil -a -i off",
+   "risk": "Spotlight and tools that rely on its index stop finding files on all volumes. Turn it back on with: sudo mdutil -a -i on",
+   "basis": "reported",
+   "source_url": "https://github.com/ruby/ruby/pull/21238"
+  }
+ ],
+ "setting": "sudo mdutil -a -i off turns indexing off for all volumes, and -i on turns it back on. For single disks or folders, use System Settings > Spotlight > Search Privacy.",
+ "breaks": [
+  {
+   "what": "New and changed files are not added to the Spotlight index, so searches by content or metadata miss them.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "mdfind and apps that query the Spotlight index return missing or outdated results.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/.Spotlight-V100",
+   "note": "Hidden folder at the root of each indexed volume. It holds the Spotlight index that mdworker's output goes into.",
+   "source_url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/"
+  },
+  {
+   "path": "/Library/Spotlight",
+   "note": "Additional importer plugins for all users.",
+   "source_url": "https://eclecticlight.co/2025/07/30/a-deeper-dive-into-spotlight-indexes/"
+  },
+  {
+   "path": "~/Library/Spotlight",
+   "note": "Importer plugins for one user. Defenders should watch this folder: Microsoft describes unsigned importers being placed here.",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The manual page is dated January 19, 2006, so mdworker has existed at least since then.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/",
+   "title": "How Spotlight indexes in Golden Gate",
+   "site": "The Eclectic Light Company",
+   "date": "2026-10-20",
+   "adds": "Follows new files through indexing on macOS 27, with launch times taken from the log.",
+   "quote": "Each new file was assigned its own mdworker process to perform that.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/",
+   "title": "Spotlight problems: mds_stores and mdworker in trouble",
+   "site": "The Eclectic Light Company",
+   "date": "2022-12-08",
+   "adds": "Explains how to diagnose crashing importers, problem files and damaged indexes.",
+   "quote": "You open Activity Monitor and see that mds_stores or an mdworker process have taken over your Mac.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability",
+   "title": "Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability",
+   "site": "Microsoft Security Blog",
+   "date": "2025-07-28",
+   "adds": "Shows how importers running in mdworker could leak protected files. Apple fixed CVE-2025-31199 in macOS 15.4.",
+   "quote": "creates a heavily sandboxed task called mdworker, which runs the plugin logic and updates the index",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/sploitlight-hunting-beyond-the-patch/4463549",
+   "title": "Sploitlight: Hunting Beyond the Patch",
+   "site": "Microsoft Tech Community",
+   "date": "2025-11-13",
+   "adds": "Gives defenders hunting queries for mdworker activity and new Spotlight importers.",
+   "quote": "where FileName in~ (\"mdworker\", \"mdworker_shared\")",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ruby/ruby/pull/21238",
+   "title": "CI: Disable Spotlight indexing on macOS runners",
+   "site": "GitHub",
+   "date": "2026-12-26",
+   "adds": "Measures builds with indexing on and off on macOS 15 and 26. Gains on macOS 26 were inconclusive.",
+   "quote": "mds/mdworker index files created by checkout/build/test and compete for CPU and disk I/O with the build.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/",
+   "title": "In the background: Spotlight indexing",
+   "site": "The Eclectic Light Company",
+   "date": "2026-02-10",
+   "adds": "Gives a timeline of indexing after login on macOS 26 and explains why long indexing may be normal.",
+   "quote": "The first mdworker process is spawned within a second, and others are added to it.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/actions/runner-images/discussions/5032",
+   "title": "spotlight seems to be running on the macos-latest runners and taking up a lot of CPU",
+   "site": "GitHub",
+   "date": "2022-02-07",
+   "adds": "Early report of the mdworker-sizing process on hosted build machines, with a maintainer's reply.",
+   "quote": "I'm finding a process \"mdworker-sizing\" taking up a lot of CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

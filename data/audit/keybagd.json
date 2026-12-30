@@ -1,0 +1,35 @@
+{
+ "slug": "keybagd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"iPhone Data Protection in Depth\" (2011) is about this process (score 1/2). Shows how keybagd, AppleKeyStore, and the system keybag fit together on early iOS. It does not cover the Mac. Quote: System daemon, loads system keybag into AppleKeyStore kernel service at boot",
+   "url": "https://www.slideshare.net/seguridadapple/iphone-data-protection-in-depth",
+   "verdict": "supported",
+   "why": "Slide 11 is titled Keybagd and holds the quote word for word. Other slides show keybagd with AppleKeyStore and systembag.kb. No mention of the Mac was found. The page text gives no explicit date; 2011 fits the 110524 in the slide image URLs.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Keybags for Data Protection\" (null) is about this process (score 0/2). Apple's explanation of keybag types and where a Mac stores the user keybag. It does not name keybagd. Quote: The user keybag is where the wrapped class keys used in normal operation of the device are stored.",
+   "url": "https://support.apple.com/en-ca/guide/security-pdf/sec6483d5760/web",
+   "verdict": "supported",
+   "why": "The quote is on the page. The page explains the keybag types and says the Mac user keybag is stored in the Keychains folder, in a folder named with the hardware UUID. It does not name keybagd, as the description says.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "unknownsendersblastdoorservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"BlastDoor for Messages and IDS\" (2024-05-07) is about this process (score 1/2). Apple's own description of BlastDoor and of the split between known and unknown senders. Quote: segmenting known versus unknown data into distinct BlastDoor instances",
+   "url": "https://support.apple.com/guide/security/blastdoor-for-messages-and-ids-secd3c881cee/web",
+   "verdict": "supported",
+   "why": "The page, dated May 7, 2024, describes BlastDoor and contains the quote on known versus unknown data in distinct instances. It does not name this process, which fits score 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"A Look at iMessage in iOS 14\" (2021-01-28) is about this process (score 1/2). Explains the original BlastDoor design, its sandbox and its crash throttling, studied on macOS 11.1. Does not mention unknown senders. Quote: a new, tightly sandboxed \"BlastDoor\" service which is now responsible for almost all parsing of untrusted data in iMessages",
+   "url": "https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html",
+   "verdict": "supported",
+   "why": "The post, dated 2021-01-28, contains the quote, covers the tight sandbox and the growing restart delay after crashes, and was mostly done on macOS 11.1. It does not mention unknown senders.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Clipping Wings: Our Analysis of a Pegasus Spyware Sample\" (2024-03-25) is about this process (score 0/2). For defenders: repeated crashes of the related MessagesBlastDoorService were treated as suspicious in a spyware case. Quote: 35 crashes of the MessagesBlastDoorService in less than 28 Minutes",
+   "url": "https://www.iverify.com/blog/clipping-wings-our-analysis-of-a-pegasus-spyware-sample",
+   "verdict": "supported",
+   "why": "The post, dated March 25, 2024, contains the quote and treats the repeated MessagesBlastDoorService crashes as suspicious in a Pegasus case. It covers the related service, not this process.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

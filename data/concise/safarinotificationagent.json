@@ -1,0 +1,57 @@
+{
+ "slug": "safarinotificationagent",
+ "pairs": [
+  [
+   "Delivers Safari Push Notifications from websites, records when you allow or remove a site's notifications, and verifies the push packages that websites supply.",
+   "Delivers websites' Safari Push Notifications, records when you allow or remove them, and verifies the sites' push packages."
+  ],
+  [
+   "It is a launch agent that runs as the logged-in user. Its man page says it has no configuration options and that users should not run it manually. Apple's developer guide says a site's push package carries a signature that shows it comes from a trusted source. Safari Push Notifications can arrive even when Safari is not open.",
+   "This launch agent runs as the logged-in user; its man page says it has no configuration options and users should not run it manually. Safari Push Notifications can arrive even when Safari is not open."
+  ],
+  [
+   "Apple's guide says Safari Push Notifications work in OS X 10.9 and later. A crash log from OS X 10.11.6 shows the agent at /usr/libexec. In macOS 27.3 it is at /System/Cryptexes/App/usr/libexec.",
+   "Apple's guide says Safari Push Notifications work in OS X 10.9 and later. The agent is at /usr/libexec in an OS X 10.11.6 crash log and at /System/Cryptexes/App/usr/libexec in macOS 27.3."
+  ],
+  [
+   "Safari > Settings > Websites > Notifications: deselect \"Allow websites to ask for permission to send notifications.\" This stops new requests. Turn off websites you already allowed in System Settings > Notifications.",
+   "Safari > Settings > Websites > Notifications: deselect \"Allow websites to ask for permission to send notifications\" to stop new requests. Turn off already allowed websites in System Settings > Notifications."
+  ],
+  [
+   "Safari Push Notifications arrive through the Apple Push Notification service. The Mac also contacts the website's own push server to download the push package, register or remove the device, and report errors. Apple's guide does not say which process makes each connection.",
+   "Notifications arrive through the Apple Push Notification service. The Mac also contacts the website's push server to download the push package, register or remove the device, and report errors. Apple's guide does not say which process makes each connection."
+  ],
+  [
+   "To stop alerts from one website, open System Settings > Notifications, click the website under Application Notifications, then turn off Allow Notifications.",
+   "To stop one website's alerts, open System Settings > Notifications, click it under Application Notifications, then turn off Allow Notifications."
+  ],
+  [
+   "You no longer see alerts from that website.",
+   "No more alerts from that website."
+  ],
+  [
+   "To stop permission requests, open Safari > Settings > Websites > Notifications and deselect \"Allow websites to ask for permission to send notifications.\"",
+   "To stop permission requests, deselect \"Allow websites to ask for permission to send notifications\" in Safari > Settings > Websites > Notifications."
+  ],
+  [
+   "New websites cannot ask to send you notifications, including ones you may want.",
+   "New websites cannot ask, including ones you may want."
+  ],
+  [
+   "Safari Push Notifications from websites would probably not be delivered.",
+   "Safari Push Notifications would probably not be delivered."
+  ],
+  [
+   "Allowing or removing a website's Safari Push Notifications would probably fail.",
+   "Allowing or removing a website's notifications would probably fail."
+  ],
+  [
+   "Explains push packages, signatures, server requests and error messages for website developers.",
+   "Explains push packages, signatures, server requests and error messages for developers."
+  ],
+  [
+   "Full crash log of the agent on OS X 10.11.6, in its verification queue. No replies.",
+   "Full OS X 10.11.6 crash log of the agent, in its verification queue. No replies."
+  ]
+ ]
+}

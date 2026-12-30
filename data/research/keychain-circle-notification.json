@@ -1,0 +1,87 @@
+{
+ "slug": "keychain-circle-notification",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Shows iCloud Keychain alerts on a Mac, such as when another device asks for approval or when this Mac needs its keychain sync repaired.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it part of iCloud Keychain syncing. Apple's published source shows that it watches the \"circle\", the group of devices trusted to sync a keychain. It can post an approval request with Approve and Decline buttons, or remind you that this Mac is still waiting for approval. On accounts that use the newer iCloud data protection, it hands repair prompts to Apple's CoreCDP follow-up system instead of posting its own alert. The published source may differ from the version in macOS 27.3.",
+ "features": [
+  "iCloud Keychain",
+  "Passwords sync in iCloud settings",
+  "Approval of a new device for iCloud Keychain",
+  "Apple Account settings"
+ ],
+ "busy": [
+  {
+   "trigger": "launchd starts it when the group of trusted devices changes, or when the keychain sync public key becomes available or unavailable.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist"
+  },
+  {
+   "trigger": "A scheduled timer check runs when a reminder about a pending approval is due. The default interval is one day.",
+   "basis": "documented",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m"
+  }
+ ],
+ "normal": "Apple's published launchd job starts it on keychain sync events in a graphical login session. In that version, the job is disabled when the Secure Object Sync feature flag is off.",
+ "fixes": [],
+ "setting": "System Settings > your name > iCloud > Passwords > Sync this Mac. This turns off iCloud Keychain on this Mac, not only the alerts.",
+ "breaks": [
+  {
+   "what": "Alerts about devices that ask to join iCloud Keychain, and reminders about a pending approval, would probably not appear on this Mac.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m"
+  },
+  {
+   "what": "Prompts to repair iCloud Keychain after this Mac loses its trusted status would probably not be started by this process.",
+   "basis": "inferred",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.security.KCN.plist",
+   "note": "Saved state: last known circle status, application date, and reminder and notification times. Path comes from Apple's published source.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNPersistentState.m"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowCloudKeychainSync",
+   "effect": "In the Restrictions payload (com.apple.applicationaccess). If false, the system disables iCloud Keychain synchronization. Available since macOS 10.12, default true.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m",
+   "title": "KNAppDelegate.m, main source file of Keychain Circle Notification",
+   "site": "Apple Open Source on GitHub",
+   "date": null,
+   "adds": "Shows the exact conditions for each alert, reminder and repair prompt.",
+   "quote": "[cdpd postFollowUpWithContext:context error:&localError ];",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist",
+   "title": "Launch agent of Keychain Circle Notification",
+   "site": "Apple Open Source on GitHub",
+   "date": null,
+   "adds": "Lists the system events that make launchd start the process.",
+   "quote": "com.apple.security.keychain-circle-notification",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

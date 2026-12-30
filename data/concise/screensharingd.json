@@ -1,0 +1,97 @@
+{
+ "slug": "screensharingd",
+ "pairs": [
+  [
+   "Runs the server side of Screen Sharing and Remote Management. It listens for VNC connections so another computer can view and control this Mac.",
+   "Serves Screen Sharing and Remote Management, listening for VNC connections so another computer can view and control this Mac."
+  ],
+  [
+   "launchd runs it as root under the job com.apple.screensharing. Its man page says not to run it directly, but to enable Screen Sharing or Remote Management. Security researchers describe two ways to sign in: a Mac account, or the older separate VNC password. Helper programs named SSFileCopySender and SSFileCopyReceiver handle file transfers during a session.",
+   "launchd runs it as root under the job com.apple.screensharing, and its man page says not to run it directly. Security researchers describe sign-in by Mac account or the older separate VNC password, and SSFileCopySender and SSFileCopyReceiver handle file transfers."
+  ],
+  [
+   "SANS says Apple added screen sharing in Mac OS X 10.5 and built it on VNC. In August 2026 Apple fixed a sign-in bypass, CVE-2026-65400, that was later reported as exploited in attacks.",
+   "SANS says Apple added screen sharing, built on VNC, in Mac OS X 10.5. In August 2026 Apple fixed CVE-2026-65400, a sign-in bypass later reported as exploited in attacks."
+  ],
+  [
+   "Activity is expected while someone views or controls this Mac. Huntress says a Screen Sharing session for the user root is a strong warning sign, because that account is disabled by default. It also saw exploited sessions log the authentication type SRP, while legitimate ones logged RSA-SRP.",
+   "Expect activity while someone views or controls this Mac. Huntress says a session for root, which is disabled by default, is a strong warning sign. It also saw exploited sessions log the authentication type SRP, and legitimate ones RSA-SRP."
+  ],
+  [
+   "System Settings > General > Sharing > Screen Sharing. Remote Management in the same pane also uses this service, and the two cannot be on at the same time.",
+   "System Settings > General > Sharing > Screen Sharing. Remote Management, in the same pane, also uses this service and cannot be on at the same time."
+  ],
+  [
+   "Accepts incoming connections on TCP port 5900 by default. High Performance sessions also use UDP ports 5900, 5901 and 5902. Attacks in 2026 hit Macs whose port 5900 was open to the internet. SANS advises reaching it only through a VPN.",
+   "Accepts connections on TCP port 5900 by default; High Performance sessions also use UDP 5900, 5901 and 5902. Attacks in 2026 hit Macs with port 5900 open to the internet. SANS advises reaching it only through a VPN."
+  ],
+  [
+   "A High Performance session is running. Apple recommends 75 Mbps of bandwidth for a single 4K display.",
+   "A High Performance session is running. Apple recommends 75 Mbps for a single 4K display."
+  ],
+  [
+   "Memory use grows to several gigabytes. Users reported this on macOS Monterey and after the Ventura 13.4 update. No confirmed cause was found.",
+   "Memory use grows to several gigabytes, as users reported on macOS Monterey and after the Ventura 13.4 update. No confirmed cause was found."
+  ],
+  [
+   "Install macOS 26.6.1, 15.7.9, 14.8.9 or later. Earlier builds have a Screen Sharing sign-in bypass with public exploit code.",
+   "Install macOS 26.6.1, 15.7.9, 14.8.9 or later. Earlier builds have a sign-in bypass with public exploit code."
+  ],
+  [
+   "If remote connections hang, run: sudo pkill screensharingd. Edovia says the service restarts automatically.",
+   "If remote connections hang, run: sudo pkill screensharingd. Edovia says it restarts automatically."
+  ],
+  [
+   "It is likely to drop active screen sharing sessions. Have another way in, such as SSH, if you are remote.",
+   "Likely drops active sessions. If remote, have another way in, such as SSH."
+  ],
+  [
+   "Nobody can view or control this Mac remotely. On a Mac without a display, you can lose your only way in.",
+   "No remote viewing or control. Without a display, you can lose your only way in."
+  ],
+  [
+   "Other computers cannot connect to this Mac with Screen Sharing.",
+   "Other computers cannot connect with Screen Sharing."
+  ],
+  [
+   "VNC clients cannot connect, because this is the process that listens for them.",
+   "VNC clients cannot connect."
+  ],
+  [
+   "Viewing and controlling this Mac from Apple Remote Desktop probably stops working too.",
+   "Apple Remote Desktop probably cannot view or control this Mac either."
+  ],
+  [
+   "The launchd job file. It defines the network sockets for the service and is protected by SIP.",
+   "The launchd job file, which defines the service's network sockets and is protected by SIP."
+  ],
+  [
+   "When false, turns off Screen Sharing, stops active sessions and keeps users from turning it on in System Settings. Available on macOS 10.14.4 or later.",
+   "When false, turns off Screen Sharing, stops active sessions and keeps users from turning it on in System Settings. Requires macOS 10.14.4 or later."
+  ],
+  [
+   "Declarative setting for macOS 14 or later. When true, clients cannot open High Performance connections to this Mac.",
+   "Declarative setting for macOS 14 or later. When true, blocks High Performance connections to this Mac."
+  ],
+  [
+   "Explains the 2026 flaw and lists the Endpoint Security events and fields defenders can alert on.",
+   "Explains the 2026 flaw and lists Endpoint Security events and fields for alerts."
+  ],
+  [
+   "Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each one.",
+   "Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each."
+  ],
+  [
+   "Describes what attackers did on compromised Macs, including SSH persistence and a hidden crypto miner.",
+   "Describes attacks on compromised Macs, including SSH persistence and a hidden crypto miner."
+  ],
+  [
+   "Terminal steps for a stuck service, plus a log command to run after a failure.",
+   "Terminal steps for a stuck service, plus a log command for failures."
+  ],
+  [
+   "An older user report of high memory use by this process.",
+   "An older user report of high memory use."
+  ]
+ ]
+}

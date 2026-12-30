@@ -1,0 +1,105 @@
+{
+ "slug": "rtcreportingd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects diagnostics and usage telemetry on the Mac, for users who opted in to reporting.",
+ "summary_basis": "documented",
+ "role": "It is an Apple system daemon that launchd runs as root. Its man page says that it has no configuration options and that users should not run it manually. The man page does not say which apps or features send data to it.",
+ "features": [
+  "Analytics & Improvements settings"
+ ],
+ "busy": [
+  {
+   "trigger": "On one Mac, rtcreportingd and fileproviderd each used almost 100% CPU while RTCReporting logs grew. Both the CPU use and the growth stopped when Dropbox was turned off.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/"
+  },
+  {
+   "trigger": "A user on macOS 15.3.1 reported an RTCReporting file that grew past 60 GB and came back after deletion and a reboot, with noticeable CPU use by rtcreportingd.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/256060273"
+  }
+ ],
+ "normal": "No Apple guidance was found. In the reported problem cases, the signs were constant high CPU use and RTCReporting logs that reached tens of gigabytes and grew back after deletion.",
+ "fixes": [
+  {
+   "step": "If fileproviderd is also busy, quit your cloud sync app and check whether the CPU use and log growth stop. In the one detailed report, the app was Dropbox.",
+   "risk": "Files do not sync while the app is closed. Let pending uploads finish first.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/"
+  },
+  {
+   "step": "Look for large RTCReporting logs in /private/var/root/Library/Logs with a disk usage tool that runs as root. Delete only those logs, after you stop the trigger.",
+   "risk": "A mistake as root can delete system data. Old logs are lost. They can grow back, and some tools only move them to the root account's trash.",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This turns off analytics sharing with Apple. No source confirms that it stops this daemon.",
+ "breaks": [
+  {
+   "what": "Probably only the collection of diagnostics and usage telemetry. No source describes other effects.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/root/Library/Logs",
+   "note": "One report found about 74 GB of logs here, mostly from RTCReporting. The folder belongs to the root account, so an ordinary user cannot see its contents.",
+   "source_url": "https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/"
+  }
+ ],
+ "network": "Apple does not document its connections. The man page mentions only local collection. One user reported daily connections from rtcreportingd to IP addresses in China on a new Mac mini. No confirmed explanation was found.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission",
+   "effect": "In the com.apple.applicationaccess payload, false stops the Mac from automatically submitting diagnostic reports to Apple. Apple's entry does not name rtcreportingd.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/",
+   "title": "Huge RTCReporting Logs and Dropbox",
+   "site": "Michael Tsai - Blog",
+   "date": "2026-08-21",
+   "adds": "Follows one case from a full disk to the sync app that set it off, with reader comments.",
+   "quote": "Activity Monitor showed that rtcreportingd and fileproviderd were each using almost 100% CPU constantly.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256060273",
+   "title": "RTCReporting file growing uncontrollably and consuming disk space and CPU",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A separate report of the same log growth on macOS 15.3.1. No fix was found.",
+   "quote": "The associated process is rtcreportingd, which appears to recreate the file automatically even after I delete it manually using sudo.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256094145",
+   "title": "rtcreportingd connecting to non-apple servers (chinese ip addresses)",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Lists IP addresses that one user saw. Useful for comparing with your own network logs.",
+   "quote": "rtcreportingd connecting to non-apple servers (chinese ip addresses)",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

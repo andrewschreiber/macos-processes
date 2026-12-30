@@ -1,0 +1,41 @@
+{
+ "slug": "textinputswitcher",
+ "pairs": [
+  [
+   "Handles switching between keyboard input sources, such as two languages or layouts. It runs in the background for the logged-in user.",
+   "Switches between keyboard input sources, such as two languages or layouts, in the background for the logged-in user."
+  ],
+  [
+   "It is an Apple app in CoreServices, started by a launchd agent in each user's session. It offers three Mach services, named for startup, running and stop. It links Apple's private TextInputMenuUI framework and runs in the app sandbox. It also holds a private entitlement for dictation feedback, but no source found explains what that is used for.",
+   "This Apple app in CoreServices is started by a per-user launchd agent, runs in the app sandbox, links the private TextInputMenuUI framework, and offers three Mach services, named for startup, running and stop. It also holds a private entitlement for dictation feedback, but no source found explains its use."
+  ],
+  [
+   "A user comment from November 2023 says the older identifier com.apple.TISwitcher is deprecated in macOS 14 Sonoma, and that com.apple.TextInputSwitcher replaces it. Users already reported problems with the text input switcher in macOS Catalina.",
+   "A November 2023 user comment says com.apple.TextInputSwitcher replaces com.apple.TISwitcher, deprecated in macOS 14 Sonoma. Users already reported problems with the switcher in macOS Catalina."
+  ],
+  [
+   "If input switching stops working, force quit the text input switcher and the text input menu agent in Activity Monitor. One macOS Catalina user said switching then worked again.",
+   "If input switching stops working, force quit the text input switcher and the text input menu agent in Activity Monitor, which one macOS Catalina user said restored it."
+  ],
+  [
+   "Input switching may fail until the processes start again. The report is old, and it describes a workaround, not a cure for the crashes.",
+   "Input switching may fail until the processes restart. This is an old report of a workaround, not a cure for the crashes."
+  ],
+  [
+   "Control-Space will probably no longer switch input sources. One commenter said the fix did not work for them.",
+   "Control-Space will probably stop switching input sources. One commenter said the fix failed for them."
+  ],
+  [
+   "Probably switching input sources from the keyboard, and the on-screen list of input sources.",
+   "Probably keyboard switching of input sources and the on-screen list."
+  ],
+  [
+   "A Catalina user describes repeated crashes of the switcher and the menu agent, with a force quit workaround.",
+   "A Catalina user reports repeated crashes of the switcher and menu agent, with the force quit workaround."
+  ],
+  [
+   "Shows a preference that changes the switcher's appearance, with a 2023 comment on the newer identifier.",
+   "Shows a preference that changes the switcher's appearance, and has the 2023 identifier comment."
+  ]
+ ]
+}

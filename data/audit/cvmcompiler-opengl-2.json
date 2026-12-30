@@ -1,0 +1,100 @@
+{
+ "slug": "cvmcompiler-opengl-2",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "An app uses an OpenGL operation that falls back to software rendering, according to a SideFX staff member in 2016.",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "supported",
+   "why": "SideFX staff member malexander wrote on Jan. 11, 2016 that CVMCompiler running means OpenGL is dropping to software rendering for some GL operation.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "A Firefox Nightly user on OS X 10.7.1 saw it at 70 to 80% CPU while the browser froze. The bug was closed without a known cause.",
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "verdict": "supported",
+   "why": "The report gives OS X 10.7.1, Nightly, 70-80% CPU and UI freezes of 10-20 seconds. It was closed as RESOLVED INCOMPLETE with no cause found.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For app developers: run the OpenGL app under Apple's OpenGL profiler with a break on software fallback. This finds the operation that triggers the fallback. Risk: It only diagnoses the problem. The advice dates from 2016, and the profiler may not work on current macOS.",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "supported",
+   "why": "The staff member advises running Houdini under the GL profiler with \"Break on: Software Fallback\" to find the cause. The risk correctly dates the advice and hedges on current macOS.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2021-30724, CVMS, A local attacker may be able to elevate their privileges, fixed in macOS Big Sur 11.4, names-component",
+   "url": "https://support.apple.com/en-us/103131",
+   "verdict": "supported",
+   "why": "The macOS Big Sur 11.4 page lists CVE-2021-30724 under CVMS, with the impact \"A local attacker may be able to elevate their privileges\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Houdini forum thread about slowness and CVMCompiler\" (2016-01-11) is about this process (score 2/2). A SideFX staff member links the process to OpenGL software fallback and suggests a way to trace it. Quote: OpenGL is dropping to software rendering for some GL operation",
+   "url": "https://www.sidefx.com/forum/topic/42966",
+   "verdict": "supported",
+   "why": "The thread is about slowness with CVMCompiler. The quote is on the page, and the staff reply suggests the GL profiler to trace the fallback.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"CVE-2021-30724: CVMServer Vulnerability in macOS and iOS\" (2021-06-03) is about this process (score 1/2). Explains how CVMServer works and the flaw that it shared with CVMCompiler, fixed in 2021. Quote: we found that the binary CVMCompiler has the same issue",
+   "url": "https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html",
+   "verdict": "supported",
+   "why": "The article is mainly about CVMServer, explains how it works, and says that CVMCompiler has the same issue, which has also been fixed. The title, date and quote match.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"687810 - CVMCompiler consumes high CPU usage, Nightly freezes.\" (2011-09-20) is about this process (score 2/2). An early report of high CPU use tied to a browser, closed as incomplete. Quote: Looking at Activity Monitor, CVMCompiler was running at 70-80% CPU.",
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=687810",
+   "verdict": "supported",
+   "why": "The bug title names CVMCompiler, the quote is in the description, the log dates are 20/09/2011, and the resolution is INCOMPLETE.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

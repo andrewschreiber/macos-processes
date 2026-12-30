@@ -1,0 +1,61 @@
+{
+ "slug": "wifip2pd",
+ "pairs": [
+  [
+   "Manages direct Wi-Fi links between nearby devices without a router. It handles peer-to-peer discovery and data links, and sets up the Wi-Fi interface for them.",
+   "Manages peer-to-peer Wi-Fi discovery and data links between nearby devices without a router, and sets up the interface for them."
+  ],
+  [
+   "launchd runs it as a root daemon. Apple's man page says it has no configuration options and that users should not run it manually. Its entitlements and frameworks refer to AWDL, Apple's own peer-to-peer Wi-Fi protocol, and to Wi-Fi Aware (NAN). Third-party driver developers place it between the awdl0 network interface and the sharing services that AirDrop uses.",
+   "A root daemon run by launchd; Apple's man page says it has no configuration options and users should not run it manually. Its entitlements and frameworks refer to AWDL, Apple's own peer-to-peer Wi-Fi protocol, and Wi-Fi Aware (NAN), and third-party driver developers place it between awdl0 and the sharing services AirDrop uses."
+  ],
+  [
+   "The man page is dated October 22, 2019. No source found states which macOS version first included the daemon.",
+   "The man page is dated October 22, 2019. No source found states the first macOS version with the daemon."
+  ],
+  [
+   "No switch for the daemon itself was found. AirDrop, one feature tied to it, can be turned off by clicking the AirDrop icon in Control Center.",
+   "No switch for the daemon itself was found. AirDrop, one feature tied to it, can be turned off by clicking its icon in Control Center."
+  ],
+  [
+   "It manages direct Wi-Fi links to nearby devices. Developer logs show it setting the MAC address of awdl0, the interface used for AWDL. No source found describes it contacting internet servers.",
+   "Developer logs show it setting the MAC address of awdl0, the AWDL interface. No source found describes it contacting internet servers."
+  ],
+  [
+   "Probably nearby-device discovery and direct transfers, such as AirDrop. No source found measures the load of this process itself.",
+   "Probably nearby-device discovery and direct transfers, such as AirDrop. No source found measures its load."
+  ],
+  [
+   "If Wi-Fi slows or latency spikes, turn AirDrop off and compare. One user on a macOS 27.2 beta said this stopped the spikes while AWDL stayed active. The report does not name wifip2pd.",
+   "If Wi-Fi slows or latency spikes, turn AirDrop off and compare. One user on a macOS 27.2 beta said this stopped the spikes while AWDL stayed active, but did not name wifip2pd."
+  ],
+  [
+   "Nearby devices cannot send files to the Mac with AirDrop while it is off.",
+   "Nearby devices cannot AirDrop files to the Mac."
+  ],
+  [
+   "AirDrop transfers over direct Wi-Fi would probably fail, because one monitoring tool lists the daemon as a stage in the AWDL path.",
+   "AirDrop over direct Wi-Fi would probably fail, as one monitoring tool lists the daemon as a stage in the AWDL path."
+  ],
+  [
+   "Other peer-to-peer Wi-Fi discovery and data links would probably stop, since managing them is its documented job.",
+   "Other peer-to-peer Wi-Fi discovery and data links would probably stop."
+  ],
+  [
+   "When false, users cannot use AirDrop. Available on macOS 10.13 and later. Apple does not say that it stops this daemon.",
+   "When false, users cannot use AirDrop. Requires macOS 10.13 or later. Apple does not say it stops this daemon."
+  ],
+  [
+   "Shows wifip2pd log messages about the awdl0 MAC address, on a Mac using a third-party Wi-Fi driver.",
+   "Shows wifip2pd logs about the awdl0 MAC address on a Mac with a third-party Wi-Fi driver."
+  ],
+  [
+   "Traces an AirDrop failure to missing awdl0 network entries. Applies to a third-party driver, not Apple Wi-Fi hardware.",
+   "Traces an AirDrop failure to missing awdl0 network entries with a third-party driver, not Apple Wi-Fi hardware."
+  ],
+  [
+   "Shows where the daemon sits among the AirDrop components, and offers a tool that reads their logs.",
+   "Shows the daemon's place among AirDrop components and offers a tool that reads their logs."
+  ]
+ ]
+}

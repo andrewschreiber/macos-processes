@@ -1,0 +1,21 @@
+{
+ "slug": "printuitool",
+ "pairs": [
+  [
+   "Performs privileged printing operations that involve a user interface. It acts as a gateway between Mac apps, the printing system and Apple's software update server.",
+   "Performs privileged printing operations that involve a user interface, linking Mac apps, the printing system and Apple's software update server."
+  ],
+  [
+   "launchd starts it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.printuitool.agent. Apple's man page says it is not meant to be run directly. Its entitlements cover private access to authorization services, network credentials and privacy permissions. It also links the Kerberos and GSS frameworks, so it probably helps with printers that need a sign-in.",
+   "launchd starts it as an agent for the logged-in user, reached through the Mach service com.apple.printuitool.agent; Apple's man page says it is not meant to be run directly. It has private entitlements for authorization services, network credentials and privacy permissions, and links the Kerberos and GSS frameworks, so it probably helps with printers that need a sign-in."
+  ],
+  [
+   "The man page names the software update server as one of the things it connects apps to. It does not list hosts or ports.",
+   "The man page says it connects apps to the software update server, but lists no hosts or ports."
+  ],
+  [
+   "Probably printing tasks in apps that need privileged access, such as getting printer software from Apple's update server.",
+   "Probably printing tasks that need privileged access, such as getting printer software from Apple's update server."
+  ]
+ ]
+}

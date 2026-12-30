@@ -1,0 +1,57 @@
+{
+ "slug": "interactivelegacyprofilessubscriber",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably handles interactive legacy profiles in declarative device management: configuration profiles that an organization offers and the user may choose to install.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private RemoteManagement framework. macOS Sequoia logs show its \"applicator\" finishing work in device scope, next to a separate LegacyProfilesSubscriber. Apple documents a matching declaration type, com.apple.configuration.legacy.interactive, for macOS 13 and later. Apple's page does not name this process, so the link between the two is an inference.",
+ "features": [
+  "Declarative device management",
+  "Configuration profiles offered by an organization"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "To see what it did, run in Terminal: /usr/bin/log show --predicate 'subsystem==\"com.apple.remotemanagementd\"' --info --last 10m. Look for lines that name InteractiveLegacyProfilesSubscriber.",
+   "risk": "The command only reads logs and changes nothing. The output can contain details of your organization's management setup, so check it before you share it.",
+   "basis": "reported",
+   "source_url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Optional profiles that a management server offers through declarative device management would probably not be presented or applied.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.configuration.legacy.interactive",
+   "effect": "A declaration type, not a profile payload key. It specifies an MDMv1 profile that the user may choose to download and install. Its link to this process is inferred.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/legacyinteractiveprofile.md"
+  }
+ ],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "title": "Reading DDM logging on macOS Sequoia",
+   "site": "Der Flounder",
+   "date": "2025-08-19",
+   "adds": "Shows how to read device management logs, with sample output that includes this process.",
+   "quote": "Applicator InteractiveLegacyProfilesSubscriber.InteractiveLegacyProfilesApplicator in device scope finished processing",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

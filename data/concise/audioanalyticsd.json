@@ -1,0 +1,53 @@
+{
+ "slug": "audioanalyticsd",
+ "pairs": [
+  [
+   "Collects and analyzes audio usage data for audio diagnostics and usage reporting, for users who have opted in to reporting.",
+   "Collects and analyzes audio usage data for diagnostics and usage reporting, for users who opted in to reporting."
+  ],
+  [
+   "Apple's man page calls it a launch agent, but on macOS 27.3 its launchd job is a daemon that runs as root. It offers the Mach service com.apple.audioanalyticsd to other processes. The man page says it has no configuration options and that users should not run it manually. A developer reports that audio playback calls in sandboxed apps can log an error that names this service.",
+   "Apple's man page calls it a launch agent with no configuration options, not to be run manually, but on macOS 27.3 its launchd job is a daemon that runs as root. It offers the Mach service com.apple.audioanalyticsd, which a developer reports can be named in errors logged by audio playback calls in sandboxed apps."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This opts out of reporting. No source confirms that the process then stops running.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics opts out of reporting. No source confirms that the process then stops running."
+  ],
+  [
+   "One MacBook Air user reported it near 99% CPU after upgrading to macOS Sonoma 14.4. Quitting apps did not stop it. No cause was confirmed.",
+   "One MacBook Air user reported it near 99% CPU after upgrading to macOS Sonoma 14.4, even after quitting apps. No cause was confirmed."
+  ],
+  [
+   "For high CPU use, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. A forum reply suggested this as a guess, and nobody is known to have confirmed it.",
+   "For high CPU use, turn off Share Mac Analytics in System Settings > Privacy & Security > Analytics & Improvements. This is a forum reply's guess, and nobody is known to have confirmed it."
+  ],
+  [
+   "Your Mac stops sharing analytics with Apple, including crash and usage information that is not about audio.",
+   "Stops sharing all Mac analytics with Apple, including non-audio crash and usage information."
+  ],
+  [
+   "Without the exception, the message may stay in the log.",
+   "The message may stay in the log."
+  ],
+  [
+   "Probably only the audio usage and diagnostic reporting described in the man page. No source found has tested what else depends on it.",
+   "Probably only audio usage and diagnostic reporting. No source found has tested what else depends on it."
+  ],
+  [
+   "A developer traces the sandbox error to specific audio API calls and lists the workarounds that failed.",
+   "A developer traces the sandbox error to specific audio API calls and lists failed workarounds."
+  ],
+  [
+   "The one user report found of high CPU use by this process, on Sonoma 14.4.",
+   "The one user report found of high CPU use, on Sonoma 14.4."
+  ],
+  [
+   "A December 2026 documentation fix. It records that the project removed the sandbox exception after App Store Connect error 90285.",
+   "A December 2026 documentation fix recording that the project removed the sandbox exception after App Store Connect error 90285."
+  ],
+  [
+   "Service catalog entry for server admins, with a note on SIP limits when turning services off.",
+   "Service catalog entry for server admins, noting SIP limits when turning services off."
+  ]
+ ]
+}

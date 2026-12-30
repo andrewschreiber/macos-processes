@@ -1,0 +1,17 @@
+{
+ "slug": "kcproxy",
+ "pairs": [
+  [
+   "Handles keychain operations that need administrator rights, after checking that they are authorized. launchd starts it when needed.",
+   "Performs keychain operations that need administrator rights, after checking authorization. launchd starts it when needed."
+  ],
+  [
+   "Apple's man page calls it Keychain Proxy and says it is not meant to be run directly. It runs as root and is reached through the Mach service com.apple.kcproxy. Users in Apple's forums connect it with Keychain Access, where a prompt can say that kcproxy wants to make changes and ask for an administrator name and password.",
+   "Apple's man page calls it Keychain Proxy and says it is not meant to be run directly. It runs as root and is reached through the Mach service com.apple.kcproxy."
+  ],
+  [
+   "Probably keychain changes that need administrator rights, such as edits to the System keychain in Keychain Access, would fail.",
+   "Keychain changes that need administrator rights, such as System keychain edits in Keychain Access, would probably fail."
+  ]
+ ]
+}

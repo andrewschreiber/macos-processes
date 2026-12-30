@@ -1,0 +1,17 @@
+{
+ "slug": "mouseintentsextension",
+ "pairs": [
+  [
+   "Probably makes Mouse settings available as system actions and controls, so that features such as Shortcuts can read or change them without opening System Settings.",
+   "Probably offers Mouse settings as system actions and controls, so features such as Shortcuts can read or change them."
+  ],
+  [
+   "It is a sandboxed Apple app extension stored in the system ExtensionKit folder, with the signing identifier com.apple.settings-intents.mouse. It links AppIntents, Apple's framework for offering actions to the system, and also WidgetKit and the Settings framework. Its entitlements include read and write access to certain shared preferences, which fits changing settings. No launchd job is known for it, so the system probably starts it on demand.",
+   "This sandboxed Apple extension in the system ExtensionKit folder has the signing identifier com.apple.settings-intents.mouse, links AppIntents, WidgetKit and the Settings framework, and can read and write certain shared preferences. No launchd job is known for it, so the system probably starts it on demand."
+  ],
+  [
+   "Actions or controls that read or change Mouse settings from outside System Settings would probably fail.",
+   "Actions or controls that use Mouse settings outside System Settings would probably fail."
+  ]
+ ]
+}

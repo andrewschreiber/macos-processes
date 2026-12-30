@@ -1,0 +1,113 @@
+{
+ "slug": "diskimages-helper",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the helper process that attaches disk images, such as DMG files, for Apple's DiskImages framework, and reads and writes their contents while they are in use.",
+ "summary_basis": "inferred",
+ "role": "The hdiutil man page says that attaching an image with a helper process is the default, but it does not name the helper. This process sits inside DiskImages.framework, the framework that hdiutil uses. A second process, diskimagesiod, can also do disk image work. A 2022 test by The Eclectic Light Company found it unclear how macOS chooses between the two.",
+ "features": [
+  "Disk images (DMG, sparse image, sparse bundle)",
+  "hdiutil command"
+ ],
+ "busy": [
+  {
+   "trigger": "Large writes to a mounted disk image. In a 2022 test it was the most active process listed during such writes.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2022/07/05/why-are-disk-images-so-slow-at-writing/"
+  },
+  {
+   "trigger": "Scripts that mount images and never detach them. A Mozilla test system collected many leftover helper processes this way.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1114833"
+  }
+ ],
+ "normal": "Run hdiutil info to list the images that are attached now. A helper that remains after its image was unmounted can mean that the image was never detached. Mozilla found this cause in its test scripts.",
+ "fixes": [
+  {
+   "step": "Run hdiutil info to find attached images, then run hdiutil detach with the device name. The man page says detach also ends any associated process.",
+   "risk": "The volume goes away. Apps that use files on it lose access.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html"
+  },
+  {
+   "step": "If a normal detach fails, close the files on the volume first. As a last step, use hdiutil detach with -force.",
+   "risk": "The -force option ignores open files on the volume, so unsaved or unfinished writes can be lost.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/hdiutil.1.html"
+  },
+  {
+   "step": "In scripts, end with hdiutil detach, not only an unmount. This change stopped the leftover helpers in Mozilla's test system.",
+   "risk": "The detach can fail while files on the volume are still open, so the script must check the result.",
+   "basis": "reported",
+   "source_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1114833"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Disk images that this helper serves would probably fail to attach, or their mounted volumes would stop working.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The hdiutil man page says that attaching with a helper process is again the default as of Mac OS X 10.5. The process is older: CVE-2007-0721 names it in Mac OS X 10.3.9 and 10.4 through 10.4.8.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/teng-lin/patina-iptv/issues/1244",
+   "title": "CI: macOS DMG packaging keeps hitting hdiutil / diskimages-helper races (verify EAGAIN, eject teardown, create 'Resource busy')",
+   "site": "github.com",
+   "date": "2026-12-18",
+   "adds": "Build failures on a macOS 15 runner where the helper still held the image, with the changes the project tried.",
+   "quote": "races between hdiutil and the macOS disk-image helper (diskimages-helper).",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/",
+   "title": "Dismal write performance of Disk Images",
+   "site": "eclecticlight.co",
+   "date": "2022-07-07",
+   "adds": "Compares threads and CPU use of diskimages-helper and diskimagesiod during write tests.",
+   "quote": "It's unclear how macOS chooses whether to run diskimages-helper or diskimagesiod",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1114833",
+   "title": "1114833 - [steeplechase] Mac leaves hanging diskimages-helper processes",
+   "site": "bugzilla.mozilla.org",
+   "date": null,
+   "adds": "Traces leftover helper processes to a script that unmounted images but did not detach them.",
+   "quote": "Mac leaves hanging diskimages-helper processes",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2022/07/05/why-are-disk-images-so-slow-at-writing/",
+   "title": "Why are Disk Images so slow at writing?",
+   "site": "eclecticlight.co",
+   "date": "2022-07-05",
+   "adds": "Measures the helper while files are written to encrypted and unencrypted disk images.",
+   "quote": "The most active process listed over that period was diskimages-helper",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

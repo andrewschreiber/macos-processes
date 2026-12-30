@@ -1,0 +1,33 @@
+{
+ "slug": "vncprivilegeproxy",
+ "pairs": [
+  [
+   "Helper daemon for the Mac's built-in screen sharing server, which lets other computers view or control this Mac.",
+   "Helper daemon for the built-in screen sharing server, which lets other computers view or control this Mac."
+  ],
+  [
+   "launchd runs it as root under the job com.apple.RemoteDesktop.PrivilegeProxy, which offers a Mach service of the same name. The program sits inside AppleVNCServer.bundle in the system's RemoteManagement folder. Apple's man page says that the screen sharing server uses it and that it should not be run directly. Apple does not describe which tasks it performs.",
+   "launchd runs it as root under the job com.apple.RemoteDesktop.PrivilegeProxy, with a Mach service of the same name, from AppleVNCServer.bundle in the system's RemoteManagement folder. Apple's man page says it should not be run directly, and Apple does not describe which tasks it performs."
+  ],
+  [
+   "It is at least as old as macOS Mojave, whose manual has a page for it. That man page is dated April 8, 2017.",
+   "It is at least as old as macOS Mojave, whose man page for it is dated April 8, 2017."
+  ],
+  [
+   "System Settings > General > Sharing > Screen Sharing. Remote Management is a separate switch in the same place, and the two cannot be on at the same time.",
+   "System Settings > General > Sharing > Screen Sharing. Remote Management, a separate switch there, cannot be on at the same time."
+  ],
+  [
+   "If nobody needs to view or control this Mac remotely, turn off Screen Sharing in System Settings > General > Sharing.",
+   "If nobody needs remote access to this Mac's screen, turn off Screen Sharing in System Settings > General > Sharing."
+  ],
+  [
+   "Other computers on the network can no longer connect to this Mac's screen.",
+   "Other computers can no longer connect to this Mac's screen."
+  ],
+  [
+   "Incoming screen sharing connections to this Mac would probably fail or work only in part, because the screen sharing server uses this helper.",
+   "Incoming screen sharing connections would probably fail or work only in part."
+  ]
+ ]
+}

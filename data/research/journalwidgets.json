@@ -1,0 +1,37 @@
+{
+ "slug": "journalwidgets",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the widgets of Apple's Journal app. It is an app extension stored inside Journal.app.",
+ "summary_basis": "inferred",
+ "role": "The program is an extension in the PlugIns folder of Journal.app, and it links Apple's WidgetKit, SwiftUI and AppIntents frameworks. It runs in the app sandbox and has no launchd job of its own. Its app group entitlements suggest that it shares data with the Journal app. MacRumors described the Journal widgets in iOS 18 as a way to start an entry, see streaks and get writing prompts, but no source found describes the Mac widgets.",
+ "features": [
+  "Journal app",
+  "Widgets on the desktop and in Notification Center"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If you added a Journal widget, Control-click the wallpaper, choose Edit Widgets, then click the Remove button on that widget.",
+   "risk": "You lose the widget and its settings until you add it again. No source confirms that this stops the process.",
+   "basis": "inferred",
+   "source_url": "https://support.apple.com/HT211789"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Journal widgets would probably stop updating or show no content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The Journal app came to the Mac with macOS 26, according to 9to5Mac. No source found says when this widget extension first appeared on the Mac.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "nandtaskscheduler",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A periodic background refresh of data on the NAND flash is running. The man page does not say how long it takes or how much data it touches.",
+   "url": "https://manp.gs/mac/8/NANDTaskScheduler",
+   "verdict": "supported",
+   "why": "The man page says the daemon periodically runs in the background to refresh data stored on NAND to improve data retention. It gives no duration, data amount or resource usage, as the claim states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,192 @@
+{
+ "slug": "storagekitd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Root helper daemon for Apple's StorageKit framework. It keeps track of disk state and does privileged disk work for macOS clients such as diskutil.",
+ "summary_basis": "documented",
+ "role": "The man page says various macOS clients use it and that it is not meant to be run directly. Kandji's researchers found that diskutil sends mount requests to storagekitd, which then calls diskarbitrationd. Microsoft found that some operations, such as disk repair, start directly under storagekitd, so file system tools can appear as its child processes. These can include third-party tools, for example NTFS or ExtFS tools from Paragon or Tuxera.",
+ "features": [
+  "Disk Utility",
+  "diskutil command",
+  "Mounting and repairing disks",
+  "Resizing APFS containers"
+ ],
+ "busy": [
+  {
+   "trigger": "Shrinking an APFS container. The daemon waits on the kernel while data is moved, and in one logged case this ran for many minutes.",
+   "basis": "reported",
+   "source_url": "https://github.com/omacom/omarchy-mac-installer/issues/196"
+  },
+  {
+   "trigger": "Software that polls the disk list. On hosted macOS build VMs, an agent's regular disk polling made storagekitd hold a disk open briefly, and ejects failed as busy.",
+   "basis": "reported",
+   "source_url": "https://github.com/realkarych/kora/issues/1351"
+  }
+ ],
+ "normal": "During an APFS shrink, diskutil at 0% CPU does not prove that work has stopped. Users saw kernel disk activity continue while diskutil waited. Check disk activity and free space before you decide that it is stuck.",
+ "fixes": [
+  {
+   "step": "If diskutil hangs at 0% CPU during an APFS shrink, do not kill storagekitd. First check with df and iostat whether data is still moving. Restart only after activity ends.",
+   "risk": "The container can end up smaller than its partition, so some space looks missing until it is reclaimed.",
+   "basis": "reported",
+   "source_url": "https://github.com/omacom/omarchy-mac-installer/issues/196"
+  },
+  {
+   "step": "If a stalled shrink left the container smaller than its partition, reclaim the space with diskutil apfs resizeContainer. Users resized to slightly under the partition size, then ran it again with size 0.",
+   "risk": "This changes the live disk layout. A wrong disk identifier affects the wrong container. Have a current backup first.",
+   "basis": "reported",
+   "source_url": "https://github.com/omacom/omarchy-mac-installer/issues/196"
+  },
+  {
+   "step": "If hdiutil fails with a busy disk while a script creates an image, create a blank image, attach it once with -nomount, then format and mount it as separate steps.",
+   "risk": "The script must detach the image itself. A wrong device name would format the wrong disk.",
+   "basis": "reported",
+   "source_url": "https://github.com/realkarych/kora/issues/1351"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Privileged disk operations by StorageKit clients would probably fail or wait, because the daemon performs them.",
+   "basis": "inferred",
+   "source_url": "https://unix.com/man-page/mojave/8/storagekitd"
+  },
+  {
+   "what": "Killing it in the middle of an APFS shrink leaves diskutil hanging at 0% CPU. A developer reproduced this on macOS 27.2.1.",
+   "basis": "reported",
+   "source_url": "https://github.com/omacom/omarchy-mac-installer/issues/196"
+  },
+  {
+   "what": "A sandboxed app on macOS 26.3 hung while it waited for a command it had started. A temporary sandbox exception for com.apple.storagekitd, suggested by an Apple engineer, got around it.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/815676"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated November 11, 2016. Apple fixed several StorageKit security flaws in macOS 15.1, 15.2 and 15.3.",
+ "cves": [
+  {
+   "id": "CVE-2024-44243",
+   "component": "StorageKit",
+   "impact": "An app may be able to modify protected parts of the file system",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  },
+  {
+   "id": "CVE-2024-44210",
+   "component": "StorageKit",
+   "impact": "An app may be able to access user-sensitive data",
+   "fixed_in": "macOS Sequoia 15.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121564"
+  },
+  {
+   "id": "CVE-2025-24176",
+   "component": "StorageKit",
+   "impact": "A local attacker may be able to elevate their privileges",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  },
+  {
+   "id": "CVE-2025-24107",
+   "component": "StorageKit",
+   "impact": "A malicious app may be able to gain root privileges",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  },
+  {
+   "id": "CVE-2024-44224",
+   "component": "StorageKit",
+   "impact": "A malicious app may be able to gain root privileges",
+   "fixed_in": "macOS Sequoia 15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/121839"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/omacom/omarchy-mac-installer/issues/196",
+   "title": "Resize can stall after the APFS shrink, leaving the container smaller than disk0s2",
+   "site": "GitHub",
+   "date": "2026-11-06",
+   "adds": "Logs, a reproduction and recovery steps for the stalled APFS shrink on macOS 27.",
+   "quote": "Killing `storagekitd` mid-shrink reproduces the exact 0% CPU `diskutil` hang.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/omacom/omarchy-mac-installer/pull/296",
+   "title": "Mitigate storagekitd idle-exit kills during APFS resize",
+   "site": "GitHub",
+   "date": "2026-12-10",
+   "adds": "Explains why macOS can end the daemon as idle while it is still working.",
+   "quote": "does not hold an XPC/OS transaction while its worker thread is blocked",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243/",
+   "title": "Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions",
+   "site": "Microsoft Security Blog",
+   "date": "2025-01-13",
+   "adds": "Shows defenders why child processes of this daemon deserve monitoring.",
+   "quote": "storagekitd has many SIP bypassing capabilities",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.iru.com/blog/macos-audit-story-part3",
+   "title": "Uncovering Apple Vulnerabilities: diskarbitrationd and storagekitd Audit Part 3",
+   "site": "Iru (formerly Kandji)",
+   "date": "2025-02-21",
+   "adds": "Explains how diskutil, storagekitd and diskarbitrationd work together on mounts, and flaws Apple has fixed.",
+   "quote": "storagekitd is a process running as root and unsandboxed.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/815676",
+   "title": "process.waitUntilExit never exits in tahoe 26.3",
+   "site": "Apple Developer Forums",
+   "date": "2026-02",
+   "adds": "An Apple engineer confirms a bug and discusses a sandbox exception for the daemon.",
+   "quote": "The app did not pass the review becuase of the com.apple.storagekitd entitlement usage.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/realkarych/kora/issues/1351",
+   "title": "Wait for a busy macOS pressure image creation to clear",
+   "site": "GitHub",
+   "date": "2026-11-11",
+   "adds": "Traces busy-disk errors in automated image creation on macOS build machines.",
+   "quote": "`storagekitd` may open the raw whole-disk node while the fixture formats or mounts",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  }
+ ]
+}

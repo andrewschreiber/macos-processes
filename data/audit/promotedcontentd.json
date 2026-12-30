@@ -1,0 +1,100 @@
+{
+ "slug": "promotedcontentd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Repeated crashes of the copy inside the Xcode iOS Simulator. Developers saw this on macOS 13.4.1 with Xcode 14.3.1. One tied each crash to a DNS blocker stopping iadsdk.apple.com.",
+   "url": "https://developer.apple.com/forums/thread/732711",
+   "verdict": "unreachable",
+   "why": "The Apple Developer Forums thread returned HTTP 429 on three attempts, so nothing could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If \"promotedcontentd quit unexpectedly\" keeps appearing while you use Xcode previews or the Simulator, check whether a DNS or content blocker stops iadsdk.apple.com. Allow that host as a test. Risk: Your blocker will no longer stop Apple ad requests to that host. The thread does not confirm that this ends the crashes.",
+   "url": "https://developer.apple.com/forums/thread/732711",
+   "verdict": "unreachable",
+   "why": "The thread returned HTTP 429 on three attempts, so the fact behind this inference could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "One developer stopped the repeated crashes by adding a local DNS record that points iadsdk.apple.com to 127.0.0.1. Risk: Ad requests to that host fail on every device that uses that DNS server. Only one person reported success, and Apple did not comment.",
+   "url": "https://developer.apple.com/forums/thread/732711",
+   "verdict": "unreachable",
+   "why": "The thread returned HTTP 429 on three attempts, so the DNS workaround and the replies could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowApplePersonalizedAdvertising: In the com.apple.applicationaccess payload. If false, the system limits Apple personalized advertising. macOS 12 or later, not available with User Enrollment. Apple does not say that it stops this process.",
+   "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml",
+   "verdict": "supported",
+   "why": "The Apple YAML for com.apple.applicationaccess lists the key as a boolean, introduced in macOS 12.0, with User Enrollment forbidden, and says: \"If `false`, the system limits Apple personalized advertising.\" The entry as returned mentions no process.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"promotedcontentd continuously crashes when iadsdk.apple.com is DNS blocked\" (2023-06) is about this process (score 2/2). Shows the crash type, the path of the Simulator copy, and one developer's DNS workaround. Quote: promotedcontentd continuously crashes when iadsdk.apple.com is DNS blocked",
+   "url": "https://developer.apple.com/forums/thread/732711",
+   "verdict": "unreachable",
+   "why": "The thread returned HTTP 429 on three attempts, so the title, quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"86.0.587.0 on MAC (Big Sur Dev 3 11.0 Beta (20A5323l))\" (2020-08-04) is about this process (score 0/2). Early log lines show the process failing sandbox setup and launchd restarting it on a Big Sur beta. Quote: promotedcontentd[85954]: sandbox initialization failed: prelude:8:17: illegal argument:",
+   "url": "https://techcommunity.microsoft.com/discussions/edgeinsiderdiscussions/86-0-587-0-on-mac-big-sur-dev-3-11-0-beta-20a5323l-/1566217",
+   "verdict": "supported",
+   "why": "The post, dated Aug 04, 2020, holds the quoted log line. Nearby launchd lines show the service exiting with code 1 and its respawn being delayed by 10 seconds. The process appears only in log lines.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Apple Advertising & Privacy\" (null) is about this process (score 0/2). Apple explains which apps show ads, what data it receives, and which settings apply. It does not name the process. Quote: a random identifier not tied to your Apple Account",
+   "url": "https://www.apple.com/legal/privacy/data/en/apple-advertising/",
+   "verdict": "supported",
+   "why": "The page holds the quoted phrase, lists the apps that show ads, the data received and the Mac settings. It does not name the process, as the description says. It covers in depth the ad feature this process appears to serve, so the score should be 1.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

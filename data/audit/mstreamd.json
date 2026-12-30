@@ -1,0 +1,115 @@
+{
+ "slug": "mstreamd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Opening a shared album in Photos while iCloud is still syncing. One writer saw this on the macOS Catalina beta in 2019.",
+   "url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html",
+   "verdict": "supported",
+   "why": "The page says the overload gets worse if the user opens a Shared Albums album in Photos while iCloud data is still syncing. It is dated July 12, 2019 and concerns the Catalina beta.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "The period right after a macOS installation. The same writer says the load usually ends over time.",
+   "url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html",
+   "verdict": "supported",
+   "why": "The page says the CPU overload appears immediately after the operating system is installed and that in time everything returns to normal.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If you do not use Shared Albums on this Mac, open Photos, choose Photos > Settings, click iCloud, and deselect Shared Albums. That mstreamd's load then drops is an inference from its documented role. Risk: You can no longer use shared albums on this Mac. They stay available on your other devices that have the feature on.",
+   "url": "https://support.apple.com/guide/photos/pht013f36be9",
+   "verdict": "supported",
+   "why": "Apple's guide gives Photos > Settings > iCloud and the Shared Albums checkbox, and says other devices with the feature on can still use shared albums. The effect on load is clearly labeled as an inference.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Force quit mstreamd in Activity Monitor. One writer did this to stop high CPU use on the Catalina beta. Risk: It is not a lasting fix, because launchd keeps the process alive and starts it again. Shared Albums sync may be interrupted.",
+   "url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html",
+   "verdict": "overstated",
+   "why": "The page says to use Force Quit in Activity Monitor, but says the process comes back after the operating system is restarted. It does not say that launchd keeps it alive or restarts it at once, and it does not mention interrupted sync.",
+   "fix": "Force quit mstreamd in Activity Monitor. One writer suggests this for high CPU use on the Catalina beta.",
+   "risk": "It is not a lasting fix. The writer says the process starts again after you restart the Mac.",
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Shared Albums in Photos on this Mac would probably stop updating, because the man page makes mstreamd responsible for them.",
+   "url": "https://keith.github.io/xcode-man-pages/mstreamd.8.html",
+   "verdict": "supported",
+   "why": "The man page says mstreamd is responsible for My Photo Stream and Shared Albums for Photos, and the claim is worded as probable.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"What Is photolibraryd on Mac? The Photos Library Agent\" (2026-08-13) is about this process (score 1/2). Compares the Photos background processes on macOS 26.6. The publisher sells a Mac monitoring app. Quote: Wasn't running here at all",
+   "url": "https://coreguard.app/insights/what-is-photolibraryd-mac/",
+   "verdict": "supported",
+   "why": "The article, dated August 13, 2026, covers several Photos daemons on macOS 26.6 and says of mstreamd \"Wasn't running here at all\". The publisher, CoreGuard, offers a Mac health monitor.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Overload CPU macOS Catalina - mstreamd [HowTo Fix]\" (2019-07-12) is about this process (score 2/2). First-hand report of high CPU use on the Catalina beta. Old, with no reader confirmation. Quote: the process \"mstreamd\" is the one that causes a marked heating of the processor",
+   "url": "https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html",
+   "verdict": "supported",
+   "why": "The article is about mstreamd overloading the CPU on the Catalina beta, is dated July 12, 2019, contains the quoted statement about heating, and shows no reader comments.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"mstreamd(8)\" (2018-12-18) is about this process (score 2/2). Web copy of Apple's man page, the only Apple description of this process found. Quote: mstreamd is the photo stream agent. It is responsible for My Photo Stream and Shared Albums for Photos.",
+   "url": "https://keith.github.io/xcode-man-pages/mstreamd.8.html",
+   "verdict": "supported",
+   "why": "The page is a web copy of the mstreamd(8) man page dated December 18, 2018, and contains the quote exactly.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [
+  "Role: \"launchd keeps it alive\" is contradicted by the CoreGuard article, which found mstreamd not running at all on macOS 26.6 and describes it as idle unless you share. None of the opened sources says that launchd keeps mstreamd alive."
+ ],
+ "summary_fix": null,
+ "role_fix": "mstreamd is a launchd agent that runs as the logged-in user. It does not always run: one 2026 check on macOS 26.6, on a Mac without Shared Albums, did not find it running. It is part of Apple's private MediaStream framework. Its man page points to cloudphotod and photolibraryd as related processes. Its entitlements cover iCloud, push notifications, Apple's IDS messaging service, contacts and Photos storage."
+}

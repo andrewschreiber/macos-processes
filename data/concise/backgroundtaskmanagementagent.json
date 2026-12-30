@@ -1,0 +1,77 @@
+{
+ "slug": "backgroundtaskmanagementagent",
+ "pairs": [
+  [
+   "Shows the notifications that tell a user when software adds login items or other background tasks. One copy runs for each logged-in user.",
+   "Notifies each logged-in user, through a per-user copy, when software adds login items or other background tasks."
+  ],
+  [
+   "Its man page says it covers Login Items in System Settings, items installed with SMAppService or SMLoginItemSetEnabled(), and items from managed device profiles. It is started by launchd as a per-user agent and is not meant to be run by hand. Its launchd job also registers a notification service under the name com.apple.BTMNotificationAgent, the identifier that Mac admins use in notification profiles.",
+   "Its man page says it covers Login Items in System Settings, items installed with SMAppService or SMLoginItemSetEnabled(), and items from managed device profiles. launchd starts it, not the user, and its job registers the notification service com.apple.BTMNotificationAgent, the identifier Mac admins use in notification profiles."
+  ],
+  [
+   "On a managed Mac, items that match a rule share one notification. Apple says repeat notices are then held back for 24 hours, or for a day or a week if the user snoozes them.",
+   "On a managed Mac, items that match a rule share one notification. Apple says repeats are then held back for 24 hours, or for a day or a week if snoozed."
+  ],
+  [
+   "An organization's managed login items, launch agents or launch daemons are installed, and the user is notified.",
+   "An organization's managed login items, launch agents or launch daemons are installed."
+  ],
+  [
+   "An app upgrade changes the executable or property list of a background item. One developer saw a new notice at the next login on macOS 15.",
+   "An app upgrade changes a background item's executable or property list. One developer saw a new notice at the next login on macOS 15."
+  ],
+  [
+   "It only prints information.",
+   "Only prints information."
+  ],
+  [
+   "To reset login and background item data, for example between tests, run sfltool resetbtm, then restart the Mac as Apple recommends.",
+   "To reset login and background item data, for example between tests, run sfltool resetbtm, then restart as Apple recommends."
+  ],
+  [
+   "It resets login and background item data. You may have to add or approve items again.",
+   "You may have to add or approve items again."
+  ],
+  [
+   "On managed Macs, use a Notifications profile for com.apple.btmnotificationagent to silence the notices.",
+   "On managed Macs, silence the notices with a Notifications profile for com.apple.btmnotificationagent."
+  ],
+  [
+   "It silences notices for all background items, not only approved ones, so users lose a warning about unwanted software. It does not approve or block any item.",
+   "Silences notices for all background items, not only approved ones, so users lose a warning about unwanted software. It does not approve or block any item."
+  ],
+  [
+   "Users would probably not see notices about newly added login items and background tasks.",
+   "Users would probably not see notices about new login items and background tasks."
+  ],
+  [
+   "Part of the same framework, not the agent's own data. It holds details of known third-party helpers.",
+   "Holds details of known third-party helpers; part of the same framework, not the agent's own data."
+  ],
+  [
+   "Automatically enables and allows login and background items that match a rule by bundle identifier, label or team identifier. Needs macOS 13 or later and user-approved device management.",
+   "Automatically enables and allows login and background items matching a rule by bundle identifier, label or team identifier. Needs macOS 13 or later and user-approved device management."
+  ],
+  [
+   "Apple's reference for admins: managed rules, notification timing, sfltool commands and log filters.",
+   "Apple's admin reference: managed rules, notification timing, sfltool commands and log filters."
+  ],
+  [
+   "Example profile that silences this agent's notices, with clear limits on what it does.",
+   "Example profile that silences the notices, with clear limits on what it does."
+  ],
+  [
+   "Admins compare profiles that silence the agent's notices during enrollment, and what still gets through.",
+   "Admins compare profiles that silence notices during enrollment, and what still gets through."
+  ],
+  [
+   "Explains how to read a dumpbtm listing, including whether the user was notified, and what a reset leaves behind.",
+   "How to read a dumpbtm listing, including whether the user was notified, and what a reset leaves behind."
+  ],
+  [
+   "For developers: log lines that show why an upgraded launch agent triggers the notice again.",
+   "For developers: log lines showing why an upgraded launch agent triggers the notice again."
+  ]
+ ]
+}

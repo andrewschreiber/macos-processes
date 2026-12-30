@@ -1,0 +1,162 @@
+{
+ "slug": "sysextd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages system extensions: the drivers, network filters and security modules that apps install to run outside the kernel. It starts automatically when its services are needed.",
+ "summary_basis": "documented",
+ "role": "An app asks macOS to activate, update or deactivate an extension that ships inside its bundle. During activation the system checks the app's location, the code signature, the entitlements and the identifiers. sysextd works with other daemons, the host apps and the extensions themselves. It runs as root, and Apple says users should not start it by hand.",
+ "features": [
+  "Login Items & Extensions in System Settings",
+  "Third-party security apps that use Endpoint Security",
+  "VPN, firewall and content filter apps that use Network Extension",
+  "Third-party hardware drivers built with DriverKit"
+ ],
+ "busy": [
+  {
+   "trigger": "An app asks to activate or update its system extension, and the system verifies it.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/systemextensions/installing-system-extensions-and-drivers.md"
+  },
+  {
+   "trigger": "A system extension profile is installed or removed. Since macOS 11.3 this can change the state of extensions on the Mac.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  },
+  {
+   "trigger": "sysextd crashes and restarts while it handles an extension that is stuck between two versions.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/657162"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Run \"systemextensionsctl list\" in Terminal to see each installed extension and its state. This shows which app to look at.",
+   "risk": "None. It only lists extensions.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/systemextensions/installing-system-extensions-and-drivers.md"
+  },
+  {
+   "step": "If an extension remains after its app is deleted, open System Settings > General > Login Items & Extensions. Show extensions By Category, click the info button for Network Extensions, and choose Delete Extension.",
+   "risk": "The app that owns the extension loses that function, such as its firewall or VPN. The steps come from a report on macOS 26 and cover network extensions.",
+   "basis": "reported",
+   "source_url": "https://obdev.at/blog/deletion-impossible-2"
+  },
+  {
+   "step": "If sysextd crashes on every request for one extension, restart the Mac and try the request again. One developer reported that this cleared the crash.",
+   "risk": "Unsaved work can be lost. The cause was not found, so the crash may return.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/746294"
+  },
+  {
+   "step": "For developers: if activation fails with \"Extension not found in App bundle\", name the extension bundle exactly after its bundle identifier.",
+   "risk": "The app must be rebuilt and signed again.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/forums/thread/824746"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Apps probably cannot activate, update or remove their system extensions.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Newly installed security, VPN, filter or driver apps that need a system extension probably cannot finish setup.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/SystemExtensions",
+   "note": "System extensions and data managed by the daemon, according to its man page.",
+   "source_url": "https://leancrew.com/all-this/man/man8/sysextd.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.system-extension-policy: AllowedSystemExtensions",
+   "effect": "Maps team identifiers to the bundle identifiers that are allowed. An allowed extension that is pending completes its activation. Removing the payload deactivates it.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  },
+  {
+   "key": "com.apple.system-extension-policy: AllowUserOverrides",
+   "effect": "When false, users cannot approve extensions that the profiles do not allow. One profile with false is enough to set it.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  },
+  {
+   "key": "com.apple.system-extension-policy: NonRemovableSystemExtensions",
+   "effect": "Maps team identifiers to the bundle identifiers of extensions that are non-removable.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/systemextensions.md"
+  }
+ ],
+ "history": "Introduced in macOS Catalina 10.15, according to its man page.",
+ "cves": [
+  {
+   "id": "CVE-2025-24135",
+   "component": "System Extensions",
+   "impact": "An app may be able to gain elevated privileges",
+   "fixed_in": "macOS Sequoia 15.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/122068"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/824746",
+   "title": "sysextd silently fails to realize a signed DriverKit extension after \"attempting to realize\"",
+   "site": "Apple Developer Forums",
+   "date": "2026-04",
+   "adds": "An Apple engineer explains a failed activation on macOS 26.4.1: the bundle name did not match its identifier.",
+   "quote": "sysextd is what failed the load and it didn't log additional info because the error it passed back contained the \"full\" explanation.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/657162",
+   "title": "NE SystemExtension upgrade deadlock (OSSystemExtensionErrorDomain 1)",
+   "site": "Apple Developer Forums",
+   "date": "2020-08",
+   "adds": "Logs of sysextd crashing on an extension stuck between versions, with replies from Apple staff. No confirmed fix.",
+   "quote": "sysextd shouldn't crash no matter what you throw at it.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/746294",
+   "title": "I Hate Black Boxes: An Apple Love Story, Part ${random}: System Extensions",
+   "site": "Apple Developer Forums",
+   "date": "2024-02",
+   "adds": "A developer sees sysextd crash on each extension request until the Mac is restarted.",
+   "quote": "And `sysextd` is crashing, every time this happens.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://obdev.at/blog/deletion-impossible-2",
+   "title": "Deletion Impossible 2",
+   "site": "Objective Development",
+   "date": "2025-09-29",
+   "adds": "Shows how to find and delete an extension that macOS 26 leaves behind after its app is deleted.",
+   "quote": "this process fails silently on macOS 26",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

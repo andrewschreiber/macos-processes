@@ -1,0 +1,49 @@
+{
+ "slug": "appstorecomponentsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably the background helper for Apple's private AppStoreComponents framework, which appears to supply App Store content and purchase functions to other software.",
+ "summary_basis": "inferred",
+ "role": "It is a launchd agent that runs as the logged-in user and offers the service com.apple.appstorecomponentsd.xpc to other processes. Its entitlements cover the App Store background services, Apple media services, Apple accounts and payments. This suggests that it takes part in App Store account and purchase tasks. No Apple documentation of its exact job was found.",
+ "features": [
+  "App Store"
+ ],
+ "busy": [
+  {
+   "trigger": "On macOS 27 beta 2, a writer cites many user reports of this process and appstoreagent each using up to 150% CPU. The article links them to a retry loop after a database error.",
+   "basis": "reported",
+   "source_url": "https://www.xda-developers.com/used-gpt-5-5-figure-out-laptop-battery-drain-found-bug/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [
+  {
+   "path": "~/Library/Caches/com.apple.appstorecomponentsd",
+   "note": "Cache folder, listed with other App Store caches in a 2023 troubleshooting guide. Not confirmed on macOS 27.",
+   "source_url": "https://www.switchingtomac.com/?p=25216"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.xda-developers.com/used-gpt-5-5-figure-out-laptop-battery-drain-found-bug/",
+   "title": "I used GPT-5.5 to figure out why my laptop battery was draining, and it found the bug in minutes",
+   "site": "XDA Developers",
+   "date": "2026-06-30",
+   "adds": "Traces the related appstoreagent loop on macOS 27 beta 2 to a database error. Mentions this process only once.",
+   "quote": "I saw many reports of appstoreagent and appstorecomponentsd constantly eating up to 150% CPU each",
+   "about": 0,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "analyticsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Collects diagnostics and usage data on the Mac for users who have opted in to sharing analytics with Apple.",
+ "summary_basis": "documented",
+ "role": "It is the daemon of Apple's private CoreAnalytics framework and runs under its own account, _analyticsd. According to CrowdStrike's 2018 research on macOS 10.13, system components stage records with it, and it writes them to a report file about once a day. Those reports include which programs ran, so forensic examiners use them as evidence of program execution. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Share Mac Analytics",
+  "Analytics & Improvements in Privacy & Security settings",
+  "Analytics reports in /Library/Logs/DiagnosticReports"
+ ],
+ "busy": [
+  {
+   "trigger": "Writing the analytics report when a diagnostic period closes. On macOS 10.13 this was the first sleep or shutdown after 00:00 UTC.",
+   "basis": "reported",
+   "source_url": "https://www.crowdstrike.com/en-us/blog/i-know-what-you-did-last-month-a-new-artifact-of-execution-on-macos-10-13/"
+  },
+  {
+   "trigger": "High CPU use with no known cause. Users reported it on the macOS 10.13 beta in 2017, and one more did in February 2025.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/82409"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. This stops sharing with Apple. A user report from the High Sierra era says the daemon keeps running anyway.",
+ "breaks": [
+  {
+   "what": "New analytics reports, and the program execution history that forensic tools read from them, would probably stop being written.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Logs/DiagnosticReports/Analytics_*.core_analytics",
+   "note": "Finished reports as JSON records, including program execution history. Described on macOS 10.13.",
+   "source_url": "https://www.crowdstrike.com/en-us/blog/i-know-what-you-did-last-month-a-new-artifact-of-execution-on-macos-10-13/"
+  },
+  {
+   "path": "/private/var/db/analyticsd/aggregates/",
+   "note": "Staging files for the current period, before they go into a report. Reading them requires root.",
+   "source_url": "https://docs-macfor-io.pages.dev/plugins/system-coreanalytics/"
+  },
+  {
+   "path": "/private/var/db/analyticsd/Library/Preferences/",
+   "note": "The daemon's own preference files. On macOS 10.13 they recorded the last and next submission times.",
+   "source_url": "https://www.crowdstrike.com/en-us/blog/i-know-what-you-did-last-month-a-new-artifact-of-execution-on-macos-10-13/"
+  }
+ ],
+ "network": "Its entitlements allow outgoing connections, but no source found names the servers it contacts. Apple says shared Mac analytics are sent to Apple over the internet, and are held until the Mac is online.",
+ "mdm": [
+  {
+   "key": "allowDiagnosticSubmission (com.apple.applicationaccess)",
+   "effect": "If false, the device does not automatically submit diagnostic reports to Apple. Available since macOS 10.13. The text does not say that analyticsd stops running.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "CrowdStrike says Apple introduced CoreAnalytics in macOS 10.13 High Sierra. The analyticsd man page carries an older date, 22/04/14.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.crowdstrike.com/en-us/blog/i-know-what-you-did-last-month-a-new-artifact-of-execution-on-macos-10-13/",
+   "title": "I Know What You Did Last Month: A New Artifact of Execution on macOS 10.13",
+   "site": "CrowdStrike",
+   "date": "2018-07-24",
+   "adds": "Explains the report format, timestamps and staging files in detail, for forensic use.",
+   "quote": "The analytics daemon, which is responsible for producing and gathering system analytics and diagnostics data",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs-macfor-io.pages.dev/plugins/system-coreanalytics/",
+   "title": "System CoreAnalytics plugin",
+   "site": "MacFor.io",
+   "date": null,
+   "adds": "Lists more file paths, including configuration and submission status, and which ones need root.",
+   "quote": "from the analyticsd subsystem",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/82409",
+   "title": "analyticsd",
+   "site": "Apple Developer Forums",
+   "date": "2017-07",
+   "adds": "Short thread of high CPU reports, with a new one in 2025. It has no answer.",
+   "quote": "Combination of analyticsd and devicemgrd running at 100% of cpu on Mac Mini",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

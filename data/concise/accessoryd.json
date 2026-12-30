@@ -1,0 +1,25 @@
+{
+ "slug": "accessoryd",
+ "pairs": [
+  [
+   "Probably the system service that manages connections to hardware accessories, checks their authentication, and passes accessory information to other parts of macOS.",
+   "Probably manages connections to hardware accessories, checks their authentication, and passes accessory information to other parts of macOS."
+  ],
+  [
+   "It is a root launchd daemon inside Apple's private CoreAccessories framework. Its Mach services cover accessory connection information, External Accessory, HID, Now Playing and accessory transport. Its entitlements include USB authentication and access to Apple's authentication coprocessor driver, which suggests that it helps verify accessories. It is a different process from accessoryupdaterd, which appears in many reports of high CPU use.",
+   "This root launchd daemon in Apple's private CoreAccessories framework has Mach services for accessory connection information, External Accessory, HID, Now Playing and accessory transport, and entitlements for USB authentication and Apple's authentication coprocessor driver. It is not accessoryupdaterd, which appears in many reports of high CPU use."
+  ],
+  [
+   "On iOS, a developer found that CoreAccessories could not open its transport server when this job was disabled, so accessory identification could not start. This was not tested on a Mac.",
+   "On iOS, a developer found that with this job disabled, CoreAccessories could not open its transport server, so accessory identification could not start; not tested on a Mac."
+  ],
+  [
+   "Shows on iOS how accessoryd's Mach services are needed before an iAP2 accessory can be identified.",
+   "Shows that on iOS an iAP2 accessory needs accessoryd's Mach services to be identified."
+  ],
+  [
+   "An accessory developer uses the accessoryd-packets log from a sysdiagnose to debug a failed session.",
+   "An accessory developer debugs a failed session with the accessoryd-packets log from a sysdiagnose."
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "slug": "corebrightnessd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Manages Night Shift, which shifts the screen to warmer colors. Users and developers also report that it handles display and keyboard brightness.",
+ "summary_basis": "documented",
+ "role": "Apple's man page gives it one job: managing Night Shift. launchd runs it as root and keeps it alive, and it offers the Mach service com.apple.backlightd. One developer's investigation describes it as the daemon behind the brightness keys, Control Center and the Touch Bar. Its entitlements for SkyLight brightness and display control fit that wider role.",
+ "features": [
+  "Night Shift",
+  "Display brightness",
+  "Keyboard backlight",
+  "True Tone"
+ ],
+ "busy": [
+  {
+   "trigger": "A bug on macOS 10.13 High Sierra in 2017 apparently caused high CPU use. The article that describes it calls such cases rare.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/"
+  },
+  {
+   "trigger": "A third-party app that controls Night Shift may cause high CPU use.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/"
+  }
+ ],
+ "normal": "A manual Night Shift change that reverts at sunrise or at the next scheduled time is normal. Apple describes the manual switch as lasting only until then.",
+ "fixes": [
+  {
+   "step": "If it uses a lot of CPU, turn Night Shift off in System Settings > Displays > Night Shift and see whether the load drops.",
+   "risk": "The screen no longer shifts to warmer colors in the evening.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/"
+  },
+  {
+   "step": "Quit any third-party app that controls Night Shift, then check the load again. If it drops, report the problem to the app's developer.",
+   "risk": "You lose that app's display controls while it is closed.",
+   "basis": "reported",
+   "source_url": "https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/"
+  },
+  {
+   "step": "If an app cannot change the keyboard light in a bright room, turn off automatic keyboard brightness and try again. This was seen on a MacBook Air M4 with macOS 26.5.",
+   "risk": "The keyboard light no longer adapts to the room until you turn the option back on.",
+   "basis": "reported",
+   "source_url": "https://github.com/baditaflorin/aivoicebus/pull/169"
+  }
+ ],
+ "setting": "System Settings > Displays > Night Shift. This turns off Night Shift only, not the process or its other brightness work.",
+ "breaks": [
+  {
+   "what": "Night Shift would probably stop working, including its schedule, because this process manages it.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "The brightness keys and the brightness control in Control Center would probably stop working. One developer names this process as the daemon behind them.",
+   "basis": "inferred",
+   "source_url": "https://github.com/adfleshner/mac-glimmer/blob/main/docs/how-it-works.md"
+  }
+ ],
+ "files": [
+  {
+   "path": "/private/var/root/Library/Preferences/com.apple.CoreBrightness.plist",
+   "note": "Admins report that it stores True Tone, automatic brightness and brightness level. They also report that edits to it are unreliable and need a restart.",
+   "source_url": "https://community.jamf.com/general-discussions-2/solved-set-true-tone-auto-brightness-and-brightness-level-display-settings-32080"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "Night Shift, the feature it manages, requires macOS Sierra 10.12.4 or later. The man page is dated October 6, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/iTvX/mac-switch/pull/87",
+   "title": "Make Night Shift follow macOS schedule semantics and release 1.1.14",
+   "site": "GitHub",
+   "date": "2026-09-27",
+   "adds": "Explains why a manual Night Shift change reverts, and how the daemon stores it as a temporary override.",
+   "quote": "Reverse-engineering corebrightnessd on macOS 26.6 showed that a manual Night Shift change is an",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/baditaflorin/aivoicebus/pull/169",
+   "title": "light: a bright room no longer hides the flash; auto-brightness is switched off for it and put back",
+   "site": "GitHub",
+   "date": "2026-12-15",
+   "adds": "Shows with a log message why macOS ignores manual keyboard light changes in a bright room.",
+   "quote": "corebrightnessd logs `Manual keyboard brightness adjustment not allowed`",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/adfleshner/mac-glimmer/blob/main/docs/how-it-works.md",
+   "title": "Glimmer: how it works",
+   "site": "GitHub",
+   "date": null,
+   "adds": "Traces lost brightness control and a dark keyboard to a swapped screen, with log lines from macOS Sequoia.",
+   "quote": "`corebrightnessd` (the daemon behind the brightness keys, Control Center and the Touch Bar) fails to create a module",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/solved-set-true-tone-auto-brightness-and-brightness-level-display-settings-32080",
+   "title": "SOLVED: Set True Tone, Auto Brightness, and Brightness Level (Display Settings)",
+   "site": "Jamf Nation",
+   "date": "2024-01-30",
+   "adds": "Admins compare scripts for display settings and report mixed results, including changes that revert.",
+   "quote": "the settings change for a split second then revert, even when killing the corebrightnessd and Windowserver processors",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/",
+   "title": "Was ist corebrightnessd und warum läuft dieser Prozess auf meinem Mac?",
+   "site": "Sir Apfelot",
+   "date": "2024-04-10",
+   "adds": "German overview of the process, the 2017 high CPU reports and several workarounds.",
+   "quote": "Was ist corebrightnessd und warum läuft dieser Prozess auf meinem Mac?",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}

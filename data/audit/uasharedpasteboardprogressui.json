@@ -1,0 +1,87 @@
+{
+ "slug": "uasharedpasteboardprogressui",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A Universal Clipboard transfer is in progress and useractivityd asks for the progress display.",
+   "url": "https://manp.gs/mac/8/UASharedPasteboardProgressUI",
+   "verdict": "supported",
+   "why": "The man page says useractivityd uses this program to display progress to the user when a Universal Clipboard transfer is in progress.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If content copied on an iPhone with iOS 27 stops reaching the Mac, restart the iPhone. Users in an Apple developer forum thread say this restores Universal Clipboard. Risk: The iPhone is unavailable while it restarts. The problem can come back.",
+   "url": "https://developer.apple.com/forums/thread/845422",
+   "verdict": "supported",
+   "why": "Several users in the thread, on iOS 27 versions, say that restarting the iPhone restores iPhone to Mac copying and that it later stops again. Apple has not confirmed the workaround.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Check the Universal Clipboard requirements: devices near each other, the same Apple Account, and Bluetooth, Wi-Fi and Handoff turned on for each device. Risk: Turning Handoff on also enables its other features, not only copy and paste.",
+   "url": "https://support.apple.com/en-us/102430",
+   "verdict": "supported",
+   "why": "Apple lists these requirements: devices near each other, the same Apple Account, and Bluetooth, Wi-Fi and Handoff on for each device. The risk text is ordinary reasoning, not a statement I found on the page.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "allowActivityContinuation: In the com.apple.applicationaccess payload, false disables activity continuation (Handoff), which Universal Clipboard needs.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/restrictions",
+   "verdict": "overstated",
+   "why": "The page confirms the key, the com.apple.applicationaccess payload type and that false disables activity continuation. The text I read there does not mention Handoff or say that Universal Clipboard needs it.",
+   "fix": "allowActivityContinuation: In the com.apple.applicationaccess payload, false disables activity continuation. Available on macOS 10.15 and later.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Universal Clipboard iPhone to Mac stops working until iPhone restart (FB24740548)\" (2026-09) is about this process (score 0/2). Compares logs of working and failed Universal Clipboard transfers. It covers the feature and does not name this helper. Quote: [PBOARD] Received pboard available advertisement",
+   "url": "https://developer.apple.com/forums/thread/845422",
+   "verdict": "overstated",
+   "why": "The title, date and quote match, and users do compare logs of working and failed transfers. But the thread is about Universal Clipboard failures, and I saw no mention of this helper or its progress display, so it is not about this process.",
+   "fix": "Users compare logs of working and failed iPhone to Mac Universal Clipboard transfers. The thread does not discuss the progress display.",
+   "risk": null,
+   "about": 0
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Intel and M1 Macs restart/shutdown hanging\" (2021-11-04) is about this process (score 0/2). Shows a launchd log warning that names this agent. The author later traced the hangs to other causes. Quote: com.apple.coreservices.UASharedPasteboardProgressUI): Unknown key for Boolean: DrainMessagesAfterFailedInit",
+   "url": "https://community.jamf.com/topic/show?tid=25675&fid=2",
+   "verdict": "overstated",
+   "why": "The quoted log line is there, in a post of Nov 4, 2021, and the author later blamed other causes. But the topic dates from Oct 20, 2021, is about shutdown hangs, and names this agent in only one log line.",
+   "fix": "Thread about Mac shutdown hangs. One log line names this agent. The author later blamed other causes.",
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

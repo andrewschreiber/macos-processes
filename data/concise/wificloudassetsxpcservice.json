@@ -1,0 +1,9 @@
+{
+ "slug": "wificloudassetsxpcservice",
+ "pairs": [
+  [
+   "Probably gets Wi-Fi data files that Apple publishes through its MobileAsset system and passes them to the Mac's Wi-Fi software.",
+   "Probably gets Wi-Fi data files that Apple publishes through MobileAsset and passes them to the Mac's Wi-Fi software."
+  ]
+ ]
+}

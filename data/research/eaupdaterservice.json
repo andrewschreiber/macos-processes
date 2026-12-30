@@ -1,0 +1,27 @@
+{
+ "slug": "eaupdaterservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably updates the firmware of accessories that connect through Apple's External Accessory framework. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It is an XPC service inside Apple's private MobileAccessoryUpdater framework, and no launchd job of its own was found. It links ExternalAccessory, CoreUARP and MobileAssetUpdater, which suggests that it finds accessories, gets firmware as downloadable assets and passes it on. Its entitlements include one named for showing all external accessories and one that lists the asset types it may access. This reading comes from the path, frameworks and entitlements, not from an Apple description.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Firmware updates for some external accessories would probably not be found or installed.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

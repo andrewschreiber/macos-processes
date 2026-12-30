@@ -1,0 +1,21 @@
+{
+ "slug": "findmydevicesharedconfigurationxpcservice",
+ "pairs": [
+  [
+   "Probably a helper for Apple's Find My device framework that handles configuration shared between Find My components. Apple does not document it.",
+   "Probably handles configuration shared between Find My components. Apple does not document it."
+  ],
+  [
+   "It is an XPC service inside Apple's private FindMyDevice framework. It has no launchd job of its own. Its entitlements cover Apple Account access, paired device records, follow-up notices and the Find My beacon manager, including one named for repairing device access. What it does with that access is not publicly described.",
+   "This XPC service in Apple's private FindMyDevice framework has no launchd job of its own. Its entitlements cover Apple Account access, paired device records, follow-up notices and the Find My beacon manager, including one named for repairing device access, but their use is not publicly described."
+  ],
+  [
+   "System Settings > [your name] > iCloud > See All > Find My Mac turns off Find My for this Mac. This also disables Activation Lock. It is not confirmed that this stops the process.",
+   "System Settings > [your name] > iCloud > See All > Find My Mac turns off Find My for this Mac and disables Activation Lock. It is not confirmed that this stops the process."
+  ],
+  [
+   "Lists one crash log of this process on macOS 26.3.1. The report does not blame it for the wider failure.",
+   "Lists one crash log of this process on macOS 26.3.1, but does not blame it for the wider failure."
+  ]
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "slug": "reportsystemmemory",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Writes jetsam event reports. These are diagnostic files that record memory use across the whole system, tied to processes being ended to free memory.",
+ "summary_basis": "documented",
+ "role": "It is a launchd daemon that runs under its own account, _reportsystemmemory. Apple's developer page says a jetsam event report lists the memory use of all apps and system processes and why one was ended. That page describes Apple's mobile systems, not macOS. The daemon's entitlements cover memory status data and writing diagnostic logs.",
+ "features": [
+  "JetsamEvent reports"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac runs short of memory and the system ends processes. One developer saw it log 73 processes killed for vm-compressor-space-shortage.",
+   "basis": "reported",
+   "source_url": "https://github.com/sufyant/multi-tenant-saas-starter/pull/54"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Open the newest JetsamEvent report and read largestProcess, which names the process using the most memory pages. Then look into that process, not ReportSystemMemory.",
+   "risk": "Reading the report changes nothing. The largest process is not always the one that was ended, or the cause.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "New jetsam event reports would probably not be written, so there would be less evidence of why a process was ended under memory pressure.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Logs/DiagnosticReports/Retired/",
+   "note": "A user on macOS 26.3.1 found JetsamEvent-(date)-(time).ips reports here.",
+   "source_url": "https://github.com/jundot/omlx/issues/702"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "In macOS Mojave, the man page of another tool, osanalyticshelper, said that it wrote the JetsamEvent reports. The ReportSystemMemory man page is dated June 10, 2024. The release that added it is not known.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports",
+   "title": "Identifying high-memory use with jetsam event reports",
+   "site": "Apple Developer Documentation",
+   "date": null,
+   "adds": "Explains the fields of a report and the reasons a process can be ended. Written for Apple's mobile systems.",
+   "quote": "they contain the overall memory use of all apps and system processes on a device",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/sufyant/multi-tenant-saas-starter/pull/54",
+   "title": "Leave evidence of a hung test run, and fix the stalls by sufyant · Pull Request #54",
+   "site": "GitHub",
+   "date": "2026-10-16",
+   "adds": "Shows this process in a real log and traces the memory shortage to a leftover test process.",
+   "quote": "killed by jetsam reason vm-compressor-space-shortage",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/jundot/omlx/issues/702",
+   "title": "oMLX process killed by macOS jetsam under memory pressure; process memory enforcer does not prevent it",
+   "site": "GitHub",
+   "date": "2026-04-10",
+   "adds": "A Mac case with a series of JetsamEvent reports, their folder and an analysis. It does not name this process.",
+   "quote": "oMLX process killed by macOS jetsam under memory pressure",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.unix.com/man_page/mojave/8/osanalyticshelper/",
+   "title": "osanalyticshelper(8) mojave man page",
+   "site": "unix.com",
+   "date": "2017-03-09",
+   "adds": "Apple's older man page for the tool that wrote these reports in Mojave, with their purpose.",
+   "quote": "osanalyticshelper reads JetsamEvent information from the system and writes it into a JetsamEvent report on disk.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

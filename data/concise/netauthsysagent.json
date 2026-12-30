@@ -1,0 +1,69 @@
+{
+ "slug": "netauthsysagent",
+ "pairs": [
+  [
+   "Mounts network shares, such as file server folders you open in Finder. When it needs a sign-in or a share choice, it calls NetAuthAgent to show the dialog.",
+   "Mounts network shares, such as file server folders opened in Finder, and calls NetAuthAgent to show sign-in or share-choice dialogs."
+  ],
+  [
+   "It runs from two launchd jobs: a per-user agent (com.apple.netauth.user.auth) and a system daemon that runs as root (com.apple.netauth.sys.auth). So one copy running as root and another as the logged-in user fits its design. It lives inside the NetAuthAgent app bundle but is a separate program from NetAuthAgent, which only shows the dialogs. An Apple engineer says the smbfs kernel extension does the actual SMB networking.",
+   "Two launchd jobs run it, a per-user agent (com.apple.netauth.user.auth) and a root daemon (com.apple.netauth.sys.auth), so a root copy beside a user copy fits its design. It is a separate program inside the NetAuthAgent app bundle."
+  ],
+  [
+   "It is at least as old as Mac OS X 10.5: Apple's 2010 security notes describe a flaw in NetAuthSysAgent on version 10.5.8. The current man page is dated April 20, 2017.",
+   "It dates back to at least Mac OS X 10.5: Apple's 2010 security notes describe a flaw in it on 10.5.8. The current man page is dated April 20, 2017."
+  ],
+  [
+   "A mount request that never runs is a reported sign that the process is stuck. Users also report Finder hanging when they connect to a share or when a share disappears.",
+   "Reported signs of trouble are a mount request that never runs (a stuck process) and Finder hanging when a share is connected or disappears."
+  ],
+  [
+   "If a mount request hangs, run \"killall NetAuthSysAgent\" in Terminal, then connect to the share again. A university Mac admin guide gives this as the only solution for a stuck process.",
+   "If a mount request hangs, run \"killall NetAuthSysAgent\" in Terminal, then reconnect to the share. A university Mac admin guide gives this as the only solution."
+  ],
+  [
+   "Probably interrupts any mount or sign-in in progress. Save files that are open from a share first.",
+   "Probably interrupts any mount or sign-in in progress. First save files open from a share."
+  ],
+  [
+   "If the command above does not clear the hang, run it with sudo, or stop NetAuthSysAgent in Activity Monitor. A macOS Catalina user reported that both worked for Finder hangs on Samba shares.",
+   "If the hang remains, run the command with sudo, or stop NetAuthSysAgent in Activity Monitor. A macOS Catalina user reported that both worked for Finder hangs on Samba shares."
+  ],
+  [
+   "With sudo it also stops the copy that runs as root, so it can interrupt mounts beyond your own session.",
+   "With sudo it also stops the root copy, so it can interrupt mounts beyond your session."
+  ],
+  [
+   "To stop the Connect prompt when macOS reconnects to a server, run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES",
+   "To stop the Connect prompt on server reconnection, run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES"
+  ],
+  [
+   "Less secure. Apple recommends the default behavior. To restore it, run: sudo defaults delete /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers",
+   "Less secure; Apple recommends the default. To restore it, run: sudo defaults delete /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers"
+  ],
+  [
+   "New network share mounts probably fail or wait, because this process does the mounting.",
+   "New network share mounts probably fail or wait."
+  ],
+  [
+   "Sign-in and share selection dialogs for file servers probably do not appear, because NetAuthAgent shows them on behalf of this process.",
+   "Sign-in and share selection dialogs for file servers probably do not appear."
+  ],
+  [
+   "Holds the AllowUnknownServers setting for the prompt shown before reconnecting to a server. It may not exist until the setting is written. Apple's article does not name the process that reads it.",
+   "Holds the AllowUnknownServers setting for the reconnection prompt, and may not exist until that is written. Apple's article does not name the process that reads it."
+  ],
+  [
+   "Admin guide to shares that will not mount, with the symptom of a stuck process and the command they use.",
+   "Admin guide to shares that will not mount, with the stuck-process symptom and command."
+  ],
+  [
+   "Describes Finder hangs with Samba shares in detail and compares commands that stop the process.",
+   "Details Finder hangs with Samba shares and compares commands that stop the process."
+  ],
+  [
+   "A developer finds this process behind SMB traffic. An Apple engineer replies that the smbfs kernel extension does the networking.",
+   "A developer finds this process behind SMB traffic, and an Apple engineer replies about smbfs."
+  ]
+ ]
+}

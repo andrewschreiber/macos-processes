@@ -1,0 +1,73 @@
+{
+ "slug": "diskimages-helper",
+ "pairs": [
+  [
+   "Probably the helper process that attaches disk images, such as DMG files, for Apple's DiskImages framework, and reads and writes their contents while they are in use.",
+   "Probably attaches disk images, such as DMG files, for Apple's DiskImages framework, and reads and writes their contents."
+  ],
+  [
+   "The hdiutil man page says that attaching an image with a helper process is the default, but it does not name the helper. This process sits inside DiskImages.framework, the framework that hdiutil uses. A second process, diskimagesiod, can also do disk image work. A 2022 test by The Eclectic Light Company found it unclear how macOS chooses between the two.",
+   "It sits inside DiskImages.framework, which hdiutil uses, but the hdiutil man page does not name its default helper. A second process, diskimagesiod, can also do disk image work, and a 2022 test by The Eclectic Light Company found it unclear how macOS chooses between them."
+  ],
+  [
+   "The hdiutil man page says that attaching with a helper process is again the default as of Mac OS X 10.5. The process is older: CVE-2007-0721 names it in Mac OS X 10.3.9 and 10.4 through 10.4.8.",
+   "The hdiutil man page says attaching with a helper process is again the default as of Mac OS X 10.5, but CVE-2007-0721 already names this process in 10.3.9 and 10.4 through 10.4.8."
+  ],
+  [
+   "Run hdiutil info to list the images that are attached now. A helper that remains after its image was unmounted can mean that the image was never detached. Mozilla found this cause in its test scripts.",
+   "Run hdiutil info to list attached images. A helper that remains after its image was unmounted can mean the image was never detached, as Mozilla found in its test scripts."
+  ],
+  [
+   "Large writes to a mounted disk image. In a 2022 test it was the most active process listed during such writes.",
+   "Large writes to a mounted disk image, when it was the most active process listed in a 2022 test."
+  ],
+  [
+   "Scripts that mount images and never detach them. A Mozilla test system collected many leftover helper processes this way.",
+   "Scripts that mount images and never detach them, which left many helpers on a Mozilla test system."
+  ],
+  [
+   "Run hdiutil info to find attached images, then run hdiutil detach with the device name. The man page says detach also ends any associated process.",
+   "Find the image with hdiutil info, then run hdiutil detach with the device name, which the man page says also ends any associated process."
+  ],
+  [
+   "The volume goes away. Apps that use files on it lose access.",
+   "Apps lose access to files on the volume."
+  ],
+  [
+   "If a normal detach fails, close the files on the volume first. As a last step, use hdiutil detach with -force.",
+   "If a normal detach fails, close the files on the volume, then use hdiutil detach with -force as a last step."
+  ],
+  [
+   "The -force option ignores open files on the volume, so unsaved work in them may be lost.",
+   "Ignores open files, so unsaved work may be lost."
+  ],
+  [
+   "In scripts, end with hdiutil detach, not only an unmount. This change stopped the leftover helpers in Mozilla's test system.",
+   "End scripts with hdiutil detach, not only an unmount, which stopped the leftover helpers in Mozilla's test system."
+  ],
+  [
+   "Later steps in the script probably cannot use files on the volume, so copy what you need first.",
+   "Later steps probably cannot use the volume, so copy needed files first."
+  ],
+  [
+   "Disk images that this helper serves would probably fail to attach, or their mounted volumes would stop working.",
+   "Disk images it serves would probably fail to attach, or their mounted volumes would stop working."
+  ],
+  [
+   "Build failures on a macOS 15 runner where the helper still held the image, with the changes the project tried.",
+   "Build failures on a macOS 15 runner where the helper still held the image, and the changes tried."
+  ],
+  [
+   "Compares threads and CPU use of diskimages-helper and diskimagesiod during write tests.",
+   "Compares threads and CPU use of both helpers during write tests."
+  ],
+  [
+   "Traces leftover helper processes to a script that unmounted images but did not detach them.",
+   "Traces leftover helpers to a script that unmounted images without detaching them."
+  ],
+  [
+   "Measures the helper while files are written to encrypted and unencrypted disk images.",
+   "Measures the helper during writes to encrypted and unencrypted disk images."
+  ]
+ ]
+}

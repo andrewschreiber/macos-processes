@@ -1,0 +1,61 @@
+{
+ "slug": "storelegacy",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "A Mac App Store app finds its receipt invalid and exits with status 173, so macOS tries to renew the receipt.",
+   "url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html",
+   "verdict": "supported",
+   "why": "The page says that when a Mac app cannot validate its receipt it calls exit(173), and macOS then refreshes the receipt.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Renewal of an invalid Mac App Store receipt would probably fail. A developer reports that when renewal fails, macOS can say the app is damaged and must be downloaded again.",
+   "url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html",
+   "verdict": "supported",
+   "why": "The page ties the StoreLegacy renewal failure to the message that the application is damaged and must be re-downloaded from the App Store. The effect of losing the process is worded as an inference (probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Mac App Store Receipt Validation\" (2021-12-18) is about this process (score 1/2). A developer connects the damaged app message to a failed receipt renewal and shows the log entry. Quote: StoreLegacy: Failed to perform in-line receipt renewal for application at path /Applications/Notched Up.app",
+   "url": "https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html",
+   "verdict": "supported",
+   "why": "The page is dated December 18, 2021 and contains the quoted StoreLegacy log entry. The developer links it to the damaged app message. The process is one clue in an article about receipt validation.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"[macOS] Failed to perform in-line receipt renewal for application at path <path>\" (null) is about this process (score 1/2). Apple Developer Forums thread about the same receipt renewal error. Quote: Failed to perform in-line receipt renewal for application at path",
+   "url": "https://developer.apple.com/forums/thread/765345",
+   "verdict": "unreachable",
+   "why": "The first fetch returned only a browser security verification page, and a second fetch returned HTTP 429. The thread content could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "legacyprofilessubscriber",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "If the log says \"Cannot take control of existing profile that does not match new profile\", have the MDM administrator make the declared profile match the installed one: same PayloadIdentifier, PayloadUUID, and payloads in the same order. Risk: Once the declaration takes over, MDM commands can no longer install, update, or remove that profile while the declaration is active.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/legacyprofile.md",
+   "verdict": "overstated",
+   "why": "Apple's page gives the matching rules and says MDM commands fail while the DDM profile is active. It does not contain the quoted log message. It says the configuration is not applied and its valid status becomes invalid.",
+   "fix": "If a declared legacy profile is marked invalid and does not take over the MDM-installed one, have the MDM administrator make them match: same PayloadIdentifier, PayloadUUID, and payloads in the same order.",
+   "risk": "Once the declaration takes over, MDM commands can no longer install, update, or remove that profile while the declaration is active.",
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If the installed profile came from an MDM command and its contents must change, send the update by MDM command instead of by declaration. One MDM project fixed the refused update this way. Risk: The profile stays under MDM command control and does not move to declarative management.",
+   "url": "https://github.com/m7kni/brewmdm-control-plane/issues/282",
+   "verdict": "supported",
+   "why": "The issue says the fix keeps using the MDM command while the Mac reports command ownership, so the profile is replaced in place. The stuck Mac recovered after the server withdrew the declaration and sent the profile by MDM command.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 2,
+   "basis": "reported",
+   "claim": "On macOS 14.0, if a declared legacy profile does not update, update to macOS 14.1 or later. On 14.0, the profile had to be removed and installed again. Risk: Removing a profile removes its settings until it is installed again.",
+   "url": "https://simplemdm.pdq.com/hc/en-us/articles/19355848135707-Declarative-Device-Management-DDM",
+   "verdict": "overstated",
+   "why": "The page says the problem \"should be resolved in macOS 14.1+\", which is weaker than a confirmed fix. It says updated profiles on 14.0 need to be removed and re-installed. It does not state the risk about losing settings.",
+   "fix": "On macOS 14.0, if a declared legacy profile does not update, update to macOS 14.1 or later, which should resolve it according to SimpleMDM.",
+   "risk": "If you stay on 14.0, the updated profile must be removed and installed again. Its settings may not apply in between.",
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.configuration.legacy (ProfileURL): A declaration, not a profile key. It makes the device download a profile from a URL on the MDM server and install it.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/legacyprofile.md",
+   "verdict": "supported",
+   "why": "The page gives com.apple.configuration.legacy as the declaration type and shows ProfileURL with the text \"Downloads the profile from a URL on the MDM server.\" It says the device downloads and installs the profile.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "mdm",
+   "i": 1,
+   "basis": null,
+   "claim": "com.apple.configuration.legacy (ProfileAssetReference): A declaration, not a profile key. It makes the device download the profile using an asset and install it.",
+   "url": "https://developer.apple.com/documentation/devicemanagement/legacyprofile.md",
+   "verdict": "supported",
+   "why": "The page shows ProfileAssetReference with the text \"Downloads the profile using an asset.\" It says the device downloads and installs the profile.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"PPPC layer installed by MDM command cannot be updated through declarative management\" (2026-12-27) is about this process (score 1/2). Shows the exact refusal message and error code 1205, with the cause and the server-side fix. Quote: LegacyProfilesSubscriber: Cannot take control of existing profile that does not match new profile: com.brewmdm.layer.pppc",
+   "url": "https://github.com/m7kni/brewmdm-control-plane/issues/282",
+   "verdict": "supported",
+   "why": "Title, date, quoted log line, and RMErrorDomain code 1205 match. The issue explains the cause and the server-side fix. The process appears in the log line, and the issue covers the feature it runs.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Reading DDM logging on macOS Sequoia\" (2025-08-19) is about this process (score 0/2). Gives the log command for declarative management and long sample logs that include this process. Quote: Applicator LegacyProfilesSubscriber.LegacyProfilesApplicator in device scope starting processing configurations of types",
+   "url": "https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/",
+   "verdict": "supported",
+   "why": "The page gives log show commands for declarative management and long sample logs. The quoted applicator line is present. The process appears only in the log output.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

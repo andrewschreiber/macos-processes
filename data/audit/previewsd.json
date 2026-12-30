@@ -1,0 +1,35 @@
+{
+ "slug": "previewsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "Probably when code is edited with a preview open. Xcode then recompiles the change and runs the preview again. No source measures the share of previewsd in this work.",
+   "url": "https://developer.apple.com/videos/play/wwdc2023/10252/",
+   "verdict": "supported",
+   "why": "The transcript says that when you edit Swift code, Xcode recompiles the minimal amount of code and then re-runs the preview. It does not mention previewsd, but the claim is worded as an inference and says the daemon's share is not known.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Render standalone framework previews without previewsd\" (2026-10-15) is about this process (score 1/2). A third-party tool's developers describe rendering framework previews without this daemon, with XCPreviewAgent as Xcode's native host. Quote: Render standalone dynamic framework previews without contacting previewsd, including the verified macOS and iOS paths.",
+   "url": "https://github.com/lynnswap/XcodeMCPKit/issues/346",
+   "verdict": "supported",
+   "why": "The issue has this title and was opened on Oct 15, 2026. It contains the quoted sentence and says the native host is XCPreviewAgent. Its subject is avoiding previewsd, so the daemon is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

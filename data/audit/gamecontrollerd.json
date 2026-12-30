@@ -1,0 +1,61 @@
+{
+ "slug": "gamecontrollerd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Starting Chrome or an Electron app such as Slack. A user reports that the process appears then, even without a game running.",
+   "url": "https://discussions.apple.com/thread/252046047",
+   "verdict": "unreachable",
+   "why": "The thread URL returned a 301 redirect to the Apple Support home page on two attempts. The home page does not mention the process, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2024-44265, Game Controllers, An attacker with physical access can input Game Controller events to apps running on a locked device., fixed in macOS Sequoia 15.1, names-component",
+   "url": "https://support.apple.com/en-us/121564",
+   "verdict": "supported",
+   "why": "The macOS Sequoia 15.1 security page lists CVE-2024-44265 under Game Controllers, available for macOS Sequoia, with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS CoreBluetooth peripheral: duplicate Device Information services and iOS gamepad recognition\" (2026-09) is about this process (score 0/2). Shows the device data the daemon records. An Apple engineer explains how GameController matches accessories. Quote: For the same registry device, gamecontrollerd records:",
+   "url": "https://developer.apple.com/forums/thread/848602",
+   "verdict": "unreachable",
+   "why": "The forum returned HTTP 429 Too Many Requests on three attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Why does a gamecontrollerd process run when I download Brave\" (2021-01-20) is about this process (score 2/2). Two users saw ReiKey flag the process as a keyboard listener. Nobody answered. Quote: When i download brave and chrome i get this process running on my mac /usr/libexec/gamecontrollerd why?",
+   "url": "https://community.brave.app/t/why-does-a-gamecontrollerd-process-run-when-i-download-brave/197664",
+   "verdict": "supported",
+   "why": "The page has this title and the quoted sentence. Two users say ReiKey led them to the process, as key logging or listening to the keyboard. No answer is shown.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

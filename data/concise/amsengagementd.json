@@ -1,0 +1,33 @@
+{
+ "slug": "amsengagementd",
+ "pairs": [
+  [
+   "Probably handles messages, badges and shared account data for Apple's media services, such as the App Store and Apple Music. Apple does not document it.",
+   "Probably handles messages, badges and shared account data for Apple media services like the App Store and Apple Music; undocumented by Apple."
+  ],
+  [
+   "It is a launchd agent in the private AppleMediaServicesUI framework and runs as the logged-in user. Its launchd job offers services named for engagement, media catalog sync, a server data cache and universal links. Its entitlements cover push notifications, CloudKit, Apple accounts, Family Sharing and Game Center. These facts show what it can reach, not what it does at a given moment.",
+   "This launchd agent in the private AppleMediaServicesUI framework runs as the logged-in user and offers services named for engagement, media catalog sync, a server data cache and universal links. Its entitlements, which show only what it can reach, also cover Apple accounts, Family Sharing and Game Center."
+  ],
+  [
+   "It was present by macOS Ventura. A February 2023 Eclectic Light Company article lists it among 27 subsystems that Ventura gives access to CloudKit.",
+   "Present by macOS Ventura: a February 2023 Eclectic Light Company article lists it among 27 subsystems that Ventura gives access to CloudKit."
+  ],
+  [
+   "Its launchd job and entitlements point to Apple's push notification service and CloudKit, and probably Apple's media service servers. We found no source that lists the host names. In 2023 a user reported that a firewall caught it trying to reach the internet.",
+   "Its launchd job and entitlements point to Apple's push notification service, CloudKit and probably Apple's media service servers. We found no source for the host names. In 2023 a user reported that a firewall caught it trying to reach the internet."
+  ],
+  [
+   "Shows that macOS itself grants this process CloudKit access, and restores that access after a privacy reset.",
+   "Shows that macOS itself grants this process CloudKit access and restores it after a privacy reset."
+  ],
+  [
+   "Reads the service configuration and sandbox profile to explain its network use. The publisher sells a network monitor.",
+   "Explains its network use from the service configuration and sandbox profile. The publisher sells a network monitor."
+  ],
+  [
+   "A user blocked a list of Apple processes, including this one, and saw no critical problems at that time.",
+   "A user blocked several Apple processes, including this one, and saw no critical problems at that time."
+  ]
+ ]
+}

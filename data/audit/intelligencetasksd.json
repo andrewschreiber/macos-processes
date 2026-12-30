@@ -1,0 +1,113 @@
+{
+ "slug": "intelligencetasksd",
+ "model": "claude-haiku-5-5",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Background maintenance of Apple Intelligence data stores and indexes. Apple does not say when it runs or how long it takes.",
+   "url": "https://manp.gs/mac/8/intelligencetasksd",
+   "verdict": "supported",
+   "why": "The man page says it performs background tasks for managing Apple Intelligence data platform stores and indexes. It gives no schedule or duration.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "reported",
+   "claim": "Repeated crashes and relaunches of the copy inside an iOS 27 simulator. Developers report many crash reports in a short time.",
+   "url": "https://developer.apple.com/forums/thread/842558",
+   "verdict": "overstated",
+   "why": "Only one poster ties the crashes to the iOS 27 simulator. The other reports extremely frequent crash alerts without mentioning Simulator use. Neither mentions relaunches or gives a number of crash reports in a short time.",
+   "fix": "Repeated crashes. One developer traced them to the copy inside an iOS 27 simulator. Another user reported very frequent crash alerts.",
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "For repeated \"quit unexpectedly\" alerts, open the crash report and read the parent process. launchd_sim means the crash is in a simulator. No confirmed fix was found for these crashes. Risk: None. This only reads a report.",
+   "url": "https://developer.apple.com/forums/thread/842558",
+   "verdict": "supported",
+   "why": "The second post identifies the crashing processes as simulator processes by their launchd_sim parent. It lists steps that did not help, and the thread holds no confirmed fix.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"macOS 27 Beta: Multiple system services repeatedly crashing — unable to use Mac normally\" (2026-08) is about this process (score 2/2). Crash reports from two users. The reply gives the crash stack, ties it to the simulator, and lists steps that failed. Quote: Initially, I started getting repeated \"intelligencetasksd quit unexpectedly\" notifications.",
+   "url": "https://developer.apple.com/forums/thread/842558",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The second post gives the crash stack, the launchd_sim parent and the steps that failed.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"App tests: one simulator, start the app once, per-test limit, keep a failed dry run (#365)\" (2026-12-01) is about this process (score 1/2). Tests whether the simulator's crash loop caused stalled UI tests. The stall continued with the daemon turned off. Quote: crash-looped 17 times",
+   "url": "https://github.com/DrakeAnglin/tilt/pull/366",
+   "verdict": "supported",
+   "why": "The page has the quote and the date. With the daemon turned off, the first UI test still stalled, and the reviewer concluded that intelligencetasksd was not the cause.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"CI: named iOS simulator daemon crashes and host resource reports are listed, not red\" (2026-12-16) is about this process (score 1/2). Shows how one project keeps simulator daemon crashes from failing its CI runs. Quote: CI: named iOS simulator daemon crashes and host resource reports are listed, not red",
+   "url": "https://github.com/wwelder/herdrup/pull/47",
+   "verdict": "supported",
+   "why": "Title and date match. The page counts 19 intelligencetasksd crashes and lists named simulator daemon crashes in the job summary without failing the job.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"[CI] iOS 27 monotouch-test stalls in NSUrlSession redirect tests with simulator daemon crash loops\" (2026-07-21) is about this process (score 1/2). Records the crashes alongside iOS 27 simulator test timeouts, and warns that they are not a proven cause. Quote: The same runs collect repeated `intelligencetasksd` crash reports and a `SpringBoard` crash report.",
+   "url": "https://github.com/dotnet/macios/issues/26221",
+   "verdict": "supported",
+   "why": "Title, date and quote match. Later comments say that the daemon crash reports are context, not proof of the initiating cause.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"fix: daemon crash reports, captured CLAUDE.md edit\" (2026-11-23) is about this process (score 1/2). Explains why its crash reports can show a redacted volume path, which matters for path-based monitoring. Quote: crash daily and bury a real crash in the finding",
+   "url": "https://github.com/platypeeps/system/pull/723",
+   "verdict": "supported",
+   "why": "The page has the quote and names intelligencetasksd. It says the daemon lives in a cryptex, whose path the report redacts to /Volumes/VOLUME/*/, and it adjusts a path filter for this.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

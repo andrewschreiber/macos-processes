@@ -1,0 +1,174 @@
+{
+ "slug": "folderactionsdispatcher",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Watches folders that have Folder Actions attached and starts the matching script or Automator workflow when something changes. It also controls access to Folder Actions settings.",
+ "summary_basis": "documented",
+ "role": "It is a per-user launchd agent that starts at load and is kept alive, so it can be present even if you never set up a Folder Action. Folder Actions can respond to items being added or removed, or to a folder window opening or closing. In a 2019 test, the script itself ran in osascript under com.apple.foundation.UserScriptService, not as a direct child of this process. Apple's man page says it has no configuration options and that users should not run it manually.",
+ "features": [
+  "Folder Actions",
+  "Folder Actions Setup",
+  "Automator Folder Action workflows",
+  "AppleScript folder action scripts",
+  "Finder folder contextual menu"
+ ],
+ "busy": [
+  {
+   "trigger": "An app attached folder actions to the Trash. One Yosemite user saw memory grow to 20 GB and blamed Salesforce Files. The cause was not confirmed.",
+   "basis": "reported",
+   "source_url": "https://trailhead.salesforce.com/trailblazer-community/feed/0D53000001lXqAZCA0"
+  },
+  {
+   "trigger": "Processed files stay in the watched folder. Apple's older AppleScript guide says emptying the folder avoids repeated work on the same files and is more efficient.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/prerelease/content/documentation/AppleScript/Conceptual/AppleScriptLangGuide/reference/ASLR_folder_actions.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Open Folder Actions Setup and look for folders or scripts you did not add. Turn off or remove those entries.",
+   "risk": "Any automation tied to that folder stops. An app that added the entry may lose a feature.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html"
+  },
+  {
+   "step": "If an action does not run, check in Folder Actions Setup that Enable Folder Actions is on, and that the folder and its script are checked.",
+   "risk": "Turning on the main switch can also activate other attached scripts. Review the list first.",
+   "basis": "documented",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html"
+  },
+  {
+   "step": "If an action fails on a protected folder or app, check FolderActionsDispatcher in System Settings > Privacy & Security, under Files & Folders and Automation.",
+   "risk": "The permission is given to FolderActionsDispatcher, so other Folder Actions may be able to use it too.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/781430"
+  },
+  {
+   "step": "If actions still do not run, log out and back in to restart the dispatcher.",
+   "risk": "Logging out closes open apps, so save your work first.",
+   "basis": "reported",
+   "source_url": "https://softron.zendesk.com/hc/en-us/articles/22767525856284-HOW-TO-Use-folder-actions-to-automatically-perform-action-when-a-file-is-added-to-a-folder"
+  }
+ ],
+ "setting": "Control-click a folder in Finder, open Folder Actions Setup, then clear Enable Folder Actions. This turns off the feature. No source found says whether the process then exits.",
+ "breaks": [
+  {
+   "what": "Scripts and Automator workflows attached to folders do not start automatically.",
+   "basis": "inferred",
+   "source_url": "https://unix.com/man-page/mojave/8/folderactionsdispatcher/"
+  },
+  {
+   "what": "Folder Actions settings may not be readable or changeable, because this process controls access to them.",
+   "basis": "inferred",
+   "source_url": "https://unix.com/man-page/mojave/8/folderactionsdispatcher/"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.FolderActionsDispatcher.plist",
+   "note": "Stores the watched folders and attached scripts as nested, base64-encoded binary plists, as seen in 2019.",
+   "source_url": "https://specterops.io/blog/2019/04/08/folder-actions-for-persistence-on-macos/"
+  },
+  {
+   "path": "~/Library/Scripts/Folder Action Scripts/",
+   "note": "Compiled scripts for the current user. Attached scripts can also be stored elsewhere.",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html"
+  },
+  {
+   "path": "/Library/Scripts/Folder Action Scripts/",
+   "note": "Compiled scripts available to all users.",
+   "source_url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html"
+  },
+  {
+   "path": "~/Library/Workflows/Applications/Folder Actions/",
+   "note": "Folder Action workflows saved from Automator.",
+   "source_url": "https://www.macosxautomation.com/automator/folder-action/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "A user reported this process on OS X Yosemite in January 2015. Since macOS Mojave (10.14), Folder Actions Setup has needed direct user approval for access.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://specterops.io/blog/2019/04/08/folder-actions-for-persistence-on-macos/",
+   "title": "Folder Actions for Persistence on macOS",
+   "site": "SpecterOps",
+   "date": "2019-04-08",
+   "adds": "Shows defenders the process tree, the settings file and the permission prompts seen when Folder Actions are abused.",
+   "quote": "You'll be executing under the context of the FolderActionsDispatcher",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macosxautomation.com/automator/folder-action/",
+   "title": "Automator: Folder Action",
+   "site": "macosxautomation.com",
+   "date": null,
+   "adds": "Walks through building a Folder Action workflow and explains the one-time approval prompt.",
+   "quote": "are executed by the system “FolderActionsDispatcher” background process.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://softron.zendesk.com/hc/en-us/articles/22767525856284-HOW-TO-Use-folder-actions-to-automatically-perform-action-when-a-file-is-added-to-a-folder",
+   "title": "HOW TO: Use folder actions to automatically perform action when a file is added to a folder",
+   "site": "Softron",
+   "date": "2025-10-06",
+   "adds": "Recent setup guide with a checklist for actions that do not run.",
+   "quote": "Try restarting Folder Actions Dispatcher by logging out and back in",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.jamf.com/general-discussions-2/deploying-folder-actions-via-casper-15191",
+   "title": "Deploying folder actions via Casper",
+   "site": "Jamf Nation",
+   "date": "2016-06-02",
+   "adds": "For admins: an accepted System Events script for attaching Folder Actions across managed Macs.",
+   "quote": "My other thought was to edit the \"com.apple.FolderActionsDispatcher.plist\" located in the user's preferences folder.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://trailhead.salesforce.com/trailblazer-community/feed/0D53000001lXqAZCA0",
+   "title": "Salesforce Files and Folder Actions Dispatcher memory use",
+   "site": "Salesforce Trailblazer Community",
+   "date": "2015-01-08",
+   "adds": "First-hand report of runaway memory after an app attached folder actions to the Trash.",
+   "quote": "The Folder Actions Dispatcher process was growing to 20 GB of memory used!",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html",
+   "title": "Mac Automation Scripting Guide: Watching Folders",
+   "site": "Apple Developer Documentation Archive",
+   "date": null,
+   "adds": "Apple's archived guide to writing, attaching and removing the scripts this process starts.",
+   "quote": "Folder actions is a feature in OS X that lets you connect scripts to folders on your Mac.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

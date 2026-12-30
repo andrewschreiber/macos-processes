@@ -1,0 +1,57 @@
+{
+ "slug": "managedpreferencessubscriber",
+ "pairs": [
+  [
+   "Applies app allow and deny rules that an organization's device management service sends to a Mac. It is a plug-in of Apple's declarative device management system.",
+   "Declarative device management plug-in that applies app allow and deny rules from an organization's device management service."
+  ],
+  [
+   "Logs published from a Mac on macOS 27 show remotemanagementd fetching a declaration and then triggering this plug-in. The plug-in processes the configuration and logs an installed profile. In that account, a different process, managedeventsd, enforces the rules when an app launches. The logs cover only the app settings declaration, so other declaration types it may handle are not known.",
+   "Published macOS 27 logs show remotemanagementd fetching a declaration and triggering this plug-in, which logs an installed profile, while managedeventsd enforces the rules at app launch. The logs cover only the app settings declaration, so other types it may handle are not known."
+  ],
+  [
+   "In one macOS 27 log, a good run shows \\\"starting processing configurations\\\", then \\\"finished processing configurations\\\". A rejected rule instead logs \\\"Failed to apply new configuration\\\" with the reason.",
+   "In one macOS 27 log, a good run shows \"starting processing configurations\", then \"finished processing configurations\"; a rejected rule logs \"Failed to apply new configuration\" with the reason."
+  ],
+  [
+   "The device management service sends a new or changed app settings declaration. In one published log, the plug-in took about 6 seconds to process it.",
+   "A new or changed app settings declaration arrives; one published log shows about 6 seconds of processing."
+  ],
+  [
+   "If the log says \"Binary identifier has no usable fields\", find the binary rule that has only a Signing State. Add a CD Hash, Team ID or Signing ID, or remove that rule, in the device management service.",
+   "If the log says \"Binary identifier has no usable fields\", find the binary rule with only a Signing State in the device management service. Add a CD Hash, Team ID or Signing ID, or remove the rule."
+  ],
+  [
+   "Once the profile is accepted, all its rules take effect. A rule that is too broad can block apps people need.",
+   "Once the profile is accepted, all its rules take effect, and overly broad ones can block needed apps."
+  ],
+  [
+   "If an app settings rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac.",
+   "If a rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac."
+  ],
+  [
+   "The Mac loses the app restrictions from that assignment.",
+   "Loses that assignment's app restrictions."
+  ],
+  [
+   "New or changed app allow and deny rules from the device management service would probably not be applied.",
+   "New or changed app rules would probably not be applied."
+  ],
+  [
+   "Only binaries that match the listed identifiers can run. Each rule needs a CDHash or TeamID. Requires macOS 27 and supervision.",
+   "Only binaries matching the listed identifiers can run. Each rule needs a CDHash or TeamID. Requires macOS 27 and supervision."
+  ],
+  [
+   "Blocks binaries that match the listed identifiers. Each rule needs a CDHash, TeamID or SigningID. Requires macOS 27 and supervision.",
+   "Blocks binaries matching the listed identifiers. Each rule needs a CDHash, TeamID or SigningID. Requires macOS 27 and supervision."
+  ],
+  [
+   "When AllowedBinaries is present, adds managed apps to the effective allow list.",
+   "Adds managed apps to the effective allow list when AllowedBinaries is present."
+  ],
+  [
+   "Timed logs of this plug-in applying, replacing and rejecting app rules, with the full Intune setup.",
+   "Timed logs of app rules being applied, replaced and rejected, with the full Intune setup."
+  ]
+ ]
+}

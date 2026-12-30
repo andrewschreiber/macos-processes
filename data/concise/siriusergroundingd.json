@@ -1,0 +1,17 @@
+{
+ "slug": "siriusergroundingd",
+ "pairs": [
+  [
+   "Probably a per-user Siri helper that picks out the important terms in text, so that generative search and Siri can match requests to the user's own content.",
+   "Probably a per-user Siri helper that picks out important terms in text, so generative search and Siri can match requests to the user's content."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user. It offers two Mach services under com.apple.generativesearch.server, named salienttokenize and salientpostings, and it links the private SiriSignalsEngine framework. Its entitlements cover scheduled background activity, a private Intelligence Platform permission and its own data container. No Apple documentation or outside description of it was found, so its exact job is not confirmed.",
+   "This launchd agent offers two Mach services under com.apple.generativesearch.server, salienttokenize and salientpostings, links the private SiriSignalsEngine framework, and has entitlements for a private Intelligence Platform permission and its own data container. No Apple documentation or outside description was found, so its exact job is not confirmed."
+  ],
+  [
+   "Probably scheduled background work. It has the com.apple.duetactivityscheduler.allow entitlement and links the BackgroundSystemTasks framework. What that work is, and how often it runs, is not known.",
+   "Probably scheduled background work, as it has the com.apple.duetactivityscheduler.allow entitlement and links the BackgroundSystemTasks framework; what it does and how often is not known."
+  ]
+ ]
+}

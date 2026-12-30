@@ -1,0 +1,66 @@
+{
+ "slug": "mbuseragent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper for Setup Assistant, the app that walks you through setting up a Mac or a new user account. It runs as that user and configures the account.",
+ "summary_basis": "documented",
+ "role": "Apple's man page says Setup Assistant uses it and that it is not meant to be invoked directly. It sits inside the Setup Assistant app bundle, and a launchd agent job runs it as the logged-in user. Its entitlements cover Apple Account, iCloud, Touch ID enrollment, Apple Pay, Siri, Location Services and Lockdown Mode. That suggests it carries out many of the choices made in the setup screens, but Apple does not list its exact tasks.",
+ "features": [
+  "Setup Assistant",
+  "New user account setup"
+ ],
+ "busy": [
+  {
+   "trigger": "Probably when Setup Assistant is running for a user, such as at the first login to a new account.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Setup Assistant would probably be unable to apply some or all of its settings to the user account being set up.",
+   "basis": "inferred",
+   "source_url": "https://unix.com/man-page/mojave/8/mbuseragent/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [
+  {
+   "key": "com.apple.SetupAssistant.managed: SkipCloudSetup",
+   "effect": "Skips the Apple Account step in Setup Assistant, the app this helper serves. Apple does not say how it affects the helper itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md"
+  },
+  {
+   "key": "com.apple.SetupAssistant.managed: SkipTouchIDSetup",
+   "effect": "Skips the Touch ID step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md"
+  },
+  {
+   "key": "com.apple.SetupAssistant.managed: SkipSiriSetup",
+   "effect": "Skips the Siri step in Setup Assistant. Apple does not say how it affects the helper itself.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/setupassistant.md"
+  }
+ ],
+ "history": "Its man page is dated November 2, 2016. A copy is also published in a set of macOS Mojave man pages. No source found says when the process first appeared.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://unix.com/man-page/mojave/8/mbuseragent/",
+   "title": "mbuseragent(8) man page, macOS Mojave",
+   "site": "unix.com",
+   "date": null,
+   "adds": "Online copy of Apple's short man page, from the Mojave set.",
+   "quote": "mbuseragent is used by the Setup Assistant application and runs as the target user in order to configure that user.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "corestoraged",
+ "pairs": [
+  [
+   "Manages CoreStorage volumes, the older macOS volume layer used for encrypted Mac OS Extended (HFS+) disks and older Fusion Drives. launchd starts it when such a volume needs management.",
+   "Manages CoreStorage volumes, the older macOS volume layer used for encrypted Mac OS Extended (HFS+) disks and older Fusion Drives."
+  ],
+  [
+   "corestoraged is a root daemon that launchd starts on demand. Its man page calls it the CoreStorage volume manager and points to diskutil for related commands. CoreStorage sits between the disk partition and the file system and can join several partitions into one logical volume. APFS has encryption built in and does not need CoreStorage.",
+   "This root daemon's layer sits between the disk partition and the file system and can join several partitions into one logical volume. APFS has encryption built in and does not need CoreStorage."
+  ],
+  [
+   "The man page says launchd starts it when a CoreStorage volume needs management. To see whether the Mac has such volumes, run diskutil cs list in Terminal. Apple also gives this command for checking decryption progress.",
+   "The man page says launchd starts it when a CoreStorage volume needs management. To check for such volumes, run diskutil cs list in Terminal."
+  ],
+  [
+   "A CoreStorage volume needs management. launchd then starts the daemon.",
+   "A CoreStorage volume needs management."
+  ],
+  [
+   "Possibly encryption of an HFS+ volume. In 2015 an admin assumed corestoraged did this work, but saw no matching disk reads and writes for it in Activity Monitor.",
+   "Possibly encryption of an HFS+ volume: in 2015 an admin assumed this, but saw no matching disk reads and writes in Activity Monitor."
+  ],
+  [
+   "Convert an encrypted Mac OS Extended volume to APFS: in Disk Utility, select the volume and choose Edit > Convert to APFS.",
+   "Convert an encrypted Mac OS Extended volume to APFS: select it in Disk Utility and choose Edit > Convert to APFS."
+  ],
+  [
+   "Back up first. Apple says this does not apply to encrypted Time Machine backup disks.",
+   "Back up first. Apple says not for encrypted Time Machine backup disks."
+  ],
+  [
+   "The data is no longer encrypted. It can take a long time on large volumes. Apple says it does not apply to encrypted Time Machine backup disks.",
+   "Removes encryption. Can take a long time on large volumes. Apple says not for encrypted Time Machine backup disks."
+  ],
+  [
+   "Back up the data, then erase the volume in Disk Utility as APFS or APFS (Encrypted).",
+   "Back up, then erase the volume in Disk Utility as APFS or APFS (Encrypted)."
+  ],
+  [
+   "Erasing permanently deletes all data on the volume.",
+   "Permanently deletes all data on the volume."
+  ],
+  [
+   "Management of CoreStorage volumes, such as encrypted HFS+ disks, would probably fail or stall. No source describes the exact effect.",
+   "Managing CoreStorage volumes, such as encrypted HFS+ disks, would probably fail or stall; no source describes the exact effect."
+  ],
+  [
+   "The launchd job that starts the daemon. Listed in its man page.",
+   "The daemon's launchd job, listed in its man page."
+  ],
+  [
+   "Shows the exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27. Does not name the daemon.",
+   "Shows exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27, without naming the daemon."
+  ],
+  [
+   "Collects conflicting reports, including encrypted HFS+ disks that were readable on macOS 27.2.1.",
+   "Collects conflicting reports, including encrypted HFS+ disks readable on macOS 27.2.1."
+  ],
+  [
+   "Explains why CoreStorage existed and what the end of encrypted HFS+ support affects.",
+   "Explains why CoreStorage existed and what ending encrypted HFS+ support affects."
+  ],
+  [
+   "Names the daemon and explains volume groups and the diskutil commands on older systems.",
+   "Names the daemon and explains volume groups and diskutil commands on older systems."
+  ]
+ ]
+}

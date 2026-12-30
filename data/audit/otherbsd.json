@@ -1,0 +1,22 @@
+{
+ "slug": "otherbsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "inferred",
+   "claim": "If a login item or user launch agent does not start, run \"sfltool dumpbtm\" in Terminal. It prints the current status of login and background items. Look for the item and its state. Risk: It only prints information. The output lists installed background software, so review it before you share it.",
+   "url": "https://support.apple.com/guide/deployment/manage-login-items-background-tasks-mac-depdca572563/web",
+   "verdict": "overstated",
+   "why": "The page says sfltool dumpbtm \"Prints the current status of login and background items, including loaded servicemanagement payload UUIDs.\" It presents the command for testing and feedback, not as a fix for items that do not start. That use is the writer's inference, but the wording does not say so.",
+   "fix": "If a login item or user launch agent does not start, running \"sfltool dumpbtm\" in Terminal may help you find out why. It prints the current status of login and background items.",
+   "risk": "It only prints information. The output may list installed background software, so review it before you share it.",
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

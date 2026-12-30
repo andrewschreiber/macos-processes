@@ -1,0 +1,35 @@
+{
+ "slug": "authorizationpromptservice",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "mdm",
+   "i": 0,
+   "basis": null,
+   "claim": "com.apple.TCC.configuration-profile-policy: Manages app privacy permissions on enrolled Macs. Apple's page describes the privacy settings and does not name this process.",
+   "url": "https://support.apple.com/guide/deployment/dep38df53c2a/web",
+   "verdict": "supported",
+   "why": "Apple's page gives this payload identifier, says it configures Mac privacy settings on enrolled devices, and does not mention AuthorizationPromptService.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Safety: refuse every macOS permission prompt, and tccutil as dangerous text\" (2026-12-17) is about this process (score 1/2). Lists which system process owns which kind of permission prompt. Read from program strings, not tested on real prompts. Quote: The privacy service's own prompt window",
+   "url": "https://github.com/TurtleByte-IN/flyhigh/pull/20",
+   "verdict": "supported",
+   "why": "The pull request, dated Dec 17, 2026, lists com.apple.tcc.AuthorizationPromptService as \"The privacy service's own prompt window\" among several prompt owners. It says ownership was read with strings from system programs and that no real prompt was raised.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "uarphidd",
+ "pairs": [
+  [
+   "Manages Apple's UARP system for HID accessories, the device class that includes keyboards, mice and trackpads.",
+   "Manages Apple's UARP system for HID accessories, a class that includes keyboards, mice and trackpads."
+  ],
+  [
+   "Apple's man page gives one line: \"Manage UARP ecosystem for HID accessories.\" launchd runs it as a daemon under the _accessoryupdater account, not as root. That account, the UARPKit framework and its UARP transport entitlement suggest that it helps deliver firmware updates to accessories. Apple's man page does not confirm that or say which accessories it handles.",
+   "launchd runs it as a daemon under the _accessoryupdater account, not as root. That account, the UARPKit framework and its UARP transport entitlement suggest that it helps deliver accessory firmware updates, but Apple's man page does not confirm that or say which accessories it handles."
+  ],
+  [
+   "The man page in macOS 27.3 is dated August 15, 2024. No source found says which macOS version first included the process.",
+   "The macOS 27.3 man page is dated August 15, 2024; no source found says which macOS version first included the process."
+  ]
+ ]
+}

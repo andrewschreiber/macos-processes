@@ -1,0 +1,41 @@
+{
+ "slug": "mdbulkimport",
+ "pairs": [
+  [
+   "Probably imports file metadata into the Spotlight index in large batches. Apple does not document it, and no detailed independent analysis was found.",
+   "Probably imports file metadata into the Spotlight index in large batches. Apple does not document it; no detailed independent analysis was found."
+  ],
+  [
+   "It is an Apple program inside the Metadata framework. launchd runs it as a per-user agent, so it works in the logged-in user's session. It links SpotlightServerKit, CoreSpotlight and SpotlightKnowledge, which ties it to Spotlight. Third-party developers of Spotlight importers list it with mds, mdworker and corespotlightd, but none of the pages opened explains how the work is split between them.",
+   "This Apple program in the Metadata framework is run by launchd as a per-user agent and links SpotlightServerKit, CoreSpotlight and SpotlightKnowledge. Third-party developers of Spotlight importers list it with mds, mdworker and corespotlightd, but none of the pages opened explains how they split the work."
+  ],
+  [
+   "Cause not known. One user in 2021 described constant heavy CPU and disk use from mdworker, mdworker_shared and mdbulkimport. The post gives no cause.",
+   "Cause not known; one user in 2021 described constant heavy CPU and disk use from mdworker, mdworker_shared and mdbulkimport."
+  ],
+  [
+   "Probably many files that need indexing at the same time, such as a large folder that was just copied to the Mac.",
+   "Probably many files needing indexing at once, such as a large folder just copied to the Mac."
+  ],
+  [
+   "For importer developers: if Spotlight still uses an old copy of a rebuilt importer, the Foxglove README ends mdbulkimport together with mds, mdworker, mdworker_shared and corespotlightd.",
+   "For importer developers: if Spotlight still uses an old copy of a rebuilt importer, the Foxglove README ends mdbulkimport, mds, mdworker, mdworker_shared and corespotlightd together."
+  ],
+  [
+   "It needs administrator rights and may interrupt indexing that is in progress. The README gives it as a testing step, not as a cure for high load.",
+   "Needs administrator rights and may interrupt indexing in progress; the README gives it as a testing step, not a cure for high load."
+  ],
+  [
+   "Probably some files would be missing from Spotlight results or appear late. No source confirms which files depend on it.",
+   "Probably some files would be missing from Spotlight results or appear late; no source confirms which."
+  ],
+  [
+   "Source code and local testing notes for a third-party Spotlight importer.",
+   "Source code and local testing notes for a third-party importer."
+  ],
+  [
+   "One user's report of constant load from Spotlight processes. It has no confirmed cause or fix.",
+   "One user's report of constant load from Spotlight processes, with no confirmed cause or fix."
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "automationmodeui",
+ "pairs": [
+  [
+   "Shows an on-screen watermark while UI automation is enabled on the Mac, and gives the user a way to turn automation off.",
+   "Shows an on-screen watermark while UI automation is enabled and lets the user turn automation off."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and is kept alive. UI automation here is the mode that UI tests use, for example tests started from Xcode or Appium. A 2021 guide quotes Apple as calling the overlay a security mechanism, so that automation cannot occur without the user's knowledge. The same guide saw the overlay on the physical screen even when the tests ran under a different user.",
+   "This launchd agent runs as the logged-in user and serves the mode used by UI tests, for example from Xcode or Appium. A 2021 guide quotes Apple as calling the overlay a security mechanism, so that automation cannot occur without the user's knowledge, and saw it on the physical screen even when tests ran under a different user."
+  ],
+  [
+   "Its man page is dated January 6, 2021. A guide from August 2021 describes the Automation Running overlay on a beta of macOS 12 Monterey.",
+   "Its man page is dated January 6, 2021; an August 2021 guide describes the Automation Running overlay on a macOS 12 Monterey beta."
+  ],
+  [
+   "The launchd job keeps it alive, so seeing the process does not by itself mean that automation is on. The watermark is the sign that UI automation has been enabled. If it appears and nobody is running UI tests or an automation tool, find out what enabled it.",
+   "launchd keeps it alive, so the process alone does not mean that automation is on; the watermark does. If the watermark appears and nobody is running UI tests or an automation tool, find out what enabled it."
+  ],
+  [
+   "If the Automation Running overlay stays after a test script ends, press Control + Option + Command + period.",
+   "If the Automation Running overlay stays after a test script, press Control + Option + Command + period."
+  ],
+  [
+   "This stops UI automation, so a test that is still running will probably fail.",
+   "Stops UI automation, so a running test will probably fail."
+  ],
+  [
+   "Run automationmodetool with no arguments to see whether Automation Mode is enabled and whether it needs authentication.",
+   "Run automationmodetool with no arguments to see whether Automation Mode is enabled and needs authentication."
+  ],
+  [
+   "None known. It only prints the status.",
+   "None known; only prints the status."
+  ],
+  [
+   "On a dedicated test Mac where UI tests time out while enabling automation mode, run: sudo automationmodetool enable-automationmode-without-authentication",
+   "If UI tests on a dedicated test Mac time out while enabling automation mode, run: sudo automationmodetool enable-automationmode-without-authentication"
+  ],
+  [
+   "UI automation can then be enabled without a password, which weakens a protection. One user still got the timeout afterward.",
+   "Weakens a protection: UI automation can then be enabled without a password. One user still got the timeout."
+  ],
+  [
+   "To require authentication for Automation Mode again, run: sudo automationmodetool disable-automationmode-without-authentication",
+   "To require authentication again, run: sudo automationmodetool disable-automationmode-without-authentication"
+  ],
+  [
+   "Probably the watermark that shows UI automation is enabled, and the on-screen way to turn automation off.",
+   "Probably the UI automation watermark and the on-screen way to turn automation off."
+  ],
+  [
+   "Shows the overlay on a test server and quotes Apple's reply on why it exists.",
+   "Shows the overlay on a test server and quotes Apple on why it exists."
+  ],
+  [
+   "Covers the related password prompt and timeout, with a fix relayed from an Apple support engineer.",
+   "Covers the password prompt and timeout, with a fix relayed from an Apple support engineer."
+  ],
+  [
+   "Copy of Apple's man page for the tool that manages authentication for Automation Mode.",
+   "Copy of Apple's man page for automationmodetool."
+  ]
+ ]
+}

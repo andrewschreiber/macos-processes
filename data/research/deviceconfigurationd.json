@@ -1,0 +1,41 @@
+{
+ "slug": "deviceconfigurationd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Stores the effective configurations that system components define, and tells interested processes when those configurations change.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that launchd runs as root. Its Mach services have separate names for providers, publishers and consumers of configurations, and for diagnostics. Its entitlements refer to a protected system container, which is probably where it keeps its data. A companion, DeviceConfigurationAgent, has a similar man page that covers configurations specified by user components.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On iPhone and iPad firmware, a developer reports that disabling this job and DeviceConfigurationAgent leaves their configuration services unavailable, even on request. The effect on a Mac is not confirmed.",
+   "basis": "reported",
+   "source_url": "https://github.com/tiann/iDroid/pull/4110"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/tiann/iDroid/pull/4110",
+   "title": "fwprep: keep DeviceConfiguration services available on demand",
+   "site": "GitHub",
+   "date": "2026-12-21",
+   "adds": "Covers iOS, not macOS. Discusses a possible link between the disabled job and a profile install failure, which remains unproven.",
+   "quote": "removes both com.apple.deviceconfigurationd and com.apple.DeviceConfigurationAgent from the launchd cache",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

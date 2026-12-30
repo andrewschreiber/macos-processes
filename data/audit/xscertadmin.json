@@ -1,0 +1,48 @@
+{
+ "slug": "xscertadmin",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "On macOS Server 5.3 or earlier, if logs show getCACerts messages, open the private keys of the ROOT_CA_IDENTITY and INT_CA_IDENTITY certificates in Keychain Access. Check that Access Control lists /usr/sbin/xscertadmin and the other tools Apple names. Risk: This changes which programs can use the server's certificate private keys. Add only the paths that Apple lists. The Apple article is archived, and its procedure ends with a server reboot.",
+   "url": "https://support.apple.com/en-la/101266",
+   "verdict": "supported",
+   "why": "The article covers macOS Server 5.3 and earlier and getCACerts log messages. It says to check the private key Access Control tab for the ROOT_CA_IDENTITY and INT_CA_IDENTITY certificates, and it lists /usr/sbin/xscertadmin with slapconfig, xscertd-helper and servermgrd. It is marked archived and ends with a server reboot.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Apple Support article 101266 (macOS Server 5.3 and earlier)\" (2024-06-07) is about this process (score 1/2). Full Apple steps for checking which server tools may use the certificate private keys. Quote: If you see messages containing \"getCACerts\" in your log files",
+   "url": "https://support.apple.com/en-la/101266",
+   "verdict": "supported",
+   "why": "The quote is on the page, the date is June 7, 2024, and the description is fair. xscertadmin is one of four tools the article names, so it is one of several subjects.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 3,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"OS X Server Mail - Alias Debugging, Open Directory Setup & ClamAV Update\" (null) is about this process (score 0/2). Shows a 2024 slapconfig log where xscertadmin is called and its launchd job is unloaded. Quote: command: /usr/sbin/xscertadmin add --reason 5 --issuer CA-DOMAIN-NAME --serial 19",
+   "url": "https://just.graphica.com.au/tips/os-x-server-mail-alias-debugging/",
+   "verdict": "supported",
+   "why": "The page shows a slapconfig -destroyldapserver log dated 2024-04-06 with the quoted xscertadmin command and a launchctl unload of com.apple.xscertadmin.plist. The page does not explain the process, it only appears in the log.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

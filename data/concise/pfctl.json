@@ -1,0 +1,77 @@
+{
+ "slug": "pfctl",
+ "pairs": [
+  [
+   "Command-line tool that controls the macOS packet filter (PF). It loads firewall and address translation rules, turns PF on or off, and shows its status.",
+   "Command-line tool that controls the macOS packet filter (PF): loads firewall and address translation rules, toggles PF, shows status."
+  ],
+  [
+   "pfctl passes rules and settings to the packet filter, which does the actual filtering of network traffic. A launchd job, com.apple.pfctl, runs it as root when the system starts. Administrators also run it by hand to load rules, manage named rule groups called anchors, or read status. Apple says macOS system services use PF internally, and that it is an advanced feature for users and site admins, not an API for shipping software.",
+   "PF itself does the filtering; administrators also use pfctl to manage named rule groups called anchors. Apple says macOS system services use PF internally, and that it is an advanced feature for users and site admins, not an API for shipping software."
+  ],
+  [
+   "PF came to the Mac in OS X 10.7 Lion. The older IPFW firewall was deprecated in that release and removed in OS X 10.10.",
+   "PF arrived in OS X 10.7 Lion, which deprecated the older IPFW firewall; OS X 10.10 removed IPFW."
+  ],
+  [
+   "One start as root at boot is expected, because Apple's launchd job loads it then. Later runs mean that something called the tool, such as an administrator, a script or other software.",
+   "Apple's launchd job, com.apple.pfctl, runs it once as root at boot. Later runs mean an administrator, a script or other software called it."
+  ],
+  [
+   "If custom rules stop working after a macOS update, check that /etc/pf.conf still contains your rdr-anchor and load anchor lines. Add them back if the update restored Apple's stock file.",
+   "If custom rules stop working after a macOS update, check /etc/pf.conf for your rdr-anchor and load anchor lines, and add them back if the update restored Apple's stock file."
+  ],
+  [
+   "PF rules can conflict with other software. A later macOS update may replace the file again.",
+   "PF rules can conflict with other software. A later update may replace the file again."
+  ],
+  [
+   "If iCloud Private Relay became unavailable after you ran pfctl -E, release that enable reference with pfctl -X and its token. pfctl -s References lists the tokens.",
+   "If iCloud Private Relay became unavailable after you ran pfctl -E, release that reference with pfctl -X and its token, listed by pfctl -s References."
+  ],
+  [
+   "If no other reference remains, PF turns off and your custom rules stop filtering. Releasing a token that belongs to another program can break that program.",
+   "If no other reference remains, PF turns off and custom rules stop filtering. Releasing another program's token can break that program."
+  ],
+  [
+   "Load your own rules into a named anchor with pfctl -a, not by replacing the main ruleset with pfctl -f.",
+   "Load your rules into a named anchor with pfctl -a instead of replacing the main ruleset with pfctl -f."
+  ],
+  [
+   "Rules in an anchor have no effect unless the main ruleset refers to that anchor.",
+   "Anchor rules have no effect unless the main ruleset refers to that anchor."
+  ],
+  [
+   "Custom rules in /etc/pf.conf would probably not load at startup if the com.apple.pfctl job does not run.",
+   "Without the com.apple.pfctl job, custom rules in /etc/pf.conf would probably not load at startup."
+  ],
+  [
+   "Main PF ruleset, loaded automatically at startup.",
+   "Main PF ruleset, loaded at startup."
+  ],
+  [
+   "The packet filter character device. It is not a stored data file.",
+   "Packet filter character device, not a stored data file."
+  ],
+  [
+   "Apple's launchd configuration file for PF.",
+   "Apple's launchd configuration for PF."
+  ],
+  [
+   "Apple explains why products should not depend on PF, and lists supported replacements and features to test.",
+   "Apple on why products should not depend on PF, with supported replacements and features to test."
+  ],
+  [
+   "Traces lost redirect rules to a macOS 26.5.2 update that replaced /etc/pf.conf.",
+   "Traces lost redirect rules to macOS 26.5.2 replacing /etc/pf.conf."
+  ],
+  [
+   "Explains enable references, tokens, Apple's anchors and the Application Firewall link. It is old, so check details.",
+   "Covers enable references, tokens, Apple's anchors and the Application Firewall link. Old, so check details."
+  ],
+  [
+   "Shows a test where a block all rule stopped traffic on macOS 14 but not on 15. No fix.",
+   "Test where a block all rule stopped traffic on macOS 14 but not on 15. No fix."
+  ]
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "slug": "syslogd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The Apple System Log server. It receives log messages sent through the older syslog and asl interfaces and from the kernel, then stores them or writes them to log files.",
+ "summary_basis": "documented",
+ "role": "launchd starts syslogd as root and keeps it running. It takes messages from UNIX domain sockets, the kernel and, if configured, a UDP socket. Rules in /etc/asl.conf decide what goes into the data store or into text files. Most macOS logging moved to the separate unified log in macOS Sierra, so syslogd now belongs to the older logging system.",
+ "features": [
+  "Console app",
+  "syslog command",
+  "system.log",
+  "Apple System Log (ASL)"
+ ],
+ "busy": [
+  {
+   "trigger": "Another process sends a flood of log messages, which syslogd has to receive, filter and store.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "trigger": "The data store is being cleaned up. The manual says syslogd runs aslmanager shortly after startup, at local midnight, and when a store file reaches its size limit.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/syslogd.html"
+  },
+  {
+   "trigger": "In a 2008 report, messages piled up in memory while syslogd searched, deleted and compressed its data store. This predates the unified log.",
+   "basis": "reported",
+   "source_url": "https://lists.apple.com/archives/darwin-dev/2008/Oct/msg00099.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "Look in Console, including system.log, for one process that repeats the same message. Then update or fix that process.",
+   "risk": "Reading logs changes nothing. The risk depends on what you change in the noisy app.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "step": "On macOS 27 before 27.3, update to 27.3 or later. It fixes a flaw in the syslog component that could let an app gain root privileges.",
+   "risk": "This is a full system update. Back up first and check that needed software supports it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Messages sent to syslogd through the older syslog and asl interfaces would not be received or saved.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Text logs that syslogd writes from its rules, such as system.log, would stop getting new entries.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/log/asl",
+   "note": "The Apple System Log data store.",
+   "source_url": "https://leancrew.com/all-this/man/man8/syslogd.html"
+  },
+  {
+   "path": "/etc/asl.conf",
+   "note": "Rules for storing and routing messages. syslogd reads it at startup and again when it gets a HUP signal.",
+   "source_url": "https://keith.github.io/xcode-man-pages/asl.conf.5.html"
+  },
+  {
+   "path": "/etc/asl",
+   "note": "Optional directory of extra rule files. syslogd and aslmanager read each file in it.",
+   "source_url": "https://keith.github.io/xcode-man-pages/asl.conf.5.html"
+  },
+  {
+   "path": "/var/log/system.log",
+   "note": "Traditional text log. Apple's published asl.conf has rules that route messages to it.",
+   "source_url": "https://git.saurik.com/apple/syslog.git/blob/HEAD:/syslogd.tproj/asl.conf.osx"
+  }
+ ],
+ "network": "It can receive syslog messages from other devices over UDP. The manual says the default configuration opens no UDP sockets, so this stays inactive until an administrator adds a listener.",
+ "mdm": [],
+ "history": "The manual says syslogd first appeared in 4.3BSD and that the Apple System Log facility arrived in Mac OS X 10.4. In 2016, macOS Sierra replaced most of the traditional text logs with the unified log.",
+ "cves": [
+  {
+   "id": "CVE-2026-113929",
+   "component": "syslog",
+   "impact": "An app may be able to gain root privileges",
+   "fixed_in": "macOS Golden Gate 27.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/150143"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://cybersecuritynews.com/macos-syslogd-vulnerability/",
+   "title": "macOS syslogd Vulnerability CVE-2026-113929 Allows Local Apps to Gain Root Privileges",
+   "site": "Cyber Security News",
+   "date": "2026-12-21",
+   "adds": "Explains the cause of the flaw fixed in macOS 27.3 and gives update advice for managed Macs.",
+   "quote": "using a user ID in the message rather than relying on the sender identity verified by macOS",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://leancrew.com/all-this/man/man8/syslogd.html",
+   "title": "SYSLOGD(8) System Manager's Manual",
+   "site": "leancrew.com",
+   "date": null,
+   "adds": "Web copy of Apple's manual page, with the modules, network input, files and expiry rules.",
+   "quote": "The syslogd utility appeared in 4.3BSD.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/asl.conf.5.html",
+   "title": "ASL.CONF(5) File Formats Manual",
+   "site": "keith.github.io",
+   "date": "2008-09-19",
+   "adds": "Full syntax of the rules that tell syslogd where to store or send messages.",
+   "quote": "The syslogd(8) server reads the /etc/asl.conf file at startup, and re-reads the file when it receives a HUP signal.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.unixtutorial.org/syslog-and-asl-in-macos",
+   "title": "Syslog and ASL in macOS",
+   "site": "Unix Tutorial",
+   "date": "2020-08-21",
+   "adds": "Short introduction to the move from syslog.conf to asl.conf, shown on macOS Catalina.",
+   "quote": "configuration file for syslogd and aslmanager",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

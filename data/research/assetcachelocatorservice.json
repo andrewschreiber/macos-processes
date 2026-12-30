@@ -1,0 +1,120 @@
+{
+ "slug": "assetcachelocatorservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finds Macs on the local network that run Content Caching, so this Mac can get Apple software and iCloud content from them instead of the internet.",
+ "summary_basis": "documented",
+ "role": "This is the client side of Content Caching: it looks for caches and does not store the shared content itself. Apple says a client sends its private IP address to an Apple locator service, which returns a ranked list of matching caches. The client then tests each cache with an HTTP request and marks those that fail as unavailable. launchd has two jobs for it, one for the logged-in user and one that runs as _assetcache.",
+ "features": [
+  "Content Caching",
+  "App Store downloads and updates",
+  "macOS software updates",
+  "iCloud content downloads"
+ ],
+ "busy": [
+  {
+   "trigger": "The Mac starts up or changes networks, which starts a new search for caches.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ca/guide/deployment/depde72e125f"
+  },
+  {
+   "trigger": "The search repeats every hour to keep the list of caches current.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-ca/guide/deployment/depde72e125f"
+  }
+ ],
+ "normal": "A short network request about once an hour, at startup or after a network change matches Apple's description. Finding no cache is an expected result on a network that has none. Apple says that result is held for 24 hours or until the device restarts.",
+ "fixes": [
+  {
+   "step": "If a known cache is not found, run AssetCacheLocatorUtil in Terminal on the client. It refreshes the list and shows which caches are found and reachable, for system daemons and for the current user.",
+   "risk": "Low. The refresh resets the health record of every cache it finds to healthy, so earlier failure marks are lost.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/AssetCacheLocatorUtil.8.html"
+  },
+  {
+   "step": "On a network with several public IP addresses, check the _aaplcache._tcp DNS TXT record with dig, then confirm with AssetCacheLocatorUtil that the client has picked it up.",
+   "risk": "Checking is harmless. Editing the record affects every client that uses that DNS domain.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-la/guide/deployment/depe6ded0780/web"
+  },
+  {
+   "step": "If the network delivers its proxy PAC file over HTTPS and no caches are found, test with an HTTP PAC file or manual proxy settings. One administrator reported that this fixed discovery on iPadOS 17.",
+   "risk": "A PAC file sent over HTTP can be read or changed in transit. The report is about iOS and iPadOS, not macOS.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/738764"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "The Mac probably cannot discover local content caches, so supported downloads would come from Apple over the internet.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "App Store updates may stall. One user on an Apple Community thread from the Yosemite era blocked its network access, and updates began only after access was restored.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/6727455"
+  }
+ ],
+ "files": [],
+ "network": "Connects to lcdn-locator.apple.com on TCP 443, Apple's content caching locator service. Apple also lists serverstatus.apple.com on TCP 443, which content caching clients use to determine their public IP address. Clients also send HTTP requests to caches on the local network to test them, and may query DNS for more public IP addresses.",
+ "mdm": [],
+ "history": "Users discussed it on OS X Yosemite 10.10.1. The man page from macOS 10.12.6 says it finds \"Apple caching servers\". The current page says \"macOS Content Caches\".",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/738764",
+   "title": "AssetCacheLocatorService does not support HTTPS URL schemes for PAC",
+   "site": "Apple Developer Forums",
+   "date": "2023-10",
+   "adds": "Detailed logs of failed cache discovery behind a proxy on iPadOS 17, with a workaround. No reply from Apple.",
+   "quote": "After disabling HTTPS pac file support on our network we then observed that the AssetCacheLocatorService completed successfully.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://support.apple.com/en-ca/guide/deployment/depde72e125f",
+   "title": "Intro to content caching",
+   "site": "Apple Platform Deployment",
+   "date": "2026-09-17",
+   "adds": "Apple's full description of how clients find, rank and test content caches, and how to restrict it.",
+   "quote": "the client sends a request to the Apple hosted Content Caching Locator service",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/AssetCacheLocatorUtil.8.html",
+   "title": "AssetCacheLocatorUtil(8)",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Man page for the diagnostic tool that shows which caches a client found and their health.",
+   "quote": "reports information related to macOS Content Caches running on the computer or on the local network",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://discussions.apple.com/thread/6727455",
+   "title": "What are \"nsurlsessiond\" and \"AssetCacheLocatorService\"?",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "Users ask about its hourly connections. One tests the effect of blocking it on App Store updates.",
+   "quote": "re-enabled network connections for AssetCacheLocatorService, and updates began the moment I clicked \"Update\".",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

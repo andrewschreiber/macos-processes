@@ -1,0 +1,49 @@
+{
+ "slug": "userfsd",
+ "pairs": [
+  [
+   "Manages file systems that run in user space instead of in the kernel. It loads UVFSService, the helper that reads external drives in formats such as FAT and exFAT.",
+   "Manages file systems that run in user space and loads UVFSService, which reads external drives in formats like FAT and exFAT."
+  ],
+  [
+   "userfsd is a launchd daemon that runs as root. A 2022 look at macOS Ventura found that it loads UVFSService, which in turn loads the \"livefiles\" plug-ins for FAT, exFAT and NTFS. Volumes mounted this way showed the type \"lifs\" in the output of the mount command. Newer macOS versions also have FSKit, and we found no source that says which formats still go through userfsd in macOS 27.",
+   "This launchd daemon runs as root; in macOS Ventura, UVFSService loaded \"livefiles\" plug-ins for FAT, exFAT and NTFS, and mount showed such volumes as type \"lifs\". Newer macOS versions also have FSKit, and we found no source that says which formats still go through userfsd in macOS 27."
+  ],
+  [
+   "A June 2022 article described userfsd and UVFSService handling external drives in macOS Ventura. Apple's macOS Sonoma release notes, as quoted by Michael Tsai, describe file system services that run in user space instead of as kernel extensions.",
+   "A June 2022 article described userfsd and UVFSService in macOS Ventura. Apple's macOS Sonoma release notes, as quoted by Michael Tsai, describe file system services that run in user space instead of as kernel extensions."
+  ],
+  [
+   "An exFAT drive freezes during heavy use, such as a backup. A restic user saw the related helper UVFSService, not userfsd itself, at 100% CPU.",
+   "An exFAT drive freezes during heavy use, such as a backup. A restic user saw UVFSService, not userfsd itself, at 100% CPU."
+  ],
+  [
+   "If an exFAT drive hangs and UVFSService stays at high CPU, restart the Mac. One user could not eject the drive, but ended the hang by force-quitting UVFSService in Activity Monitor.",
+   "If an exFAT drive hangs and UVFSService stays at high CPU, restart the Mac. One user who could not eject the drive ended the hang by force-quitting UVFSService in Activity Monitor."
+  ],
+  [
+   "Force-quitting UVFSService unmounts the drive, and the user had to restart the Mac to mount it again. Data that is still being written may be lost.",
+   "Force-quitting unmounts the drive, and the user had to restart to mount it again. Data still being written may be lost."
+  ],
+  [
+   "Volumes that depend on user-space file system plug-ins would probably not mount, or would stop responding. On macOS Ventura these included FAT and exFAT drives.",
+   "Volumes that depend on user-space plug-ins, including FAT and exFAT drives on macOS Ventura, would probably not mount or would stop responding."
+  ],
+  [
+   "Shows how userfsd, UVFSService and the file system plug-ins fit together, with command output and entitlements.",
+   "Shows how userfsd, UVFSService and the plug-ins fit together, with command output and entitlements."
+  ],
+  [
+   "Follows exFAT hangs during backups and ties them to UVFSService, the helper that userfsd loads.",
+   "Ties exFAT hangs during backups to UVFSService."
+  ],
+  [
+   "Quotes Apple's release note on the move to user space and collects reports of exFAT mounting trouble in Sonoma.",
+   "Quotes Apple's release note and collects reports of exFAT mounting trouble in Sonoma."
+  ],
+  [
+   "Explains a fixed flaw in how macOS mounted user-space file systems. It does not name userfsd.",
+   "Explains a fixed flaw in mounting user-space file systems, without naming userfsd."
+  ]
+ ]
+}

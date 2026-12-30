@@ -1,0 +1,77 @@
+{
+ "slug": "kernelmanagerd",
+ "pairs": [
+  [
+   "Loads kernel extensions (kexts) for macOS, builds approved third-party kexts into a collection for the next restart, and launches driver extensions.",
+   "Loads kernel extensions (kexts), builds approved third-party kexts into a collection for the next restart, and launches driver extensions."
+  ],
+  [
+   "macOS 11 Big Sur replaced prelinked kernels with kext collections. Since then, third-party kexts go into an auxiliary collection that this daemon builds. Reports of high CPU use by the daemon date from late 2020, after the Big Sur upgrade.",
+   "macOS 11 Big Sur replaced prelinked kernels with kext collections, including the auxiliary one for third-party kexts. Reports of high CPU use date from late 2020, after the Big Sur upgrade."
+  ],
+  [
+   "A kext was probably added, removed or requested, so the auxiliary kext collection has to be rebuilt.",
+   "A kext was probably added, removed or requested, so the auxiliary collection must be rebuilt."
+  ],
+  [
+   "Incompatible third-party software with a kext. Users reported high CPU use after upgrading to macOS 11 Big Sur, with Malwarebytes, Sophos and Karabiner Elements among the apps named.",
+   "Incompatible third-party software with a kext. Users reported high CPU use after upgrading to macOS 11 Big Sur, naming Malwarebytes, Sophos and Karabiner Elements among others."
+  ],
+  [
+   "Look in /Library/Extensions for third-party kexts, ignoring AppleMobileDevice, HighPointIOP, HighPointRR and SoftRAID. Update or uninstall the app that owns the kext, then restart.",
+   "In /Library/Extensions, find third-party kexts (ignore AppleMobileDevice, HighPointIOP, HighPointRR and SoftRAID), update or uninstall the app that owns the kext, then restart."
+  ],
+  [
+   "Hardware or software that depends on that kext may stop working after removal.",
+   "Hardware or software that depends on the kext may stop working."
+  ],
+  [
+   "For an orphaned kext: remove apps and kexts that depend on it, run sudo kmutil unload -b with its bundle identifier, delete it from /Library/Extensions, then restart to rebuild the auxiliary collection.",
+   "For an orphaned kext, remove dependent apps and kexts, run sudo kmutil unload -b with its bundle identifier, delete it from /Library/Extensions, then restart to rebuild the auxiliary collection."
+  ],
+  [
+   "Services that still use the kext could have problems without it. Other kexts may depend on it.",
+   "Services that still use the kext could have problems; other kexts may depend on it."
+  ],
+  [
+   "Requests to load or unload kernel extensions, including those from kmutil, would probably fail.",
+   "Requests to load or unload kexts, including from kmutil, would probably fail."
+  ],
+  [
+   "Newly installed or removed kexts may not be added to, or taken out of, the auxiliary kext collection.",
+   "The auxiliary collection may not reflect newly installed or removed kexts."
+  ],
+  [
+   "Configuration file for the repositories and default paths that the daemon and kmutil use.",
+   "Configures the repositories and default paths that the daemon and kmutil use."
+  ],
+  [
+   "Sets which kernel extensions are allowed, listed by team identifier and bundle identifier.",
+   "Sets allowed kernel extensions by team identifier and bundle identifier."
+  ],
+  [
+   "Lets users who are not administrators approve kernel extensions.",
+   "Lets non-administrators approve kernel extensions."
+  ],
+  [
+   "Sets which system extensions are allowed, listed by team identifier and bundle identifier.",
+   "Sets allowed system extensions by team identifier and bundle identifier."
+  ],
+  [
+   "Daemon log lines from a failed kext build in macOS VMs. Later replies report the same through macOS 14.4.1.",
+   "Daemon log lines from a failed kext build in macOS VMs, with later reports through macOS 14.4.1."
+  ],
+  [
+   "Background on how kernel extensions differ from system and driver extensions, and where each is stored.",
+   "Explains how kernel, system and driver extensions differ and where each is stored."
+  ],
+  [
+   "Lists the third-party apps that users tied to high CPU use after the Big Sur upgrade.",
+   "Lists third-party apps that users tied to high CPU use after the Big Sur upgrade."
+  ],
+  [
+   "The author's own Big Sur case, plus reader comments that name more apps.",
+   "The author's own Big Sur case, plus reader comments naming more apps."
+  ]
+ ]
+}

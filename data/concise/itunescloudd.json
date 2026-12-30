@@ -1,0 +1,49 @@
+{
+ "slug": "itunescloudd",
+ "pairs": [
+  [
+   "Probably handles the cloud side of Apple's Music app: the synced music library, subscription status and reports of what was played.",
+   "Probably handles the Music app's cloud side: synced library, subscription status and play reports."
+  ],
+  [
+   "It is a launch agent inside Apple's private iTunesCloud framework and runs as the logged-in user. Its launchd job registers services named for music subscription status, library authorization tokens, play activity and in-app messages. It also registers for Apple push notifications and for messages through Apple's device-to-device messaging system (IDS). Apple has no man page for it, and no Apple description of it was found.",
+   "A launch agent in Apple's private iTunesCloud framework, it runs as the logged-in user and registers launchd services named for subscription status, library authorization tokens, play activity and in-app messages. Apple has no man page for it, and no Apple description was found."
+  ],
+  [
+   "Music > Settings > General > Sync Library. This turns off library syncing, not the whole process.",
+   "Music > Settings > General > Sync Library. This turns off only library syncing, not the process."
+  ],
+  [
+   "Probably connects to Apple's media services for the cloud music library and subscription status, and uses Apple push notifications. No list of its hosts from Apple was found.",
+   "Probably connects to Apple's media services and uses Apple push notifications. No host list from Apple was found."
+  ],
+  [
+   "Open Music and look at the bottom of the sidebar for Updating Cloud Library. If it is there, a library sync is still running, which may explain activity in this process.",
+   "Look for Updating Cloud Library at the bottom of the Music sidebar. If it is there, a library sync is still running, which may explain the activity."
+  ],
+  [
+   "None. This is only a check.",
+   "None, only a check."
+  ],
+  [
+   "If you do not need your music library on other devices, clear Sync Library in Music > Settings > General. This may reduce its work, but it is not known to stop the process.",
+   "If you do not need your library on other devices, clear Sync Library in Music > Settings > General. This may reduce its work but is not known to stop the process."
+  ],
+  [
+   "Your library will probably stop syncing with your other devices. Apple says to back up your music library before you make any changes.",
+   "Library will probably stop syncing with your other devices. Apple says to back it up before any changes."
+  ],
+  [
+   "Probably Sync Library: cloud library changes would not reach this Mac or leave it.",
+   "Probably Sync Library: cloud library changes would not reach or leave this Mac."
+  ],
+  [
+   "Probably Apple Music subscription checks and play activity reports, because its launchd job provides services with those names.",
+   "Probably Apple Music subscription checks and play activity reports, judging by its launchd service names."
+  ],
+  [
+   "If false, the system disables the Music service and the Music app reverts to classic mode. macOS 10.12 and later. Apple does not say whether this stops itunescloudd.",
+   "If false, disables the Music service and reverts the Music app to classic mode. macOS 10.12 and later. Apple does not say whether this stops itunescloudd."
+  ]
+ ]
+}

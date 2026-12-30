@@ -1,0 +1,161 @@
+{
+ "slug": "slapd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The OpenLDAP directory server built into macOS. It answers LDAP requests and holds the user and group directory on a Mac set up as an Open Directory server.",
+ "summary_basis": "documented",
+ "role": "launchd starts it as root from the job org.openldap.slapd. In Apple's published source, that job is disabled by default and is kept alive only while /Library/Preferences/com.apple.openldap.plist exists. It served the Open Directory feature of macOS Server, which Apple discontinued on April 21, 2022. Tools such as slapadd, slapcat and slaptest can run from the same binary through its -T option.",
+ "features": [
+  "Open Directory server (master or replica)",
+  "macOS Server app",
+  "LDAP directory service"
+ ],
+ "busy": [
+  {
+   "trigger": "A corrupt directory database can make it exit at startup again and again while launchd keeps restarting it. This was logged on Mac OS X Server 10.5.",
+   "basis": "reported",
+   "source_url": "https://prestonlee.com/?p=657"
+  }
+ ],
+ "normal": "Apple's published launchd job is disabled by default, so slapd is expected mainly on a Mac set up as a directory server. Repeated \\\"Exited with exit code: 1\\\" lines for org.openldap.slapd point to a startup failure.",
+ "fixes": [
+  {
+   "step": "Run sudo /usr/libexec/slapd -Tt to test the configuration and see the exact startup error.",
+   "risk": "It is a test and does not repair anything.",
+   "basis": "reported",
+   "source_url": "https://prestonlee.com/?p=657"
+  },
+  {
+   "step": "On an old macOS Server with a corrupt database, stop the service, copy /var/db/openldap, then run db_recover on the openldap-data and authdata folders.",
+   "risk": "Directory logins fail while it is stopped. Recovery can fail, so keep the copy. These steps date from old server versions.",
+   "basis": "reported",
+   "source_url": "https://automatica-astro.pages.dev/2016/01/fix-a-broken-open-directory"
+  },
+  {
+   "step": "If recovery fails, restore an Open Directory archive with the Server app or the slapconfig command.",
+   "risk": "Changes made after the archive may be lost. The archive holds password data, so protect it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/ar-bh/guide/server/apdd88a9f25/mac"
+  },
+  {
+   "step": "To remove a broken Open Directory master or replica that the Server app cannot remove, close Server, run sudo slapconfig -destroyldapserver, then restart.",
+   "risk": "Deletes all Open Directory data, including users and groups. Recreated users lose access to old data unless accounts were exported first. Make a full backup.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-kz/100636"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "On an Open Directory server, LDAP lookups to that server stop, so clients cannot read its users and groups.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Forcing it to quit can lose information or corrupt its database. The OpenLDAP guide says to stop it with an INT signal.",
+   "basis": "reported",
+   "source_url": "https://www.openldap.org/doc/admin24/runningslapd.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/var/db/openldap/openldap-data/",
+   "note": "The LDAP directory database, as described for older macOS Server versions.",
+   "source_url": "https://prestonlee.com/?p=657"
+  },
+  {
+   "path": "/var/db/openldap/authdata/",
+   "note": "A second database folder that needs the same recovery step on older servers.",
+   "source_url": "https://automatica-astro.pages.dev/2016/01/fix-a-broken-open-directory"
+  },
+  {
+   "path": "/Library/Preferences/com.apple.openldap.plist",
+   "note": "In Apple's published launchd job, slapd is kept alive only while this file exists.",
+   "source_url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenLDAP/main/AppleExtras/Resources/org.openldap.slapd.plist"
+  }
+ ],
+ "network": "It listens for incoming LDAP connections, on port 389 by default. Apple's published launchd job also opens a local socket at /var/run/ldapi.",
+ "mdm": [],
+ "history": "Wikipedia says Open Directory began with Mac OS X Server 10.2 and first used an LDAPv3 directory in 10.3. Apple discontinued macOS Server on April 21, 2022, but slapd is still present in macOS 27.3.",
+ "cves": [
+  {
+   "id": "CVE-2020-36226",
+   "component": "OpenLDAP",
+   "impact": "A remote attacker may be able to cause a denial of service",
+   "fixed_in": "macOS Big Sur 11.4",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/HT212529"
+  },
+  {
+   "id": "CVE-2020-12243",
+   "component": "OpenLDAP",
+   "impact": "A remote attacker may be able to cause a denial of service",
+   "fixed_in": "macOS Catalina 10.15.6",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103113"
+  },
+  {
+   "id": "CVE-2019-13057",
+   "component": "OpenLDAP",
+   "impact": "Multiple issues in OpenLDAP",
+   "fixed_in": "macOS Catalina 10.15.2",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/103025"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://prestonlee.com/?p=657",
+   "title": "Recovering A Corrupt OpenLDAP Database On OSX Server",
+   "site": "prestonlee.com",
+   "date": "2009-07-08",
+   "adds": "Real log lines from a slapd restart loop, the repair, and other recovery routes in the comments.",
+   "quote": "com.apple.launchd[1] (org.openldap.slapd[27382]) Exited with exit code: 1",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://automatica-astro.pages.dev/2016/01/fix-a-broken-open-directory",
+   "title": "Fix a broken Open Directory",
+   "site": "Automatica",
+   "date": "2016-01-20",
+   "adds": "Full command sequence for repairing both databases or restoring them from a server backup.",
+   "quote": "sudo launchctl unload /System/Library/LaunchDaemons/org.openldap.slapd.plist",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenLDAP/main/AppleExtras/Resources/org.openldap.slapd.plist",
+   "title": "org.openldap.slapd.plist",
+   "site": "Apple open source on GitHub",
+   "date": null,
+   "adds": "Apple's launchd job: launch arguments, file limits and the condition that keeps slapd alive.",
+   "quote": "<string>/usr/libexec/slapd</string>",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.openldap.org/doc/admin24/runningslapd.html",
+   "title": "OpenLDAP Software 2.4 Administrator's Guide: Running slapd",
+   "site": "OpenLDAP",
+   "date": null,
+   "adds": "The project's own guide to command options, listening addresses and stopping slapd cleanly. Not specific to macOS.",
+   "quote": "slapd(8) is designed to be run as a standalone service.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

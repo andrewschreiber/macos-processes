@@ -1,0 +1,48 @@
+{
+ "slug": "callhistoryd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "~/Library/Application Support/CallHistoryDB/CallHistory.storedata: Call history database (SQLite), with -wal and -shm files beside it. It holds call times, durations, direction and participants. The source does not name the process that writes it.",
+   "url": "https://kb-macfor-io.pages.dev/docs/communication/facetime",
+   "verdict": "supported",
+   "why": "The page lists this path as SQLite (Core Data), with -wal and -shm files beside it, and says it holds timestamps, duration, direction and participant information. It names no process that writes the file, as the claim states.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2025-43517, Call History, An app may be able to access protected user data, fixed in macOS Tahoe 26.2, names-component",
+   "url": "https://support.apple.com/en-us/125886",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26.2 page lists CVE-2025-43517 under Call History with the impact 'An app may be able to access protected user data'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 1,
+   "basis": null,
+   "claim": "CVE-2025-43357, Call History, An app may be able to fingerprint the user, fixed in macOS Tahoe 26, names-component",
+   "url": "https://support.apple.com/en-us/125110",
+   "verdict": "supported",
+   "why": "The macOS Tahoe 26 page lists CVE-2025-43357 under Call History with the impact 'An app may be able to fingerprint the user'.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

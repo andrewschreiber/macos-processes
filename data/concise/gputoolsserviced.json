@@ -1,0 +1,37 @@
+{
+ "slug": "gputoolsserviced",
+ "pairs": [
+  [
+   "Advertises services that Apple's GPU Debugger uses. Developer tools connect to it to capture and inspect the Metal graphics work of an app.",
+   "Advertises services that Apple's GPU Debugger and developer tools use to capture and inspect an app's Metal graphics work."
+  ],
+  [
+   "Its man page calls it a user agent for the GPU Debugger that takes no arguments and should not be launched by hand. The gpucapture command line tool can create GPU trace files for processes that can connect to this agent. When capture is enabled for a process, the GPUToolsCapture framework in that process tries to connect to the agent once a Metal device is created. The launchd job also advertises a separate service whose name ends in \"simulator\".",
+   "Its man page calls it a user agent that takes no arguments and should not be launched by hand. When capture is enabled for a process, its GPUToolsCapture framework tries to connect once a Metal device is created, and the launchd job also advertises a separate service whose name ends in \"simulator\"."
+  ],
+  [
+   "The man page says it first appeared in macOS 14.0 and iOS 17.0.",
+   "First appeared in macOS 14.0 and iOS 17.0, per the man page."
+  ],
+  [
+   "In Xcode: Edit Scheme > Run > Options > GPU Frame Capture > Disabled. This turns off capture for that scheme only. Apple does not say that it stops this agent.",
+   "In Xcode: Edit Scheme > Run > Options > GPU Frame Capture > Disabled. This affects that scheme only, and Apple does not say that it stops this agent."
+  ],
+  [
+   "Probably a GPU capture in progress, started from Xcode or with gpucapture.",
+   "Probably a GPU capture started from Xcode or gpucapture."
+  ],
+  [
+   "Probably GPU trace capture with gpucapture, because the target process must be able to connect to this agent.",
+   "Probably GPU trace capture with gpucapture, which needs the target process to connect to this agent."
+  ],
+  [
+   "Probably the parts of the Xcode Metal debugger that rely on the services it advertises.",
+   "Probably the parts of the Xcode Metal debugger that rely on its services."
+  ],
+  [
+   "Copy of the Xcode man page. Shows how a process connects to the agent and which environment variables enable capture.",
+   "Copy of the Xcode man page, with how processes connect and which environment variables enable capture."
+  ]
+ ]
+}

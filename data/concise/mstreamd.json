@@ -1,0 +1,61 @@
+{
+ "slug": "mstreamd",
+ "pairs": [
+  [
+   "Handles Shared Albums for the Photos app. Its man page calls it the photo stream agent and also lists My Photo Stream, a service Apple shut down in 2023.",
+   "Handles Shared Albums for Photos. Its man page also lists My Photo Stream, a service Apple shut down in 2023."
+  ],
+  [
+   "mstreamd is a launchd agent that runs as the logged-in user. It does not always run: one 2026 check on macOS 26.6, on a Mac without Shared Albums, did not find it running. It is part of Apple's private MediaStream framework. Its man page points to cloudphotod and photolibraryd as related processes. Its entitlements cover iCloud, push notifications, Apple's IDS messaging service, contacts and Photos storage.",
+   "This launchd agent runs as the logged-in user and is part of Apple's private MediaStream framework; its man page points to cloudphotod and photolibraryd as related. Its entitlements also cover contacts and Photos storage."
+  ],
+  [
+   "The man page is dated December 18, 2018. Apple shut down My Photo Stream, one of the two services it names, on July 26, 2023.",
+   "The man page is dated December 18, 2018. Apple shut down My Photo Stream on July 26, 2023."
+  ],
+  [
+   "Probably connects to Apple's iCloud and push notification services for Shared Albums. This is inferred from its entitlements (network client, iCloud services, push, IDS messaging). No source found lists its server names.",
+   "Probably connects to Apple's iCloud and push notification services, inferred from its entitlements (network client, iCloud services, push, IDS messaging). No source found lists its server names."
+  ],
+  [
+   "Opening a shared album in Photos while iCloud is still syncing. One writer saw this on the macOS Catalina beta in 2019.",
+   "Opening a shared album while iCloud is still syncing, seen by one writer on the macOS Catalina beta in 2019."
+  ],
+  [
+   "The period right after a macOS installation. The same writer says the load usually ends over time.",
+   "Right after a macOS installation; the same writer says the load usually ends over time."
+  ],
+  [
+   "If you do not use Shared Albums on this Mac, open Photos, choose Photos > Settings, click iCloud, and deselect Shared Albums. That mstreamd's load then drops is an inference from its documented role.",
+   "If you do not use Shared Albums on this Mac, deselect Shared Albums in Photos > Settings > iCloud. That this lowers mstreamd's load is an inference from its documented role."
+  ],
+  [
+   "You can no longer use shared albums on this Mac. They stay available on your other devices that have the feature on.",
+   "No shared albums on this Mac; they stay on your other devices that have the feature on."
+  ],
+  [
+   "Force quit mstreamd in Activity Monitor. One writer suggests this for high CPU use on the Catalina beta.",
+   "Force quit mstreamd in Activity Monitor, as one writer suggests for high CPU use on the Catalina beta."
+  ],
+  [
+   "It is not a lasting fix. The writer says the process starts again after you restart the Mac.",
+   "Not a lasting fix; the writer says it starts again after a Mac restart."
+  ],
+  [
+   "Shared Albums in Photos on this Mac would probably stop updating, because the man page makes mstreamd responsible for them.",
+   "Shared Albums on this Mac would probably stop updating, because the man page makes mstreamd responsible for them."
+  ],
+  [
+   "Compares the Photos background processes on macOS 26.6. The publisher sells a Mac monitoring app.",
+   "Compares Photos background processes on macOS 26.6; the publisher sells a Mac monitoring app."
+  ],
+  [
+   "First-hand report of high CPU use on the Catalina beta. Old, with no reader confirmation.",
+   "Old first-hand report of high CPU use on the Catalina beta, with no reader confirmation."
+  ],
+  [
+   "Web copy of Apple's man page, the only Apple description of this process found.",
+   "Web copy of the man page, the only Apple description of this process found."
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "vtdecoderxpcservice",
+ "pairs": [
+  [
+   "Decodes video for apps that use Apple's VideoToolbox framework, in a separate process so that a decoder crash does not take down the app.",
+   "Decodes video for apps that use Apple's VideoToolbox framework, in a separate process so a decoder crash spares the app."
+  ],
+  [
+   "Apple says VideoToolbox runs decoders out of process, in a sandboxed server with limited privileges. Apple does not name the process there, but its path inside VideoToolbox and its signing identifier, com.apple.coremedia.videodecoder, match that role. Logs in an Apple Developer Forums post show it starting H.264 decode sessions, and security advisories name it as the process that handles MOV and HEIC files. It has no launchd job of its own in this build.",
+   "Apple says VideoToolbox decoders run in a sandboxed server with limited privileges but does not name the process there; its path inside VideoToolbox and its signing identifier, com.apple.coremedia.videodecoder, match that role. Security advisories name it as the process that handles MOV and HEIC files, and it has no launchd job of its own in this build."
+  ],
+  [
+   "Editing or playing video. In an Adobe thread, a Premiere Pro user reported high memory use by this process and poor playback while editing. No cause was confirmed.",
+   "Editing or playing video. A Premiere Pro user reported high memory use by this process and poor playback while editing; no cause was confirmed."
+  ],
+  [
+   "Probably software decoding, when the Mac has no hardware decoder for the format or the app turns hardware decoding off. Apple says hardware decoding is used by default where it is supported.",
+   "Probably software decoding, when the Mac has no hardware decoder for the format or the app turns off hardware decoding, which Apple says is the default where supported."
+  ],
+  [
+   "Pause or close apps and browser tabs that show video, one at a time, and watch whether the process calms down. This finds the app that asks for the decoding.",
+   "Pause or close apps and browser tabs that show video, one at a time, to find the one that asks for the decoding."
+  ],
+  [
+   "Playback stops in the apps you close. Save open projects first.",
+   "Playback stops in closed apps. Save open projects first."
+  ],
+  [
+   "If it happens in Premiere Pro, an Adobe moderator suggested closing browsers and other media apps, turning off iCloud Photos, and checking whether the Asana app is installed. Nobody in the thread confirmed that this helped.",
+   "In Premiere Pro, an Adobe moderator suggested closing browsers and other media apps, turning off iCloud Photos, and checking whether the Asana app is installed. Nobody in the thread confirmed that this helped."
+  ],
+  [
+   "Turning off iCloud Photos stops photo syncing on this Mac. Check first that your originals are stored where you expect.",
+   "Turning off iCloud Photos stops photo syncing on this Mac. First check where your originals are stored."
+  ],
+  [
+   "If the decoder crashes, the app that uses it gets a decode error instead of crashing itself.",
+   "If the decoder crashes, the app gets a decode error instead of crashing."
+  ],
+  [
+   "Video that is playing or being edited through VideoToolbox would probably stop or show errors until the app starts a new decode session.",
+   "VideoToolbox playback or editing would probably stop or show errors until the app starts a new decode session."
+  ],
+  [
+   "Apple explains why decoders run in a separate process and how apps control hardware decoding.",
+   "Apple on why decoders run in a separate process and how apps control hardware decoding."
+  ],
+  [
+   "Shows the log lines this process writes when H.264 decoding fails on iOS 15 and macOS 12.3.",
+   "Log lines from this process when H.264 decoding fails on iOS 15 and macOS 12.3."
+  ],
+  [
+   "Ties CVE-2024-27829 to this process, which Apple's own release notes do not do.",
+   "Ties CVE-2024-27829 to this process, which Apple's release notes do not do."
+  ],
+  [
+   "Shows that this process also handles HEIC images, not only video.",
+   "Shows that this process also handles HEIC images."
+  ],
+  [
+   "Premiere Pro users compare high memory use, with replies from Adobe staff. No fix was confirmed.",
+   "Premiere Pro users compare high memory use, with Adobe staff replies. No fix was confirmed."
+  ]
+ ]
+}

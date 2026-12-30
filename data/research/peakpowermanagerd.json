@@ -1,0 +1,35 @@
+{
+ "slug": "peakpowermanagerd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably helps manage short peaks in the power the Mac draws, and reports power telemetry to the system. Apple does not describe it publicly.",
+ "summary_basis": "inferred",
+ "role": "It is an Apple daemon that runs as root and starts when its launchd job loads. Its job registers a Mach service for telemetry notifications. It links the PowerLog framework and holds a data donation entitlement for PerfPowerServices, so it probably passes power data to that service. Its IOKit entitlement suggests that it also talks to a hardware driver, but the available facts do not show which one.",
+ "features": [],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://kb.shindan.io/kb/ios/processes/daemons/peakpowermanagerd/",
+   "title": "peakpowermanagerd",
+   "site": "Shindan (RandoriSec)",
+   "date": null,
+   "adds": "A mobile forensics reference that lists the same path and root user on iOS. It does not explain the process.",
+   "quote": "full_path = \"/usr/libexec/peakpowermanagerd\"",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

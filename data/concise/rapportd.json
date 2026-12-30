@@ -1,0 +1,81 @@
+{
+ "slug": "rapportd",
+ "pairs": [
+  [
+   "Lets your Apple devices find and talk to each other nearby. Apple's man page says it enables Phone Call Handoff and other communication features between Apple devices.",
+   "Lets nearby Apple devices find and talk to each other, enabling Phone Call Handoff and other communication features, per Apple's man page."
+  ],
+  [
+   "launchd defines two jobs with this name: an agent that runs as the logged-in user and a daemon that runs as root. The agent offers the CompanionLink, PairingManager and RemoteDisplay services. The root job offers a service for Auto Unlock. The pyatv project, which studied the protocol from outside Apple, says rapportd implements the Companion protocol and, in theory, relays messages between devices and local processes.",
+   "launchd defines a user agent, offering the CompanionLink, PairingManager and RemoteDisplay services, and a root daemon, offering a service for Auto Unlock. The pyatv project, which studied the protocol from outside Apple, says rapportd implements the Companion protocol and, in theory, relays messages between devices and local processes."
+  ],
+  [
+   "A 2017 article says Apple introduced it in macOS 10.12 and that it appeared to become active only in 10.13, when users began to see firewall prompts about it.",
+   "A 2017 article says it arrived in macOS 10.12 and appeared to become active only in 10.13, when users began to see firewall prompts."
+  ],
+  [
+   "Reports describe it as close to idle most of the time. A listening TCP port on all interfaces, with a number that changes, is expected. So is a connection to another Apple device on the same network. Apple's copy is at /usr/libexec/rapportd. IBM Trusteer software has used the same process name under /Library/Rapport/.",
+   "It is reported to be close to idle most of the time. Expect a listening TCP port with a changing number on all interfaces, and connections to other Apple devices on the same network. Apple's copy is at /usr/libexec/rapportd; IBM Trusteer software has used the same name under /Library/Rapport/."
+  ],
+  [
+   "System Settings > General > AirDrop & Continuity (AirDrop & Handoff on some versions) > Allow Handoff between this Mac and your iCloud devices. This turns off Handoff, not the process itself.",
+   "System Settings > General > AirDrop & Continuity (AirDrop & Handoff on some versions) > Allow Handoff between this Mac and your iCloud devices. This turns off Handoff, not the process."
+  ],
+  [
+   "It listens on a TCP port on all interfaces. The number is not fixed; one test found 55322, another 49152. It advertises the Mac by its Computer Name over Bonjour as _companion-link._tcp, so nearby Apple devices can find it. UDP 3722 is also reported at times. Its entitlements also allow Apple push connections.",
+   "It listens on a changing TCP port on all interfaces; one test found 55322, another 49152. It advertises the Mac's Computer Name over Bonjour as _companion-link._tcp. UDP 3722 is also reported at times, and its entitlements allow Apple push connections."
+  ],
+  [
+   "Steady high CPU use is usually a device discovery loop, according to a firewall vendor's guide. The guide shows no logs for this.",
+   "Steady high CPU use is usually a device discovery loop, says a firewall vendor's guide, which shows no logs for this."
+  ],
+  [
+   "If load or traffic stays high, turn off Allow Handoff in System Settings > General > AirDrop & Continuity and see if it stops. If nothing changes, turn it back on.",
+   "If load or traffic stays high, turn off Allow Handoff in System Settings > General > AirDrop & Continuity. If nothing changes, turn it back on."
+  ],
+  [
+   "If the firewall asks about rapportd and you use Handoff, Universal Clipboard, Universal Control or Sidecar, allow incoming connections for /usr/libexec/rapportd.",
+   "If the firewall asks and you use Handoff, Universal Clipboard, Universal Control or Sidecar, allow incoming connections for /usr/libexec/rapportd."
+  ],
+  [
+   "Other devices on the local network can reach its port. Install current macOS updates, because Apple fixed local network flaws in rapportd in late 2026.",
+   "Exposes its port to the local network. Install current macOS updates, because Apple fixed local network flaws in rapportd in late 2026."
+  ],
+  [
+   "Phone Call Handoff and other communication features between Apple devices, which the man page says this daemon enables.",
+   "Phone Call Handoff and other communication features between Apple devices, per the man page."
+  ],
+  [
+   "Handoff, Universal Clipboard, Instant Hotspot and unlocking with Apple Watch are reported to fail when its incoming connections are denied.",
+   "Handoff, Universal Clipboard, Instant Hotspot and Apple Watch unlocking reportedly fail when its incoming connections are denied."
+  ],
+  [
+   "If false, the system disables activity continuation (Handoff). macOS 10.15 or later. Apple has deprecated its use on unsupervised devices and with Managed Apple Accounts.",
+   "If false, disables activity continuation (Handoff). macOS 10.15 or later; deprecated on unsupervised devices and with Managed Apple Accounts."
+  ],
+  [
+   "If false, the system disables Universal Control. macOS 13 or later.",
+   "If false, disables Universal Control. macOS 13 or later."
+  ],
+  [
+   "Measurements on macOS 26.4.1: ports, Bonjour records, both launchd jobs, and why the -V option gets killed.",
+   "macOS 26.4.1 measurements: ports, Bonjour records, both launchd jobs, and why the -V option gets killed."
+  ],
+  [
+   "Outside research on the Companion protocol: discovery records, message types and sessions. It marks what is speculation.",
+   "Outside research on the Companion protocol's discovery records, message types and sessions, with speculation marked."
+  ],
+  [
+   "Compares rapportd with other Apple listeners on macOS 27.2 and gives commands to check them.",
+   "Compares it with other Apple listeners on macOS 27.2, with commands to check them."
+  ],
+  [
+   "Commands to list its ports, watch its traffic and check its signature.",
+   "Commands to list its ports, watch traffic and check its signature."
+  ],
+  [
+   "Early history, and how to tell Apple's rapportd from the IBM Trusteer process of the same name.",
+   "Early history, and how to tell it from the IBM Trusteer process of the same name."
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "findmymacd",
+ "pairs": [
+  [
+   "Probably the root background service behind Find My Mac. It appears to handle the privileged parts, such as locking the Mac and storing Find My state in NVRAM.",
+   "Probably the root daemon behind Find My Mac; it appears to handle privileged parts, such as locking and NVRAM state."
+  ],
+  [
+   "It is a launchd daemon that runs as root under the job com.apple.findmymacd, and its program sits inside Apple's private FindMyMac framework. Its entitlements cover Find My Mac locking, Find My values in NVRAM, the recovery boot mode, and device activation. It also links Apple's disk management and activation frameworks. No Apple page or man page that describes this process was found, so its exact duties are not confirmed.",
+   "Its launchd job is com.apple.findmymacd, its program sits in Apple's private FindMyMac framework, and its entitlements also cover the recovery boot mode and device activation. It links Apple's disk management and activation frameworks, but no Apple page or man page describing it was found, so its exact duties are not confirmed."
+  ],
+  [
+   "System Settings > your name > iCloud > See All > Find My Mac. Turning it off needs the Apple Account password and also removes Activation Lock. It is not confirmed that this stops the process.",
+   "System Settings > your name > iCloud > See All > Find My Mac. Turning it off needs the Apple Account password, removes Activation Lock, and is not confirmed to stop the process."
+  ],
+  [
+   "Probably Find My Mac actions that need root access, such as locking the Mac remotely.",
+   "Probably Find My Mac actions that need root, such as remote locking."
+  ]
+ ]
+}

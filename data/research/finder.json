@@ -1,0 +1,196 @@
+{
+ "slug": "finder",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Finder is the Mac's file manager. It shows your files, folders, connected drives and servers in windows, and lets you open and organize them.",
+ "summary_basis": "documented",
+ "role": "Apple calls the Finder the home base for everything stored on the Mac, and says it is always open. It runs as the logged-in user, and its launchd job keeps it alive. Its sidebar leads to places such as Desktop, Documents, Downloads and iCloud Drive. Other software can add Finder Sync plugins that change its interface.",
+ "features": [
+  "Finder windows and sidebar",
+  "Desktop icons",
+  "Trash",
+  "iCloud Drive in the sidebar",
+  "Connect to Server"
+ ],
+ "busy": [
+  {
+   "trigger": "Memory grows when you select many images in Gallery view, or scroll large icons in Icon view. The Finder keeps thumbnails cached. Tested on macOS Sonoma.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/12/20/the-finder-doesnt-leak-memory-but-fills-it-with-cached-thumbnails/"
+  },
+  {
+   "trigger": "Opening folders on an SMB share. The Finder collects and compares metadata for the folder's contents to decide how to show them.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102064"
+  }
+ ],
+ "normal": "High memory use after browsing many images can be normal. In a reply quoted by The Eclectic Light Company in 2023, Apple called it cached thumbnails, not a leak. Apple said the cache is purged after two or three days without use, and sooner under memory pressure.",
+ "fixes": [
+  {
+   "step": "If the Finder stops responding, press Option-Command-Esc, select Finder, then click Relaunch.",
+   "risk": "A copy, move or rename in progress can be interrupted. Let file operations finish first if you can.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-mt/102586"
+  },
+  {
+   "step": "If the Finder holds a lot of memory after image browsing, relaunch it from the Force Quit window. Closing the window did not free the memory in tests on Sonoma.",
+   "risk": "A file operation in progress can be interrupted. Memory grows again with the same browsing.",
+   "basis": "reported",
+   "source_url": "https://eclecticlight.co/2023/11/23/another-finder-memory-leak-in-sonoma/"
+  },
+  {
+   "step": "For slow SMB folders, run: defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE. Then log out and log back in. Use FALSE to undo it.",
+   "risk": "The Finder then uses only basic information and lists these folders in alphanumeric order. Saved folder views on the shares are not used.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/102064"
+  },
+  {
+   "step": "If Finder settings seem damaged, move ~/Library/Preferences/com.apple.finder.plist to the Desktop, then restart the Mac. The advice dates from 2015.",
+   "risk": "Finder preferences are lost and must be set again. Keep the moved file as a backup.",
+   "basis": "reported",
+   "source_url": "https://osxdaily.com/2015/04/10/fix-finder-problems-mac-os-x"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Finder windows close, and you cannot browse or manage files in them until it runs again.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "A Finder copy, move or rename that is in progress can be interrupted.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Preferences/com.apple.finder.plist",
+   "note": "Finder preferences for the user. Removing it resets them.",
+   "source_url": "https://osxdaily.com/2015/04/10/fix-finder-problems-mac-os-x"
+  },
+  {
+   "path": ".DS_Store",
+   "note": "Hidden file inside folders. It holds folder settings, icon locations and Finder comments. The Finder creates it again after deletion.",
+   "source_url": "https://eclecticlight.co/2023/05/31/ghosts-in-the-machine-ds_store-files/"
+  }
+ ],
+ "network": "Users can connect to file servers on the local network or the internet with Connect to Server. On SMB shares, the Finder reads folder contents and metadata.",
+ "mdm": [
+  {
+   "key": "InterfaceLevel (com.apple.finder)",
+   "effect": "Selects the regular Finder or Simple Finder, which restricts access to most apps and settings.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/finder.md"
+  },
+  {
+   "key": "ProhibitConnectTo (com.apple.finder)",
+   "effect": "When true, blocks the Connect to Server command.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/finder.md"
+  },
+  {
+   "key": "ProhibitGoToFolder (com.apple.finder)",
+   "effect": "When true, blocks the Go to Folder command, which opens a location by its path.",
+   "source_url": "https://developer.apple.com/documentation/devicemanagement/finder.md"
+  }
+ ],
+ "history": null,
+ "cves": [
+  {
+   "id": "CVE-2025-43348",
+   "component": "Finder",
+   "impact": "An app may bypass Gatekeeper checks",
+   "fixed_in": "macOS Tahoe 26.1",
+   "match": "names-process",
+   "apple_url": "https://support.apple.com/en-us/125634"
+  }
+ ],
+ "attack": [
+  {
+   "id": "T1564.001",
+   "relation": "targeted",
+   "sentence": "Files on macOS can also be marked with the UF_HIDDEN flag which prevents them from being seen in Finder.app, but still allows them to be seen in Terminal.app.",
+   "url": "https://attack.mitre.org/techniques/T1564/001/"
+  }
+ ],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2023/12/20/the-finder-doesnt-leak-memory-but-fills-it-with-cached-thumbnails/",
+   "title": "The Finder doesn't leak memory, but fills it with cached thumbnails",
+   "site": "The Eclectic Light Company",
+   "date": "2023-12-20",
+   "adds": "Tests on macOS 14.2 and Apple's reply explain why Finder memory grows and when it is released.",
+   "quote": "we expect we are caching the (large) thumbnails for the items selected in gallery view",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/11/23/another-finder-memory-leak-in-sonoma/",
+   "title": "Another Finder memory leak in Sonoma",
+   "site": "The Eclectic Light Company",
+   "date": "2023-11-23",
+   "adds": "Reproduces memory growth in Icon view, also on macOS 13.6 and 12.6.1. The author later called it caching.",
+   "quote": "Switch the Finder window to Icon view",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclecticlight.co/2023/11/20/finder-memory-leak-in-macos-sonoma-14-1-1/",
+   "title": "Finder memory leak in macOS Sonoma 14.1.1",
+   "site": "The Eclectic Light Company",
+   "date": "2023-11-20",
+   "adds": "First report, with measured memory growth in Gallery view. Read it together with the December follow-up.",
+   "quote": "repeated selections in a gallery view will almost invariably cause the Finder to use more memory",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://support.apple.com/102064",
+   "title": "Adjust SMB browsing behavior in macOS",
+   "site": "Apple Support",
+   "date": null,
+   "adds": "Apple explains how the Finder loads folders on SMB shares and how to change it.",
+   "quote": "then the Finder collects and compares the rest of the folder's metadata.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/persistence_finder_sync_plugin_pluginkit",
+   "title": "Finder Sync Plugin Registered and Enabled",
+   "site": "Elastic",
+   "date": null,
+   "adds": "Detection rule for rogue Finder plugins used for persistence, with a list of known legitimate plugins.",
+   "quote": "Finder Sync plugins enable users to extend Finder's functionality by modifying the user interface.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclecticlight.co/2023/05/31/ghosts-in-the-machine-ds_store-files/",
+   "title": "Ghosts in the machine: .DS_Store files",
+   "site": "The Eclectic Light Company",
+   "date": "2023-05-31",
+   "adds": "Explains what .DS_Store files hold, when the Finder writes them, and why they come back.",
+   "quote": "information about folder settings, icon locations, Finder (or Spotlight) Comments for files within that folder",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "speechsynthesisserverxpc",
+ "pairs": [
+  [
+   "Probably a sandboxed helper of Apple's SpeechSynthesis framework that does part of the text-to-speech work for apps using the older Mac speech interfaces.",
+   "Probably a sandboxed helper of Apple's SpeechSynthesis framework, doing part of the text-to-speech work for apps using older Mac speech interfaces."
+  ],
+  [
+   "It is an XPC service stored inside SpeechSynthesis.framework, which is part of ApplicationServices. No launchd job was found for it. XPC services inside a framework normally start on demand when a program needs them. It runs in the App Sandbox, with an exception that lets it look up certain named system services. No Apple page or independent report that describes its exact job was found.",
+   "This XPC service inside SpeechSynthesis.framework, part of ApplicationServices, has a sandbox exception for looking up certain named system services; such services normally start on demand, and no launchd job was found. No Apple page or independent report describing its exact job was found."
+  ]
+ ]
+}

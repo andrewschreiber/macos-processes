@@ -1,0 +1,103 @@
+{
+ "slug": "corecaptured",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Saves Wi-Fi logs to disk when a Wi-Fi failure is reported. It quits by itself after one minute without log collection.",
+ "summary_basis": "documented",
+ "role": "It is a system daemon that runs as root and belongs to Apple's CoreCapture logging framework. A 2018 research manual says CoreCapture keeps traces in a kernel buffer until an error occurs or someone triggers a dump by hand. An OS X 10.11 log shows corecaptured receiving a capture notice with a reason, then copying Broadcom Wi-Fi driver logs.",
+ "features": [
+  "Wi-Fi",
+  "Wi-Fi diagnostic logs"
+ ],
+ "busy": [
+  {
+   "trigger": "A Wi-Fi failure is reported and the daemon collects logs.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "The Wi-Fi driver hits an error and resets. One OS X 10.11 log shows a capture with the reason \"reinit:2-PSM_WD\".",
+   "basis": "reported",
+   "source_url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f"
+  },
+  {
+   "trigger": "Someone starts a manual CoreCapture dump.",
+   "basis": "reported",
+   "source_url": "https://ar5iv.arxiv.org/html/1808.07353"
+  }
+ ],
+ "normal": "The man page says it quits after one minute without log collection, so short runs are expected. If it keeps coming back, Wi-Fi failures are probably being reported repeatedly.",
+ "fixes": [
+  {
+   "step": "Look in /Library/Logs/CrashReporter/CoreCapture for recent captures. Compare their times and reasons with your Wi-Fi drops to find the underlying Wi-Fi fault.",
+   "risk": "Reading is harmless. The files can hold details about your network and hardware, so review them before you share them.",
+   "basis": "inferred",
+   "source_url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably no Wi-Fi capture logs are saved after a failure, which leaves less evidence for diagnosis.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Logs/CrashReporter/CoreCapture",
+   "note": "Capture output on macOS. The 2018 manual lists driver logs, firmware logs, state snapshots and a Metadata folder.",
+   "source_url": "https://ar5iv.arxiv.org/html/1808.07353"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated February 27, 2017. The daemon is older than that: it appears in an OS X El Capitan (10.11) log from June 2016.",
+ "cves": [
+  {
+   "id": "CVE-2023-28181",
+   "component": "CoreCapture",
+   "impact": "An app may be able to execute arbitrary code with kernel privileges",
+   "fixed_in": "macOS Ventura 13.3",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/120945"
+  },
+  {
+   "id": "CVE-2020-9949",
+   "component": "CoreCapture",
+   "impact": "An application may be able to execute arbitrary code with kernel privileges",
+   "fixed_in": "macOS Big Sur 11.0.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/102846"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://ar5iv.arxiv.org/html/1808.07353",
+   "title": "User Manual for the Apple CoreCapture Framework",
+   "site": "arXiv (ar5iv)",
+   "date": "2018",
+   "adds": "Explains how captures are triggered and what each log file contains. It covers the framework, not the daemon by name.",
+   "quote": "On demand or in case of driver errors CoreCapture creates a folder with log files and dumps of internal hardware state",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f",
+   "title": "spontaneous wifi failure os x.txt",
+   "site": "GitHub Gist",
+   "date": "2016-06-25",
+   "adds": "Shows a full log of the daemon working during a Broadcom Wi-Fi driver reset. No fix is given.",
+   "quote": "corecaptured[31835]: CCFile::captureLog Received Capture notice id: 1466851618.972272, reason = reinit:2-PSM_WD",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

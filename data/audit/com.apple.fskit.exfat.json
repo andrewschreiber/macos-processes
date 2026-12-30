@@ -1,0 +1,113 @@
+{
+ "slug": "com.apple.fskit.exfat",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If exFAT drives stopped mounting after a debloat script, check whether it disabled fskitd, fskit_agent or fskit_helper. Enable them again, then reboot. Logging out reloads only fskit_agent. Risk: Low. It restores Apple's default services. Save open work before the reboot.",
+   "url": "https://github.com/OleksandrKrupko/mac-os-debloat/pull/37",
+   "verdict": "supported",
+   "why": "The PR says the balanced preset disabled fskitd, fskit_agent and fskit_helper, that exFAT drives then failed to mount, and that recovery takes re-enabling plus a reboot because logging out only reloads fskit_agent.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "reported",
+   "claim": "If an exFAT drive does not mount by itself, select it in Disk Utility and click Mount. Risk: Low, if you only click Mount. Erase deletes the data. Manual mounting also fails at times, according to the same source.",
+   "url": "https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/",
+   "verdict": "overstated",
+   "why": "The Disk Utility workaround is Michael Tsai's reply to a question about external APFS drives not mounting. The page gives no workaround specific to exFAT. It does say that manual mounting sometimes fails.",
+   "fix": "If a drive does not mount by itself, try Disk Utility (reported for APFS drives).",
+   "risk": "Low, if you only click Mount. Erase deletes the data. Manual mounting also fails at times, according to the same source.",
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "breaks",
+   "i": 0,
+   "basis": "reported",
+   "claim": "exFAT volumes do not mount when the FSKit services behind this module are disabled. In a macOS 27.2.1 test, the mount command failed with \"Operation not supported by device\".",
+   "url": "https://github.com/OleksandrKrupko/mac-os-debloat/pull/37",
+   "verdict": "supported",
+   "why": "The PR reproduces the failure on macOS 27.2.1 with the three FSKit services disabled, and reports that mount -t exfat fails with \"Operation not supported by device\".",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"fix: take FSKit out of balanced: exFAT/FAT drives don't mount without it (0.14.3)\" (2026-12-15) is about this process (score 1/2). Reproduces exFAT mount failure on macOS 27 with FSKit services disabled, and shows the recovery. Quote: exFAT/FAT drives don't mount without it",
+   "url": "https://github.com/OleksandrKrupko/mac-os-debloat/pull/37",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The PR reproduces the exFAT mount failure with FSKit services disabled and describes the recovery.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Which local file systems does macOS 26 support?\" (2025-11-18) is about this process (score 1/2). Compares exFAT with the other local file systems, including its lack of Trim support in macOS. Quote: In recent versions of macOS, these file systems are implemented in user-space using FSKit.",
+   "url": "https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The article covers exFAT among other local file systems and says its macOS implementation does not support Trim.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"How file systems can change in Sequoia with FSKit\" (2024-06-26) is about this process (score 1/2). Explains why Apple moved these file systems out of the kernel, and quotes the Sonoma release note. Quote: these file systems are now provided by services running in user-space instead of by kernel extensions.",
+   "url": "https://eclecticlight.co/2024/06/26/how-file-systems-can-change-in-sequoia-with-fskit/",
+   "verdict": "overstated",
+   "why": "Title, date and quote match, and the Sonoma release note is quoted. But the article body only describes Apple's plan to leave kernel extensions. It does not really explain the reasons, and exFAT appears only in the release notes.",
+   "fix": "Describes Apple's move of secondary file systems from kernel extensions to user space, and quotes the Sonoma release note on exFAT.",
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 3,
+   "basis": null,
+   "claim": "Page \"macOS 14 Sonoma vs. exFAT\" (2024-04-17) is about this process (score 1/2). Collects reports of exFAT drives that failed to mount after the Sonoma change, with reader comments. Quote: lots of people seemed to encounter the exFAT problem only with Sonoma.",
+   "url": "https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/",
+   "verdict": "supported",
+   "why": "Title, date and quote match. The post and its reader comments discuss exFAT drives with mounting trouble after the Sonoma change.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 8,
+   "kind": "links",
+   "i": 4,
+   "basis": null,
+   "claim": "Page \"FSKit\" (null) is about this process (score 1/2). Apple's description of how file system modules work and how they connect to the mount command. Quote: Most file systems shipping in macOS fit this pattern, including HFS, msdosfs, ExFAT, ntfs, and others.",
+   "url": "https://developer.apple.com/documentation/fskit.md",
+   "verdict": "supported",
+   "why": "The quote matches apart from code formatting. The page describes FSKit modules and says that FSKit connects them to Disk Arbitration, NetFS and the mount command.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "sharingd",
+ "pairs": [
+  [
+   "Runs AirDrop, Handoff and Instant Hotspot discovery on the Mac. It also lets the Finder connect to shared computers and Remote Discs.",
+   "Runs AirDrop, Handoff and Instant Hotspot discovery, and lets the Finder connect to shared computers and Remote Discs."
+  ],
+  [
+   "launchd starts it as an agent for the logged-in user and keeps it alive, so it comes back after it quits. Its Mach services cover AirDrop, Handoff advertising and scanning, the share sheet, Classroom transfers and Auto Unlock hints. A June 2026 security report says the same service also handles AirPlay, Universal Clipboard, Continuity Camera and NameDrop.",
+   "launchd runs it as an agent for the logged-in user and restarts it after it quits. Its Mach services also cover the share sheet, Classroom transfers and Auto Unlock hints."
+  ],
+  [
+   "The man page says sharingd first appeared in Mac OS X 10.9 and iOS 7.",
+   "First appeared in Mac OS X 10.9 and iOS 7, per the man page."
+  ],
+  [
+   "No single switch turns off everything it does. Handoff and AirDrop receiving are in System Settings > General > AirDrop & Continuity (AirDrop & Handoff in some earlier versions).",
+   "No single switch turns off everything. Handoff and AirDrop receiving are in System Settings > General > AirDrop & Continuity (AirDrop & Handoff in some earlier versions)."
+  ],
+  [
+   "It finds and talks to nearby Apple devices for AirDrop, Handoff and Instant Hotspot. Its entitlements also cover Bluetooth, Apple push notifications and iCloud (CloudKit).",
+   "It talks to nearby Apple devices, and its entitlements also cover Bluetooth, Apple push notifications and iCloud (CloudKit)."
+  ],
+  [
+   "Some users report long periods of high CPU use, even with sharing options turned off. No confirmed cause was found.",
+   "Some users report long periods of high CPU use, even with sharing options off; no confirmed cause was found."
+  ],
+  [
+   "On macOS Ventura, sharingd and CMFSyncAgent were seen busy together. One user linked it to blank or very large entries in iCloud contacts.",
+   "On macOS Ventura, sharingd and CMFSyncAgent were seen busy together; one user linked it to blank or very large iCloud contacts entries."
+  ],
+  [
+   "If CPU use stays high, turn off Handoff in System Settings > General > AirDrop & Continuity and see if it drops. Users report mixed results.",
+   "If CPU use stays high, turn off Handoff in System Settings > General > AirDrop & Continuity; users report mixed results."
+  ],
+  [
+   "You lose Handoff and copy and paste between your Apple devices until you turn it on again.",
+   "No Handoff or copy and paste between your Apple devices until you turn it on again."
+  ],
+  [
+   "If CMFSyncAgent is busy at the same time, look in iCloud contacts for blank entries or entries with very many phone numbers, and correct them.",
+   "If CMFSyncAgent is also busy, correct iCloud contacts that are blank or have very many phone numbers."
+  ],
+  [
+   "Deleted contacts disappear from all devices that use the same iCloud account. Export a copy first. Only one user reported this fix.",
+   "Deleted contacts disappear from all devices on the same iCloud account, so export a copy first. Only one user reported this fix."
+  ],
+  [
+   "This is a system update, so back up first. A June 2026 news report said two related crash bugs were not yet publicly resolved.",
+   "System update, so back up first. A June 2026 news report said two related crash bugs were not yet publicly resolved."
+  ],
+  [
+   "AirDrop, Handoff, Instant Hotspot discovery, and access to shared computers and Remote Discs in the Finder, which the man page says it enables.",
+   "AirDrop, Handoff, Instant Hotspot discovery, and Finder access to shared computers and Remote Discs, per the man page."
+  ],
+  [
+   "Preferences file. A forensic article that focuses on iOS says it holds the AirDrop ID and the discoverability mode. The full path on macOS was not confirmed.",
+   "Preferences file that holds the AirDrop ID and discoverability mode, according to an iOS-focused forensic article. The full macOS path was not confirmed."
+  ],
+  [
+   "If false, the system disables AirDrop. Available from macOS 10.13.",
+   "If false, disables AirDrop. Available from macOS 10.13."
+  ],
+  [
+   "If false, the system disables activity continuation (Handoff). Available from macOS 10.15. Use on unsupervised devices is deprecated.",
+   "If false, disables activity continuation (Handoff). Available from macOS 10.15; use on unsupervised devices is deprecated."
+  ],
+  [
+   "If false, the system disallows auto unlock. Available from macOS 10.12. Use on unsupervised devices is deprecated.",
+   "If false, disallows auto unlock. Available from macOS 10.12; use on unsupervised devices is deprecated."
+  ],
+  [
+   "Explains three AirDrop bugs that crash sharingd, the versions tested, and the fix status in June 2026.",
+   "Three AirDrop bugs that crash sharingd, versions tested, and fix status in June 2026."
+  ],
+  [
+   "Shows sharingd log errors when Handoff fails. Replies disagree on whether 26.5 fixed it.",
+   "sharingd log errors when Handoff fails; replies disagree on whether 26.5 fixed it."
+  ],
+  [
+   "Gives log queries for AirDrop activity, useful to defenders. It focuses on iOS.",
+   "Log queries for AirDrop activity, useful to defenders; focuses on iOS."
+  ],
+  [
+   "Older user reports of high CPU use with sharing options off.",
+   "Older user reports of high CPU use with sharing off."
+  ]
+ ]
+}

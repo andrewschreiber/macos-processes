@@ -1,0 +1,169 @@
+{
+ "slug": "talagentd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Saves and restores the state of app windows, so that apps can reopen where you left off. It belongs to the macOS feature known as Resume.",
+ "summary_basis": "reported",
+ "role": "Apple's man page calls it a helper for the Transparent App Lifecycle feature. It runs as an agent for the logged-in user and offers a window restoration storage service that AppKit uses. It also stores encrypted pictures of windows and changes their encryption key from time to time. A related command line tool, talagent, can show the saved state of an app.",
+ "features": [
+  "Windows that reopen when you open an app again",
+  "Reopen windows when logging back in",
+  "Close windows when quitting an application (Desktop & Dock settings)"
+ ],
+ "busy": [
+  {
+   "trigger": "An app with restorable windows changes its content all the time. One Ghostty terminal user on macOS 26.5.2 measured about 2.1 GB of writes in 17 hours. The Ghostty maintainers had not confirmed it.",
+   "basis": "reported",
+   "source_url": "https://github.com/ghostty-org/ghostty/discussions/13354"
+  },
+  {
+   "trigger": "Periodic key rotation, which encrypts all existing window bitmaps again under a new key.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/talagent.8.html"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If the disk writes come from Ghostty, set window-save-state to never in its configuration. The reporter saw the writes stop within seconds.",
+   "risk": "Ghostty no longer restores its windows and tabs after you quit it.",
+   "basis": "reported",
+   "source_url": "https://github.com/ghostty-org/ghostty/discussions/13354"
+  },
+  {
+   "step": "If one app reopens unwanted windows, hold Shift while you open that app.",
+   "risk": "The app forgets the windows that were open when you last quit it.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/en-us/102318"
+  }
+ ],
+ "setting": "System Settings > Desktop & Dock > Windows > Close windows when quitting an application. This stops windows from reopening after you quit an app. It is not documented to stop talagentd itself.",
+ "breaks": [
+  {
+   "what": "Apps may hang at launch if talagentd is stuck, because AppKit waits for its answer. One developer traced a two-hour hang to a keychain read inside talagentd.",
+   "basis": "reported",
+   "source_url": "https://github.com/zero-abd/teamree/pull/170"
+  },
+  {
+   "what": "Apps would probably not restore their earlier windows, because AppKit depends on this process for saved state.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Daemon Containers/<UUID>/Data/Library/Saved Application State/",
+   "note": "Saved state on macOS 15 and later, in folders named by UUID. Reading it needs Full Disk Access.",
+   "source_url": "https://docs.velociraptor.app/exchange/artifacts/pages/macos.applications.savedstate/"
+  },
+  {
+   "path": "ApplicationMapping.plist",
+   "note": "Sits beside the saved state folders on macOS 15 and later. It links each UUID folder to its app.",
+   "source_url": "https://github.com/abrignoni/DLEAPP/pull/296"
+  },
+  {
+   "path": "~/Library/Saved Application State/",
+   "note": "Location on macOS 14 and earlier. Sandboxed apps kept theirs inside their own container.",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/appstate.html"
+  },
+  {
+   "path": "windows.plist, data.data, window_<number>.data",
+   "note": "Files in each saved state folder. They hold window details, encrypted app state and encrypted window pictures.",
+   "source_url": "https://mothersruin.com/software/Archaeology/reverse/appstate.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The talagent tool first appeared in Mac OS X 10.7. From macOS 15, the saved state is kept in a protected container that belongs to talagentd.",
+ "cves": [
+  {
+   "id": "CVE-2023-40421",
+   "component": "talagent",
+   "impact": "An app may be able to access sensitive user data",
+   "fixed_in": "macOS Sonoma 14.1",
+   "match": "names-component",
+   "apple_url": "https://support.apple.com/en-us/HT213984"
+  }
+ ],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mothersruin.com/software/Archaeology/reverse/appstate.html",
+   "title": "Archaeology: saved application state",
+   "site": "mothersruin.com",
+   "date": "2025-08-02",
+   "adds": "Explains the saved state file formats, encryption keys and the move to a daemon container in macOS 15.",
+   "quote": "The key appears to get cycled by talagent on some regular basis.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/ghostty-org/ghostty/discussions/13354",
+   "title": "macOS: window-save-state = always causes continuous multi-GB window-snapshot disk writes (talagentd) and slow login/unlock",
+   "site": "github.com",
+   "date": "2026-07-16",
+   "adds": "Has measurements of heavy disk writes, the setting that stopped them, and a maintainer's reply.",
+   "quote": "talagentd was cited for a disk-writes resource-limit violation",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/zero-abd/teamree/pull/170",
+   "title": "Launch without waiting on macOS window restoration",
+   "site": "github.com",
+   "date": "2026-09-23",
+   "adds": "For developers: traces an app launch hang to talagentd and shows how the app avoided it.",
+   "quote": "So for two hours, any launch that asked talagentd hung.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://docs.velociraptor.app/exchange/artifacts/pages/macos.applications.savedstate/",
+   "title": "MacOS.Applications.SavedState",
+   "site": "docs.velociraptor.app",
+   "date": null,
+   "adds": "For defenders: what saved state can show about app use, and an artifact that collects it.",
+   "quote": "Since macOS 15 the per-application directories for many apps instead live under the `talagentd` daemon container",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/abrignoni/DLEAPP/pull/296",
+   "title": "Name macOS 15+ saved state folders through ApplicationMapping.plist",
+   "site": "github.com",
+   "date": "2026-09-26",
+   "adds": "For forensics: how to match the UUID folders to app names.",
+   "quote": "From macOS 15 the saved state folders live in the talagentd container and are named by UUID.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/talagent.8.html",
+   "title": "TALAGENT(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2010-09-01",
+   "adds": "Apple's manual for the related command line tool, with its dump, launch and vacuum commands.",
+   "quote": "TALAGENT(8) System Manager's Manual TALAGENT(8)",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

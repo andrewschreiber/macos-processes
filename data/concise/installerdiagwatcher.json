@@ -1,0 +1,25 @@
+{
+ "slug": "installerdiagwatcher",
+ "pairs": [
+  [
+   "Probably watches for problems with macOS installation or updates, as part of Apple's private InstallerDiagnostics framework. Apple does not document it.",
+   "Probably watches for macOS installation or update problems, as part of Apple's private InstallerDiagnostics framework. Apple does not document it."
+  ],
+  [
+   "It is a launchd daemon that runs as root from the InstallerDiagnostics private framework. It links Apple's private RTCReporting and Seeding frameworks and holds an entitlement for rtcreportingd, so it probably can send reports to Apple and check beta enrollment. Those two uses are inferred from names, not confirmed. Its launchd job lists no Mach services.",
+   "This launchd daemon runs as root, and its job lists no Mach services. It links the private RTCReporting and Seeding frameworks and holds an entitlement for rtcreportingd, so it probably can send reports to Apple and check beta enrollment, though both uses are inferred from names, not confirmed."
+  ],
+  [
+   "A public osquery rule that flags unexpected long-running root processes has this exact path on its allowlist: /System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher. The rule authors treat it there as expected. The same name at another path does not match that entry.",
+   "A public osquery rule that flags unexpected long-running root processes allowlists this exact path as expected: /System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher. The same name at another path does not match."
+  ],
+  [
+   "The launchd job file for this daemon, as listed in a 2023 blog post. It is configuration, not user data.",
+   "The daemon's launchd job file, as listed in a 2023 blog post; not user data."
+  ],
+  [
+   "Detection rule for defenders that lists this path among expected long-running root processes on macOS.",
+   "Detection rule that allowlists this path."
+  ]
+ ]
+}

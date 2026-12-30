@@ -1,0 +1,9 @@
+{
+ "slug": "geoanalyticsd",
+ "pairs": [
+  [
+   "Probably collects and handles usage analytics for Apple's GeoServices framework, the system layer behind maps and place lookups. Apple does not describe it publicly, as far as we found.",
+   "Probably handles usage analytics for GeoServices, Apple's framework behind maps and place lookups. We found no public Apple description."
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "logind",
+ "pairs": [
+  [
+   "Tracks login sessions on the Mac, connects other processes to the login window's agent, and writes the password file used for automatic login.",
+   "Tracks login sessions, connects other processes to the login window's agent, and writes the password file for automatic login."
+  ],
+  [
+   "It is a root daemon that launchd starts at load and keeps alive, with the Mach service com.apple.logind. OffSec's analysis of macOS 12.3 found an interface with calls to create, list, switch and close sessions. In that analysis, a client asks logind for the session agent, which is loginwindow, and loginwindow then calls back to logind for the privileged step. It is a separate program from loginwindow, and from systemd-logind on Linux.",
+   "OffSec's analysis of macOS 12.3 found calls to create, list, switch and close sessions; clients ask logind (Mach service com.apple.logind) for the session agent, loginwindow, which calls back to logind for the privileged step. It is separate from loginwindow and from systemd-logind on Linux."
+  ],
+  [
+   "The normal copy is at /System/Library/CoreServices/logind and has the signing identifier com.apple.logind. Its launchd job runs as root, starts at load and is kept alive, so it is expected to run all the time.",
+   "The normal copy is /System/Library/CoreServices/logind, with signing identifier com.apple.logind. Its launchd job runs as root, starts at load and is kept alive, so expect it to run all the time."
+  ],
+  [
+   "No supported switch for logind itself is known. To turn off only automatic login: System Settings > Users & Groups > Automatically log in as > Off.",
+   "No supported switch for logind is known. To turn off only automatic login: System Settings > Users & Groups > Automatically log in as > Off."
+  ],
+  [
+   "Setting or changing automatic login would probably fail, because logind writes the password file for it.",
+   "Setting or changing automatic login would probably fail."
+  ],
+  [
+   "Creating login sessions and switching between users would probably fail, because logind offers the calls for both.",
+   "Creating login sessions and switching users would probably fail."
+  ],
+  [
+   "Obfuscated password for automatic login. File tracing by OffSec showed logind writing it when automatic login was set. Treat it as sensitive.",
+   "Obfuscated automatic login password; treat it as sensitive. OffSec's file tracing showed logind writing it when automatic login was set."
+  ],
+  [
+   "Configures automatic login on supervised Macs with macOS 14 or later. It controls that feature, not the logind process.",
+   "Configures automatic login, not the logind process, on supervised Macs with macOS 14 or later."
+  ],
+  [
+   "Optional password for automatic login. Without it, automatic login is set up the next time the named user logs in. Requires macOS 14 or later.",
+   "Optional automatic login password (macOS 14 or later). Without it, setup happens the next time the named user logs in."
+  ],
+  [
+   "Allows fast user switching to be turned on. It controls that feature, not the logind process.",
+   "Allows fast user switching to be turned on; does not control logind."
+  ],
+  [
+   "Shows defenders how one forensics product collects three days of logind events from the unified log.",
+   "Shows how one forensics product collects three days of logind events from the unified log."
+  ]
+ ]
+}

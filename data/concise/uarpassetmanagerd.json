@@ -1,0 +1,73 @@
+{
+ "slug": "uarpassetmanagerd",
+ "pairs": [
+  [
+   "Probably manages the firmware files that macOS downloads for Apple accessories such as AirPods, so that companion update services can install them.",
+   "Probably manages the firmware files macOS downloads for Apple accessories such as AirPods, so companion update services can install them."
+  ],
+  [
+   "It is a system daemon that runs as the _accessoryupdater user, not as root or the logged-in user. It links Apple's MobileAsset framework and has network client and CloudKit entitlements, which fits a service that finds and fetches update files. Third-party tools group it with uarpd and accessoryupdaterd when they trace AirPods firmware updates. Apple has no man page for it.",
+   "It is a system daemon that runs as the _accessoryupdater user, links Apple's MobileAsset framework, and has network client and CloudKit entitlements. Third-party tools group it with uarpd and accessoryupdaterd when tracing AirPods firmware updates, and Apple has no man page for it."
+  ],
+  [
+   "Repeated log lines that say \\\"Asset DENIED due to firmware version\\\" point to the AirPods Pro 3 catalog problem, according to a workaround author. Each such line means that the Mac received another copy of the rejected update.",
+   "According to a workaround author, repeated \\\"Asset DENIED due to firmware version\\\" log lines point to the AirPods Pro 3 catalog problem, each meaning the Mac received another copy of the rejected update."
+  ],
+  [
+   "Probably Apple's asset servers, to look for accessory firmware. Apple publishes accessory firmware catalogs on mesu.apple.com, but no source we found shows this daemon's own connections.",
+   "Probably Apple's asset servers. Apple publishes accessory firmware catalogs on mesu.apple.com, but no source we found shows this daemon's own connections."
+  ],
+  [
+   "A system-wide software update scan. The author of a firmware tool found that the daemon's launchd job registers for the com.apple.SoftwareUpdate.ScanTriggered notification.",
+   "A system-wide software update scan. A firmware tool's author found that the launchd job registers for com.apple.SoftwareUpdate.ScanTriggered."
+  ],
+  [
+   "AirPods Pro 3 connected to the Mac in December 2026. A malformed version number in Apple's update list makes the Mac download the same firmware repeatedly.",
+   "AirPods Pro 3 connected in December 2026: a malformed version number in Apple's update list makes the Mac download the same firmware repeatedly."
+  ],
+  [
+   "If AirPods Pro 3 trigger the storage growth, forget them in the Bluetooth settings until Apple corrects its catalog. This advice was published for iPhone. Its effect on a Mac is less well documented.",
+   "If AirPods Pro 3 trigger the storage growth, forget them in Bluetooth settings until Apple corrects its catalog. This advice was published for iPhone; its effect on a Mac is less well documented."
+  ],
+  [
+   "You cannot use the AirPods with that device until you pair them again. Reconnecting can restart the problem, and files already stored may remain.",
+   "The AirPods will not work with that device until paired again. Reconnecting can restart the problem, and stored files may remain."
+  ],
+  [
+   "On a Mac, one user published a configuration profile that points AirPods Pro 3 update checks to a dead address. The author tested it on macOS 27.4 beta 1.",
+   "One user published a Mac configuration profile that points AirPods Pro 3 update checks to a dead address, tested by the author on macOS 27.4 beta 1."
+  ],
+  [
+   "The Mac gives AirPods Pro 3 no firmware updates while the profile is installed. It uses settings that we did not find in Apple's documentation. Remove it in System Settings > General > Device Management.",
+   "No AirPods Pro 3 firmware updates from the Mac while installed. Uses settings we did not find in Apple's documentation. Remove it in System Settings > General > Device Management."
+  ],
+  [
+   "Firmware updates for AirPods and other accessories that use this update system would probably not arrive through this Mac.",
+   "Firmware updates for AirPods and other accessories using this system would probably not arrive through this Mac."
+  ],
+  [
+   "Firmware copies used by the accessory update services. One user reported 29.0 GB here on an M4 MacBook Air with macOS 27.0.1. The folder is named after the related daemon uarpd.",
+   "Firmware copies used by the accessory update services, in a folder named after the related daemon uarpd. One user reported 29.0 GB here on an M4 MacBook Air with macOS 27.0.1."
+  ],
+  [
+   "The launchd job for the daemon.",
+   "The launchd job."
+  ],
+  [
+   "Shows how to confirm the repeated update problem in Mac logs, and gives a reversible profile workaround.",
+   "Shows how to confirm the repeated updates in Mac logs and gives a reversible profile workaround."
+  ],
+  [
+   "Explains the update scan trigger, the firmware catalogs, and which daemons to watch in the logs.",
+   "Explains the scan trigger, firmware catalogs, and which daemons to watch in the logs."
+  ],
+  [
+   "Collects reports on the storage problem, its cause, and workarounds, with links to the original sources.",
+   "Collects reports on the storage problem, its cause, and workarounds, with source links."
+  ],
+  [
+   "Summarizes a developer's log analysis of the rejected firmware copies. It covers iPhone only.",
+   "Summarizes a developer's log analysis of the rejected firmware copies, for iPhone only."
+  ]
+ ]
+}

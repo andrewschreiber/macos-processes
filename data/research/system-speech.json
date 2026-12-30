@@ -1,0 +1,62 @@
+{
+ "slug": "system-speech",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Speaks the time aloud at set intervals and reads selected text when you press the speaking keyboard shortcut.",
+ "summary_basis": "documented",
+ "role": "Its signing identifier is com.apple.speech.synthesis.SpeechSynthesisServer. Apple's manual page from the macOS Mojave era describes SpeechSynthesisServer as a user-level daemon for the speaking hotkey and time announcements. In macOS 27.3 it is a launchd agent that runs as the logged-in user. Its job registers one Mach service for time announcements and one named ScreenReaderPort.",
+ "features": [
+  "Announce the time (menu bar clock)",
+  "Speak selection (Accessibility, Read & Speak)"
+ ],
+ "busy": [],
+ "normal": "Apple's Mojave-era manual page says it runs only when the speaking hotkey or time announcements are turned on, and keeps running while either is on. That page has not been confirmed for macOS 27.",
+ "fixes": [
+  {
+   "step": "If you do not want spoken time, open System Settings, Menu Bar, Clock Options, and turn off Announce the time.",
+   "risk": "The Mac no longer speaks the time on the hour, half hour or quarter hour.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlb3236e90"
+  },
+  {
+   "step": "If you do not use the speaking shortcut, open System Settings, Accessibility, Read & Speak, and turn off Speak selection.",
+   "risk": "The keyboard shortcut no longer reads selected text aloud. Do not change this on a Mac whose user relies on it for accessibility.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/spch638/mac"
+  }
+ ],
+ "setting": "Two switches: System Settings > Menu Bar > Clock Options > Announce the time, and System Settings > Accessibility > Read & Speak > Speak selection.",
+ "breaks": [
+  {
+   "what": "Spoken time announcements probably stop.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/"
+  },
+  {
+   "what": "The keyboard shortcut that reads selected text aloud probably stops working.",
+   "basis": "inferred",
+   "source_url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "macOS Mojave had a manual page for it under the name SpeechSynthesisServer, dated July 13, 2017. macOS 27.3 has no manual page for it, and the app and executable are named System Speech.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://www.unix.com/man-page/mojave/8/speechsynthesisserver/",
+   "title": "speechsynthesisserver(8) mojave man page",
+   "site": "unix.com",
+   "date": "2017-07-13",
+   "adds": "Copy of Apple's own manual page, which says which features start the process.",
+   "quote": "implements speaking hotkey and time announcements text-to-speech features",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "slug": "replayd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Runs the capture, recording and broadcast features of ReplayKit. Apps that capture the screen with ScreenCaptureKit also depend on it.",
+ "summary_basis": "documented",
+ "role": "Apple's man page calls it the macOS daemon that supports ReplayKit and says users should not launch it manually. It runs as a launchd agent for the logged-in user. Developer crash reports and logs show ScreenCaptureKit clients talking to it over XPC. The app that asked for the capture is a different process, so replayd activity alone does not show which app is capturing.",
+ "features": [
+  "Screen recording and screenshots in third-party apps",
+  "In-app recording and broadcast with ReplayKit",
+  "Window thumbnails in apps such as AltTab",
+  "Screen sharing in apps such as Tuple",
+  "Screen & System Audio Recording permission"
+ ],
+ "busy": [
+  {
+   "trigger": "Window switchers that show live thumbnails. AltTab users reported replayd memory growing from megabytes to several gigabytes over hours or days.",
+   "basis": "reported",
+   "source_url": "https://github.com/lwouis/alt-tab-macos/issues/4194"
+  },
+  {
+   "trigger": "The BetterTouchTool Notch Bar. One user on macOS 26.4.1 saw replayd reach about 6 GB, and growth stopped after turning the Notch Bar off.",
+   "basis": "reported",
+   "source_url": "https://community.folivora.ai/t/btt-cause-replayd-memory-usage-to-continiously-grow/46936"
+  },
+  {
+   "trigger": "Several apps or processes that start capture streams or ask for the list of shareable windows again and again. A developer reported that replayd then seems to stop responding.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/772365"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If memory keeps growing, turn off live previews in the app that captures windows, such as thumbnails in AltTab or the Notch Bar in BetterTouchTool. Then watch whether replayd stops growing.",
+   "risk": "You lose the previews or the Notch Bar. In the BetterTouchTool case, memory already in use was not released when the app quit.",
+   "basis": "reported",
+   "source_url": "https://community.folivora.ai/t/btt-cause-replayd-memory-usage-to-continiously-grow/46936"
+  },
+  {
+   "step": "If replayd holds gigabytes of memory, force quit it in Activity Monitor. One user reports that it comes back at a normal memory level.",
+   "risk": "Expect a recording or screen share in progress to stop. Memory can grow again if the same app keeps capturing.",
+   "basis": "reported",
+   "source_url": "https://github.com/lwouis/alt-tab-macos/issues/4194"
+  },
+  {
+   "step": "If capture streams stop in every app, end replayd for the user and then reopen the capturing apps. A developer found that reopening the apps alone did not help.",
+   "risk": "Expect active captures to end. Save or stop recordings first.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/772365"
+  },
+  {
+   "step": "If screen sharing drops in Tuple, free up disk space. Tuple says macOS ends its connection when replayd has no space to write its cache, and asks for at least 32 GB free.",
+   "risk": "None from the check itself. Take care about which files you delete.",
+   "basis": "reported",
+   "source_url": "https://docs.tuple.app/troubleshooting/minimum-disk-space-requirements"
+  }
+ ],
+ "setting": "System Settings > Privacy & Security > Screen & System Audio Recording turns capture on or off for each listed app. It does not turn replayd itself off.",
+ "breaks": [
+  {
+   "what": "In-app capture, recording and broadcast through ReplayKit.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "what": "Capture streams in ScreenCaptureKit apps. A developer reports that output stops when replayd seems to stop responding, without an error to the app.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/772365"
+  },
+  {
+   "what": "Screen sharing in Tuple, which loses its connection if replayd ends it for lack of disk space.",
+   "basis": "reported",
+   "source_url": "https://docs.tuple.app/troubleshooting/minimum-disk-space-requirements"
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Group Containers/group.com.apple.replayd/ScreenCaptureApprovals.plist",
+   "note": "Reported to store the screen capture approval dates behind the repeated permission prompts in macOS 15.",
+   "source_url": "https://tinyapps.org/blog/202409180700_disable_sequoia_nag.html"
+  }
+ ],
+ "network": null,
+ "mdm": [
+  {
+   "key": "allowScreenShot (com.apple.applicationaccess)",
+   "effect": "If false, the system disables saving a screenshot of the display and capturing a screen recording. Available since macOS 10.14.4.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  {
+   "key": "forceBypassScreenCaptureAlert (com.apple.applicationaccess)",
+   "effect": "If true, the system does not present the screen capture alert. Available since macOS 15.1, default false.",
+   "source_url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  }
+ ],
+ "history": "The man page says replayd first appeared in macOS 10.15. A script author reports that since macOS 15.1 it updates an app's approval date each time the app asks for screen capture.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/lwouis/alt-tab-macos/issues/4194",
+   "title": "High RAM usage from replayd system daemon when thumbnails are enabled",
+   "site": "GitHub",
+   "date": "2025-02-04",
+   "adds": "Many users' memory figures over 18 months, including one user without AltTab installed. Closed with no confirmed cause.",
+   "quote": "High RAM usage from replayd system daemon when thumbnails are enabled",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://community.folivora.ai/t/btt-cause-replayd-memory-usage-to-continiously-grow/46936",
+   "title": "BTT cause replayd memory usage to continiously grow",
+   "site": "BetterTouchTool Community",
+   "date": "2026-05-05",
+   "adds": "Shows how one user traced the growth to a single feature, with replies from the app's developer.",
+   "quote": "the process replayd was consuming ~6GB of my MacBook's memory",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/772365",
+   "title": "ScreenCaptureKit crash",
+   "site": "Apple Developer Forums",
+   "date": "2025-01",
+   "adds": "Has a small test program, the error log and results on macOS 13.6, 14.4 and 15.1.",
+   "quote": "Restarting the application does nothing, before the replayd also is restarted.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/848165",
+   "title": "ScreenCaptureKit authorization fails after tccd exhausts file descriptors (FB24757092)",
+   "site": "Apple Developer Forums",
+   "date": "2026-09",
+   "adds": "Logs of a case where replayd reports a denial but the fault is in tccd. An Apple engineer replies.",
+   "quote": "replayd reported TCC Disallow / user denied for captureScreenshot.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://sourceforge.net/p/meridianos/tickets/524/",
+   "title": "Meridian ticket 524",
+   "site": "SourceForge",
+   "date": "2026-07-21",
+   "adds": "For developers: 14 app crash reports that all fault on the XPC queue to replayd.",
+   "quote": "com.apple.NSXPCConnection.m-user.com.apple.replayd",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://tinyapps.org/blog/202409180700_disable_sequoia_nag.html",
+   "title": "Disable Sequoia nag",
+   "site": "tinyapps.org",
+   "date": "2024-09-18",
+   "adds": "Background on the approval dates file and how macOS 15.1 changed it.",
+   "quote": "macOS 15.1 made a change to replayd whereby upon each invocation of an app that requests ScreenCapture permission",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://docs.tuple.app/troubleshooting/minimum-disk-space-requirements",
+   "title": "Minimum disk space requirements",
+   "site": "Tuple Docs",
+   "date": null,
+   "adds": "A screen sharing vendor explains why low disk space ends a session.",
+   "quote": "If replayd, the daemon on macOS responsible for doing this, runs out of disk space",
+   "about": 1,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

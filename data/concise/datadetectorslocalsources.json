@@ -1,0 +1,29 @@
+{
+ "slug": "datadetectorslocalsources",
+ "pairs": [
+  [
+   "Manages the private, per-user content that Data Detectors can draw on. Data Detectors is the macOS feature that finds dates, locations and phone numbers in text.",
+   "Manages the private, per-user content used by Data Detectors, which finds dates, locations and phone numbers in text."
+  ],
+  [
+   "Apple's man page calls it the \"DataDetectors user source content manager\" and says it should not be run directly. A separate tool, DataDetectorsSourceAccess, controls access to the content it manages. It runs as a sandboxed launchd agent for the logged-in user. Its entitlements allow access to Contacts and Calendar data, so it probably builds its content from them, but the man page does not say so.",
+   "Apple's man page calls this sandboxed launchd agent the \"DataDetectors user source content manager\" and says not to run it directly; DataDetectorsSourceAccess controls access to its content. Its entitlements allow access to Contacts and Calendar data, so it probably builds its content from them, but the man page does not say so."
+  ],
+  [
+   "The man page is dated June 16, 2016. An online copy comes from Mac OS X 10.12.3, so the tool has existed since at least that version.",
+   "The man page is dated June 16, 2016, and an online copy shows the tool has existed since at least Mac OS X 10.12.3."
+  ],
+  [
+   "Probably, Data Detectors would lose updates to its private user content. The visible effect in apps is not documented.",
+   "Data Detectors would probably lose updates to its private user content; the visible effect in apps is not documented."
+  ],
+  [
+   "Online copy of Apple's man page, from Mac OS X 10.12.3.",
+   "Apple's man page, from Mac OS X 10.12.3."
+  ],
+  [
+   "Man page for a related Data Detectors tool that controls access to dynamic sources, from Mac OS X 10.12.3.",
+   "Man page for the related tool that controls access to dynamic sources, from Mac OS X 10.12.3."
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "shortcutswidgetextension",
+ "pairs": [
+  [
+   "Probably draws the Shortcuts widgets on the desktop and in Notification Center, and handles clicks that start a shortcut from them.",
+   "Probably draws the Shortcuts widgets on the desktop and in Notification Center, and handles clicks that start a shortcut."
+  ],
+  [
+   "It is an app extension inside Apple's Shortcuts app, with the signing identifier com.apple.shortcuts.ShortcutsWidget. It links WidgetKit and SwiftUI, plus private Shortcuts frameworks such as WorkflowKit and VoiceShortcutClient. Apple's guide says the small widget shows one chosen shortcut and larger widgets show the first shortcuts in a folder. No source we found describes this process by name.",
+   "This extension inside Apple's Shortcuts app (signing identifier com.apple.shortcuts.ShortcutsWidget) links WidgetKit, SwiftUI, and private frameworks such as WorkflowKit and VoiceShortcutClient. Apple's guide says the small widget shows one chosen shortcut and larger ones the first shortcuts in a folder, but no source we found names this process."
+  ],
+  [
+   "To remove a Shortcuts widget, Control-click it on the desktop or in Notification Center, then click Remove Widget. We found no source that says this keeps the process from running.",
+   "To remove a Shortcuts widget, Control-click it, then click Remove Widget; we found no source that says this keeps the process from running."
+  ],
+  [
+   "Its entitlements allow access to iCloud containers through CloudKit. We found no source that says which connections it makes or when.",
+   "Its entitlements allow iCloud container access through CloudKit; we found no source that says which connections it makes or when."
+  ]
+ ]
+}

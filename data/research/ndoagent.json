@@ -1,0 +1,66 @@
+{
+ "slug": "ndoagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably fetches and stores the warranty and AppleCare coverage status of your Mac and related devices, and handles AppleCare notices.",
+ "summary_basis": "inferred",
+ "role": "ndoagent is a per-user launchd agent inside Apple's private NewDeviceOutreach framework. Its launchd job registers a push handler named com.apple.aps.applecare.push.handler, which ties it to AppleCare push messages. It also has entitlements for Apple accounts, follow-up notices, Bluetooth and device identifiers. Apple has no man page for it, so its exact duties are not confirmed.",
+ "features": [
+  "AppleCare & Warranty in System Settings > General",
+  "AppleCare coverage notices"
+ ],
+ "busy": [
+  {
+   "trigger": "An AppleCare push message arrives. The launchd job registers a handler for these messages.",
+   "basis": "documented",
+   "source_url": null
+  },
+  {
+   "trigger": "An Apple Account is added, a Bluetooth device is paired, or the system language changes. One third-party page lists these triggers but cites no evidence.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/ndoagent/"
+  }
+ ],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Warranty and AppleCare coverage details in System Settings may be missing or out of date.",
+   "basis": "reported",
+   "source_url": "https://bytetally.app/en/process/ndoagent/"
+  },
+  {
+   "what": "AppleCare push messages would probably not be handled, because this job registers the handler for them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "~/Library/Application Support/com.apple.NewDeviceOutreach/Warranty.plist",
+   "note": "Holds warranty data, including the coverage end date. Admins report that it is missing on some Macs. The folder matches the framework name, but no source confirms that ndoagent writes it.",
+   "source_url": "https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804"
+  }
+ ],
+ "network": "Its launchd job and entitlements show that it uses the Apple Push Notification service for AppleCare messages. It probably also asks Apple servers for coverage data. No source found names the hosts.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804",
+   "title": "Command line to show the AppleCare status and expiration date for the Mac",
+   "site": "Jamf Nation",
+   "date": "2022-11-29",
+   "adds": "Admins share a script that reads the coverage end date and discuss why the file is missing on some Macs.",
+   "quote": "Ive noticed that on 'some' devices, the folder /com.apple.NewDeviceOutreach does not exist..",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

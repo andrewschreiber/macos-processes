@@ -1,0 +1,49 @@
+{
+ "slug": "familycircled",
+ "pairs": [
+  [
+   "Background agent for Apple's Family Sharing. It keeps track of your family group, its members and its invitations for the Mac.",
+   "Background agent for Apple's Family Sharing that tracks your family group, its members and its invitations."
+  ],
+  [
+   "It is a per-user launchd agent inside Apple's private FamilyCircle framework. Its launchd job offers services for family data, notifications, settings, sharing and age ranges. Its entitlements cover Apple Account access, CloudKit, Screen Time settings and managed settings. Apple publishes no man page for it.",
+   "This per-user launchd agent sits inside Apple's private FamilyCircle framework and offers services for family data, notifications, settings, sharing and age ranges. Its entitlements cover Apple Account access, CloudKit, Screen Time settings and managed settings; Apple publishes no man page for it."
+  ],
+  [
+   "Its launchd job registers Apple push services for private and shared FamilyCircle CloudKit data, so it uses Apple Push Notification service and iCloud. One third-party page also lists setup.icloud.com for family account data.",
+   "It uses iCloud and Apple Push Notification service, with push services registered for private and shared FamilyCircle CloudKit data. One third-party page also lists setup.icloud.com for family account data."
+  ],
+  [
+   "Its local copy of the Family Sharing data is missing or out of date, so it contacts Apple to refresh it.",
+   "Its local Family Sharing data is missing or out of date, so it refreshes it from Apple."
+  ],
+  [
+   "Probably a push notification about a change in the family group. Its launchd job registers push services for its CloudKit data.",
+   "Probably a push notification about a change in the family group."
+  ],
+  [
+   "If you no longer want Family Sharing, open System Settings > Family, click your name, then click Stop Using Family Sharing. No source confirms that this stops the process itself.",
+   "If you no longer want Family Sharing, open System Settings > Family, click your name, then Stop Using Family Sharing. No source confirms that this stops the process."
+  ],
+  [
+   "You immediately lose access to purchases and services shared by the family. If you are the organizer, the whole group is disbanded. Children and some teens cannot simply leave.",
+   "Immediate loss of purchases and services shared by the family. If you are the organizer, the whole group is disbanded. Children and some teens cannot simply leave."
+  ],
+  [
+   "Probably Family settings and family invitations, and any app or service that asks this agent for family member data.",
+   "Probably Family settings, family invitations, and any app or service that asks it for family member data."
+  ],
+  [
+   "Probably age range requests that go through its com.apple.family.ageRange.xpc service.",
+   "Probably age range requests through com.apple.family.ageRange.xpc."
+  ],
+  [
+   "Gives launchd session details and one memory observation from a server on macOS 27.2.1.",
+   "Launchd session details and one memory observation from a server on macOS 27.2.1."
+  ],
+  [
+   "Covers its network use in more detail. The publisher offers its own network monitor app and cites no outside sources.",
+   "More detail on network use, from a publisher that offers its own network monitor app and cites no outside sources."
+  ]
+ ]
+}

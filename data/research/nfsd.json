@@ -1,0 +1,159 @@
+{
+ "slug": "nfsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "The NFS server daemon. It shares folders from this Mac with other computers over the Network File System protocol.",
+ "summary_basis": "documented",
+ "role": "launchd normally starts nfsd as root. It needs the exports file /etc/exports, and the service must be enabled. At startup it loads the list of exported folders into the kernel, then answers both NFS requests and MOUNT requests from clients. The same binary is also the admin command to enable, disable, start, stop, update and check the service.",
+ "features": [
+  "NFS file sharing from this Mac (/etc/exports)",
+  "Vagrant NFS synced folders",
+  "Docker volumes that use NFS"
+ ],
+ "busy": [
+  {
+   "trigger": "NFS clients read, write or mount folders that this Mac exports. nfsd uses several threads to serve these requests.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "trigger": "A virtual machine or container uses a project folder over NFS, for example with Vagrant or Docker, and does a lot of file work.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "normal": "nfsd is expected on a Mac that shares folders over NFS. Run \\\"nfsd status\\\" to see if the service is enabled and running, and read /etc/exports to see what is shared. If you did not set up an export, find out which tool wrote that file.",
+ "fixes": [
+  {
+   "step": "Run \"nfsd checkexports\" to find errors in /etc/exports. After you correct the file, run \"sudo nfsd update\" to reload it.",
+   "risk": "The check changes nothing. The update applies the new export list, so clients can lose access to folders that you removed.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "step": "If a mount fails because nfsd has no read access to the folder, give /sbin/nfsd Full Disk Access in System Settings > Privacy & Security, then restart the nfsd service.",
+   "risk": "nfsd can then read protected data, and an export that is too wide can expose it to the network.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "step": "If Vagrant stops with \"Could not kickstart service com.apple.nfsd\" on macOS 14.4 or later, update Vagrant. A fix was merged in August 2024. Some users got past it with \"sudo nfsd update\".",
+   "risk": "A Vagrant update can affect plugins. The manual command did not work for every user.",
+   "basis": "reported",
+   "source_url": "https://www.github.com/hashicorp/vagrant/issues/13364"
+  },
+  {
+   "step": "If an NFS share from this Mac hangs after about 5 idle minutes on macOS 15.5 or later, have the client list the folder at least every 5 minutes.",
+   "risk": "This only avoids the hang. It causes regular network and disk activity, and the cause is not known.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/786323"
+  }
+ ],
+ "setting": "sudo nfsd disable turns the service off across restarts. sudo nfsd stop stops the running daemon. To turn it on again, use sudo nfsd enable.",
+ "breaks": [
+  {
+   "what": "Other computers, virtual machines and containers cannot mount or use folders that this Mac exports over NFS.",
+   "basis": "documented",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "what": "Vagrant environments that use NFS synced folders cannot mount them.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/etc/exports",
+   "note": "The list of exported file systems. It must exist for the Mac to act as an NFS server.",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "path": "/etc/nfs.conf",
+   "note": "NFS settings, such as ports, thread count, TCP or UDP, Bonjour and log level.",
+   "source_url": "https://leancrew.com/all-this/man/man5/nfs.conf.html"
+  },
+  {
+   "path": "/var/run/nfsd.pid",
+   "note": "The process ID of the running nfsd.",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  },
+  {
+   "path": "/var/run/mountdtab",
+   "note": "The current list of outstanding mounts served to clients.",
+   "source_url": "https://leancrew.com/all-this/man/man8/nfsd.html"
+  }
+ ],
+ "network": "It listens for NFS clients on port 2049 by default. MOUNT requests use any available port, registered with portmap, unless a fixed port is set. An option in nfs.conf controls whether the service is advertised with Bonjour.",
+ "mdm": [],
+ "history": "The man page says that nfsd and mountd first appeared in 4.4BSD. The mountd function was merged into nfsd in Darwin 9.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/787220",
+   "title": "Kernel panic using Vagrant synced folders via NFS beginning with macOS 15.4",
+   "site": "Apple Developer Forums",
+   "date": "2025-06",
+   "adds": "An Apple engineer ties the panic to kernel mbuf management, not to NFS itself.",
+   "quote": "We are seeing a kernel panic in nfsd when using vagrant synced folders.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.github.com/hashicorp/vagrant/issues/13364",
+   "title": "Vagrant issue 13364: NFS synced folders fail on macOS Sonoma 14.4",
+   "site": "GitHub",
+   "date": "2024-03-14",
+   "adds": "Explains why Vagrant could not restart nfsd after macOS 14.4, with workarounds and the merged fix.",
+   "quote": "Could not kickstart service \"com.apple.nfsd\": 1: Operation not permitted",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/786323",
+   "title": "NFS shares seem to die after 5 mins on Sequoia 15.5",
+   "site": "Apple Developer Forums",
+   "date": "2025-05",
+   "adds": "Describes the idle hang with timing tests. A later post reports it on macOS 26.1.",
+   "quote": "Even with nfsd logging set to verbose, there is nothing helpful in the console logs.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 1
+  },
+  {
+   "url": "https://leancrew.com/all-this/man/man5/nfs.conf.html",
+   "title": "NFS.CONF(5)",
+   "site": "leancrew.com",
+   "date": null,
+   "adds": "Copy of the macOS 15.2 man page that lists every NFS server setting.",
+   "quote": "This option controls how many NFS server (nfsd) threads are made available to service NFS requests.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.jeffgeerling.com/blog/2020/revisiting-docker-macs-performance-nfs-volumes/",
+   "title": "Revisiting Docker for Mac's performance with NFS volumes",
+   "site": "jeffgeerling.com",
+   "date": "2020-03-13",
+   "adds": "Shows how a developer sets up nfsd for Docker volumes, and why.",
+   "quote": "you have to grant 'Full Disk Access' in the privacy system preference pane to nfsd.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "mbbackgrounduseragent",
+ "pairs": [
+  [
+   "A helper for Setup Assistant. It runs as the user being set up and configures that user account from the background.",
+   "Setup Assistant helper that runs as the user being set up and configures that account from the background."
+  ],
+  [
+   "Its man page says Setup Assistant uses it to configure the target user from background agents or from sessions that are not Aqua (graphical login) sessions. It is a launchd agent, com.apple.mbbackgrounduseragent, and offers a Mach service with the same name. The man page says it is not meant to be invoked directly.",
+   "Its man page says Setup Assistant uses it from background agents or non-Aqua (not graphical login) sessions, and that it is not meant to be invoked directly. It is a launchd agent, com.apple.mbbackgrounduseragent, with a Mach service of the same name."
+  ],
+  [
+   "Probably the parts of user setup that Setup Assistant hands to this helper from the background. No source lists which settings those are.",
+   "Probably the parts of user setup that Setup Assistant hands to it; no source lists which settings."
+  ]
+ ]
+}

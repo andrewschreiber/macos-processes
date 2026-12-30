@@ -1,0 +1,37 @@
+{
+ "slug": "aspcarrylog",
+ "pairs": [
+  [
+   "Collects patterns of read and write commands sent to the Mac's built-in flash storage (NAND), on selected devices that agreed to share analytics with Apple.",
+   "Collects patterns of read and write commands sent to built-in flash storage (NAND) on selected Macs that share analytics with Apple."
+  ],
+  [
+   "Apple's man page says it analyzes storage command activity, not the actual data being read or written. Apple uses the analysis to improve how its products use NAND storage. launchd runs it as root under the job com.apple.nand.aspcarry. The man page says users should not launch it manually.",
+   "Apple's man page says it analyzes command activity, not the data itself, to improve how Apple products use NAND. launchd runs it as root under the job com.apple.nand.aspcarry, and the man page says users should not launch it manually."
+  ],
+  [
+   "The man page says it first appeared in macOS 11.0. The page is dated September 4, 2020.",
+   "The man page, dated September 4, 2020, says it first appeared in macOS 11.0."
+  ],
+  [
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. The man page limits collection to devices that agreed to share analytics. No source confirms that the process itself stops when this is off.",
+   "System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics. No source confirms that the process itself stops when this is off."
+  ],
+  [
+   "Apple stops automatically receiving Mac analytics from this Mac, including crash and usage details, probably not only storage data.",
+   "Apple stops automatically receiving this Mac's analytics, including crash and usage details, probably not only storage data."
+  ],
+  [
+   "Probably only Apple's collection of storage command statistics from this Mac. The man page describes no user-facing function.",
+   "Probably only Apple's collection of storage command statistics; the man page describes no user-facing function."
+  ],
+  [
+   "The launchd job file that defines the daemon. It is configuration, not collected data.",
+   "The launchd job file that defines the daemon, not collected data."
+  ],
+  [
+   "When false, prevents the Mac from automatically submitting diagnostic reports to Apple. Apple's documentation does not name ASPCarryLog, so its effect on the process itself is not confirmed.",
+   "When false, stops the Mac from automatically submitting diagnostic reports to Apple. Apple's documentation does not name ASPCarryLog, so its effect on the process is not confirmed."
+  ]
+ ]
+}

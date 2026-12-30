@@ -1,0 +1,23 @@
+{
+ "slug": "coreimportd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably a Spotlight helper that takes part in importing content into the search index for the logged-in user. Apple does not document it.",
+ "summary_basis": "inferred",
+ "role": "It ships inside Apple's Metadata framework and runs as a launchd agent in the user's session. It offers one Mach service, com.apple.spotlight.ImportAgent. It links the CoreSpotlightImportDaemon, SpotlightIndex and SpotlightServerKit frameworks, which points to Spotlight import work. No source found explains how it divides that work with mds, mdworker or corespotlightd.",
+ "features": [
+  "Spotlight"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "com.apple.hiservices-xpcservice",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Helper service of Apple's HIServices framework. It carries out small requests for apps, such as reading preferences, revealing files in Finder and handling Caps Lock state.",
+ "summary_basis": "reported",
+ "role": "It is an XPC service inside the ApplicationServices framework. A 2026 analysis of macOS 26.4 found that each request names an operation, and the service runs the matching method. The operations listed there also include sending Apple events to system processes and setting the network location. WebKit developers noted in 2020 that a call used by accessibility Zoom to follow the text selection needed this service.",
+ "features": [
+  "Caps Lock key",
+  "Accessibility Zoom",
+  "Reveal in Finder"
+ ],
+ "busy": [],
+ "normal": "Users often see it marked Not Responding in Activity Monitor, some of them after sleep. An Apple engineer said a real hang needs investigation by Apple. He added that its open time zone and ICU data files do not show where it hung.",
+ "fixes": [
+  {
+   "step": "If it shows Not Responding, use Activity Monitor to create a spindump of the process. It gives a rough idea of where the process is stuck.",
+   "risk": "It only collects data and does not end the hang. The report can reveal which apps and processes are running.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/113858"
+  },
+  {
+   "step": "Note the time of the hang, trigger a sysdiagnose, and attach it to a bug report to Apple. An Apple engineer recommended this in the developer forums.",
+   "risk": "It does not fix the hang. A sysdiagnose is large and can contain private data, such as file names and network details.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/113858"
+  }
+ ],
+ "setting": null,
+ "breaks": [],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "In December 2020 a WebKit bug asked for web content processes to reach this service while accessibility Zoom is on. In January 2021 WebKit blocked its web content process from looking up the service, because no use of it was being reported any longer.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://mykalseceng.github.io/posts/back-to-xpc-mapping-tahoe/",
+   "title": "Back to XPC: Mapping Tahoe's Service Surface",
+   "site": "mykalseceng.github.io",
+   "date": "2026-05-11",
+   "adds": "Shows how the service handles requests, with its operations and entitlements on macOS 26.4.",
+   "quote": "The single service I will use as a running example through the rest of this post is com.apple.hiservices-xpcservice.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/113858",
+   "title": "com.apple.hiservices-xpcservice (Not Responding)",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "Long thread about the hang, with a reply from an Apple engineer on how to diagnose and report it.",
+   "quote": "com.apple.hiservices-xpcservice (Not Responding)",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=219592",
+   "title": "[macOS] Create sandbox extension to HI service when UniversalAccess zoom is enabled",
+   "site": "WebKit Bugzilla",
+   "date": "2020-12-07",
+   "adds": "Names the exact accessibility Zoom call that needed this service.",
+   "quote": "access to the service 'com.apple.hiservices-xpcservice' is needed in the WebContent process",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=220321",
+   "title": "[macOS] Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process",
+   "site": "WebKit Bugzilla",
+   "date": "2021-01-05",
+   "adds": "Records the change that cut off web content processes from this service.",
+   "quote": "Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process on macOS",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 0
+  },
+  {
+   "url": "https://discussions.apple.com/thread/256226674",
+   "title": "M3 Air: Hiservices-xpcservice not responding after sleep",
+   "site": "Apple Community",
+   "date": null,
+   "adds": "A user report that ties the hang to sleep on an Apple silicon laptop.",
+   "quote": "M3 Air: Hiservices-xpcservice not responding after sleep",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

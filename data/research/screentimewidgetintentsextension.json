@@ -1,0 +1,58 @@
+{
+ "slug": "screentimewidgetintentsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the choices, such as which family member to show, when you edit a Screen Time widget on the Mac.",
+ "summary_basis": "inferred",
+ "role": "It is an app extension inside Apple's Screen Time app in CoreServices, not a launchd job. It links the Intents and FamilyCircle frameworks, and its entitlements cover Screen Time data, usage tracking and family information. Apple staff say on the developer forums that a configurable widget needs an Intents extension, which fits this process. No Apple page found describes this process by name.",
+ "features": [
+  "Screen Time widgets",
+  "Screen Time settings",
+  "Family Sharing"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "System Settings > Screen Time > App & Website Activity turns Screen Time on or off. Whether that also stops this extension is not confirmed.",
+ "breaks": [
+  {
+   "what": "Probably the choice of family member when you edit a Screen Time widget.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/en-hk/guide/mac-help/mchl4caa1f5a/12.0/mac/12.0",
+   "title": "Use Screen Time widgets in Notification Centre on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's guide to the widgets this extension probably serves, including the choice of size and family member.",
+   "quote": "You can add multiple Screen Time widgets in Notification Centre and choose a different size and family member",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/656420",
+   "title": "WidgetKit intent handler without an intents extension?",
+   "site": "developer.apple.com",
+   "date": "2020",
+   "adds": "Apple staff answer on why configurable widgets come with an Intents extension. It does not name this process.",
+   "quote": "You'll need to add an Intents Extension. The process is described in the Making a Configurable Widget article.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

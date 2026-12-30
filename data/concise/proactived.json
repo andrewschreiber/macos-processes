@@ -1,0 +1,17 @@
+{
+ "slug": "proactived",
+ "pairs": [
+  [
+   "Provides a suggestions service for the Shortcuts app. It runs in the background for the logged-in user.",
+   "Provides a suggestions service for the Shortcuts app, in the background for the logged-in user."
+  ],
+  [
+   "launchd runs it as a per-user agent, and it offers one Mach service, com.apple.proactive.ProactiveSuggestionClientModel.xpc. Its entitlements give it read and write access to Biome, access to protected storage named proactivepredictions and DuetExpertCenter, and requests about Focus (Do Not Disturb) mode configuration. It also links Apple's EventKit calendar framework. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This launchd agent offers one Mach service, com.apple.proactive.ProactiveSuggestionClientModel.xpc, and links Apple's EventKit calendar framework; Apple's man page says it has no configuration options and users should not run it manually. Its entitlements cover Biome read and write, protected storage named proactivepredictions and DuetExpertCenter, and requests about Focus (Do Not Disturb) mode configuration."
+  ],
+  [
+   "Suggestions in the Shortcuts app would probably be missing or out of date. No source found describes the full effect.",
+   "Shortcuts suggestions would probably be missing or out of date; no source found describes the full effect."
+  ]
+ ]
+}

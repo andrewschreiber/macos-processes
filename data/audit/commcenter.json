@@ -1,0 +1,87 @@
+{
+ "slug": "commcenter",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "reported",
+   "claim": "One user linked heavy CommCenter activity and battery drain to Wi-Fi calling. It stopped after they turned off Calls from iPhone. The cause was not confirmed.",
+   "url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both attempts, so the page text could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "Open FaceTime, choose FaceTime > Settings, click General and deselect Calls From iPhone. One user reported that this stopped heavy CommCenter activity. Risk: The Mac no longer makes or receives calls through your iPhone until you select the option again.",
+   "url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both attempts, so neither the steps nor the reported result could be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "cves",
+   "i": 0,
+   "basis": null,
+   "claim": "CVE-2023-27936, CommCenter, An app may be able to cause unexpected system termination or write kernel memory., fixed in macOS Ventura 13.3, names-process",
+   "url": "https://support.apple.com/en-us/120945",
+   "verdict": "supported",
+   "why": "The page, About the security content of macOS Ventura 13.3, lists CVE-2023-27936 under CommCenter with the same impact text.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"CommCenter and WiFi Calling\" (null) is about this process (score 2/2). A user's account of battery drain and the FaceTime setting that stopped it. Quote: Thinking it might have something to do with WiFi Calling, here's what I did to stop CommCenter",
+   "url": "https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351",
+   "verdict": "unreachable",
+   "why": "The MacRumors thread returned HTTP 403 on both attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"CommCenter process sustained >100% CPU Load\" (null) is about this process (score 2/2). A report of sustained high CPU use, with no confirmed cause found. Quote: Today I have 'CommCenter' spinning up with 125% cpu usage, fans on full blast and 30 hours of CPU time.",
+   "url": "https://discussions.apple.com/thread/251453589",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the support.apple.com home page, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"El Capitan CommCenter quit unexpectedly?\" (null) is about this process (score 2/2). Includes a crash report from OS X El Capitan showing the same framework path. Quote: CommCenter quit unexpectedly?",
+   "url": "https://discussions.apple.com/thread/7520833",
+   "verdict": "unreachable",
+   "why": "The thread URL redirects (301) to the support.apple.com home page, so the thread could not be read.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

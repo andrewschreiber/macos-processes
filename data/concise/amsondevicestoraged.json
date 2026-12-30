@@ -1,0 +1,33 @@
+{
+ "slug": "amsondevicestoraged",
+ "pairs": [
+  [
+   "It is a launchd agent that runs as the logged-in user, from Apple's private OnDeviceStorage framework. It links AppleMediaServices and has entitlements for SQLite encryption, iCloud containers, push connections and background activity scheduling. A third-party page by the maker of the Bytetally network monitor says it handles database access credentials, size limits, expiry and removal of data after apps are uninstalled. That page cites no sources, so treat those details as unconfirmed.",
+   "A launchd agent from Apple's private OnDeviceStorage framework, it runs as the logged-in user, links AppleMediaServices and has entitlements for SQLite encryption, iCloud containers, push connections and background activity scheduling. An unsourced page by the maker of the Bytetally network monitor says, unconfirmed, that it handles database access credentials, size limits, expiry and removal of data after apps are uninstalled."
+  ],
+  [
+   "Its logging subsystem was already present in macOS 15.4.1. No source found says which release first included it.",
+   "Its logging subsystem was present in macOS 15.4.1; no source found says which release first included it."
+  ],
+  [
+   "One Little Snitch user reported in December 2025 that it tried to contact bag.itunes.apple.com. A third-party page says it fetches an Apple Media Services configuration file, called a bag. Its entitlements also allow Apple push connections.",
+   "One Little Snitch user reported in December 2025 that it tried to contact bag.itunes.apple.com. A third-party page says it fetches an Apple Media Services configuration file, called a bag."
+  ],
+  [
+   "Scheduled maintenance that launchd starts, roughly daily and weekly, according to a third-party page that cites no sources.",
+   "Scheduled launchd maintenance, roughly daily and weekly, according to an unsourced third-party page."
+  ],
+  [
+   "Unified logging configuration for its log subsystem, listed on macOS 15.4.1. This is a system file, not user data.",
+   "System file that configures unified logging for its subsystem, listed on macOS 15.4.1."
+  ],
+  [
+   "Shows the host it tried to reach, in one user's Little Snitch list of Apple processes.",
+   "One user's Little Snitch list, showing the host it tried to reach."
+  ],
+  [
+   "Explains logging subsystem configurations and lists the identifier for this process on macOS 15.4.1.",
+   "Explains logging subsystem configurations and lists this process's identifier on macOS 15.4.1."
+  ]
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "receiptinstaller",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "reported",
+   "claim": "If a receipt fetch fails with NSCocoaErrorDomain 512 and \"Cross-device link\", move the app or its Xcode build folder from the other volume to the startup volume, then try again. Risk: Scripts, shortcuts or build settings that use the old location need an update. The reports date from 2020 to 2023.",
+   "url": "https://github.com/bizz84/SwiftyStoreKit/issues/604",
+   "verdict": "supported",
+   "why": "The issue shows NSCocoaErrorDomain 512 with an underlying \"Cross-device link\" error for an app built on /Volumes/BackUp. Two commenters (Oct 2021, Jan 2023) fixed it by moving the build location to the system volume.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "files",
+   "i": 0,
+   "basis": null,
+   "claim": "/System/Library/Caches/com.apple.receiptInstaller/: Staging folder for receipts, seen in developer error logs from 2020. Not confirmed for current macOS versions.",
+   "url": "https://forum.xojo.com/t/app-store-debugging-receipt/56806",
+   "verdict": "supported",
+   "why": "The September 2020 log shows this path as the source of the new receipt, and the author says it is where the OS caches receipt files.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "files",
+   "i": 1,
+   "basis": null,
+   "claim": "<App>.app/Contents/_MASReceipt/: Folder inside an App Store app that holds its receipt. The same error logs show it as the location being updated.",
+   "url": "https://forum.xojo.com/t/app-store-debugging-receipt/56806",
+   "verdict": "supported",
+   "why": "The log shows HDRtist.app/Contents/_MASReceipt as the original item being replaced by the new receipt.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Verify receipt Failed: networkError, Issue #604\" (2020-12-18) is about this process (score 1/2). Full error text, and two later users who fixed it by moving the build folder. Quote: NSFilePath=/System/Library/Caches/com.apple.receiptInstaller/SwiftyStoreKit-macOS-Demo.app/_MASReceipt",
+   "url": "https://github.com/bizz84/SwiftyStoreKit/issues/604",
+   "verdict": "supported",
+   "why": "The title, date, full error text and NSFilePath quote are on the page. Two later commenters fixed it by changing the build location. The page treats receipt installation but only shows the name in a cache path.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 5,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"App Store Debugging Receipt\" (2020-09-08) is about this process (score 1/2). A storeuid log from Catalina that shows the receipt staging folder and the failure on a separate volume. Quote: NSFileNewItemLocationKey=file:///System/Library/Caches/com.apple.receiptInstaller/HDRtist.app/_MASReceipt/",
+   "url": "https://forum.xojo.com/t/app-store-debugging-receipt/56806",
+   "verdict": "supported",
+   "why": "The page has the storeuid log, the Catalina mention, the quoted NSFileNewItemLocationKey value and an app on a separate partition under /Volumes/rowlands.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 2,
+   "basis": null,
+   "claim": "Page \"Trouble with testing new receipt loading in place of exit(173)\" (2024-12) is about this process (score 0/2). Describes receipt caching and installation on macOS 15.2. It does not name this process. Quote: the app is located on the startup volume or the system will refuse to install the receipt",
+   "url": "https://developer.apple.com/forums/thread/770990",
+   "verdict": "unreachable",
+   "why": "developer.apple.com returned HTTP 429 on all four attempts, so the quote and description could not be checked.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

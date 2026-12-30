@@ -1,0 +1,13 @@
+{
+ "slug": "spotlighthelper",
+ "pairs": [
+  [
+   "Probably a root helper that collects Spotlight diagnostic information for Apple's built-in diagnostic extension for Spotlight.",
+   "Probably a root helper that collects Spotlight information for Apple's built-in Spotlight diagnostic extension."
+  ],
+  [
+   "Spotlight information that needs root access would probably be missing from the diagnostics that this extension collects.",
+   "The extension's diagnostics would probably lack Spotlight information that needs root access."
+  ]
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "slapd",
+ "pairs": [
+  [
+   "The OpenLDAP directory server built into macOS. It answers LDAP requests and holds the user and group directory on a Mac set up as an Open Directory server.",
+   "The OpenLDAP server built into macOS, which holds the user and group directory on an Open Directory server."
+  ],
+  [
+   "Wikipedia says Open Directory began with Mac OS X Server 10.2 and first used an LDAPv3 directory in 10.3. Apple discontinued macOS Server on April 21, 2022, but slapd is still present in macOS 27.3.",
+   "Wikipedia says Open Directory began with Mac OS X Server 10.2 and first used LDAPv3 in 10.3. Apple discontinued macOS Server on April 21, 2022, but macOS 27.3 still includes slapd."
+  ],
+  [
+   "Apple's published launchd job is disabled by default, so slapd is expected mainly on a Mac set up as a directory server. Repeated \\\"Exited with exit code: 1\\\" lines for org.openldap.slapd point to a startup failure.",
+   "Apple's published launchd job is disabled by default, so expect slapd mainly on a directory server. Repeated \"Exited with exit code: 1\" lines for org.openldap.slapd point to a startup failure."
+  ],
+  [
+   "It listens for incoming LDAP connections, on port 389 by default. Apple's published launchd job also opens a local socket at /var/run/ldapi.",
+   "It listens for LDAP connections, on port 389 by default. Apple's published launchd job also opens a local socket at /var/run/ldapi."
+  ],
+  [
+   "A corrupt directory database can make it exit at startup again and again while launchd keeps restarting it. This was logged on Mac OS X Server 10.5.",
+   "A corrupt directory database can make it exit at startup repeatedly while launchd restarts it, as logged on Mac OS X Server 10.5."
+  ],
+  [
+   "It is a test and does not repair anything.",
+   "Only a test; repairs nothing."
+  ],
+  [
+   "On an old macOS Server with a corrupt database, unload the slapd launchd job, run db_recover on the openldap-data and authdata folders, then load the job again.",
+   "On an old macOS Server with a corrupt database, unload the slapd launchd job, run db_recover on the openldap-data and authdata folders, then reload the job."
+  ],
+  [
+   "Directory logins fail while it is stopped. Recovery can fail, and you then need a backup to restore from. These steps date from old server versions.",
+   "Directory logins fail while it is stopped. Recovery can fail and require a backup. Steps date from old server versions."
+  ],
+  [
+   "Restore an Open Directory master from an archive with the Server app or the slapconfig command.",
+   "Restore an Open Directory master from an archive with the Server app or slapconfig."
+  ],
+  [
+   "To remove a broken Open Directory master or replica that the Server app cannot remove, close Server, run sudo slapconfig -destroyldapserver, then restart.",
+   "If the Server app cannot remove a broken Open Directory master or replica, close Server, run sudo slapconfig -destroyldapserver, then restart."
+  ],
+  [
+   "On an Open Directory server, LDAP lookups to that server stop, so clients cannot read its users and groups.",
+   "On an Open Directory server, LDAP lookups stop, so clients cannot read its users and groups."
+  ],
+  [
+   "The LDAP directory database, as described for older macOS Server versions.",
+   "The LDAP directory database on older macOS Server versions."
+  ],
+  [
+   "A second database folder that needs the same recovery step on older servers.",
+   "A second database that needs the same recovery on older servers."
+  ],
+  [
+   "In Apple's published launchd job, slapd is kept alive only while this file exists.",
+   "Apple's published launchd job keeps slapd alive only while this file exists."
+  ],
+  [
+   "Real log lines from a slapd restart loop, the repair, and other recovery routes in the comments.",
+   "Log lines from a slapd restart loop, the repair, and other recovery routes in the comments."
+  ],
+  [
+   "Full command sequence for repairing both databases or restoring them from a server backup.",
+   "Full commands for repairing both databases or restoring them from a server backup."
+  ],
+  [
+   "Apple's launchd job: launch arguments, file limits and the condition that keeps slapd alive.",
+   "Launch arguments, file limits and the keep-alive condition."
+  ],
+  [
+   "The project's own guide to command options, listening addresses and stopping slapd cleanly. Not specific to macOS.",
+   "The project's guide to command options, listening addresses and stopping slapd cleanly, not specific to macOS."
+  ]
+ ]
+}

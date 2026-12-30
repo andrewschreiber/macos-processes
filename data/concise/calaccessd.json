@@ -1,0 +1,65 @@
+{
+ "slug": "calaccessd",
+ "pairs": [
+  [
+   "Coordinates access to calendar data for the system and apps, and posts calendar notifications. Apple calls it the calendar data process.",
+   "Coordinates calendar data access for the system and apps, and posts calendar notifications."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user. It registers the Mach service com.apple.CalendarAgent as well as its own, so app logs can show either name. Its launchd job also registers services for Spotlight and for Calendar notifications. Apple's man page says it has no configuration options and that users should not run it manually.",
+   "This per-user launchd agent also registers the Mach service com.apple.CalendarAgent, so logs can show either name, and services for Spotlight and Calendar notifications. Apple's man page says it has no configuration options and that users should not run it manually."
+  ],
+  [
+   "No switch for the process itself. To stop calendar sync for an account: System Settings > Internet Accounts > select the account > turn off Calendar.",
+   "None for the process itself. To stop calendar sync for an account: System Settings > Internet Accounts > select the account > turn off Calendar."
+  ],
+  [
+   "A developer who examined it on macOS 27.0.1 reports a persistent connection for calendar sync and monitoring of the Wi-Fi link. No Apple page that lists its hosts was found.",
+   "A developer reports a persistent calendar sync connection and Wi-Fi link monitoring on macOS 27.0.1. No Apple page listing its hosts was found."
+  ],
+  [
+   "An Exchange sync problem. A user on Ventura reported exchangesyncd and calaccessd stuck in a loop with more than 25% CPU time.",
+   "An Exchange sync problem. A Ventura user reported exchangesyncd and calaccessd looping with more than 25% CPU time."
+  ],
+  [
+   "A third-party app that keeps asking for calendar access. A user of MacCalendar on a macOS 27 beta saw ongoing calaccessd activity together with high tccd CPU use.",
+   "A third-party app that keeps requesting calendar access. A MacCalendar user on a macOS 27 beta saw ongoing calaccessd activity with high tccd CPU use."
+  ],
+  [
+   "Turning off an account or a feature can remove its data from your apps. Events that have not synced to the server may be lost.",
+   "Can remove the account's data from your apps; unsynced events may be lost."
+  ],
+  [
+   "Apple warns that turning off features can remove data stored in your apps. The data may come back when you turn the feature on again.",
+   "Apple warns this can remove data stored in your apps; it may return when you turn the feature on again."
+  ],
+  [
+   "If the load began with a third-party calendar app, updating that app may help. Quitting it may also stop the requests.",
+   "If the load began with a third-party calendar app, updating or quitting it may help."
+  ],
+  [
+   "The app stops showing or changing events while it is closed.",
+   "While closed, the app stops showing or changing events."
+  ],
+  [
+   "Coordinated access to calendar data for the system, and calendar notifications.",
+   "Coordinated calendar data access and calendar notifications."
+  ],
+  [
+   "Calendar access in apps that use EventKit. An app that could not reach the service logged a calaccessd connection error, and its access request failed.",
+   "Calendar access in EventKit apps. One app that could not reach the service logged a calaccessd connection error, and its access request failed."
+  ],
+  [
+   "In the Restrictions payload. If false, the system disables iCloud Calendar services. Available in macOS 10.12 and later.",
+   "In the Restrictions payload, false disables iCloud Calendar services. Requires macOS 10.12 or later."
+  ],
+  [
+   "Logs of an app that repeats calendar access requests on a macOS 27 beta.",
+   "Logs of an app repeating calendar access requests on a macOS 27 beta."
+  ],
+  [
+   "A user tries several steps for missing Exchange events and reports which one worked.",
+   "A user reports which of several steps restored missing Exchange events."
+  ]
+ ]
+}

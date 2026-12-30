@@ -1,0 +1,139 @@
+{
+ "slug": "uvcassistant",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Apple's built-in camera extension for USB webcams and capture cards that follow the USB Video Class (UVC) standard. It delivers their video to Mac apps.",
+ "summary_basis": "documented",
+ "role": "It is a system extension inside the CoreMediaIO framework. Its launchd job runs it as a daemon under the _cmiodalassistants account. Apple says each camera extension has its own daemon, and a proxy service named registerassistantservice sits between that daemon and apps to enforce camera permission. A vendor can ship its own camera extension that replaces Apple's UVC extension for a specific product and vendor ID.",
+ "features": [
+  "USB webcams",
+  "USB video capture cards",
+  "Camera input in video call and recording apps"
+ ],
+ "busy": [
+  {
+   "trigger": "An app shows or records video from a USB capture card. OBS users report high CPU use with the Elgato HD60 S+, Cam Link 4K and a GC553G2 card.",
+   "basis": "reported",
+   "source_url": "https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest"
+  },
+  {
+   "trigger": "A camera or card streams uncompressed high-resolution video, such as 4K NV12 or YUY2. One developer measured much more CPU use than with MJPEG, and more again with two cards.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/867343"
+  }
+ ],
+ "normal": "CPU use while a USB camera or capture card is streaming fits its job. In one developer's test on macOS 27.3.1, the load depended strongly on the video format: uncompressed 4K cost several times more than MJPEG.",
+ "fixes": [
+  {
+   "step": "In the app that uses the capture card, remove the capture source or close the app when you do not need it. An OBS user saw the load end after removing the source.",
+   "risk": "The app loses that video input until you add it again.",
+   "basis": "reported",
+   "source_url": "https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest"
+  },
+  {
+   "step": "If the app and device offer a choice of format, pick MJPEG or a lower resolution or frame rate instead of uncompressed 4K.",
+   "risk": "MJPEG is compressed, so image quality can drop. Lower settings give less detail or less smooth motion.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/forums/thread/867343"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "USB cameras and capture cards that rely on Apple's UVC extension would probably give no video to apps.",
+   "basis": "inferred",
+   "source_url": "https://developer.apple.com/videos/play/wwdc2022-10022"
+  },
+  {
+   "what": "A user who force-killed it to turn a camera off reported that the camera could not be turned on again until a reboot.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/699339"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": "User reports name it from macOS 12 Monterey, in late 2021. One OBS user described it then as a new process.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://developer.apple.com/forums/thread/867343",
+   "title": "UVCAssistant caps 10 Gb/s UVC Bulk capture at ~477-540 MB/s (38-43 fps on 4K60 NV12)",
+   "site": "Apple Developer Forums",
+   "date": "2026",
+   "adds": "Measurements by format and USB controller, a comparison with Linux, and a suspected cause. No reply from Apple when read.",
+   "quote": "UVCAssistant caps 10 Gb/s UVC Bulk capture at ~477-540 MB/s",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/orbbec/OrbbecSDK_v2/issues/124",
+   "title": "Mac - Accessing an Orbbec Femto Mega requires sudo",
+   "site": "GitHub",
+   "date": "2025-12-15",
+   "adds": "Explains why software that needs direct USB access to a camera can fail, with the vendor's reply.",
+   "quote": "MacOS handles all USB UVC devices through a daemon called UVCAssistant",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://developer.apple.com/videos/play/wwdc2022-10022",
+   "title": "WWDC22 session 10022 on camera extensions",
+   "site": "Apple Developer",
+   "date": "2022",
+   "adds": "Apple explains camera extension daemons, their sandbox, the permission proxy, and how vendors replace the UVC extension.",
+   "quote": "Apple provides a class compliant extension for USB video class, or UVC, cameras.",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/showmewebcam/showmewebcam/issues/164",
+   "title": "No webcam is detected after updating to macOS 12.0.1",
+   "site": "GitHub",
+   "date": "2021-10-27",
+   "adds": "UVCAssistant logs for a rejected DIY webcam, and the firmware change that restored detection.",
+   "quote": "Failed to create CMIO device for UVC device",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest",
+   "title": "95% CPU usage on MAC with Elgato HD60s+",
+   "site": "OBS Forums",
+   "date": "2021-11-02",
+   "adds": "Several capture card owners describe the CPU load, up to macOS 14. No confirmed fix.",
+   "quote": "a new process called \"UVCAssistant\", seeming to take up a lot of CPU.",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/steelbrain/reims-vgpu/issues/156",
+   "title": "Built-in USB webcam is detected by macOS Tahoe, but Photo Booth displays a black preview",
+   "site": "GitHub",
+   "date": "2026-11-15",
+   "adds": "Shows UVCAssistant stream setup logs for a webcam passed through to a macOS virtual machine.",
+   "quote": "[Probe] GET_CURR response from the UVC camera device",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 2,
+   "new_information": 1
+  }
+ ]
+}

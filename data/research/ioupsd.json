@@ -1,0 +1,88 @@
+{
+ "slug": "ioupsd",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tracks the state of an uninterruptible power supply (UPS) connected to the Mac. macOS starts it when a supported UPS is connected.",
+ "summary_basis": "documented",
+ "role": "The man page says the PowerManagement plugin of configd launches it when a UPS is connected. Most HID-compliant USB UPS devices get basic support, and anything more must come from the manufacturer. If the UPS is unsupported, macOS does not launch it automatically. On macOS 27.3 it also has a launchd job, com.apple.ioupsd, that runs as root.",
+ "features": [
+  "UPS connected by USB",
+  "System Settings > Energy > UPS Options",
+  "pmset -g ps"
+ ],
+ "busy": [],
+ "normal": "It is expected on a Mac with a supported UPS connected. The man page says macOS launches it at that point.",
+ "fixes": [
+  {
+   "step": "Run pmset -g ps in Terminal. It shows the status of batteries and UPS devices, so you can compare it with the display on the UPS.",
+   "risk": "None. The command only reads status.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/pmset.1.html"
+  },
+  {
+   "step": "On a desktop Mac, open System Settings > Energy > UPS Options and check the shutdown conditions. The Mac shuts down when the first selected condition is met.",
+   "risk": "A wrong threshold can shut the Mac down too early, or too late to finish before the UPS battery runs out.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/mchlp2987/mac"
+  },
+  {
+   "step": "If macOS does not see the UPS and apcupsd is installed, check for a conflict. The NUT project says apcupsd's default install blocks macOS from attaching, and that you must run apcupsd-uninstall and reboot.",
+   "risk": "You lose apcupsd's monitoring and any shutdown rules set there. The advice may not fit current apcupsd or macOS versions.",
+   "basis": "reported",
+   "source_url": "https://networkupstools.org/docs/man/macosx-ups.html"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "macOS would probably stop getting current battery and power status from the UPS.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Automatic shutdown on UPS power would probably not work, because its conditions depend on UPS battery level and remaining time.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [
+  {
+   "path": "/Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist",
+   "note": "Where pmset saves power settings. This is a system power management file, not one shown to belong to ioupsd itself.",
+   "source_url": "https://keith.github.io/xcode-man-pages/pmset.1.html"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "The man page is dated October 25, 2005, so the daemon goes back at least to the Mac OS X releases of that time.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://forums.macrumors.com/threads/ioupsd-crashing-ups-shutdown-not-working.2240720/",
+   "title": "ioupsd crashing + UPS shutdown not working",
+   "site": "MacRumors Forums",
+   "date": null,
+   "adds": "A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS connected by USB.",
+   "quote": "Since I plugged in my CyberPower CP1500PFCLCD to the USB port of my 7,1, I'm seeing 2-4 of these every day",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://keith.github.io/xcode-man-pages/ioupsd.8.html",
+   "title": "IOUPSD(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": "2005-10-25",
+   "adds": "Web copy of Apple's man page, with links to related tools.",
+   "quote": "PowerManagement's configd plugin automatically launches ioupsd whenever a UPS is connected to the system.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 0
+  }
+ ]
+}

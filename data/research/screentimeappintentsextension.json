@@ -1,0 +1,29 @@
+{
+ "slug": "screentimeappintentsextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably provides Screen Time's App Intents, the actions that system features such as Shortcuts can call, in a separate background process.",
+ "summary_basis": "inferred",
+ "role": "It is an ExtensionKit extension in the system folder, and it links Apple's AppIntents, ScreenTimeCore and ScreenTimeUICore frameworks. Its entitlements cover Screen Time data and settings, usage tracking, Family Sharing information and reading the managed settings in effect. It runs in the app sandbox. No launchd job was found for it, so the system probably starts it on demand. No public description of this process was found, and which actions it offers is not known.",
+ "features": [
+  "Screen Time"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Screen Time actions offered through App Intents would probably fail or be missing. The effect on other Screen Time features is not known.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": []
+}

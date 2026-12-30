@@ -1,0 +1,81 @@
+{
+ "slug": "voiceover",
+ "pairs": [
+  [
+   "VoiceOver is the Mac's built-in screen reader. It speaks and brailles what is on the screen and lets people control the Mac with keyboard commands and gestures.",
+   "The Mac's built-in screen reader speaks and brailles the screen and lets people control the Mac with keyboard commands and gestures."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user, not as root. VoiceOver can also describe images in apps and on websites, and it supports braille displays. Its options are in a separate app, VoiceOver Utility. Its entitlements cover protected accessibility content and screen capture without a prompt, so broad access to the screen is part of its design.",
+   "It runs as a launchd agent for the logged-in user, not as root, and can also describe images in apps and on websites. Its entitlements cover protected accessibility content and screen capture without a prompt, so broad screen access is by design."
+  ],
+  [
+   "A developer forum user reports that macOS 15 moved VoiceOver's settings file into a group container. A WebKit engineer says macOS 26 fixed a VoiceOver bug that skipped text before some marked-up web content.",
+   "A developer forum user reports that macOS 15 moved the settings file into a group container. A WebKit engineer says macOS 26 fixed a bug that skipped text before some marked-up web content."
+  ],
+  [
+   "Image descriptions use Apple Intelligence by default. Apple offers On-Device Mode for people who want image processing to stay entirely on the Mac. That mode needs an internet connection once, to download supporting files. The entitlements also include iCloud and Apple push notification access, but no source found explains their use.",
+   "Image descriptions use Apple Intelligence by default. On-Device Mode keeps image processing entirely on the Mac but needs an internet connection once, to download supporting files. The entitlements also include iCloud and Apple push notification access, but no source found explains their use."
+  ],
+  [
+   "Safari stops responding while VoiceOver is on. Users on AppleVis report that VoiceOver's own energy, CPU or memory use jumps during these freezes.",
+   "Safari stops responding while VoiceOver is on; AppleVis users report that VoiceOver's own energy, CPU or memory use jumps during these freezes."
+  ],
+  [
+   "On-Device Mode for image descriptions is turned on for the first time. Supporting files are then downloaded.",
+   "On-Device Mode for image descriptions is first turned on and downloads supporting files."
+  ],
+  [
+   "If Safari hangs while VoiceOver is on, press Command-F5 to turn VoiceOver off, then press it again to turn it on. AppleVis users report that this can end the freeze.",
+   "If Safari hangs while VoiceOver is on, press Command-F5 to turn VoiceOver off, then again to turn it on. AppleVis users report that this can end the freeze."
+  ],
+  [
+   "There is no speech or braille output while it is off. The freeze can come back.",
+   "No speech or braille output while off; the freeze can come back."
+  ],
+  [
+   "If a VoiceOver setting causes trouble, open VoiceOver Utility, choose File > Export Preferences, then use the File menu to reset basic, custom or all preferences.",
+   "If a setting causes trouble, open VoiceOver Utility, choose File > Export Preferences, then use the File menu to reset basic, custom or all preferences."
+  ],
+  [
+   "Your customizations return to defaults. After a basic or full reset, a portable preferences drive must be set up again.",
+   "Customizations are lost; after a basic or full reset, a portable preferences drive must be set up again."
+  ],
+  [
+   "All VoiceOver preferences return to defaults. Export them first if you can.",
+   "All preferences return to defaults; export them first if you can."
+  ],
+  [
+   "VoiceOver's spoken and brailled descriptions of the screen stop. A blind user may be unable to use the Mac.",
+   "Spoken and brailled screen descriptions stop, and a blind user may be unable to use the Mac."
+  ],
+  [
+   "VoiceOver keyboard commands and gestures for the Mac probably stop working.",
+   "Its keyboard commands and gestures probably stop working."
+  ],
+  [
+   "VoiceOver settings on macOS 15, as reported by a developer forum user.",
+   "Settings on macOS 15, as reported by a developer forum user."
+  ],
+  [
+   "Settings location before macOS 15, according to the same forum post.",
+   "Settings before macOS 15, according to the same forum post."
+  ],
+  [
+   "If true, enables VoiceOver. The default is false.",
+   "True enables VoiceOver; the default is false."
+  ],
+  [
+   "Shows which web markup made VoiceOver skip text, and that the fix came with macOS 26, not Safari.",
+   "Shows which web markup made VoiceOver skip text, and that macOS 26, not Safari, brought the fix."
+  ],
+  [
+   "Community bug tracker page for the long-running Safari freezes, with user reports and workarounds.",
+   "Community bug tracker page on the long-running Safari freezes, with user reports and workarounds."
+  ],
+  [
+   "For people who automate VoiceOver testing: how the settings file location changed in macOS 15.",
+   "For people who automate VoiceOver testing: the settings file's location change in macOS 15."
+  ]
+ ]
+}

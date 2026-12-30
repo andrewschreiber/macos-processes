@@ -1,0 +1,77 @@
+{
+ "slug": "apfsuseragent",
+ "pairs": [
+  [
+   "Watches for new APFS containers and asks for the password when one holds an encrypted volume. It also warns about unsupported APFS features and failed volume integrity checks.",
+   "Asks for the password when a new APFS container holds an encrypted volume, and warns about unsupported features and failed integrity checks."
+  ],
+  [
+   "It runs as a launchd agent for the logged-in user and listens for IOKit notifications about APFS. It can post two notifications: Incompatible Features, when macOS refuses to mount a volume or container, and Volume Hash Mismatch, when the cryptographic integrity of a volume is not valid. Its settings can mute these notifications or the unlock dialog until a set date, for all devices or for one volume or container by UUID.",
+   "This launchd agent runs for the logged-in user, listens for IOKit notifications about APFS, and posts Incompatible Features when macOS refuses to mount a volume or container. Its settings can mute notifications or the unlock dialog until a set date, for all devices or for one volume or container by UUID."
+  ],
+  [
+   "The man page published with macOS Mojave is dated April 23, 2017 and describes only the watch for new containers and the unlock dialog. The version dated September 22, 2021 also covers the notifications and mute settings.",
+   "The macOS Mojave man page, dated April 23, 2017, describes only the container watch and unlock dialog. The September 22, 2021 version adds the notifications and mute settings."
+  ],
+  [
+   "An unlock dialog after a new container with an encrypted volume appears is expected. A Volume Hash Mismatch notification is not routine: Apple's man page says it means the cryptographic integrity of the volume is not valid.",
+   "An unlock dialog is expected after a new container with an encrypted volume appears. Volume Hash Mismatch is not routine: Apple's man page says the volume's cryptographic integrity is not valid."
+  ],
+  [
+   "defaults write com.apple.APFSUserAgent DontUnlockVolume \"YYYY-MM-DD HH:MM:SS\" turns off the unlock dialog for all volumes until that date. The key MuteAllNotifications mutes the notifications in the same way, but not the unlock dialog.",
+   "defaults write com.apple.APFSUserAgent DontUnlockVolume \"YYYY-MM-DD HH:MM:SS\" turns off the unlock dialog for all volumes until that date. MuteAllNotifications does the same for notifications, but not the dialog."
+  ],
+  [
+   "A new APFS container appears, for example when an APFS disk is connected. The agent then checks it for encrypted volumes.",
+   "A new APFS container appears, for example on a connected disk, and is checked for encrypted volumes."
+  ],
+  [
+   "For Volume Hash Mismatch, reinstall macOS on the affected volume. The man page gives this as the fix.",
+   "For Volume Hash Mismatch, reinstall macOS on the affected volume, as the man page advises."
+  ],
+  [
+   "Takes time, and you should back up first.",
+   "Takes time; back up first."
+  ],
+  [
+   "If Volume Hash Mismatch returns after a reinstall, have the memory tested. Some users traced the message to faulty RAM, and it stopped when they removed or replaced the bad module.",
+   "If Volume Hash Mismatch returns after a reinstall, have the memory tested. For some users, it stopped when they removed or replaced a faulty RAM module."
+  ],
+  [
+   "Not every case was RAM. Many Macs have soldered memory that cannot be swapped.",
+   "Not every case was RAM, and many Macs have soldered memory."
+  ],
+  [
+   "For Incompatible Features, update to a newer version of macOS. This may allow the device to mount.",
+   "For Incompatible Features, update to a newer macOS, which may allow the device to mount."
+  ],
+  [
+   "To stop the password prompt for one volume, run: defaults write com.apple.APFSUserAgent \"VOLUME-UUID\" -dict-add DontUnlockVolume \"2099-12-31 23:59:59\". Use the UUID that diskutil info shows for that volume.",
+   "To stop the prompt for one volume, run: defaults write com.apple.APFSUserAgent \"VOLUME-UUID\" -dict-add DontUnlockVolume \"2099-12-31 23:59:59\". Get the UUID from diskutil info."
+  ],
+  [
+   "Only hides the dialog. The volume stays locked until something else unlocks it. A Nix user reported that this stopped the prompt but did not solve the login problem behind it.",
+   "The volume stays locked until something else unlocks it. A Nix user reported that this stopped the prompt but not the underlying login problem."
+  ],
+  [
+   "The automatic password dialog for encrypted volumes in newly connected APFS containers would probably not appear.",
+   "The password dialog for encrypted volumes in newly connected APFS containers would probably not appear."
+  ],
+  [
+   "Notifications about unsupported APFS features and volume hash mismatches would probably not appear. The underlying problem would remain.",
+   "Notifications about unsupported features and hash mismatches would probably not appear, but the underlying problem would remain."
+  ],
+  [
+   "Holds the mute settings. Each key is an action to mute and each value is the date to mute it until. View it with: defaults read com.apple.APFSUserAgent",
+   "Holds the mute settings: each key is an action, each value the date to mute it until. View with: defaults read com.apple.APFSUserAgent"
+  ],
+  [
+   "Long thread on the notification this agent shows, with cases traced to faulty RAM and reinstalls that did not help.",
+   "Long thread on Volume Hash Mismatch, with cases traced to faulty RAM and reinstalls that did not help."
+  ],
+  [
+   "Per-volume DontUnlockVolume command for Nix users. The explanation is AI-assisted, and a reply disputes that it is a real fix.",
+   "Per-volume DontUnlockVolume command for Nix users, with an AI-assisted explanation. A reply disputes that it is a real fix."
+  ]
+ ]
+}

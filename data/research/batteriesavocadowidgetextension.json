@@ -1,0 +1,45 @@
+{
+ "slug": "batteriesavocadowidgetextension",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Probably supplies the content of Apple's Batteries widget, which shows battery levels for the Mac and connected Bluetooth devices on the desktop or in Notification Center.",
+ "summary_basis": "inferred",
+ "role": "It is a sandboxed app extension inside Apple's Batteries.app in CoreServices. It links WidgetKit, SwiftUI and BatteryCenterUI, which fits a widget that draws battery status. Its entitlements cover precise battery data and the name the user gave the device. No launchd job for it is known. No public page that names this process was found.",
+ "features": [
+  "Batteries widget",
+  "Desktop widgets",
+  "Notification Center"
+ ],
+ "busy": [],
+ "normal": null,
+ "fixes": [],
+ "setting": "To remove the Batteries widget, Control-click it and choose Remove Widget. Apple documents this for widgets in general. Whether it stops this process is not confirmed.",
+ "breaks": [
+  {
+   "what": "The Batteries widget would probably stop updating or show no content.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "Its entitlements allow outgoing network connections. What it connects to, if anything, is not known.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://support.apple.com/guide/beats/aside/devc39088582/web",
+   "title": "Add a battery widget on Mac",
+   "site": "support.apple.com",
+   "date": null,
+   "adds": "Apple's steps to add, move and remove the Batteries widget. It does not name this process.",
+   "quote": "Add a battery widget on Mac",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

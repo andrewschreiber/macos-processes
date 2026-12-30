@@ -1,0 +1,25 @@
+{
+ "slug": "coreidvd",
+ "pairs": [
+  [
+   "Manages identity verification operations on the Mac. It runs in the background for the logged-in user, and users should not launch it themselves.",
+   "Manages identity verification operations in the background for the logged-in user, who should not launch it directly."
+  ],
+  [
+   "Apple's man page says only that it manages identity verification operations. It runs as a per-user launchd agent and offers one listed Mach service, com.apple.coreidvd.web-presentment.xpc. That service name suggests a part in presenting an ID to a website, but Apple's man page does not say so. It links Apple's CoreIDV frameworks along with PassKitCore, LocalAuthentication and CoreBluetooth.",
+   "This per-user launchd agent offers one listed Mach service, com.apple.coreidvd.web-presentment.xpc, whose name suggests a part in presenting an ID to a website, though Apple's man page does not say so. It links Apple's CoreIDV frameworks, PassKitCore, LocalAuthentication and CoreBluetooth."
+  ],
+  [
+   "The man page says coreidvd first appeared in macOS 15.0. The page is dated January 8, 2024.",
+   "The man page, dated January 8, 2024, says coreidvd first appeared in macOS 15.0."
+  ],
+  [
+   "Its connections are not documented. Its entitlements cover Bluetooth and Apple's private IDS messaging, and it links CloudKit and Network. These show what it may use, not what it contacts.",
+   "Its connections are not documented. Its entitlements cover Bluetooth and Apple's private IDS messaging, and it links CloudKit and Network, which shows only what it may use."
+  ],
+  [
+   "Probably requests from websites to verify your identity with a digital ID. This is a reading of its web-presentment service name, not a tested result.",
+   "Probably website requests to verify your identity with a digital ID, judging by its web-presentment service name, not a test."
+  ]
+ ]
+}

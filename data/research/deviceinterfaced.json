@@ -1,0 +1,112 @@
+{
+ "slug": "deviceinterfaced",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Gives Apple's restore software access to the low-level Debug USB interface of a connected iPhone, iPad or Mac in DFU mode.",
+ "summary_basis": "reported",
+ "role": "Developers of open source restore tools report that Apple's MobileDevice framework restores newer devices through this daemon. It holds the private entitlement com.apple.private.debug-usb.access, which they say is required to open the Debug USB interface, even for root. Tools can ask the daemon to list a device and to load and boot restore images. A developer of idevicerestore says it runs as root.",
+ "features": [
+  "Restoring an iPhone or iPad from DFU mode",
+  "Reviving or restoring a Mac from DFU mode"
+ ],
+ "busy": [
+  {
+   "trigger": "An iPhone or iPad in DFU mode is connected by USB. The daemon detects it and takes exclusive hold of its USB interface.",
+   "basis": "reported",
+   "source_url": "https://developer.apple.com/forums/thread/805284"
+  },
+  {
+   "trigger": "A device in DFU mode disconnects and reconnects during a restore. The daemon can claim the USB interface before a third-party restore tool does.",
+   "basis": "reported",
+   "source_url": "https://github.com/libimobiledevice/idevicerestore/pull/795"
+  },
+  {
+   "trigger": "Several restores run at the same time, with more than one program sending requests to the daemon.",
+   "basis": "reported",
+   "source_url": "https://github.com/fcjr/restorekit/pull/104"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If a third-party restore tool fails on a device in DFU mode, let only one program talk to that device at a time, then retry. The daemon rejects a request while it handles another client's request.",
+   "risk": "A restore erases the device. Do not close a program that is in the middle of a restore.",
+   "basis": "reported",
+   "source_url": "https://github.com/fcjr/restorekit/pull/104"
+  },
+  {
+   "step": "If you use pymobiledevice3 to restore a device with an A16 or later chip from DFU mode, use version 11.48.0 or later. It works through this daemon.",
+   "risk": "It is a third-party tool that Apple does not support, and a restore erases the device.",
+   "basis": "reported",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/releases/tag/v11.48.0"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Restores from DFU mode of devices that use the Debug USB interface would probably fail, because Apple's MobileDevice framework is reported to restore them through this daemon.",
+   "basis": "inferred",
+   "source_url": "https://github.com/doronz88/pymobiledevice3/pull/2144"
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/fcjr/restorekit/pull/104",
+   "title": "macOS: let one process at a time talk to a Debug USB device",
+   "site": "GitHub",
+   "date": "2026-12-07",
+   "adds": "Explains why parallel restores fail and how one tool takes turns, with tests on macOS 27.3.",
+   "quote": "On macOS, `deviceinterfaced` rejects requests to a KIS device while another client's request is being handled.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/fcjr/restorekit/pull/108",
+   "title": "Retry brief KIS identity read failures on macOS",
+   "site": "GitHub",
+   "date": "2026-12-15",
+   "adds": "Shows how a failed read through the daemon can hide an attached Mac, with measured results.",
+   "quote": "A failed GET_INFO from deviceinterfaced can suppress the only device-add event for an attached Mac.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/pull/2144",
+   "title": "irecv: Restore A16-or-later devices from DFU mode (KIS), and an easier DFU guide",
+   "site": "GitHub",
+   "date": "2026-10-29",
+   "adds": "Describes the daemon's place in the restore path and a completed iPhone restore through it.",
+   "quote": "iBSS and iBEC through deviceinterfaced, Recovery, restore ramdisk, final status 0",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://developer.apple.com/forums/thread/805284",
+   "title": "iPhone/iPad DFU and Apple deviceinterfaced process",
+   "site": "Apple Developer Forums",
+   "date": null,
+   "adds": "A developer reports that the daemon claims an iPhone 15 in DFU mode. Apple's reply offers no support.",
+   "quote": "iPhone/iPad DFU and Apple deviceinterfaced process",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

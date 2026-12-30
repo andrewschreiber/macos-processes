@@ -1,0 +1,13 @@
+{
+ "slug": "messagesairlockservice",
+ "pairs": [
+  [
+   "Probably a locked-down helper for Messages that decodes untrusted audio, image or video content away from the main app, as part of Apple's BlastDoor protection.",
+   "Probably a locked-down Messages helper that decodes untrusted audio, images or video outside the main app, under Apple's BlastDoor protection."
+  ],
+  [
+   "It is an XPC service inside Apple's private MessagesBlastDoorSupport framework, and it links the BlastDoor framework. Apple says BlastDoor isolates, parses, transcodes and validates untrusted data arriving in Messages, to help prevent attacks that need no user interaction. This service's media frameworks and AMR audio entitlement suggest that it handles media. Its entitlements also point to a hardened memory heap, an embedded sandbox profile, and disabled PDF and in-memory font handling. No source found describes this exact process.",
+   "This XPC service in Apple's private MessagesBlastDoorSupport framework links BlastDoor, which Apple says isolates, parses, transcodes and validates untrusted Messages data to help prevent attacks needing no user interaction. Its media frameworks and AMR audio entitlement suggest media handling, and other entitlements point to a hardened memory heap, an embedded sandbox profile, and disabled PDF and in-memory font handling, but no source found describes this exact process."
+  ]
+ ]
+}

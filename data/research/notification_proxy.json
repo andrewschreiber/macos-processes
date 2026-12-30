@@ -1,0 +1,60 @@
+{
+ "slug": "notification_proxy",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Lets a remote Mac that is paired with this Mac read and post system notifications here. These are notify(3) messages between programs, not the banners in Notification Center.",
+ "summary_basis": "documented",
+ "role": "launchd starts it when a trusted remote Mac asks to connect to the service. Trust requires that this Mac has explicitly paired with the remote Mac. A trusted Mac can also read and write the 64-bit state value that the notify server keeps for a notification name. While this Mac is still in setup, an untrusted remote Mac can also read and write notifications, but it gets no access to state values.",
+ "features": [],
+ "busy": [
+  {
+   "trigger": "A trusted remote Mac requests a connection to the service, which makes launchd start the daemon.",
+   "basis": "documented",
+   "source_url": null
+  }
+ ],
+ "normal": "Per its man page, it starts when a trusted remote Mac requests a connection. During device setup, an untrusted remote Mac can use it too. After setup, trust is required.",
+ "fixes": [],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "A paired remote Mac probably cannot observe or post notifications on this Mac, or read and write their state values, through this service.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "It serves connections from a remote Mac over RemoteXPC or the lockdown transport. On-demand reads of a single state value work only over RemoteXPC, because the lockdown transport has no reply channel.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://libimobiledevice.org/docs/libimobiledevice/latest/notification__proxy_8h.html",
+   "title": "libimobiledevice: notification_proxy.h File Reference",
+   "site": "libimobiledevice.org",
+   "date": null,
+   "adds": "Shows the client calls for the service of the same name on iOS devices. It does not cover the Mac daemon.",
+   "quote": "Service identifier passed to lockdownd_start_service() to start the notification proxy service.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md",
+   "title": "RemoteXPC notes from pymobiledevice3",
+   "site": "github.com",
+   "date": null,
+   "adds": "Lists trusted and insecure notification proxy services in RemoteXPC handshakes from iOS 17 and 18 betas, not from a Mac.",
+   "quote": "com.apple.mobile.notification_proxy.remote",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

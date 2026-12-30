@@ -1,0 +1,77 @@
+{
+ "slug": "appssodaemon",
+ "pairs": [
+  [
+   "Background daemon for Platform SSO, which ties Mac login to an organization's identity provider. Microsoft names it as one of two system processes that update the Platform SSO device configuration.",
+   "Daemon for Platform SSO, which ties Mac login to an organization's identity provider; Microsoft says it updates the device configuration."
+  ],
+  [
+   "It runs as root from the launchd job com.apple.AppSSODaemon and offers the Mach services com.apple.PlatformSSO.daemon-xpc and com.apple.AppSSO.ddm-configuration-xpc. The second name suggests that it also handles declarative device management configuration. Its entitlements cover FileVault, secure tokens, bootstrap tokens, smart cards and Open Directory, so it probably does the privileged part of Platform SSO. A related process, AppSSOAgent, also updates the device configuration.",
+   "It runs as root from the launchd job com.apple.AppSSODaemon and offers the Mach services com.apple.PlatformSSO.daemon-xpc and com.apple.AppSSO.ddm-configuration-xpc, whose name suggests that it also handles declarative device management configuration. Its entitlements cover FileVault, secure tokens, bootstrap tokens, smart cards and Open Directory, so it probably does the privileged part of Platform SSO."
+  ],
+  [
+   "On a managed Mac, repeated and unexpected Platform SSO registration prompts are a sign of trouble. With the known macOS 15 fault, sysdiagnose logs contain \"Error deserializing device config.\" The command app-sso platform -s shows the current Platform SSO state.",
+   "On a managed Mac, repeated, unexpected registration prompts are a sign of trouble. With the macOS 15 fault, sysdiagnose logs contain \"Error deserializing device config.\" To see the current state, run app-sso platform -s."
+  ],
+  [
+   "It has the network client entitlement, but no source found lists its own connections. Apple says Platform SSO must reach the identity provider before FileVault unlock for some features, without a VPN, network relay or 802.1X.",
+   "It has the network client entitlement, but no source found lists its connections. Apple says some features need the identity provider to be reachable before FileVault unlock, without a VPN, network relay or 802.1X."
+  ],
+  [
+   "For repeated registration prompts on macOS 15.0 to 15.2, update to macOS 15.3 or later. Microsoft says Apple confirmed that the fix is in 15.3.",
+   "For repeated registration prompts on macOS 15.0 to 15.2, update to macOS 15.3 or later."
+  ],
+  [
+   "An update needs a restart. Microsoft tells users who still see the prompts on 15.3 or later to send logs to Apple.",
+   "Needs a restart. If prompts persist on 15.3 or later, Microsoft says to send logs to Apple."
+  ],
+  [
+   "The user goes through device registration again and needs working organization credentials.",
+   "The user must register the device again with working organization credentials."
+  ],
+  [
+   "For sign-in errors after wake or unlock with Microsoft Entra on macOS 14 or later, admins can turn on Use Shared Device Keys in the Platform SSO profile.",
+   "For Microsoft Entra sign-in errors after wake or unlock on macOS 14 or later, admins can turn on Use Shared Device Keys in the Platform SSO profile."
+  ],
+  [
+   "The change triggers a new registration. On Macs bound to Active Directory it can block first-time AD sign-in and mobile account creation.",
+   "Triggers a new registration. On Macs bound to Active Directory, it can block first-time AD sign-in and mobile account creation."
+  ],
+  [
+   "To collect evidence, run sudo log config --mode \"level:debug,persist:debug\" --subsystem \"com.apple.AppSSO\", reproduce the fault, then run sudo sysdiagnose.",
+   "To collect logs, run sudo log config --mode \"level:debug,persist:debug\" --subsystem \"com.apple.AppSSO\", reproduce the fault, then run sudo sysdiagnose."
+  ],
+  [
+   "Debug logging stays on until you run sudo log config --reset --subsystem \"com.apple.AppSSO\". A sysdiagnose archive can hold private data.",
+   "Debug logging stays on until you run sudo log config --reset --subsystem \"com.apple.AppSSO\". The archive can hold private data."
+  ],
+  [
+   "Platform SSO functions would probably fail, such as registration, password sync with the identity provider, and login policies.",
+   "Platform SSO registration, password sync with the identity provider, and login policies would probably fail."
+  ],
+  [
+   "Dictionary that configures Platform SSO. It requires the payload Type to be Redirect.",
+   "Configures Platform SSO. Requires the payload Type to be Redirect."
+  ],
+  [
+   "If true, the system uses the same signing and encryption keys for all users. Only supported on the device channel. The default is false.",
+   "If true, all users share the same signing and encryption keys. Device channel only. The default is false."
+  ],
+  [
+   "Sets the policy for Platform SSO at the login window, such as AttemptAuthentication or RequireAuthentication. Needs macOS 15 or later.",
+   "Sets the login window policy, such as AttemptAuthentication or RequireAuthentication. Needs macOS 15 or later."
+  ],
+  [
+   "Full error text for the corrupted configuration, hosts to exempt from TLS inspection, and log collection steps.",
+   "Full error text, hosts to exempt from TLS inspection, and log collection steps."
+  ],
+  [
+   "Shows log lines from the daemon and the agent during Platform SSO, with Intune setup steps.",
+   "Daemon and agent log lines during Platform SSO, with Intune setup steps."
+  ],
+  [
+   "Platform SSO checks for admins who use Workspace ONE UEM, including profile and compliance logs.",
+   "Platform SSO checks for Workspace ONE UEM admins, including profile and compliance logs."
+  ]
+ ]
+}

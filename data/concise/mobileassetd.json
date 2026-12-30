@@ -1,0 +1,81 @@
+{
+ "slug": "mobileassetd",
+ "pairs": [
+  [
+   "Downloads and manages the system assets that macOS gets separately, such as Siri voices, Apple Intelligence models and other feature components. It also takes part in macOS updates.",
+   "Downloads and manages assets delivered separately from macOS, such as Siri voices and Apple Intelligence models, and takes part in macOS updates."
+  ],
+  [
+   "An Apple engineer says it is basically just handling the requests it gets, so other parts of macOS decide what is needed. During a macOS update, softwareupdated waits while mobileassetd works out which assets also need updating. It runs as root and launchd keeps it alive, so seeing it at all times is expected. Its launchd job also registers services for push notifications and cache deletion.",
+   "An Apple engineer says it basically just handles requests, so other parts of macOS decide what is needed. It runs as root, launchd keeps it alive, and its job also registers services for push notifications and cache deletion."
+  ],
+  [
+   "Downloads around a macOS update or on a new system fit its job. An idle mobileassetd does not by itself show that a download failed, according to one user's diagnosis on macOS 27.0.1.",
+   "Downloads around a macOS update or on a new system. One user's diagnosis on macOS 27.0.1 says an idle mobileassetd does not by itself show a failed download."
+  ],
+  [
+   "A log study from January 2023 shows it fetching an asset catalog from mesu.apple.com. Apple lists that host for software update catalogs, on TCP ports 443 and 80.",
+   "A January 2023 log study shows it fetching an asset catalog from mesu.apple.com, which Apple lists for software update catalogs on TCP ports 443 and 80."
+  ],
+  [
+   "A macOS update. It downloads asset catalogs and works out which of a long list of assets need updating.",
+   "A macOS update, when it downloads catalogs and checks a long list of assets."
+  ],
+  [
+   "A newly built virtual machine that is still downloading system assets, for example Siri text-to-speech.",
+   "A new virtual machine still downloading assets, for example Siri text-to-speech."
+  ],
+  [
+   "First boot of a new iOS Simulator device. The simulator's own copy downloaded about 1 GB of Siri and speech assets in a December 2026 test.",
+   "First boot of a new iOS Simulator device, whose own copy downloaded about 1 GB of Siri and speech assets in a December 2026 test."
+  ],
+  [
+   "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove it in System Settings > General > Device Management, then restart. One user needed both steps to finish updating to 27.3.",
+   "If a macOS update stalls and a profile blocks Apple Intelligence model downloads, remove it in System Settings > General > Device Management, then restart. One user needed both steps to update to 27.3."
+  ],
+  [
+   "The blocked models download again and take up disk space. On a managed Mac, ask the administrator before removing a profile.",
+   "Blocked models download again and use disk space. On a managed Mac, ask the administrator first."
+  ],
+  [
+   "For virtual machine images, let download activity settle before you save the image. An Apple engineer says there is no central way to make sure everything is downloaded.",
+   "Let downloads settle before saving a virtual machine image. An Apple engineer says there is no central way to ensure everything is downloaded."
+  ],
+  [
+   "Image builds take longer, and later boots can still download new assets.",
+   "Slower image builds; later boots can still download new assets."
+  ],
+  [
+   "Siri voices, Apple Intelligence models and other separately delivered assets would probably not download or update.",
+   "Siri voices, Apple Intelligence models and similar assets would probably not download or update."
+  ],
+  [
+   "Downloaded assets, in one folder per asset type, for example com_apple_MobileAsset_UAF_Siri_TextToSpeech.",
+   "Downloaded assets, one folder per type, for example com_apple_MobileAsset_UAF_Siri_TextToSpeech."
+  ],
+  [
+   "Where the main macOS update was saved during download on macOS 26.",
+   "Held the main macOS update during download on macOS 26."
+  ],
+  [
+   "An Apple engineer answers whether a VM image build can wait for its downloads to finish.",
+   "An Apple engineer on whether a VM image build can wait for downloads to finish."
+  ],
+  [
+   "Log evidence of how blocked model downloads stalled an update, and what cleared it.",
+   "Log evidence of blocked model downloads stalling an update, and the fix."
+  ],
+  [
+   "Follows the log through an update and shows where the asset check fits.",
+   "Follows an update's log and shows where the asset check fits."
+  ],
+  [
+   "Uses log entries to trace a catalog download back to a Quick Look request.",
+   "Traces a catalog download in the log to a Quick Look request."
+  ],
+  [
+   "Measures asset downloads, boot time and CPU in the iOS Simulator with its copy stopped and running.",
+   "Measures iOS Simulator asset downloads, boot time and CPU with its copy stopped and running."
+  ]
+ ]
+}

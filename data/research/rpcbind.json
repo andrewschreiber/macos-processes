@@ -1,0 +1,79 @@
+{
+ "slug": "rpcbind",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Tells network clients which port an RPC service is listening on. NFS file sharing uses this kind of lookup. It is the replacement for the older portmap program.",
+ "summary_basis": "documented",
+ "role": "When an RPC server starts, it registers its program numbers and its address with rpcbind. A client asks rpcbind for that address before it makes its call. launchd starts rpcbind when the first server tries to register, and it cannot be run from the command line. It supports versions 2, 3 and 4 of the protocol; the newer two are needed for IPv6.",
+ "features": [
+  "NFS file sharing (nfsd)",
+  "ONC RPC services",
+  "rpcinfo command"
+ ],
+ "busy": [],
+ "normal": "The man page says launchd starts rpcbind when the first RPC server tries to register. If it is running, look for an RPC service on the Mac, such as the NFS server.",
+ "fixes": [
+  {
+   "step": "If rpcbind crashed or restarted, restart the RPC servers that depend on it so that they register again.",
+   "risk": "Clients lose access to those services while they restart.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html"
+  },
+  {
+   "step": "If you did not mean to share files over NFS, check /etc/exports and run: sudo nfsd status. To turn the NFS server off, run: sudo nfsd disable.",
+   "risk": "Other computers can no longer mount NFS shares from this Mac. Other RPC services can still use rpcbind.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/nfsd.8.html"
+  }
+ ],
+ "setting": "No switch for rpcbind itself was found. For the NFS server, which registers with it: sudo nfsd disable. Other RPC services can still start rpcbind.",
+ "breaks": [
+  {
+   "what": "RPC calls to services on this Mac. The man page says rpcbind must be running on the server for them to work.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html"
+  },
+  {
+   "what": "RPC servers that had already registered. If rpcbind crashes, all of them must be restarted.",
+   "basis": "documented",
+   "source_url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html"
+  },
+  {
+   "what": "Probably mounts of this Mac's NFS shares, because the NFS mount service listens on a port that clients look up through the port mapper.",
+   "basis": "inferred",
+   "source_url": "https://keith.github.io/xcode-man-pages/nfsd.8.html"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/LaunchDaemons/com.apple.rpcbind.plist",
+   "note": "launchd job file. The man page says options such as -h and -v belong here.",
+   "source_url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html"
+  },
+  {
+   "path": "/usr/share/sandbox/rpcbind.sb",
+   "note": "Sandbox profile for rpcbind.",
+   "source_url": "https://keith.github.io/xcode-man-pages/rpcbind.8.html"
+  }
+ ],
+ "network": "Answers lookups from RPC clients. The port mapper service uses port 111 on TCP and UDP. Without the -h option it accepts UDP requests on all addresses of the Mac. Access can be limited by IP address through hosts_access rules.",
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://keith.github.io/xcode-man-pages/nfsd.8.html",
+   "title": "nfsd(8) System Manager's Manual",
+   "site": "keith.github.io",
+   "date": null,
+   "adds": "Shows how the macOS NFS server registers with the port mapper, and how to enable, disable or re-register it.",
+   "quote": "This option can be used to re-register the NFS services if the portmap server is restarted.",
+   "about": 0,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

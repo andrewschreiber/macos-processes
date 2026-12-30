@@ -1,0 +1,53 @@
+{
+ "slug": "commerce",
+ "pairs": [
+  [
+   "Handles purchases and store account work for the App Store and Apple's music and book stores. It is a background agent in Apple's private CommerceKit framework.",
+   "Background agent in Apple's private CommerceKit framework that handles purchases and store accounts for the App Store, music and books."
+  ],
+  [
+   "It runs as the logged-in user and answers requests on the Mach service com.apple.commerce. Its entitlements cover Apple accounts, Apple Media Services, push notifications and store cookies. It also links the LocalAuthentication and AskPermission frameworks, which suggests a part in purchase approval. Apple publishes no man page for it.",
+   "It runs as the logged-in user, answers on the Mach service com.apple.commerce, and has entitlements for Apple accounts, Apple Media Services, push notifications and store cookies. It links LocalAuthentication and AskPermission, which suggests a part in purchase approval; Apple publishes no man page."
+  ],
+  [
+   "It typically uses little CPU, with some activity when the App Store is open. In the 2020 reports, the sign of trouble was accountsd staying very busy and calming down only while commerce was stopped.",
+   "It typically uses little CPU. In the 2020 reports, accountsd stayed very busy and calmed down only while commerce was stopped."
+  ],
+  [
+   "Probably connects to Apple's store and account servers, and to Apple's push notification service. This is inferred from its entitlements and frameworks. No source found lists its hosts.",
+   "Probably connects to Apple's store, account and push notification servers, inferred from its entitlements and frameworks. No source found lists its hosts."
+  ],
+  [
+   "Opening the App Store causes a bit of activity.",
+   "Opening the App Store causes some activity."
+  ],
+  [
+   "In 2020, a user on macOS 10.15.7 saw commerce and accountsd busy together, with accountsd above 400% CPU. Another reported the same on 10.15.6. No cause was confirmed.",
+   "In 2020, a user on macOS 10.15.7 saw commerce busy with accountsd, which exceeded 400% CPU; another reported the same on 10.15.6. No cause was confirmed."
+  ],
+  [
+   "If accountsd is very busy at the same time, force quit commerce in Activity Monitor and see whether accountsd calms down. This is a test, not a cure.",
+   "If accountsd is also very busy, force quit commerce in Activity Monitor and see whether accountsd calms down. This is a test, not a cure."
+  ],
+  [
+   "It starts again by itself, and one user saw the problem return within minutes. It may interrupt a purchase in progress.",
+   "It restarts by itself; one user saw the problem return within minutes. May interrupt a purchase."
+  ],
+  [
+   "Remove the Apple Account and other internet accounts from the Mac, then watch whether the load stops. One user said it had been quiet since.",
+   "Remove the Apple Account and other internet accounts, then watch whether the load stops. One user said it had been quiet since."
+  ],
+  [
+   "Plain explanation of the process and its place in CommerceKit.",
+   "Plain explanation of the process and CommerceKit."
+  ],
+  [
+   "Three users describe the 2020 accountsd and commerce load problem and what they tried. At least two used non-Apple computers.",
+   "Three users describe the 2020 load problem and what they tried; at least two used non-Apple computers."
+  ],
+  [
+   "Collects many workarounds for the accountsd problem. Some delete local mail or keychain data, so back up first.",
+   "Many workarounds for the accountsd problem. Some delete local mail or keychain data, so back up first."
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "sensingpredictd",
+ "pairs": [
+  [
+   "Probably a background helper that makes predictions from sensor data involving Bluetooth audio accessories. Apple does not document it, and its exact job is not known.",
+   "Probably makes predictions from sensor data involving Bluetooth audio accessories. Apple does not document it, and its exact job is unknown."
+  ],
+  [
+   "It is a launchd agent that runs as the logged-in user and offers the Mach service com.apple.SensingPredict to other processes. It links Apple's AudioAccessoryServices and MobileBluetooth frameworks, which suggests a tie to Bluetooth audio accessories. Its main code is probably in the SensingPredictDaemon framework. Two web searches found no page that names it, so what it predicts and which feature uses it are not known.",
+   "This launchd agent runs as the logged-in user, offers the Mach service com.apple.SensingPredict, and links Apple's AudioAccessoryServices and MobileBluetooth frameworks. Its main code is probably in the SensingPredictDaemon framework; two web searches found no page that names it."
+  ]
+ ]
+}

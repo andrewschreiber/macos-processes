@@ -1,0 +1,17 @@
+{
+ "slug": "installerdiagd",
+ "pairs": [
+  [
+   "Probably the background helper of Apple's private InstallerDiagnostics framework, which appears to support diagnostics for macOS installs and upgrades. Apple does not document it.",
+   "Probably the background helper of Apple's private, undocumented InstallerDiagnostics framework, which appears to support diagnostics for macOS installs and upgrades."
+  ],
+  [
+   "launchd defines it as a system daemon that runs as root and offers one Mach service, com.apple.InstallerDiagnostics.installerdiagd. That setup lets other processes call it on request. A macOS 11.3 beta install log shows Apple's OSInstaller process writing an InstallerDiagnostics message about looking for a prior build. That ties the framework to macOS installs, but no source found explains what the daemon itself does.",
+   "launchd defines it as a system daemon that runs as root and offers one Mach service, com.apple.InstallerDiagnostics.installerdiagd, so other processes can call it on request. In a macOS 11.3 beta install log, Apple's OSInstaller process writes an InstallerDiagnostics message about looking for a prior build, but no source found explains what the daemon itself does."
+  ],
+  [
+   "It has existed since at least macOS Sierra (10.12). A heise.de list of Sierra processes from June 2017 has it at the same path.",
+   "It has existed since at least macOS Sierra (10.12): a June 2017 heise.de process list has it at the same path."
+  ]
+ ]
+}

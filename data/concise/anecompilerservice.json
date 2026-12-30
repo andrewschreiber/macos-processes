@@ -1,0 +1,81 @@
+{
+ "slug": "anecompilerservice",
+ "pairs": [
+  [
+   "Compiles machine learning models into a form the Apple Neural Engine can run. It works when an app loads a model that has no cached compiled copy.",
+   "Compiles machine learning models for the Apple Neural Engine when an app loads one that has no cached compiled copy."
+  ],
+  [
+   "It is an XPC service inside Apple's private AppleNeuralEngine framework, and it links the ANECompiler framework. Published security research describes it as the compiler service that the aned daemon calls. Apple describes the wider step as device specialization: Core ML splits a model between compute devices, compiles each part for its device, and caches the result for later loads. The app that loads the model is the real source of the work, even though the CPU time shows under this process.",
+   "This XPC service in Apple's private AppleNeuralEngine framework links the ANECompiler framework and, per published security research, is called by the aned daemon. Core ML splits a model between compute devices and compiles each part for its device, which Apple calls device specialization; the work comes from the app that loads the model, though the CPU time shows here."
+  ],
+  [
+   "A burst of work at the first load of a model is expected, and later loads should come from the cache. The same long wait at every launch of one app points to a failed compile or a lost cache.",
+   "A burst of work at a model's first load is expected. The same long wait at every launch of one app points to a failed compile or a lost cache."
+  ],
+  [
+   "An app loads a Core ML model for the first time, or with a new configuration, so no compiled copy is in the cache.",
+   "An app loads a Core ML model for the first time or with a new configuration."
+  ],
+  [
+   "The system deleted the cached copy because of low disk space, a system update, or a changed model. The next load compiles again.",
+   "The system deleted the cached copy because of low disk space, a system update, or a changed model."
+  ],
+  [
+   "Find the app that is loading a model. If it lets you choose the compute device, try GPU instead of Neural Engine. Developers in this thread use that workaround in their own apps.",
+   "Find the app that is loading a model and, if it allows, choose GPU instead of Neural Engine, a workaround developers in this thread use in their own apps."
+  ],
+  [
+   "Free up disk space if the compile returns again and again. The system deletes the compiled model cache when space runs short.",
+   "If the compile keeps returning, free up disk space, because the system deletes the model cache when space runs short."
+  ],
+  [
+   "None from the free space itself. The next load still has to compile once.",
+   "None, but the next load still has to compile once."
+  ],
+  [
+   "In a Whisper app on an M6 Mac, choose openai_whisper-large-v3-v20240930 instead of its turbo variant, as the maintainer suggests.",
+   "In a Whisper app on an M6 Mac, choose openai_whisper-large-v3-v20240930 over its turbo variant, as the maintainer suggests."
+  ],
+  [
+   "The app must offer that model, and it means a new download. The maintainer says one optimization is off in it.",
+   "The app must offer it; needs a new download, and the maintainer says one optimization is off."
+  ],
+  [
+   "The running compile is cut short. Users report that the hang can return on the next run.",
+   "Cuts the compile short; users report that the hang can return on the next run."
+  ],
+  [
+   "Models without a cached compiled copy probably cannot be prepared for the Neural Engine. Apps may wait, fail, or use the CPU or GPU.",
+   "Models without a cached copy probably cannot be prepared for the Neural Engine, so apps may wait, fail, or use the CPU or GPU."
+  ],
+  [
+   "When the compiler refuses a model, Core ML can silently run that model on the CPU instead of the Neural Engine.",
+   "When the compiler refuses a model, Core ML can silently run it on the CPU instead."
+  ],
+  [
+   "One report saw the compiler's temporary swap files here. They are unlinked at once, so only the falling free space shows.",
+   "One report saw the compiler's temporary swap files here, unlinked at once, so only the falling free space shows."
+  ],
+  [
+   "Compiled Core ML model cache of one app, as seen with TypeWhisper. macOS can purge it, which leads to a new compile.",
+   "One app's compiled Core ML model cache, as seen with TypeWhisper; macOS can purge it, which leads to a new compile."
+  ],
+  [
+   "Measurements of a runaway compile on M6 that fills the disk, with a proposed cause and a model to use instead.",
+   "Measures a runaway compile on M6 that fills the disk, with a proposed cause and an alternative model."
+  ],
+  [
+   "Load timings, M6 Mac results, and a reply from an Apple engineer about improvement in iOS 27.2 Beta 4.",
+   "Load timings, M6 Mac results, and an Apple engineer's reply about improvement in iOS 27.2 Beta 4."
+  ],
+  [
+   "Shows how to watch the compiler's log and which model pattern makes it fail on an M2 Pro.",
+   "How to watch the compiler's log, and which model pattern makes it fail on an M2 Pro."
+  ],
+  [
+   "Many users compare wait times and the results of a force quit during Whisper model conversion.",
+   "Many users compare wait times and force quit results during Whisper model conversion."
+  ]
+ ]
+}

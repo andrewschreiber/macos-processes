@@ -1,0 +1,115 @@
+{
+ "slug": "usereventagent",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Loads Apple's system plugins that watch for high-level system events which launchd cannot monitor directly.",
+ "summary_basis": "documented",
+ "role": "The process is a host, so the work it does depends on the plugin that is active. Separate launchd jobs run it as root for the system and as the logged-in user for the desktop session, so several copies are expected. In macOS Sierra logs, its com.apple.cts component received instructions from Duet Activity Scheduler and started scheduled work such as Time Machine backups. Its launchd jobs still register the com.apple.xpc.activity services.",
+ "features": [
+  "Time Machine automatic backups",
+  "Scheduled background activities",
+  "Bluetooth",
+  "Bonjour",
+  "Time zone"
+ ],
+ "busy": [
+  {
+   "trigger": "One of its plugins misbehaves. The plugins cover many functions, so the load can have many different causes, including recently added hardware or software.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/338994/what-is-usereventagent-and-why-is-it-running-on-my-mac/"
+  },
+  {
+   "trigger": "Historical, macOS High Sierra in December 2017: some users saw very high CPU and memory use along with the log message \"Month 13 is out of bounds\".",
+   "basis": "reported",
+   "source_url": "https://mjtsai.com/blog/2017/12/06/month-13-is-out-of-bounds/"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "If high use continues, disconnect hardware or turn off software that you added recently, one item at a time. If the load stops, look for an update to that item.",
+   "risk": "You lose the functions of that device or app while it is off.",
+   "basis": "reported",
+   "source_url": "https://www.howtogeek.com/338994/what-is-usereventagent-and-why-is-it-running-on-my-mac/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Handling of the system events that launchd cannot monitor directly and leaves to the plugins.",
+   "basis": "inferred",
+   "source_url": null
+  },
+  {
+   "what": "Probably the scheduled background activities that it starts, such as automatic Time Machine backups. This is based on macOS Sierra logs.",
+   "basis": "inferred",
+   "source_url": "https://eclecticlight.co/2017/02/14/how-time-machine-backups-are-launched-in-sierra/"
+  }
+ ],
+ "files": [
+  {
+   "path": "/System/Library/UserEventPlugins",
+   "note": "The folder of system-provided plugins that it loads. The man page lists it.",
+   "source_url": "https://www.unix.com/man_page/mojave/8/usereventagent/"
+  }
+ ],
+ "network": null,
+ "mdm": [],
+ "history": "It was already present in Mac OS X 10.5 Leopard. A 2008 Macworld column covers it being shown as not responding in Activity Monitor.",
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://eclecticlight.co/2017/02/14/how-time-machine-backups-are-launched-in-sierra/",
+   "title": "How Time Machine backups are launched in Sierra",
+   "site": "eclecticlight.co",
+   "date": "2017-02-14",
+   "adds": "Log excerpts show the process receiving a scheduler request and starting a Time Machine backup.",
+   "quote": "UserEventAgent: (com.apple.cts) [com.apple.xpc.activity.All] DAS told us to run com.apple.backupd-auto",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 0,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.howtogeek.com/338994/what-is-usereventagent-and-why-is-it-running-on-my-mac/",
+   "title": "What Is UserEventAgent, and Why Is It Running on My Mac?",
+   "site": "How-To Geek",
+   "date": "2018-01-17",
+   "adds": "Plain explanation of the plugins and how to narrow down heavy resource use.",
+   "quote": "There are a lot of potential reasons for UserEventPlugins to start using up a great deal of system resources.",
+   "about": 2,
+   "evidence": 0,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 1
+  },
+  {
+   "url": "https://mjtsai.com/blog/2017/12/06/month-13-is-out-of-bounds/",
+   "title": "Month 13 Is Out of Bounds",
+   "site": "mjtsai.com",
+   "date": "2017-12-06",
+   "adds": "Collects reports on the High Sierra date bug, with conflicting accounts of which update fixed it.",
+   "quote": "I'm getting this and it is causing UserEventAgent to consume all my cpu and RAM.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://www.macworld.com/article/191221/0627bugsnfixes.html",
+   "title": "UserEventAgent not responding?",
+   "site": "Macworld",
+   "date": "2008-06-27",
+   "adds": "Explains a false \"not responding\" alarm in Leopard that an audio app triggered.",
+   "quote": "UserEventAgent not responding?",
+   "about": 2,
+   "evidence": 1,
+   "resolution": 2,
+   "version": 0,
+   "new_information": 1
+  }
+ ]
+}

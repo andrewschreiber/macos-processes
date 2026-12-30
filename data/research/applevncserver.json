@@ -1,0 +1,43 @@
+{
+ "slug": "applevncserver",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Listens for VNC connections from clients. Its man page ties it to screen sharing requests that other people send to your Apple Account.",
+ "summary_basis": "documented",
+ "role": "The man page says not to run it directly. It says to sign in to iCloud, so that others can ask to share your screen by entering your Apple Account in the Screen Sharing app. The launchd job com.apple.screensharing.MessagesAgent runs it as the logged-in user. Its entitlements cover screen capture without a prompt, screen control, Apple's identity service, push connections and video conferencing.",
+ "features": [
+  "Screen Sharing app",
+  "Screen sharing requests through an Apple Account"
+ ],
+ "busy": [
+  {
+   "trigger": "An active screen sharing session. A 2008 Apple Community thread reports 90 to 100 percent processor use while a screen was shared. This is an old report and may not apply to current macOS.",
+   "basis": "reported",
+   "source_url": "https://discussions.apple.com/thread/1272891"
+  }
+ ],
+ "normal": null,
+ "fixes": [
+  {
+   "step": "For unwanted requests, open the Screen Sharing app's settings. Use \"Allow screen sharing requests from\" to accept only your contacts, or add specific Apple Accounts to the block list.",
+   "risk": "People outside your contacts, or on the block list, can no longer send you a request.",
+   "basis": "documented",
+   "source_url": "https://support.apple.com/guide/mac-help/share-the-screen-of-another-mac-mh14066/mac"
+  }
+ ],
+ "setting": "System Settings > General > Sharing > Screen Sharing. Apple says other computers cannot connect while it is off. No source found says whether the process itself then stops.",
+ "breaks": [
+  {
+   "what": "Probably screen sharing requests sent to your Apple Account, because the man page describes that use.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": "The man page says it listens for VNC connections from clients. Its entitlements allow incoming and outgoing connections, Apple push connections and use of Apple's identity service. No source found lists the ports or servers that this process uses.",
+ "mdm": [],
+ "history": "An Apple Community thread from 2008 already names the process. The man page in macOS 27.3 is dated November 2, 2016.",
+ "cves": [],
+ "attack": [],
+ "links": []
+}

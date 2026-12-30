@@ -1,0 +1,35 @@
+{
+ "slug": "logkextloadsd",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"logkextloadsd(8) mojave man page\" (2012-11-12) is about this process (score 2/2). Copy of Apple's man page from macOS Mojave, useful to compare with the current one. Quote: logkextloadsd -- logs information about the kexts that get loaded",
+   "url": "https://www.unix.com/man-page/mojave/8/LOGKEXTLOADSD/",
+   "verdict": "supported",
+   "why": "The page is the Mojave man page for logkextloadsd(8), dated Nov 12, 2012. It holds the quoted purpose line and says the command should not be run directly.",
+   "fix": null,
+   "risk": null,
+   "about": 2
+  },
+  {
+   "n": 2,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"OSX 10.10\" (null) is about this process (score 0/2). Shows that the job already existed in OS X 10.10, next to the other launchd jobs of that release. Quote: Logs information about the kexts that get loaded",
+   "url": "http://cirrusj.github.io/Yosemite-Stop-Launch/",
+   "verdict": "supported",
+   "why": "The page, titled OSX 10.10, lists the launchd jobs of that release. One row gives com.apple.logkextloadsd, /usr/libexec/logkextloadsd and the quoted description. It is only a mention.",
+   "fix": null,
+   "risk": null,
+   "about": 0
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

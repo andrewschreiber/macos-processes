@@ -1,0 +1,69 @@
+{
+ "slug": "securityagent",
+ "pairs": [
+  [
+   "Shows the macOS dialogs that ask for a user name and password when an app or system task needs authorization, and handles what the user enters.",
+   "Shows the macOS dialogs that ask for a user name and password for authorization, and handles what the user enters."
+  ],
+  [
+   "A dialog that asks for a user name and password when an app requests more privileges is its documented job. Developers report a different case on macOS 26: it takes keyboard focus while no window is visible.",
+   "Showing a password dialog when an app requests more privileges is its documented job. Developers report that on macOS 26 it takes keyboard focus while no window is visible."
+  ],
+  [
+   "An app or system task requests a right that needs the user to authenticate.",
+   "An app or system task requests a right that needs user authentication."
+  ],
+  [
+   "On managed Macs with a custom authorization plug-in, mdmclient requests the com.apple.ServiceManagement.daemons.modify right and starts the plug-in chain.",
+   "On managed Macs with a custom authorization plug-in, mdmclient requests com.apple.ServiceManagement.daemons.modify and starts the plug-in chain."
+  ],
+  [
+   "Do not just delete the plug-in. Authorization rules may still refer to it, and login or admin prompts could then fail.",
+   "Do not just delete the plug-in: authorization rules may still refer to it, and login or admin prompts could fail."
+  ],
+  [
+   "For admins who maintain a custom rule: one developer advises keeping is-root first in the rule list when needed, and expects this to help system processes.",
+   "For admins who maintain a custom rule: one developer advises keeping is-root first in the rule list when needed, expecting this to help system processes."
+  ],
+  [
+   "This can change who is authorized without a prompt. A wrong edit to the authorization database can weaken security or block authentication. Save the original rule and test first.",
+   "Can change who is authorized without a prompt; a wrong edit to the authorization database can weaken security or block authentication. Save the original rule and test first."
+  ],
+  [
+   "The thread does not confirm a fix. Authorization plug-ins can break with macOS updates, so test yours before a wide rollout.",
+   "The thread does not confirm a fix. macOS updates can break authorization plug-ins, so test yours before a wide rollout."
+  ],
+  [
+   "Authorization dialogs would not appear, so apps could not get privileges that need the user to authenticate.",
+   "Authorization dialogs would not appear, so apps could not get privileges that need user authentication."
+  ],
+  [
+   "Third-party authorization plug-ins that SecurityAgent hosts would probably not work.",
+   "Third-party authorization plug-ins it hosts would probably not work."
+  ],
+  [
+   "Install location for third-party authorization plug-ins. Changes here deserve review, because plug-ins can take part in login.",
+   "Holds third-party authorization plug-ins; review changes here, because plug-ins can take part in login."
+  ],
+  [
+   "Traces the focus problem through logs, with bug numbers, workarounds and replies from an Apple engineer.",
+   "Traces the focus problem through logs, with bug numbers, workarounds and Apple engineer replies."
+  ],
+  [
+   "Apple's explanation of why the password dialog runs in its own process.",
+   "Apple's explanation of why the dialog runs in its own process."
+  ],
+  [
+   "Old but official note on debugging plug-ins, and which process hosts them under which user.",
+   "Old but official note on debugging plug-ins and which process and user host them."
+  ],
+  [
+   "Covers a related keyboard focus regression in 26.4, with a bug number and a developer workaround from Apple.",
+   "Covers a related keyboard focus regression in 26.4, with a bug number and Apple's developer workaround."
+  ],
+  [
+   "Detection rule for defenders that watches the plug-in folder, with known legitimate exceptions.",
+   "Detection rule that watches the plug-in folder, with known legitimate exceptions."
+  ]
+ ]
+}

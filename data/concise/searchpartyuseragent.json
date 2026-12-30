@@ -1,0 +1,69 @@
+{
+ "slug": "searchpartyuseragent",
+ "pairs": [
+  [
+   "Probably the per-user half of Apple's Find My network on the Mac. It handles Find My server communication and item work for the logged-in user, alongside the system daemon searchpartyd.",
+   "Probably the per-user half of Apple's Find My network, handling server communication and item work alongside the system daemon searchpartyd."
+  ],
+  [
+   "One article based on a macOS 26.6 test Mac says a short burst after an update is expected, but constant high CPU for days is not normal.",
+   "One article based on a macOS 26.6 test Mac expects a short burst after an update, but not constant high CPU for days."
+  ],
+  [
+   "Researchers in 2021 documented HTTPS requests to gateway.icloud.com for submitting and fetching Find My location reports. They found that server communication on macOS is handled partly by this process. Its entitlements also cover Apple push notifications, CloudKit and Apple's identity messaging service (IDS).",
+   "Researchers in 2021 documented HTTPS requests to gateway.icloud.com for submitting and fetching Find My location reports, handled partly by this process on macOS. Its entitlements also cover Apple push notifications, CloudKit and Apple's identity messaging service (IDS)."
+  ],
+  [
+   "A one-time post-install task after a macOS update can cause a short burst of activity.",
+   "A one-time post-install task after a macOS update can cause a short burst."
+  ],
+  [
+   "Estimating locations for the owner's nearby accessories, seen on one test Mac as a task named OwnDevicePublish.",
+   "Estimating locations for the owner's nearby accessories, seen on one test Mac as the task OwnDevicePublish."
+  ],
+  [
+   "One user on Sequoia saw 100 percent CPU use with repeated \"Unable to create token NSXPCConnection\" errors in Console. Milder trouble began on Ventura. The cause was not found.",
+   "One user on Sequoia saw 100 percent CPU with repeated \"Unable to create token NSXPCConnection\" errors in Console, after milder trouble since Ventura. The cause was not found."
+  ],
+  [
+   "One user on macOS 13.0.1 reported memory use that kept growing to more than 4 GB.",
+   "One user on macOS 13.0.1 reported memory use growing to more than 4 GB."
+  ],
+  [
+   "In Console, filter for searchpartyuseragent and look for a repeating error, such as \"Unable to create token NSXPCConnection\". This may help tell an error loop from ordinary Find My work.",
+   "In Console, filter for searchpartyuseragent and look for a repeating error, such as \"Unable to create token NSXPCConnection\", which may help tell an error loop from ordinary work."
+  ],
+  [
+   "None to data. It only helps with diagnosis and does not stop the load.",
+   "None to data. Diagnosis only; does not stop the load."
+  ],
+  [
+   "iCloud features stop on this Mac while signed out, including Find My. That user did not keep this as a solution because they needed iCloud.",
+   "iCloud features, including Find My, stop on this Mac while signed out. That user needed iCloud, so did not keep this solution."
+  ],
+  [
+   "Probably Find My server communication for the logged-in user, which researchers found is moved from searchpartyd to this process on macOS.",
+   "Probably Find My server communication for the logged-in user."
+  ],
+  [
+   "Pairing, sharing and locating Find My items from this Mac, judging by the services that its launchd job registers.",
+   "Pairing, sharing and locating Find My items from this Mac, judging by its launchd services."
+  ],
+  [
+   "The launchd job that starts the agent in each user's login session.",
+   "The launchd job that starts the agent in each login session."
+  ],
+  [
+   "Find My data folder. It includes an OwnedBeacons folder with encrypted .record files. The path was reported in 2024 and may differ in newer versions.",
+   "Find My data folder, including an OwnedBeacons folder with encrypted .record files. The path was reported in 2024 and may differ in newer versions."
+  ],
+  [
+   "In the com.apple.applicationaccess payload. If false, the system disables Find My Device in the Find My app. macOS 10.15 and later. Apple does not say that it stops this process.",
+   "In the com.apple.applicationaccess payload, false disables Find My Device in the Find My app. macOS 10.15 and later. Apple does not say that it stops this process."
+  ],
+  [
+   "Technical study of Apple's offline finding: its keys, Bluetooth advertisements, servers, security and privacy.",
+   "Technical study of Apple's offline finding: keys, Bluetooth advertisements, servers, security and privacy."
+  ]
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "finder",
+ "pairs": [
+  [
+   "Finder is the Mac's file manager. It shows your files, folders, connected drives and servers in windows, and lets you open and organize them.",
+   "The Mac's file manager shows files, folders, connected drives and servers in windows, where you open and organize them."
+  ],
+  [
+   "Apple calls the Finder the home base for everything stored on the Mac, and says it is always open. It runs as the logged-in user, and its launchd job keeps it alive. Its sidebar leads to places such as Desktop, Documents, Downloads and iCloud Drive. Other software can add Finder Sync plugins that change its interface.",
+   "Apple says it is always open; it runs as the logged-in user, and its launchd job keeps it alive. Other software can change its interface with Finder Sync plugins."
+  ],
+  [
+   "High memory use after browsing many images can be normal. In a reply quoted by The Eclectic Light Company in 2023, Apple called it cached thumbnails, not a leak. Apple said the cache is purged after two or three days without use, and sooner under memory pressure.",
+   "High memory use after browsing many images can be normal. Apple, quoted by The Eclectic Light Company in 2023, called it cached thumbnails, not a leak, purged after two or three days without use, or sooner under memory pressure."
+  ],
+  [
+   "Users can connect to file servers on the local network or the internet with Connect to Server. On SMB shares, the Finder reads folder contents and metadata.",
+   "Connect to Server reaches file servers on the local network or the internet. On SMB shares, the Finder reads folder contents and metadata."
+  ],
+  [
+   "Memory grows when you select many images in Gallery view, or scroll large icons in Icon view. The Finder keeps thumbnails cached. Tested on macOS Sonoma.",
+   "Selecting many images in Gallery view or scrolling large icons in Icon view grows memory, as thumbnails stay cached. Tested on macOS Sonoma."
+  ],
+  [
+   "Opening folders on an SMB share. The Finder collects and compares metadata for the folder's contents to decide how to show them.",
+   "Opening folders on an SMB share, as the Finder collects and compares metadata to decide how to show the contents."
+  ],
+  [
+   "A forced quit may skip what an app does on a normal quit, such as saving changes.",
+   "May skip normal quit steps, such as saving changes."
+  ],
+  [
+   "If the Finder holds a lot of memory after image browsing, relaunch it from the Force Quit window. Closing the window did not free the memory in tests on Sonoma.",
+   "If memory stays high after image browsing, relaunch the Finder from the Force Quit window. Closing its window did not free the memory in tests on Sonoma."
+  ],
+  [
+   "You often lose your place when browsing a large collection of images.",
+   "You often lose your place in a large image collection."
+  ],
+  [
+   "For slow SMB folders, run: defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE. Then log out and log back in. Use FALSE to undo it.",
+   "For slow SMB folders, run: defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE. Then log out and back in. Use FALSE to undo it."
+  ],
+  [
+   "The Finder then uses only basic information and lists these folders in alphanumeric order. Saved folder views on the shares are not used.",
+   "These folders show only basic information in alphanumeric order, and saved folder views on the shares are not used."
+  ],
+  [
+   "If Finder settings seem damaged, move ~/Library/Preferences/com.apple.finder.plist to the Desktop, then restart the Mac. The advice dates from 2015.",
+   "If Finder settings seem damaged, move ~/Library/Preferences/com.apple.finder.plist to the Desktop, then restart the Mac (advice from 2015)."
+  ],
+  [
+   "Finder preferences are lost and must be set again. Keep the moved file as a backup.",
+   "Finder preferences must be set again. Keep the moved file as a backup."
+  ],
+  [
+   "Finder windows close, and you cannot browse or manage files in them until it runs again.",
+   "Finder windows close, and you cannot manage files in them until it runs again."
+  ],
+  [
+   "A Finder copy, move or rename that is in progress can be interrupted.",
+   "A copy, move or rename in progress can be interrupted."
+  ],
+  [
+   "Finder preferences for the user. Removing it resets them.",
+   "User's Finder preferences; removing it resets them."
+  ],
+  [
+   "Hidden file inside folders. It holds folder settings, icon locations and Finder comments. The Finder creates it again after deletion.",
+   "Hidden file in folders that holds folder settings, icon locations and Finder comments. The Finder recreates it after deletion."
+  ],
+  [
+   "Appears in Apple's example Finder profile with the value Full. The page does not describe it.",
+   "Appears as Full in Apple's example Finder profile, but the page does not describe it."
+  ],
+  [
+   "When true, blocks the Connect to Server command.",
+   "When true, blocks Connect to Server."
+  ],
+  [
+   "When true, blocks the Go to Folder command, which opens a location by its path.",
+   "When true, blocks Go to Folder, which opens a location by its path."
+  ],
+  [
+   "Reproduces memory growth in Icon view, also on macOS 13.6 and 12.6.1. The author later called it caching.",
+   "Reproduces the growth in Icon view, also on macOS 13.6 and 12.6.1. The author later called it caching."
+  ],
+  [
+   "First report, with measured memory growth in Gallery view. Read it together with the December follow-up.",
+   "First report, measuring memory growth in Gallery view. Read it with the December follow-up."
+  ],
+  [
+   "Apple explains how the Finder loads folders on SMB shares and how to change it.",
+   "Apple explains how the Finder loads SMB folders and how to change it."
+  ],
+  [
+   "Detection rule for rogue Finder plugins used for persistence, with a list of known legitimate plugins.",
+   "Detection rule for rogue Finder plugins used for persistence, listing known legitimate ones."
+  ],
+  [
+   "Explains what .DS_Store files hold, when the Finder writes them, and why they come back.",
+   "Explains what .DS_Store files hold, when they are written, and why they come back."
+  ]
+ ]
+}

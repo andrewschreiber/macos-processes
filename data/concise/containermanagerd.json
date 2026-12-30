@@ -1,0 +1,37 @@
+{
+ "slug": "containermanagerd",
+ "pairs": [
+  [
+   "Creates, removes and manages containers, the private folders in which macOS keeps the data of sandboxed apps and their plug-ins.",
+   "Creates, removes and manages containers, the private data folders of sandboxed macOS apps and their plug-ins."
+  ],
+  [
+   "Apple's man page says it works together with the sandbox and with secinitd to provide app containerization. On this system a launchd agent runs it as the logged-in user. The man page also lists a LaunchDaemon job file. Apple says users should not run it by hand, and that changing its arguments is unsupported.",
+   "Apple's man page says it works with the sandbox and secinitd, should not be run by hand, and that changing its arguments is unsupported. On this system a launchd agent runs it as the logged-in user, and the man page also lists a LaunchDaemon job file."
+  ],
+  [
+   "Probably the first launch of a sandboxed app, because macOS creates the app's container at that point.",
+   "Probably the first launch of a sandboxed app, when macOS creates its container."
+  ],
+  [
+   "Containers of sandboxed apps. Each has a Data folder and a .com.apple.containermanagerd.metadata.plist file with its configuration. Deleting a container can destroy documents saved in it.",
+   "App containers, each with a Data folder and a .com.apple.containermanagerd.metadata.plist configuration file. Deleting one can destroy documents saved in it."
+  ],
+  [
+   "Listed in the man page among the files of this process.",
+   "Listed in the man page."
+  ],
+  [
+   "Listed among the daemon's files in the man page. The page does not say what it holds.",
+   "Listed in the man page, which does not say what it holds."
+  ],
+  [
+   "Listed among the daemon's files in the man page. The page does not say what it holds.",
+   "Listed in the man page, which does not say what it holds."
+  ],
+  [
+   "Explains what containers hold, how Sonoma and Sequoia protect them, and why removing them by hand can lose data.",
+   "Explains what containers hold, how Sonoma and Sequoia protect them, and why manual removal can lose data."
+  ]
+ ]
+}

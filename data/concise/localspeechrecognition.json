@@ -1,0 +1,81 @@
+{
+ "slug": "localspeechrecognition",
+ "pairs": [
+  [
+   "Runs speech-to-text on the Mac itself for apps that use Apple's Speech framework, such as voice assistants, dictation tools and live transcription.",
+   "Runs on-device speech-to-text for apps that use Apple's Speech framework, such as voice assistants, dictation tools and live transcription."
+  ],
+  [
+   "It is an XPC service inside Speech.framework. Developers report that each SFSpeechRecognizer in an app opens its own connection to it, and that macOS runs a separate instance per app. A process sample in one report showed it running acoustic model inference on the Neural Engine. Its entitlements also cover the Neural Engine and the system model catalog.",
+   "Developers report that each SFSpeechRecognizer in an app opens its own connection to this XPC service inside Speech.framework, and that macOS runs a separate instance per app. Its entitlements cover the Neural Engine and the system model catalog."
+  ],
+  [
+   "The process name appears in an iOS 16.7.2 log posted in October 2023. Developers report that macOS 26 mishandles language reservations after this service exits, and that macOS 27 does not have this problem.",
+   "The name appears in an iOS 16.7.2 log posted in October 2023. Developers report that macOS 26 mishandles language reservations after this service exits, and that macOS 27 does not."
+  ],
+  [
+   "In one report, instances serving other apps used 14 to 37 MB, while the faulty one grew to about 42 GB. That one kept working about 8 hours after the voice session ended, with no client attached. Heavy work long after all speech use has stopped points to a problem.",
+   "In one report, instances serving other apps used 14 to 37 MB, while the faulty one grew to about 42 GB and kept working about 8 hours after the voice session ended, with no client attached. Heavy work long after speech use has stopped points to a problem."
+  ],
+  [
+   "System Settings > Privacy & Security > Speech Recognition turns speech recognition access on or off for each app. No single switch for this process is known.",
+   "System Settings > Privacy & Security > Speech Recognition controls access for each app. No single switch for this process is known."
+  ],
+  [
+   "An app creates a new SFSpeechRecognizer for every session. One user on macOS 26.6.2 saw about 42 GB of memory and 1 to 1.8 CPU cores in use. The reporter calls the cause inferred, not proven.",
+   "An app creates a new SFSpeechRecognizer for every session. One user on macOS 26.6.2 saw about 42 GB of memory and 1 to 1.8 CPU cores in use, but calls the cause inferred, not proven."
+  ],
+  [
+   "Find the app that uses speech recognition and turn off its access in System Settings > Privacy & Security > Speech Recognition.",
+   "Turn off access for the app that uses speech recognition in System Settings > Privacy & Security > Speech Recognition."
+  ],
+  [
+   "Voice features in that app stop working until you turn access back on. It may not end an instance that is already stuck.",
+   "Voice features in that app stop until you restore access. It may not end an instance that is already stuck."
+  ],
+  [
+   "If one instance keeps growing after speech use has ended, quit it in Activity Monitor. One user who killed the process got about 40 GB back, and macOS started it again on demand.",
+   "If an instance keeps growing after speech use has ended, quit it in Activity Monitor. One user who killed it got about 40 GB back, and macOS restarted it on demand."
+  ],
+  [
+   "It may cut off a transcription in progress. On macOS 26, an app may need a relaunch afterward.",
+   "May cut off a transcription in progress. On macOS 26, an app may need a relaunch."
+  ],
+  [
+   "Developers: keep one SFSpeechRecognizer and reuse it, and replace it only when the language changes. OpenClaw made this change in September 2026.",
+   "Developers: reuse one SFSpeechRecognizer and replace it only when the language changes, as OpenClaw has done since September 2026."
+  ],
+  [
+   "The project says this does not prove that every cause of the memory growth is fixed.",
+   "The project says this does not prove every cause of the memory growth is fixed."
+  ],
+  [
+   "Developers on macOS 26: decide whether a language is ready from SpeechTranscriber.installedLocales, not from the reservation status, which can be wrong after this service exits.",
+   "Developers on macOS 26: check language readiness with SpeechTranscriber.installedLocales, not the reservation status, which can be wrong after this service exits."
+  ],
+  [
+   "This is a code change in the app. One project reports that it passed tests on macOS 26.6.2 and 27.0.1.",
+   "Needs an app code change. One project reports that it passed tests on macOS 26.6.2 and 27.0.1."
+  ],
+  [
+   "On macOS 26, after the service exits, an app's language reservations can stay wrong until the app is relaunched. One app then wrongly said a speech model must be downloaded.",
+   "On macOS 26, after the service exits, an app's language reservations can stay wrong until it is relaunched. One app then wrongly asked for a speech model download."
+  ],
+  [
+   "Detailed logs, timeline and process sample of a runaway instance. Closed as stale, not confirmed fixed.",
+   "Logs, timeline and process sample of a runaway instance. Closed as stale, not confirmed fixed."
+  ],
+  [
+   "Explains what goes wrong in an app when the idle service is killed, with tests on macOS 26 and 27.",
+   "Explains what goes wrong in an app when the idle service is killed, with macOS 26 and 27 tests."
+  ],
+  [
+   "Shows the exact connection error and launch times of the service on an affected Mac.",
+   "Shows the connection error and service launch times on an affected Mac."
+  ],
+  [
+   "The app-side fix: keep transcribing without a language claim after the service exits.",
+   "App-side fix: keep transcribing without a language claim after the service exits."
+  ]
+ ]
+}

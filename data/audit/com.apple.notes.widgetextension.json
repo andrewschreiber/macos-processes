@@ -1,0 +1,100 @@
+{
+ "slug": "com.apple.notes.widgetextension",
+ "model": "claude-opus-5-6",
+ "claims": [
+  {
+   "n": 1,
+   "kind": "busy",
+   "i": 0,
+   "basis": "documented",
+   "claim": "A widget reload. The system reloads widgets through the day within a budget, typically 40 to 70 refreshes a day for a widget that is viewed often.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says WidgetKit spreads reloads over the day within a budget, and a frequently viewed widget typically gets 40 to 70 refreshes a day.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 2,
+   "kind": "busy",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Several Notes widgets in use. Each widget that the user adds has its own reload budget.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says WidgetKit keeps a different budget for each active widget the user adds, and that two instances each have their own.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 3,
+   "kind": "busy",
+   "i": 2,
+   "basis": "inferred",
+   "claim": "Probably edits to notes, because an app can ask the system to reload its widgets when its data changes.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date.md",
+   "verdict": "supported",
+   "why": "The page says an app can tell WidgetKit to reload timelines when data changes. The claim is worded as an inference (Probably).",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 4,
+   "kind": "fixes",
+   "i": 0,
+   "basis": "documented",
+   "claim": "Remove the Notes widget from the desktop: click the wallpaper, choose Edit Widgets, then click the Remove button on the widget. You can add it again later. Risk: You lose the quick view of that note or folder, and must choose it again if you add the widget back.",
+   "url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The page gives these steps: click the wallpaper, choose Edit Widgets, then click the Remove button for the widget. It also explains how to add widgets again.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 5,
+   "kind": "fixes",
+   "i": 1,
+   "basis": "documented",
+   "claim": "Remove the Notes widget from Notification Center: open Notification Center, Control-click the widget, then choose Remove Widget. Risk: The note or folder no longer shows in Notification Center.",
+   "url": "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac",
+   "verdict": "supported",
+   "why": "The page gives these steps: open Notification Center, Control-click the widget, then choose Remove Widget from the shortcut menu.",
+   "fix": null,
+   "risk": null,
+   "about": null
+  },
+  {
+   "n": 6,
+   "kind": "links",
+   "i": 0,
+   "basis": null,
+   "claim": "Page \"Notes User Guide for Mac: Notes widgets\" (null) is about this process (score 1/2). Apple's own page on the Folder and Note widgets. It does not name the process. Quote: You can use Notes widgets to access a note or folder quickly from Notification Center or your Mac desktop.",
+   "url": "https://support.apple.com/guide/notes/apdc28344070/mac",
+   "verdict": "supported",
+   "why": "The quote is on the page, which covers the Folder and Note widgets. Its actual title is \"Use Notes widgets to view notes on Mac\". It treats the feature and does not name the process.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  },
+  {
+   "n": 7,
+   "kind": "links",
+   "i": 1,
+   "basis": null,
+   "claim": "Page \"Keeping a widget up to date\" (null) is about this process (score 0/2). Explains when the system wakes any widget extension and how it limits reloads. It does not name this process. Quote: As a result, your widget extension is not continually active, even if the widget is onscreen.",
+   "url": "https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date",
+   "verdict": "supported",
+   "why": "The cited URL returned only the title, but the .md version of the same article holds the quote and covers reload budgets and when the extension is active. It treats widget extensions in depth without naming this process or Notes.",
+   "fix": null,
+   "risk": null,
+   "about": 1
+  }
+ ],
+ "errors": [],
+ "summary_fix": null,
+ "role_fix": null
+}

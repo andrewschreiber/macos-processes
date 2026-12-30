@@ -1,0 +1,29 @@
+{
+ "slug": "soundintentsextension",
+ "pairs": [
+  [
+   "Probably runs the system's Sound settings actions, such as changing the output device, for Shortcuts, Siri and controls, outside the System Settings app.",
+   "Probably runs Sound settings actions, such as changing the output device, for Shortcuts, Siri and controls, outside System Settings."
+  ],
+  [
+   "This is an app extension that ships inside macOS. It links Apple's App Intents and WidgetKit frameworks, and its signing identifier places it under Sound Settings. Its entitlements let it list audio devices, set the output device, and read and write NVRAM. No Apple page that describes it was found.",
+   "It links App Intents and WidgetKit, and its signing identifier places it under Sound Settings. Its entitlements let it list audio devices, set the output device, and read and write NVRAM; no Apple page describing it was found."
+  ],
+  [
+   "A component named SoundIntents was already present in macOS Sequoia 15.5, according to an Apple Community thread. When it first appeared is not known.",
+   "An Apple Community thread shows a component named SoundIntents in macOS Sequoia 15.5; its first appearance is not known."
+  ],
+  [
+   "Probably the Sound actions and controls that this extension provides would fail.",
+   "Probably its Sound actions and controls."
+  ],
+  [
+   "Its sandbox container, as named in an Apple Community reply about macOS Sequoia 15.5.",
+   "Sandbox container, as named in an Apple Community reply about macOS Sequoia 15.5."
+  ],
+  [
+   "A user reports a repeated warning that names SoundIntents. The cause was not found.",
+   "A user reports a repeated warning naming SoundIntents; the cause was not found."
+  ]
+ ]
+}

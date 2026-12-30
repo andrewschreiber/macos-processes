@@ -1,0 +1,130 @@
+{
+ "slug": "ptpcamerad",
+ "researched": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "summary": "Handles communication between the Mac and cameras that use PTP (Picture Transfer Protocol), such as digital cameras connected by USB.",
+ "summary_basis": "documented",
+ "role": "It is a launchd agent that runs as the logged-in user. Apple's man page says it has no configuration options and that users should not run it manually. Users report that it starts when a PTP camera is plugged in and takes exclusive hold of the camera's USB interface. This can block tools that talk to the camera directly, such as gphoto2.",
+ "features": [
+  "Image Capture",
+  "Photos import",
+  "USB cameras",
+  "Camera tethering"
+ ],
+ "busy": [],
+ "normal": "Reports describe it starting when a PTP camera is plugged in, and coming back soon after it is killed. An ioreg entry that names ptpcamerad as UsbExclusiveOwner means it holds that camera.",
+ "fixes": [
+  {
+   "step": "If gphoto2 or a tethering app cannot claim the camera, quit other apps that may use it, such as Photos, Preview or the camera maker's software. Then try again.",
+   "risk": "Imports or transfers running in those apps stop. The poster says a Mac restart may still be needed.",
+   "basis": "reported",
+   "source_url": "https://discuss.pixls.us/t/how-to-tethering-on-macos-15-x/49673"
+  },
+  {
+   "step": "On macOS 26, if the camera stays claimed, run: killall -9 ptpcamerad. Then open the camera in the other tool right away. A plain killall was reported to have no effect.",
+   "risk": "It cuts off any transfer in progress. launchd starts the process again, so it may reclaim the camera before the other tool does.",
+   "basis": "reported",
+   "source_url": "https://github.com/DigitalN/Open-Shutter-Count/issues/34"
+  },
+  {
+   "step": "In a setup with several camera brands, connect the Nikon or Sony camera before the Canon camera, so the other software claims it first.",
+   "risk": "One developer's finding. If a camera is disconnected later, ptpcamerad may take it on reconnect.",
+   "basis": "reported",
+   "source_url": "https://eclipseclick.com/blog/macos-multi-camera-usb-challenges/"
+  }
+ ],
+ "setting": null,
+ "breaks": [
+  {
+   "what": "Probably camera access and photo import over PTP in apps that rely on the macOS camera service, such as Image Capture and Photos.",
+   "basis": "inferred",
+   "source_url": null
+  }
+ ],
+ "files": [],
+ "network": null,
+ "mdm": [],
+ "history": null,
+ "cves": [],
+ "attack": [],
+ "links": [
+  {
+   "url": "https://github.com/DigitalN/Open-Shutter-Count/issues/34",
+   "title": "macOS 26: ptpcamerad ignores SIGTERM, so the camera is never released (needs SIGKILL)",
+   "site": "GitHub",
+   "date": "2026-11-07",
+   "adds": "Reproduction with ioreg output on macOS 26.6.2, and the change the app's maintainer made.",
+   "quote": "killall exits 0, the process keeps running, and it keeps UsbExclusiveOwner on the still-image interface",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/gphoto/libgphoto2/pull/1306",
+   "title": "ptp2: fall back to a USB device reset when the class reset is refused",
+   "site": "GitHub",
+   "date": "2026-08-28",
+   "adds": "Shows how killing the process during a transfer can leave a camera stuck, with a merged libgphoto2 fix.",
+   "quote": "ptpcamerad claims the Still Image interface as soon as the camera is plugged in",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 2,
+   "version": 2,
+   "new_information": 2
+  },
+  {
+   "url": "https://eclipseclick.com/blog/macos-multi-camera-usb-challenges/",
+   "title": "macOS Multi-Camera USB Challenges",
+   "site": "eclipseClick Blog",
+   "date": "2026-03-31",
+   "adds": "A developer lists what failed and what worked with Canon, Nikon and Sony cameras on one Mac.",
+   "quote": "If libgphoto2 claims the Nikon's USB interface before ptpcamerad is activated, ptpcamerad cannot take it away.",
+   "about": 2,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 0,
+   "new_information": 2
+  },
+  {
+   "url": "https://github.com/gphoto/libgphoto2/issues/1064",
+   "title": "Sudo Required To Successfully Run gphoto2 Command on Canon 5DS R from MacOS 14.1 and Newer via USB",
+   "site": "GitHub",
+   "date": "2024-11-23",
+   "adds": "Long-running libgphoto2 issue with mixed results for sudo and for repeated killing.",
+   "quote": "an internal Apple MacOS process that is very hard to disable or remove",
+   "about": 1,
+   "evidence": 2,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://discuss.pixls.us/t/how-to-tethering-on-macos-15-x/49673",
+   "title": "How to tethering on Macos 15.x",
+   "site": "discuss.pixls.us",
+   "date": "2025",
+   "adds": "darktable users compare quitting camera apps, restarting the Mac and killing the process for tethering.",
+   "quote": "If you quit all of them, ptpcamerad should quit automatically.",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  },
+  {
+   "url": "https://eclipseclick.com/blog/sony-crsdk-macos-apple-silicon/",
+   "title": "Sony CrSDK on macOS Apple Silicon",
+   "site": "eclipseClick Blog",
+   "date": "2026-04-28",
+   "adds": "Explains how launchctl disable and bootout behave for this agent on macOS 15.",
+   "quote": "a system LaunchAgent that takes a PTP session on any imaging-class USB device that attaches",
+   "about": 1,
+   "evidence": 1,
+   "resolution": 1,
+   "version": 1,
+   "new_information": 1
+  }
+ ]
+}
