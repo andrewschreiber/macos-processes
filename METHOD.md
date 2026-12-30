@@ -46,3 +46,7 @@ and names the cause: with SIP on, launchd ignores the setting at startup, except
 
 The removal tests need System Integrity Protection off. Do not do that on a Mac that you use: it removes a protection that matters
 more than any of these processes costs.
+
+## Areas in the memory chart
+
+The chart groups the 589 programs that ran in our desktop test by what they are for. An AI model placed each one, from its page. Some fit two areas. The list is in [data/areas.json](https://github.com/andrewschreiber/macos-processes/blob/main/data/areas.json): open an issue if one is in the wrong place.
